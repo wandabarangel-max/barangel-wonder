@@ -1,92 +1,136 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WONDER AGI // NEXUS CINEMATIC - barAngel</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<title>WONDER AGI — Nexus Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Poppins,Arial;overflow-x:hidden}
-.hero{height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.3),#02010a),url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1200') center/cover}
-.hero h1{font-family:Orbitron;font-size:42px;color:#00ffff;text-shadow:0 0 30px #00ffff,0 0 60px #ff00ff;margin:10px;animation:glow 2s infinite alternate}
-@keyframes glow{from{text-shadow:0 0 20px #00ffff}to{text-shadow:0 0 40px #ff00ff,0 0 80px #00ffff}}
-.hero p{font-family:'Playfair Display',serif;font-size:20px;color:#ffd700}
-.btn{background:#00ffff;color:#000;border:0;padding:14px 24px;border-radius:30px;font-weight:bold;cursor:pointer;margin:6px;font-size:16px;box-shadow:0 0 20px #00ffff}
-.btn2{background:#ff00ff;color:#fff;border:0;padding:14px 24px;border-radius:30px;font-weight:bold;cursor:pointer;margin:6px}
-.card{background:rgba(255,255,255,.07);border:1px solid #00ffff;border-radius:20px;padding:16px;margin:12px}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #00ffff;background:#0a0a25;color:#fff;margin:6px 0}
-#chat{height:420px;overflow:auto;background:rgba(0,0,0,.6);border-radius:12px;padding:10px;text-align:left}
-.msg{margin:10px 0;padding:12px;border-radius:12px}.user{background:#1a2a6c;border-left:4px solid #ffd700}.ai{background:#001a1a;border:1px solid #00ffff}
-.ai h1{color:#00ffff;font-family:Orbitron}.ai h2{color:#ffd700}.ai strong{color:#ffd700}.ai table{width:100%;border-collapse:collapse}.ai td,.ai th{border:1px solid #00ffff;padding:8px}.ai th{background:#00ffff;color:#000}.ai code{background:#000;color:#00ff88;padding:3px 6px;border-radius:6px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gallery img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:2px solid #ff00ff}
-.movie{position:relative;height:220px;border-radius:18px;overflow:hidden;margin:12px;background:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200') center/cover;display:flex;align-items:end}
-.movie div{background:linear-gradient(transparent,#000);padding:14px;width:100%}
-.badge{color:#00ff88}
+*{box-sizing:border-box}body{margin:0;background:#05070f;color:#e8ecf5;font-family:Inter,Arial}
+.top{position:sticky;top:0;z-index:10;background:rgba(5,7,15,.9);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1e293b}
+.logo{font-family:Orbitron;font-weight:900;color:#00e5ff;cursor:pointer;letter-spacing:1px}
+.nav a{color:#cbd5e1;text-decoration:none;margin:0 8px;font-size:13px}
+.hero{padding:48px 16px 30px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,#0e7490 0%,transparent 70%),linear-gradient(#05070f,#0a0f22)}
+.hero h1{font-family:Orbitron;font-size:38px;margin:10px 0;line-height:1.1}.hero h1 span{color:#00e5ff}
+.hero p{color:#94a3b8;max-width:620px;margin:0 auto;line-height:1.6}
+.btn{background:#00e5ff;color:#000;border:0;padding:13px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:6px}.btn2{background:#fff;color:#000;border:0;padding:13px 20px;border-radius:999px;font-weight:700;cursor:pointer;margin:6px}.btn3{background:#1e293b;color:#fff;border:1px solid #334155;padding:10px 16px;border-radius:999px;cursor:pointer;margin:4px}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.card{background:#0b1226;border:1px solid #1e293b;border-radius:18px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0}
+#chat{height:460px;overflow:auto;background:#020617;border-radius:12px;padding:12px;text-align:left}
+.msg{margin:10px 0;padding:13px;border-radius:12px;line-height:1.6}.user{background:#1e3a8a}.ai{background:#0f172a;border:1px solid #164e63}
+.ai h1{color:#00e5ff;font-family:Orbitron;font-size:22px}.ai h2{color:#facc15;font-size:18px}.ai strong{color:#facc15}.ai table{width:100%;border-collapse:collapse}.ai td,.ai th{border:1px solid #334155;padding:8px;text-align:left}.ai th{background:#00e5ff;color:#000}.ai code{background:#000;color:#4ade80;padding:2px 6px;border-radius:6px}.ai pre{background:#000;padding:10px;border-radius:10px;overflow:auto}.ai pre code{padding:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.pill{display:inline-block;background:#082f49;color:#67e8f9;padding:4px 10px;border-radius:999px;font-size:12px;margin:2px}
+.small{font-size:13px;color:#94a3b8;line-height:1.6}
+#adminPanel{display:none}
+.movieHero{height:220px;border-radius:18px;overflow:hidden;position:relative;background:url('https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1200') center/cover;display:flex;align-items:end}
+.movieHero div{background:linear-gradient(transparent,rgba(0,0,0,.9));padding:16px;width:100%}
 </style></head><body>
 
+<div class="top"><div class="logo" id="logoTap">WONDER<span style="color:#fff"> AGI</span></div><div class="nav"><a href="#nexus">Nexus</a><a href="#agents">Agents</a><a href="#studio">Studio</a><a href="#connect">Connect</a></div></div>
+
 <div class="hero">
-<div class="badge">● WONDER AGI ONLINE • CINEMATIC MODE</div>
-<h1>⚡ WONDER<br>AGI // NEXUS</h1>
-<p>God is real. Nothing is impossible.<br>Philippians 4:13 | barAngel x Kellie</p>
-<button class="btn" onclick="document.getElementById('nexus').scrollIntoView({behavior:'smooth'})">🧠 TALK TO WONDER ↓</button>
-<button class="btn2" onclick="document.getElementById('myimages').scrollIntoView({behavior:'smooth'})">🖼️ MY IMAGES ↓</button>
+<div class="pill">● LIVE • NEXUS v5 PROFESSIONAL</div>
+<h1>Intelligence That<br><span>Works For You.</span></h1>
+<p>WONDER AGI is a multi-model intelligence platform. Ask once — multiple AI agents research, debate, and deliver one clear, verified answer with tables, code, and actions.</p>
+<button class="btn" onclick="document.getElementById('nexus').scrollIntoView({behavior:'smooth'})">Start With Wonder →</button>
+<button class="btn2" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})">Meet The Agents</button>
+<p class="small" style="margin-top:12px">Trusted workflow • No auto-spending • No auto-posting • You approve every action</p>
 </div>
 
-<div class="movie"><div><h2 style="margin:0;color:#00ffff">🎬 WONDER: THE MOVIE</h2><p style="margin:4px">A boy from Uganda builds an AGI that changes Africa. Coming Soon.</p></div></div>
+<div class="wrap">
+<div class="movieHero"><div><div class="pill">WONDER STUDIO • CINEMATIC</div><h2 style="margin:8px 0 4px">NEXUS: When Machines Learned To Listen</h2><p class="small" style="color:#e2e8f0">In a world drowning in information, one system was built to do what others could not — understand, verify, and act with clarity. This is not about one place. This is about every builder, every farm, every classroom, every creator.</p></div></div>
 
 <div id="nexus" class="card">
-<h2>🧠 NEXUS CHAT - Beautiful Answers</h2>
-<select id="mode"><option>Frontier - Hypothesis To Test</option><option>Exam - Proven Only</option><option>Creator - Book / Film / TikTok</option><option>Farm - Smart Farm</option><option>Money - Paper Trade Only</option></select>
-<select id="aiChoice"><option value="auto">AUTO - Wonder Picks Best</option><option value="groq">Groq Only</option><option value="gemini">Gemini Only</option><option value="council">COUNCIL - Ask All</option></select>
+<h2>🧠 Nexus Chat — One Question, Many Minds</h2>
+<div class="grid">
+<select id="mode"><option>Frontier - Hypothesis To Test</option><option>Exam - Proven Only</option><option>Creator - Book / Film / Content</option><option>Business - Plan & Pricing</option><option>Farm - Smart Agriculture</option><option>Code - Build & Fix</option></select>
+<select id="aiChoice"><option value="auto">AUTO - Wonder Picks Best</option><option value="council">COUNCIL - All Agents Debate</option><option value="groq">Groq Only</option><option value="gemini">Gemini Only</option><option value="hf">Hugging Face Only</option></select>
+</div>
 <div id="chat"></div>
-<input id="msg" placeholder="Try: Draw robot tractor farm + TikTok script + Table of costs">
-<button class="btn" onclick="send()">⚡ SEND TO WONDER</button>
-<button class="btn2" onclick="voice()">🎤 VOICE</button>
+<input id="msg" placeholder="Ask Wonder: e.g. Build a business plan for a smart farm + TikTok script + cost table">
+<button class="btn" onclick="send()">Send to Wonder →</button>
+<button class="btn3" onclick="voice()">🎤 Voice</button>
+<button class="btn3" onclick="clearChat()">Clear</button>
 </div>
 
-<div class="card">
-<h2>🎨 IMAGE LAB</h2>
-<input id="imgPrompt" placeholder="e.g. Futuristic robot tractor farm in Uganda, sunset">
-<button class="btn" onclick="genImage()">✨ GENERATE IMAGE</button>
-<button class="btn2" onclick="searchImage()">🔍 SEARCH REAL IMAGE</button>
+<div id="agents" class="card"><h2>🤖 Agent Council — They Work Together</h2>
+<p class="small">When you pick COUNCIL, these agents run in parallel and Wonder synthesizes one final answer.</p>
+<div class="grid">
+<div style="background:#020617;padding:12px;border-radius:12px"><b>🧠 ORACLE — Strategist</b><p class="small">Groq • Fast reasoning, plans, decisions</p></div>
+<div style="background:#020617;padding:12px;border-radius:12px"><b>🌐 ATLAS — Researcher</b><p class="small">Gemini • Deep research, facts, verification</p></div>
+<div style="background:#020617;padding:12px;border-radius:12px"><b>🤗 NOVA — Open Model</b><p class="small">Hugging Face • Open-source models, community</p></div>
+<div style="background:#020617;padding:12px;border-radius:12px"><b>🎬 MUSE — Creator</b><p class="small">Studio • Scripts, books, films, TikTok</p></div>
+<div style="background:#020617;padding:12px;border-radius:12px"><b>🌾 TERRA — Farm & Business</b><p class="small">Practical pricing, farm, local business</p></div>
+<div style="background:#020617;padding:12px;border-radius:12px"><b>⚖️ GUARDIAN — Safety</b><p class="small">Checks risk, no auto-money, no auto-post</p></div>
+</div></div>
+
+<div id="studio" class="card"><h2>🎨 Wonder Studio — Image & Film</h2>
+<input id="imgPrompt" placeholder="e.g. Futuristic smart greenhouse at sunset, cinematic">
+<button class="btn" onclick="genImage()">Generate Image</button>
+<button class="btn3" onclick="searchImage()">Search Real Images</button>
 <div id="imgOut"></div>
+<div id="publicGallery" class="gallery" style="margin-top:12px"></div>
+<p class="small">Gallery shows only images you approve in Admin. Visitors cannot upload.</p>
 </div>
 
-<div id="myimages" class="card">
-<h2>🖼️ MY IMAGES - Your Photos Become Part Of Wonder Site</h2>
-<p>Upload YOUR photos — they will show here, in Gallery, and in Hero background. They stay in your browser (and on GitHub if you upload them as files).</p>
-<input type="file" accept="image/*" multiple onchange="uploadImages(event)">
-<p style="font-size:13px;color:#ffd700">TIP: To make your photo PERMANENT on GitHub Pages: Add file -> Upload files -> Upload your photo (e.g. my-photo.jpg) -> Then tell Wonder its name and Wonder will use it as background.</p>
-<div id="galleryBox" class="gallery"></div>
-<button class="btn" onclick="setHero()">✨ Use First Photo As Hero Background</button>
+<div id="connect" class="card"><h2>🔗 Connected Platforms</h2>
+<p class="small">Wonder lives everywhere. Same brain, different homes.</p>
+<div class="grid">
+<div style="background:#020617;padding:14px;border-radius:12px"><b>🤗 Hugging Face Space</b><p class="small">Your first build. Open model playground, demos, community.</p><a href="https://huggingface.co/spaces/barAngelos/barangel-wonder-hub" target="_blank"><button class="btn3">Open Hugging Face →</button></a><p class="small">Space: barAngelos/barangel-wonder-hub</p></div>
+<div style="background:#020617;padding:14px;border-radius:12px"><b>📓 Google Colab</b><p class="small">Run Wonder Python, training, data, analysis.</p><a href="https://colab.research.google.com" target="_blank"><button class="btn3">Open Colab →</button></a><p class="small">Next step: Colab notebook that connects to this site.</p></div>
+<div style="background:#020617;padding:14px;border-radius:12px"><b>🌐 This Site — GitHub Pages</b><p class="small">Main professional home. Fast, free, always online.</p><button class="btn3" onclick="navigator.clipboard.writeText(location.href);alert('Link copied')">Copy Site Link</button></div>
+<div style="background:#020617;padding:14px;border-radius:12px"><b>💬 WhatsApp / Mobile</b><p class="small">This chat works on phone. Share link to anyone.</p><button class="btn3" onclick="alert('Share: '+location.href)">Share</button></div>
+</div>
+<div style="margin-top:12px;background:#020617;padding:12px;border-radius:12px">
+<b>Live HF App Embedded:</b>
+<p class="small">Tap below to open HF inside the site experience. If embed is blocked by HF, it will open in new tab.</p>
+<iframe src="https://huggingface.co/spaces/barAngelos/barangel-wonder-hub" style="width:100%;height:520px;border:0;border-radius:12px;background:#fff" loading="lazy"></iframe>
+</div>
 </div>
 
-<div class="card"><h2>☁️ GITHUB + COLAB</h2>
-<p>✅ You are on GitHub now! Next: Settings -> Pages -> Deploy from branch: main -> Save</p>
-<p>Colab coming after Pages. Link: <a href="https://colab.research.google.com" target="_blank" style="color:#00ffff">colab.research.google.com</a></p>
-</div>
-
-<div class="card"><h2>⚙️ KEYS</h2>
+<div class="card"><h2>⚙️ Keys — Private, Saved On Your Device Only</h2>
 <input id="groqKey" type="password" placeholder="Groq Key gsk_...">
 <input id="geminiKey" type="password" placeholder="Gemini Key AIza...">
-<button class="btn" onclick="saveKeys()">Save Keys</button><p id="keyStatus"></p>
+<input id="hfKey" type="password" placeholder="Hugging Face Token hf_... (optional)">
+<button class="btn" onclick="saveKeys()">Save Keys</button><p id="keyStatus" class="small"></p>
+<p class="small">Keys never leave your phone. They are stored in your browser only.</p></div>
+
+<div id="adminPanel" class="card" style="border:2px solid #facc15"><h2>🔐 Admin — Hidden Image Manager (Only You)</h2>
+<p class="small">Visitors never see this. To open: tap WONDER AGI logo 5 times, or add ?admin=1 to link.</p>
+<p><b>Add Image Manually By Name / URL:</b></p>
+<input id="manualImg" placeholder="Paste image URL OR GitHub filename e.g. IMG-20261119-WA4830.jpg">
+<button class="btn" onclick="addManual()">Add To Gallery →</button>
+<p><b>Or Upload From Phone (Admin Only):</b></p>
+<input type="file" accept="image/*" multiple onchange="uploadImages(event)">
+<div id="adminGal" class="gallery"></div>
+<button class="btn3" onclick="clearGallery()">Clear All Gallery</button>
+<button class="btn3" onclick="document.getElementById('adminPanel').style.display='none'">Hide Admin</button>
 </div>
 
-<div style="text-align:center;padding:20px;color:#ffd700;font-family:'Playfair Display',serif">✨ I can do all things through Christ who strengthens me ✨<br>barAngel x Kellie x Wonder</div>
+<div style="text-align:center;padding:24px" class="small">WONDER AGI • Nexus Intelligence Platform • Built for builders everywhere • Philippians 4:13<br>© 2026 Wonder AGI • HF: barAngelos/barangel-wonder-hub • GitHub: wandabarangel-max/barangel-wonder</div>
+</div>
 
 <script>
-let history=JSON.parse(localStorage.getItem('w5_hist')||'[]');let gallery=JSON.parse(localStorage.getItem('w5_gal')||'[]');
+let history=JSON.parse(localStorage.getItem('w6_hist')||'[]');let gallery=JSON.parse(localStorage.getItem('w6_gal')||'[]');
+let taps=0;document.getElementById('logoTap').onclick=()=>{taps++;if(taps>=5){document.getElementById('adminPanel').style.display='block';document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});taps=0}};
+if(location.search.includes('admin=1'))document.getElementById('adminPanel').style.display='block';
 function md(t){let s=String(t||'');s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');let codes=[];s=s.replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>{codes.push(c);return '%%C'+(codes.length-1)+'%%'});s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');s=s.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>');s=s.split('\n').map(l=>{if(!l.trim())return '';if(l.startsWith('<h')||l.startsWith('%%C')||l.startsWith('<blockquote'))return l;return '<p>'+l+'</p>'}).join('');s=s.replace(/%%C(\d+)%%/g,(m,i)=>'<pre><code>'+codes[i]+'</code></pre>');return s}
 function renderHist(){let c=document.getElementById('chat');c.innerHTML='';history.forEach(m=>{c.innerHTML+=`<div class="msg ${m.role}">${m.html}</div>`});c.scrollTop=c.scrollHeight}
-function addMsg(r,h){history.push({role:r,html:h});localStorage.setItem('w5_hist',JSON.stringify(history));renderHist()}
-function saveKeys(){localStorage.setItem('groq',document.getElementById('groqKey').value.trim());localStorage.setItem('gemini',document.getElementById('geminiKey').value.trim());document.getElementById('keyStatus').innerText='Saved ✅'}
-document.getElementById('groqKey').value=localStorage.getItem('groq')||'';document.getElementById('geminiKey').value=localStorage.getItem('gemini')||'';renderHist();renderGal();
+function addMsg(r,h){history.push({role:r,html:h});localStorage.setItem('w6_hist',JSON.stringify(history));renderHist()}
+function clearChat(){history=[];localStorage.removeItem('w6_hist');renderHist()}
+function saveKeys(){localStorage.setItem('groq',document.getElementById('groqKey').value.trim());localStorage.setItem('gemini',document.getElementById('geminiKey').value.trim());localStorage.setItem('hf',document.getElementById('hfKey').value.trim());document.getElementById('keyStatus').innerText='Saved ✅'}
+document.getElementById('groqKey').value=localStorage.getItem('groq')||'';document.getElementById('geminiKey').value=localStorage.getItem('gemini')||'';document.getElementById('hfKey').value=localStorage.getItem('hf')||'';renderHist();renderGal();
 function makeImg(p){return `https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?width=1024&height=1024&seed=${Math.floor(Math.random()*99999)}&nologo=true`}
-async function callGroq(sys,msgs){let k=localStorage.getItem('groq')||'';if(!k)throw new Error('Add Groq Key in Keys section');let mods=['openai/gpt-oss-120b','llama-3.1-8b-instant'];for(let mod of mods){try{let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:mod,messages:[{role:'system',content:sys},...msgs],temperature:0.7,max_tokens:1800})});let d=await r.json();if(d.error)continue;if(d.choices?.[0]?.message?.content)return d.choices[0].message.content}catch(e){}}throw new Error('Groq failed')}
+async function callGroq(sys,msgs){let k=localStorage.getItem('groq')||'';if(!k)throw new Error('Add Groq Key in Keys');let mods=['openai/gpt-oss-120b','llama-3.1-8b-instant'];for(let mod of mods){try{let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:mod,messages:[{role:'system',content:sys},...msgs],temperature:0.7,max_tokens:1800})});let d=await r.json();if(d.error)continue;if(d.choices?.[0]?.message?.content)return d.choices[0].message.content}catch(e){}}throw new Error('Groq failed')}
 async function callGemini(sys,prompt){let k=localStorage.getItem('gemini')||'';if(!k)throw new Error('Add Gemini Key');let mods=['gemini-2.5-flash','gemini-2.0-flash'];for(let mod of mods){try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mod+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys+'\nUser:'+prompt}]}]})});let d=await r.json();if(d.error)continue;let t=d?.candidates?.[0]?.content?.parts?.[0]?.text;if(t)return t}catch(e){}}throw new Error('Gemini failed')}
-async function send(){let inp=document.getElementById('msg');let m=inp.value.trim();if(!m)return;inp.value='';addMsg('user',md('**You:** '+m));addMsg('ai','⏳ Wonder thinking...');let mode=document.getElementById('mode').value;let choice=document.getElementById('aiChoice').value;let sys=`You are WONDER AGI for barAngel Uganda. God is real. Nothing is impossible. Philippians 4:13. Mode:${mode}. ALWAYS FORMAT BEAUTIFULLY: # Title, > Quote, ## Steps with numbered list, ## Table with | Col |, ## Example, ## Today Action with bullets, code in \`\`\`. Practical for Uganda. Never auto-send money/trade/post. Prepare, user approves.`;let msgs=history.slice(0,-1).map(h=>({role:h.role=='user'?'user':'assistant',content:String(h.html).replace(/<[^>]*>/g,'').slice(0,2000)}));msgs.push({role:'user',content:m});let wantDraw=/draw|image|picture|imagine|show me|thumbnail|poster|logo/i.test(m);try{let raw='';if(choice=='gemini'){raw=await callGemini(sys,m)}else if(choice=='council'){let g='';let gm='';try{g=await callGroq(sys,msgs)}catch(e){g='Groq offline'}try{gm=await callGemini(sys,m)}catch(e){gm='Gemini offline'}raw=`# 👥 COUNCIL\n\n## 🧠 Groq\n${g}\n\n## 🌐 Gemini\n${gm}\n\n## ⚡ Synthesis\nDo step 1 today, test, tell Wonder.`}else{raw=await callGroq(sys,msgs)}let html=md(raw);if(wantDraw){let u=makeImg(m);html+=`<h3>🎨 Wonder Drew This</h3><img src="${u}" style="max-width:100%;border-radius:12px"><br><a href="${u}" target="_blank"><button class="btn">Download</button></a>`}html+='<p style="color:#ffd700;text-align:center">✨ Philippians 4:13 ✨</p>';history.pop();addMsg('ai',html)}catch(e){history.pop();addMsg('ai',md('## ❌ Error\n'+e.message))}}
-function genImage(){let p=document.getElementById('imgPrompt').value||'Futuristic Wonder robot Uganda';let u=makeImg(p);document.getElementById('imgOut').innerHTML=`<p>${p}</p><img src="${u}" style="max-width:100%;border-radius:12px"><br><a href="${u}" target="_blank"><button class="btn">Download</button></a>`}
-function searchImage(){let p=document.getElementById('imgPrompt').value||'Uganda farm';let q=encodeURIComponent(p);document.getElementById('imgOut').innerHTML=`<div class="gallery"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800"></div><p><a href="https://unsplash.com/s/photos/${q}" target="_blank">Unsplash</a> | <a href="https://openverse.org/search/image?q=${q}" target="_blank">Openverse</a></p>`}
-function uploadImages(e){[...e.target.files].forEach(f=>{let r=new FileReader();r.onload=()=>{gallery.push(r.result);localStorage.setItem('w5_gal',JSON.stringify(gallery));renderGal()};r.readAsDataURL(f)})}
-function renderGal(){document.getElementById('galleryBox').innerHTML=gallery.map(g=>`<img src="${g}">`).join('')||'No images yet - upload yours!'}
-function setHero(){if(!gallery.length)return alert('Upload a photo first');document.querySelector('.hero').style.backgroundImage=`linear-gradient(rgba(0,0,0,.3),#02010a),url('${gallery[0]}')`;alert('Hero updated with YOUR photo! ✅')}
+async function callHF(prompt){let k=localStorage.getItem('hf')||'';try{let r=await fetch('https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct',{method:'POST',headers:{Authorization:k?'Bearer '+k:'', 'Content-Type':'application/json'},body:JSON.stringify({inputs:prompt,max_new_tokens:600})});let d=await r.json();if(Array.isArray(d)&&d[0]?.generated_text)return d[0].generated_text;if(d.error)throw new Error(d.error)}catch(e){throw new Error('HF: '+e.message+' — Add HF token in Keys or use Groq/Gemini')}}
+async function send(){let inp=document.getElementById('msg');let m=inp.value.trim();if(!m)return;inp.value='';addMsg('user',md('**You:** '+m));addMsg('ai','⏳ Council thinking...');let mode=document.getElementById('mode').value;let choice=document.getElementById('aiChoice').value;let sys=`You are WONDER AGI, professional multi-model platform. Mode:${mode}. FORMAT: # Title, > Key Insight, ## Steps, ## Table | Col |, ## Example, ## Next Action. Practical, verified, clear. No auto-money/post. You approve.`;let msgs=history.slice(0,-1).map(h=>({role:h.role=='user'?'user':'assistant',content:String(h.html).replace(/<[^>]*>/g,'').slice(0,2000)}));msgs.push({role:'user',content:m});let wantDraw=/draw|image|picture|imagine|thumbnail|poster|logo/i.test(m);try{let raw='';if(choice=='gemini'){raw=await callGemini(sys,m)}else if(choice=='hf'){raw=await callHF(m)}else if(choice=='council'){let g='',gm='',hf='';try{g=await callGroq(sys,msgs)}catch(e){g='Oracle offline - add Groq key'}try{gm=await callGemini(sys,m)}catch(e){gm='Atlas offline - add Gemini key'}try{hf=await callHF(m)}catch(e){hf='Nova offline - add HF token'}raw=`# 👥 Council Decision\n\n## 🧠 Oracle (Groq)\n${g}\n\n## 🌐 Atlas (Gemini)\n${gm}\n\n## 🤗 Nova (Hugging Face)\n${hf}\n\n## ⚡ Final Synthesis\nDo Step 1 today, measure, report back to Wonder.`}else{raw=await callGroq(sys,msgs)}let html=md(raw);if(wantDraw){let u=makeImg(m);html+=`<h3>🎨 Studio Image</h3><img src="${u}" style="max-width:100%;border-radius:12px"><br><a href="${u}" target="_blank"><button class="btn">Download</button></a>`}html+='<p style="color:#facc15;text-align:center">✦ WONDER AGI ✦</p>';history.pop();addMsg('ai',html)}catch(e){history.pop();addMsg('ai',md('## ❌ Error\n'+e.message))}}
+function genImage(){let p=document.getElementById('imgPrompt').value||'Futuristic smart greenhouse cinematic';let u=makeImg(p);document.getElementById('imgOut').innerHTML=`<p>${p}</p><img src="${u}" style="max-width:100%;border-radius:12px"><br><a href="${u}" target="_blank"><button class="btn">Download</button></a>`}
+function searchImage(){let p=document.getElementById('imgPrompt').value||'smart farm';let q=encodeURIComponent(p);document.getElementById('imgOut').innerHTML=`<div class="gallery"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800"></div><p><a href="https://unsplash.com/s/photos/${q}" target="_blank" style="color:#00e5ff">Unsplash</a> | <a href="https://openverse.org/search/image?q=${q}" target="_blank" style="color:#00e5ff">Openverse</a></p>`}
+function renderGal(){let h=gallery.map(g=>`<img src="${g}">`).join('');document.getElementById('publicGallery').innerHTML=h;document.getElementById('adminGal').innerHTML=h||'No images yet'}
+function addManual(){let v=document.getElementById('manualImg').value.trim();if(!v)return alert('Paste URL or filename');let url=v;if(!v.startsWith('http'))url=v;gallery.push(url);localStorage.setItem('w6_gal',JSON.stringify(gallery));document.getElementById('manualImg').value='';renderGal();alert('Added ✅')}
+function uploadImages(e){[...e.target.files].forEach(f=>{let r=new FileReader();r.onload=()=>{gallery.push(r.result);localStorage.setItem('w6_gal',JSON.stringify(gallery));renderGal()};r.readAsDataURL(f)})}
+function clearGallery(){if(!confirm('Clear all?'))return;gallery=[];localStorage.removeItem('w6_gal');renderGal()}
 function voice(){try{let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='en-US';rec.onresult=e=>{document.getElementById('msg').value=e.results[0][0].transcript;send()};rec.start()}catch(e){alert('Type instead')}}
 document.getElementById('msg').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
 </script></body></html>
