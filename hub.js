@@ -92,22 +92,21 @@
   }
   // Hidden entry: five quick taps on the logo open the owner password box. Nothing visible marks it.
   const hideStyle = document.createElement('style');
-  hideStyle.textContent = '.tile[data-go="connect"],#topconnect,#nav [data-v="connect"]{display:none!important}';
+  hideStyle.textContent = '.tile[data-go="connect"],#topconnect,#nav [data-v="connect"],#admindot,#topbar > a[href="admin.html"],footer.foot a[href="admin.html"],.sheet a[href="admin.html"]{display:none!important}';
   document.head.appendChild(hideStyle);
 
+  // Catch taps on the logo before any other handler sees them (including older app.js versions
+  // that jump to admin.html). Five quick taps open the password box; a single tap goes home.
   let logoTaps = 0, logoTimer = null;
-  function bindLogo() {
-    const logo = $('#logo');
-    if (!logo || logo._gate) return;
-    logo._gate = true;
-    logo.addEventListener('click', () => {
-      logoTaps++;
-      clearTimeout(logoTimer);
-      logoTimer = setTimeout(() => { logoTaps = 0; }, 1800);
-      if (logoTaps >= 5) { logoTaps = 0; BW.connectGate(); }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindLogo);
-  else bindLogo();
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('#logo')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    logoTaps++;
+    clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoTaps = 0; }, 1800);
+    if (logoTaps >= 5) { logoTaps = 0; BW.connectGate(); }
+    else BW.go('home');
+  }, true);
 })();
-        
+                                                 
