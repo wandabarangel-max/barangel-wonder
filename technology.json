@@ -1,0 +1,14 @@
+[
+  {"id":"mechanical","title":"Mechanical Engineering","slot":"tech-mechanical","text":"Machines, engines, turbines and manufacturing systems.","points":["Machines","Engines","Turbines","Manufacturing systems"]},
+  {"id":"automotive","title":"Automotive and Transportation","slot":"tech-automotive","text":"Supercars, EVs, hybrids, motorcycles and intelligent transportation.","points":["Supercars","EVs","Hybrid","Motorcycles","Intelligent Transportation"]},
+  {"id":"energy","title":"Energy Technology","slot":"tech-energy","text":"Batteries, capacitors, renewable energy, hydrogen and new energy concepts.","points":["Batteries","Capacitors","Renewable","Hydrogen","New Energy Concepts"]},
+  {"id":"ai","title":"Artificial Intelligence and Computing","slot":"tech-ai","text":"AI systems, software, intelligent machines and automation.","points":["AI systems","Software","Intelligent machines","Automation"]},
+  {"id":"robotics","title":"Robotics and Mechatronics","slot":"tech-robotics","text":"Autonomous machines, sensors, actuators and control systems.","points":["Autonomous machines","Sensors","Actuators","Control systems"]},
+  {"id":"electrical","title":"Electrical and Electronic Engineering","slot":"tech-electrical","text":"Electrical machines, power electronics and communication.","points":["Electrical machines","Power electronics","Communication"]},
+  {"id":"agri","title":"Agricultural Technology","slot":"tech-agri","text":"Machinery, automated farming, food processing and irrigation.","points":["Machinery","Automated farming","Food processing","Irrigation"]},
+  {"id":"water","title":"Water and Environmental Technology","slot":"tech-water","text":"Purification, extraction, harvesting and recycling.","points":["Purification","Extraction","Harvesting","Recycling"]},
+  {"id":"materials","title":"Materials and Manufacturing","slot":"tech-materials","text":"Advanced materials, fabrication, welding, machining and additive manufacturing.","points":["Advanced materials","Fabrication","Welding","Machining","Additive manufacturing"]},
+  {"id":"construction","title":"Construction and Infrastructure","slot":"tech-construction","text":"Advanced buildings, smart structures and industrial facilities.","points":["Advanced buildings","Smart structures","Industrial facilities"]},
+  {"id":"consumer","title":"Consumer and Everyday Technology","slot":"tech-consumer","text":"Appliances, electronics and household machinery.","points":["Appliances","Electronics","Household machinery"]},
+  {"id":"philosophy","title":"Development Philosophy","slot":"barangel-lab","text":"Imagine, Research, Discover, Conceptualise, Design, Calculate, Simulate, Experiment, Prototype, Manufacture, Test, Improve, Commercialise.","points":["Imagine","Research","Discover","Conceptualise","Design","Calculate","Simulate","Experiment","Prototype","Manufacture","Test","Improve","Commercialise"]}
+]

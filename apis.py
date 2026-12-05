@@ -1,0 +1,303 @@
+"""API registry + shared helpers. Only FREE / open-source providers are listed.
+
+Every provider is one record. The owner can add / edit / reorder / switch off records in
+Admin -> API Manager. The router in chat.py / image.py / video.py walks the records of a
+type in order and falls through to the next one when a call fails (1 second pause).
+Keys are NEVER stored in the repo: they come from environment variables (key_env) or
+from runtime/keys.json (keys pasted in Admin, lost on restart on free hosts).
+"""
+import os
+import re
+import time
+import uuid
+import base64
+import threading
+
+import requests
+
+import store
+
+UA = "barAngelWonder/2.0 (+https://wandabarangel-max.github.io/barangel-wonder/)"
+FALLBACK_DELAY = 1.0  # seconds between providers
+
+
+class ProviderError(Exception):
+    pass
+
+
+class Unsupported(ProviderError):
+    pass
+
+
+class AllFailed(Exception):
+    def __init__(self, errors):
+        super().__init__("; ".join(errors) or "no provider is ready (add a key in Admin -> API Manager)")
+        self.errors = errors
+
+
+ADAPTER_NAMES = {
+    "chat": ["openai_chat"],
+    "image": ["openai_image", "cf_image", "fal_image", "replicate_image", "pollinations_image"],
+    "video": ["zai_video", "agnes_video", "fal_video", "replicate_video"],
+    "stt": ["groq_stt", "cf_stt"],
+}
+
+
+def _a(id, name, type, adapter, base, model, key_env, **kw):
+    d = dict(id=id, name=name, type=type, adapter=adapter, base_url=base, model=model,
+             key_env=key_env, enabled=True, extra={}, note="", keyless=False, vision_model="")
+    d.update(kw)
+    return d
+
+
+CF = "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}"
+
+DEFAULT_APIS = [
+    # ------------------------------------------------------------- CHAT ----
+    _a("groq-chat", "Groq", "chat", "openai_chat", "https://api.groq.com/openai/v1",
+       "openai/gpt-oss-120b", "GROQ_KEY", note="~1000 req/day free, very fast"),
+    _a("zai-chat", "Z.AI GLM", "chat", "openai_chat", "https://api.z.ai/api/paas/v4",
+       "glm-4.7-flash", "ZAI_KEY", vision_model="glm-4.6v-flash",
+       extra={"thinking": {"type": "disabled"}}, note="GLM-4.7-Flash chat + GLM-4.6V-Flash vision, $0"),
+    _a("unorouter-chat", "UnoRouter", "chat", "openai_chat", "https://api.unorouter.com/v1",
+       "deepseek-v4-flash:free", "UNOROUTER_KEY", note="models ending in :free cost nothing"),
+    _a("agnes-chat", "Agnes AI", "chat", "openai_chat", "https://apihub.agnes-ai.com/v1",
+       "agnes-2.5-flash", "AGNES_KEY"),
+    _a("cf-chat", "Cloudflare Workers AI", "chat", "openai_chat", CF + "/ai/v1",
+       "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "CF_KEY", note="also needs CF_ACCOUNT_ID"),
+    _a("qwen-chat", "Qwen (Alibaba)", "chat", "openai_chat",
+       "https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "qwen-plus", "QWEN_KEY",
+       vision_model="qwen-vl-plus"),
+    _a("nvidia-chat", "NVIDIA NIM", "chat", "openai_chat", "https://integrate.api.nvidia.com/v1",
+       "meta/llama-3.3-70b-instruct", "NVIDIA_KEY", note="backup, 40 req/min free"),
+    _a("openrouter-chat", "OpenRouter (:free)", "chat", "openai_chat", "https://openrouter.ai/api/v1",
+       "meta-llama/llama-3.3-70b-instruct:free", "OPENROUTER_KEY", note="backup, ~50/day free"),
+    _a("cerebras-chat", "Cerebras", "chat", "openai_chat", "https://api.cerebras.ai/v1",
+       "llama-3.3-70b", "CEREBRAS_KEY", note="backup"),
+    _a("gemini-chat", "Google Gemini (optional)", "chat", "openai_chat",
+       "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_KEY",
+       vision_model="gemini-2.5-flash", note="optional, last in line"),
+    _a("pollinations-chat", "Pollinations (no key)", "chat", "openai_chat",
+       "https://text.pollinations.ai/openai", "mistral", "", keyless=True,
+       note="last resort, needs no key, may be rate-limited"),
+    _a("ollama-chat", "Ollama (your own PC)", "chat", "openai_chat", "http://localhost:11434/v1",
+       "qwen3:8b", "", keyless=True, enabled=False, note="only if the backend runs next to Ollama"),
+    # ------------------------------------------------------------ IMAGE ----
+    _a("cf-image", "Cloudflare FLUX", "image", "cf_image", CF, "@cf/black-forest-labs/flux-1-schnell",
+       "CF_KEY", extra={"i2i_model": "@cf/runwayml/stable-diffusion-v1-5-img2img"},
+       note="text->image + image->image, 10k neurons/day free"),
+    _a("zai-image", "Z.AI CogView", "image", "openai_image", "https://api.z.ai/api/paas/v4",
+       "cogview-3-flash", "ZAI_KEY", note="text->image, $0"),
+    _a("unorouter-image", "UnoRouter FLUX", "image", "openai_image", "https://api.unorouter.com/v1",
+       "flux-2-dev:free", "UNOROUTER_KEY"),
+    _a("fal-image", "fal.ai FLUX", "image", "fal_image", "https://fal.run", "fal-ai/flux/schnell",
+       "FAL_KEY", extra={"i2i_model": "fal-ai/flux/dev/image-to-image"},
+       note="text->image + image->image (free trial credits)"),
+    _a("replicate-image", "Replicate FLUX", "image", "replicate_image", "https://api.replicate.com/v1",
+       "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
+    _a("agnes-image", "Agnes Image", "image", "openai_image", "https://apihub.agnes-ai.com/v1",
+       "agnes-image-2.1-flash", "AGNES_KEY"),
+    _a("pollinations-image", "Pollinations (no key)", "image", "pollinations_image",
+       "https://image.pollinations.ai", "flux", "", keyless=True, note="last resort, needs no key"),
+    # ------------------------------------------------------------ VIDEO ----
+    _a("agnes-video", "Agnes Video", "video", "agnes_video", "https://apihub.agnes-ai.com/v1",
+       "agnes-video-2.5-flash", "AGNES_KEY", extra={"poll_url": "https://apihub.agnes-ai.com/agnesapi"},
+       note="text->video"),
+    _a("zai-video", "Z.AI CogVideoX", "video", "zai_video", "https://api.z.ai/api/paas/v4",
+       "cogvideox-flash", "ZAI_KEY", note="text->video + image->video, $0"),
+    _a("fal-video", "fal.ai LTX Video", "video", "fal_video", "https://queue.fal.run",
+       "fal-ai/ltx-video", "FAL_KEY", extra={"i2v_model": "fal-ai/ltx-video/image-to-video"},
+       note="text->video + image->video"),
+    _a("replicate-video", "Replicate Wan 2.2", "video", "replicate_video", "https://api.replicate.com/v1",
+       "wan-video/wan-2.2-t2v-fast", "REPLICATE_KEY",
+       extra={"i2v_model": "wan-video/wan-2.2-i2v-fast"}, note="text->video + image->video"),
+    # -------------------------------------------------- SPEECH-TO-TEXT ----
+    _a("groq-stt", "Groq Whisper", "stt", "groq_stt", "https://api.groq.com/openai/v1",
+       "whisper-large-v3-turbo", "GROQ_KEY", note="voice notes -> text"),
+    _a("cf-stt", "Cloudflare Whisper", "stt", "cf_stt", CF, "@cf/openai/whisper", "CF_KEY"),
+]
+
+I2I_ADAPTERS = {"fal_image", "cf_image"}
+I2V_ADAPTERS = {"zai_video", "fal_video", "replicate_video"}
+
+USAGE = {}
+
+
+# ------------------------------------------------------------- registry ----
+def registry():
+    saved = store.read_json("apis.json", None)
+    if saved is None:
+        saved = store.gh_get_json("data/apis-config.json", None)
+    if not saved:
+        return [dict(a) for a in DEFAULT_APIS]
+    return saved
+
+
+def save_registry(reg):
+    store.write_json("apis.json", reg)
+
+
+def get(api_id):
+    return next((r for r in registry() if r["id"] == api_id), None)
+
+
+def _keys():
+    return store.read_json("keys.json", {}) or {}
+
+
+def set_key(api_id, value):
+    k = _keys()
+    if value:
+        k[api_id] = value
+    else:
+        k.pop(api_id, None)
+    store.write_json("keys.json", k)
+
+
+def key_of(rec):
+    if rec.get("keyless"):
+        return "keyless"
+    env = rec.get("key_env") or ""
+    return (os.environ.get(env, "") if env else "") or _keys().get(rec["id"], "")
+
+
+def resolve_base(rec):
+    base = rec["base_url"].rstrip("/")
+    return re.sub(r"\{(\w+)\}", lambda m: os.environ.get(m.group(1), ""), base)
+
+
+def why_not(rec):
+    if not rec.get("enabled", True):
+        return "switched off"
+    if not key_of(rec):
+        return f"no key (set {rec.get('key_env') or 'a key'} or paste one in Admin)"
+    if re.search(r"\{\w+\}", rec["base_url"]):
+        for var in re.findall(r"\{(\w+)\}", rec["base_url"]):
+            if not os.environ.get(var):
+                return f"needs {var}"
+    return ""
+
+
+def ready(rec):
+    return not why_not(rec)
+
+
+def active(rtype):
+    return [r for r in registry() if r["type"] == rtype and ready(r)]
+
+
+def public_view(rec):
+    k = key_of(rec) if not rec.get("keyless") else ""
+    d = {x: rec.get(x) for x in ("id", "name", "type", "adapter", "base_url", "model", "vision_model",
+                                 "key_env", "enabled", "note", "keyless", "extra")}
+    d["has_key"] = bool(k) or bool(rec.get("keyless"))
+    d["key_hint"] = ("••••" + k[-4:]) if k else ""
+    d["ready"] = ready(rec)
+    d["why_not"] = why_not(rec)
+    d["usage"] = USAGE.get(rec["id"], {"ok": 0, "fail": 0, "last_error": ""})
+    return d
+
+
+def note(rec, ok, err=""):
+    u = USAGE.setdefault(rec["id"], {"ok": 0, "fail": 0, "last_error": ""})
+    u["ok" if ok else "fail"] += 1
+    if not ok:
+        u["last_error"] = str(err)[:240]
+
+
+# ----------------------------------------------------------------- http ----
+def http(method, url, **kw):
+    kw.setdefault("timeout", 60)
+    h = kw.setdefault("headers", {})
+    h.setdefault("User-Agent", UA)
+    return requests.request(method, url, **kw)
+
+
+def check(r):
+    if r.status_code >= 400:
+        raise ProviderError(f"HTTP {r.status_code}: {r.text[:300]}")
+    return r
+
+
+def bearer(rec):
+    return {"Authorization": "Bearer " + key_of(rec)}
+
+
+def walk(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield k, v
+            yield from walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from walk(v)
+
+
+def first_url(j, exts=()):
+    for k, v in walk(j):
+        if isinstance(v, str) and v.startswith("http"):
+            if k in ("url", "image_url", "video_url", "video", "output") or (
+                    exts and v.split("?")[0].lower().endswith(exts)):
+                return v
+    return None
+
+
+def first_b64(j):
+    for k, v in walk(j):
+        if k in ("b64_json", "b64", "base64", "image") and isinstance(v, str) and len(v) > 500 \
+                and not v.startswith("http"):
+            return v
+    return None
+
+
+def split_data_uri(uri):
+    """'data:image/png;base64,AAAA' -> ('image/png', bytes)."""
+    m = re.match(r"data:([\w/+.-]+);base64,(.*)", uri, re.S)
+    if not m:
+        raise ProviderError("expected a data URI")
+    return m.group(1), base64.b64decode(m.group(2))
+
+
+def strip_prefix(uri):
+    return uri.split(",", 1)[1] if uri.startswith("data:") else uri
+
+
+# ------------------------------------------------- temp public images ----
+_TMP = {}
+
+
+def tmp_put(data: bytes, mime: str) -> str:
+    now = time.time()
+    for k in [k for k, v in _TMP.items() if v[2] < now]:
+        _TMP.pop(k, None)
+    tid = uuid.uuid4().hex[:16]
+    _TMP[tid] = (data, mime, now + 1800)
+    return tid
+
+
+def tmp_get(tid):
+    v = _TMP.get(tid)
+    return v if v and v[2] > time.time() else None
+
+
+# ----------------------------------------------------- replicate polling ----
+def replicate_wait(j, rec, timeout=420, every=4):
+    """Wait for a Replicate prediction and return the first output URL."""
+    get_url = (j.get("urls") or {}).get("get")
+    t0 = time.time()
+    while True:
+        st = j.get("status")
+        if st == "succeeded":
+            out = j.get("output")
+            url = out[0] if isinstance(out, list) and out else out
+            if isinstance(url, dict):
+                url = first_url(url)
+            if not (isinstance(url, str) and url.startswith("http")):
+                raise ProviderError("Replicate finished without an output URL")
+            return url
+        if st in ("failed", "canceled"):
+            raise ProviderError(f"Replicate {st}: {str(j.get('error'))[:200]}")
+        if not get_url or time.time() - t0 > timeout:
+            raise ProviderError("Replicate timed out")
+        time.sleep(every)
+        j = check(http("GET", get_url, headers=bearer(rec))).json()

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: barangel-wonder-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 180
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://wandabarangel-max.github.io
+      - key: GITHUB_REPO
+        value: wandabarangel-max/barangel-wonder
+      - key: ADMIN_USERNAME
+        value: barAngel
+      - {key: ADMIN_PASSWORD_HASH, sync: false}
+      - {key: SECRET_KEY, generateValue: true}
+      - {key: CF_KEY, sync: false}
+      - {key: CF_ACCOUNT_ID, sync: false}
+      - {key: FAL_KEY, sync: false}
+      - {key: AGNES_KEY, sync: false}
+      - {key: REPLICATE_KEY, sync: false}
+      - {key: ZAI_KEY, sync: false}
+      - {key: UNOROUTER_KEY, sync: false}
+      - {key: GROQ_KEY, sync: false}
+      - {key: QWEN_KEY, sync: false}
+      - {key: GEMINI_KEY, sync: false}
+      - {key: YOUTUBE_KEY, sync: false}
+      - {key: GITHUB_TOKEN, sync: false}

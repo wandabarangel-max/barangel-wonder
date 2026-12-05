@@ -1,0 +1,239 @@
+/* barAngel Wonder AI - app shell: home, feed, technology, universe, kingdom, player, more menu */
+(function () {
+  const BW = window.BW, $ = BW.$, esc = BW.esc;
+  const liked = () => { try { return JSON.parse(localStorage.getItem('bw_liked') || '[]'); } catch (e) { return []; } };
+  const SITE = {
+    title: 'barAngel TECHNOLOGY', sub: 'Visionary, Inventor, Researcher, Engineer, Entrepreneur, Technological Pioneer',
+    tagline: 'Exploring Possibilities. Engineering the Future.', vision: '', mission: '', motto: '', foundation: '', philosophy: '', process: []
+  };
+
+  /* ---------- helpers other files use ---------- */
+  BW.ask = (prompt, opt = {}) => { BW.go('wonder'); setTimeout(() => BW.chat && BW.chat.open(Object.assign({ prompt, send: true }, opt)), 60); };
+  BW.share = async (title, text) => {
+    const url = location.origin + location.pathname;
+    try { if (navigator.share) { await navigator.share({ title, text, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(`${title}\n${text || ''}\n${url}`); BW.toast('Link copied'); } catch (e) { BW.toast('Sharing is not available here'); }
+  };
+
+  /* ---------- YouTube player (right panel / popup) ---------- */
+  BW.player = {
+    play(id, title) {
+      const html = `<h3 class="gold" style="font-size:1rem;margin-bottom:8px">${esc(title || 'Now playing')}</h3>
+        <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(id)}">Open on YouTube</a>
+        <button class="btn sm" id="pl-ask">Ask Wonder about this</button></div>
+        <p class="mut" style="margin-top:10px;font-size:.8rem">Videos play from YouTube. To keep a video, use the download options on the YouTube app itself (YouTube Premium) - this app does not rip YouTube files.</p>`;
+      if (BW.cur === 'wonder' && $('#watch-body')) {
+        $('#watch-body').innerHTML = html;
+        BW.wonderTab && BW.wonderTab('watch');
+      } else {
+        BW.sheet(html, { full: true, onClose() { /* stops playback */ } });
+      }
+      setTimeout(() => { const b = $('#pl-ask'); if (b) b.onclick = () => BW.ask(`Explain what this YouTube video is probably about and what I can learn from it: https://www.youtube.com/watch?v=${id}`); }, 0);
+    }
+  };
+
+  /* ---------- HOME ---------- */
+  BW.views.home = {
+    async show() {
+      const el = $('#v-home');
+      const site = Object.assign({}, SITE, await BW.data('site', {}));
+      const feed = await BW.data('feed', []);
+      const tiles = [
+        ['wonder', 'spark', 'Wonder AI', 'Chat, voice, images, video'],
+        ['studio', 'image', 'Studio', 'Text/image to image & video'],
+        ['movie', 'film', 'Movie Hub', 'Script to storyboard to reel'],
+        ['university', 'cap', 'University', 'Courses, flashcards, faculty'],
+        ['explore', 'search', 'Explore', 'Search + Scripture Lab'],
+        ['agents', 'robot', 'Agents', 'Council, bots, builder'],
+        ['money', 'coin', 'Money', 'Finance & online income'],
+        ['connect', 'link', 'Connect', 'Backend & platforms']
+      ];
+      el.innerHTML = `
+        <div id="bannerbox"></div>
+        <div class="hero">
+          ${BW.img('hero-tech', 'barAngel', 'hero-img')}
+          <div class="hero-in">
+            <div class="kick">${esc(site.title)}</div>
+            <h1 class="gold">barAngel</h1>
+            <p class="sub">${esc(site.sub)}</p>
+            <p class="tag">${esc(site.tagline)}</p>
+            <div class="btns">
+              <button class="btn gold" data-go="wonder">${BW.icon('spark', 18)} Chat With Wonder AI</button>
+              <button class="btn" data-go="technology">Explore Technology</button>
+              <button class="btn" data-go="universe">Enter Universe</button>
+            </div>
+          </div>
+        </div>
+        <div class="motto">${esc(site.motto)}</div>
+        <h2>AI Tools</h2>
+        <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
+        <h2>Latest</h2>
+        <div id="home-feed"></div>
+        <div class="btns"><button class="btn" data-go="feed">Open full feed</button></div>
+        <h2>Vision</h2>
+        <div class="card vision">
+          <p><b>Vision.</b> ${esc(site.vision)}</p>
+          <p><b>Mission.</b> ${esc(site.mission)}</p>
+          <p><b>Foundation.</b> ${esc(site.foundation)}</p>
+          <p><b>Philosophy.</b> ${esc(site.philosophy)}</p>
+          <div class="chipbar" style="flex-wrap:wrap;overflow:visible">${(site.process || []).map((p, i) => `<span class="chip">${i + 1}. ${esc(p)}</span>`).join('')}</div>
+        </div>
+        <footer class="foot">© barAngel Technology · ${esc(site.tagline)}<a id="admindot2" href="admin.html" title="Admin"></a></footer>`;
+      const dot = $('#admindot2'); if (dot) { dot.id = 'admindot'; }
+      renderPosts($('#home-feed'), feed.slice(0, 3));
+      BW.paintIcons(el);
+      backendBanner();
+    }
+  };
+
+  function backendBanner() {
+    const box = $('#bannerbox'); if (!box) return;
+    if (!BW.backend()) {
+      box.innerHTML = `<div class="banner"><b>Connect the AI engine.</b> The app is ready, but the backend address is not set yet. Paste it below (it looks like <i>https://your-app.onrender.com</i>).
+        <div class="row" style="margin-top:8px"><input id="bb-url" placeholder="https://…" inputmode="url"><button class="btn gold sm" id="bb-save">Save</button></div></div>`;
+      $('#bb-save').onclick = () => {
+        const v = $('#bb-url').value.trim().replace(/\/+$/, '');
+        if (!/^https?:\/\//.test(v)) return BW.toast('Start with https://');
+        localStorage.setItem('bw_backend', v); BW.toast('Saved'); backendBanner(); BW.views.home.show();
+      };
+    } else box.innerHTML = '';
+  }
+
+  /* ---------- FEED ---------- */
+  function postHTML(p, i) {
+    const yt = p.yt || (p.type === 'video' && p.id);
+    const thumb = p.yt ? `https://img.youtube.com/vi/${esc(p.yt)}/hqdefault.jpg` : null;
+    const L = liked().includes(p.id);
+    const media = p.type === 'article' && !p.slot && !p.image ? '' :
+      `<div class="pm">${thumb ? `<img loading="lazy" src="${thumb}" alt="">` : (p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="">` : BW.img(p.slot || 'wonder-ai', p.title))}${p.yt ? `<button class="playbtn" data-yt="${esc(p.yt)}" data-t="${esc(p.title)}" aria-label="Play">${BW.icon('play', 26)}</button>` : ''}</div>`;
+    return `<article class="post" data-i="${i}">${media}<div class="pb">
+      <span class="badge">${esc(p.tag || p.type || 'post')}</span><h3>${esc(p.title)}</h3><p class="mut">${esc(p.text || '')}</p>
+      <div class="pa">
+        <button class="btn sm" data-a="like">${L ? '♥ Liked' : '♡ Like'}</button>
+        <button class="btn sm" data-a="share">Share</button>
+        <button class="btn sm pur" data-a="ask">Open in Wonder AI</button>
+        ${p.type === 'image' || p.prompt ? '<button class="btn sm" data-a="similar">Generate Similar</button>' : ''}
+        ${p.yt ? '<button class="btn sm" data-a="video">Generate Video</button>' : (p.prompt ? '<button class="btn sm" data-a="video">Generate Video</button>' : '')}
+      </div></div></article>`;
+  }
+  function renderPosts(box, posts) {
+    box.innerHTML = posts.map(postHTML).join('') || '<p class="mut">Nothing here yet.</p>';
+    box._posts = posts; wirePosts(box);
+  }
+  function wirePosts(box) {
+    box.onclick = e => {
+      const pb = e.target.closest('.playbtn'); if (pb) return BW.player.play(pb.dataset.yt, pb.dataset.t);
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const art = b.closest('.post'), p = box._posts[+art.dataset.i], a = b.dataset.a;
+      const prompt = p.prompt || p.title + '. ' + (p.text || '');
+      if (a === 'like') {
+        const l = liked(), k = l.indexOf(p.id);
+        if (k >= 0) l.splice(k, 1); else l.push(p.id);
+        localStorage.setItem('bw_liked', JSON.stringify(l)); b.textContent = k >= 0 ? '♡ Like' : '♥ Liked';
+      } else if (a === 'share') BW.share(p.title, p.text);
+      else if (a === 'ask') BW.ask(`Tell me more about: ${p.title}. ${p.text || ''}`);
+      else if (a === 'similar') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'image', prompt }), 60); }
+      else if (a === 'video') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'video', prompt }), 60); }
+    };
+  }
+  BW.views.feed = {
+    async show() {
+      const el = $('#v-feed');
+      if (el._built) return; el._built = 1;
+      const all = await BW.data('feed', []);
+      el.innerHTML = `<h2 class="gold" style="margin-top:0">Feed</h2><div id="feed-list"></div><div id="feed-end" class="mut" style="text-align:center;padding:20px"></div>`;
+      const list = $('#feed-list'); list._posts = all; wirePosts(list);
+      let n = 0; const step = 5;
+      const more = () => {
+        if (n >= all.length) { $('#feed-end').textContent = all.length ? 'You are all caught up.' : 'No posts yet - the owner adds them in Admin.'; return; }
+        list.insertAdjacentHTML('beforeend', all.slice(n, n + step).map((p, k) => postHTML(p, n + k)).join('')); n += step;
+      };
+      more();
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => { if (es[0].isIntersecting && n < all.length) more(); else if (n >= all.length) io.disconnect(); }, { rootMargin: '300px' });
+        io.observe($('#feed-end'));
+      } else while (n < all.length) more();
+    }
+  };
+
+  /* ---------- TECHNOLOGY (12 pillars) ---------- */
+  BW.views.technology = {
+    async show() {
+      const el = $('#v-technology'); if (el._built) return; el._built = 1;
+      const rows = await BW.data('technology', []);
+      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Twelve pillars. Tap a channel to open it.</p>` +
+        rows.map((r, i) => `<div class="chan" data-i="${i}">${BW.img(r.slot, r.title)}<div class="cb"><h3>${esc(r.title)}</h3><p class="mut">${esc(r.text)}</p>
+          <div class="more"><div class="chipbar" style="flex-wrap:wrap;overflow:visible">${(r.points || []).map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>
+          <div class="btns"><button class="btn sm pur" data-a="ask">Ask Wonder</button><button class="btn sm" data-a="img">Generate image</button><button class="btn sm" data-a="learn">Study this</button></div></div></div></div>`).join('');
+      el.onclick = e => {
+        const c = e.target.closest('.chan'); if (!c) return;
+        const r = rows[+c.dataset.i], a = e.target.closest('[data-a]');
+        if (!a) { c.classList.toggle('open'); return; }
+        if (a.dataset.a === 'ask') BW.ask(`Teach me about ${r.title}: ${r.text} Start with the big picture and the most exciting current developments.`, { mode: 'engineer' });
+        if (a.dataset.a === 'learn') BW.ask(`Start a study lesson on ${r.title}. Topics: ${(r.points || []).join(', ')}.`, { mode: 'study' });
+        if (a.dataset.a === 'img') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'image', prompt: `Futuristic ${r.title} concept, ${(r.points || []).slice(0, 3).join(', ')}, cinematic, ultra detailed, gold and black accents` }), 60); }
+      };
+    }
+  };
+
+  /* ---------- UNIVERSE ---------- */
+  BW.views.universe = {
+    async show() {
+      const el = $('#v-universe'); if (el._built) return; el._built = 1;
+      const rows = await BW.data('universe', []);
+      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Universe</h2><div class="grid">` + rows.map((r, i) => `
+        <div class="ucard" data-i="${i}">${BW.img(r.slot, r.title)}<div class="ui"><h3>${esc(r.title)}</h3><small class="mut">${esc(r.text)}</small>
+        <div class="btns" style="margin-top:8px"><button class="btn sm" data-a="img">Generate Image</button><button class="btn sm" data-a="vid">Generate Video</button><button class="btn sm pur" data-a="ask">Ask Wonder</button></div></div></div>`).join('') + '</div>';
+      el.onclick = e => {
+        const a = e.target.closest('[data-a]'), c = e.target.closest('.ucard'); if (!a || !c) return;
+        const r = rows[+c.dataset.i];
+        if (a.dataset.a === 'ask') BW.ask(`Tell me the story and design ideas behind "${r.title}": ${r.text}`, { mode: 'creative' });
+        else { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: a.dataset.a === 'img' ? 'image' : 'video', prompt: r.prompt || r.title }), 60); }
+      };
+    }
+  };
+
+  /* ---------- KINGDOM ---------- */
+  BW.views.kingdom = {
+    async show() {
+      const el = $('#v-kingdom'); if (el._built) return; el._built = 1;
+      const rows = await BW.data('kingdom', []);
+      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Kingdom</h2><p class="mut" style="margin-bottom:12px">The institutions and industries this vision builds toward.</p><div class="grid">` +
+        rows.map((r, i) => `<button class="tile" data-i="${i}">${BW.icon(r.icon || 'spark', 26)}<b>${esc(r.title)}</b><small class="mut">Ask Wonder to design it</small></button>`).join('') + '</div>';
+      el.onclick = e => { const t = e.target.closest('.tile'); if (t) BW.ask(`Help me think through building: "${rows[+t.dataset.i].title}". Give a vision, first three practical steps, and what to study.`, { mode: 'engineer' }); };
+    }
+  };
+
+  /* ---------- MORE menu ---------- */
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+  function moreSheet() {
+    const items = [
+      ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
+      ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
+    ];
+    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}</div>
+      <div class="btns"><a class="btn sm" href="admin.html">Admin</a>${installEvt ? '<button class="btn gold sm" id="m-inst">Install app</button>' : ''}</div>
+      <p class="mut" style="margin-top:10px;font-size:.8rem">On iPhone: Share → Add to Home Screen. On Android: menu → Install app.</p>`);
+    const b = $('#m-inst', o); if (b) b.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; o.close(); };
+  }
+
+  /* ---------- boot ---------- */
+  BW.boot = async function () {
+    BW.paintIcons();
+    try { BW.images = Object.assign({}, await BW.data('images', {})); } catch (e) { /* none */ }
+    BW.$$('#nav [data-v]').forEach(b => b.addEventListener('click', () => b.dataset.v === 'more' ? moreSheet() : BW.go(b.dataset.v)));
+    $('#topsearch').addEventListener('submit', e => {
+      e.preventDefault(); const q = $('#tsq').value.trim(); if (!q) return;
+      BW.go('explore'); setTimeout(() => BW.explore && BW.explore.search(q), 60);
+    });
+    // owner shortcut: tap the logo 5 times quickly to open Admin
+    let taps = 0, tt; $('#logo').addEventListener('click', () => { taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500); if (taps >= 5) location.href = 'admin.html'; });
+    // small admin dot in the top bar (as in the design brief)
+    const d = document.createElement('a'); d.href = 'admin.html'; d.title = 'Admin'; d.setAttribute('aria-label', 'Admin');
+    d.style.cssText = 'width:9px;height:9px;border-radius:50%;background:#c9a227;opacity:.55;flex:none'; $('#topbar').appendChild(d);
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('service-worker.js').catch(() => { });
+    BW.route();
+  };
+})();

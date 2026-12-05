@@ -1,0 +1,243 @@
+/* barAngel Wonder AI - core helpers (shared by every page) */
+(function () {
+  const BW = (window.BW = window.BW || {});
+
+  /* ---------- tiny helpers ---------- */
+  BW.$ = (s, r = document) => r.querySelector(s);
+  BW.$$ = (s, r = document) => [...r.querySelectorAll(s)];
+  BW.uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  BW.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  BW.time = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  BW.sleep = ms => new Promise(r => setTimeout(r, ms));
+  BW.toast = (m, ms = 2600) => {
+    let t = BW.$('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = m; t.classList.add('on'); clearTimeout(t._t);
+    t._t = setTimeout(() => t.classList.remove('on'), ms);
+  };
+
+  /* ---------- icons (24px stroke set) ---------- */
+  const IC = {
+    home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    spark: '<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    clip: '<path d="M21 11l-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/>',
+    play: '<path d="M7 4l13 8-13 8z"/>',
+    download: '<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+    x: '<path d="M5 5l14 14M19 5L5 19"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    heart: '<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',
+    share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+    cross: '<path d="M12 3v18M6 9h12"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.8-1 1.5-2.5 1.7-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.5 2.5-1.5"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-2.6-1.6-4.5-4-5.4"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    speaker: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M3 13v2M21 13v2"/>',
+    tower: '<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>',
+    leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15zM5 19l8-8"/>',
+  };
+  BW.icon = (n, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
+  BW.paintIcons = (root = document) => BW.$$('[data-i]', root).forEach(e => { e.innerHTML = BW.icon(e.dataset.i, +e.dataset.s || 22); });
+
+  /* ---------- backend + api ---------- */
+  BW.backend = () => (localStorage.getItem('bw_backend') || window.BW_BACKEND || '').replace(/\/+$/, '');
+  BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
+  BW.api = async (path, opt = {}) => {
+    const base = BW.backend();
+    if (!base) throw new Error('NO_BACKEND');
+    const headers = {}, tok = BW.adminToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    let body;
+    if (opt.form) body = opt.form;
+    else if (opt.body !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(opt.body); }
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), opt.timeout || 150000);
+    let res;
+    try {
+      res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
+    } catch (e) {
+      clearTimeout(t);
+      throw new Error(e.name === 'AbortError' ? 'The server took too long. Free hosts sleep when idle - wait 30 seconds and try again.'
+        : 'Cannot reach the backend. Check the address in More > Connect (a sleeping free host needs ~30s to wake).');
+    }
+    clearTimeout(t);
+    let j = null; try { j = await res.json(); } catch (e) { /* not json */ }
+    if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
+    return j;
+  };
+  BW.apiBlob = async url => {
+    const base = BW.backend();
+    const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
+    if (!r.ok) throw new Error('Could not download the generated file.');
+    return r.blob();
+  };
+  BW.explain = e => e.message === 'NO_BACKEND'
+    ? 'The AI engine is not connected yet. Open More > Connect and paste your backend address (see README step 3).'
+    : e.message;
+
+  /* ---------- data + images ---------- */
+  BW.cache = {};
+  BW.data = async (name, def) => {
+    if (BW.cache[name]) return BW.cache[name];
+    let v = def;
+    try { const r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
+    if (BW.backend()) { try { const r = await fetch(BW.backend() + '/api/data/' + name); if (r.ok) v = await r.json(); } catch (e) { /* none */ } }
+    return (BW.cache[name] = v);
+  };
+  BW.images = {};
+  BW.ph = (label = 'barAngel') => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0530"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><path d="M400 120l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="none" stroke="#FFD700" stroke-width="3" opacity=".7"/><text x="400" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#FFD700" opacity=".85">${String(label).replace(/[<&>]/g, '')}</text></svg>`);
+  BW.slot = s => BW.images[s] || `images/${s}.jpg`;
+  BW.img = (slot, label, cls = '') => `<img class="${cls}" loading="lazy" alt="${BW.esc(label || slot)}" src="${BW.esc(BW.slot(slot))}" onerror="this.onerror=null;this.src=BW.ph('${BW.esc(label || slot).replace(/'/g, '')}')">`;
+
+  /* ---------- IndexedDB (chats, media, gallery, cards, agents ...) ---------- */
+  const STORES = ['messages', 'media', 'gallery', 'flash', 'cards', 'agents', 'bots', 'projects'];
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('barangel-wonder', 2);
+    r.onupgradeneeded = () => { const d = r.result; STORES.forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' }); }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (s, mode, fn) => {
+    const d = await open();
+    return new Promise((res, rej) => {
+      const t = d.transaction(s, mode), rq = fn(t.objectStore(s));
+      t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  };
+  BW.db = {
+    put: (s, v) => tx(s, 'readwrite', st => st.put(v)),
+    get: (s, k) => tx(s, 'readonly', st => st.get(k)),
+    all: s => tx(s, 'readonly', st => st.getAll()),
+    del: (s, k) => tx(s, 'readwrite', st => st.delete(k)),
+  };
+
+  /* ---------- media helpers ---------- */
+  BW.saveMedia = async blob => { const id = BW.uid(); await BW.db.put('media', { id, blob, type: blob.type, ts: Date.now() }); return id; };
+  const urls = {};
+  BW.mediaUrl = async id => {
+    if (urls[id]) return urls[id];
+    const r = await BW.db.get('media', id).catch(() => null);
+    return r ? (urls[id] = URL.createObjectURL(r.blob)) : BW.ph('missing');
+  };
+  BW.mediaBlob = async id => { const r = await BW.db.get('media', id); return r && r.blob; };
+  BW.blobToDataURL = b => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); });
+  BW.b64ToBlob = (b64, mime) => { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: mime || 'image/jpeg' }); };
+  BW.shrink = async (blob, max = 1280, q = 0.85) => {
+    try {
+      const bm = await createImageBitmap(blob), s = Math.min(1, max / Math.max(bm.width, bm.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+    } catch (e) { return blob; }
+  };
+  BW.videoFrame = file => new Promise((res, rej) => {
+    const v = document.createElement('video'), u = URL.createObjectURL(file);
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u;
+    v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); };
+    v.onseeked = () => {
+      const c = document.createElement('canvas'), s = Math.min(1, 1024 / Math.max(v.videoWidth, v.videoHeight));
+      c.width = v.videoWidth * s; c.height = v.videoHeight * s; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .85));
+    };
+    v.onerror = () => rej(new Error('video')); setTimeout(() => rej(new Error('timeout')), 9000);
+  });
+  BW.download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); };
+  BW.ext = b => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm', 'audio/webm': 'webm', 'audio/mp4': 'm4a' }[b.type] || 'bin');
+  BW.parseJSON = txt => {
+    txt = String(txt).replace(/```json|```/g, '');
+    const a = txt.search(/[\[{]/), b = Math.max(txt.lastIndexOf('}'), txt.lastIndexOf(']'));
+    if (a < 0 || b < a) throw new Error('The AI did not return a usable list. Try again.');
+    return JSON.parse(txt.slice(a, b + 1));
+  };
+
+  /* ---------- sheets (bottom modals) ---------- */
+  BW.sheet = (html, opt = {}) => {
+    BW.$$('.overlay').forEach(o => o.close && o.close());
+    const o = document.createElement('div'); o.className = 'overlay';
+    o.innerHTML = `<div class="sheet${opt.full ? ' full' : ''}"><button class="sx" aria-label="Close">${BW.icon('x')}</button>${html}</div>`;
+    const close = () => { o.remove(); opt.onClose && opt.onClose(); };
+    o.close = close;
+    o.addEventListener('click', e => { if (e.target === o || e.target.closest('.sx')) close(); });
+    document.body.appendChild(o); BW.paintIcons(o); return o;
+  };
+
+  /* ---------- markdown-lite (safe: everything is escaped first) ---------- */
+  const codeBlock = ([l, c]) => `<div class="code"><div class="code-h"><span>${BW.esc(l || 'code')}</span><button data-copy>Copy</button></div><pre><code>${BW.esc(c)}</code></pre></div>`;
+  BW.md = src => {
+    const blocks = [], keep = [];
+    let s = String(src || '').replace(/```([\w+-]*)\n?([\s\S]*?)```/g, (m, l, c) => { blocks.push([l, c.replace(/\n$/, '')]); return '\u0001' + (blocks.length - 1) + '\u0001'; });
+    s = BW.esc(s);
+    s = s.replace(/((?:^\|.*\|[ \t]*(?:\n|$))+)/gm, m => {
+      const rows = m.trim().split('\n').map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+      if (rows.length < 2 || !/^[\s:|-]+$/.test(rows[1].join('|'))) return m;
+      return '<div class="tbl"><table><thead><tr>' + rows[0].map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+        rows.slice(2).map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>\n';
+    });
+    const hold = h => { keep.push(h); return '\u0002' + (keep.length - 1) + '\u0002'; };
+    s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => hold(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`));
+    s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (m, p, u) => {
+      const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+      return p + hold(`<a href="${u}" target="_blank" rel="noopener">${u.length > 48 ? u.slice(0, 46) + '…' : u}</a>` + (y ? ` <button class="yt-play" data-yt="${y[1]}">▶ Watch</button>` : ''));
+    });
+    s = s.replace(/^#{1,2} (.+)$/gm, '<h3>$1</h3>').replace(/^#{3,6} (.+)$/gm, '<h4>$1</h4>').replace(/^-{3,}$/gm, '<hr>');
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    s = s.replace(/(?:^|\n)((?:[ \t]*[-*•] .+(?:\n|$))+)/g, (m, b) => '\n<ul>' + b.trim().split('\n').map(l => '<li>' + l.replace(/^[ \t]*[-*•] /, '') + '</li>').join('') + '</ul>\n');
+    s = s.replace(/(?:^|\n)((?:[ \t]*\d+[.)] .+(?:\n|$))+)/g, (m, b) => '\n<ol>' + b.trim().split('\n').map(l => '<li>' + l.replace(/^[ \t]*\d+[.)] /, '') + '</li>').join('') + '</ol>\n');
+    s = s.split(/\n{2,}/).map(p => { p = p.trim(); return !p ? '' : /^(<(h3|h4|ul|ol|div|hr)|\u0001)/.test(p) ? p : '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
+    return s.replace(/\u0002(\d+)\u0002/g, (m, i) => keep[i]).replace(/\u0001(\d+)\u0001/g, (m, i) => codeBlock(blocks[i]));
+  };
+
+  /* ---------- router ---------- */
+  BW.views = {};
+  const MORE = ['movie', 'agents', 'universe', 'technology', 'kingdom', 'feed', 'money', 'connect'];
+  function route() {
+    const h = location.hash.replace(/^#\/?/, '');
+    let [name, sub] = h.split('/');
+    name = name || 'home';
+    if (name === 'admin') { location.replace('admin.html'); return; }
+    if (!BW.$('#v-' + name)) name = 'home';
+    BW.$$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+    const v = BW.views[name];
+    if (v && !v._i) { v._i = 1; v.init && v.init(); }
+    v && v.show && v.show(sub);
+    const navKey = MORE.includes(name) ? 'more' : name;
+    BW.$$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === navKey));
+    BW.cur = name;
+    if (name !== 'wonder') window.scrollTo(0, 0);
+  }
+  BW.go = (name, sub) => {
+    const h = '#' + name + (sub ? '/' + sub : '');
+    if (location.hash !== h) history.pushState(null, '', h);
+    route();
+  };
+  BW.route = route;
+  window.addEventListener('hashchange', route);
+
+  /* ---------- global click helpers ---------- */
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      const code = c.closest('.code'); const t = code ? code.querySelector('pre').innerText : '';
+      navigator.clipboard && navigator.clipboard.writeText(t).then(() => BW.toast('Copied'));
+    }
+    const y = e.target.closest('.yt-play');
+    if (y && BW.player) BW.player.play(y.dataset.yt);
+    const g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); const [n, s] = g.dataset.go.split('/'); BW.go(n, s); BW.$$('.overlay').forEach(o => o.close && o.close()); }
+  });
+})();

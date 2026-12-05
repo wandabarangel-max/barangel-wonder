@@ -1,0 +1,170 @@
+"""Video router: text->video and image->video as background jobs (they take 1-5 minutes)."""
+import time
+import uuid
+import threading
+
+import apis
+from apis import (http, check, bearer, resolve_base, key_of, note, active, first_url, split_data_uri,
+                  tmp_put, ProviderError, Unsupported, I2V_ADAPTERS, FALLBACK_DELAY)
+
+JOBS = {}
+MAX_WAIT = 480
+
+
+def _poll(step, timeout=MAX_WAIT, every=4):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        done, val = step()
+        if done:
+            return val
+        time.sleep(every)
+    raise ProviderError("video timed out")
+
+
+# ------------------------------------------------------------- adapters ----
+def zai_video(rec, prompt, image_url, job):
+    base = resolve_base(rec)
+    body = {"model": rec["model"], "prompt": prompt}
+    if image_url:
+        body["image_url"] = image_url
+    body.update(rec.get("extra") or {})
+    j = check(http("POST", base + "/videos/generations", headers=bearer(rec), json=body)).json()
+    tid = j.get("id") or j.get("request_id")
+    if not tid:
+        raise ProviderError("no task id: " + str(j)[:200])
+
+    def step():
+        r = check(http("GET", f"{base}/async-result/{tid}", headers=bearer(rec))).json()
+        st = str(r.get("task_status", "")).upper()
+        if st == "SUCCESS":
+            vr = r.get("video_result") or []
+            url = (vr[0].get("url") if vr else None) or first_url(r, (".mp4",))
+            if not url:
+                raise ProviderError("finished without a video url")
+            return True, url
+        if st == "FAIL":
+            raise ProviderError("task failed: " + str(r)[:200])
+        return False, None
+
+    return _poll(step)
+
+
+def agnes_video(rec, prompt, image_url, job):
+    if image_url:
+        raise Unsupported("Agnes image->video fields are not documented")
+    extra = dict(rec.get("extra") or {})
+    poll_url = extra.pop("poll_url", None) or resolve_base(rec).rsplit("/v1", 1)[0] + "/agnesapi"
+    body = {"model": rec["model"], "prompt": prompt}
+    body.update(extra.pop("body", {}) or {})
+    j = check(http("POST", resolve_base(rec) + "/videos", headers=bearer(rec), json=body)).json()
+    vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")
+    if not vid:
+        raise ProviderError("no video_id: " + str(j)[:200])
+
+    def step():
+        r = check(http("GET", poll_url, headers=bearer(rec), params={"video_id": vid})).json()
+        url = first_url(r, (".mp4", ".webm", ".mov"))
+        if url:
+            return True, url
+        st = ""
+        if isinstance(r, dict):
+            v = r.get("video")
+            st = str(r.get("status") or r.get("state") or (v.get("status") if isinstance(v, dict) else "") or "").lower()
+        if st in ("failed", "error", "cancelled", "canceled"):
+            raise ProviderError("task failed: " + str(r)[:200])
+        return False, None
+
+    return _poll(step)
+
+
+def fal_video(rec, prompt, image, job):
+    extra = rec.get("extra") or {}
+    model = extra.get("i2v_model") if image else rec["model"]
+    if not model:
+        raise Unsupported("no image->video model set")
+    h = {"Authorization": "Key " + key_of(rec)}
+    body = {"prompt": prompt}
+    if image:
+        body["image_url"] = image
+    j = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body)).json()
+    status_url, resp_url = j.get("status_url"), j.get("response_url")
+    if not status_url or not resp_url:
+        raise ProviderError("fal queue gave no status url: " + str(j)[:200])
+
+    def step():
+        s = check(http("GET", status_url, headers=h)).json()
+        if s.get("status") == "COMPLETED":
+            res = check(http("GET", resp_url, headers=h)).json()
+            url = (res.get("video") or {}).get("url") or first_url(res, (".mp4",))
+            if not url:
+                raise ProviderError("fal finished without a video: " + str(res)[:200])
+            return True, url
+        return False, None
+
+    return _poll(step)
+
+
+def replicate_video(rec, prompt, image, job):
+    extra = rec.get("extra") or {}
+    model = extra.get("i2v_model") if image else rec["model"]
+    if not model:
+        raise Unsupported("no image->video model set")
+    inp = {"prompt": prompt}
+    if image:
+        inp["image"] = image
+    j = check(http("POST", f"{resolve_base(rec)}/models/{model}/predictions", headers=bearer(rec),
+                   json={"input": inp})).json()
+    return apis.replicate_wait(j, rec, timeout=MAX_WAIT)
+
+
+ADAPTERS = {"zai_video": zai_video, "agnes_video": agnes_video,
+            "fal_video": fal_video, "replicate_video": replicate_video}
+
+
+# ------------------------------------------------------------------ jobs ----
+def _run(jid, prompt, image, public_base):
+    job = JOBS[jid]
+    job["status"] = "running"
+    cands = [r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS]
+    if not cands:
+        job.update(status="failed", error="No video provider is ready"
+                   + (" for image->video (needs Z.AI, fal.ai or Replicate)" if image else "")
+                   + ". Add a key in Admin -> API Manager.")
+        return
+    errors = []
+    for rec in cands:
+        job["provider"] = rec["name"]
+        try:
+            img = image
+            if image and rec["adapter"] == "zai_video":  # Z.AI wants a public URL, not base64
+                mime, data = split_data_uri(image)
+                img = f"{public_base}/media/tmp/{tmp_put(data, mime)}"
+            url = ADAPTERS[rec["adapter"]](rec, prompt, img, job)
+            note(rec, True)
+            job.update(status="done", url=url, provider=rec["name"], model=rec["model"])
+            return
+        except Exception as e:
+            note(rec, False, e)
+            errors.append(f"{rec['name']}: {str(e)[:140]}")
+            job["tried"].append(rec["name"])
+            time.sleep(FALLBACK_DELAY)
+    job.update(status="failed", error="; ".join(errors)[:700])
+
+
+def start(prompt, image, public_base):
+    now = time.time()
+    for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
+        JOBS.pop(k, None)
+    jid = uuid.uuid4().hex[:12]
+    JOBS[jid] = {"id": jid, "status": "queued", "created": now, "provider": "", "tried": [],
+                 "url": None, "error": None}
+    threading.Thread(target=_run, args=(jid, prompt, image, public_base), daemon=True).start()
+    return jid
+
+
+def status(jid):
+    j = JOBS.get(jid)
+    if not j:
+        return None
+    return {k: j[k] for k in ("id", "status", "provider", "tried", "url", "error")} | {
+        "elapsed": int(time.time() - j["created"])}

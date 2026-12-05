@@ -1,0 +1,219 @@
+/* barAngel Admin - owner-only: login, images, feed, pages (JSON), API Manager, settings */
+(function () {
+  const BW = window.BW, $ = BW.$, esc = BW.esc;
+  const root = () => $('#a-root');
+  const SLOTS = ['hero-tech', 'barangel-lab', 'wonder-ai', 'tech-ai', 'tech-automotive', 'tech-mechanical', 'tech-energy', 'tech-robotics', 'tech-electrical', 'tech-agri', 'tech-water', 'tech-materials', 'tech-construction', 'tech-consumer', 'afro-supercar', 'afro-spaceship', 'golden-city', 'vertical-farm', 'energy-city', 'shamayim'];
+  const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images'];
+  const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['agnes_video', 'zai_video', 'fal_video', 'replicate_video'], stt: ['groq_stt', 'cf_stt'] };
+  let cur = null;
+
+  const toast = m => BW.toast(m);
+  const err = e => toast(BW.explain(e));
+
+  /* ---------- login ---------- */
+  function login(msg) {
+    root().innerHTML = `<div class="card login"><div style="text-align:center;margin-bottom:12px"><span class="gold" style="font-family:Cinzel,serif;font-size:1.4rem">barAngel Admin</span></div>
+      ${msg ? `<p class="bad" style="margin-bottom:8px">${esc(msg)}</p>` : ''}
+      <label class="f">Username</label><input id="l-u" autocomplete="username" value="barAngel">
+      <label class="f">Password</label><input id="l-p" type="password" autocomplete="current-password">
+      <div class="btns"><button class="btn gold" id="l-go" style="width:100%">Log in</button></div></div>`;
+    const go = async () => {
+      const btn = $('#l-go'); btn.disabled = true;
+      try {
+        const j = await BW.api('/api/admin/login', { body: { username: $('#l-u').value, password: $('#l-p').value } });
+        sessionStorage.setItem('bw_admin', j.token); cur = null; home();
+      } catch (e) { btn.disabled = false; login(BW.explain(e)); }
+    };
+    $('#l-go').onclick = go;
+    $('#l-p').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    if (!BW.backend()) root().insertAdjacentHTML('afterbegin', `<div class="banner"><b>Backend not set.</b> Set your backend address in the main app under More → Connect first.</div>`);
+  }
+
+  async function home() {
+    const r = root();
+    $('#a-out').classList.remove('hide');
+    try { await BW.api('/api/admin/me'); } catch (e) { sessionStorage.removeItem('bw_admin'); return login('Please log in again.'); }
+    r.innerHTML = `<h2 class="gold" style="margin:8px 0">Admin</h2>
+      <div class="tabs" id="a-tabs"><button data-t="images">Images</button><button data-t="feed">Feed</button><button data-t="pages">Pages</button><button data-t="apis">API Manager</button><button data-t="settings">Settings</button></div><div id="a-body"></div>`;
+    $('#a-tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); };
+    tab(cur || 'images');
+  }
+  function tab(t) {
+    cur = t;
+    $$tabs(t);
+    const body = $('#a-body');
+    ({ images, feed, pages, apis, settings })[t](body);
+  }
+  function $$tabs(t) { BW.$$('#a-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
+
+  /* ---------- images ---------- */
+  async function images(body) {
+    const map = await BW.data('images', {}).catch(() => ({}));
+    body.innerHTML = `<div class="banner">Upload a photo and assign it to a slot. Uploaded images appear in the app and are saved to your GitHub repo when the owner token is set.</div>
+      ${SLOTS.map(s => `<div class="slot"><img src="${esc(map[s] || 'images/' + s + '.jpg')}" alt="" onerror="this.src=BW.ph('${s}')"><div style="flex:1;min-width:0"><b>${s}</b><small class="mut" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(map[s] || 'images/' + s + '.jpg')}</small></div>
+        <label class="btn sm">Upload<input type="file" accept="image/*" data-slot="${s}" hidden></label></div>`).join('')}
+      <h2>Other image</h2><div class="card"><label class="f">Slot name (optional)</label><input id="ix-slot" placeholder="e.g. hero-tech"><label class="f">File</label><input type="file" id="ix-file" accept="image/*"><div class="btns"><button class="btn gold" id="ix-go">Upload</button></div></div>`;
+    body.onchange = e => { const f = e.target.files[0], s = e.target.dataset.slot; if (f && s) upload(f, s); };
+    $('#ix-go', body).onclick = () => { const f = $('#ix-file', body).files[0]; if (!f) return toast('Choose a file'); upload(f, $('#ix-slot', body).value.trim()); };
+  }
+  async function upload(file, slot) {
+    toast('Uploading…');
+    try {
+      const b = await BW.shrink(file, 1600, .86);
+      const fd = new FormData(); fd.append('file', b, (slot || 'upload') + '.jpg'); fd.append('slot', slot || '');
+      const j = await BW.api('/api/admin/upload', { form: fd, timeout: 120000 });
+      toast(j.note || 'Uploaded'); BW.cache = {}; images($('#a-body'));
+    } catch (e) { err(e); }
+  }
+
+  /* ---------- feed ---------- */
+  async function feed(body) {
+    const list = await BW.data('feed', []);
+    body.innerHTML = `<div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="f-add">+ New post</button><button class="btn sm" id="f-save">Save feed</button></div>
+      <div id="f-list">${list.map((p, i) => `<div class="card" style="margin-bottom:8px"><span class="badge">${esc(p.type)}</span><b style="display:block">${esc(p.title)}</b><small class="mut">${esc((p.text || '').slice(0, 120))}</small><div class="btns"><button class="btn sm" data-e="${i}">Edit</button><button class="btn sm" data-up="${i}">↑</button><button class="btn sm" data-d="${i}">Delete</button></div></div>`).join('') || '<p class="mut">No posts yet.</p>'}</div><div id="f-form"></div>`;
+    let items = list.slice();
+    const draw = () => { body.querySelector('#f-list').innerHTML = items.map((p, i) => `<div class="card" style="margin-bottom:8px"><span class="badge">${esc(p.type)}</span><b style="display:block">${esc(p.title)}</b><small class="mut">${esc((p.text || '').slice(0, 120))}</small><div class="btns"><button class="btn sm" data-e="${i}">Edit</button><button class="btn sm" data-up="${i}">↑</button><button class="btn sm" data-d="${i}">Delete</button></div></div>`).join('') || '<p class="mut">No posts yet.</p>'; };
+    const form = (p, i) => {
+      const f = $('#f-form', body);
+      f.innerHTML = `<div class="card"><h3 class="gold" style="font-size:1rem">${i === undefined ? 'New post' : 'Edit post'}</h3>
+        <label class="f">Type</label><select id="fp-t"><option value="article">Article</option><option value="image">Image</option><option value="video">Video (YouTube)</option></select>
+        <label class="f">Tag</label><input id="fp-g" value="${esc(p.tag || '')}">
+        <label class="f">Title</label><input id="fp-n" value="${esc(p.title || '')}">
+        <label class="f">Text</label><textarea id="fp-x" rows="3">${esc(p.text || '')}</textarea>
+        <label class="f">Image slot or URL</label><input id="fp-s" value="${esc(p.slot || p.image || '')}">
+        <label class="f">YouTube video ID (for videos)</label><input id="fp-y" value="${esc(p.yt || '')}" placeholder="11-character ID">
+        <label class="f">Prompt for Generate Similar</label><input id="fp-p" value="${esc(p.prompt || '')}">
+        <div class="btns"><button class="btn gold" id="fp-ok">${i === undefined ? 'Add post' : 'Update post'}</button><button class="btn" id="fp-c">Cancel</button></div></div>`;
+      $('#fp-t', f).value = p.type || 'article';
+      $('#fp-c', f).onclick = () => f.innerHTML = '';
+      $('#fp-ok', f).onclick = () => {
+        const n = $('#fp-n', f).value.trim(); if (!n) return toast('Title is needed');
+        const o = { id: p.id || BW.uid(), type: $('#fp-t', f).value, tag: $('#fp-g', f).value.trim(), title: n, text: $('#fp-x', f).value.trim() };
+        const s = $('#fp-s', f).value.trim(); if (/^https?:|^images\//.test(s)) o.image = s; else if (s) o.slot = s;
+        const y = $('#fp-y', f).value.trim(); if (y) { o.yt = y; o.type = 'video'; }
+        const pr = $('#fp-p', f).value.trim(); if (pr) o.prompt = pr;
+        if (i === undefined) items.unshift(o); else items[i] = o;
+        f.innerHTML = ''; draw(); toast('Added - press Save feed to publish');
+      };
+    };
+    body.onclick = async e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.id === 'f-add') return form({}, undefined);
+      if (t.id === 'f-save') {
+        try { const j = await BW.api('/api/admin/data/feed', { method: 'PUT', body: items }); BW.cache.feed = items; toast(j.note || 'Saved'); } catch (e) { err(e); }
+        return;
+      }
+      if (t.dataset.e !== undefined) return form(items[+t.dataset.e], +t.dataset.e);
+      if (t.dataset.up !== undefined) { const i = +t.dataset.up; if (i > 0) [items[i - 1], items[i]] = [items[i], items[i - 1]]; draw(); }
+      if (t.dataset.d !== undefined) { if (confirm('Delete this post?')) { items.splice(+t.dataset.d, 1); draw(); } }
+    };
+  }
+
+  /* ---------- pages (JSON) ---------- */
+  async function pages(body) {
+    body.innerHTML = `<div class="banner">Edit site content as JSON. Save publishes it to the live site. Keep the same shape as the existing text.</div>
+      <div class="chipbar">${PAGES.map(p => `<button class="chip" data-p="${p}">${p}</button>`).join('')}</div>
+      <textarea id="pg-x" rows="18" style="font-family:monospace;font-size:.8rem"></textarea>
+      <div class="btns"><button class="btn gold" id="pg-save">Save ${''}</button><button class="btn" id="pg-fmt">Check JSON</button></div>`;
+    let name = 'site';
+    const load = async n => {
+      name = n; body.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === n));
+      const d = await BW.data(n, n === 'site' ? {} : []).catch(() => ({}));
+      $('#pg-x', body).value = JSON.stringify(d, null, 2);
+      $('#pg-save', body).textContent = 'Save ' + n;
+    };
+    body.onclick = e => { const c = e.target.closest('[data-p]'); if (c) load(c.dataset.p); };
+    $('#pg-fmt', body).onclick = () => { try { JSON.parse($('#pg-x', body).value); toast('Valid JSON'); } catch (e) { toast('Not valid JSON: ' + e.message); } };
+    $('#pg-save', body).onclick = async () => {
+      let v; try { v = JSON.parse($('#pg-x', body).value); } catch (e) { return toast('Fix the JSON first'); }
+      try { const j = await BW.api('/api/admin/data/' + name, { method: 'PUT', body: v }); BW.cache[name] = v; toast(j.note || 'Saved'); } catch (e) { err(e); }
+    };
+    load('site');
+  }
+
+  /* ---------- API manager ---------- */
+  async function apis(body) {
+    let data;
+    try { data = await BW.api('/api/admin/apis'); } catch (e) { body.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; return; }
+    const list = data.apis || [];
+    body.innerHTML = `<div class="banner">Only free or open-source APIs. Each type tries its providers top to bottom, skipping any that are off or have no key. Keys are stored on the server only and are never shown in full.</div>
+      <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-reset">Reset to defaults</button></div>
+      <div id="ap-list">${['chat', 'image', 'video', 'stt'].map(t => {
+      const arr = list.filter(a => a.type === t);
+      return `<h2>${t.toUpperCase()} <small class="mut">fallback order</small></h2>` + (arr.map((a, i) => `<div class="apirow">
+          <div class="row" style="justify-content:space-between"><b>${esc(a.name)}</b><span class="${a.ready ? 'ok' : 'mut'}" style="font-size:.8rem">${a.ready ? 'ready' : esc(a.why_not || 'off')}</span></div>
+          <small class="mut">${esc(a.model || '')} · ${esc(a.adapter)} · key ${a.has_key ? esc(a.key_hint || 'keyless') : 'missing'}</small>
+          ${a.usage && a.usage.last_error ? `<small class="bad" style="display:block">Last error: ${esc(a.usage.last_error).slice(0, 140)}</small>` : ''}
+          <small class="mut">ok ${a.usage ? a.usage.ok : 0} · failed ${a.usage ? a.usage.fail : 0}</small>
+          <div class="btns"><button class="btn sm" data-test="${a.id}">Test</button><button class="btn sm" data-tog="${a.id}"><span class="sw ${a.enabled ? 'on' : ''}" style="display:inline-block;vertical-align:middle"></span> ${a.enabled ? 'On' : 'Off'}</button>
+          <button class="btn sm" data-mv="${a.id}" data-dir="-1">↑</button><button class="btn sm" data-mv="${a.id}" data-dir="1">↓</button><button class="btn sm" data-edit="${a.id}">Edit</button><button class="btn sm" data-del="${a.id}">Delete</button></div>
+          <div class="mut" data-res="${a.id}" style="font-size:.8rem;margin-top:4px"></div></div>`).join('') || '<p class="mut">None.</p>');
+    }).join('')}</div><div id="ap-form"></div>`;
+
+    const form = a => {
+      const f = $('#ap-form', body); a = a || {};
+      f.innerHTML = `<div class="card"><h3 class="gold" style="font-size:1rem">${a.id ? 'Edit ' + esc(a.name) : 'Add an API'}</h3>
+        <label class="f">Name</label><input id="ax-n" value="${esc(a.name || '')}">
+        <label class="f">Type</label><select id="ax-t"><option value="chat">chat</option><option value="image">image</option><option value="video">video</option><option value="stt">stt (speech to text)</option></select>
+        <label class="f">Adapter</label><select id="ax-a"></select>
+        <label class="f">Base URL (https)</label><input id="ax-b" value="${esc(a.base_url || '')}" placeholder="https://api.example.com/v1">
+        <label class="f">Model</label><input id="ax-m" value="${esc(a.model || '')}">
+        <label class="f">Vision model (chat, optional)</label><input id="ax-v" value="${esc(a.vision_model || '')}">
+        <label class="f">Key environment name</label><input id="ax-k" value="${esc(a.key_env || '')}" placeholder="MY_PROVIDER_KEY">
+        <label class="f">API key ${a.has_key ? '(leave blank to keep the saved key)' : ''}</label><input id="ax-key" type="password" autocomplete="off" placeholder="${a.has_key ? '••••' + esc(a.key_hint || '') : 'paste key'}">
+        <label class="f">Note</label><input id="ax-no" value="${esc(a.note || '')}">
+        <div class="btns"><button class="btn gold" id="ax-ok">Save API</button><button class="btn" id="ax-c">Cancel</button></div></div>`;
+      const fillAdapters = t => { $('#ax-a', f).innerHTML = (ADAPTERS[t] || []).map(x => `<option ${x === a.adapter ? 'selected' : ''}>${x}</option>`).join(''); };
+      $('#ax-t', f).value = a.type || 'chat'; fillAdapters($('#ax-t', f).value);
+      $('#ax-t', f).onchange = e => fillAdapters(e.target.value);
+      $('#ax-c', f).onclick = () => f.innerHTML = '';
+      $('#ax-ok', f).onclick = async () => {
+        const payload = { id: a.id, name: $('#ax-n', f).value.trim(), type: $('#ax-t', f).value, adapter: $('#ax-a', f).value, base_url: $('#ax-b', f).value.trim(), model: $('#ax-m', f).value.trim(), vision_model: $('#ax-v', f).value.trim(), key_env: $('#ax-k', f).value.trim(), note: $('#ax-no', f).value.trim(), enabled: a.enabled !== false, api_key: $('#ax-key', f).value.trim() };
+        try { await BW.api('/api/admin/apis', { body: payload }); toast('Saved'); apis(body); } catch (e) { err(e); }
+      };
+    };
+    $('#ap-new', body).onclick = () => form({});
+    $('#ap-reset', body).onclick = async () => { if (!confirm('Reset all APIs to the built-in defaults? Saved keys stay on the server.')) return; try { await BW.api('/api/admin/apis/reset', { method: 'POST' }); apis(body); } catch (e) { err(e); } };
+    body.onclick = async e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const id = t.dataset.test || t.dataset.tog || t.dataset.mv || t.dataset.del || t.dataset.edit;
+      try {
+        if (t.dataset.test) { const r = $(`[data-res="${id}"]`, body); r.textContent = 'Testing…'; const j = await BW.api(`/api/admin/apis/${id}/test`, { method: 'POST', timeout: 60000 }); r.innerHTML = j.ok ? `<span class="ok">Works</span> · ${esc(j.message || '')}${j.ms ? ' · ' + j.ms + ' ms' : ''}` : `<span class="bad">${esc(j.error || 'Failed')}</span>`; }
+        else if (t.dataset.tog) { await BW.api(`/api/admin/apis/${id}/toggle`, { method: 'POST' }); apis(body); }
+        else if (t.dataset.mv) { await BW.api(`/api/admin/apis/${id}/move`, { body: { dir: +t.dataset.dir } }); apis(body); }
+        else if (t.dataset.del) { if (confirm('Delete this API?')) { await BW.api(`/api/admin/apis/${id}`, { method: 'DELETE' }); apis(body); } }
+        else if (t.dataset.edit) form(list.find(x => x.id === id));
+      } catch (er) { err(er); }
+    };
+  }
+
+  /* ---------- settings ---------- */
+  async function settings(body) {
+    let st = {};
+    try { st = await BW.api('/api/admin/status', { timeout: 60000 }); } catch (e) { /* show below */ }
+    body.innerHTML = `<div class="card"><h3 class="gold" style="font-size:1rem">GitHub publishing</h3>
+        <div class="kv"><span>Connected</span><b class="${st.github ? 'ok' : 'bad'}">${st.github ? 'yes' : 'no'}</b><span>YouTube key</span><b class="${st.youtube ? 'ok' : 'mut'}">${st.youtube ? 'set' : 'not set'}</b></div>
+        <p class="mut" style="font-size:.82rem;margin-top:8px">${st.github ? '' : 'Set GITHUB_TOKEN and GITHUB_REPO on your host to publish admin changes to the live site.'}</p></div>
+      <div class="card"><h3 class="gold" style="font-size:1rem">Change password</h3>
+        <label class="f">Current password</label><input id="pw-o" type="password" autocomplete="current-password">
+        <label class="f">New password (8+ characters)</label><input id="pw-n" type="password" autocomplete="new-password">
+        <div class="btns"><button class="btn gold" id="pw-go">Change password</button></div>
+        <p class="mut" style="font-size:.8rem;margin-top:8px">Changing it here takes effect now. To keep it after a server restart, also update ADMIN_PASSWORD_HASH in your host's environment settings.</p></div>
+      <div class="btns"><button class="btn" id="a-out2">Log out</button></div>`;
+    $('#pw-go', body).onclick = async () => {
+      const o = $('#pw-o', body).value, n = $('#pw-n', body).value;
+      try { const j = await BW.api('/api/admin/password', { body: { old: o, new: n } }); toast('Password changed'); if (j.hash) console.info('New ADMIN_PASSWORD_HASH:', j.hash); } catch (e) { err(e); }
+    };
+    $('#a-out2', body).onclick = logout;
+  }
+
+  function logout() { sessionStorage.removeItem('bw_admin'); cur = null; $('#a-out').classList.add('hide'); login('You are logged out.'); }
+
+  BW.boot = function () { };
+  document.addEventListener('DOMContentLoaded', () => {
+    BW.paintIcons();
+    $('#a-out').onclick = logout;
+    if (BW.adminToken()) home(); else login();
+  });
+  if (document.readyState !== 'loading') { if (BW.adminToken()) home(); else login(); }
+})();

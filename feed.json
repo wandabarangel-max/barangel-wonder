@@ -1,0 +1,6 @@
+[
+  {"id":"f1","type":"article","tag":"Welcome","title":"Welcome to barAngel Wonder AI","text":"Chat with Wonder AI, study in the virtual university, create images and films, and search the world's knowledge - all in one app. Exploring Possibilities. Engineering the Future.","slot":"wonder-ai"},
+  {"id":"f2","type":"image","tag":"Universe","title":"Afro Supercar - Black Gold","text":"A supercar shaped by African art. Tap Generate Similar to imagine your own version.","slot":"afro-supercar","prompt":"A black and gold Afro-futuristic supercar inspired by African art, cinematic, ultra detailed"},
+  {"id":"f3","type":"image","tag":"Lab","title":"Where ideas become machines","text":"The barAngel lab: imagine, research, design, prototype, test, improve.","slot":"barangel-lab","prompt":"An engineer in a futuristic workshop with a friendly robot, golden light, cinematic"},
+  {"id":"f4","type":"article","tag":"Method","title":"The barAngel development philosophy","text":"Imagine, Research, Discover, Conceptualise, Design, Calculate, Simulate, Experiment, Prototype, Manufacture, Test, Improve, Commercialise. Every invention walks this road."}
+]

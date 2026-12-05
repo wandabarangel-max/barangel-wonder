@@ -1,0 +1,117 @@
+"""Image router: text->image and image->image with fallback."""
+import time
+import base64
+from urllib.parse import quote
+
+import apis
+from apis import (http, check, bearer, resolve_base, key_of, note, active, first_url, first_b64,
+                  strip_prefix, ProviderError, Unsupported, AllFailed, I2I_ADAPTERS, FALLBACK_DELAY)
+
+SIZES = {"1:1": (1024, 1024), "16:9": (1344, 768), "9:16": (768, 1344), "4:3": (1152, 864), "3:4": (864, 1152)}
+FAL_SIZES = {"1:1": "square_hd", "16:9": "landscape_16_9", "9:16": "portrait_16_9",
+             "4:3": "landscape_4_3", "3:4": "portrait_4_3"}
+
+
+def _wh(aspect):
+    return SIZES.get(aspect, SIZES["1:1"])
+
+
+def _download(url):
+    r = check(http("GET", url, timeout=60))
+    if len(r.content) > 20 * 1024 * 1024:
+        raise ProviderError("image too large")
+    mime = (r.headers.get("Content-Type") or "image/jpeg").split(";")[0]
+    return {"b64": base64.b64encode(r.content).decode(), "mime": mime}
+
+
+def _from_json(j):
+    b = first_b64(j)
+    if b:
+        return {"b64": b, "mime": "image/png"}
+    u = first_url(j, (".png", ".jpg", ".jpeg", ".webp"))
+    if u:
+        return _download(u)
+    raise ProviderError("no image in response: " + str(j)[:200])
+
+
+# ------------------------------------------------------------- adapters ----
+def cf_image(rec, prompt, aspect, image=None):
+    base = resolve_base(rec)
+    if image:
+        model = (rec.get("extra") or {}).get("i2i_model") or "@cf/runwayml/stable-diffusion-v1-5-img2img"
+        r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec), timeout=120,
+                       json={"prompt": prompt, "image_b64": strip_prefix(image), "strength": 0.7, "num_steps": 20}))
+        return {"b64": base64.b64encode(r.content).decode(), "mime": r.headers.get("Content-Type", "image/png")}
+    r = check(http("POST", f"{base}/ai/run/{rec['model']}", headers=bearer(rec), timeout=90,
+                   json={"prompt": prompt, "steps": 6}))
+    j = r.json()
+    b = (j.get("result") or {}).get("image")
+    if not b:
+        raise ProviderError("Cloudflare returned no image: " + str(j)[:200])
+    return {"b64": b, "mime": "image/jpeg"}
+
+
+def openai_image(rec, prompt, aspect, image=None):
+    if image:
+        raise Unsupported("image->image not supported here")
+    w, h = _wh(aspect)
+    body = {"model": rec["model"], "prompt": prompt, "size": f"{w}x{h}", "n": 1}
+    body.update(rec.get("extra") or {})
+    r = check(http("POST", resolve_base(rec) + "/images/generations", headers=bearer(rec), json=body, timeout=120))
+    return _from_json(r.json())
+
+
+def fal_image(rec, prompt, aspect, image=None):
+    h = {"Authorization": "Key " + key_of(rec)}
+    if image:
+        model = (rec.get("extra") or {}).get("i2i_model") or "fal-ai/flux/dev/image-to-image"
+        body = {"prompt": prompt, "image_url": image, "strength": 0.85, "num_images": 1}
+    else:
+        model = rec["model"]
+        body = {"prompt": prompt, "image_size": FAL_SIZES.get(aspect, "square_hd"), "num_images": 1}
+    r = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body, timeout=120))
+    j = r.json()
+    imgs = j.get("images") or []
+    if not imgs:
+        raise ProviderError("fal returned no image: " + str(j)[:200])
+    return _download(imgs[0]["url"])
+
+
+def replicate_image(rec, prompt, aspect, image=None):
+    if image:
+        raise Unsupported("image->image not supported here")
+    h = bearer(rec)
+    h["Prefer"] = "wait=60"
+    r = check(http("POST", f"{resolve_base(rec)}/models/{rec['model']}/predictions", headers=h, timeout=90,
+                   json={"input": {"prompt": prompt, "aspect_ratio": aspect, "output_format": "jpg"}}))
+    return _download(apis.replicate_wait(r.json(), rec))
+
+
+def pollinations_image(rec, prompt, aspect, image=None):
+    if image:
+        raise Unsupported("image->image not supported here")
+    w, h = _wh(aspect)
+    url = f"{resolve_base(rec)}/prompt/{quote(prompt[:900])}?width={w}&height={h}&model={rec['model']}&nologo=true"
+    return _download(url)
+
+
+ADAPTERS = {"cf_image": cf_image, "openai_image": openai_image, "fal_image": fal_image,
+            "replicate_image": replicate_image, "pollinations_image": pollinations_image}
+
+
+def route_image(prompt, aspect="1:1", image=None):
+    cands = [r for r in active("image") if not image or r["adapter"] in I2I_ADAPTERS]
+    errors = []
+    for rec in cands:
+        try:
+            res = ADAPTERS[rec["adapter"]](rec, prompt, aspect, image)
+            note(rec, True)
+            res.update(provider=rec["name"], model=rec["model"])
+            return res
+        except Exception as e:
+            note(rec, False, e)
+            errors.append(f"{rec['name']}: {str(e)[:140]}")
+            time.sleep(FALLBACK_DELAY)
+    if not cands:
+        errors.append("no image provider is ready" + (" for image->image (needs fal.ai or Cloudflare)" if image else ""))
+    raise AllFailed(errors)

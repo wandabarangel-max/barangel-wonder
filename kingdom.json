@@ -1,0 +1,12 @@
+[
+  {"id":"k1","title":"Research and Advanced Technology Centres","icon":"search"},
+  {"id":"k2","title":"Engineering Universities and Innovation Academies","icon":"cap"},
+  {"id":"k3","title":"Automotive and Transportation Industries","icon":"bolt"},
+  {"id":"k4","title":"Energy Generation and Storage Industries","icon":"bolt"},
+  {"id":"k5","title":"Agricultural and Food-Production Systems","icon":"leaf"},
+  {"id":"k6","title":"Robotics, AI and Computing Industries","icon":"robot"},
+  {"id":"k7","title":"Advanced Manufacturing and Materials Industries","icon":"gear"},
+  {"id":"k8","title":"Water, Housing and Infrastructure Technologies","icon":"tower"},
+  {"id":"k9","title":"Scientific Discovery and Invention Centres","icon":"spark"},
+  {"id":"k10","title":"Creative, Educational and Technological Institutions","icon":"film"}
+]

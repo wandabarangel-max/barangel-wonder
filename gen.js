@@ -1,0 +1,37 @@
+/* barAngel Wonder AI - generation helpers shared by Chat, Studio, Movie Hub, University, Agents */
+(function () {
+  const BW = window.BW;
+  BW.gen = {
+    async image({ prompt, aspect = '1:1', image = null }) {
+      const j = await BW.api('/api/image', { body: { prompt, aspect, image }, timeout: 175000 });
+      return { blob: BW.b64ToBlob(j.b64, j.mime || 'image/jpeg'), provider: j.provider, model: j.model };
+    },
+    /** Starts a background video job and polls until it finishes (usually 1-4 minutes). */
+    async video({ prompt, image = null, onProgress }) {
+      const s = await BW.api('/api/video', { body: { prompt, image } });
+      const t0 = Date.now();
+      let errs = 0;
+      for (;;) {
+        await BW.sleep(4000);
+        let j;
+        try { j = await BW.api('/api/job/' + s.job); errs = 0; }
+        catch (e) { if (/expired/i.test(e.message) || ++errs > 6) throw e; continue; }
+        onProgress && onProgress(j);
+        if (j.status === 'done') return { blob: await BW.apiBlob(j.url), provider: j.provider };
+        if (j.status === 'failed') throw new Error(j.error || 'Video generation failed');
+        if (Date.now() - t0 > 660000) throw new Error('The video took too long. Try a shorter prompt.');
+      }
+    },
+    /** One-shot text helper (agents, JSON plans, prompt improvement ...). */
+    async text(prompt, { mode = 'general', max = 1200, agent = null, web = false } = {}) {
+      const j = await BW.api('/api/chat', { body: { messages: [{ role: 'user', content: prompt }], mode, agent, max_tokens: max, web } });
+      return j.reply;
+    },
+    async saveGallery({ blob, kind, prompt, provider }) {
+      const mediaId = await BW.saveMedia(blob);
+      const item = { id: BW.uid(), kind, mediaId, prompt, provider, ts: Date.now() };
+      await BW.db.put('gallery', item);
+      return item;
+    },
+  };
+})();

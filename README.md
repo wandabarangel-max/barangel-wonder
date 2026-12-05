@@ -1,0 +1,75 @@
+# barAngel Wonder AI
+
+Exploring Possibilities. Engineering the Future.
+
+A free, installable AI app (PWA) with:
+- **Wonder AI**: WhatsApp-style chat with text, image, voice and video messages; text-to-image, image-to-image, text-to-video, image-to-video; Draw (SVG), Build Website (HTML), Write, Web search.
+- **Browse + Watch panes**: Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube; videos play in the Watch pane.
+- **Studio** and **Movie Hub** (script → storyboard → clips → reel).
+- **barAngel University**: 34 modules, lessons in study mode, SM-2 flashcards, AI faculty.
+- **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
+- **Explore**: search, and a Scripture Lab (gematria, equal-skip letter search with shuffled control).
+- **Money** (education and live public prices) and **Connect** (backend status, planned platforms).
+- **Admin** (`admin.html`): image uploads into slots, feed editor, page JSON editor, API Manager (add, edit, on/off, reorder, test, usage), password change.
+
+## Folder layout
+
+```
+index.html  style.css  app.js  chat.js  studio.js  university.js  agents.js  explore.js  hub.js  core.js  gen.js  config.js
+admin.html  admin.js  manifest.json  service-worker.js
+data/       site.json, technology.json, universe.json, kingdom.json, feed.json, images.json
+images/     barAngel images (uploads from Admin land here too)
+icons/      app icons
+backend/    Flask API: app.py, apis.py, chat.py, image.py, video.py, search.py, prompts.py, auth.py, store.py
+            .env (your keys - NEVER upload to GitHub), .env.example, Dockerfile, Procfile, requirements.txt
+render.yaml (Render blueprint)
+```
+
+## Step 1 - Put the frontend on GitHub Pages
+
+1. In your repo `wandabarangel-max/barangel-wonder`, upload everything **except `backend/.env`**. The `.gitignore` already excludes it, so keep it that way.
+2. Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
+3. Your site is at `https://wandabarangel-max.github.io/barangel-wonder/`.
+
+## Step 2 - Run the backend (free)
+
+Option A - Render: New → Blueprint → select the repo (it reads `render.yaml`). In the service's Environment tab, add the values from `backend/.env` (see the list below). Your URL looks like `https://barangel-wonder-api.onrender.com`.
+
+Option B - Hugging Face Spaces (Docker): create a Space, upload the `backend/` folder, add the same variables as Secrets. It listens on port 7860.
+
+Keys and settings the backend reads (all from environment variables, never from the public page):
+- `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
+- `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (already set in `backend/.env`)
+- `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
+- `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
+
+Free hosts sleep when idle. The first request can take about 30 seconds.
+
+## Step 3 - Connect the app
+
+Open the app → **More → Connect** → paste your backend URL → **Save** → **Test connection**. The app shows which AI providers are ready. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
+
+## Step 4 - Admin
+
+Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
+- Username: `barAngel`. Password: the one you chose (it is stored only as a hash).
+- **Images**: upload a photo to any slot (e.g. `hero-tech`, `afro-supercar`). It appears in the app.
+- **Feed / Pages**: add posts, or edit the site text as JSON, then Save.
+- **API Manager**: each type (chat, image, video, stt) tries its providers top to bottom, skipping any that are off or have no key. Use **Test** to check a provider and its model name. Model names change over time, so edit them here if one fails. Add more free APIs with **+ Add API**.
+- **Settings**: change the password.
+
+## Honest limits
+
+- Dark web, WhatsApp, Telegram, Gmail, TikTok, brokers, and online GPU are shown as **Planned**. Each needs an official API approval or a paid account.
+- YouTube videos play in the app. Downloading YouTube videos is not included (it breaks YouTube's terms). Internet Archive results have direct downloads.
+- Money is education only. The app does not place trades or guarantee returns.
+- Bible-cosmology and frontier ideas are labelled as such in Research and Faith modes. Mainstream evidence is shown alongside them.
+- Free AI engines have daily limits. When one fails, the next one in the API Manager is used.
+
+## Local test
+
+```bash
+cd backend && pip install -r requirements.txt && python app.py      # API on :8000
+cd .. && python3 -m http.server 8080                                 # open http://localhost:8080
+```
+Then set the backend to `http://localhost:8000` in More → Connect.

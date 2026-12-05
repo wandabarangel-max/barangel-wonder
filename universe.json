@@ -1,0 +1,8 @@
+[
+  {"id":"supercar","title":"Afro Supercar","text":"Black and gold, shaped by African art.","slot":"afro-supercar","prompt":"A cinematic black and gold Afro-futuristic supercar inspired by African art, studio lighting, ultra detailed, luxury, photorealistic"},
+  {"id":"spaceship","title":"Afro Spaceship","text":"An eagle-shaped ship: Africa to the stars.","slot":"afro-spaceship","prompt":"An eagle-shaped Afro-futuristic golden spaceship rising from the African savannah toward the stars, cinematic, majestic, detailed"},
+  {"id":"city","title":"Advanced Golden City","text":"Elevated, polished and golden.","slot":"golden-city","prompt":"An advanced elevated golden city with polished towers, sky bridges and gardens at sunrise, cinematic, ultra detailed"},
+  {"id":"farm","title":"Vertical Farm / Pyramid Greenhouse","text":"Food production stacked toward the sky.","slot":"vertical-farm","prompt":"A glowing pyramid greenhouse and vertical farm full of crops, futuristic African agriculture, cinematic, detailed"},
+  {"id":"energy","title":"Energy City","text":"Sun and earth batteries powering a city.","slot":"energy-city","prompt":"A futuristic energy city powered by giant solar fields and earth batteries, golden hour, cinematic, detailed"},
+  {"id":"shamayim","title":"SHAMAYIM","text":"A God-centred universe: faith and wisdom.","slot":"shamayim","prompt":"A majestic heavenly scene of light breaking through clouds over a golden city, reverent, faith and wisdom, cinematic"}
+]

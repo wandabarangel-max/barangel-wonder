@@ -1,0 +1,430 @@
+"""barAngel Wonder AI - backend (Flask).
+
+Run locally:   python app.py            (reads backend/.env)
+Production:    gunicorn app:app --workers 1 --threads 8 --timeout 180
+(one worker on purpose: video jobs live in memory)
+"""
+import os
+import re
+import io
+import time
+import hmac
+import socket
+import ipaddress
+from urllib.parse import urlparse
+
+import requests
+from flask import Flask, request, jsonify, send_file, Response
+from werkzeug.exceptions import HTTPException
+from werkzeug.utils import secure_filename
+
+import store
+store.load_env()
+
+import apis      # noqa: E402
+import auth      # noqa: E402
+import chat      # noqa: E402
+import image     # noqa: E402
+import video     # noqa: E402
+import search    # noqa: E402
+
+VERSION = "2.0.0"
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site"}
+
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
+
+ORIGINS = [o.strip() for o in os.environ.get(
+    "ALLOWED_ORIGINS",
+    "https://wandabarangel-max.github.io,http://localhost:8000,http://127.0.0.1:8000,"
+    "http://localhost:5500,http://127.0.0.1:5500").split(",") if o.strip()]
+
+
+@app.after_request
+def cors(resp):
+    origin = request.headers.get("Origin", "")
+    if "*" in ORIGINS or origin in ORIGINS:
+        resp.headers["Access-Control-Allow-Origin"] = origin or "*"
+        resp.headers["Vary"] = "Origin"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+        resp.headers["Access-Control-Max-Age"] = "86400"
+    return resp
+
+
+@app.errorhandler(Exception)
+def on_error(e):
+    if isinstance(e, HTTPException):
+        return jsonify(ok=False, error=e.description), e.code
+    app.logger.exception(e)
+    return jsonify(ok=False, error="Server error: " + str(e)[:200]), 500
+
+
+def public_base():
+    b = os.environ.get("PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL")
+    if b:
+        return b.rstrip("/")
+    proto = request.headers.get("X-Forwarded-Proto", request.scheme)
+    return f"{proto}://{request.host}"
+
+
+def fail(msg, code=400):
+    return jsonify(ok=False, error=msg), code
+
+
+# ----------------------------------------------------------------- basics ----
+@app.get("/")
+def index():
+    return jsonify(ok=True, name="barAngel Wonder AI backend", version=VERSION)
+
+
+@app.get("/api/health")
+def health():
+    return jsonify(ok=True, version=VERSION, time=int(time.time()))
+
+
+@app.get("/api/status")
+def status():
+    out = {}
+    for r in apis.registry():
+        out.setdefault(r["type"], []).append({
+            "id": r["id"], "name": r["name"], "model": r["model"], "enabled": r["enabled"],
+            "ready": apis.ready(r), "note": r.get("note", "")})
+    return jsonify(ok=True, version=VERSION, providers=out, github=bool(store.gh_conf()),
+                   youtube=bool(os.environ.get("YOUTUBE_KEY")), admin=auth.configured())
+
+
+# ------------------------------------------------------------------- AI ----
+@app.post("/api/chat")
+@auth.rate("chat", 40, 60)
+def api_chat():
+    d = request.get_json(silent=True) or {}
+    imgs = [i for i in (d.get("images") or [])[:3] if isinstance(i, str) and i.startswith("data:image/")]
+    try:
+        res = chat.route_chat(
+            messages=d.get("messages") or [], mode=str(d.get("mode") or "general"),
+            agent=d.get("agent"), images=imgs, web=bool(d.get("web")),
+            max_tokens=min(int(d.get("max_tokens") or 1500), 2500))
+        return jsonify(ok=True, **res)
+    except apis.AllFailed as e:
+        return fail("No AI provider answered. " + str(e)[:500], 502)
+    except apis.ProviderError as e:
+        return fail(str(e))
+
+
+@app.post("/api/image")
+@auth.rate("image", 15, 600)
+def api_image():
+    d = request.get_json(silent=True) or {}
+    prompt = str(d.get("prompt") or "").strip()[:1500]
+    img = d.get("image")
+    if not prompt:
+        return fail("Describe the image you want.")
+    if img and (not str(img).startswith("data:image/") or len(img) > 11_000_000):
+        return fail("Reference image must be an image under 8 MB.")
+    try:
+        return jsonify(ok=True, **image.route_image(prompt, d.get("aspect") or "1:1", img))
+    except apis.AllFailed as e:
+        return fail("No image provider answered. " + str(e)[:500], 502)
+
+
+@app.post("/api/video")
+@auth.rate("video", 6, 3600)
+def api_video():
+    d = request.get_json(silent=True) or {}
+    prompt = str(d.get("prompt") or "").strip()[:1500]
+    img = d.get("image")
+    if img and (not str(img).startswith("data:image/") or len(img) > 11_000_000):
+        return fail("Reference image must be an image under 8 MB.")
+    if not prompt and not img:
+        return fail("Describe the video or attach an image.")
+    prompt = prompt or "Animate this image with natural, cinematic motion"
+    return jsonify(ok=True, job=video.start(prompt, img, public_base()))
+
+
+@app.get("/api/job/<jid>")
+def api_job(jid):
+    s = video.status(jid)
+    if not s:
+        return fail("Unknown or expired job (the server may have restarted).", 404)
+    return jsonify(ok=True, **s)
+
+
+@app.post("/api/stt")
+@auth.rate("stt", 30, 600)
+def api_stt():
+    f = request.files.get("audio")
+    if not f:
+        return fail("No audio uploaded.")
+    data = f.read()
+    if not data or len(data) > 20 * 1024 * 1024:
+        return fail("Audio is empty or too large.")
+    try:
+        return jsonify(ok=True, **chat.transcribe(data, secure_filename(f.filename or "voice.webm"),
+                                                  f.mimetype or "audio/webm"))
+    except apis.AllFailed as e:
+        return fail("Could not transcribe. " + str(e)[:300], 502)
+
+
+# ----------------------------------------------------------------- search ----
+@app.get("/api/search")
+@auth.rate("search", 60, 60)
+def api_search():
+    q = (request.args.get("q") or "").strip()[:200]
+    if not q:
+        return fail("Type something to search.")
+    return jsonify(ok=True, **search.run(q, request.args.get("src", "all")))
+
+
+# ------------------------------------------------------------------ media ----
+def _safe_url(u):
+    p = urlparse(u)
+    if p.scheme != "https" or not p.hostname:
+        return False
+    try:
+        for info in socket.getaddrinfo(p.hostname, 443):
+            ip = ipaddress.ip_address(info[4][0])
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+                return False
+    except Exception:
+        return False
+    return True
+
+
+@app.get("/api/media")
+@auth.rate("media", 80, 600)
+def media_proxy():
+    """Fetch a generated image/video so the browser can save it (CORS + expiring links)."""
+    u = request.args.get("url", "")
+    for _ in range(4):
+        if not _safe_url(u):
+            return fail("URL not allowed.")
+        r = requests.get(u, stream=True, timeout=30, allow_redirects=False, headers={"User-Agent": apis.UA})
+        if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+            u = requests.compat.urljoin(u, r.headers["Location"])
+            continue
+        break
+    else:
+        return fail("Too many redirects.")
+    if r.status_code >= 400:
+        return fail(f"Source answered {r.status_code}.", 502)
+    ctype = (r.headers.get("Content-Type") or "").split(";")[0]
+    if not ctype.startswith(("image/", "video/", "audio/")):
+        return fail("Only image, video and audio files can be fetched.")
+    buf, size = io.BytesIO(), 0
+    for chunk in r.iter_content(1024 * 256):
+        size += len(chunk)
+        if size > 80 * 1024 * 1024:
+            return fail("File too large.")
+        buf.write(chunk)
+    return Response(buf.getvalue(), mimetype=ctype, headers={"Cache-Control": "private, max-age=3600"})
+
+
+@app.get("/media/tmp/<tid>")
+def media_tmp(tid):
+    v = apis.tmp_get(tid)
+    if not v:
+        return fail("Expired.", 404)
+    return Response(v[0], mimetype=v[1])
+
+
+@app.get("/media/<name>")
+def media_upload(name):
+    p = store.UPLOADS / secure_filename(name)
+    if not p.exists():
+        return fail("Not found.", 404)
+    return send_file(p)
+
+
+@app.get("/api/data/<name>")
+def api_data(name):
+    """Fresh owner edits (used until GitHub Pages rebuilds)."""
+    if name not in DATA_NAMES:
+        return fail("Unknown dataset.", 404)
+    v = store.read_json(f"data-{name}.json", None)
+    if v is None:
+        return fail("No override.", 404)
+    return jsonify(v)
+
+
+# ------------------------------------------------------------------ admin ----
+@app.post("/api/admin/login")
+def admin_login():
+    if not auth.allow("login", 8, 600):
+        return fail("Too many attempts. Wait 10 minutes.", 429)
+    if not auth.configured():
+        return fail("Admin is not set up: put ADMIN_PASSWORD_HASH in the server environment.", 503)
+    d = request.get_json(silent=True) or {}
+    u_ok = hmac.compare_digest(str(d.get("username", "")).strip().lower(), auth.username().lower())
+    p_ok = auth.verify_password(str(d.get("password", "")), auth.current_hash())
+    if u_ok and p_ok:
+        return jsonify(ok=True, token=auth.make_token(auth.username()), user=auth.username())
+    time.sleep(1)
+    return fail("Wrong username or password.", 401)
+
+
+@app.get("/api/admin/me")
+@auth.admin_required
+def admin_me():
+    return jsonify(ok=True, user=auth.username())
+
+
+@app.post("/api/admin/password")
+@auth.admin_required
+def admin_password():
+    d = request.get_json(silent=True) or {}
+    if not auth.verify_password(str(d.get("old", "")), auth.current_hash()):
+        return fail("Current password is wrong.", 403)
+    new = str(d.get("new", ""))
+    if len(new) < 8:
+        return fail("New password must be at least 8 characters.")
+    h = auth.set_password(new)
+    return jsonify(ok=True, hash=h, note="The old password stopped working. To keep this after a server "
+                   "restart, also set ADMIN_PASSWORD_HASH to this hash in your host's environment settings.")
+
+
+@app.get("/api/admin/status")
+@auth.admin_required
+def admin_status():
+    return jsonify(ok=True, github=store.gh_check(), youtube=bool(os.environ.get("YOUTUBE_KEY")),
+                   apis=[apis.public_view(r) for r in apis.registry()])
+
+
+@app.get("/api/admin/apis")
+@auth.admin_required
+def admin_apis():
+    return jsonify(ok=True, apis=[apis.public_view(r) for r in apis.registry()],
+                   adapters=apis.ADAPTER_NAMES)
+
+
+@app.post("/api/admin/apis")
+@auth.admin_required
+def admin_apis_save():
+    d = request.get_json(silent=True) or {}
+    name = str(d.get("name", "")).strip()[:60]
+    rtype = d.get("type")
+    if not name or rtype not in apis.ADAPTER_NAMES:
+        return fail("Name and a valid type (chat / image / video / stt) are required.")
+    rid = re.sub(r"[^a-z0-9-]", "-", str(d.get("id") or name).lower()).strip("-")[:40] or "api"
+    adapter = d.get("adapter") or apis.ADAPTER_NAMES[rtype][0]
+    if adapter not in apis.ADAPTER_NAMES[rtype]:
+        return fail(f"Adapter {adapter} does not fit type {rtype}.")
+    base = str(d.get("base_url", "")).strip()
+    if not base.startswith(("https://", "http://")):
+        return fail("Base URL must start with https://")
+    extra = d.get("extra") if isinstance(d.get("extra"), dict) else {}
+    rec = {"id": rid, "name": name, "type": rtype, "adapter": adapter, "base_url": base,
+           "model": str(d.get("model", "")).strip(), "vision_model": str(d.get("vision_model", "")).strip(),
+           "key_env": re.sub(r"[^A-Z0-9_]", "", str(d.get("key_env", "")).upper()),
+           "enabled": bool(d.get("enabled", True)), "note": str(d.get("note", ""))[:160],
+           "keyless": bool(d.get("keyless", False)), "extra": extra}
+    reg = apis.registry()
+    for i, r in enumerate(reg):
+        if r["id"] == rid:
+            reg[i] = rec
+            break
+    else:
+        reg.append(rec)
+    apis.save_registry(reg)
+    key = str(d.get("api_key", "")).strip()
+    if key and not key.startswith("•"):
+        apis.set_key(rid, key)
+    return jsonify(ok=True, api=apis.public_view(rec))
+
+
+@app.delete("/api/admin/apis/<rid>")
+@auth.admin_required
+def admin_apis_delete(rid):
+    apis.save_registry([r for r in apis.registry() if r["id"] != rid])
+    apis.set_key(rid, "")
+    return jsonify(ok=True)
+
+
+@app.post("/api/admin/apis/<rid>/toggle")
+@auth.admin_required
+def admin_apis_toggle(rid):
+    reg = apis.registry()
+    for r in reg:
+        if r["id"] == rid:
+            r["enabled"] = not r.get("enabled", True)
+            apis.save_registry(reg)
+            return jsonify(ok=True, enabled=r["enabled"])
+    return fail("Unknown API.", 404)
+
+
+@app.post("/api/admin/apis/<rid>/move")
+@auth.admin_required
+def admin_apis_move(rid):
+    d = request.get_json(silent=True) or {}
+    step = -1 if int(d.get("dir", -1)) < 0 else 1
+    reg = apis.registry()
+    idx = next((i for i, r in enumerate(reg) if r["id"] == rid), None)
+    if idx is None:
+        return fail("Unknown API.", 404)
+    j = idx + step
+    while 0 <= j < len(reg) and reg[j]["type"] != reg[idx]["type"]:
+        j += step
+    if 0 <= j < len(reg):
+        reg[idx], reg[j] = reg[j], reg[idx]
+        apis.save_registry(reg)
+    return jsonify(ok=True)
+
+
+@app.post("/api/admin/apis/<rid>/test")
+@auth.admin_required
+def admin_apis_test(rid):
+    rec = apis.get(rid)
+    if not rec:
+        return fail("Unknown API.", 404)
+    return jsonify(chat.test_api(rec))
+
+
+@app.post("/api/admin/apis/reset")
+@auth.admin_required
+def admin_apis_reset():
+    p = store.RUNTIME / "apis.json"
+    if p.exists():
+        p.unlink()
+    return jsonify(ok=True)
+
+
+@app.put("/api/admin/data/<name>")
+@auth.admin_required
+def admin_data_put(name):
+    if name not in DATA_NAMES:
+        return fail("Unknown dataset.", 404)
+    body = request.get_json(silent=True)
+    if body is None or not isinstance(body, (list, dict)):
+        return fail("Send valid JSON (a list or an object).")
+    pub = store.save_data(name, body)
+    return jsonify(ok=True, published=pub["ok"], note=("Live on GitHub Pages in about a minute."
+                   if pub["ok"] else pub["reason"]))
+
+
+@app.post("/api/admin/upload")
+@auth.admin_required
+def admin_upload():
+    f = request.files.get("file")
+    if not f:
+        return fail("Choose an image.")
+    ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}.get(f.mimetype)
+    if not ext:
+        return fail("Only JPG, PNG, WEBP or GIF images.")
+    data = f.read()
+    if len(data) > 12 * 1024 * 1024:
+        return fail("Image is over 12 MB.")
+    slot = re.sub(r"[^a-z0-9-]", "", request.form.get("slot", "").lower())[:40]
+    fname = f"{slot or 'upload'}-{int(time.time())}.{ext}"
+    (store.UPLOADS / fname).write_bytes(data)
+    pub = store.gh_publish(f"images/uploads/{fname}", data, f"Wonder admin: upload {fname}")
+    url = f"images/uploads/{fname}" if pub["ok"] else f"{public_base()}/media/{fname}"
+    if slot:
+        m = store.load_data("images", {}) or {}
+        m[slot] = url
+        store.save_data("images", m)
+    return jsonify(ok=True, url=url, published=pub["ok"],
+                   note=("Published to GitHub; live in about a minute." if pub["ok"] else pub["reason"]))
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)), debug=False, threaded=True)
