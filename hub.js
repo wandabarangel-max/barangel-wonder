@@ -24,13 +24,17 @@
     return toHex(bits) === GATE.hash;
   }
 
+  // Public visitors never see Connect: the page is empty and quietly goes home.
   BW.views.connect = {
     show() {
       const root = $('#v-connect');
-      if (!isUnlocked()) { root.replaceChildren(); BW.go('home'); ownerLogin(); return; }
+      if (!isUnlocked()) { root.replaceChildren(); BW.go('home'); return; }
       render(root);
     }
   };
+
+  // Only the five-tap gesture on the logo calls this.
+  BW.connectGate = () => { if (isUnlocked()) BW.go('connect'); else ownerLogin(); };
 
   function ownerLogin() {
     const sheet = BW.sheet(`<h3>Owner access</h3>
@@ -86,5 +90,24 @@
       box.innerHTML = `<p class="ok">Connected · engine ${esc(j.version || '')}</p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
     } catch (e) { box.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; }
   }
+  // Hidden entry: five quick taps on the logo open the owner password box. Nothing visible marks it.
+  const hideStyle = document.createElement('style');
+  hideStyle.textContent = '.tile[data-go="connect"],#topconnect,#nav [data-v="connect"]{display:none!important}';
+  document.head.appendChild(hideStyle);
+
+  let logoTaps = 0, logoTimer = null;
+  function bindLogo() {
+    const logo = $('#logo');
+    if (!logo || logo._gate) return;
+    logo._gate = true;
+    logo.addEventListener('click', () => {
+      logoTaps++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 1800);
+      if (logoTaps >= 5) { logoTaps = 0; BW.connectGate(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindLogo);
+  else bindLogo();
 })();
-  
+        
