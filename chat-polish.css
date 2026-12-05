@@ -1,0 +1,93 @@
+/* Wide, focused chat layout with readable, document-like AI replies. */
+#v-wonder.view,
+#v-wonder.view.on {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+#v-wonder.on {
+  height: calc(100dvh - var(--top) - var(--nav) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 0;
+}
+
+.wtabs { display: flex !important; }
+.wgrid { min-width: 0; }
+.wpane,
+.wpane.on { display: none; }
+.wpane.on { display: flex; }
+.wchat { flex: 1 1 100%; width: 100%; border: 0 !important; }
+.wbrowse,
+.wwatch { flex: 1 1 100%; width: 100%; }
+
+.msgs {
+  padding: clamp(16px, 3vw, 36px) clamp(14px, 5vw, 64px);
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+.msg {
+  max-width: min( min(92%, 900px), 900px );
+  padding: 14px 18px 10px;
+  border-radius: 18px;
+  line-height: 1.72;
+  font-size: .96rem;
+}
+.msg.ai {
+  align-self: flex-start;
+  background: #111827;
+  border-color: rgba(255,255,255,.09);
+  border-bottom-left-radius: 6px;
+}
+.msg.user {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+}
+.msg .md { max-width: 78ch; }
+.msg .md p { margin: 0 0 1em; }
+.msg .md p:last-child { margin-bottom: .15em; }
+.msg .md h3,
+.msg .md h4 { margin: 1.25em 0 .45em; line-height: 1.35; }
+.msg .md ul,
+.msg .md ol { margin: .55em 0 1em 1.4em; }
+.msg .md li { margin: .3em 0; padding-left: .2em; }
+.msg .md blockquote {
+  margin: .8em 0;
+  padding: .65em 1em;
+  border-left: 3px solid var(--gold2);
+  background: rgba(255,255,255,.035);
+  color: #ddd7e8;
+}
+.msg .tbl { margin: 1em 0; }
+.msg .tbl table { width: 100%; }
+.msg .code pre { max-height: 480px; }
+.msg .m-img,
+.msg .m-vid,
+.msg .m-svg { width: min(100%, 680px); max-height: 68vh; object-fit: contain; }
+
+.composer {
+  width: 100%;
+  padding: 12px clamp(12px, 4vw, 44px) max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.composer textarea {
+  max-height: 180px;
+  min-height: 48px;
+  padding: 13px 17px;
+  line-height: 1.5;
+  background: #15111e;
+}
+.chips { padding: 8px clamp(12px, 4vw, 44px); }
+.tray { padding-left: clamp(12px, 4vw, 44px); padding-right: clamp(12px, 4vw, 44px); }
+.chat-head { padding: 10px clamp(12px, 4vw, 44px); }
+
+@media (min-width: 900px) {
+  #v-wonder.on { height: calc(100dvh - var(--top)); }
+  #nav { z-index: 20; }
+  #v-wonder .wgrid { min-height: 0; }
+  #v-wonder .wchat { min-height: 0; }
+  .msg { max-width: min( min(88%, 960px), 960px ); }
+}
+@media (max-width: 520px) {
+  .msg { max-width: 94%; padding: 12px 14px 8px; }
+  .msgs { padding: 14px 10px; }
+}
