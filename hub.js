@@ -1,6 +1,25 @@
 /* barAngel Wonder AI - Connect (owner only). The unlock checks a PBKDF2 hash in this browser, so it works even when the backend is down. */
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
+
+  // Content loads from the site's own files straight away, so pages never wait on a sleeping backend.
+  // The backend copy is checked in the background (up to 4 seconds) and used from the next load.
+  BW.data = async (name, def) => {
+    if (BW.cache[name]) return BW.cache[name];
+    let v = def;
+    try { const r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
+    BW.cache[name] = v;
+    if (BW.backend()) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 4000);
+      fetch(BW.backend() + '/api/data/' + name, { signal: ctl.signal })
+        .then(r => (r.ok ? r.json() : null))
+        .then(fresh => { if (fresh) { BW.cache[name] = fresh; localStorage.setItem('bw_data_' + name, JSON.stringify(fresh)); } })
+        .catch(() => { /* backend asleep or slow: keep the site copy */ })
+        .finally(() => clearTimeout(timer));
+    }
+    return v;
+  };
   const UNLOCK_KEY = 'bw_connect_unlock';
   const GATE = { salt: '88806c5d05c2695e71e26f7ebab3fcf6', hash: '2ef7f8d866f75032917f12052784558fca50aa3586c56c2b365faff27b57fba1', iterations: 200000 };
   const PLATFORMS = [
@@ -109,4 +128,4 @@
     else BW.go('home');
   }, true);
 })();
-                                                 
+      
