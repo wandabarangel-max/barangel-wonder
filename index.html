@@ -14,85 +14,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat-polish.css">
+<link rel="stylesheet" href="experience.css">
 </head>
 <body>
-
 <header id="topbar">
   <a id="logo" href="#home"><span data-i="spark" data-s="22"></span><b class="gold">barAngel</b></a>
-  <form id="topsearch" autocomplete="off">
-    <input id="tsq" type="search" placeholder="Search Wikipedia, papers, archives, YouTube…" enterkeyhint="search">
-    <button aria-label="Search" data-i="search" data-s="18"></button>
-  </form>
+  <form id="topsearch" autocomplete="off"><input id="tsq" type="search" placeholder="Search Wikipedia, papers, archives, YouTube…" enterkeyhint="search"><button aria-label="Search" data-i="search" data-s="18"></button></form>
   <a id="topwonder" href="#wonder" class="pill gold-pill"><span data-i="spark" data-s="16"></span><span class="hide-s">Wonder AI</span></a>
 </header>
-
 <main>
   <section class="view" id="v-home"></section>
-
-  <section class="view" id="v-wonder">
-    <div class="wtabs"><button data-wt="chat" class="on">Chat</button><button data-wt="browse">Browse</button><button data-wt="watch">Watch</button></div>
-    <div class="wgrid">
-      <div class="wpane wchat on" data-wp="chat">
-        <div class="chat-head">
-          <div class="avatar" id="ch-av" data-i="spark" data-s="20"></div>
-          <div class="ch-info"><b id="ch-name">Wonder AI</b><small id="ch-sub">online</small></div>
-          <button class="pill" id="ch-mode">General ▾</button>
-          <button class="ic" id="ch-speak" title="Read replies aloud" data-i="speaker" data-s="20"></button>
-          <button class="ic" id="ch-threads" title="Chats" data-i="menu" data-s="20"></button>
-        </div>
-        <div class="msgs" id="msgs"></div>
-        <div class="chips" id="chips"></div>
-        <div class="tray" id="tray"></div>
-        <form class="composer" id="composer" autocomplete="off">
-          <button type="button" class="ic" id="b-attach" aria-label="Attach" data-i="clip"></button>
-          <div class="recbar"><span class="dot"></span><b id="rec-t">0:00</b><span class="mut">Recording… tap ■ to send</span><button type="button" id="rec-x" class="btn sm">Cancel</button></div>
-          <textarea id="inp" rows="1" placeholder="Message Wonder AI" enterkeyhint="send"></textarea>
-          <button type="button" class="go" id="b-go" aria-label="Send or record"></button>
-        </form>
-        <input type="file" id="f-img" accept="image/*" multiple hidden>
-        <input type="file" id="f-cam" accept="image/*" capture="environment" hidden>
-        <input type="file" id="f-vid" accept="video/*" hidden>
-        <input type="file" id="f-doc" accept=".txt,.md,.csv,.json,.js,.py,.html,.css,text/*" hidden>
-      </div>
-      <div class="wpane wbrowse" data-wp="browse"><div id="browse-body"></div></div>
-      <div class="wpane wwatch" data-wp="watch"><div id="watch-body"></div></div>
-    </div>
-  </section>
-
-  <section class="view" id="v-studio"></section>
-  <section class="view" id="v-movie"></section>
-  <section class="view" id="v-university"></section>
-  <section class="view" id="v-explore"></section>
-  <section class="view" id="v-agents"></section>
-  <section class="view" id="v-universe"></section>
-  <section class="view" id="v-technology"></section>
-  <section class="view" id="v-kingdom"></section>
-  <section class="view" id="v-feed"></section>
-  <section class="view" id="v-money"></section>
-  <section class="view" id="v-connect"></section>
+  <section class="view" id="v-wonder"><div class="wtabs"><button data-wt="chat" class="on">Chat</button><button data-wt="browse">Browse</button><button data-wt="watch">Watch</button></div><div class="wgrid"><div class="wpane wchat on" data-wp="chat"><div class="chat-head"><div class="avatar" id="ch-av" data-i="spark" data-s="20"></div><div class="ch-info"><b id="ch-name">Wonder AI</b><small id="ch-sub">online</small></div><button class="pill" id="ch-mode">General ▾</button><button class="ic" id="ch-speak" title="Read replies aloud" data-i="speaker" data-s="20"></button><button class="ic" id="ch-threads" title="Chats" data-i="menu" data-s="20"></button></div><div class="msgs" id="msgs"></div><div class="chips" id="chips"></div><div class="tray" id="tray"></div><form class="composer" id="composer" autocomplete="off"><button type="button" class="ic" id="b-attach" aria-label="Attach" data-i="clip"></button><div class="recbar"><span class="dot"></span><b id="rec-t">0:00</b><span class="mut">Recording… tap ■ to send</span><button type="button" id="rec-x" class="btn sm">Cancel</button></div><textarea id="inp" rows="1" placeholder="Message Wonder AI" enterkeyhint="send"></textarea><button type="button" class="go" id="b-go" aria-label="Send or record"></button></form><input type="file" id="f-img" accept="image/*" multiple hidden><input type="file" id="f-cam" accept="image/*" capture="environment" hidden><input type="file" id="f-vid" accept="video/*" hidden><input type="file" id="f-doc" accept=".txt,.md,.csv,.json,.js,.py,.html,.css,text/*" hidden></div><div class="wpane wbrowse" data-wp="browse"><div id="browse-body"></div></div><div class="wpane wwatch" data-wp="watch"><div id="watch-body"></div></div></div></section>
+  <section class="view" id="v-studio"></section><section class="view" id="v-movie"></section><section class="view" id="v-university"></section><section class="view" id="v-explore"></section><section class="view" id="v-agents"></section><section class="view" id="v-universe"></section><section class="view" id="v-technology"></section><section class="view" id="v-kingdom"></section><section class="view" id="v-feed"></section><section class="view" id="v-money"></section><section class="view" id="v-connect"></section>
 </main>
-
-<nav id="nav">
-  <button data-v="home"><span data-i="home"></span>Home</button>
-  <button data-v="wonder"><span data-i="spark"></span>Wonder AI</button>
-  <button data-v="studio"><span data-i="image"></span>Studio</button>
-  <button data-v="university"><span data-i="cap"></span>University</button>
-  <button data-v="explore"><span data-i="search"></span>Explore</button>
-  <button data-v="more"><span data-i="more"></span>More</button>
-</nav>
-
-<script src="config.js"></script>
-<script src="core.js"></script>
-<script src="gen.js"></script>
-<script src="app.js"></script>
-<script src="chat.js"></script>
-<script src="studio.js"></script>
-<script src="university.js"></script>
-<script src="agents.js"></script>
-<script src="explore.js"></script>
-<script src="hub.js"></script>
-<script src="fresh-websites.js"></script>
-<script src="brain-ui.js"></script>
-<script>BW.boot();</script>
+<nav id="nav"><button data-v="home"><span data-i="home"></span>Home</button><button data-v="wonder"><span data-i="spark"></span>Wonder AI</button><button data-v="studio"><span data-i="image"></span>Studio</button><button data-v="university"><span data-i="cap"></span>University</button><button data-v="explore"><span data-i="search"></span>Explore</button><button data-v="more"><span data-i="more"></span>More</button></nav>
+<script src="config.js"></script><script src="core.js"></script><script src="gen.js"></script><script src="app.js"></script><script src="chat.js"></script><script src="studio.js"></script><script src="university.js"></script><script src="agents.js"></script><script src="explore.js"></script><script src="hub.js"></script><script src="fresh-websites.js"></script><script src="brain-ui.js"></script><script src="public-experience.js"></script><script>BW.boot();</script>
 </body>
 </html>
