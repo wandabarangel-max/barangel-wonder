@@ -1,0 +1,245 @@
+{
+  "name": "barAngel Virtual University",
+  "modules": [
+    {
+      "id": "E1",
+      "track": "Engineer",
+      "number": 1,
+      "title": "Mathematics for engineers"
+    },
+    {
+      "id": "E2",
+      "track": "Engineer",
+      "number": 2,
+      "title": "Physics and mechanics"
+    },
+    {
+      "id": "E3",
+      "track": "Engineer",
+      "number": 3,
+      "title": "Engineering drawing and CAD"
+    },
+    {
+      "id": "E4",
+      "track": "Engineer",
+      "number": 4,
+      "title": "Materials science"
+    },
+    {
+      "id": "E5",
+      "track": "Engineer",
+      "number": 5,
+      "title": "Strength of materials"
+    },
+    {
+      "id": "E6",
+      "track": "Engineer",
+      "number": 6,
+      "title": "Fluid mechanics"
+    },
+    {
+      "id": "E7",
+      "track": "Engineer",
+      "number": 7,
+      "title": "Thermodynamics"
+    },
+    {
+      "id": "E8",
+      "track": "Engineer",
+      "number": 8,
+      "title": "Heat transfer"
+    },
+    {
+      "id": "E9",
+      "track": "Engineer",
+      "number": 9,
+      "title": "Machine design"
+    },
+    {
+      "id": "E10",
+      "track": "Engineer",
+      "number": 10,
+      "title": "Manufacturing processes"
+    },
+    {
+      "id": "E11",
+      "track": "Engineer",
+      "number": 11,
+      "title": "Electrical circuits"
+    },
+    {
+      "id": "E12",
+      "track": "Engineer",
+      "number": 12,
+      "title": "Electronics and power"
+    },
+    {
+      "id": "E13",
+      "track": "Engineer",
+      "number": 13,
+      "title": "Control systems"
+    },
+    {
+      "id": "E14",
+      "track": "Engineer",
+      "number": 14,
+      "title": "Robotics and mechatronics"
+    },
+    {
+      "id": "E15",
+      "track": "Engineer",
+      "number": 15,
+      "title": "Automotive systems"
+    },
+    {
+      "id": "E16",
+      "track": "Engineer",
+      "number": 16,
+      "title": "Energy systems and batteries"
+    },
+    {
+      "id": "E17",
+      "track": "Engineer",
+      "number": 17,
+      "title": "Renewable energy engineering"
+    },
+    {
+      "id": "E18",
+      "track": "Engineer",
+      "number": 18,
+      "title": "Water and environmental engineering"
+    },
+    {
+      "id": "E19",
+      "track": "Engineer",
+      "number": 19,
+      "title": "Engineering project management"
+    },
+    {
+      "id": "E20",
+      "track": "Engineer",
+      "number": 20,
+      "title": "Research methods and innovation"
+    },
+    {
+      "id": "T1",
+      "track": "Technologist",
+      "number": 1,
+      "title": "Workshop safety and measurement"
+    },
+    {
+      "id": "T2",
+      "track": "Technologist",
+      "number": 2,
+      "title": "Welding and fabrication"
+    },
+    {
+      "id": "T3",
+      "track": "Technologist",
+      "number": 3,
+      "title": "Machining and CNC"
+    },
+    {
+      "id": "T4",
+      "track": "Technologist",
+      "number": 4,
+      "title": "Hydraulics and pneumatics"
+    },
+    {
+      "id": "T5",
+      "track": "Technologist",
+      "number": 5,
+      "title": "Engine systems"
+    },
+    {
+      "id": "T6",
+      "track": "Technologist",
+      "number": 6,
+      "title": "Diagnostics and testing"
+    },
+    {
+      "id": "T7",
+      "track": "Technologist",
+      "number": 7,
+      "title": "Computing fundamentals"
+    },
+    {
+      "id": "T8",
+      "track": "Technologist",
+      "number": 8,
+      "title": "Python programming"
+    },
+    {
+      "id": "T9",
+      "track": "Technologist",
+      "number": 9,
+      "title": "Artificial intelligence basics"
+    },
+    {
+      "id": "T10",
+      "track": "Technologist",
+      "number": 10,
+      "title": "Data and spreadsheets"
+    },
+    {
+      "id": "T1",
+      "track": "Technician",
+      "number": 1,
+      "title": "Basic tools and fasteners"
+    },
+    {
+      "id": "T2",
+      "track": "Technician",
+      "number": 2,
+      "title": "Vehicle maintenance"
+    },
+    {
+      "id": "T3",
+      "track": "Technician",
+      "number": 3,
+      "title": "Electrical wiring basics"
+    },
+    {
+      "id": "T4",
+      "track": "Technician",
+      "number": 4,
+      "title": "Cooling and lubrication"
+    },
+    {
+      "id": "T5",
+      "track": "Technician",
+      "number": 5,
+      "title": "Brakes and suspension"
+    },
+    {
+      "id": "T6",
+      "track": "Technician",
+      "number": 6,
+      "title": "Fuel and ignition systems"
+    },
+    {
+      "id": "T7",
+      "track": "Technician",
+      "number": 7,
+      "title": "Solar system installation"
+    },
+    {
+      "id": "T8",
+      "track": "Technician",
+      "number": 8,
+      "title": "Financial literacy for small business"
+    },
+    {
+      "id": "T9",
+      "track": "Technician",
+      "number": 9,
+      "title": "Online income and digital skills"
+    },
+    {
+      "id": "T10",
+      "track": "Technician",
+      "number": 10,
+      "title": "Entrepreneurship and barAngel Technology"
+    }
+  ]
+}
