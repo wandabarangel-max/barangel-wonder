@@ -1,8 +1,15 @@
 {
-  "hero-tech": "wonder-ai.jpg",
-  "wonder-ai": "wonder-ai.jpg",
-  "barangel-lab": "barangel-lab.jpg",
-  "afro-supercar": "afro-supercar.jpg",
-  "tech-ai": "tech-ai.jpg",
-  "tech-automotive": "tech-automotive.jpg"
+  "hero-tech":"hero-tech.jpg",
+  "wonder-ai":"wonder-ai.jpg",
+  "barangel-lab":"barangel-lab.jpg",
+  "afro-supercar":"afro-supercar.jpg",
+  "tech-ai":"tech-ai.jpg",
+  "tech-automotive":"tech-automotive.jpg",
+  "tech-founder":"hero-tech.jpg",
+  "tech-agriculture":"barangel-lab.jpg",
+  "tech-workshop":"barangel-lab.jpg",
+  "tech-mechanical":"barangel-lab.jpg",
+  "tech-agri":"tech-automotive.jpg",
+  "tech-energy":"tech-ai.jpg",
+  "tech-robotics":"tech-ai.jpg"
 }

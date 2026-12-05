@@ -1,0 +1,6 @@
+[
+  {"id":"f1","type":"article","tag":"Welcome","title":"Welcome to barAngel Wonder AI","text":"An installable AI app for chat, learning, research and creative tools. Connect a backend to use configured AI providers.","slot":"wonder-ai"},
+  {"id":"f2","type":"image","tag":"Universe","title":"Afro Supercar - Black Gold","text":"A supercar shaped by African art. A design concept to explore and improve.","slot":"afro-supercar","prompt":"A cinematic black and gold Afro-futuristic supercar inspired by African art"},
+  {"id":"f3","type":"image","tag":"Workshop","title":"Where ideas become prototypes","text":"The barAngel method: imagine, research, design, calculate, prototype, test and improve. Hands-on workshops are learning concepts and require appropriate supervision.","slot":"barangel-lab","prompt":"A welcoming African engineering workshop with young makers planning a practical prototype"},
+  {"id":"f4","type":"article","tag":"Technology","title":"A practical technology studio","text":"The README documents a PWA frontend, Flask AI backend, configurable provider fallback, creative tools, study support and research. Concepts are clearly distinguished from completed products.","slot":"hero-tech"}
+]
