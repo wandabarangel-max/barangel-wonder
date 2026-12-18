@@ -248,59 +248,83 @@
     }
   };
 
-  /* ---------- MORE menu + cross-platform app installation ---------- */
+  /* ---------- MORE menu + native PWA installation ---------- */
   let installEvt = null;
   let appInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
-  window.addEventListener('appinstalled', () => { appInstalled = true; installEvt = null; BW.toast('Wonder AI installed successfully'); });
-  function installHelpSheet() {
-    const ua = navigator.userAgent || '';
-    const isAndroid = /Android/i.test(ua);
-    const isEdge = /Edg\//i.test(ua);
-    const isChrome = /Chrome\//i.test(ua) && !isEdge;
-    const platform = isAndroid
-      ? '<h4>Android</h4><ol><li>Open Wonder AI in Chrome.</li><li>Tap the ⋮ menu in the top-right corner.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. Wonder AI will appear with its own icon in your apps.</li></ol>'
-      : '<h4>Windows, Ubuntu/Linux or macOS</h4><ol><li>Open Wonder AI in Chrome or Microsoft Edge.</li><li>Open the browser menu or use the install icon near the address bar.</li><li>In Chrome choose <b>Install Wonder AI</b> (or <b>Save and share → Install page as app</b>). In Edge choose <b>Apps → Install this site as an app</b>.</li><li>Confirm. Launch Wonder AI from your applications menu or desktop shortcut.</li></ol>';
-    const extra = isAndroid ? 'If the install option is missing, update Chrome and open the site directly over HTTPS.' :
-      (isChrome || isEdge ? 'If the install option is missing, refresh the page, make sure the site is open over HTTPS, and check the browser menu.' : 'Use Chrome or Edge for the most reliable desktop installation experience.');
-    BW.sheet('<h3 class="gold">Install barAngel Wonder AI</h3><p class="mut">Install the website as an app. It gets its own icon and opens in a separate app window.</p>'+platform+'<p class="mut">'+extra+'</p><p class="mut">The app shell can open offline after it has been cached. AI chat, research, generated media and other live services still need an internet connection.</p>', {full:true});
+  let installButton = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installEvt = e;
+    if (installButton && installButton.isConnected) {
+      installButton.disabled = false;
+      installButton.innerHTML = BW.icon('download',22) + '<b>Install Wonder AI</b>';
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    appInstalled = true; installEvt = null;
+    if (installButton && installButton.isConnected) {
+      installButton.disabled = true;
+      installButton.innerHTML = BW.icon('check',22) + '<b>App installed</b>';
+    }
+    BW.toast('Wonder AI installed successfully');
+  });
+
+  function downloadDesktopLauncher() {
+    const ua=navigator.userAgent||'', url='https://wandabarangel-max.github.io/barangel-wonder/';
+    let name='Wonder-AI-launcher.txt', body='Open this link in Chrome or Edge and choose Install app: '+url, type='text/plain';
+    if (/Windows/i.test(ua)) {
+      name='Install-Wonder-AI.cmd'; type='application/octet-stream';
+      body='@echo off\r\nwhere msedge >nul 2>nul && start "" msedge --app="'+url+'" && exit /b\r\nwhere chrome >nul 2>nul && start "" chrome --app="'+url+'" && exit /b\r\nstart "" "'+url+'"\r\n';
+    } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
+      name='Wonder-AI.desktop'; type='application/octet-stream';
+      body='[Desktop Entry]\nVersion=1.0\nType=Application\nName=barAngel Wonder AI\nComment=Open barAngel Wonder AI\nExec=sh -c \'(google-chrome --app='+url+' || chromium --app='+url+' || microsoft-edge --app='+url+' || xdg-open '+url+')\'\nIcon=applications-internet\nTerminal=false\nCategories=Education;Utility;\n';
+    } else if (/Macintosh|Mac OS X/i.test(ua)) {
+      name='Open-Wonder-AI.command'; type='text/plain';
+      body='#!/bin/sh\nopen -a "Google Chrome" --args --app='+url+' || open '+url+'\n';
+    }
+    const blob=new Blob([body],{type}), href=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);
+    BW.toast('Desktop launcher downloaded. Move it to your Desktop to keep it there.');
   }
+
+  function installFallback() {
+    const ua=navigator.userAgent||'', android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+    if (!android && !ios) {
+      downloadDesktopLauncher();
+      BW.sheet('<h3 class="gold">Desktop launcher downloaded</h3><p>The launcher file is in your Downloads folder. Move it to your Desktop. It opens Wonder AI in an app-style browser window when a supported browser is installed.</p><p class="mut">For a full PWA installation with its own managed app entry, use the browser Install app prompt when it is available.</p>',{full:true});
+      return;
+    }
+    const steps=android
+      ? '<ol><li>Open this site directly in Chrome (not inside another app).</li><li>Tap the browser menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li></ol>'
+      : '<ol><li>Open this site in Safari.</li><li>Tap Share.</li><li>Choose <b>Add to Home Screen</b>, then tap Add.</li></ol>';
+    BW.sheet('<h3 class="gold">Add Wonder AI to your device</h3><p>On mobile, the operating system only allows the browser to create the installed app shortcut after you confirm.</p>'+steps+'<p class="mut">After confirmation, Wonder AI appears on your home screen with its own icon and opens as an app.</p>',{full:true});
+  }
+
   function moreSheet() {
     const items = [
       ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
       ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
     ];
-    const installTile = appInstalled
-      ? `<button class="tile" type="button" disabled aria-label="Wonder AI is already installed">${BW.icon('check', 22)}<b>App installed</b></button>`
-      : `<button class="tile" type="button" id="m-inst" aria-label="Install Wonder AI on Android or PC">${BW.icon('download', 22)}<b>Install app</b></button>`;
-    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}${installTile}</div>
+    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}<button class="tile" type="button" id="m-inst" ${appInstalled?'disabled':''} aria-label="Install Wonder AI">${BW.icon(appInstalled?'check':'download',22)}<b>${appInstalled?'App installed':'Install Wonder AI'}</b></button></div>
       <div class="btns"><a class="btn sm" href="admin.html">Admin</a></div>
-      <p class="mut" style="margin-top:10px;font-size:.8rem">Install on Android, Windows, Ubuntu/Linux or macOS. The app opens in its own window with a barAngel icon.</p>`);
-    const b = $('#m-inst', o);
-    if (b) b.onclick = async () => {
-      const promptEvent = installEvt;
-      if (promptEvent) {
-        installEvt = null;
-        try {
-          // The native browser prompt must be invoked directly from this button gesture.
-          const promptResult = promptEvent.prompt();
-          const choice = await promptEvent.userChoice;
-          await promptResult;
-          if (choice && choice.outcome === 'accepted') {
-            appInstalled = true;
-            o.close();
-            BW.toast('Wonder AI installation accepted');
-          } else {
-            BW.toast('Installation was not completed. You can try again from the browser install control.');
-          }
-        } catch (err) {
-          BW.toast('The browser could not open its install prompt. Check the browser menu for Install app.');
-          installHelpSheet();
-        }
-      } else {
-        // Browsers only expose the native install prompt when their PWA criteria are met.
-        installHelpSheet();
+      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android or add a desktop launcher on PC.</p>`);
+    const b=$('#m-inst',o);installButton=b;
+    if(b)b.onclick=()=>{
+      if(appInstalled){BW.toast('Wonder AI is already installed');return;}
+      const promptEvent=installEvt;
+      if(promptEvent){
+        // Call prompt synchronously in the real click gesture; do not show an instruction sheet first.
+        installEvt=null;
+        let choicePromise;
+        try{choicePromise=promptEvent.prompt();}catch(err){installFallback();return;}
+        Promise.resolve(promptEvent.userChoice).then(choice=>{
+          if(choice&&choice.outcome==='accepted'){appInstalled=true;o.close();BW.toast('Wonder AI installed');}
+          else{BW.toast('Installation was cancelled. Tap Install Wonder AI to try again.');}
+        }).catch(()=>BW.toast('The browser could not complete installation.'));
+        Promise.resolve(choicePromise).catch(()=>{});
+        return;
       }
+      installFallback();
     };
   }
 
