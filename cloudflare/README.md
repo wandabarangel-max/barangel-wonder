@@ -6,7 +6,7 @@ This optional independent cloud service gives Wonder AI a hosted open LLM, persi
 
 - Workers AI: 10,000 Neurons/day on Workers Free. When the daily allocation is exhausted, inference stops until the quota resets or the account is upgraded.
 - R2 Standard: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations/month, with no egress fee.
-- D1 and Workers have separate free-plan quotas and request limits.
+- D1 Free: up to 5 GB total account storage, 5 million rows read/day and 100,000 rows written/day; each free D1 database is limited to 500 MB. Workers have separate request limits.
 - Some model IDs or features can require paid billing. Avoid enabling models not included in your free allocation.
 
 These are limited free allocations, not unlimited cloud compute. Heavy image/video generation should remain on specialized providers. The cloud LLM is intended for text chat, research assistance and small tasks.
