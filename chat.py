@@ -50,11 +50,13 @@ def openai_chat(rec, msgs, images, max_tokens, temperature):
 
 
 def route_chat(messages, mode="general", agent=None, images=None, web=False,
-               max_tokens=1500, temperature=0.7):
+               max_tokens=1500, temperature=0.7, memory_context=""):
     msgs = _clean(messages)
     if not msgs or msgs[-1]["role"] != "user":
         raise ProviderError("send at least one user message")
     system = prompts.build(mode, agent)
+    if memory_context:
+        system += "\n\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\n" + str(memory_context)[:6000]
 
     sources = []
     if web:
@@ -88,7 +90,7 @@ def route_chat(messages, mode="general", agent=None, images=None, web=False,
 
 
 def route_chat_stream(messages, mode="general", agent=None, images=None, web=False,
-                      max_tokens=1500, temperature=0.7):
+                      max_tokens=1500, temperature=0.7, memory_context=""):
     """Yield OpenAI-compatible chat deltas, falling back before the first token."""
     import json
 
@@ -96,6 +98,8 @@ def route_chat_stream(messages, mode="general", agent=None, images=None, web=Fal
     if not msgs or msgs[-1]["role"] != "user":
         raise ProviderError("send at least one user message")
     system = prompts.build(mode, agent)
+    if memory_context:
+        system += "\n\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\n" + str(memory_context)[:6000]
     sources = []
     if web:
         q = re.sub(r"\s+", " ", str(msgs[-1]["content"]))[:200]

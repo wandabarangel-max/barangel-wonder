@@ -95,6 +95,45 @@ def status():
                    cloud_configured=store.cloud_configured(), admin=auth.configured())
 
 
+# ------------------------------------------------ Shared Intelligence Core ----
+def _barangel_memory_context(owner):
+    """Build a small retrieval context for ordinary Wonder AI chat."""
+    owner = learning_memory.valid_owner(owner)
+    if not owner:
+        return ""
+    try:
+        notes = learning_memory.recall(owner, limit=10)
+        resources = learning_memory.list_resources(owner, limit=8)
+        parts = []
+        if notes:
+            parts.append("SAVED LEARNING NOTES:\n" + "\n".join(
+                f"- [{n['bot']}] {n['topic']}: {n['note'][:700]}" for n in notes))
+        if resources:
+            parts.append("SAVED STUDY RESOURCES (links only; inspect source before relying on it):\n" + "\n".join(
+                f"- {x.get('title','Resource')} | {x.get('source','web')} | {x.get('url','')}" for x in resources[:8]))
+        return "\n\n".join(parts)[:6000]
+    except Exception:
+        app.logger.exception("Could not retrieve barAngel learning context")
+        return ""
+
+
+def _barangel_remember_if_requested(owner, messages, reply):
+    """Only persist ordinary chat when the user explicitly asks Wonder AI to remember it."""
+    owner = learning_memory.valid_owner(owner)
+    if not owner or not messages or not reply:
+        return False
+    last = messages[-1] if isinstance(messages[-1], dict) else {}
+    prompt = str(last.get("content") or "")
+    trigger = re.search(r"\b(remember this|remember that|save this to (my )?(barangel )?memory|remember for later|keep this in memory)\b", prompt, re.I)
+    if not trigger:
+        return False
+    topic = re.sub(r"\s+", " ", prompt).strip()[:150] or "Saved conversation"
+    note = ("User asked to remember this conversation. User message: " + prompt[:1200]
+            + "\nWonder AI response: " + str(reply)[:2200])
+    learning_memory.remember(owner, "wonder-ai", topic, note, confidence=0.75)
+    return True
+
+
 # ------------------------------------------------------------------- AI ----
 @app.post("/api/chat")
 @auth.rate("chat", 40, 60)
@@ -102,10 +141,14 @@ def api_chat():
     d = request.get_json(silent=True) or {}
     imgs = [i for i in (d.get("images") or [])[:3] if isinstance(i, str) and i.startswith("data:image/")]
     try:
+        messages = d.get("messages") or []
+        memory_context = _barangel_memory_context(d.get("owner"))
         res = chat.route_chat(
-            messages=d.get("messages") or [], mode=str(d.get("mode") or "general"),
+            messages=messages, mode=str(d.get("mode") or "general"),
             agent=d.get("agent"), images=imgs, web=bool(d.get("web")),
-            max_tokens=min(int(d.get("max_tokens") or 1500), 2500))
+            max_tokens=min(int(d.get("max_tokens") or 1500), 2500),
+            memory_context=memory_context)
+        res["memory_saved"] = _barangel_remember_if_requested(d.get("owner"), messages, res.get("reply", ""))
         return jsonify(ok=True, **res)
     except apis.AllFailed as e:
         return fail("No AI provider answered. " + str(e)[:500], 502)
@@ -122,15 +165,24 @@ def api_chat_stream():
     d = request.get_json(silent=True) or {}
     imgs = [i for i in (d.get("images") or [])[:3]
             if isinstance(i, str) and i.startswith("data:image/")]
+    messages = d.get("messages") or []
+    memory_context = _barangel_memory_context(d.get("owner"))
 
     @stream_with_context
     def events():
+        streamed_reply = []
         try:
             for event in chat.route_chat_stream(
-                messages=d.get("messages") or [], mode=str(d.get("mode") or "general"),
+                messages=messages, mode=str(d.get("mode") or "general"),
                 agent=d.get("agent"), images=imgs, web=bool(d.get("web")),
-                max_tokens=min(int(d.get("max_tokens") or 1500), 2500)
+                max_tokens=min(int(d.get("max_tokens") or 1500), 2500),
+                memory_context=memory_context
             ):
+                if event.get("type") == "delta":
+                    streamed_reply.append(event.get("text", ""))
+                if event.get("type") == "done":
+                    event["memory_saved"] = _barangel_remember_if_requested(
+                        d.get("owner"), messages, "".join(streamed_reply))
                 yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
         except apis.AllFailed as e:
             yield "data: " + json.dumps({"type": "error",

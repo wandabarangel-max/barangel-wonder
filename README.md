@@ -71,6 +71,14 @@ Free hosts sleep when idle. The first request can take about 30 seconds.
 
 Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. The Wonder Cloud LLM appears when its URL and secret are configured. Browser search can use Brave when its key is set; Read Page is routed through the Flask backend with public-HTTPS and private-network protections. When Cloudflare storage is connected, generated gallery media is also backed up to R2 while retaining the local browser copy. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
 
+## Shared barAngel Intelligence Core
+
+Ordinary Wonder AI text chat now retrieves a compact context from the same Learning Network profile used by the specialist bots. This context can include saved bot notes and saved resource links, so research gathered in Explore can inform later chat and study sessions.
+
+Chat does **not** silently store every conversation. To save a useful exchange, explicitly say **"Remember this"**, **"Remember that"**, or **"Save this to my barAngel memory"**. The app then stores the prompt and response as a note under the Wonder AI memory profile. Later chat requests can retrieve recent notes. The streaming and non-streaming chat paths both support this flow.
+
+The browser profile identifier is a random device-local UUID, not a login credential. It is a convenience key for the current single-user prototype, not secure account authentication. Do not store passwords, API keys, financial details or other sensitive information in bot memory. A production multi-user release needs authenticated account-bound ownership and access controls before treating saved memory as private.
+
 ## barAngel Learning Network: persistent study bots and resource memory
 
 The Explore screen includes ten curated study channels spanning mechanical engineering, automotive systems, fabrication, thermodynamics and fluid mechanics, robotics, AI/Python, energy, African innovation, water technology and Christian/Biblical studies. The Resource Scout can collect public YouTube search results and Wikimedia Commons image references into the Learning Library and Learning Network feed. Videos open in YouTube's player; the library saves their links and metadata, not ripped video files. Image results save their source links, thumbnails and available license metadata, not a copy of every original image.

@@ -20,6 +20,21 @@
     ['Explain the Bible\'s picture of the heavens and how to test it', 'faith'], ['Write a one-page website for barAngel Technology', 'site']
   ];
   const S = { thread: null, threads: [], mode: 'general', agent: null, action: null, tray: [], busy: false, speak: false, rec: null, els: {} };
+  // Shared device profile used by the Learning Network and the Intelligence Core.
+  function learningOwnerId() {
+    const key = 'bw_learning_owner_v1';
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
 
   /* ---------- threads ---------- */
   const loadThreads = () => { try { S.threads = JSON.parse(localStorage.getItem('bw_threads') || '[]'); } catch (e) { S.threads = []; } };
@@ -227,11 +242,12 @@
         if (!msgs.length || msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: (text || 'Describe this image.') + docText.slice(0, 9000) });
         else if (docText) msgs[msgs.length - 1].content += docText.slice(0, 9000);
         const payload = { messages: msgs, mode, agent: S.agent, images,
+          owner: learningOwnerId(),
           web: action === 'web' || S.thread.web,
           max_tokens: (mode === 'site' || mode === 'write' || mode === 'code') ? 2500 : 1500 };
         let j;
         if (BW.apiStream) {
-          let streamed = '', provider = '', sources = [], streamError = '';
+          let streamed = '', provider = '', sources = [], streamError = '', memorySaved = false;
           let streamEl = null, mdEl = null, renderQueued = false;
           const temp = { id: BW.uid(), thread: S.thread.id, ts: Date.now(), role: 'ai', text: '' };
           await BW.apiStream('/api/chat/stream', { body: payload, timeout: 180000 }, event => {
@@ -258,6 +274,7 @@
             } else if (event.type === 'done') {
               provider = event.provider || '';
               sources = event.sources || [];
+              memorySaved = !!event.memory_saved;
             } else if (event.type === 'error') {
               streamError = event.error || 'The AI response stream failed.';
             }
@@ -274,12 +291,13 @@
           }
           t.remove();
           if (streamError) throw new Error(streamError);
-          j = { reply: streamed, provider, sources };
+          j = { reply: streamed, provider, sources, memory_saved: memorySaved };
         } else {
           j = await BW.api('/api/chat', { body: payload, timeout: 120000 });
           t.remove();
           await add({ role: 'ai', text: j.reply, sources: j.sources || [], provider: j.provider });
         }
+        if (j.memory_saved) BW.toast('Saved to your barAngel knowledge memory.');
         if (S.speak) speak(j.reply);
         if ((action === 'web' || S.thread.web) && BW.explore && text) BW.explore.quick(text);
       }
