@@ -248,18 +248,43 @@
     }
   };
 
-  /* ---------- MORE menu ---------- */
+  /* ---------- MORE menu + cross-platform app installation ---------- */
   let installEvt = null;
+  let appInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', () => { appInstalled = true; installEvt = null; BW.toast('Wonder AI installed successfully'); });
+  function installHelpSheet() {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isEdge = /Edg\//i.test(ua);
+    const isChrome = /Chrome\//i.test(ua) && !isEdge;
+    const platform = isAndroid
+      ? '<h4>Android</h4><ol><li>Open Wonder AI in Chrome.</li><li>Tap the ⋮ menu in the top-right corner.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. Wonder AI will appear with its own icon in your apps.</li></ol>'
+      : '<h4>Windows, Ubuntu/Linux or macOS</h4><ol><li>Open Wonder AI in Chrome or Microsoft Edge.</li><li>Open the browser menu or use the install icon near the address bar.</li><li>In Chrome choose <b>Install Wonder AI</b> (or <b>Save and share → Install page as app</b>). In Edge choose <b>Apps → Install this site as an app</b>.</li><li>Confirm. Launch Wonder AI from your applications menu or desktop shortcut.</li></ol>';
+    const extra = isAndroid ? 'If the install option is missing, update Chrome and open the site directly over HTTPS.' :
+      (isChrome || isEdge ? 'If the install option is missing, refresh the page, make sure the site is open over HTTPS, and check the browser menu.' : 'Use Chrome or Edge for the most reliable desktop installation experience.');
+    BW.sheet('<h3 class="gold">Install barAngel Wonder AI</h3><p class="mut">Install the website as an app. It gets its own icon and opens in a separate app window.</p>'+platform+'<p class="mut">'+extra+'</p><p class="mut">The app shell can open offline after it has been cached. AI chat, research, generated media and other live services still need an internet connection.</p>', {full:true});
+  }
   function moreSheet() {
     const items = [
       ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
       ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
     ];
+    const installButton = appInstalled
+      ? '<button class="btn sm" id="m-inst" disabled>✓ App installed</button>'
+      : '<button class="btn gold sm" id="m-inst">Install Wonder AI</button>';
     const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}</div>
-      <div class="btns"><a class="btn sm" href="admin.html">Admin</a>${installEvt ? '<button class="btn gold sm" id="m-inst">Install app</button>' : ''}</div>
-      <p class="mut" style="margin-top:10px;font-size:.8rem">On iPhone: Share → Add to Home Screen. On Android: menu → Install app.</p>`);
-    const b = $('#m-inst', o); if (b) b.onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; o.close(); };
+      <div class="btns"><a class="btn sm" href="admin.html">Admin</a>${installButton}</div>
+      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android, Windows, Ubuntu/Linux or macOS. It opens in its own app window.</p>`);
+    const b = $('#m-inst', o);
+    if (b && !appInstalled) b.onclick = async () => {
+      if (installEvt) {
+        installEvt.prompt();
+        const choice = await installEvt.userChoice;
+        installEvt = null;
+        if (choice && choice.outcome === 'accepted') { appInstalled = true; o.close(); }
+      } else installHelpSheet();
+    };
   }
 
   /* ---------- boot ---------- */
