@@ -37,6 +37,7 @@ jobs:
           node --check studio.js
           node --check admin.js
           node --check explore.js
+          node --check learning-network.js
           node --check gen.js
           node --check service-worker.js
           node --check --input-type=module < cloudflare/src/index.js

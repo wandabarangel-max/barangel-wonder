@@ -140,6 +140,29 @@ def ddg(q):
                         "url": t["FirstURL"]})
     return out
 
+ 
+def commons_images(q, n=8):
+    """Search Wikimedia Commons for reference images and expose license metadata."""
+    r = _get("https://commons.wikimedia.org/w/api.php", params={
+        "action": "query", "generator": "search", "gsrsearch": "filetype:bitmap " + q,
+        "gsrnamespace": 6, "gsrlimit": min(max(int(n), 1), 12), "prop": "imageinfo",
+        "iiprop": "url|extmetadata", "iiurlwidth": 720, "format": "json"}, timeout=12)
+    out = []
+    pages = (r.json().get("query") or {}).get("pages") or {}
+    for item in pages.values():
+        info = (item.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        def plain(key):
+            return _strip((meta.get(key) or {}).get("value", ""))[:180]
+        thumb = info.get("thumburl") or info.get("url")
+        if thumb:
+            out.append({"source": "images", "title": _strip(item.get("title", "")).replace("File:", ""),
+                        "snippet": plain("ImageDescription") or plain("ObjectName"),
+                        "url": info.get("descriptionurl") or info.get("url", ""),
+                        "thumb": thumb, "license": plain("LicenseShortName"),
+                        "artist": plain("Artist"), "id": str(item.get("pageid", ""))})
+    return out
+
 
 PIPED = ["https://pipedapi.kavin.rocks", "https://api.piped.private.coffee"]
 
@@ -175,13 +198,13 @@ def youtube(q, n=8):
     return []
 
 
-SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "web": brave, "video": youtube}
+SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "web": brave, "video": youtube, "images": commons_images}
 
 
 def run(q, src="all"):
     names = list(SOURCES) if src == "all" else [src] if src in SOURCES else []
     res, errs = {}, {}
-    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+    with cf.ThreadPoolExecutor(max_workers=7) as ex:
         futs = {ex.submit(SOURCES[n], q): n for n in names}
         for f in cf.as_completed(futs):
             n = futs[f]
