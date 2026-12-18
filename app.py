@@ -91,7 +91,8 @@ def status():
             "id": r["id"], "name": r["name"], "model": r["model"], "enabled": r["enabled"],
             "ready": apis.ready(r), "note": r.get("note", "")})
     return jsonify(ok=True, version=VERSION, providers=out, github=bool(store.gh_conf()),
-                   youtube=bool(os.environ.get("YOUTUBE_KEY")), admin=auth.configured())
+                   youtube=bool(os.environ.get("YOUTUBE_KEY")), web_search=bool(os.environ.get("BRAVE_SEARCH_KEY")),
+                   cloud_configured=store.cloud_configured(), admin=auth.configured())
 
 
 # ------------------------------------------------------------------- AI ----
