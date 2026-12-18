@@ -2,6 +2,7 @@
 import os
 import re
 import html
+from html.parser import HTMLParser
 import concurrent.futures as cf
 from urllib.parse import quote
 
@@ -20,6 +21,67 @@ def _get(url, **kw):
 
 def _strip(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+\n
+def brave(q, n=6):
+    """Optional Brave web search. A missing key leaves the free public sources available."""
+    key = os.environ.get("BRAVE_SEARCH_KEY")
+    if not key:
+        return []
+    r = _get("https://api.search.brave.com/res/v1/web/search",
+             headers={**H, "X-Subscription-Token": key},
+             params={"q": q, "count": min(max(int(n), 1), 10), "safesearch": "moderate"},
+             timeout=12)
+    r.raise_for_status()
+    out = []
+    for item in (r.json().get("web") or {}).get("results", [])[:n]:
+        out.append({"source": "brave", "title": item.get("title", ""),
+                    "snippet": item.get("description", "")[:500], "url": item.get("url", ""),
+                    "age": item.get("age", "")})
+    return out
+
+
+class _ReadablePage(HTMLParser):
+    SKIP = {"script", "style", "noscript", "svg", "nav", "footer", "header"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip = 0
+        self.title_mode = False
+        self.title = []
+        self.text = []
+        self.description = ""
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in self.SKIP:
+            self.skip += 1
+        if tag == "title":
+            self.title_mode = True
+        if tag == "meta" and attrs.get("name", "").lower() == "description":
+            self.description = attrs.get("content", "")[:500]
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.skip:
+            self.skip -= 1
+        if tag == "title":
+            self.title_mode = False
+    def handle_data(self, data):
+        value = re.sub(r"\\s+", " ", data or "").strip()
+        if not value:
+            return
+        if self.title_mode:
+            self.title.append(value)
+        elif not self.skip:
+            self.text.append(value)
+
+
+def extract_page(raw, content_type="text/html"):
+    """Extract readable text from a bounded HTML or plain-text response."""
+    decoded = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
+    if "text/html" not in content_type.lower():
+        return {"title": "", "description": "", "text": re.sub(r"\\s+", " ", decoded).strip()[:14000]}
+    parser = _ReadablePage()
+    parser.feed(decoded[:1_500_000])
+    return {"title": " ".join(parser.title)[:300], "description": parser.description,
+            "text": re.sub(r"\\s+", " ", " ".join(parser.text)).strip()[:14000]}
 
 
 def wikipedia(q, n=5):
@@ -112,13 +174,13 @@ def youtube(q, n=8):
     return []
 
 
-SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "video": youtube}
+SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "web": brave, "video": youtube}
 
 
 def run(q, src="all"):
     names = list(SOURCES) if src == "all" else [src] if src in SOURCES else []
     res, errs = {}, {}
-    with cf.ThreadPoolExecutor(max_workers=5) as ex:
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
         futs = {ex.submit(SOURCES[n], q): n for n in names}
         for f in cf.as_completed(futs):
             n = futs[f]
@@ -126,14 +188,14 @@ def run(q, src="all"):
                 res[n] = f.result()
             except Exception as e:
                 res[n], errs[n] = [], str(e)[:120]
-    return {"results": res, "errors": errs, "youtube_key": bool(os.environ.get("YOUTUBE_KEY"))}
+    return {"results": res, "errors": errs, "youtube_key": bool(os.environ.get("YOUTUBE_KEY")),\n            "brave_key": bool(os.environ.get("BRAVE_SEARCH_KEY"))}
 
 
 def quick(q):
     """Compact context for chat 'search the web' mode."""
     out = []
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
-        fs = [ex.submit(wikipedia, q, 3), ex.submit(openalex, q, 2), ex.submit(ddg, q)]
+        fs = [ex.submit(wikipedia, q, 3), ex.submit(openalex, q, 2), ex.submit(ddg, q)]\n        if os.environ.get("BRAVE_SEARCH_KEY"):\n            fs.append(ex.submit(brave, q, 4))
         for f in fs:
             try:
                 out += f.result()
