@@ -79,6 +79,57 @@
     if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
     return j;
   };
+
+  // Consume server-sent chat events without buffering the full response.
+  BW.apiStream = async (path, opt = {}, onEvent = () => {}) => {
+    const base = BW.backend();
+    if (!base) throw new Error('NO_BACKEND');
+    const headers = { 'Content-Type': 'application/json' }, tok = BW.adminToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), opt.timeout || 180000);
+    try {
+      const res = await fetch(base + path, {
+        method: 'POST', headers, body: JSON.stringify(opt.body || {}),
+        signal: ctl.signal
+      });
+      if (!res.ok) {
+        let j = null;
+        try { j = await res.json(); } catch (_) {}
+        throw new Error((j && j.error) || 'Server error ' + res.status);
+      }
+      if (!res.body) throw new Error('This browser does not support streaming responses.');
+      const reader = res.body.getReader(), decoder = new TextDecoder();
+      let buffer = '';
+      const dispatch = frame => {
+        const data = frame.split('\n').filter(line => line.startsWith('data:'))
+          .map(line => line.slice(5).trim()).join('\n');
+        if (!data) return;
+        try { onEvent(JSON.parse(data)); } catch (e) {
+          if (e instanceof SyntaxError) return;
+          throw e;
+        }
+      };
+      while (true) {
+        const part = await reader.read();
+        buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
+        buffer = buffer.replace(/\r\n/g, '\n');
+        let cut;
+        while ((cut = buffer.indexOf('\n\n')) !== -1) {
+          dispatch(buffer.slice(0, cut));
+          buffer = buffer.slice(cut + 2);
+        }
+        if (part.done) break;
+      }
+      if (buffer.trim()) dispatch(buffer);
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error('The response stream timed out. Please try again.');
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
   BW.apiBlob = async url => {
     const base = BW.backend();
     const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
