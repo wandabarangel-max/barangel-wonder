@@ -24,6 +24,7 @@
   const GATE = { salt: '88806c5d05c2695e71e26f7ebab3fcf6', hash: '2ef7f8d866f75032917f12052784558fca50aa3586c56c2b365faff27b57fba1', iterations: 200000 };
   const PLATFORMS = [
     ['Wonder AI engine', 'Working', 'Chat, image, video, voice and search through your backend.'],
+    ['Wonder AI Cloud', 'Setup required', 'Cloudflare Workers AI chat, persistent R2 files and D1 metadata. See the cloud setup guide.'],
     ['YouTube', 'Working', 'Search and watch inside the app. Downloads are not included.'],
     ['Internet Archive', 'Working', 'Public books, films and audio with direct downloads.'],
     ['Wikipedia · OpenAlex · DuckDuckGo', 'Working', 'Free public knowledge sources.'],
