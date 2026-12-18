@@ -54,6 +54,9 @@ CF = "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}"
 
 DEFAULT_APIS = [
     # ------------------------------------------------------------- CHAT ----
+    _a("wonder-cloud-chat", "Wonder AI Cloud (Workers AI)", "chat", "openai_chat",
+       "{WONDER_CLOUD_URL}/v1", "@cf/meta/llama-3.1-8b-instruct-fp8-fast", "WONDER_CLOUD_TOKEN",
+       note="Independent Cloudflare LLM + daily free Workers AI allocation; needs cloud Worker setup"),
     _a("groq-chat", "Groq", "chat", "openai_chat", "https://api.groq.com/openai/v1",
        "openai/gpt-oss-120b", "GROQ_KEY", note="~1000 req/day free, very fast"),
     _a("zai-chat", "Z.AI GLM", "chat", "openai_chat", "https://api.z.ai/api/paas/v4",
