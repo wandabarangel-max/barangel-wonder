@@ -75,6 +75,29 @@
   const svgFrom = t => { const m = t.match(/```svg\s*([\s\S]*?)```/i) || t.match(/(<svg[\s\S]*?<\/svg>)/i); return m ? m[1].trim() : null; };
   const htmlFrom = t => { const m = t.match(/```html\s*([\s\S]*?)```/i); return m ? m[1].trim() : null; };
 
+  // Repair UTF-8 text that was mistakenly decoded as Latin-1/Windows-1252 upstream.
+  // Only run when multiple characteristic mojibake markers are present, to avoid
+  // changing legitimate multilingual text. This also repairs messages saved earlier.
+  function repairEncoding(value) {
+    const source = String(value || '');
+    const markers = (source.match(/(?:â[\u0080-\u00bf]|Ã[\u0080-\u00bf]|Â[\u0080-\u00bf])/g) || []).length;
+    if (markers < 2) return source;
+    const cp1252 = { '€':0x80, '‚':0x82, 'ƒ':0x83, '„':0x84, '…':0x85, '†':0x86, '‡':0x87, 'ˆ':0x88, '‰':0x89, 'Š':0x8a, '‹':0x8b, 'Œ':0x8c, 'Ž':0x8e, '‘':0x91, '’':0x92, '“':0x93, '”':0x94, '•':0x95, '–':0x96, '—':0x97, '™':0x99, 'š':0x9a, '›':0x9b, 'œ':0x9c, 'ž':0x9e, 'Ÿ':0x9f };
+    try {
+      const bytes = [];
+      for (const ch of source) {
+        const cp = ch.codePointAt(0);
+        if (cp <= 0xff) bytes.push(cp);
+        else if (Object.prototype.hasOwnProperty.call(cp1252, ch)) bytes.push(cp1252[ch]);
+        else return source;
+      }
+      const repaired = new TextDecoder('utf-8', { fatal: false }).decode(new Uint8Array(bytes));
+      const before = (source.match(/(?:â[\u0080-\u00bf]|Ã[\u0080-\u00bf]|Â[\u0080-\u00bf])/g) || []).length;
+      const after = (repaired.match(/(?:â[\u0080-\u00bf]|Ã[\u0080-\u00bf]|Â[\u0080-\u00bf])/g) || []).length;
+      return after < before ? repaired : source;
+    } catch (_) { return source; }
+  }
+
   async function bubble(m) {
     const d = document.createElement('div'); d.className = 'msg ' + (m.role === 'user' ? 'user' : 'ai'); d.dataset.id = m.id;
     let h = '';
