@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">barAngel Wonder AI app icon</title>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".4" stop-color="#e9b83d"/><stop offset=".75" stop-color="#a86b13"/><stop offset="1" stop-color="#ffe58b"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bafcff"/><stop offset=".5" stop-color="#1cc8f4"/><stop offset="1" stop-color="#0751a8"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#17202a"/><stop offset="1" stop-color="#020306"/></radialGradient>
+ <radialGradient id="flare"><stop stop-color="#fff9d7"/><stop offset=".2" stop-color="#ffe17c" stop-opacity=".9"/><stop offset="1" stop-color="#ffe17c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+
+<circle cx="256" cy="222" r="143" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M113 222h286M256 79c-48 43-73 91-73 143s25 100 73 143M256 79c48 43 73 91 73 143s-25 100-73 143" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".5"/>
+<path d="M137 161c68 32 170 32 238 0M137 283c68-32 170-32 238 0" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".4"/>
+<path d="M256 22v56" stroke="url(#gold)" stroke-width="5"/><circle cx="256" cy="25" r="44" fill="url(#flare)"/><path d="M256 7v36M238 25h36M243 12l26 26M269 12l-26 26" stroke="#fff4c1" stroke-width="3"/>
+<path d="M68 326h62v-24h-30M444 326h-62v-24h30M90 357h42v20h-24M422 357h-42v20h24" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="302" r="7" fill="#080b11" stroke="url(#gold)" stroke-width="4"/><circle cx="412" cy="302" r="7" fill="#080b11" stroke="url(#gold)" stroke-width="4"/>
+<path d="M115 377 256 116l141 261h-58l-83-153-83 153z" fill="#06090e" stroke="url(#gold)" stroke-width="15" stroke-linejoin="round"/>
+<path d="M256 239l38 39-38 62-38-62z" fill="url(#blue)" stroke="#c4fbff" stroke-width="4"/>
+<path d="M256 255v43M235 277h42" stroke="#efffff" stroke-width="3"/>
+<path d="M90 411Q256 450 422 411" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+<path d="M170 445h172" stroke="url(#blue)" stroke-width="4" opacity=".8"/>
+</svg>
