@@ -34,7 +34,7 @@
     $('#a-out').classList.remove('hide');
     try { await BW.api('/api/admin/me'); } catch (e) { sessionStorage.removeItem('bw_admin'); return login('Please log in again.'); }
     r.innerHTML = `<h2 class="gold" style="margin:8px 0">Admin</h2>
-      <div class="tabs" id="a-tabs"><button data-t="images">Images</button><button data-t="feed">Feed</button><button data-t="pages">Pages</button><button data-t="apis">API Manager</button><button data-t="settings">Settings</button></div><div id="a-body"></div>`;
+      <div class="tabs" id="a-tabs"><button data-t="images">Images</button><button data-t="feed">Feed</button><button data-t="pages">Pages</button><button data-t="techstudio">Technology Studio</button><button data-t="apis">API Manager</button><button data-t="settings">Settings</button></div><div id="a-body"></div>`;
     $('#a-tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); };
     tab(cur || 'images');
   }
@@ -42,7 +42,7 @@
     cur = t;
     $$tabs(t);
     const body = $('#a-body');
-    ({ images, feed, pages, apis, settings })[t](body);
+    ({ images, feed, pages, techstudio: technologyStudio, apis, settings })[t](body);
   }
   function $$tabs(t) { BW.$$('#a-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
@@ -175,6 +175,26 @@
     load('site');
   }
 
+  /* ---------- visual Technology content studio ---------- */
+  async function technologyStudio(body) {
+    let rows = await BW.data('technology', []).catch(() => []); rows = Array.isArray(rows) ? rows.slice() : [];
+    const slots = await BW.data('images', {}).catch(() => ({}));
+    body.innerHTML = '<div class="banner"><b>Technology Studio</b> — create a subject, add its explanation, choose an image slot and publish. Empty image slots stay hidden on the public site; unused uploads remain in Admin.</div><div class="row" style="justify-content:space-between"><h3 class="gold">Technology subjects</h3><button class="btn gold" id="ts-new">＋ New subject</button></div><div id="ts-list" class="grid"></div><div id="ts-editor"></div>';
+    const list = $('#ts-list', body), editor = $('#ts-editor', body);
+    const draw = () => { list.innerHTML = rows.map((r,i) => '<article class="card"><span class="badge">PUBLISHED SUBJECT</span>' + (r.slot && slots[r.slot] ? '<img src="'+esc(slots[r.slot])+'" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:9px;margin:8px 0">' : '') + '<h3>'+esc(r.title||'Untitled')+'</h3><p class="mut">'+esc((r.text||'').slice(0,150))+'</p><div class="btns"><button class="btn sm" data-ts-edit="'+i+'">Edit</button><button class="btn sm" data-ts-up="'+i+'">↑</button><button class="btn sm" data-ts-down="'+i+'">↓</button><button class="btn sm" data-ts-del="'+i+'">Delete</button></div></article>').join('') || '<p class="mut">No published technology subjects yet. Add the first one.</p>'; };
+    const form = (r, i) => { r = r || {}; i = i === undefined ? -1 : i;
+      editor.innerHTML = '<section class="card"><h3 class="gold">' + (i < 0 ? 'Create technology subject' : 'Edit technology subject') + '</h3><label class="f">Subject title</label><input id="ts-title" maxlength="100" value="' + esc(r.title||'') + '" placeholder="e.g. Advanced Manufacturing"><label class="f">Short explanation</label><textarea id="ts-text" rows="4" maxlength="1800" placeholder="Explain what this technology is and why it matters…">' + esc(r.text||'') + '</textarea><label class="f">Detailed information</label><textarea id="ts-detail" rows="5" maxlength="5000" placeholder="Add the fuller explanation, principles, applications and learning path…">' + esc(r.detail||'') + '</textarea><label class="f">Key topics (comma separated)</label><input id="ts-points" value="' + esc((r.points||[]).join(', ')) + '" placeholder="principles, components, applications"><label class="f">Image slot (optional — assign an uploaded image later)</label><input id="ts-slot" list="ts-slots" value="' + esc(r.slot||'') + '" placeholder="e.g. tech-energy"><datalist id="ts-slots">' + [...new Set(Object.keys(slots).concat(rows.map(x=>x.slot).filter(Boolean)))].map(s=>'<option value="'+esc(s)+'">').join('') + '</datalist><label class="f">Specialist bot</label><select id="ts-bot"><option value="innovation-scout">barAngel Innovation Scout</option><option value="engineer-tutor">Engineer Study Tutor</option><option value="technologist-tutor">Technologist Study Tutor</option><option value="technician-tutor">Technician Study Tutor</option><option value="resource-scout">Resource Scout</option><option value="source-analyst">Source Analyst</option></select><div class="btns"><button class="btn gold" id="ts-publish">Publish now</button><button class="btn" id="ts-cancel">Cancel</button></div><p class="mut" id="ts-status" aria-live="polite"></p></section>';
+      $('#ts-bot',editor).value = r.bot || 'innovation-scout'; $('#ts-cancel',editor).onclick = () => editor.replaceChildren();
+      $('#ts-publish',editor).onclick = async () => { const title=$('#ts-title',editor).value.trim(), desc=$('#ts-text',editor).value.trim(); if(!title||!desc)return toast('Add a title and explanation before publishing.');
+        const item={id:r.id||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),title:title,text:desc,detail:$('#ts-detail',editor).value.trim(),points:$('#ts-points',editor).value.split(',').map(x=>x.trim()).filter(Boolean),slot:$('#ts-slot',editor).value.trim(),bot:$('#ts-bot',editor).value};
+        if(i<0)rows.push(item);else rows[i]=item; const btn=$('#ts-publish',editor);btn.disabled=true;$('#ts-status',editor).textContent='Publishing…';
+        try { const j=await BW.api('/api/admin/data/technology',{method:'PUT',body:rows,timeout:60000}); BW.cache.technology=rows; editor.innerHTML='<div class="banner good">Published. '+esc(j.note||'Technology content saved.')+'</div>'; draw(); toast('Technology subject published'); }
+        catch(e) { if(i<0)rows.pop();else rows[i]=r;btn.disabled=false;$('#ts-status',editor).textContent=BW.explain(e);toast('Publish failed — check backend connection and admin login.'); }
+      };
+    };
+    body.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ts-new')return form({},-1);if(b.dataset.tsEdit!==undefined)return form(rows[+b.dataset.tsEdit],+b.dataset.tsEdit);if(b.dataset.tsDel!==undefined){const n=+b.dataset.tsDel;if(confirm('Delete this Technology subject from the public page?')){rows.splice(n,1);draw();editor.replaceChildren();}}if(b.dataset.tsUp!==undefined){const n=+b.dataset.tsUp;if(n>0)[rows[n-1],rows[n]]=[rows[n],rows[n-1]];draw();}if(b.dataset.tsDown!==undefined){const n=+b.dataset.tsDown;if(n<rows.length-1)[rows[n+1],rows[n]]=[rows[n],rows[n+1]];draw();}};
+    draw();
+  }
   /* ---------- API manager ---------- */
   async function apis(body) {
     let data;

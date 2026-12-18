@@ -1,14 +1,245 @@
 [
-  {"id":"mechanical","title":"Mechanical Engineering","slot":"tech-mechanical","text":"Machines, engines, turbines and manufacturing systems. barAngel's documented development method goes from concept and calculation to prototype, testing and improvement.","points":["Machines","Engines","Turbines","Manufacturing","Prototyping"]},
-  {"id":"automotive","title":"Automotive and Transportation","slot":"tech-automotive","text":"Supercars, EVs, hybrids, motorcycles and intelligent transportation. These are engineering interests and design concepts, not claims of manufactured products.","points":["Vehicle design","EV concepts","Powertrains","Transport safety"]},
-  {"id":"energy","title":"Energy Technology","slot":"tech-energy","text":"Batteries, capacitors, renewable energy, hydrogen and new energy concepts, explored through research, calculations and careful testing.","points":["Batteries","Renewables","Energy storage","Efficiency"]},
-  {"id":"ai","title":"Artificial Intelligence and Computing","slot":"tech-ai","text":"The Wonder AI PWA combines a browser-based interface with a Flask backend and configurable AI-provider fallback. Its documented tools include chat, web search, image and video generation, website building and study support.","points":["AI systems","Software","Web applications","Responsible AI"]},
-  {"id":"robotics","title":"Robotics and Mechatronics","slot":"tech-robotics","text":"Explore autonomous machines, sensors, actuators and control systems, starting with safe simulations and small supervised prototypes.","points":["Robots","Sensors","Actuators","Control systems"]},
-  {"id":"electrical","title":"Electrical and Electronic Engineering","slot":"tech-electrical","text":"Electrical machines, power electronics and communication. Learn fundamentals and use qualified supervision for practical work with electricity.","points":["Electrical machines","Power electronics","Circuits","Communications"]},
-  {"id":"agri","title":"Agricultural Technology","slot":"tech-agri","text":"Machinery, automated farming, food processing and irrigation. Explore practical, affordable ideas for productive and resource-conscious farming.","points":["Smart farming","Irrigation","Food processing","Sensors"]},
-  {"id":"water","title":"Water and Environmental Technology","slot":"tech-water","text":"Purification, extraction, harvesting and recycling, with attention to environmental impact, maintenance and local conditions.","points":["Purification","Water harvesting","Reuse","Monitoring"]},
-  {"id":"materials","title":"Materials and Manufacturing","slot":"tech-materials","text":"Advanced materials, fabrication, welding, machining and additive manufacturing. Workshop activities require trained supervision and appropriate safety equipment.","points":["Materials","Fabrication","Machining","3D printing"]},
-  {"id":"construction","title":"Construction and Infrastructure","slot":"tech-construction","text":"Advanced buildings, smart structures and industrial facilities, designed around safety, durability and useful services.","points":["Buildings","Infrastructure","Smart structures","Sustainability"]},
-  {"id":"consumer","title":"Consumer and Everyday Technology","slot":"tech-consumer","text":"Appliances, electronics and household machinery. Understand how everyday products work and how to make them more useful and efficient.","points":["Appliances","Electronics","Repair","Efficiency"]},
-  {"id":"philosophy","title":"The barAngel Development Method","slot":"barangel-lab","text":"The README describes a practical process: imagine, research, discover, conceptualise, design, calculate, simulate, experiment, prototype, manufacture, test, improve and commercialise.","points":["Imagine","Research","Design","Prototype","Test","Improve"]}
+  {
+    "id": "mechanical",
+    "title": "Mechanical Engineering",
+    "slot": "tech-mechanical",
+    "text": "Machines, engines, turbines and manufacturing systems. barAngel's documented development method goes from concept and calculation to prototype, testing and improvement.",
+    "points": [
+      "Machines",
+      "Engines",
+      "Turbines",
+      "Manufacturing",
+      "Prototyping"
+    ],
+    "detail": "Mechanical engineering studies forces, motion, energy and materials to create machines and systems. Explore engineering drawing, statics, dynamics, strength of materials, machine elements, manufacturing, maintenance and design validation. A technology pathway connects theory to CAD models, workshop processes, inspection and reliable products.",
+    "applications": [
+      "Machines",
+      "Engines",
+      "Turbines",
+      "Manufacturing"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "automotive",
+    "title": "Automotive and Transportation",
+    "slot": "tech-automotive",
+    "text": "Supercars, EVs, hybrids, motorcycles and intelligent transportation. These are engineering interests and design concepts, not claims of manufactured products.",
+    "points": [
+      "Vehicle design",
+      "EV concepts",
+      "Powertrains",
+      "Transport safety"
+    ],
+    "detail": "Automotive technology connects engines, transmissions, chassis, braking, steering, suspension, electrical systems, diagnostics and vehicle design. Study internal-combustion and electric drivetrains, hybrid architectures, efficiency, emissions, road safety and maintenance. Treat SHAMAYIM R1 as a concept until engineering analysis and independent testing validate it.",
+    "applications": [
+      "Vehicle design",
+      "EV concepts",
+      "Powertrains",
+      "Transport safety"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "energy",
+    "title": "Energy Technology",
+    "slot": "tech-energy",
+    "text": "Batteries, capacitors, renewable energy, hydrogen and new energy concepts, explored through research, calculations and careful testing.",
+    "points": [
+      "Batteries",
+      "Renewables",
+      "Energy storage",
+      "Efficiency"
+    ],
+    "detail": "Energy technology covers generation, conversion, storage, distribution and efficient use. Study electrical power, solar and wind systems, batteries, capacitors, thermal systems, grid integration and lifecycle impacts. Hydrogen is a research topic whose production, storage, safety, cost and lifecycle performance must be independently assessed.",
+    "applications": [
+      "Batteries",
+      "Renewables",
+      "Energy storage",
+      "Efficiency"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "ai",
+    "title": "Artificial Intelligence and Computing",
+    "slot": "tech-ai",
+    "text": "The Wonder AI PWA combines a browser-based interface with a Flask backend and configurable AI-provider fallback. Its documented tools include chat, web search, image and video generation, website building and study support.",
+    "points": [
+      "AI systems",
+      "Software",
+      "Web applications",
+      "Responsible AI"
+    ],
+    "detail": "Artificial intelligence combines data, algorithms, software, computing hardware and evaluation. Learn Python, data preparation, machine learning, neural networks, language models, retrieval, tool use, user experience, privacy and responsible evaluation. Wonder AI is a developing barAngel platform; provider availability depends on backend configuration and successful runtime tests.",
+    "applications": [
+      "AI systems",
+      "Software",
+      "Web applications",
+      "Responsible AI"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "robotics",
+    "title": "Robotics and Mechatronics",
+    "slot": "tech-robotics",
+    "text": "Explore autonomous machines, sensors, actuators and control systems, starting with safe simulations and small supervised prototypes.",
+    "points": [
+      "Robots",
+      "Sensors",
+      "Actuators",
+      "Control systems"
+    ],
+    "detail": "Robotics integrates mechanical structures, motors, sensors, electronics, embedded software and feedback control. Study kinematics, dynamics, sensing, actuators, control loops, navigation, simulation and human-machine interaction. Begin with simulations and supervised low-risk prototypes, then document testing and limitations.",
+    "applications": [
+      "Robots",
+      "Sensors",
+      "Actuators",
+      "Control systems"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "electrical",
+    "title": "Electrical and Electronic Engineering",
+    "slot": "tech-electrical",
+    "text": "Electrical machines, power electronics and communication. Learn fundamentals and use qualified supervision for practical work with electricity.",
+    "points": [
+      "Electrical machines",
+      "Power electronics",
+      "Circuits",
+      "Communications"
+    ],
+    "detail": "Electrical and electronic engineering covers circuits, electrical machines, power conversion, measurement, signals, communications and control. Learn voltage, current, resistance, power, AC/DC behaviour, circuit analysis, motors, generators and electronic components. Practical electrical work requires qualified supervision and appropriate isolation and safety procedures.",
+    "applications": [
+      "Electrical machines",
+      "Power electronics",
+      "Circuits",
+      "Communications"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "agri",
+    "title": "Agricultural Technology",
+    "slot": "tech-agri",
+    "text": "Machinery, automated farming, food processing and irrigation. Explore practical, affordable ideas for productive and resource-conscious farming.",
+    "points": [
+      "Smart farming",
+      "Irrigation",
+      "Food processing",
+      "Sensors"
+    ],
+    "detail": "Agricultural technology applies machines, sensors, irrigation, processing, storage and data systems to farming. Explore soil and water management, mechanisation, post-harvest handling, food processing, renewable-powered systems and repairability. Design around local crops, climate, affordability, maintainability and farmer needs.",
+    "applications": [
+      "Smart farming",
+      "Irrigation",
+      "Food processing",
+      "Sensors"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "water",
+    "title": "Water and Environmental Technology",
+    "slot": "tech-water",
+    "text": "Purification, extraction, harvesting and recycling, with attention to environmental impact, maintenance and local conditions.",
+    "points": [
+      "Purification",
+      "Water harvesting",
+      "Reuse",
+      "Monitoring"
+    ],
+    "detail": "Water and environmental technology includes sourcing, pumping, treatment, storage, monitoring, reuse and ecosystem protection. Study fluid mechanics, filtration, disinfection, water quality, pumps, distribution losses and environmental assessment. Any drinking-water solution must be validated against relevant water-quality standards before use.",
+    "applications": [
+      "Purification",
+      "Water harvesting",
+      "Reuse",
+      "Monitoring"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "materials",
+    "title": "Materials and Manufacturing",
+    "slot": "tech-materials",
+    "text": "Advanced materials, fabrication, welding, machining and additive manufacturing. Workshop activities require trained supervision and appropriate safety equipment.",
+    "points": [
+      "Materials",
+      "Fabrication",
+      "Machining",
+      "3D printing"
+    ],
+    "detail": "Materials and manufacturing connects material properties with forming, joining, machining, casting, additive processes and quality control. Study metals, polymers, ceramics, composites, heat treatment, welding processes, tolerances, metrology and failure analysis. Workshop practice requires trained supervision, suitable equipment and safety controls.",
+    "applications": [
+      "Materials",
+      "Fabrication",
+      "Machining",
+      "3D printing"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "construction",
+    "title": "Construction and Infrastructure",
+    "slot": "tech-construction",
+    "text": "Advanced buildings, smart structures and industrial facilities, designed around safety, durability and useful services.",
+    "points": [
+      "Buildings",
+      "Infrastructure",
+      "Smart structures",
+      "Sustainability"
+    ],
+    "detail": "Construction and infrastructure includes structural systems, buildings, roads, utilities, water systems and industrial facilities. Study loads, materials, foundations, construction methods, building services, durability, accessibility and sustainability. Real projects require qualified design review, codes, permits and site-specific engineering.",
+    "applications": [
+      "Buildings",
+      "Infrastructure",
+      "Smart structures",
+      "Sustainability"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "consumer",
+    "title": "Consumer and Everyday Technology",
+    "slot": "tech-consumer",
+    "text": "Appliances, electronics and household machinery. Understand how everyday products work and how to make them more useful and efficient.",
+    "points": [
+      "Appliances",
+      "Electronics",
+      "Repair",
+      "Efficiency"
+    ],
+    "detail": "Everyday technology includes appliances, pumps, refrigeration, electronics, tools and household machines. Learn system diagrams, energy efficiency, components, sensors, motors, fault symptoms, preventive maintenance and repairability. Mains-powered equipment and stored-energy components should be inspected only by appropriately trained people.",
+    "applications": [
+      "Appliances",
+      "Electronics",
+      "Repair",
+      "Efficiency"
+    ],
+    "bot": "innovation-scout"
+  },
+  {
+    "id": "philosophy",
+    "title": "The barAngel Development Method",
+    "slot": "barangel-lab",
+    "text": "The README describes a practical process: imagine, research, discover, conceptualise, design, calculate, simulate, experiment, prototype, manufacture, test, improve and commercialise.",
+    "points": [
+      "Imagine",
+      "Research",
+      "Design",
+      "Prototype",
+      "Test",
+      "Improve"
+    ],
+    "detail": "The barAngel development method links imagination to practical delivery: Imagine → Research → Discover → Conceptualise → Design → Calculate → Simulate → Experiment → Prototype → Manufacture → Test → Improve → Commercialise. Each stage should produce evidence, decisions and documented learning. Separate established engineering knowledge from frontier research and original barAngel concepts.",
+    "applications": [
+      "Imagine",
+      "Research",
+      "Design",
+      "Prototype"
+    ],
+    "bot": "innovation-scout"
+  }
 ]

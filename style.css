@@ -220,3 +220,6 @@ footer.foot{margin:30px 0 10px;text-align:center;color:var(--mut);font-size:.8re
 @media(prefers-reduced-motion:reduce){
   .typing span{animation:none;opacity:.75}
 }
+
+/* barAngel Technology subject cards */
+.ba-tech-card{display:flex;gap:14px;align-items:flex-start}.ba-tech-card .ba-tech-image{width:min(34%,240px);min-height:150px;max-height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}.ba-tech-card .cb{flex:1;min-width:0}.ba-tech-detail{line-height:1.75;margin:10px 0;white-space:pre-wrap}@media(max-width:620px){.ba-tech-card{display:block}.ba-tech-card .ba-tech-image{width:100%;max-height:210px;margin-bottom:10px}}
