@@ -16,6 +16,9 @@
   const BOTS = [
     {id:'resource-scout',name:'Resource Scout',desc:'Finds useful videos, images, papers and public learning resources.'},
     {id:'study-tutor',name:'Study Tutor',desc:'Turns saved resources and prior bot notes into lessons and revision.'},
+    {id:'engineer-tutor',name:'Engineer Study Tutor',desc:'Deep theory, mathematics, modelling, engineering design and validation.'},
+    {id:'technologist-tutor',name:'Technologist Study Tutor',desc:'Applied design, system integration, manufacturing, testing and optimisation.'},
+    {id:'technician-tutor',name:'Technician Study Tutor',desc:'Components, tools, inspection, maintenance, repair and fault diagnosis.'},
     {id:'source-analyst',name:'Source Analyst',desc:'Checks source quality and separates evidence from claims.'},
     {id:'innovation-scout',name:'barAngel Innovation Scout',desc:'Connects research to African needs and practical invention.'},
     {id:'bible-researcher',name:'Bible Researcher',desc:'Studies scripture in context and compares reputable biblical resources.'}
