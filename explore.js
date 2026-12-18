@@ -14,7 +14,8 @@
       <div class="btns" style="margin-top:6px">
         ${isVid ? `<button class="btn sm gold" data-play="${esc(r.id)}" data-t="${esc(r.title)}">▶ Watch</button>` : `<a class="btn sm" target="_blank" rel="noopener" href="${esc(r.url)}">Open</a>`}
         ${r.download ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(r.download)}">Download</a>` : ''}
-        ${!isVid && r.url && r.source !== 'images' ? `<button class="btn sm" data-read="${esc(r.url)}">Read page</button>` : ''}\n        <button class="btn sm" data-save-resource="${esc(encodeURIComponent(JSON.stringify(r)))}">＋ Save</button>
+        ${!isVid && r.url && r.source !== 'images' ? `<button class="btn sm" data-read="${esc(r.url)}">Read page</button>` : ''}
+        <button class="btn sm" data-save-resource="${esc(encodeURIComponent(JSON.stringify(r)))}">＋ Save</button>
         <button class="btn sm pur" data-ask="${esc((r.title || '') + ' ' + (r.url || ''))}">Ask Wonder</button>
       </div></div></div>`;
   }
@@ -50,7 +51,8 @@
       const s = e.target.closest('[data-s]'); if (s && S.q) return run(S.q, s.dataset.s, box);
       const p = e.target.closest('[data-play]'); if (p) return BW.player.play(p.dataset.play, p.dataset.t);
       const rd = e.target.closest('[data-read]'); if (rd) { readPage(rd.dataset.read); return; }
-      const sv = e.target.closest('[data-save-resource]'); if (sv) { try { const item=JSON.parse(decodeURIComponent(sv.dataset.saveResource)); BW.learning?.save(item); BW.toast('Saved to your barAngel Library'); } catch (_) { BW.toast('Could not save this resource'); } return; }\n      const a = e.target.closest('[data-ask]'); if (a) return BW.ask('Explain this and how it connects to what I am studying: ' + a.dataset.ask);
+      const sv = e.target.closest('[data-save-resource]'); if (sv) { try { const item=JSON.parse(decodeURIComponent(sv.dataset.saveResource)); BW.learning?.save(item); BW.toast('Saved to your barAngel Library'); } catch (_) { BW.toast('Could not save this resource'); } return; }
+      const a = e.target.closest('[data-ask]'); if (a) return BW.ask('Explain this and how it connects to what I am studying: ' + a.dataset.ask);
     };
   }
 
