@@ -1,0 +1,27 @@
+import json
+import unittest
+from pathlib import Path
+
+import prompts
+
+
+class BarAngelKnowledgeTests(unittest.TestCase):
+    def test_curated_knowledge_pack_is_valid_and_complete(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "barangel_knowledge.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertIn("barAngel", data["identity"]["name"])
+        self.assertIn("SHAMAYIM", data["barangel_universe"]["canonical_identity"])
+        self.assertIn("Engineer", data["virtual_university"]["three_tiers"])
+        self.assertIn("Technologist", data["virtual_university"]["three_tiers"])
+        self.assertIn("Technician", data["virtual_university"]["three_tiers"])
+
+    def test_wonder_ai_system_prompt_loads_barangel_knowledge(self):
+        prompt = prompts.build("general")
+        self.assertIn("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE", prompt)
+        self.assertIn("SHAMAYIM R1", prompt)
+        self.assertIn("BARANGEL CONCEPT", prompt)
+        self.assertIn("Technologist", prompt)
+
+
+if __name__ == "__main__":
+    unittest.main()

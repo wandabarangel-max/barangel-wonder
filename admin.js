@@ -49,12 +49,56 @@
   /* ---------- images ---------- */
   async function images(body) {
     const map = await BW.data('images', {}).catch(() => ({}));
-    body.innerHTML = `<div class="banner">Upload a photo and assign it to a slot. Uploaded images appear in the app and are saved to your GitHub repo when the owner token is set.</div>
+    body.innerHTML = `<div class="banner">Upload one image to a named slot, or add a whole collection at once. Bulk uploads are compressed and sent one by one so progress and failures are visible. Uploaded images are saved to the app when the backend and repository publishing are configured.</div>
+      <section class="card" style="margin:12px 0"><span class="badge">BULK IMAGE IMPORT</span><h3 class="gold">Add many images at once</h3>
+        <p class="mut">Select multiple images, or select a folder of images. Each file receives a clean slot name based on its filename. You can later assign these slots to Technology, Universe, Kingdom, University and feed cards.</p>
+        <label class="f">Choose image files</label><input type="file" id="ix-bulk-files" accept="image/*" multiple>
+        <label class="f">Or choose an image folder (supported browsers)</label><input type="file" id="ix-bulk-folder" accept="image/*" multiple webkitdirectory directory>
+        <label class="f">Slot prefix (optional)</label><input id="ix-bulk-prefix" placeholder="e.g. shamayim or technology">
+        <div class="btns"><button class="btn gold" id="ix-bulk-go">Upload selected images</button></div>
+        <div id="ix-bulk-progress" class="mut" aria-live="polite"></div><div id="ix-bulk-results"></div>
+      </section>
+      <h2>Image slots</h2>
       ${SLOTS.map(s => `<div class="slot"><img src="${esc(map[s] || 'images/' + s + '.jpg')}" alt="" onerror="this.src=BW.ph('${s}')"><div style="flex:1;min-width:0"><b>${s}</b><small class="mut" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(map[s] || 'images/' + s + '.jpg')}</small></div>
         <label class="btn sm">Upload<input type="file" accept="image/*" data-slot="${s}" hidden></label></div>`).join('')}
       <h2>Other image</h2><div class="card"><label class="f">Slot name (optional)</label><input id="ix-slot" placeholder="e.g. hero-tech"><label class="f">File</label><input type="file" id="ix-file" accept="image/*"><div class="btns"><button class="btn gold" id="ix-go">Upload</button></div></div>`;
-    body.onchange = e => { const f = e.target.files[0], s = e.target.dataset.slot; if (f && s) upload(f, s); };
+    body.onchange = e => { const f = e.target.files && e.target.files[0], s = e.target.dataset.slot; if (f && s) upload(f, s); };
     $('#ix-go', body).onclick = () => { const f = $('#ix-file', body).files[0]; if (!f) return toast('Choose a file'); upload(f, $('#ix-slot', body).value.trim()); };
+    $('#ix-bulk-go', body).onclick = () => bulkUpload(body);
+  }
+  function imageSlotName(file, prefix, index) {
+    const base = String(file.name || 'image').replace(/\\.[^.]+$/, '').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 42) || 'image';
+    const suffix = '-' + String(index + 1).padStart(2, '0');
+    const stem = [prefix, base].filter(Boolean).join('-').slice(0, 40 - suffix.length);
+    return stem + suffix;
+  }
+  async function bulkUpload(body) {
+    const files = [...($('#ix-bulk-files', body).files || []), ...($('#ix-bulk-folder', body).files || [])].filter(f => f.type && f.type.startsWith('image/'));
+    if (!files.length) return toast('Choose one or more image files first.');
+    const go = $('#ix-bulk-go', body), progress = $('#ix-bulk-progress', body), results = $('#ix-bulk-results', body);
+    go.disabled = true; results.innerHTML = ''; let done = 0, failed = 0;
+    const prefix = $('#ix-bulk-prefix', body).value.trim().replace(/[^a-zA-Z0-9-]+/g, '-').toLowerCase();
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i], slot = imageSlotName(file, prefix, i);
+      progress.textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + file.name;
+      try {
+        const blob = await BW.shrink(file, 1600, .86);
+        const fd = new FormData(); fd.append('file', blob, slot + '.jpg'); fd.append('slot', slot);
+        const result = await BW.api('/api/admin/upload', { form: fd, timeout: 120000 });
+        done++;
+        results.insertAdjacentHTML('beforeend', '<p class="mut">✓ ' + esc(file.name) + ' → <b>' + esc(slot) + '</b></p>');
+      } catch (e) {
+        failed++;
+        results.insertAdjacentHTML('beforeend', '<p class="bad">✕ ' + esc(file.name) + ': ' + esc(BW.explain(e)) + '</p>');
+      }
+    }
+    progress.textContent = 'Finished: ' + done + ' uploaded, ' + failed + ' failed, ' + files.length + ' selected.';
+    go.disabled = false; BW.cache = {};
+    toast('Bulk image import finished: ' + done + ' uploaded, ' + failed + ' failed.');
+    if (done) {
+      const map = await BW.data('images', {}).catch(() => ({}));
+      results.insertAdjacentHTML('beforeend', '<p class="good">Images are now available as named slots. Assign them to a page or card in the content editor.</p>');
+    }
   }
   async function upload(file, slot) {
     toast('Uploading…');
