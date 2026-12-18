@@ -770,5 +770,133 @@ def admin_upload():
                    note=("Published to GitHub; live in about a minute." if pub["ok"] else pub["reason"]))
 
 
+
+
+# ------------------------------------------------------ Learning Network ----
+import learning_memory
+
+
+@app.get("/api/learning/library")
+@auth.rate("learning_library", 40, 60)
+def learning_library_get():
+    owner = learning_memory.valid_owner(request.args.get("owner"))
+    if not owner:
+        return fail("A valid local library profile is required.")
+    try:
+        return jsonify(ok=True, items=learning_memory.list_resources(owner),
+                       memories=learning_memory.recall(owner, limit=20))
+    except Exception as e:
+        return fail("Could not load the learning library: " + str(e)[:180], 500)
+
+
+@app.post("/api/learning/library")
+@auth.rate("learning_save", 60, 60)
+def learning_library_save():
+    d = request.get_json(silent=True) or {}
+    try:
+        item = learning_memory.save_resource(d.get("owner"), d.get("item") or {},
+                                             d.get("channel") or "Saved research")
+        return jsonify(ok=True, item=item), 201
+    except ValueError as e:
+        return fail(str(e))
+    except Exception as e:
+        app.logger.exception("Learning resource save failed")
+        return fail("Could not save this resource: " + str(e)[:160], 500)
+
+
+@app.delete("/api/learning/library/<path:rid>")
+@auth.rate("learning_delete", 30, 60)
+def learning_library_delete(rid):
+    try:
+        removed = learning_memory.delete_resource(request.args.get("owner"), rid)
+        return jsonify(ok=True, removed=removed)
+    except ValueError as e:
+        return fail(str(e))
+
+
+@app.get("/api/learning/memory")
+@auth.rate("learning_memory", 40, 60)
+def learning_memory_get():
+    try:
+        owner = learning_memory.valid_owner(request.args.get("owner"))
+        if not owner:
+            return fail("A valid local library profile is required.")
+        return jsonify(ok=True, memories=learning_memory.recall(
+            owner, request.args.get("bot"), limit=30))
+    except Exception as e:
+        return fail("Could not recall bot memory: " + str(e)[:160], 500)
+
+
+@app.post("/api/learning/bot")
+@auth.rate("learning_bot", 12, 60)
+def learning_bot_run():
+    """Search channels, recall saved notes, synthesize with a configured AI, and remember the result."""
+    d = request.get_json(silent=True) or {}
+    owner = learning_memory.valid_owner(d.get("owner"))
+    topic = str(d.get("topic") or "").strip()[:240]
+    bot = str(d.get("bot") or "resource-scout")[:60]
+    channel = str(d.get("channel") or "barAngel research")[:100]
+    if not owner:
+        return fail("A valid local library profile is required.")
+    if len(topic) < 3:
+        return fail("Enter a topic of at least three characters.")
+    bot_profiles = {
+        "resource-scout": ("Resource Scout", "Find and organise useful public videos, images, papers and learning resources. Do not claim to have watched videos or read full papers from snippets."),
+        "study-tutor": ("Study Tutor", "Teach from first principles, connect the resources to prior learning, create a structured lesson, practical examples and revision questions."),
+        "source-analyst": ("Source Analyst", "Evaluate source identity, evidence quality, date, limitations and uncertainty. Distinguish source facts from interpretation."),
+        "innovation-scout": ("barAngel Innovation Scout", "Connect credible research to useful African technology, engineering opportunities and safe prototype concepts. Separate established engineering from speculative ideas."),
+        "bible-researcher": ("Bible Researcher", "Study biblical passages in context, compare translation/public-domain source details when supplied, distinguish scripture from interpretation, and do not fabricate quotations or references.")
+    }
+    name, instructions = bot_profiles.get(bot, bot_profiles["resource-scout"])
+    try:
+        found = search.run(topic, "all")
+        rows = []
+        for group in (found.get("results") or {}).values():
+            rows.extend(group or [])
+        rows = rows[:18]
+        saved = []
+        for item in rows:
+            try:
+                saved.append(learning_memory.save_resource(owner, item, channel))
+            except ValueError:
+                continue
+        memories = learning_memory.recall(owner, bot=bot, limit=6)
+        evidence = []
+        for i, item in enumerate(rows, 1):
+            evidence.append(f"[{i}] {item.get('title','Untitled')} | {item.get('source','web')} | {item.get('url','')}\n{item.get('snippet','')}")
+        memory_text = "\n".join(f"- {m['topic']}: {m['note']}" for m in memories)
+        prompt = (
+            f"You are {name}, a persistent specialist bot in barAngel Wonder AI.\n"
+            f"Mission: {instructions}\n"
+            f"barAngel direction: practical knowledge, African innovation, engineering excellence, creative research, learning and useful technology.\n"
+            f"Channel: {channel}. Research topic: {topic}.\n\n"
+            f"RECALLED BOT MEMORY (previously saved notes; treat as context, not unquestionable truth):\n{memory_text or 'No earlier notes for this bot.'}\n\n"
+            f"CURRENT SEARCH EVIDENCE (snippets/metadata only; not full source documents):\n"
+            + ("\n\n".join(evidence) if evidence else "No search results returned.")
+            + "\n\nCreate a useful response with: key findings; resources to open/watch; what can be learned; practical barAngel connections; limitations and next questions. Cite only supplied items as [1], [2], etc. Do not invent source details. End with a short MEMORY NOTE: paragraph containing durable learning preferences, concepts or project decisions worth recalling next time. Do not store secrets or sensitive personal data."
+        )
+        result = chat.route_chat(
+            messages=[{"role": "user", "content": prompt}],
+            mode="research" if bot in ("resource-scout", "source-analyst", "bible-researcher") else "study",
+            agent={"id": "barangel-" + bot, "name": name, "instructions": instructions},
+            web=False, max_tokens=2600, temperature=0.3)
+        answer = result.get("reply", "")
+        learning_memory.log_run(owner, bot, topic, answer)
+        note = answer.split("MEMORY NOTE:", 1)[-1].strip() if "MEMORY NOTE:" in answer else ""
+        if note:
+            learning_memory.remember(owner, bot, topic, note, confidence=0.6)
+        return jsonify(ok=True, bot=bot, name=name, topic=topic, answer=answer,
+                       resources=saved, memories=learning_memory.recall(owner, bot=bot, limit=10),
+                       source_errors=found.get("errors") or {}, evidence_count=len(rows),
+                       provider=result.get("provider"), model=result.get("model"))
+    except apis.AllFailed as e:
+        return fail("Resources were searched and saved, but no AI model is available to run this bot. " + str(e)[:250], 502)
+    except apis.ProviderError as e:
+        return fail(str(e))
+    except Exception as e:
+        app.logger.exception("Learning bot run failed")
+        return fail("Learning bot could not complete: " + str(e)[:180], 500)
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)), debug=False, threaded=True)
