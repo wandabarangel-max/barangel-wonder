@@ -136,8 +136,8 @@
     let data;
     try { data = await BW.api('/api/admin/apis'); } catch (e) { body.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; return; }
     const list = data.apis || [];
-    body.innerHTML = `<div class="banner">Only free or open-source APIs. Each type tries its providers top to bottom, skipping any that are off or have no key. Keys are stored on the server only and are never shown in full.</div>
-      <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-reset">Reset to defaults</button></div>
+    body.innerHTML = `<div class="banner">Connect legitimate provider accounts here. Add one provider or import several compatible providers at once. Keys are hidden after saving. Important: pasted keys are stored in the backend runtime; on free hosts with ephemeral storage they may disappear after a restart. For durable keys, add them as Environment / Secrets on your backend host.</div>
+      <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-bulk">Bulk import</button><button class="btn sm" id="ap-reset">Reset to defaults</button></div>
       <div id="ap-list">${['chat', 'image', 'video', 'stt'].map(t => {
       const arr = list.filter(a => a.type === t);
       return `<h2>${t.toUpperCase()} <small class="mut">fallback order</small></h2>` + (arr.map((a, i) => `<div class="apirow">
@@ -170,6 +170,25 @@
       $('#ax-ok', f).onclick = async () => {
         const payload = { id: a.id, name: $('#ax-n', f).value.trim(), type: $('#ax-t', f).value, adapter: $('#ax-a', f).value, base_url: $('#ax-b', f).value.trim(), model: $('#ax-m', f).value.trim(), vision_model: $('#ax-v', f).value.trim(), key_env: $('#ax-k', f).value.trim(), note: $('#ax-no', f).value.trim(), enabled: a.enabled !== false, api_key: $('#ax-key', f).value.trim() };
         try { await BW.api('/api/admin/apis', { body: payload }); toast('Saved'); apis(body); } catch (e) { err(e); }
+      };
+    };
+    $('#ap-bulk', body).onclick = () => {
+      const f = $('#ap-form', body);
+      f.innerHTML = `<div class="card"><h3 class="gold">Bulk provider import</h3>
+        <p class="mut">Paste a JSON array of provider objects. You can import up to 30 OpenAI-compatible chat/image/video/speech endpoints. Keys are sent only to this authenticated backend; never paste keys into public GitHub files.</p>
+        <textarea id="ap-bulk-json" rows="12" spellcheck="false" style="font-family:monospace;font-size:.8rem" placeholder='[{"id":"groq-chat","name":"Groq","type":"chat","adapter":"openai_chat","base_url":"https://api.groq.com/openai/v1","model":"openai/gpt-oss-120b","api_key":"PASTE_KEY_HERE"}]'></textarea>
+        <div class="btns"><button class="btn gold" id="ap-bulk-save">Import providers</button><button class="btn" id="ap-bulk-cancel">Cancel</button></div>
+        <small class="mut">For Groq, Gemini-compatible, OpenRouter and other providers, use each provider's own documented endpoint and model ID. Free access and quotas are controlled by each provider.</small></div>`;
+      $('#ap-bulk-cancel', f).onclick = () => f.innerHTML = '';
+      $('#ap-bulk-save', f).onclick = async () => {
+        try {
+          const providers = JSON.parse($('#ap-bulk-json', f).value);
+          if (!Array.isArray(providers)) throw new Error('Paste a JSON array.');
+          const result = await BW.api('/api/admin/apis/bulk', { body: { providers }, timeout: 60000 });
+          toast('Imported ' + (result.saved || []).length + ' provider(s)');
+          if (result.errors && result.errors.length) toast(result.errors.join(' '), 6000);
+          apis(body);
+        } catch (e) { toast('Import failed: ' + (e.message || e), 6000); }
       };
     };
     $('#ap-new', body).onclick = () => form({});
