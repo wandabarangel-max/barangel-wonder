@@ -16,17 +16,39 @@
     "appId": "com.barangel.wonderai",
     "productName": "barAngel Wonder AI",
     "asar": true,
-    "directories": { "output": "dist" },
-    "files": ["main.cjs", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
     "linux": {
       "category": "Education",
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "icon": "../icon-512.png",
-      "synopsis": "barAngel Wonder AI"
+      "synopsis": "barAngel Wonder AI",
+      "maintainer": "barAngel",
+      "vendor": "barAngel",
+      "desktop": {
+        "Name": "barAngel Wonder AI",
+        "Comment": "barAngel Wonder AI desktop application",
+        "Categories": "Education;Utility;"
+      }
     },
     "win": {
       "icon": "icon.ico",
-      "target": [{ "target": "nsis", "arch": ["x64"] }]
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -35,5 +57,10 @@
       "createStartMenuShortcut": true,
       "shortcutName": "barAngel Wonder AI"
     }
+  },
+  "homepage": "https://wandabarangel-max.github.io/barangel-wonder/",
+  "author": {
+    "name": "barAngel",
+    "email": "noreply@github.com"
   }
 }
