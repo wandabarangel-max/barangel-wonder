@@ -1,0 +1,99 @@
+/* barAngel Wonder AI — Script Agents
+   Lightweight, editable specialist agents. Each agent is a prompt profile routed
+   through the connected provider chain; no model is secretly downloaded or run offline. */
+(function () {
+  const BW = window.BW, $ = BW.$, esc = BW.esc;
+  const KEY = 'bw_script_agents_v1';
+  const BUILT_INS = [
+    {id:'ba-research',name:'Research Navigator',role:'Researcher and source analyst',mode:'research',description:'Investigates a question across sources, separates evidence from interpretation and produces a traceable research brief.',prompt:'Research the topic systematically. Break it into subquestions, identify what evidence is needed, compare source quality, distinguish facts from hypotheses, and cite links when supplied. State limitations and unanswered questions.'},
+    {id:'ba-engineer',name:'Engineering Architect',role:'Mechanical engineer and design reviewer',mode:'engineer',description:'Turns engineering ideas into requirements, first-principles calculations, design options and safe test plans.',prompt:'Approach engineering from first principles. State requirements and assumptions, identify relevant physics, calculate with SI units, check dimensions, compare design options, identify failure modes and give safe test steps. Never claim a design is validated before testing.'},
+    {id:'ba-tutor',name:'Virtual University Tutor',role:'Patient technical instructor',mode:'study',description:'Builds understanding from the big picture to first principles, examples, exercises and revision.',prompt:'Teach from the big picture, then explain foundations in plain language. Use practical examples, labelled diagrams when helpful, worked examples, recap points and short knowledge checks. Respect the supplied syllabus and clearly separate extra enrichment.'},
+    {id:'ba-code',name:'Software Builder',role:'Full-stack software engineer',mode:'code',description:'Plans, writes, reviews and tests working software with security and deployment in mind.',prompt:'Act as a careful software engineer. Inspect existing architecture before proposing changes. Provide complete, runnable files, tests, security considerations, setup steps and deployment notes. Never expose secrets or claim unrun tests passed.'},
+    {id:'ba-library',name:'Knowledge Librarian',role:'Learning-resource curator',mode:'research',description:'Finds open courses, textbooks, datasets, papers and videos, recording source, license, level and access conditions.',prompt:'Curate resources by subject and learning level. For each resource identify publisher, format, access route, license or reuse conditions when known, prerequisites, practical value and whether it is genuinely free. Publicly visible does not automatically mean freely reusable.'},
+    {id:'ba-media',name:'Learning Media Producer',role:'Educational video and lesson planner',mode:'creative',description:'Turns technical topics into structured lessons, storyboard plans, demonstrations and video scripts.',prompt:'Create educational media plans in the barAngel direction: cinematic African-futurist visual language, accurate technical explanations, practical demonstrations and clear learning outcomes. Keep claims verifiable and distinguish concept art from working technology.'}
+  ];
+  const load = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(x) ? x : []; } catch (_) { return []; } };
+  const save = rows => localStorage.setItem(KEY, JSON.stringify(rows.slice(0, 40)));
+  const all = () => [...BUILT_INS, ...load()];
+  function render(root) {
+    root.innerHTML = `
+      <section class="agent-hero">
+        <span class="badge">BARANGEL INTELLIGENCE WORKSHOP</span>
+        <h1 class="gold" style="font-size:clamp(1.7rem,4vw,2.7rem);margin:8px 0">Script Agents</h1>
+        <p style="max-width:760px;color:#d8cbe6">Specialist bots built around a defined role, method and knowledge boundary. Choose a specialist or create your own. Agents use the AI providers connected to Wonder AI; they are not offline language models.</p>
+        <div class="btns"><button class="btn gold" id="ag-create">Create an agent</button><button class="btn" id="ag-batch">Question Batch Lab</button></div>
+      </section>
+      <h2>barAngel specialist agents</h2>
+      <div class="grid" id="ag-builtins">${BUILT_INS.map(card).join('')}</div>
+      <h2>Your script agents</h2>
+      <div class="grid" id="ag-custom">${load().map(card).join('') || '<p class="mut">No custom agents yet. Create one to define its mission, method and boundaries.</p>'}</div>
+      <div id="ag-workspace"></div>`;
+    root.onclick = e => {
+      const start = e.target.closest('[data-agent-start]');
+      if (start) { const a = all().find(x => x.id === start.dataset.agentStart); if (a) BW.ask('Introduce your role and operating method. Then ask me what I am working on.', {agent:a, mode:a.mode || 'general'}); return; }
+      const del = e.target.closest('[data-agent-delete]');
+      if (del) { save(load().filter(x => x.id !== del.dataset.agentDelete)); render(root); BW.toast('Agent removed from this browser'); return; }
+      if (e.target.closest('#ag-create')) return createForm(root);
+      if (e.target.closest('#ag-batch')) return batchForm(root);
+      if (e.target.closest('#ag-save')) return saveForm(root);
+      if (e.target.closest('#ag-run-batch')) return runBatch(root);
+      if (e.target.closest('#ag-stop-batch')) { root._batchStop = true; BW.toast('Batch will stop after the current question'); }
+    };
+  }
+  function card(a) {
+    return `<article class="agent-card"><span class="badge">${esc(a.mode || 'general')} MODE</span><h3>${esc(a.name)}</h3><b>${esc(a.role || '')}</b><p>${esc(a.description || a.prompt || '')}</p><div class="btns"><button class="btn gold sm" data-agent-start="${esc(a.id)}">Open agent</button>${a.id.startsWith('custom-') ? `<button class="btn sm" data-agent-delete="${esc(a.id)}">Delete</button>` : ''}</div></article>`;
+  }
+  function createForm(root) {
+    $('#ag-workspace', root).innerHTML = `
+      <section class="card" style="margin-top:16px"><h2 style="margin-top:0">Create a script agent</h2>
+      <label class="f">Agent name</label><input id="ag-name" maxlength="60" placeholder="e.g. Automotive Systems Analyst">
+      <label class="f">Role</label><input id="ag-role" maxlength="100" placeholder="What specialist is this agent?">
+      <label class="f">Operating mode</label><select id="ag-mode"><option value="general">General</option><option value="study">Study</option><option value="engineer">Engineer</option><option value="research">Research</option><option value="creative">Creative</option><option value="code">Code</option><option value="faith">Faith / Bible</option></select>
+      <label class="f">Mission and method</label><textarea id="ag-prompt" maxlength="5000" placeholder="Define what it does, how it reasons, what sources it should prefer, and what it must not claim."></textarea>
+      <label class="f">Knowledge notes (optional)</label><textarea id="ag-notes" maxlength="5000" placeholder="Add concise reference notes or operating instructions."></textarea>
+      <div class="btns"><button class="btn gold" id="ag-save">Save agent</button></div><p class="mut" style="font-size:.78rem;margin-top:8px">Saved in this browser only. Export/import and account-wide sync will be added with the persistent profile service.</p></section>`;
+  }
+  function saveForm(root) {
+    const name = $('#ag-name',root).value.trim(), role = $('#ag-role',root).value.trim(), prompt = $('#ag-prompt',root).value.trim();
+    if (!name || !prompt) return BW.toast('Enter an agent name and its mission/method.');
+    const row = {id:'custom-'+BW.uid(),name,role,mode:$('#ag-mode',root).value,prompt,notes:$('#ag-notes',root).value.trim(),description:prompt.slice(0,180)};
+    const rows = load(); rows.unshift(row); save(rows); render(root); BW.toast('Script agent saved on this device');
+  }
+  function batchForm(root) {
+    $('#ag-workspace',root).innerHTML = `
+      <section class="card" style="margin-top:16px"><h2 style="margin-top:0">Question Batch Lab</h2>
+      <p class="mut">Paste one question per line. The browser queues and processes them one at a time through your connected AI backend, then saves the results in this browser. Large batches may hit provider quotas or time limits. This is not offline AI; an installed local model can be connected in a later stage.</p>
+      <label class="f">Choose specialist</label><select id="ag-batch-agent">${all().map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select>
+      <label class="f">Questions — one per line (up to 120)</label><textarea id="ag-questions" rows="9" placeholder="1. Explain the four strokes of a four-stroke engine.&#10;2. What is volumetric efficiency?"></textarea>
+      <div class="btns"><button class="btn gold" id="ag-run-batch">Run batch</button><button class="btn" id="ag-stop-batch">Stop after current</button></div>
+      <div id="ag-batch-state" class="mut" style="margin-top:12px"></div><div id="ag-batch-results"></div></section>`;
+  }
+  async function runBatch(root) {
+    const qs = $('#ag-questions',root).value.split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean).slice(0,120);
+    if (!qs.length) return BW.toast('Paste at least one question.');
+    if (!BW.backend()) return BW.toast('Connect the Wonder AI backend first.');
+    const agent = all().find(a=>a.id === $('#ag-batch-agent',root).value) || BUILT_INS[0];
+    const state = $('#ag-batch-state',root), results = $('#ag-batch-results',root);
+    root._batchStop = false; const rows = [];
+    const btn = $('#ag-run-batch',root); btn.disabled = true;
+    for (let i=0;i<qs.length;i++) {
+      if (root._batchStop) break;
+      state.textContent = `Processing question ${i+1} of ${qs.length} with ${agent.name}…`;
+      try {
+        const payload = {mode:agent.mode || 'research',agent,messages:[{role:'user',content:qs[i]}],max_tokens:1400};
+        const r = await BW.api('/api/chat',{body:payload,timeout:180000});
+        rows.push({question:qs[i],answer:r.reply || '',provider:r.provider || ''});
+        results.insertAdjacentHTML('beforeend',`<article class="card"><b>Q${i+1}. ${esc(qs[i])}</b><div class="md" style="margin-top:8px">${BW.md(r.reply || '')}</div><small class="mut">${esc(r.provider || 'AI provider')}</small></article>`);
+      } catch(err) {
+        rows.push({question:qs[i],error:BW.explain(err)});
+        results.insertAdjacentHTML('beforeend',`<article class="card"><b>Q${i+1}. ${esc(qs[i])}</b><p class="bad">${esc(BW.explain(err))}</p></article>`);
+      }
+      localStorage.setItem('bw_batch_latest',JSON.stringify({agent:agent.name,updated:Date.now(),results:rows}));
+    }
+    const blob = new Blob([JSON.stringify({agent:agent.name,results:rows},null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href=url; a.download='barAngel-question-batch.json'; a.click(); URL.revokeObjectURL(url);
+    state.textContent = `Finished ${rows.length} of ${qs.length} questions. Results saved locally and exported as JSON.`;
+    btn.disabled = false;
+  }
+  BW.views.agents = {init(){},show(){render($('#v-agents'));}};
+})();
