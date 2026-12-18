@@ -127,3 +127,41 @@
   .macts button{padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){.msgs{scroll-behavior:auto}}
+
+/* Wonder AI — calm, engineering-first typography and media presentation. */
+.msg.ai{background:#111016;border:1px solid #302b36;border-left:2px solid #a98b4a;box-shadow:none;color:#e9e7ec}
+.msg.user{background:#28232f;border:1px solid #45404c;color:#f2eff5;box-shadow:none}
+.msg .md{color:#e9e7ec;font-family:Manrope,system-ui,sans-serif;font-size:clamp(.94rem,1vw,1.02rem);line-height:1.78;max-width:82ch}
+.msg .md h3,.msg .md h4{color:#e3d1a0;font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:0;margin:1.25em 0 .5em}
+.msg .md h3{font-size:1.08rem}.msg .md h4{font-size:1rem}
+.msg .md p{color:inherit}.msg .md ul,.msg .md ol{padding-left:1.25rem}
+.msg .md li{padding-left:.12rem;margin:.25em 0}
+.msg .md blockquote{background:#19161e;border-left:2px solid #8d7aa6;color:#d8d2df;border-radius:0 8px 8px 0}
+.msg .md a,.msg .src{color:#d8c28f;border-bottom-color:#746342}
+.msg .tbl{border-color:#35303b;background:#100e14}
+.msg .tbl th{background:#24202a;color:#e4d2a2}
+.msg .tbl th,.msg .tbl td{border-color:#302b35}
+.msg .code{border-color:#38323e;background:#0c0b10}
+.msg .code-h{background:#211d27;color:#ded0a8}
+.msg .macts button{background:#1a1720;border-color:#393341;color:#d9d4df}
+.msg .macts button:hover{border-color:#a98b4a;color:#e5d3a5}
+.typing-message{background:#111016;border:1px solid #302b36;box-shadow:none;color:#c9c4ce}
+.typing-meta{color:#aaa4b0;font-size:.78rem}
+.typing span{background:#b6a16d;box-shadow:none}
+.source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:9px;margin-top:12px}
+.msg .src.source-card{display:flex;align-items:center;gap:10px;min-width:0;margin:0;padding:8px 10px;border:1px solid #34303a;border-radius:9px;background:#15121a;color:#ded9e3;text-decoration:none}
+.msg .src.source-card:hover{border-color:#8c7950;background:#1b1720}
+.src-thumb{width:72px;height:54px;object-fit:cover;flex:none;border-radius:6px;background:#0c0b10}
+.source-card span{display:grid;gap:3px;min-width:0}
+.source-card b{font-size:.8rem;line-height:1.35;font-weight:600}
+.source-card small{font-size:.7rem;color:#aaa4b0}
+.md-image{margin:14px 0 18px;max-width:100%;text-align:left}
+.md-image img{display:block;max-width:min(100%,760px);max-height:520px;width:auto;height:auto;object-fit:contain;border-radius:10px;border:1px solid #36313b;background:#0c0b10}
+.md-image figcaption{font-size:.78rem;color:#aaa4b0;margin-top:6px}
+.composer textarea{background:#15131a;border-color:#39333f;color:#f0edf3}
+.composer textarea::placeholder{color:#96909d}
+.composer textarea:focus{border-color:#9c8757;box-shadow:0 0 0 2px rgba(156,135,87,.12)}
+.composer .go{background:#c5a75f;color:#17130a;box-shadow:none}
+.chips .chip{background:#15121a;border-color:#37313d;color:#d8d2df}
+.chips .chip.on{border-color:#9c8757;color:#e5d3a5;background:#211c24}
+@media(max-width:700px){.msg.ai{border-left-width:2px}.source-list{grid-template-columns:1fr}.src-thumb{width:64px;height:48px}}

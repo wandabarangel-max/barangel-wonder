@@ -26,6 +26,13 @@ class BarAngelKnowledgeTests(unittest.TestCase):
             self.assertTrue(subject.get("slot"))
             self.assertIn(subject.get("bot"), {"innovation-scout", "engineer-tutor", "technologist-tutor", "technician-tutor", "resource-scout", "source-analyst"})
 
+    def test_chat_prompt_requires_clear_formatting_and_real_media_sources(self):
+        prompt = prompts.build("general")
+        self.assertIn("OUTPUT AND CHAT DISPLAY CONTRACT", prompt)
+        self.assertIn("MEDIA AND LINKS", prompt)
+        self.assertIn("Never invent image URLs", prompt)
+        self.assertIn("tables only for genuine comparisons", prompt)
+
     def test_wonder_ai_system_prompt_loads_barangel_knowledge(self):
         prompt = prompts.build("general")
         self.assertIn("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE", prompt)

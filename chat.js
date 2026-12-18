@@ -137,7 +137,7 @@
         h += `<div class="md">${BW.md(body)}</div>`;
       }
     }
-    if (m.sources && m.sources.length) h += m.sources.slice(0, 5).map(s => `<a class="src" target="_blank" rel="noopener" href="${esc(s.url)}">🔗 ${esc((s.title || s.url).slice(0, 70))}</a>`).join('');
+    if (m.sources && m.sources.length) h += '<div class="source-list">' + m.sources.filter(s => s && /^https?:\\/\\//i.test(s.url || '')).slice(0, 8).map(s => '<a class="src source-card" target="_blank" rel="noopener" href="' + esc(s.url) + '">' + (s.thumb ? '<img class="src-thumb" loading="lazy" referrerpolicy="no-referrer" src="' + esc(s.thumb) + '" alt="" onerror="this.remove()">' : '') + '<span><b>' + esc((s.title || s.url || 'Source').slice(0, 100)) + '</b>' + (s.source ? '<small>' + esc(s.source) + '</small>' : '') + '</span></a>').join('') + '</div>';
     // actions
     const acts = [];
     if (m.role === 'ai') {
@@ -165,25 +165,20 @@
     const box = $('#msgs'), d = document.createElement('div');
     d.className = 'msg ai typing-message';
     const stages = label ? [label] : [
-      'Wonder AI is thinking…',
-      'Organising the best approach…',
-      'Checking the conversation context…',
-      'Preparing a clear response…'
+      'Wonder AI is preparing a response…',
+      'Organising the explanation…',
+      'Checking details and context…',
+      'Writing the answer…'
     ];
-    let stage = 0, seconds = 0;
+    let stage = 0;
     d.setAttribute('role', 'status');
     d.setAttribute('aria-live', 'polite');
-    d.innerHTML = `<div class="typing" aria-label="Wonder AI is responding"><span></span><span></span><span></span></div><div class="typing-meta"><small data-l>${esc(stages[0])}</small><small data-elapsed>0s</small></div>`;
+    d.innerHTML = `<div class="typing" aria-label="Wonder AI is responding"><span></span><span></span><span></span></div><div class="typing-meta"><small data-l>${esc(stages[0])}</small></div>`;
     const labelNode = d.querySelector('[data-l]');
-    const elapsedNode = d.querySelector('[data-elapsed]');
     const timer = setInterval(() => {
-      seconds += 1;
-      if (elapsedNode) elapsedNode.textContent = seconds + 's';
-      if (!label && seconds % 3 === 0) {
-        stage = (stage + 1) % stages.length;
-        if (labelNode) labelNode.textContent = stages[stage];
-      }
-    }, 1000);
+      stage = (stage + 1) % stages.length;
+      if (!label && labelNode) labelNode.textContent = stages[stage];
+    }, 3500);
     const remove = d.remove.bind(d);
     d.remove = () => { clearInterval(timer); remove(); };
     box.appendChild(d); box.scrollTop = box.scrollHeight;
@@ -446,7 +441,7 @@
     init() {
       const inp = $('#inp');
       inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(130, inp.scrollHeight) + 'px'; goIcon(); });
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !e.repeat && matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } });
       $('#composer').addEventListener('submit', e => { e.preventDefault(); send(); });
       $('#b-go').addEventListener('click', () => { if (S.rec) return stopRec(true); if (inp.value.trim() || S.tray.length) send(); else startRec(); });
       $('#rec-x').addEventListener('click', () => stopRec(false));
