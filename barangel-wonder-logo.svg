@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+<title id="title">barAngel Wonder AI</title><desc id="desc">A gold barAngel A emblem over a globe with a cyan light and circuit details, beside the barAngel Wonder AI wordmark.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".35" stop-color="#e9b83d"/><stop offset=".72" stop-color="#a86b13"/><stop offset="1" stop-color="#ffe58b"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6f8ff"/><stop offset=".5" stop-color="#19b9ef"/><stop offset="1" stop-color="#0751a8"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffe99a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe99a" stop-opacity="0"/></radialGradient>
+ <filter id="shine"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g transform="translate(18 10)">
+ <circle cx="150" cy="145" r="116" fill="none" stroke="url(#gold)" stroke-width="4"/>
+ <path d="M53 145h194M150 29c-39 34-59 74-59 116s20 82 59 116M150 29c39 34 59 74 59 116s-20 82-59 116" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".55"/>
+ <path d="M65 95c48 24 122 24 170 0M65 195c48-24 122-24 170 0" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".5"/>
+ <path d="M150 5v42" stroke="url(#gold)" stroke-width="4"/><circle cx="150" cy="5" r="19" fill="url(#glow)"/><path d="M150 -7v24M138 5h24M142 -3l16 16M158 -3l-16 16" stroke="#fff3b4" stroke-width="2"/>
+ <path d="M40 235H5v-24H-5M260 235h35v-24h10M51 256H20v20H-5M249 256h31v20h25" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="-5" cy="211" r="5" fill="#080b11" stroke="url(#gold)" stroke-width="3"/><circle cx="310" cy="211" r="5" fill="#080b11" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M55 232 150 58l95 174h-38l-57-105-57 105z" fill="#080b11" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M150 139l26 27-26 43-26-43z" fill="url(#blue)" stroke="#b6faff" stroke-width="3"/>
+ <path d="M150 153v29M136 167h28" stroke="#e9ffff" stroke-width="2" opacity=".85"/>
+ <path d="M30 275Q150 302 270 275" fill="none" stroke="url(#gold)" stroke-width="5"/>
+</g>
+<g transform="translate(365 0)">
+ <text x="0" y="202" fill="url(#gold)" font-family="Cinzel, Georgia, serif" font-size="154" font-weight="700" letter-spacing="-5">barAngel</text>
+ <path d="M5 229H720" stroke="url(#blue)" stroke-width="3"/><path d="M5 229H720" stroke="#23d8ff" stroke-width="9" opacity=".18" filter="url(#shine)"/>
+ <path d="M10 270h105M610 270h105" stroke="url(#gold)" stroke-width="3"/>
+ <text x="135" y="282" fill="url(#gold)" font-family="Manrope, Arial, sans-serif" font-size="37" font-weight="600" letter-spacing="17">WONDER AI</text>
+ <text x="137" y="320" fill="#9aa9b9" font-family="Manrope, Arial, sans-serif" font-size="13" letter-spacing="5">EXPLORING POSSIBILITIES · ENGINEERING THE FUTURE</text>
+</g></svg>
