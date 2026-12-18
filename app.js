@@ -161,20 +161,10 @@
   /* ---------- TECHNOLOGY (12 pillars) ---------- */
   BW.views.technology = {
     async show() {
-      const el = $('#v-technology'); if (el._built) return; el._built = 1;
-      const rows = await BW.data('technology', []);
-      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Twelve pillars. Tap a channel to open it.</p>` +
-        rows.map((r, i) => `<div class="chan" data-i="${i}">${BW.img(r.slot, r.title)}<div class="cb"><h3>${esc(r.title)}</h3><p class="mut">${esc(r.text)}</p>
-          <div class="more"><div class="chipbar" style="flex-wrap:wrap;overflow:visible">${(r.points || []).map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>
-          <div class="btns"><button class="btn sm pur" data-a="ask">Ask Wonder</button><button class="btn sm" data-a="img">Generate image</button><button class="btn sm" data-a="learn">Study this</button></div></div></div></div>`).join('');
-      el.onclick = e => {
-        const c = e.target.closest('.chan'); if (!c) return;
-        const r = rows[+c.dataset.i], a = e.target.closest('[data-a]');
-        if (!a) { c.classList.toggle('open'); return; }
-        if (a.dataset.a === 'ask') BW.ask(`Teach me about ${r.title}: ${r.text} Start with the big picture and the most exciting current developments.`, { mode: 'engineer' });
-        if (a.dataset.a === 'learn') BW.ask(`Start a study lesson on ${r.title}. Topics: ${(r.points || []).join(', ')}.`, { mode: 'study' });
-        if (a.dataset.a === 'img') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'image', prompt: `Futuristic ${r.title} concept, ${(r.points || []).slice(0, 3).join(', ')}, cinematic, ultra detailed, gold and black accents` }), 60); }
-      };
+      const el=$('#v-technology'); if(el._built)return; el._built=1; const rows=await BW.data('technology',[]);
+      el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Research, invention and practical technology — from foundational principles to advanced systems.</p>' + rows.map((r,i)=>
+        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more"><div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('');
+      el.onclick=e=>{const c=e.target.closest('.ba-tech-card');if(!c)return;const r=rows[+c.dataset.i],b=e.target.closest('[data-tech-bot]');if(!b){c.classList.toggle('open');return;}const topic=r.title+'. '+r.text+' Key topics: '+(r.points||[]).join(', ')+'. Connect this subject to barAngel Technology, practical African innovation, research, design and testing. Include image references and educational resources.';if(BW.researchWorkspace&&BW.researchWorkspace.openBot)BW.researchWorkspace.openBot(topic,b.dataset.techBot,'barAngel Technology');else BW.ask('Research this barAngel Technology subject: '+topic,{mode:'engineer'});};
     }
   };
 
