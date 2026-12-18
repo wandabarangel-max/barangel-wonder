@@ -52,7 +52,7 @@ async function chat(request, env) {
   const input = { messages: body.messages, max_tokens: Math.max(64, Math.min(Number(body.max_tokens) || 1200, 2048)),
     temperature: Math.max(0, Math.min(Number(body.temperature) || 0.7, 1.5)) };
   if (body.stream) {
-    const upstream = await env.AI.run(model, input, { stream: true });
+    const upstream = await env.AI.run(model, { ...input, stream: true });
     const source = upstream instanceof Response ? upstream.body : upstream;
     if (!source || !source.getReader) return json({ error: "The selected model does not support streaming" }, 502);
     const reader = source.getReader();
