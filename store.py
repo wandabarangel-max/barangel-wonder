@@ -51,6 +51,26 @@ def write_json(name, obj):
         tmp.replace(p)
 
 
+def cloud_configured():
+    return bool(os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN"))
+
+
+def cloud_request(method, path, data=None, content_type=None, timeout=30):
+    """Server-to-server request to the optional Wonder AI Cloud Worker."""
+    base = os.environ.get("WONDER_CLOUD_URL", "").rstrip("/")
+    token = os.environ.get("WONDER_CLOUD_TOKEN", "")
+    if not (base and token):
+        return None
+    headers = {"Authorization": "Bearer " + token}
+    if content_type:
+        headers["Content-Type"] = content_type
+    try:
+        return requests.request(method, base + path, headers=headers, data=data, timeout=timeout)
+    except requests.RequestException:
+        return None
+
+
+
 # ---------------------------------------------------------------- GitHub ----
 def gh_conf():
     tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPO")
