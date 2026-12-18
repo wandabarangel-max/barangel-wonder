@@ -265,11 +265,20 @@
         rows.slice(2).map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>\n';
     });
     const hold = h => { keep.push(h); return '\u0002' + (keep.length - 1) + '\u0002'; };
-    s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => hold(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`));
-    s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (m, p, u) => {
-      const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
-      return p + hold(`<a href="${u}" target="_blank" rel="noopener">${u.length > 48 ? u.slice(0, 46) + '…' : u}</a>` + (y ? ` <button class="yt-play" data-yt="${y[1]}">▶ Watch</button>` : ''));
+    // Render only real HTTP(S) image references. Broken files remove their figure completely.
+    s = s.replace(/!\[([^\]\n]*)\]\((https?:\/\/[^\s)]+)(?:\s+"([^"]*)")?\)/g, (m, alt, url, title) => {
+      const safeUrl = BW.esc(url), caption = BW.esc(alt || title || '');
+      return hold('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + safeUrl + '" alt="' + caption + '" onerror="this.closest(\\'figure\\').remove()">' + (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>');
     });
+    s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => hold('<a href="' + BW.esc(u) + '" target="_blank" rel="noopener">' + t + '</a>'));
+    s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (m, p, u) => {
+      if (/\.(?:png|jpe?g|webp|gif)(?:[?#].*)?$/i.test(u)) {
+        return p + hold('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + BW.esc(u) + '" alt="Reference image" onerror="this.closest(\\'figure\\').remove()"></figure>');
+      }
+      const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+      return p + hold('<a href="' + BW.esc(u) + '" target="_blank" rel="noopener">' + (u.length > 48 ? u.slice(0, 46) + '…' : u) + '</a>' + (y ? ' <button class="yt-play" data-yt="' + y[1] + '">▶ Watch</button>' : ''));
+    });
+    s = s.replace(/(?:^|\n)((?:&gt; ?.+(?:\n|$))+)/gm, (m, q) => '<blockquote>' + q.trim().split('\n').map(x => x.replace(/^&gt; ?/, '')).join('<br>') + '</blockquote>\n');
     s = s.replace(/^#{1,2} (.+)$/gm, '<h3>$1</h3>').replace(/^#{3,6} (.+)$/gm, '<h4>$1</h4>').replace(/^-{3,}$/gm, '<hr>');
     s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
     s = s.replace(/(?:^|\n)((?:[ \t]*[-*•] .+(?:\n|$))+)/g, (m, b) => '\n<ul>' + b.trim().split('\n').map(l => '<li>' + l.replace(/^[ \t]*[-*•] /, '') + '</li>').join('') + '</ul>\n');
