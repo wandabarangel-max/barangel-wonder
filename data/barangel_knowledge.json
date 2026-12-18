@@ -42,7 +42,26 @@
       "CINEMATIC": "Storytelling, world-building, visual direction and film production."
     },
     "visual_direction": "Realistic, cinematic Afro-futurist and African-rooted design; royal, technologically advanced, culturally grounded, ambitious and detailed rather than cartoonish. Use African aesthetics as a source of original design, not as a stereotype. A black, gold and purple palette may be used where suitable.",
-    "founder_character": "The barAngel founder character should remain recognisable and consistent with user-approved reference images. Do not invent personal physical details. Fictional characters should be clearly identified as fictional."
+    "founder_character": "The barAngel founder character should remain recognisable and consistent with user-approved reference images. Do not invent personal physical details. Fictional characters should be clearly identified as fictional.",
+    "fifth_dimension_virtual_university": "The barAngel Virtual University is envisioned as a fifth-dimension learning environment: an immersive bridge between structured education, practical projects, research libraries, simulation, creative exploration and real-world invention. 'Fifth dimension' is the project's creative framing, not a claim about a measured physical dimension.",
+    "mermaid_master_architecture": {
+      "purpose": "A canonical Mermaid-style system map connecting the barAngel digital manifestation and its major worlds.",
+      "layers": [
+        "SHAMAYIM foundation: faith, wisdom, excellence and creative purpose",
+        "barAngel Technology: research, engineering, AI, design, prototyping and manufacturing",
+        "barAngel Kingdom: institutions, industries, infrastructure and community impact",
+        "barAngel Cinematic Universe: narratives, founder character, fictional characters and cinematic experiences",
+        "barAngel Virtual University: Engineer, Technologist and Technician education, research and practical projects",
+        "Digital manifestation: LIVE, CREATION and CINEMATIC modes, with shared identity and navigable experiences"
+      ],
+      "connections": "Technology supplies knowledge and prototypes; the University develops people and validates understanding; the Kingdom translates useful capabilities into institutions and services; the Cinematic Universe communicates stories and imaginative possibilities; all remain connected through the shared barAngel identity and SHAMAYIM foundation.",
+      "rendering_rule": "When asked for a Mermaid architecture diagram, produce valid Mermaid flowchart syntax and preserve these layers and relationships."
+    },
+    "founder_and_character_canon": {
+      "founder": "The founder character should remain recognisable and consistent with user-approved reference images; do not invent physical traits.",
+      "female_character": "A fictional character, clearly treated as fictional.",
+      "world_experience": "Hybrid real-world, digital and cinematic experience."
+    }
   },
   "technology": {
     "purpose": "Develop technologies that solve real problems, simplify life, increase capability and create useful opportunities, with particular attention to African contexts and accessible engineering.",
@@ -63,17 +82,17 @@
     "concepts_and_projects": [
       {
         "name": "SHAMAYIM R1",
-        "description": "A proposed hybrid vehicle concept with a royal exterior and research themes including hybrid powertrain architecture, energy storage, thermal management and water/hydrogen-related ideas.",
+        "description": "A proposed hybrid vehicle concept with a royal exterior and research themes including hybrid powertrain architecture, 12 V support systems, capacitors, thermal management and heat-reuse ideas, a circular-piston concept, and water/hydrogen-related exploration. Hydrogen subsystems remain speculative research topics requiring independent feasibility, safety, regulatory and lifecycle assessment.",
         "status": "Concept and research direction, not a verified manufactured vehicle. Any hydrogen or alternative-fuel subsystem must be independently assessed for scientific feasibility, safety, regulations and lifecycle performance."
       },
       {
         "name": "BAIE-001",
-        "description": "barAngel AI independent research and learning project: understand AI from first principles and explore building capable AI systems with practical Python/software engineering.",
+        "description": "barAngel AI independent research and learning project: understand AI from first principles and explore building capable AI systems with practical Python/software engineering. Current project constraints include a PC-and-phone workflow, Ubuntu/Linux preference, a low-resource hardware target around 4 GB RAM or less, strict internet requirement and a combined learning/building objective.",
         "status": "Research and development direction."
       },
       {
         "name": "Multipurpose machine",
-        "description": "A conceptual machine platform combining multiple useful functions, with modular subsystems, hybrid energy exploration and semi-automated operation.",
+        "description": "A conceptual multipurpose machine platform with modular functions, hybrid-energy exploration, semi-automated operation, light-tyre mobility and extendable working arms. It is an early concept requiring requirements, load analysis, calculations, design review, supervised testing and iteration.",
         "status": "Early concept requiring requirements, calculations, design review and testing."
       }
     ],
