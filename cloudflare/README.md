@@ -53,7 +53,7 @@ All storage operations require the service token:
 - `DELETE /v1/storage/<key>` deletes the file.
 - `GET /v1/storage?prefix=gallery/` lists up to 100 metadata records.
 
-Allowed content types: image, video, audio, PDF and text. Maximum object size is 25 MB. Use namespaced keys such as `gallery/owner/file.webp`.
+Allowed content types: image, video, audio, PDF and text. Maximum object size is 25 MB. Use namespaced keys such as `gallery/owner/file.webp`.\n\nWhen this service is configured on the Flask backend, Admin image uploads are copied into R2 and generated Wonder AI gallery media is backed up automatically (up to 20 MB per item). The browser keeps its local IndexedDB copy as well. Gallery backup keys are scoped to a random browser owner ID; they are not a multi-user account system.
 
 ## Security and operations
 
