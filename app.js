@@ -270,14 +270,14 @@
       ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
       ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
     ];
-    const installButton = appInstalled
-      ? '<button class="btn sm" id="m-inst" disabled>✓ App installed</button>'
-      : '<button class="btn gold sm" id="m-inst">Install Wonder AI</button>';
-    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}</div>
-      <div class="btns"><a class="btn sm" href="admin.html">Admin</a>${installButton}</div>
-      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android, Windows, Ubuntu/Linux or macOS. It opens in its own app window.</p>`);
+    const installTile = appInstalled
+      ? `<button class="tile" type="button" disabled aria-label="Wonder AI is already installed">${BW.icon('check', 22)}<b>App installed</b></button>`
+      : `<button class="tile" type="button" id="m-inst" aria-label="Install Wonder AI on Android or PC">${BW.icon('download', 22)}<b>Install app</b></button>`;
+    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}${installTile}</div>
+      <div class="btns"><a class="btn sm" href="admin.html">Admin</a></div>
+      <p class="mut" style="margin-top:10px;font-size:.8rem">Install on Android, Windows, Ubuntu/Linux or macOS. The app opens in its own window with a barAngel icon.</p>`);
     const b = $('#m-inst', o);
-    if (b && !appInstalled) b.onclick = async () => {
+    if (b) b.onclick = async () => {
       if (installEvt) {
         installEvt.prompt();
         const choice = await installEvt.userChoice;
