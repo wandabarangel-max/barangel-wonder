@@ -90,9 +90,8 @@
         return j;
       } catch (e) { clearTimeout(timer); last = e; }
     }
-    throw new Error(last && last.name === 'AbortError'
-      ? 'All configured backends timed out. A free host may be waking up; try again shortly.'
-      : 'All configured backends failed. Check More > Connect and confirm at least one backend is running.');
+    if (last && last.name === 'AbortError') throw new Error('The backend timed out. A free host may be waking up; retry in 30–60 seconds. If this keeps happening, test the backend in More → Connect.');
+    throw new Error('Backend request failed: ' + (last && last.message ? last.message : 'network or CORS error') + '. Open More → Connect → Test connection for details.');
   };
 
   // Consume server-sent chat events; try the next backend if connection fails before tokens arrive.
@@ -148,9 +147,8 @@
         if (received) throw e; // Never replay a partially delivered answer on another backend.
       }
     }
-    throw new Error(last && last.name === 'AbortError'
-      ? 'All configured backends timed out. Please try again shortly.'
-      : 'All configured backends failed before the response began. Check More > Connect.');
+    if (last && last.name === 'AbortError') throw new Error('The AI backend timed out before replying. A free host may be waking up; retry in 30–60 seconds.');
+    throw new Error('AI backend failed before the first token: ' + (last && last.message ? last.message : 'network or CORS error') + '. Open More → Connect → Test AI.');
   };
   BW.apiBlob = async url => {
     let last;
