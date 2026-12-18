@@ -59,7 +59,7 @@
         <div id="ix-bulk-progress" class="mut" aria-live="polite"></div><div id="ix-bulk-results"></div>
       </section>
       <h2>Image slots</h2>
-      ${SLOTS.map(s => `<div class="slot"><img src="${esc(map[s] || 'images/' + s + '.jpg')}" alt="" onerror="this.src=BW.ph('${s}')"><div style="flex:1;min-width:0"><b>${s}</b><small class="mut" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(map[s] || 'images/' + s + '.jpg')}</small></div>
+      ${[...new Set([...SLOTS, ...Object.keys(map).filter(s => !SLOTS.includes(s))])].map(s => `<div class="slot"><img src="${esc(map[s] || 'images/' + s + '.jpg')}" alt="" onerror="this.src=BW.ph('${s}')"><div style="flex:1;min-width:0"><b>${s}</b><small class="mut" style="display:block;overflow:hidden;text-overflow:ellipsis">${esc(map[s] || 'images/' + s + '.jpg')}</small></div>
         <label class="btn sm">Upload<input type="file" accept="image/*" data-slot="${s}" hidden></label></div>`).join('')}
       <h2>Other image</h2><div class="card"><label class="f">Slot name (optional)</label><input id="ix-slot" placeholder="e.g. hero-tech"><label class="f">File</label><input type="file" id="ix-file" accept="image/*"><div class="btns"><button class="btn gold" id="ix-go">Upload</button></div></div>`;
     body.onchange = e => { const f = e.target.files && e.target.files[0], s = e.target.dataset.slot; if (f && s) upload(f, s); };
