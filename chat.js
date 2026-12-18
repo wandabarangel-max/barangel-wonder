@@ -99,6 +99,7 @@
   }
 
   async function bubble(m) {
+    if (m && m.role === 'ai' && typeof m.text === 'string') m.text = repairEncoding(m.text);
     const d = document.createElement('div'); d.className = 'msg ' + (m.role === 'user' ? 'user' : 'ai'); d.dataset.id = m.id;
     let h = '';
     if (m.mediaId) {
