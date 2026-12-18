@@ -56,7 +56,7 @@ def route_chat(messages, mode="general", agent=None, images=None, web=False,
         raise ProviderError("send at least one user message")
     system = prompts.build(mode, agent)
     if memory_context:
-        system += "\\n\\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\\n" + str(memory_context)[:6000]
+        system += "\n\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\n" + str(memory_context)[:6000]
 
     sources = []
     if web:
@@ -99,7 +99,7 @@ def route_chat_stream(messages, mode="general", agent=None, images=None, web=Fal
         raise ProviderError("send at least one user message")
     system = prompts.build(mode, agent)
     if memory_context:
-        system += "\\n\\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\\n" + str(memory_context)[:6000]
+        system += "\n\nBARANGEL KNOWLEDGE MEMORY (user-approved saved context; use only when relevant, do not assume it is always current):\n" + str(memory_context)[:6000]
     sources = []
     if web:
         q = re.sub(r"\s+", " ", str(msgs[-1]["content"]))[:200]
