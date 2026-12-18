@@ -35,6 +35,11 @@
     root.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Virtual University</h2>
       <div class="banner">Lessons run in Wonder AI's study mode: one concept, one example, one task, then three quiz questions. Accepted knowledge first; frontier ideas are labelled.</div>
       <div class="kv card" style="margin-bottom:12px"><span>Modules completed</span><b>${doneN} / ${ALL.length}</b><span>Flashcards due today</span><b id="u-due">…</b></div>
+      <section class="card" style="margin:12px 0"><span class="badge">THREE-TIER ENGINEERING AI FACULTY</span><h3 class="gold">Choose your engineering study level</h3><p class="mut">The same subject can be studied at three levels, each with a different depth and practical outcome.</p><div class="grid">
+        <article class="card"><h3>Engineer AI</h3><p class="mut">Theory, mathematics, modelling, design, simulation and validation.</p><button class="btn sm gold" data-tier-bot="Engineer">Open Engineer tutor</button></article>
+        <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
+        <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
+      </div></section>
       <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
@@ -51,6 +56,14 @@
     show('Engineer');
     root.onclick = async e => {
       const tb = e.target.closest('#u-tabs [data-t]'); if (tb) return show(tb.dataset.t);
+      const tier = e.target.closest('[data-tier-bot]');
+      if (tier) {
+        const level = tier.dataset.tierBot;
+        const guidance = level === 'Engineer' ? 'Emphasise first principles, derivations, equations, modelling, assumptions, dimensional checks, design and validation.' : level === 'Technologist' ? 'Emphasise applied engineering, system integration, CAD/CAM, manufacturing, instrumentation, diagnostics, testing and optimisation.' : 'Emphasise component identification, tools, operating principles, inspection, maintenance, repair, fault diagnosis and safe supervised practice.';
+        const topic = 'Act as the barAngel Virtual University ' + level + ' Engineering Study Tutor. Teach my chosen subject at ' + level + ' level. ' + guidance + ' Ask which subject I want to study, then teach from the big picture with labelled diagrams, worked examples and questions.';
+        if (BW.researchWorkspace) return BW.researchWorkspace.openBot(topic, 'study-tutor', 'barAngel Virtual University · ' + level);
+        return BW.chat.open({name: level + ' Engineering Tutor',mode:'study',prompt:topic,send:true});
+      }
       const l = e.target.closest('[data-lesson]');
       if (l) return lesson(ALL.find(m => m.id === l.dataset.lesson));
       const c = e.target.closest('[data-cards]');
@@ -68,7 +81,11 @@
 
   function lesson(m) {
     if (!m) return;
-    BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt: `Start lesson 1 of "${m.title}" (${m.track} track). Follow the study mode order: one concept, one real example, one task for me, then 3 quiz questions. Keep it short so I can do it on my phone.`, send: true });
+    const level = m.track || 'Engineer';
+    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
+    const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
+    if (BW.researchWorkspace) BW.researchWorkspace.openBot(prompt, 'study-tutor', 'barAngel Virtual University · ' + level);
+    else BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true });
     P.done = P.done || {}; P.done[m.id] = P.done[m.id] || Date.now(); save();
   }
 
