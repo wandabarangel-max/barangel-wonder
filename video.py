@@ -155,7 +155,9 @@ def _run(jid, prompt, image, public_base):
         job["provider"] = rec["name"]
         try:
             img = image
-            if image and rec["adapter"] == "zai_video":  # Z.AI wants a public URL, not base64
+            if image and rec["adapter"] in I2V_ADAPTERS:
+                # Z.AI, fal and Replicate all need a fetchable reference-image URL.
+                # The browser sends a data URI, which these remote APIs cannot fetch.
                 mime, data = split_data_uri(image)
                 img = f"{public_base}/media/tmp/{tmp_put(data, mime)}"
             url = ADAPTERS[rec["adapter"]](rec, prompt, img, job)
