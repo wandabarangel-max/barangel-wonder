@@ -1,0 +1,39 @@
+{
+  "name": "barangel-wonder-ai",
+  "version": "1.0.0",
+  "description": "barAngel Wonder AI desktop application",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "dist:win": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.barangel.wonderai",
+    "productName": "barAngel Wonder AI",
+    "asar": true,
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "package.json"],
+    "linux": {
+      "category": "Education",
+      "target": ["AppImage", "deb"],
+      "icon": "../icon-512.png",
+      "synopsis": "barAngel Wonder AI"
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "barAngel Wonder AI"
+    }
+  }
+}

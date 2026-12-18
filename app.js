@@ -269,29 +269,16 @@
     BW.toast('Wonder AI installed successfully');
   });
 
-  function downloadDesktopLauncher() {
-    const ua=navigator.userAgent||'', url='https://wandabarangel-max.github.io/barangel-wonder/';
-    let name='Wonder-AI-launcher.txt', body='Open this link in Chrome or Edge and choose Install app: '+url, type='text/plain';
-    if (/Windows/i.test(ua)) {
-      name='Install-Wonder-AI.cmd'; type='application/octet-stream';
-      body='@echo off\r\nwhere msedge >nul 2>nul && start "" msedge --app="'+url+'" && exit /b\r\nwhere chrome >nul 2>nul && start "" chrome --app="'+url+'" && exit /b\r\nstart "" "'+url+'"\r\n';
-    } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
-      name='Wonder-AI.desktop'; type='application/octet-stream';
-      body='[Desktop Entry]\nVersion=1.0\nType=Application\nName=barAngel Wonder AI\nComment=Open barAngel Wonder AI\nExec=sh -c \'(google-chrome --app='+url+' || chromium --app='+url+' || microsoft-edge --app='+url+' || xdg-open '+url+')\'\nIcon=applications-internet\nTerminal=false\nCategories=Education;Utility;\n';
-    } else if (/Macintosh|Mac OS X/i.test(ua)) {
-      name='Open-Wonder-AI.command'; type='text/plain';
-      body='#!/bin/sh\nopen -a "Google Chrome" --args --app='+url+' || open '+url+'\n';
-    }
-    const blob=new Blob([body],{type}), href=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);
-    BW.toast('Desktop launcher downloaded. Move it to your Desktop to keep it there.');
+  function openDesktopInstallers() {
+    const url='https://github.com/wandabarangel-max/barangel-wonder/releases/latest';
+    window.open(url,'_blank','noopener');
+    BW.sheet('<h3 class="gold">Desktop installers</h3><p>Choose the installer for your computer from the release page:</p><ul><li><b>Windows:</b> download the .exe setup file and run it. It creates Start Menu and Desktop shortcuts.</li><li><b>Ubuntu / Debian Linux:</b> download the .deb package and install it, or download the .AppImage and make it executable before running.</li></ul><p class="mut">The desktop app opens Wonder AI in its own application window and needs an internet connection.</p><a class="btn gold" href="'+url+'" target="_blank" rel="noopener">Open desktop downloads</a>',{full:true});
   }
 
   function installFallback() {
     const ua=navigator.userAgent||'', android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
     if (!android && !ios) {
-      downloadDesktopLauncher();
-      BW.sheet('<h3 class="gold">Desktop launcher downloaded</h3><p>The launcher file is in your Downloads folder. Move it to your Desktop. It opens Wonder AI in an app-style browser window when a supported browser is installed.</p><p class="mut">For a full PWA installation with its own managed app entry, use the browser Install app prompt when it is available.</p>',{full:true});
+      openDesktopInstallers();
       return;
     }
     const steps=android
