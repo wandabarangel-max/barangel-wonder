@@ -55,86 +55,113 @@
   BW.paintIcons = (root = document) => BW.$$('[data-i]', root).forEach(e => { e.innerHTML = BW.icon(e.dataset.i, +e.dataset.s || 22); });
 
   /* ---------- backend + api ---------- */
-  BW.backend = () => (localStorage.getItem('bw_backend') || window.BW_BACKEND || '').replace(/\/+$/, '');
+  // Multiple backend URLs provide host-level failover (e.g. Render + Ubuntu Docker).
+  BW.backends = () => {
+    const saved = localStorage.getItem('bw_backends') || localStorage.getItem('bw_backend') || '';
+    const configured = saved ? saved.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/))
+      : (window.BW_BACKENDS || [window.BW_BACKEND || '']);
+    return [...new Set(configured.map(x => {
+      let value = String(x || '').trim();
+      while (value.endsWith('/')) value = value.slice(0, -1);
+      try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') ? value : ''; }
+      catch (_) { return ''; }
+    }).filter(Boolean))];
+  };
+  BW.backend = () => BW.backends()[0] || '';
   BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
   BW.api = async (path, opt = {}) => {
-    const base = BW.backend();
-    if (!base) throw new Error('NO_BACKEND');
-    const headers = {}, tok = BW.adminToken();
-    if (tok) headers.Authorization = 'Bearer ' + tok;
+    const bases = BW.backends();
+    if (!bases.length) throw new Error('NO_BACKEND');
+    const tok = BW.adminToken();
     let body;
     if (opt.form) body = opt.form;
-    else if (opt.body !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(opt.body); }
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), opt.timeout || 150000);
-    let res;
-    try {
-      res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
-    } catch (e) {
-      clearTimeout(t);
-      throw new Error(e.name === 'AbortError' ? 'The server took too long. Free hosts sleep when idle - wait 30 seconds and try again.'
-        : 'Cannot reach the backend. Check the address in More > Connect (a sleeping free host needs ~30s to wake).');
+    else if (opt.body !== undefined) body = JSON.stringify(opt.body);
+    let last;
+    for (const base of bases) {
+      const headers = {};
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      if (body && !opt.form) headers['Content-Type'] = 'application/json';
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opt.timeout || 150000);
+      try {
+        const res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
+        clearTimeout(timer);
+        let j = null; try { j = await res.json(); } catch (_) {}
+        if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
+        return j;
+      } catch (e) { clearTimeout(timer); last = e; }
     }
-    clearTimeout(t);
-    let j = null; try { j = await res.json(); } catch (e) { /* not json */ }
-    if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
-    return j;
+    throw new Error(last && last.name === 'AbortError'
+      ? 'All configured backends timed out. A free host may be waking up; try again shortly.'
+      : 'All configured backends failed. Check More > Connect and confirm at least one backend is running.');
   };
 
-  // Consume server-sent chat events without buffering the full response.
+  // Consume server-sent chat events; try the next backend if connection fails before tokens arrive.
   BW.apiStream = async (path, opt = {}, onEvent = () => {}) => {
-    const base = BW.backend();
-    if (!base) throw new Error('NO_BACKEND');
-    const headers = { 'Content-Type': 'application/json' }, tok = BW.adminToken();
-    if (tok) headers.Authorization = 'Bearer ' + tok;
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), opt.timeout || 180000);
-    try {
-      const res = await fetch(base + path, {
-        method: 'POST', headers, body: JSON.stringify(opt.body || {}),
-        signal: ctl.signal
-      });
-      if (!res.ok) {
-        let j = null;
-        try { j = await res.json(); } catch (_) {}
-        throw new Error((j && j.error) || 'Server error ' + res.status);
-      }
-      if (!res.body) throw new Error('This browser does not support streaming responses.');
-      const reader = res.body.getReader(), decoder = new TextDecoder();
-      let buffer = '';
-      const dispatch = frame => {
-        const data = frame.split('\n').filter(line => line.startsWith('data:'))
-          .map(line => line.slice(5).trim()).join('\n');
-        if (!data) return;
-        try { onEvent(JSON.parse(data)); } catch (e) {
-          if (e instanceof SyntaxError) return;
-          throw e;
+    const bases = BW.backends();
+    if (!bases.length) throw new Error('NO_BACKEND');
+    const tok = BW.adminToken();
+    let last;
+    for (const base of bases) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), opt.timeout || 180000);
+      let received = false;
+      try {
+        const res = await fetch(base + path, {
+          method: 'POST', headers, body: JSON.stringify(opt.body || {}), signal: ctl.signal
+        });
+        if (!res.ok) {
+          let j = null; try { j = await res.json(); } catch (_) {}
+          throw new Error((j && j.error) || 'Server error ' + res.status);
         }
-      };
-      while (true) {
-        const part = await reader.read();
-        buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
-        buffer = buffer.replace(/\r\n/g, '\n');
-        let cut;
-        while ((cut = buffer.indexOf('\n\n')) !== -1) {
-          dispatch(buffer.slice(0, cut));
-          buffer = buffer.slice(cut + 2);
+        if (!res.body) throw new Error('This browser does not support streaming responses.');
+        const reader = res.body.getReader(), decoder = new TextDecoder();
+        let buffer = '';
+        const dispatch = frame => {
+          const data = frame.split('\n').filter(line => line.startsWith('data:'))
+            .map(line => line.slice(5).trim()).join('\n');
+          if (!data) return;
+          try {
+            const event = JSON.parse(data);
+            if (event.type === 'error' && !received) throw new Error(event.error || 'Backend provider chain failed.');
+            if (event.type === 'delta') received = true;
+            onEvent(event);
+          } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
+        };
+        while (true) {
+          const part = await reader.read();
+          buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
+          buffer = buffer.replace(/\r\n/g, '\n');
+          let cut;
+          while ((cut = buffer.indexOf('\n\n')) !== -1) {
+            dispatch(buffer.slice(0, cut)); buffer = buffer.slice(cut + 2);
+          }
+          if (part.done) break;
         }
-        if (part.done) break;
+        if (buffer.trim()) dispatch(buffer);
+        clearTimeout(timer);
+        return;
+      } catch (e) {
+        clearTimeout(timer);
+        last = e;
+        if (received) throw e; // Never replay a partially delivered answer on another backend.
       }
-      if (buffer.trim()) dispatch(buffer);
-    } catch (e) {
-      if (e.name === 'AbortError') throw new Error('The response stream timed out. Please try again.');
-      throw e;
-    } finally {
-      clearTimeout(timer);
     }
+    throw new Error(last && last.name === 'AbortError'
+      ? 'All configured backends timed out. Please try again shortly.'
+      : 'All configured backends failed before the response began. Check More > Connect.');
   };
-
   BW.apiBlob = async url => {
-    const base = BW.backend();
-    const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
-    if (!r.ok) throw new Error('Could not download the generated file.');
-    return r.blob();
+    let last;
+    for (const base of BW.backends()) {
+      try {
+        const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
+        if (!r.ok) throw new Error('Could not download the generated file.');
+        return await r.blob();
+      } catch (e) { last = e; }
+    }
+    throw last || new Error('No backend is configured.');
   };
   BW.explain = e => e.message === 'NO_BACKEND'
     ? 'The AI engine is not connected yet. Open More > Connect and paste your backend address (see README step 3).'

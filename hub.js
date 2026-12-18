@@ -78,8 +78,10 @@
     root.innerHTML = `<h2 class="gold" style="margin-top:0">Connect</h2>
       <div class="card">
         <div class="row" style="justify-content:space-between"><b>Connection settings</b><button class="btn sm" id="cn-lock">Lock</button></div>
-        <label class="f" for="cn-url">Wonder AI backend address</label>
-        <div class="row"><input id="cn-url" placeholder="https://your-app.onrender.com" value="${esc(BW.backend())}" inputmode="url"><button class="btn gold sm" id="cn-save">Save</button></div>
+        <label class="f" for="cn-url">Backend addresses (one per line, tried in order)</label>
+        <textarea id="cn-url" rows="3" placeholder="https://your-backend.example\nhttps://backup-backend.example">${esc(BW.backends().join('\n'))}</textarea>
+        <div class="btns"><button class="btn gold sm" id="cn-save">Save backends</button></div>
+        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>
         <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
         <div id="cn-st" style="margin-top:10px"></div>
       </div>
@@ -89,12 +91,16 @@
       <h2>Platforms</h2><div class="list">${PLATFORMS.map(p => `<div class="item" style="cursor:default"><div class="row" style="justify-content:space-between"><b>${esc(p[0])}</b><span class="badge">${esc(p[1])}</span></div><small>${esc(p[2])}</small></div>`).join('')}</div>`;
     $('#cn-lock').onclick = () => { sessionStorage.removeItem(UNLOCK_KEY); root.replaceChildren(); BW.go('home'); BW.toast('Locked'); };
     $('#cn-save').onclick = () => {
-      const v = $('#cn-url').value.trim().replace(/\/+$/, '');
-      if (v && !/^https?:\/\//.test(v)) return BW.toast('Start with https://');
-      v ? localStorage.setItem('bw_backend', v) : localStorage.removeItem('bw_backend');
-      BW.toast('Saved in this browser'); status();
+      const values = $('#cn-url').value.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/)).map(x => {
+        let v = x.trim(); while (v.endsWith('/')) v = v.slice(0, -1); return v;
+      }).filter(Boolean);
+      const valid = values.every(v => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:'; } catch (_) { return false; } });
+      if (!valid) return BW.toast('Every backend must be a valid https:// or http:// address');
+      localStorage.setItem('bw_backends', values.join(','));
+      localStorage.setItem('bw_backend', values[0] || '');
+      BW.toast(values.length + ' backend address(es) saved'); status();
     };
-    $('#cn-clear').onclick = () => { localStorage.removeItem('bw_backend'); $('#cn-url').value = ''; BW.toast('Saved address cleared'); status(); };
+    $('#cn-clear').onclick = () => { localStorage.removeItem('bw_backend'); localStorage.removeItem('bw_backends'); $('#cn-url').value = ''; BW.toast('Saved backend addresses cleared'); status(); };
     $('#cn-test').onclick = status;
     status();
   }

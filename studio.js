@@ -93,12 +93,13 @@
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
         <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid" ${s.img ? '' : 'disabled'}>${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
         <div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
-      <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button></div><div id="m-reelbox"></div>`;
+      <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export movie</button></div><div id="m-reelbox"></div>`;
     out.onclick = async e => {
       const b = e.target.closest('[data-a]'); const sc = e.target.closest('[data-s]');
       if (b && sc) { const i = +sc.dataset.s; if (b.dataset.a === 'img') await drawScene(i, out); else await clipScene(i, out); }
       if (e.target.id === 'm-all') { for (let i = 0; i < S.scenes.length; i++) await drawScene(i, out); }
       if (e.target.id === 'm-reel') playReel(out);
+      if (e.target.id === 'm-export') exportMovie(out);
     };
   }
   async function drawScene(i, out) {
@@ -124,6 +125,76 @@
     const go = () => { v.src = clips[k].vid; $('#reel-t', box).textContent = `Scene ${S.scenes.indexOf(clips[k]) + 1} of ${S.scenes.length}`; v.play().catch(() => { }); };
     v.onended = () => { k++; if (k < clips.length) go(); else $('#reel-t', box).textContent = 'End of reel'; };
     go();
+  }
+
+  async function exportMovie(out) {
+    const clips = S.scenes.filter(scene => scene.vid);
+    if (!clips.length) return BW.toast('Create at least one scene clip first.');
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+      return BW.toast('Movie export needs a browser with MediaRecorder and canvas capture support.');
+    }
+    const box = $('#m-reelbox', out);
+    box.innerHTML = '<div class="card"><b class="gold">Assembling movie…</b><p id="m-export-status" class="mut">Preparing the scene sequence.</p><video id="m-export-preview" controls playsinline style="width:100%;max-height:240px;border-radius:10px;margin-top:8px"></video></div>';
+    const status = $('#m-export-status', box), preview = $('#m-export-preview', box);
+    const canvas = document.createElement('canvas'); canvas.width = 1280; canvas.height = 720;
+    const ctx = canvas.getContext('2d');
+    const stream = canvas.captureStream(30);
+    let audioContext, audioDestination, mediaSource;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        audioContext = new AudioCtx();
+        audioDestination = audioContext.createMediaStreamDestination();
+        mediaSource = audioContext.createMediaElementSource(preview);
+        mediaSource.connect(audioContext.destination);
+        mediaSource.connect(audioDestination);
+        audioDestination.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+        await audioContext.resume();
+      }
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus'
+        : (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm');
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      const chunks = [];
+      recorder.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+      const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+      recorder.start(1000);
+      for (let i = 0; i < clips.length; i++) {
+        status.textContent = 'Recording scene ' + (i + 1) + ' of ' + clips.length + '…';
+        preview.src = clips[i].vid;
+        await new Promise((resolve, reject) => {
+          preview.onloadeddata = resolve; preview.onerror = () => reject(new Error('Could not load scene ' + (i + 1)));
+          preview.load();
+        });
+        await preview.play();
+        await new Promise(resolve => {
+          const draw = () => {
+            if (preview.videoWidth && preview.videoHeight) {
+              const scale = Math.max(canvas.width / preview.videoWidth, canvas.height / preview.videoHeight);
+              const w = preview.videoWidth * scale, h = preview.videoHeight * scale;
+              ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(preview, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+            }
+            if (!preview.ended && !preview.paused) requestAnimationFrame(draw);
+          };
+          preview.onended = resolve; draw();
+        });
+      }
+      recorder.stop();
+      await stopped;
+      const blob = new Blob(chunks, { type: mime });
+      if (!blob.size) throw new Error('The browser did not record a movie file.');
+      const title = (S.plan.title || 'barAngel-movie').replace(/[^a-z0-9-_]+/gi, '-').slice(0, 60);
+      await BW.gen.saveGallery({ blob, kind: 'video', prompt: 'Compiled movie: ' + (S.plan.title || 'Untitled film'), provider: 'Wonder AI Movie Hub' });
+      BW.download(blob, title + '.webm');
+      status.textContent = 'Movie exported successfully. It is also saved in your Wonder AI gallery.';
+      BW.toast('Movie export complete');
+    } catch (e) {
+      status.textContent = BW.explain(e);
+      BW.toast('Movie export could not finish');
+    } finally {
+      if (audioContext) audioContext.close().catch(() => {});
+      stream.getTracks().forEach(track => track.stop());
+    }
   }
 
   /* ---------- Studio view ---------- */

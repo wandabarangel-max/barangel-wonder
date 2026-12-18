@@ -2,6 +2,7 @@
 import time
 import uuid
 import threading
+from urllib.parse import quote
 
 import apis
 from apis import (http, check, bearer, resolve_base, key_of, note, active, first_url, split_data_uri,
@@ -104,6 +105,22 @@ def fal_video(rec, prompt, image, job):
     return _poll(step)
 
 
+def pollinations_video(rec, prompt, image, job):
+    """Generate an MP4 via Pollinations and serve it through this backend."""
+    if image:
+        raise Unsupported("Pollinations image-to-video is not enabled in this adapter yet")
+    params = {"model": rec["model"], "duration": int((rec.get("extra") or {}).get("duration", 4))}
+    r = check(http("GET", resolve_base(rec) + "/video/" + quote(prompt, safe=""),
+                   headers=bearer(rec), params=params, timeout=(20, MAX_WAIT)))
+    mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
+    if not mime.startswith("video/"):
+        raise ProviderError("Pollinations returned a non-video response")
+    if len(r.content) > 80 * 1024 * 1024:
+        raise ProviderError("Generated video exceeds the 80 MB backend limit")
+    tid = apis.tmp_put(r.content, mime)
+    return f"{job['public_base']}/media/tmp/{tid}"
+
+
 def replicate_video(rec, prompt, image, job):
     extra = rec.get("extra") or {}
     model = extra.get("i2v_model") if image else rec["model"]
@@ -118,12 +135,14 @@ def replicate_video(rec, prompt, image, job):
 
 
 ADAPTERS = {"zai_video": zai_video, "agnes_video": agnes_video,
-            "fal_video": fal_video, "replicate_video": replicate_video}
+            "fal_video": fal_video, "replicate_video": replicate_video,
+            "pollinations_video": pollinations_video}
 
 
 # ------------------------------------------------------------------ jobs ----
 def _run(jid, prompt, image, public_base):
     job = JOBS[jid]
+    job["public_base"] = public_base.rstrip("/")
     job["status"] = "running"
     cands = [r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS]
     if not cands:

@@ -30,5 +30,12 @@ jobs:
       - name: Compile Python modules
         run: python -m compileall -q .
 
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check core.js
+          node --check hub.js
+          node --check studio.js
+          node --check admin.js
+
       - name: Run backend smoke tests
         run: python -m unittest discover -s tests -v

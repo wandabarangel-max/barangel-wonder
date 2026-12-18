@@ -59,6 +59,14 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertIn('"text": " Wonder"', body)
         self.assertIn('"type": "done"', body)
 
+    def test_expanded_chat_provider_catalog_is_present(self):
+        ids = {provider["id"] for provider in wonder_app.apis.DEFAULT_APIS}
+        self.assertTrue({"mistral-chat", "sambanova-chat", "cohere-chat", "pollinations-v2-chat"}.issubset(ids))
+
+    def test_pollinations_video_adapter_is_registered(self):
+        self.assertIn("pollinations_video", wonder_app.apis.ADAPTER_NAMES["video"])
+        self.assertIn("pollinations_video", wonder_app.video.ADAPTERS)
+
     def test_disallowed_origin_does_not_receive_cors_permission(self):
         response = self.client.get(
             "/api/health", headers={"Origin": "https://untrusted.example"}
