@@ -483,6 +483,75 @@ def admin_data_put(name):
                    if pub["ok"] else pub["reason"]))
 
 
+@app.post("/api/cloud/gallery")
+@auth.rate("cloud_gallery", 8, 60)
+def cloud_gallery_upload():
+    """Back up a generated gallery item to private Cloudflare R2 when configured."""
+    if not store.cloud_configured():
+        return fail("Persistent cloud storage is not configured.", 503)
+    owner = str(request.form.get("owner") or "")
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner):
+        return fail("Invalid gallery owner ID.")
+    try:
+        import uuid
+        uuid.UUID(owner)
+    except ValueError:
+        return fail("Invalid gallery owner ID.")
+    f = request.files.get("file")
+    if not f:
+        return fail("Choose a gallery file.")
+    ext_by_type = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+                   "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm",
+                   "audio/mpeg": "mp3", "audio/wav": "wav"}
+    ext = ext_by_type.get(f.mimetype)
+    if not ext:
+        return fail("Unsupported gallery file type.", 415)
+    data = f.read()
+    if not data or len(data) > 20 * 1024 * 1024:
+        return fail("Gallery backup must be under 20 MB.", 413)
+    object_id = str(uuid.uuid4())
+    key = "gallery/" + owner.lower() + "/" + object_id + "." + ext
+    response = store.cloud_request("PUT", "/v1/storage/" + key, data=data,
+                                   content_type=f.mimetype, timeout=60)
+    if response is None or not response.ok:
+        return fail("Cloud gallery backup failed. Your local gallery copy is still available.", 502)
+    return jsonify(ok=True, key=key, size=len(data), content_type=f.mimetype), 201
+
+
+@app.get("/api/cloud/gallery")
+@auth.rate("cloud_gallery_list", 30, 60)
+def cloud_gallery_list():
+    if not store.cloud_configured():
+        return fail("Persistent cloud storage is not configured.", 503)
+    owner = str(request.args.get("owner") or "")
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner):
+        return fail("Invalid gallery owner ID.")
+    prefix = "gallery/" + owner.lower() + "/"
+    response = store.cloud_request("GET", "/v1/storage?prefix=" + quote(prefix, safe=""), timeout=20)
+    if response is None:
+        return fail("Cloud gallery is unreachable.", 503)
+    try:
+        return jsonify(response.json()), response.status_code
+    except ValueError:
+        return fail("Cloud gallery returned invalid data.", 502)
+
+
+@app.get("/api/cloud/gallery/<owner>/<filename>")
+@auth.rate("cloud_gallery_read", 60, 60)
+def cloud_gallery_read(owner, filename):
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner) or not re.fullmatch(
+            r"[0-9a-fA-F-]{36}\\.(jpg|png|webp|gif|mp4|webm|mp3|wav)", filename, re.I):
+        return fail("Invalid gallery object.", 400)
+    key = "gallery/" + owner.lower() + "/" + filename
+    response = store.cloud_request("GET", "/v1/storage/" + key, timeout=30)
+    if response is None:
+        return fail("Cloud gallery is unreachable.", 503)
+    if not response.ok:
+        return fail("Cloud gallery item was not found.", response.status_code)
+    return Response(response.content, mimetype=response.headers.get("Content-Type", "application/octet-stream"),
+                    headers={"Cache-Control": "private, max-age=60"})
+
+
 @app.get("/api/admin/cloud/status")
 @auth.admin_required
 def admin_cloud_status():
