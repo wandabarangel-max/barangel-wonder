@@ -15,7 +15,7 @@ A free, installable AI app (PWA) with:
 - **Wonder AI**: WhatsApp-style chat with text, image, voice and video messages; text-to-image, image-to-image, text-to-video, image-to-video; Draw (SVG), Build Website (HTML), Write, Web search.
 - **Browse + Watch panes**: Live Web Search (optional Brave API), Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube, plus a safe Read Page action that extracts public HTTPS pages for Wonder AI to analyse.
 - **Studio** and **Movie Hub** (script → storyboard → clips → reel).
-- **barAngel University**: 34 modules, lessons in study mode, SM-2 flashcards, AI faculty.
+- **barAngel University**: 40 modules across Engineer, Technologist and Technician tracks, three dedicated engineering study bots, lessons, SM-2 flashcards and AI faculty.
 - **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
 - **Explore**: search, and a Scripture Lab (gematria, equal-skip letter search with shuffled control).
 - **Money** (education and live public prices) and **Connect** (backend status, planned platforms).
@@ -70,6 +70,14 @@ Free hosts sleep when idle. The first request can take about 30 seconds.
 ## Step 3 - Connect the app
 
 Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. The Wonder Cloud LLM appears when its URL and secret are configured. Browser search can use Brave when its key is set; Read Page is routed through the Flask backend with public-HTTPS and private-network protections. When Cloudflare storage is connected, generated gallery media is also backed up to R2 while retaining the local browser copy. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
+
+## barAngel Knowledge Pack and three-tier study faculty
+
+Wonder AI loads `data/barangel_knowledge.json` into its system context. The curated pack contains the barAngel identity and mission, SHAMAYIM and Universe canon, Kingdom pillars, technology domains and project-status labels, the engineering development method, University learning standards, and the three Engineer / Technologist / Technician learning tiers. It is owner-provided project context, not an external factual source. Concepts such as SHAMAYIM R1 and BAIE-001 are labelled as concepts or research directions rather than completed inventions.
+
+The Virtual University includes three specialist engineering study bots. Engineer Tutor focuses on theory, mathematics, modelling, design and validation; Technologist Tutor focuses on applied systems, integration, manufacturing and optimisation; Technician Tutor focuses on components, inspection, maintenance, repair and fault diagnosis. University lessons open in the dedicated research workspace when available.
+
+Admin → Images supports selecting multiple images or a folder, compressing and uploading them one at a time with visible progress and per-file results. Each upload receives a filename-derived slot that can be assigned to a page or card in the content editor.
 
 ## Shared barAngel Intelligence Core
 
