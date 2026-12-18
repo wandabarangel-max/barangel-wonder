@@ -57,6 +57,9 @@ DEFAULT_APIS = [
     _a("wonder-cloud-chat", "Wonder AI Cloud (Workers AI)", "chat", "openai_chat",
        "{WONDER_CLOUD_URL}/v1", "@cf/meta/llama-3.1-8b-instruct-fp8-fast", "WONDER_CLOUD_TOKEN",
        note="Independent Cloudflare LLM + daily free Workers AI allocation; needs cloud Worker setup"),
+    _a("huggingface-chat", "Hugging Face Inference Providers", "chat", "openai_chat",
+       "https://router.huggingface.co/v1", "deepseek-ai/DeepSeek-V4.1-Flash", "HF_TOKEN",
+       note="Live model discovery and routed chat; free availability and credits vary"),
     _a("groq-chat", "Groq", "chat", "openai_chat", "https://api.groq.com/openai/v1",
        "openai/gpt-oss-120b", "GROQ_KEY", note="~1000 req/day free, very fast"),
     _a("zai-chat", "Z.AI GLM", "chat", "openai_chat", "https://api.z.ai/api/paas/v4",
@@ -324,3 +327,22 @@ def replicate_wait(j, rec, timeout=420, every=4):
             raise ProviderError("Replicate timed out")
         time.sleep(every)
         j = check(http("GET", get_url, headers=bearer(rec))).json()
+
+ 
+def huggingface_models(limit=100):
+    """List chat models currently exposed by the Hugging Face Inference Providers router."""
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if not token:
+        raise ProviderError("HF_TOKEN is not configured in the backend environment")
+    response = check(http("GET", "https://router.huggingface.co/v1/models",
+                          headers={"Authorization": "Bearer " + token}, timeout=25))
+    payload = response.json()
+    rows = payload.get("data", []) if isinstance(payload, dict) else []
+    models = []
+    for item in rows[:max(1, min(int(limit), 200))]:
+        if not isinstance(item, dict) or not item.get("id"):
+            continue
+        models.append({"id": str(item["id"]), "created": item.get("created"),
+                       "providers": item.get("providers") or item.get("provider") or [],
+                       "owned_by": item.get("owned_by")})
+    return models
