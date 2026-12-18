@@ -83,10 +83,12 @@
     $('#iw-overlay-text',sheet).oninput=update;$('#iw-overlay-position',sheet).onchange=update;$('#iw-overlay-color',sheet).onchange=update;
     $('#iw-publish-download',sheet).onclick=async()=>{await update();BW.download(editedBlob,'barangel-image-'+Date.now()+'.png');BW.toast('Image saved to your device');};
     $('#iw-publish-share',sheet).onclick=async()=>{
-      await update();const file=new File([editedBlob],'barangel-image.png',{type:'image/png'}),caption=$('#iw-publish-caption',sheet).value.trim();
+      const file=new File([editedBlob],'barangel-image.png',{type:'image/png'}),caption=$('#iw-publish-caption',sheet).value.trim();
       try{
         if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
-          await navigator.share({files:[file],title:'barAngel creation',text:caption||prompt.slice(0,240)});
+          // Invoke share immediately within the click gesture; awaiting canvas work first can lose permission.
+          const sharing=navigator.share({files:[file],title:'barAngel creation',text:caption||prompt.slice(0,240)});
+          await sharing;
           $('#iw-publish-status',sheet).textContent='Share options opened. Choose where you want to publish the image.';
         }else{
           BW.download(editedBlob,'barangel-image-'+Date.now()+'.png');
