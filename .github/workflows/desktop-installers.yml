@@ -19,11 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: desktop/package.json
       - name: Install desktop build dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund
+      - name: Create Windows app icon
+        working-directory: desktop
+        run: |
+          python -m pip install pillow
+          python -c "from PIL import Image; Image.open('../icon-512.png').save('icon.ico', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
       - name: Build Windows installer
         working-directory: desktop
         run: npm run dist:win
