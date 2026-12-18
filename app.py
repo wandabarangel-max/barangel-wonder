@@ -482,6 +482,56 @@ def admin_data_put(name):
                    if pub["ok"] else pub["reason"]))
 
 
+@app.get("/api/admin/cloud/status")
+@auth.admin_required
+def admin_cloud_status():
+    if not store.cloud_configured():
+        return jsonify(ok=True, configured=False, connected=False, note="Set WONDER_CLOUD_URL and WONDER_CLOUD_TOKEN in backend secrets.")
+    response = store.cloud_request("GET", "/health", timeout=8)
+    if response is None:
+        return jsonify(ok=True, configured=True, connected=False, note="Cloud Worker could not be reached.")
+    try:
+        data = response.json()
+    except ValueError:
+        data = {}
+    return jsonify(ok=True, configured=True, connected=response.ok, cloud=data,
+                   note="Cloud service connected." if response.ok else "Cloud health check failed.")
+
+
+@app.get("/api/admin/cloud/storage")
+@auth.admin_required
+def admin_cloud_storage_list():
+    prefix = request.args.get("prefix", "")[:100]
+    response = store.cloud_request("GET", "/v1/storage?prefix=" + quote(prefix, safe=""), timeout=15)
+    if response is None:
+        return fail("Cloud storage is not configured or unreachable.", 503)
+    try:
+        data = response.json()
+    except ValueError:
+        return fail("Cloud storage returned an invalid response.", 502)
+    return jsonify(data), response.status_code
+
+
+@app.route("/api/admin/cloud/storage/<path:key>", methods=["GET", "DELETE"])
+@auth.admin_required
+def admin_cloud_storage_object(key):
+    safe = "/".join(quote(part, safe="") for part in key.split("/"))
+    response = store.cloud_request(request.method, "/v1/storage/" + safe, timeout=30)
+    if response is None:
+        return fail("Cloud storage is not configured or unreachable.", 503)
+    if request.method == "DELETE":
+        try:
+            return jsonify(response.json()), response.status_code
+        except ValueError:
+            return fail("Cloud storage returned an invalid response.", 502)
+    if not response.ok:
+        try:
+            return jsonify(response.json()), response.status_code
+        except ValueError:
+            return fail("Cloud storage file was not found.", response.status_code)
+    content_type = response.headers.get("Content-Type", "application/octet-stream")
+    return Response(response.content, mimetype=content_type, headers={"Cache-Control": "private, max-age=60"})
+
 @app.post("/api/admin/upload")
 @auth.admin_required
 def admin_upload():
