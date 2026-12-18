@@ -19,7 +19,7 @@
     ['Teach me thermodynamics step by step', 'study'], ['Design a small wind turbine with calculations', 'engineer'],
     ['Explain the Bible\'s picture of the heavens and how to test it', 'faith'], ['Write a one-page website for barAngel Technology', 'site']
   ];
-  const S = { thread: null, threads: [], mode: 'general', agent: null, action: null, tray: [], busy: false, speak: false, rec: null, els: {} };
+  const S = { thread: null, threads: [], mode: 'general', agent: null, action: null, tray: [], busy: false, speak: false, display: localStorage.getItem('bw_chat_display') || 'standard', rec: null, els: {} };
   // Shared device profile used by the Learning Network and the Intelligence Core.
   function learningOwnerId() {
     const key = 'bw_learning_owner_v1';
@@ -62,6 +62,8 @@
     if (!S.agent) { $('#ch-av').innerHTML = BW.icon('spark', 20); }
     $('#ch-mode').textContent = (MODES[S.mode] || MODES.general)[0] + ' ▾';
     $('#ch-speak').classList.toggle('on', S.speak);
+    $('#ch-display').textContent = (S.display === 'scifi' ? 'Sci-Fi' : 'Standard') + ' ▾';
+    document.body.classList.toggle('sci-fi-chat', S.display === 'scifi');
   }
   function chipsBar() {
     $('#chips').innerHTML = ACTIONS.map(a => `<button class="chip ${S.action === a[0] ? 'on' : ''}" data-act="${a[0]}">${BW.icon(a[1], 14)} ${a[2]}</button>`).join('');
@@ -369,6 +371,11 @@
     const o = BW.sheet(`<h3>Choose a mode</h3><div class="list">${Object.entries(MODES).map(([k, v]) => `<button class="item ${k === S.mode ? 'on' : ''}" data-k="${k}"><b>${v[0]}</b><small class="mut">${v[1]}</small></button>`).join('')}</div>`);
     o.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; S.mode = b.dataset.k; touch(S.thread, { mode: S.mode }); header(); o.close(); };
   }
+  function displaySheet() {
+    const options = [['standard','Standard','Clean research workspace with restrained barAngel styling.'],['scifi','Sci-Fi HUD','Optional futuristic interface with subtle telemetry, grid lines and luminous accents.']];
+    const o = BW.sheet(`<h3>Chat display</h3><p class="mut" style="margin-bottom:12px">Choose how Wonder AI looks. This changes presentation only; it does not change the AI model or its answers.</p><div class="list">${options.map(([k,n,d]) => `<button class="item ${S.display === k ? 'on' : ''}" data-display="${k}"><b>${n}</b><small class="mut">${d}</small></button>`).join('')}</div>`);
+    o.onclick = e => { const b = e.target.closest('[data-display]'); if (!b) return; S.display = b.dataset.display; localStorage.setItem('bw_chat_display', S.display); header(); o.close(); BW.toast(S.display === 'scifi' ? 'Sci-Fi display enabled' : 'Standard display enabled'); };
+  }
   function threadSheet() {
     const o = BW.sheet(`<h3>Chats</h3><div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="t-new">+ New chat</button></div><div class="list">${S.threads.map(t => `<button class="item ${t.id === S.thread.id ? 'on' : ''}" data-t="${t.id}"><b>${esc(t.agent ? '🤖 ' + t.agent.name : t.name)}</b><small class="mut">${esc((MODES[t.mode] || MODES.general)[0])} · ${new Date(t.ts).toLocaleDateString()}</small></button>`).join('')}</div>
       <div class="btns"><button class="btn sm" id="t-del">Delete this chat</button></div>`);
@@ -447,6 +454,7 @@
       $('#rec-x').addEventListener('click', () => stopRec(false));
       $('#b-attach').addEventListener('click', attachSheet);
       $('#ch-mode').addEventListener('click', modeSheet);
+      $('#ch-display').addEventListener('click', displaySheet);
       $('#ch-threads').addEventListener('click', threadSheet);
       $('#ch-speak').addEventListener('click', () => { S.speak = !S.speak; if (!S.speak && window.speechSynthesis) speechSynthesis.cancel(); header(); BW.toast(S.speak ? 'Replies will be read aloud' : 'Read-aloud off'); });
       $('#f-img').addEventListener('change', e => { addFiles([...e.target.files], 'image'); e.target.value = ''; });
@@ -466,6 +474,7 @@
       });
       BW.$$('.wtabs button').forEach(b => b.addEventListener('click', () => BW.wonderTab(b.dataset.wt)));
       const wb = $('#watch-body'); wb.innerHTML = '<div class="card"><b class="gold">Player</b><p class="mut">Tap ▶ Watch on a YouTube result or link and it plays here while you keep chatting.</p></div>';
+      document.body.classList.toggle('sci-fi-chat', S.display === 'scifi');
       ready().then(() => { header(); chipsBar(); goIcon(); });
     },
     show() {
