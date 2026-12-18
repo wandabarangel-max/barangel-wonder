@@ -14,8 +14,8 @@ Wonder AI is a multi-provider client. It calls providers from the backend, never
 | Alibaba Qwen | Chat + vision | Trial quota and model access vary by region/account. |
 | NVIDIA NIM | Chat | Developer/prototyping access varies by model and account. |
 | Cerebras | Chat | Treat trial credits and free quota as temporary unless your account confirms otherwise. |
-| Mistral | Chat | Free mode and rate limits depend on account/model. |
-| SambaNova Cloud | Chat | Free-tier limits and model catalogue can change. |
+| Mistral | Chat | Optional paid API connection. Mistral's official usage page says Free mode does not include API usage; prepaid credits or an API-enabled plan are required. |
+| SambaNova Cloud | Chat | Check current account access, model catalogue and pricing; do not assume the API is free. |
 | Cohere | Chat via OpenAI-compatible endpoint | Trial key is free but limited; production use may be paid. |
 | Pollinations | Text, image, audio and video model gateway | Current API key required; check balance, Quest credits, model prices and quotas. |
 | Ollama | Local chat | Runs on your own computer; no hosted API key, but uses local RAM/CPU/GPU. |
