@@ -305,9 +305,9 @@
       ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
       ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
     ];
-    const o = BW.sheet(\`<h3>More</h3><div class="tiles">\${items.map(i => \`<button class="tile" data-go="\${i[0]}">\${BW.icon(i[1], 22)}<b>\${i[2]}</b></button>\`).join('')}<button class="tile" type="button" id="m-inst" \${appInstalled?'disabled':''} aria-label="Install Wonder AI">\${BW.icon(appInstalled?'check':'download',22)}<b>\${appInstalled?'App installed':'Install Wonder AI'}</b></button></div>
+    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}<button class="tile" type="button" id="m-inst" ${appInstalled?'disabled':''} aria-label="Install Wonder AI">${BW.icon(appInstalled?'check':'download',22)}<b>${appInstalled?'App installed':'Install Wonder AI'}</b></button></div>
       <div class="btns"><a class="btn sm" href="admin.html">Admin</a></div>
-      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android or add a desktop launcher on PC.</p>\`);
+      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android or add a desktop launcher on PC.</p>`);
     const b=$('#m-inst',o);installButton=b;
     if(b)b.onclick=()=>{
       if(appInstalled){BW.toast('Wonder AI is already installed');return;}
