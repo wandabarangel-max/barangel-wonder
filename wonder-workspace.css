@@ -65,3 +65,14 @@
   #v-wonder .msg.ai{width:min(100%,900px)}
 }
 @media(prefers-reduced-motion:reduce){#nav button{transition:none}}
+
+
+/* Image Studio publisher: responsive preview and editing controls */
+.iw-publish-editor{display:grid;gap:12px;max-width:900px;margin:0 auto}
+.iw-publish-editor h3{margin:0}
+.iw-publish-preview{display:grid;place-items:center;max-height:58vh;overflow:auto;background:#050509;border:1px solid rgba(255,215,0,.22);border-radius:14px;padding:8px}
+.iw-publish-preview canvas{display:block;max-width:100%;max-height:54vh;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.iw-publish-editor textarea{width:100%;min-height:56px}
+.iw-publish-editor .iw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.iw-publish-editor select{width:100%;margin-top:6px}
+@media(max-width:600px){.iw-publish-editor .iw-grid{grid-template-columns:1fr}.iw-publish-preview{max-height:48vh}.iw-publish-preview canvas{max-height:44vh}}

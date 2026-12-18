@@ -22,17 +22,85 @@
 
   function resultHTML(kind, mediaId, provider) {
     return `<div class="out" data-r="${kind}"><small class="mut">${esc(provider || '')}</small><div data-m></div>
-      <div class="btns"><button class="btn sm" data-dl>Download</button><button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
+      <div class="btns"><button class="btn sm" data-dl>Download</button>${kind === "image" ? '<button class="btn sm gold" data-edit>✎ Add writing / Publish</button>' : ""}<button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
   }
   async function showResult(box, blob, kind, prompt, provider) {
     const url = URL.createObjectURL(blob);
     const m = box.querySelector('[data-m]');
     m.innerHTML = kind === 'image' ? `<img src="${url}" alt="">` : `<video src="${url}" controls playsinline autoplay loop></video>`;
     box.querySelector('[data-dl]').onclick = () => BW.download(blob, 'barangel-' + Date.now() + '.' + BW.ext(blob));
+    const edit = box.querySelector('[data-edit]');
+    if (edit) edit.onclick = () => imagePublisher(blob, prompt, provider);
     box.querySelector('[data-ask]').onclick = () => BW.ask(`Help me improve this ${kind} prompt and suggest a next step: ${prompt}`);
     const an = box.querySelector('[data-anim]');
     if (an) an.onclick = async () => { S.ref = { url, data: await BW.blobToDataURL(await BW.shrink(blob, 1024)) }; S.tab = 'video'; render(); };
     await BW.gen.saveGallery({ blob, kind, prompt, provider });
+  }
+
+  async function imagePublisher(sourceBlob, prompt, provider) {
+    let editedBlob = sourceBlob;
+    const sheet = BW.sheet(`<div class="iw-publish-editor">
+      <span class="iw-kicker">barAngel IMAGE PUBLISHER</span><h3 class="gold">Finish your image</h3>
+      <div class="iw-publish-preview"><canvas id="iw-publish-canvas" aria-label="Image preview with optional text"></canvas></div>
+      <label class="f" for="iw-overlay-text">Writing on image (optional)</label>
+      <textarea id="iw-overlay-text" rows="2" placeholder="Add a title, quote, message or leave blank"></textarea>
+      <div class="iw-grid">
+        <label class="f">Text position<select id="iw-overlay-position"><option value="bottom">Bottom</option><option value="top">Top</option><option value="center">Centre</option></select></label>
+        <label class="f">Text colour<select id="iw-overlay-color"><option value="#ffffff">White</option><option value="#ffd700">Gold</option><option value="#00d9ff">Electric blue</option><option value="#111111">Black</option></select></label>
+      </div>
+      <label class="f" for="iw-publish-caption">Publication caption (optional)</label>
+      <textarea id="iw-publish-caption" rows="2" placeholder="Write a caption to accompany the image when sharing"></textarea>
+      <div class="btns"><button class="btn sm" id="iw-preview-text">Update preview</button><button class="btn sm" id="iw-clear-text">Use original image</button></div>
+      <div class="btns"><button class="btn gold" id="iw-publish-share">Publish / Share image</button><button class="btn" id="iw-publish-download">Download image</button></div>
+      <p class="mut" id="iw-publish-status">Your image stays unchanged unless you add writing. Publishing opens your device's share options when supported.</p>
+    </div>`, {full:true});
+    const canvas = $('#iw-publish-canvas', sheet), ctx = canvas.getContext('2d');
+    const image = await createImageBitmap(sourceBlob);
+    const scale = Math.min(1, 1800 / Math.max(image.width, image.height));
+    canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+    const draw = async (withText = true) => {
+      ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      const text = withText ? $('#iw-overlay-text',sheet).value.trim() : '';
+      if (text) {
+        const size=Math.max(22,Math.round(canvas.width*.052)), lineHeight=size*1.24, maxWidth=canvas.width*.86;
+        ctx.font='700 '+size+'px Manrope, Arial, sans-serif';
+        const words=text.split(/\s+/), lines=[]; let line='';
+        for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}
+        if(line)lines.push(line);
+        const blockH=lines.length*lineHeight,pad=Math.round(canvas.width*.055),pos=$('#iw-overlay-position',sheet).value;
+        const y=pos==='top'?pad+lineHeight:pos==='center'?(canvas.height-blockH)/2+lineHeight:canvas.height-pad-blockH+lineHeight;
+        ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=size*.24;
+        ctx.lineWidth=Math.max(3,size*.13);ctx.strokeStyle='rgba(0,0,0,.72)';ctx.fillStyle=$('#iw-overlay-color',sheet).value;
+        lines.forEach((line,i)=>{const yy=y+i*lineHeight;ctx.strokeText(line,canvas.width/2,yy,maxWidth);ctx.fillText(line,canvas.width/2,yy,maxWidth);});
+        ctx.shadowBlur=0;
+      }
+      editedBlob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!editedBlob)throw new Error('Could not render this image. Try again.');
+    };
+    const update=async()=>{try{await draw(true);$('#iw-publish-status',sheet).textContent='Preview updated. Download or share the finished image.';}catch(e){$('#iw-publish-status',sheet).textContent=e.message;}};
+    $('#iw-preview-text',sheet).onclick=update;
+    $('#iw-clear-text',sheet).onclick=async()=>{$('#iw-overlay-text',sheet).value='';await draw(false);$('#iw-publish-status',sheet).textContent='Original image restored in the preview.';};
+    $('#iw-overlay-text',sheet).oninput=update;$('#iw-overlay-position',sheet).onchange=update;$('#iw-overlay-color',sheet).onchange=update;
+    $('#iw-publish-download',sheet).onclick=async()=>{await update();BW.download(editedBlob,'barangel-image-'+Date.now()+'.png');BW.toast('Image saved to your device');};
+    $('#iw-publish-share',sheet).onclick=async()=>{
+      const file=new File([editedBlob],'barangel-image.png',{type:'image/png'}),caption=$('#iw-publish-caption',sheet).value.trim();
+      try{
+        if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+          // Invoke share immediately within the click gesture; awaiting canvas work first can lose permission.
+          const sharing=navigator.share({files:[file],title:'barAngel creation',text:caption||prompt.slice(0,240)});
+          await sharing;
+          $('#iw-publish-status',sheet).textContent='Share options opened. Choose where you want to publish the image.';
+        }else{
+          BW.download(editedBlob,'barangel-image-'+Date.now()+'.png');
+          if(caption&&navigator.clipboard?.writeText)await navigator.clipboard.writeText(caption);
+          $('#iw-publish-status',sheet).textContent='Image downloaded. Attach it to your preferred publishing app.'+(caption?' Caption copied where clipboard access is available.':'');
+        }
+      }catch(e){
+        if(e.name==='AbortError')$('#iw-publish-status',sheet).textContent='Sharing cancelled. Your image is still available to download.';
+        else{BW.download(editedBlob,'barangel-image-'+Date.now()+'.png');$('#iw-publish-status',sheet).textContent='Could not open sharing here, so the image was downloaded instead.';}
+      }
+    };
+    await draw(false);
   }
 
   /* ---------- image ---------- */
@@ -90,19 +158,29 @@
 
   /* ---------- video ---------- */
   function videoTab(root) {
-    root.innerHTML = `<label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="A slow cinematic drone shot over a golden city at sunrise">${esc(S.prompt || '')}</textarea>
-      ${refBox('s-vid')}<div class="btns"><button class="btn gold" id="s-go">${BW.icon('film', 18)} ${S.ref ? 'Image to video' : 'Text to video'}</button></div>
-      <p class="mut" style="font-size:.8rem;margin-top:8px">Videos take 1-4 minutes. Keep the app open while it works.</p><div id="s-out"></div>`;
+    root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Video Studio</h3><p>Create motion from a text description or a reference image.</p></div><span class="iw-engine-mark">VIDEO</span></div>
+      <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea>
+      ${refBox('s-vid')}<div class="btns"><button class="btn gold" id="s-go">${BW.icon('film', 18)} ${S.ref ? 'Image to video' : 'Text to video'}</button><button class="btn sm" id="s-video-refresh">Check video engines</button></div>
+      <p class="mut" style="font-size:.8rem;margin-top:8px">Video generation depends on a configured provider and can take several minutes. Keep this screen open while the job runs.</p><div id="s-video-engine" class="mut">Checking available video providers…</div></section><div id="s-out"></div>`;
+    refreshVideoEngine(root);$('#s-video-refresh',root).onclick=()=>refreshVideoEngine(root);
+  }
+  async function refreshVideoEngine(root) {
+    const box=$('#s-video-engine',root);if(!box)return;box.textContent='Checking backend video providers…';
+    try{
+      const j=await BW.api('/api/status',{timeout:25000}),rows=(j.providers&&j.providers.video)||[];
+      if(!rows.length){box.innerHTML='<p class="mut">No video provider is listed by the backend. Check the backend connection and deployment.</p>';return;}
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Configured':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p>';
+    }catch(e){box.innerHTML='<p class="mut">Cannot reach video status. '+esc(BW.explain(e))+'</p>';}
   }
   async function videoGo(root) {
     const prompt = $('#s-p', root).value.trim(); if (!prompt && !S.ref) return BW.toast('Describe the video or add an image');
     S.prompt = prompt; const out = $('#s-out', root);
     out.innerHTML = `<div class="card"><div class="prog"><i id="s-bar" style="width:8%"></i></div><p id="s-st" class="mut" style="margin-top:8px"><span class="spin"></span> Starting…</p></div>`;
     try {
-      const r = await BW.gen.video({ prompt, image: S.ref ? S.ref.data : null, onProgress: j => { $('#s-st', out).innerHTML = `<span class="spin"></span> ${esc(j.status || 'working')}…`; $('#s-bar', out).style.width = '55%'; } });
+      const r = await BW.gen.video({ prompt, image: S.ref ? S.ref.data : null, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML=`<span class="spin"></span> ${esc(j.status||'working')} · ${esc(j.provider||'Selecting provider')}${j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':''}`;const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
       out.innerHTML = `<div class="card">${resultHTML('video', null, r.provider)}</div>`;
       await showResult(out.querySelector('.card'), r.blob, 'video', prompt, r.provider);
-    } catch (e) { out.innerHTML = `<div class="banner bad">${esc(BW.explain(e))}</div>`; }
+    } catch (e) { out.innerHTML = `<div class="banner bad"><b>Video generation did not complete.</b><p>${esc(BW.explain(e))}</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>`;const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
 
   /* ---------- movie hub ---------- */

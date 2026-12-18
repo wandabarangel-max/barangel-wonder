@@ -1,6 +1,6 @@
 /* barAngel Wonder AI - offline shell. APIs and media are never cached. */
-const VERSION = 'bw-v23';
-const SHELL = ['./', 'index.html', 'style.css', 'chat-polish.css', 'experience.css', 'workspace.css', 'barangel-identity.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
+const VERSION = 'bw-v24';
+const SHELL = ['./', 'index.html', 'style.css', 'wonder-workspace.css', 'chat-polish.css', 'experience.css', 'workspace.css', 'barangel-identity.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
   'university.js', 'agents.js', 'workspace.js', 'explore.js', 'hub.js', 'brain-ui.js', 'public-experience.js', 'fresh-websites.js', 'learning-network.js', 'research-workspace.js', 'learning-network.css', 'manifest.json', 'data/images.json', 'data/technology.json',
   'wonder-ai.jpg', 'hero-tech.jpg', 'barangel-lab.jpg', 'afro-supercar.jpg', 'tech-ai.jpg', 'tech-automotive.jpg',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'barangel-wonder-logo.svg', 'barangel-wonder-icon.svg', 'barangel-wonder-maskable.svg'];
