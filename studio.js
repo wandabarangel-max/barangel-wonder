@@ -39,7 +39,7 @@
 
   async function imagePublisher(sourceBlob, prompt, provider) {
     let editedBlob = sourceBlob;
-    const sheet = BW.sheet(\`<div class="iw-publish-editor">
+    const sheet = BW.sheet(`<div class="iw-publish-editor">
       <span class="iw-kicker">barAngel IMAGE PUBLISHER</span><h3 class="gold">Finish your image</h3>
       <div class="iw-publish-preview"><canvas id="iw-publish-canvas" aria-label="Image preview with optional text"></canvas></div>
       <label class="f" for="iw-overlay-text">Writing on image (optional)</label>
@@ -53,7 +53,7 @@
       <div class="btns"><button class="btn sm" id="iw-preview-text">Update preview</button><button class="btn sm" id="iw-clear-text">Use original image</button></div>
       <div class="btns"><button class="btn gold" id="iw-publish-share">Publish / Share image</button><button class="btn" id="iw-publish-download">Download image</button></div>
       <p class="mut" id="iw-publish-status">Your image stays unchanged unless you add writing. Publishing opens your device's share options when supported.</p>
-    </div>\`, {full:true});
+    </div>`, {full:true});
     const canvas = $('#iw-publish-canvas', sheet), ctx = canvas.getContext('2d');
     const image = await createImageBitmap(sourceBlob);
     const scale = Math.min(1, 1800 / Math.max(image.width, image.height));
