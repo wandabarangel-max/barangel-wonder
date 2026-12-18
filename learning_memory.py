@@ -5,6 +5,7 @@ The AI models remain external providers; saved notes are retrieved as context la
 Use a persistent host disk or the configured cloud backup for survival across restarts.
 """
 import json
+import os
 import sqlite3
 import time
 import uuid
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import store
 
-DB = Path(store.RUNTIME) / "learning.sqlite3"
+DB = Path(os.environ.get("LEARNING_DB_PATH", str(Path(store.RUNTIME) / "learning.sqlite3")))
 
 
 def _db():
