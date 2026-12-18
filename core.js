@@ -170,7 +170,7 @@
   BW.data = async (name, def) => {
     if (BW.cache[name]) return BW.cache[name];
     let v = def;
-    try { const r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
+    try { let r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (!r.ok) r = await fetch(`${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
     if (BW.backend()) { try { const r = await fetch(BW.backend() + '/api/data/' + name); if (r.ok) v = await r.json(); } catch (e) { /* none */ } }
     return (BW.cache[name] = v);
   };
