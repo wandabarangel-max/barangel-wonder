@@ -61,11 +61,16 @@ def openai_image(rec, prompt, aspect, image=None):
     return _from_json(r.json())
 
 
-def fal_image(rec, prompt, aspect, image=None):
+def fal_image(rec, prompt, aspect, image=None, public_base=None):
     h = {"Authorization": "Key " + key_of(rec)}
     if image:
         model = (rec.get("extra") or {}).get("i2i_model") or "fal-ai/flux/dev/image-to-image"
-        body = {"prompt": prompt, "image_url": image, "strength": 0.85, "num_images": 1}
+        # fal expects a fetchable image URL, not the browser's base64 data URI.
+        mime, data = apis.split_data_uri(image)
+        if not public_base:
+            raise ProviderError("Image editing needs a public backend URL for the reference image.")
+        image_url = f"{public_base.rstrip('/')}/media/tmp/{apis.tmp_put(data, mime)}"
+        body = {"prompt": prompt, "image_url": image_url, "strength": 0.85, "num_images": 1}
     else:
         model = rec["model"]
         body = {"prompt": prompt, "image_size": FAL_SIZES.get(aspect, "square_hd"), "num_images": 1}
@@ -91,20 +96,30 @@ def pollinations_image(rec, prompt, aspect, image=None):
     if image:
         raise Unsupported("image->image not supported here")
     w, h = _wh(aspect)
-    url = f"{resolve_base(rec)}/prompt/{quote(prompt[:900])}?width={w}&height={h}&model={rec['model']}&nologo=true"
-    return _download(url)
+    url = f"{resolve_base(rec)}/image/{quote(prompt[:900])}"
+    r = check(http("GET", url, headers=bearer(rec),
+                   params={"width": w, "height": h, "model": rec["model"]}, timeout=180))
+    if len(r.content) > 20 * 1024 * 1024:
+        raise ProviderError("image too large")
+    mime = (r.headers.get("Content-Type") or "image/jpeg").split(";")[0]
+    if not mime.startswith("image/"):
+        raise ProviderError("Pollinations returned a non-image response")
+    return {"b64": base64.b64encode(r.content).decode(), "mime": mime}
 
 
 ADAPTERS = {"cf_image": cf_image, "openai_image": openai_image, "fal_image": fal_image,
             "replicate_image": replicate_image, "pollinations_image": pollinations_image}
 
 
-def route_image(prompt, aspect="1:1", image=None):
+def route_image(prompt, aspect="1:1", image=None, public_base=None):
     cands = [r for r in active("image") if not image or r["adapter"] in I2I_ADAPTERS]
     errors = []
     for rec in cands:
         try:
-            res = ADAPTERS[rec["adapter"]](rec, prompt, aspect, image)
+            if rec["adapter"] == "fal_image":
+                res = fal_image(rec, prompt, aspect, image, public_base)
+            else:
+                res = ADAPTERS[rec["adapter"]](rec, prompt, aspect, image)
             note(rec, True)
             res.update(provider=rec["name"], model=rec["model"])
             return res

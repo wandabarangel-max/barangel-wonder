@@ -111,8 +111,9 @@ DEFAULT_APIS = [
        "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
     _a("agnes-image", "Agnes Image", "image", "openai_image", "https://apihub.agnes-ai.com/v1",
        "agnes-image-2.1-flash", "AGNES_KEY"),
-    _a("pollinations-image", "Pollinations (no key)", "image", "pollinations_image",
-       "https://image.pollinations.ai", "flux", "", keyless=True, note="last resort, needs no key"),
+    _a("pollinations-image", "Pollinations Image", "image", "pollinations_image",
+       "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
+       note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
     _a("agnes-video", "Agnes Video", "video", "agnes_video", "https://apihub.agnes-ai.com/v1",
        "agnes-video-2.5-flash", "AGNES_KEY", extra={"poll_url": "https://apihub.agnes-ai.com/agnesapi"},
@@ -150,6 +151,11 @@ def registry():
     # When the owner enables Wonder Cloud, make its provider available even if
     # an older custom API registry was saved before this integration existed.
     out = [dict(item) for item in saved]
+    # Migrate a saved legacy Pollinations image entry to the current authenticated Gen API.
+    for item in out:
+        if item.get("id") == "pollinations-image" and item.get("adapter") == "pollinations_image":
+            item.update(base_url="https://gen.pollinations.ai", key_env="POLLINATIONS_KEY",
+                        keyless=False, note="Current Gen API; requires a Pollinations API key and available balance/credits")
     cloud_id = "wonder-cloud-chat"
     if (os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN")
             and not any(item.get("id") == cloud_id for item in out)):

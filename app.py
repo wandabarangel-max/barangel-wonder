@@ -158,7 +158,7 @@ def api_image():
     if img and (not str(img).startswith("data:image/") or len(img) > 11_000_000):
         return fail("Reference image must be an image under 8 MB.")
     try:
-        return jsonify(ok=True, **image.route_image(prompt, d.get("aspect") or "1:1", img))
+        return jsonify(ok=True, **image.route_image(prompt, d.get("aspect") or "1:1", img, public_base()))
     except apis.AllFailed as e:
         return fail("No image provider answered. " + str(e)[:500], 502)
 
