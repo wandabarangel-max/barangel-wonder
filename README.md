@@ -41,13 +41,13 @@ Keys and settings the backend reads (all from environment variables, never from 
 - `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
 - `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (set in your hosting provider's environment settings)
 - `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
-- `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
+- `MISTRAL_KEY`, `SAMBANOVA_KEY`, `COHERE_KEY`, `POLLINATIONS_KEY` (optional additional providers), `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
 
 Free hosts sleep when idle. The first request can take about 30 seconds.
 
 ## Step 3 - Connect the app
 
-Open the app → **More → Connect** → paste your backend URL → **Save** → **Test connection**. The app shows which AI providers are ready. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
+Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
 
 ## Step 4 - Admin
 
@@ -60,7 +60,7 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 
 ## AI provider integrations
 
-See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for provider links, setup order and free-tier limitations. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
+See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the expanded provider list, video generation, portable backend setup and free-tier limitations. Movie Hub can build a multi-scene storyboard and reel; individual AI video clips may require trial credits or paid balance. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
 
 ## Honest limits
 
