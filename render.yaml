@@ -25,6 +25,9 @@ services:
       - {key: GROQ_KEY, sync: false}
       - {key: QWEN_KEY, sync: false}
       - {key: GEMINI_KEY, sync: false}
+      - {key: OPENROUTER_KEY, sync: false}
+      - {key: NVIDIA_KEY, sync: false}
+      - {key: CEREBRAS_KEY, sync: false}
       - {key: MISTRAL_KEY, sync: false}
       - {key: SAMBANOVA_KEY, sync: false}
       - {key: COHERE_KEY, sync: false}
