@@ -22,7 +22,8 @@ def _get(url, **kw):
 def _strip(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
-\n
+
+
 def brave(q, n=6):
     """Optional Brave web search. A missing key leaves the free public sources available."""
     key = os.environ.get("BRAVE_SEARCH_KEY")
@@ -64,7 +65,7 @@ class _ReadablePage(HTMLParser):
         if tag == "title":
             self.title_mode = False
     def handle_data(self, data):
-        value = re.sub(r"\\s+", " ", data or "").strip()
+        value = re.sub(r"\s+", " ", data or "").strip()
         if not value:
             return
         if self.title_mode:
@@ -76,12 +77,12 @@ class _ReadablePage(HTMLParser):
 def extract_page(raw, content_type="text/html"):
     """Extract readable text from a bounded HTML or plain-text response."""
     decoded = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
-    if "text/html" not in content_type.lower():
-        return {"title": "", "description": "", "text": re.sub(r"\\s+", " ", decoded).strip()[:14000]}
+    if "text/html" not in content_type.lower() and "application/xhtml+xml" not in content_type.lower():
+        return {"title": "", "description": "", "text": re.sub(r"\s+", " ", decoded).strip()[:14000]}
     parser = _ReadablePage()
     parser.feed(decoded[:1_500_000])
     return {"title": " ".join(parser.title)[:300], "description": parser.description,
-            "text": re.sub(r"\\s+", " ", " ".join(parser.text)).strip()[:14000]}
+            "text": re.sub(r"\s+", " ", " ".join(parser.text)).strip()[:14000]}
 
 
 def wikipedia(q, n=5):
@@ -188,14 +189,17 @@ def run(q, src="all"):
                 res[n] = f.result()
             except Exception as e:
                 res[n], errs[n] = [], str(e)[:120]
-    return {"results": res, "errors": errs, "youtube_key": bool(os.environ.get("YOUTUBE_KEY")),\n            "brave_key": bool(os.environ.get("BRAVE_SEARCH_KEY"))}
+    return {"results": res, "errors": errs, "youtube_key": bool(os.environ.get("YOUTUBE_KEY")),
+            "brave_key": bool(os.environ.get("BRAVE_SEARCH_KEY"))}
 
 
 def quick(q):
     """Compact context for chat 'search the web' mode."""
     out = []
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
-        fs = [ex.submit(wikipedia, q, 3), ex.submit(openalex, q, 2), ex.submit(ddg, q)]\n        if os.environ.get("BRAVE_SEARCH_KEY"):\n            fs.append(ex.submit(brave, q, 4))
+        fs = [ex.submit(wikipedia, q, 3), ex.submit(openalex, q, 2), ex.submit(ddg, q)]
+        if os.environ.get("BRAVE_SEARCH_KEY"):
+            fs.append(ex.submit(brave, q, 4))
         for f in fs:
             try:
                 out += f.result()
