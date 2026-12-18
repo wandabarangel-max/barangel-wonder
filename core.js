@@ -95,61 +95,72 @@
       : 'All configured backends failed. Check More > Connect and confirm at least one backend is running.');
   };
 
-  // Consume server-sent chat events without buffering the full response.
+  // Consume server-sent chat events; try the next backend if connection fails before tokens arrive.
   BW.apiStream = async (path, opt = {}, onEvent = () => {}) => {
-    const base = BW.backend();
-    if (!base) throw new Error('NO_BACKEND');
-    const headers = { 'Content-Type': 'application/json' }, tok = BW.adminToken();
-    if (tok) headers.Authorization = 'Bearer ' + tok;
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), opt.timeout || 180000);
-    try {
-      const res = await fetch(base + path, {
-        method: 'POST', headers, body: JSON.stringify(opt.body || {}),
-        signal: ctl.signal
-      });
-      if (!res.ok) {
-        let j = null;
-        try { j = await res.json(); } catch (_) {}
-        throw new Error((j && j.error) || 'Server error ' + res.status);
-      }
-      if (!res.body) throw new Error('This browser does not support streaming responses.');
-      const reader = res.body.getReader(), decoder = new TextDecoder();
-      let buffer = '';
-      const dispatch = frame => {
-        const data = frame.split('\n').filter(line => line.startsWith('data:'))
-          .map(line => line.slice(5).trim()).join('\n');
-        if (!data) return;
-        try { onEvent(JSON.parse(data)); } catch (e) {
-          if (e instanceof SyntaxError) return;
-          throw e;
+    const bases = BW.backends();
+    if (!bases.length) throw new Error('NO_BACKEND');
+    const tok = BW.adminToken();
+    let last;
+    for (const base of bases) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), opt.timeout || 180000);
+      let received = false;
+      try {
+        const res = await fetch(base + path, {
+          method: 'POST', headers, body: JSON.stringify(opt.body || {}), signal: ctl.signal
+        });
+        if (!res.ok) {
+          let j = null; try { j = await res.json(); } catch (_) {}
+          throw new Error((j && j.error) || 'Server error ' + res.status);
         }
-      };
-      while (true) {
-        const part = await reader.read();
-        buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
-        buffer = buffer.replace(/\r\n/g, '\n');
-        let cut;
-        while ((cut = buffer.indexOf('\n\n')) !== -1) {
-          dispatch(buffer.slice(0, cut));
-          buffer = buffer.slice(cut + 2);
+        if (!res.body) throw new Error('This browser does not support streaming responses.');
+        const reader = res.body.getReader(), decoder = new TextDecoder();
+        let buffer = '';
+        const dispatch = frame => {
+          const data = frame.split('\n').filter(line => line.startsWith('data:'))
+            .map(line => line.slice(5).trim()).join('\n');
+          if (!data) return;
+          try {
+            const event = JSON.parse(data);
+            if (event.type === 'delta') received = true;
+            onEvent(event);
+          } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
+        };
+        while (true) {
+          const part = await reader.read();
+          buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
+          buffer = buffer.replace(/\r\n/g, '\n');
+          let cut;
+          while ((cut = buffer.indexOf('\n\n')) !== -1) {
+            dispatch(buffer.slice(0, cut)); buffer = buffer.slice(cut + 2);
+          }
+          if (part.done) break;
         }
-        if (part.done) break;
+        if (buffer.trim()) dispatch(buffer);
+        clearTimeout(timer);
+        return;
+      } catch (e) {
+        clearTimeout(timer);
+        last = e;
+        if (received) throw e; // Never replay a partially delivered answer on another backend.
       }
-      if (buffer.trim()) dispatch(buffer);
-    } catch (e) {
-      if (e.name === 'AbortError') throw new Error('The response stream timed out. Please try again.');
-      throw e;
-    } finally {
-      clearTimeout(timer);
     }
+    throw new Error(last && last.name === 'AbortError'
+      ? 'All configured backends timed out. Please try again shortly.'
+      : 'All configured backends failed before the response began. Check More > Connect.');
   };
-
   BW.apiBlob = async url => {
-    const base = BW.backend();
-    const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
-    if (!r.ok) throw new Error('Could not download the generated file.');
-    return r.blob();
+    let last;
+    for (const base of BW.backends()) {
+      try {
+        const r = await fetch(base + '/api/media?url=' + encodeURIComponent(url), { headers: BW.adminToken() ? { Authorization: 'Bearer ' + BW.adminToken() } : {} });
+        if (!r.ok) throw new Error('Could not download the generated file.');
+        return await r.blob();
+      } catch (e) { last = e; }
+    }
+    throw last || new Error('No backend is configured.');
   };
   BW.explain = e => e.message === 'NO_BACKEND'
     ? 'The AI engine is not connected yet. Open More > Connect and paste your backend address (see README step 3).'
