@@ -469,6 +469,54 @@ def admin_apis_save():
     return jsonify(ok=True, api=apis.public_view(rec))
 
 
+@app.post("/api/admin/apis/bulk")
+@auth.admin_required
+def admin_apis_bulk():
+    """Import up to 30 provider records and keys through the authenticated owner console."""
+    d = request.get_json(silent=True) or {}
+    items = d.get("providers") if isinstance(d, dict) else None
+    if not isinstance(items, list) or not items or len(items) > 30:
+        return fail("Send a providers array containing 1 to 30 provider records.")
+    reg = apis.registry()
+    saved, errors = [], []
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            errors.append(f"Item {idx + 1}: expected an object.")
+            continue
+        name = str(item.get("name") or "").strip()[:60]
+        rtype = str(item.get("type") or "chat")
+        if not name or rtype not in apis.ADAPTER_NAMES:
+            errors.append(f"Item {idx + 1}: name and valid type are required.")
+            continue
+        rid = re.sub(r"[^a-z0-9-]", "-", str(item.get("id") or name).lower()).strip("-")[:40] or f"provider-{idx+1}"
+        adapter = str(item.get("adapter") or apis.ADAPTER_NAMES[rtype][0])
+        base = str(item.get("base_url") or "").strip().rstrip("/")
+        if adapter not in apis.ADAPTER_NAMES[rtype] or not base.startswith("https://"):
+            errors.append(f"{name}: unsupported adapter or base URL (HTTPS required).")
+            continue
+        rec = {
+            "id": rid, "name": name, "type": rtype, "adapter": adapter,
+            "base_url": base, "model": str(item.get("model") or "").strip()[:180],
+            "vision_model": str(item.get("vision_model") or "").strip()[:180],
+            "key_env": re.sub(r"[^A-Z0-9_]", "", str(item.get("key_env") or "").upper()),
+            "enabled": bool(item.get("enabled", True)), "note": str(item.get("note") or "")[:160],
+            "keyless": bool(item.get("keyless", False)),
+            "extra": item.get("extra") if isinstance(item.get("extra"), dict) else {}
+        }
+        existing = next((i for i, old in enumerate(reg) if old.get("id") == rid), None)
+        if existing is None:
+            reg.append(rec)
+        else:
+            reg[existing] = rec
+        key = str(item.get("api_key") or "").strip()
+        if key and not key.startswith("•"):
+            apis.set_key(rid, key)
+        saved.append(rid)
+    apis.save_registry(reg)
+    return jsonify(ok=True, saved=saved, errors=errors,
+                   warning="Keys entered here are stored in the backend runtime. On hosts with ephemeral storage they can be lost after restart; use host Environment/Secrets for durable keys.")
+
+
 @app.delete("/api/admin/apis/<rid>")
 @auth.admin_required
 def admin_apis_delete(rid):
