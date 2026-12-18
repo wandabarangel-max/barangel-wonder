@@ -1,26 +1,60 @@
-/* barAngel Wonder AI - offline shell. APIs and media are never cached. */
-const VERSION = 'bw-v25';
-const SHELL = ['./', 'index.html', 'style.css', 'wonder-workspace.css', 'chat-polish.css', 'experience.css', 'workspace.css', 'barangel-identity.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
-  'university.js', 'agents.js', 'workspace.js', 'explore.js', 'hub.js', 'brain-ui.js', 'public-experience.js', 'fresh-websites.js', 'learning-network.js', 'research-workspace.js', 'learning-network.css', 'manifest.json', 'data/images.json', 'data/technology.json',
-  'wonder-ai.jpg', 'hero-tech.jpg', 'barangel-lab.jpg', 'afro-supercar.jpg', 'tech-ai.jpg', 'tech-automotive.jpg',
-  'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'barangel-wonder-logo.svg', 'barangel-wonder-icon.svg', 'barangel-wonder-maskable.svg'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+/* barAngel Wonder AI - resilient PWA shell. APIs and media are never cached. */
+const VERSION = 'bw-v26';
+const SHELL = [
+  './', './index.html', './manifest.json',
+  './style.css', './wonder-workspace.css', './chat-polish.css', './experience.css',
+  './workspace.css', './barangel-identity.css', './learning-network.css',
+  './config.js', './core.js', './gen.js', './app.js', './chat.js', './studio.js',
+  './university.js', './agents.js', './workspace.js', './explore.js', './hub.js',
+  './brain-ui.js', './public-experience.js', './fresh-websites.js',
+  './learning-network.js', './research-workspace.js',
+  './data/images.json', './data/technology.json',
+  './wonder-ai.jpg', './hero-tech.jpg', './barangel-lab.jpg', './afro-supercar.jpg',
+  './tech-ai.jpg', './tech-automotive.jpg',
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './barangel-wonder-logo.svg', './barangel-wonder-icon.svg', './barangel-wonder-maskable.svg'
+];
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    // Missing optional media must not block PWA installation.
+    await Promise.allSettled(SHELL.map(async path => {
+      try {
+        const response = await fetch(path, { cache: 'reload' });
+        if (response.ok && response.type !== 'opaque') await cache.put(path, response);
+      } catch (_) { /* continue with the remaining shell resources */ }
+    }));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('bw-v') && key !== VERSION).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return; // backend, YouTube, media: straight to network
-  if (u.pathname.includes('/data/') || u.pathname.includes('/images/uploads/')) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); return;
+self.addEventListener('fetch', event => {
+  const request = event.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Research data and user uploads remain network-first.
+  if (url.pathname.includes('/data/') || url.pathname.includes('/images/uploads/')) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    return;
   }
-  e.respondWith(
-    fetch(e.request).then(r => {
-      if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
-      return r;
-    }).catch(() => caches.match(e.request).then(m => m || caches.match('index.html')))
-  );
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(VERSION).then(cache => cache.put(request, copy)).catch(() => {});
+      }
+      return response;
+    } catch (_) {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (request.mode === 'navigate') return (await caches.match('./index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
 });
