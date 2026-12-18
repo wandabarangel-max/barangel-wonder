@@ -11,7 +11,7 @@ import time
 import hmac
 import socket
 import ipaddress
-from urllib.parse import urlparse, urljoin
+from urllib.parse import urlparse, urljoin, quote
 
 import requests
 from flask import Flask, request, jsonify, send_file, Response, stream_with_context
@@ -497,13 +497,18 @@ def admin_upload():
     slot = re.sub(r"[^a-z0-9-]", "", request.form.get("slot", "").lower())[:40]
     fname = f"{slot or 'upload'}-{int(time.time())}.{ext}"
     (store.UPLOADS / fname).write_bytes(data)
+    cloud_saved = False
+    if store.cloud_configured():
+        cloud_response = store.cloud_request("PUT", "/v1/storage/uploads/" + fname,
+                                             data=data, content_type=f.mimetype, timeout=45)
+        cloud_saved = bool(cloud_response and cloud_response.ok)
     pub = store.gh_publish(f"images/uploads/{fname}", data, f"Wonder admin: upload {fname}")
     url = f"images/uploads/{fname}" if pub["ok"] else f"{public_base()}/media/{fname}"
     if slot:
         m = store.load_data("images", {}) or {}
         m[slot] = url
         store.save_data("images", m)
-    return jsonify(ok=True, url=url, published=pub["ok"],
+    return jsonify(ok=True, url=url, published=pub["ok"], cloud_stored=cloud_saved,
                    note=("Published to GitHub; live in about a minute." if pub["ok"] else pub["reason"]))
 
 
