@@ -71,7 +71,7 @@ DEFAULT_APIS = [
     _a("nvidia-chat", "NVIDIA NIM", "chat", "openai_chat", "https://integrate.api.nvidia.com/v1",
        "meta/llama-3.3-70b-instruct", "NVIDIA_KEY", note="backup, 40 req/min free"),
     _a("openrouter-chat", "OpenRouter (:free)", "chat", "openai_chat", "https://openrouter.ai/api/v1",
-       "meta-llama/llama-3.3-70b-instruct:free", "OPENROUTER_KEY", note="backup, ~50/day free"),
+       "openrouter/free", "OPENROUTER_KEY", note="automatically selects an available free model; free-tier limits apply"),
     _a("cerebras-chat", "Cerebras", "chat", "openai_chat", "https://api.cerebras.ai/v1",
        "llama-3.3-70b", "CEREBRAS_KEY", note="backup"),
     _a("gemini-chat", "Google Gemini (optional)", "chat", "openai_chat",
