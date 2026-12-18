@@ -18,7 +18,39 @@
       "Turbines",
       "Manufacturing"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Mechanical engineering turns energy, forces, motion and material behaviour into machines, tools and industrial systems. It spans the complete lifecycle: requirements, analysis, design, manufacturing, operation, maintenance and improvement.",
+    "systems": [
+      "Power-producing machines: engines, turbines and motors",
+      "Power-transmission systems: gears, shafts, belts, chains, clutches and bearings",
+      "Thermal and fluid systems: pumps, compressors, heat exchangers and piping",
+      "Manufacturing systems: machining, welding, forming, casting and additive manufacturing",
+      "Machine structures: frames, joints, fasteners, mechanisms and load-bearing parts"
+    ],
+    "research": [
+      "High-efficiency heat engines and waste-heat recovery",
+      "Lightweight structures, advanced alloys and composites",
+      "Condition monitoring, digital twins and predictive maintenance",
+      "Additive manufacturing and topology-optimised components"
+    ],
+    "challenges": [
+      "Balancing strength, mass, cost, reliability and manufacturability",
+      "Managing friction, wear, vibration, heat and fatigue",
+      "Designing equipment that can be repaired with locally available skills and parts"
+    ],
+    "projects": [
+      "Model a belt or gear transmission and calculate its speed ratio",
+      "Create a CAD assembly with a bill of materials and manufacturing plan",
+      "Compare two materials for a defined load and service environment"
+    ],
+    "africa": "Potential applications include agricultural processing equipment, workshop machinery, water pumps, small-scale manufacturing, transport maintenance and repairable industrial equipment.",
+    "pathway": [
+      "Learn engineering drawing, units and measurement",
+      "Build foundations in statics, dynamics, materials, thermodynamics and fluids",
+      "Study machine elements, manufacturing and design methods",
+      "Use CAD, calculations and simulation to justify a design",
+      "Document inspection, testing, maintenance and improvements"
+    ]
   },
   {
     "id": "automotive",
@@ -38,7 +70,39 @@
       "Powertrains",
       "Transport safety"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Automotive engineering integrates propulsion, chassis, control, electrical systems, structures and human factors into safe and efficient road vehicles.",
+    "systems": [
+      "Powertrain: engine or motor, clutch, gearbox, differential and drive shafts",
+      "Vehicle dynamics: suspension, steering, tyres and braking",
+      "Electrical and electronic systems: starting, charging, sensors, ECUs and diagnostics",
+      "Vehicle structures: body, frame, crash-energy management and ergonomics",
+      "Energy systems: liquid fuels, batteries, hybrid layouts and charging"
+    ],
+    "research": [
+      "Battery chemistry, thermal management and second-life batteries",
+      "Hybrid powertrain control and regenerative braking",
+      "Vehicle lightweighting, aerodynamics and low-carbon materials",
+      "Connected diagnostics, driver assistance and transport systems"
+    ],
+    "challenges": [
+      "Safety, reliability, affordability and repairability",
+      "Battery cost, charging access, thermal management and lifecycle impacts",
+      "Emissions, energy efficiency, road conditions and spare-parts availability"
+    ],
+    "projects": [
+      "Map the power flow through a manual transmission in each gear",
+      "Compare the energy paths of a conventional, hybrid and battery-electric vehicle",
+      "Build a vehicle maintenance and fault-diagnosis knowledge map"
+    ],
+    "africa": "Relevant opportunities include affordable mobility, motorcycle and vehicle servicing, fleet maintenance, agricultural transport, locally maintainable EV components and technician training.",
+    "pathway": [
+      "Study engine fundamentals and vehicle layouts",
+      "Learn power transmission, chassis, braking and steering",
+      "Understand automotive electricity and electronic diagnostics",
+      "Compare ICE, hybrid and electric architectures",
+      "Practise structured inspection and evidence-based fault diagnosis"
+    ]
   },
   {
     "id": "energy",
@@ -58,7 +122,39 @@
       "Energy storage",
       "Efficiency"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Energy technology studies how energy is sourced, converted, stored, transported and used. Good engineering compares efficiency, cost, safety, reliability and environmental impact across the full lifecycle.",
+    "systems": [
+      "Generation: solar PV, wind, hydro, thermal and bioenergy",
+      "Conversion: generators, inverters, power electronics and heat engines",
+      "Storage: batteries, capacitors, pumped storage and thermal storage",
+      "Distribution: grids, microgrids, transformers and protection",
+      "Management: energy audits, controls, demand response and heat recovery"
+    ],
+    "research": [
+      "Long-duration and lower-cost energy storage",
+      "Battery recycling, materials and thermal safety",
+      "High-efficiency power electronics and microgrids",
+      "Green hydrogen pathways and lifecycle assessment"
+    ],
+    "challenges": [
+      "Intermittency, storage cost, grid stability and power quality",
+      "Material sourcing, recycling and lifecycle emissions",
+      "Hydrogen production efficiency, storage, infrastructure and safety"
+    ],
+    "projects": [
+      "Estimate the daily energy demand of a small workshop",
+      "Compare a solar-battery system with grid supply using transparent assumptions",
+      "Create an energy-flow diagram for a hybrid machine concept"
+    ],
+    "africa": "Potential applications include reliable power for clinics, schools, farms, workshops, cold chains, water pumping and productive rural enterprises.",
+    "pathway": [
+      "Learn energy, power, work, heat and electrical fundamentals",
+      "Study generation and conversion technologies",
+      "Understand storage, inverters, control and protection",
+      "Perform energy balances and lifecycle comparisons",
+      "Validate concepts using measured data and recognised standards"
+    ]
   },
   {
     "id": "ai",
@@ -78,7 +174,39 @@
       "Web applications",
       "Responsible AI"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "AI and computing combine hardware, software, data, algorithms and human-centred design to build systems that classify, predict, generate content, retrieve information and assist with decisions.",
+    "systems": [
+      "Computing hardware: CPUs, GPUs, memory, storage and networks",
+      "Software foundations: Linux, Python, APIs, databases and web applications",
+      "Machine learning: data, features, training, inference and evaluation",
+      "Language and vision models: tokens, embeddings, transformers and multimodal inputs",
+      "AI products: retrieval, tools, user interfaces, privacy and monitoring"
+    ],
+    "research": [
+      "Smaller efficient models and edge AI",
+      "Multimodal systems combining text, images, audio and video",
+      "Retrieval-augmented generation and reliable tool use",
+      "Evaluation, interpretability, privacy and AI safety"
+    ],
+    "challenges": [
+      "Hallucinations, bias, privacy, security and evaluation quality",
+      "Compute, memory, energy and inference costs",
+      "Keeping external providers, data sources and user interfaces reliable"
+    ],
+    "projects": [
+      "Build a Python study assistant that retrieves trusted notes",
+      "Create a small engineering knowledge base with source citations",
+      "Benchmark a local model against a hosted model using the same test questions"
+    ],
+    "africa": "AI can support local-language learning, agricultural advice, maintenance knowledge, public-service access, small-business tools and locally relevant research when evaluated with affected communities.",
+    "pathway": [
+      "Learn computer systems, Linux and Python",
+      "Understand data structures, databases and APIs",
+      "Study machine learning and neural-network fundamentals",
+      "Build retrieval, tool-use and multimodal applications",
+      "Evaluate accuracy, privacy, cost and failure behaviour"
+    ]
   },
   {
     "id": "robotics",
@@ -98,7 +226,39 @@
       "Actuators",
       "Control systems"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Robotics and mechatronics bring mechanics, electronics, sensing, embedded computing and control together so machines can perceive conditions and perform controlled actions.",
+    "systems": [
+      "Mechanical structure, links, joints and end effectors",
+      "Motors, actuators, drives and power systems",
+      "Sensors: position, speed, force, distance, vision and environment",
+      "Embedded controllers, communication buses and real-time software",
+      "Feedback control, planning, navigation and human-machine interfaces"
+    ],
+    "research": [
+      "Collaborative and assistive robots",
+      "Low-cost agricultural and inspection robotics",
+      "Soft robotics, tactile sensing and compliant mechanisms",
+      "Autonomous navigation and robust perception"
+    ],
+    "challenges": [
+      "Reliable sensing in dust, heat, vibration and changing light",
+      "Safe human-robot interaction and predictable failure modes",
+      "Power autonomy, maintenance, cost and access to components"
+    ],
+    "projects": [
+      "Simulate a two-link arm and explore its reachable workspace",
+      "Design a sensor-and-motor control block diagram",
+      "Create a small supervised line-following robot plan with test criteria"
+    ],
+    "africa": "Applications include crop monitoring, irrigation automation, sorting, inspection, assistive devices, mining support and repetitive workshop tasks.",
+    "pathway": [
+      "Learn mechanisms, forces and basic electronics",
+      "Study sensors, motors and embedded controllers",
+      "Understand feedback, control loops and kinematics",
+      "Simulate robot motion and sensing",
+      "Test safe prototypes with documented limits"
+    ]
   },
   {
     "id": "electrical",
@@ -118,7 +278,39 @@
       "Circuits",
       "Communications"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Electrical and electronic engineering studies circuits, electrical energy, machines, signals and electronic systems used to power, measure, communicate and control technology.",
+    "systems": [
+      "DC and AC circuits, components and measurement",
+      "Motors, generators, transformers and electrical machines",
+      "Power electronics, rectifiers, inverters and converters",
+      "Analogue and digital electronics, sensors and signal conditioning",
+      "Communication, embedded systems, protection and control"
+    ],
+    "research": [
+      "Wide-bandgap power semiconductors",
+      "Efficient motor drives and power conversion",
+      "Low-cost sensing and robust embedded electronics",
+      "Smart grids, power quality and distributed energy"
+    ],
+    "challenges": [
+      "Electrical shock, fire, stored energy and equipment protection",
+      "Electromagnetic interference, heat and component reliability",
+      "Power quality, component sourcing and repairability"
+    ],
+    "projects": [
+      "Draw and analyse a low-voltage educational circuit using simulation",
+      "Compare motor types and their control requirements",
+      "Create a block diagram for a generator, rectifier and regulated supply"
+    ],
+    "africa": "Potential applications include solar systems, motor control, productive-use appliances, metering, communications, refrigeration and repair services.",
+    "pathway": [
+      "Learn charge, voltage, current, resistance and power",
+      "Study circuit laws and safe measurement principles",
+      "Understand machines and power electronics",
+      "Explore sensors, digital logic and embedded systems",
+      "Use simulation and qualified supervision for practical work"
+    ]
   },
   {
     "id": "agri",
@@ -138,7 +330,39 @@
       "Food processing",
       "Sensors"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Agricultural technology applies engineering, biological knowledge and digital tools to improve farming, processing, storage and the movement of food from farm to market.",
+    "systems": [
+      "Land preparation, planting, harvesting and farm machinery",
+      "Irrigation, pumping, drainage and water management",
+      "Soil, crop and environmental sensing",
+      "Drying, milling, cooling, storage and food processing",
+      "Farm data, automation, logistics and maintenance"
+    ],
+    "research": [
+      "Precision agriculture for smallholder farms",
+      "Solar-powered irrigation and cold storage",
+      "Post-harvest loss reduction and improved processing",
+      "Low-cost sensors and locally repairable machinery"
+    ],
+    "challenges": [
+      "Seasonal cash flow, maintenance access and spare parts",
+      "Water availability, soil health and climate variability",
+      "Food safety, storage losses and total ownership cost"
+    ],
+    "projects": [
+      "Design a low-cost crop-drying system concept with moisture monitoring",
+      "Calculate pump duty for a defined irrigation requirement",
+      "Map a small grain-processing line and identify energy losses"
+    ],
+    "africa": "Design priorities include crops and farming practices in the target community, local repair skills, water availability, energy access, affordability and farmer feedback.",
+    "pathway": [
+      "Understand the crop and farm problem before choosing technology",
+      "Study machines, fluids, materials and basic agronomy",
+      "Learn irrigation, processing, storage and sensing",
+      "Calculate capacity, power, water and cost",
+      "Test with users and record productivity and maintenance outcomes"
+    ]
   },
   {
     "id": "water",
@@ -158,7 +382,39 @@
       "Reuse",
       "Monitoring"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Water and environmental technology protects and manages water resources through sourcing, pumping, treatment, distribution, monitoring, reuse and responsible waste management.",
+    "systems": [
+      "Water sources, abstraction, storage and pumping",
+      "Fluid transport: pipes, valves, tanks and distribution networks",
+      "Treatment: screening, filtration and disinfection",
+      "Monitoring: flow, pressure, turbidity and water-quality testing",
+      "Wastewater treatment, reuse and environmental protection"
+    ],
+    "research": [
+      "Affordable monitoring and leak detection",
+      "Energy-efficient pumping and treatment",
+      "Membranes, adsorption and advanced filtration",
+      "Rainwater harvesting and decentralised treatment"
+    ],
+    "challenges": [
+      "Contaminants that cannot be judged by appearance alone",
+      "Treatment reliability, operating costs and maintenance",
+      "Source sustainability, drought, flooding and safe disposal"
+    ],
+    "projects": [
+      "Draw a water-supply system from source to point of use",
+      "Estimate pump head and flow for a defined system",
+      "Compare treatment stages for a specified water-quality problem"
+    ],
+    "africa": "Potential applications include reliable community water supply, school sanitation, irrigation, rainwater harvesting, pump maintenance and water-quality monitoring.",
+    "pathway": [
+      "Learn fluid properties, pressure, flow and head",
+      "Study pumps, pipes, valves and storage",
+      "Understand water-quality parameters and treatment stages",
+      "Learn sampling, testing and maintenance plans",
+      "Validate drinking-water systems against applicable standards before use"
+    ]
   },
   {
     "id": "materials",
@@ -178,7 +434,39 @@
       "Machining",
       "3D printing"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Materials and manufacturing links the internal structure and properties of materials to the processes used to shape, join, finish and inspect products.",
+    "systems": [
+      "Material families: metals, polymers, ceramics and composites",
+      "Manufacturing: casting, forming, machining and additive processes",
+      "Joining: welding, brazing, soldering, fastening and adhesives",
+      "Material processing: heat treatment, surface finishing and coatings",
+      "Quality: metrology, tolerances, inspection and failure analysis"
+    ],
+    "research": [
+      "Additive manufacturing of functional components",
+      "Recycled and lower-impact materials",
+      "Advanced coatings and corrosion protection",
+      "Joining dissimilar materials and automated inspection"
+    ],
+    "challenges": [
+      "Defects, distortion, residual stress and fatigue",
+      "Material traceability, quality and process repeatability",
+      "Balancing production rate, cost, waste and worker safety"
+    ],
+    "projects": [
+      "Prepare a process plan for a simple fabricated bracket",
+      "Compare two candidate materials using a property-selection table",
+      "Create a weld-inspection checklist based on an applicable standard"
+    ],
+    "africa": "Opportunities include repair workshops, agricultural implements, building components, metal fabrication, foundry work, recycling and local manufacturing supply chains.",
+    "pathway": [
+      "Study material properties and engineering selection",
+      "Learn drawing, tolerances and measurement",
+      "Understand machining, forming, joining and casting",
+      "Study inspection, defects and failure mechanisms",
+      "Develop process plans and quality records"
+    ]
   },
   {
     "id": "construction",
@@ -198,7 +486,39 @@
       "Smart structures",
       "Sustainability"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Construction and infrastructure engineering creates the built systems that support homes, transport, water, energy, industry and public services.",
+    "systems": [
+      "Structural materials, members, connections and load paths",
+      "Foundations, ground conditions and site preparation",
+      "Buildings, roads, bridges and industrial facilities",
+      "Building services: water, drainage, ventilation and power",
+      "Project delivery: surveying, quality, maintenance and asset management"
+    ],
+    "research": [
+      "Lower-carbon cement and construction materials",
+      "Resilient infrastructure and climate adaptation",
+      "Modular and prefabricated construction",
+      "Building energy performance and smart monitoring"
+    ],
+    "challenges": [
+      "Structural safety, weather exposure and durability",
+      "Cost overruns, maintenance funding and material quality",
+      "Accessibility, environmental impacts and code compliance"
+    ],
+    "projects": [
+      "Create a conceptual building-services diagram",
+      "Compare material choices for a defined non-structural component",
+      "Prepare a maintenance plan for a small facility"
+    ],
+    "africa": "Priority areas include durable housing, safe water and sanitation, roads, workshops, schools, clinics and infrastructure designed for local climate and maintenance capacity.",
+    "pathway": [
+      "Learn loads, materials and engineering drawing",
+      "Study structural behaviour and construction methods",
+      "Understand foundations, building services and site constraints",
+      "Learn codes, inspection and project quality",
+      "Work under qualified design and site supervision"
+    ]
   },
   {
     "id": "consumer",
@@ -218,7 +538,39 @@
       "Repair",
       "Efficiency"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "Consumer technology includes the appliances, tools, electronics and household machines people use daily. Engineering improvement focuses on usefulness, safety, efficiency, repairability and lifecycle cost.",
+    "systems": [
+      "Thermal appliances: refrigeration, cooling, heating and cooking",
+      "Mechanical appliances: pumps, fans, mixers and washing machines",
+      "Electrical and electronic controls, sensors and user interfaces",
+      "Power supplies, batteries, motors and energy management",
+      "Product design, maintainability, testing and repair"
+    ],
+    "research": [
+      "Repairable and modular product architectures",
+      "Efficient refrigeration and motor systems",
+      "Smart monitoring with privacy-respecting controls",
+      "Durable materials and circular product design"
+    ],
+    "challenges": [
+      "Electrical and thermal safety",
+      "Obsolescence, sealed assemblies and unavailable spare parts",
+      "Energy use, water use, e-waste and repair cost"
+    ],
+    "projects": [
+      "Draw a functional block diagram of a household appliance",
+      "Create a preventive-maintenance schedule for a water pump",
+      "Compare appliance energy labels and estimate usage cost"
+    ],
+    "africa": "Useful priorities include robust appliances for variable power conditions, locally serviceable pumps and cooling equipment, accessible spare parts and repair training.",
+    "pathway": [
+      "Identify the appliance function and energy inputs",
+      "Learn its mechanical, electrical and control subsystems",
+      "Study common failure modes and maintenance records",
+      "Compare efficiency, safety and repairability",
+      "Leave hazardous mains repairs to qualified technicians"
+    ]
   },
   {
     "id": "philosophy",
@@ -240,6 +592,39 @@
       "Design",
       "Prototype"
     ],
-    "bot": "innovation-scout"
+    "bot": "innovation-scout",
+    "overview": "The barAngel Development Method is the shared pathway for turning imagination into useful, evidence-led technology. It connects creative exploration to research, engineering decisions, validation and responsible delivery.",
+    "systems": [
+      "Imagine and define a real problem or opportunity",
+      "Research existing knowledge, prior art and user needs",
+      "Discover principles, constraints and measurable requirements",
+      "Conceptualise, sketch, model and compare alternatives",
+      "Calculate, simulate, prototype, test, improve and document"
+    ],
+    "research": [
+      "Design thinking joined with first-principles engineering",
+      "Open innovation, appropriate technology and local manufacturing",
+      "Evidence-led experimentation and reproducible documentation",
+      "Lifecycle thinking, maintainability and responsible deployment"
+    ],
+    "challenges": [
+      "Distinguishing a compelling idea from a validated design",
+      "Managing assumptions, uncertainty, cost and technical risk",
+      "Recording failures and changing direction when evidence requires it"
+    ],
+    "projects": [
+      "Create a one-page invention brief with requirements and constraints",
+      "Build a concept-selection matrix with weighted criteria",
+      "Prepare a prototype test plan with measurable pass/fail criteria"
+    ],
+    "africa": "The method prioritises useful local problems, community knowledge, African design creativity, affordable maintenance and pathways from workshop prototypes to sustainable production.",
+    "pathway": [
+      "Write the problem statement and intended user benefit",
+      "Research existing solutions and identify the gap",
+      "Set requirements, constraints and success measures",
+      "Generate and compare concepts with calculations",
+      "Prototype under appropriate supervision and test against evidence",
+      "Document results, limitations, improvements and next steps"
+    ]
   }
 ]
