@@ -14,7 +14,7 @@ import ipaddress
 from urllib.parse import urlparse
 
 import requests
-from flask import Flask, request, jsonify, send_file, Response
+from flask import Flask, request, jsonify, send_file, Response, stream_with_context
 from werkzeug.exceptions import HTTPException
 from werkzeug.utils import secure_filename
 
@@ -110,6 +110,40 @@ def api_chat():
         return fail("No AI provider answered. " + str(e)[:500], 502)
     except apis.ProviderError as e:
         return fail(str(e))
+
+
+@app.post("/api/chat/stream")
+@auth.rate("chat", 40, 60)
+def api_chat_stream():
+    """Server-sent events for real token-by-token chat responses."""
+    import json
+
+    d = request.get_json(silent=True) or {}
+    imgs = [i for i in (d.get("images") or [])[:3]
+            if isinstance(i, str) and i.startswith("data:image/")]
+
+    @stream_with_context
+    def events():
+        try:
+            for event in chat.route_chat_stream(
+                messages=d.get("messages") or [], mode=str(d.get("mode") or "general"),
+                agent=d.get("agent"), images=imgs, web=bool(d.get("web")),
+                max_tokens=min(int(d.get("max_tokens") or 1500), 2500)
+            ):
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
+        except apis.AllFailed as e:
+            yield "data: " + json.dumps({"type": "error",
+                "error": "No AI provider answered. " + str(e)[:500]}, ensure_ascii=False) + "\n\n"
+        except apis.ProviderError as e:
+            yield "data: " + json.dumps({"type": "error", "error": str(e)},
+                                         ensure_ascii=False) + "\n\n"
+        except Exception:
+            app.logger.exception("Chat stream failed")
+            yield "data: " + json.dumps({"type": "error",
+                "error": "The response stream failed unexpectedly."}) + "\n\n"
+
+    return Response(events(), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @app.post("/api/image")

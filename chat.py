@@ -87,6 +87,87 @@ def route_chat(messages, mode="general", agent=None, images=None, web=False,
     raise AllFailed(errors)
 
 
+def route_chat_stream(messages, mode="general", agent=None, images=None, web=False,
+                      max_tokens=1500, temperature=0.7):
+    """Yield OpenAI-compatible chat deltas, falling back before the first token."""
+    import json
+
+    msgs = _clean(messages)
+    if not msgs or msgs[-1]["role"] != "user":
+        raise ProviderError("send at least one user message")
+    system = prompts.build(mode, agent)
+    sources = []
+    if web:
+        q = re.sub(r"\s+", " ", str(msgs[-1]["content"]))[:200]
+        try:
+            sources = search.quick(q)
+        except Exception:
+            sources = []
+        if sources:
+            lines = [f"[{i + 1}] {item['title']} ({item['source']}): {item.get('snippet', '')[:260]} - {item.get('url', '')}"
+                     for i, item in enumerate(sources)]
+            system += ("\n\nWEB RESULTS (live, just fetched). Use them when relevant, cite as [1], [2]; "
+                       "if they do not answer the question say so:\n" + "\n".join(lines))
+
+    full = [{"role": "system", "content": system}] + msgs
+    need_vision = bool(images)
+    cands = [r for r in active("chat") if not need_vision or r.get("vision_model")]
+    errors = []
+    for rec in cands:
+        emitted = False
+        response = None
+        try:
+            base = resolve_base(rec)
+            model = rec.get("vision_model") if need_vision else rec["model"]
+            body = {"model": model, "messages": _with_images(full, images if need_vision else None),
+                    "temperature": temperature, "max_tokens": max_tokens, "stream": True}
+            body.update(rec.get("extra") or {})
+            headers = {} if rec.get("keyless") else bearer(rec)
+            response = check(http("POST", base + "/chat/completions", headers=headers,
+                                  json=body, timeout=(15, 120), stream=True))
+            for raw in response.iter_lines(decode_unicode=True):
+                if not raw:
+                    continue
+                line = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    packet = json.loads(payload)
+                except ValueError:
+                    continue
+                choices = packet.get("choices") or []
+                delta = (choices[0].get("delta") or {}).get("content") if choices else None
+                if isinstance(delta, str) and delta:
+                    emitted = True
+                    yield {"type": "delta", "text": delta}
+            if not emitted:
+                raise ProviderError("provider returned an empty stream")
+            note(rec, True)
+            yield {"type": "done", "provider": rec["name"], "model": model, "sources": sources}
+            return
+        except GeneratorExit:
+            raise
+        except Exception as e:
+            note(rec, False, e)
+            errors.append(f"{rec['name']}: {str(e)[:140]}")
+            if emitted:
+                yield {"type": "error", "error": "The provider connection ended before the response completed."}
+                return
+            time.sleep(FALLBACK_DELAY)
+        finally:
+            if response is not None:
+                try:
+                    response.close()
+                except Exception:
+                    pass
+    if not cands:
+        errors.append("no chat provider is ready" + (" for images" if need_vision else ""))
+    raise AllFailed(errors)
+
+
 # ------------------------------------------------------------------ STT ----
 def transcribe(data: bytes, filename: str, mime: str):
     errors = []

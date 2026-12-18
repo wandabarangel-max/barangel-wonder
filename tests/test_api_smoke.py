@@ -39,6 +39,26 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertFalse(response.get_json()["ok"])
 
+    def test_chat_stream_emits_server_sent_events(self):
+        from unittest.mock import patch
+
+        events = iter([
+            {"type": "delta", "text": "Hello"},
+            {"type": "delta", "text": " Wonder"},
+            {"type": "done", "provider": "Test provider", "sources": []},
+        ])
+        with patch.object(wonder_app.chat, "route_chat_stream", return_value=events):
+            response = self.client.post(
+                "/api/chat/stream",
+                json={"messages": [{"role": "user", "content": "Hello"}]},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("text/event-stream", response.content_type)
+        body = response.get_data(as_text=True)
+        self.assertIn('"text": "Hello"', body)
+        self.assertIn('"text": " Wonder"', body)
+        self.assertIn('"type": "done"', body)
+
     def test_disallowed_origin_does_not_receive_cors_permission(self):
         response = self.client.get(
             "/api/health", headers={"Origin": "https://untrusted.example"}

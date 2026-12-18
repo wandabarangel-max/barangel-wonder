@@ -202,9 +202,60 @@
         // the server needs the latest turn to be the user's; image-only turns have no text in history
         if (!msgs.length || msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: (text || 'Describe this image.') + docText.slice(0, 9000) });
         else if (docText) msgs[msgs.length - 1].content += docText.slice(0, 9000);
-        const j = await BW.api('/api/chat', { body: { messages: msgs, mode, agent: S.agent, images, web: action === 'web' || S.thread.web, max_tokens: (mode === 'site' || mode === 'write' || mode === 'code') ? 2500 : 1500 }, timeout: 120000 });
-        t.remove();
-        await add({ role: 'ai', text: j.reply, sources: j.sources || [], provider: j.provider });
+        const payload = { messages: msgs, mode, agent: S.agent, images,
+          web: action === 'web' || S.thread.web,
+          max_tokens: (mode === 'site' || mode === 'write' || mode === 'code') ? 2500 : 1500 };
+        let j;
+        if (BW.apiStream) {
+          let streamed = '', provider = '', sources = [], streamError = '';
+          let streamEl = null, mdEl = null, renderQueued = false;
+          const temp = { id: BW.uid(), thread: S.thread.id, ts: Date.now(), role: 'ai', text: '' };
+          await BW.apiStream('/api/chat/stream', { body: payload, timeout: 180000 }, event => {
+            if (event.type === 'delta') {
+              streamed += event.text || '';
+              if (!streamEl) {
+                t.remove();
+                streamEl = document.createElement('div');
+                streamEl.className = 'msg ai';
+                streamEl.dataset.id = temp.id;
+                mdEl = document.createElement('div');
+                mdEl.className = 'md';
+                streamEl.appendChild(mdEl);
+                $('#msgs').appendChild(streamEl);
+              }
+              if (!renderQueued) {
+                renderQueued = true;
+                requestAnimationFrame(() => {
+                  renderQueued = false;
+                  if (mdEl) mdEl.innerHTML = BW.md(streamed);
+                  $('#msgs').scrollTop = $('#msgs').scrollHeight;
+                });
+              }
+            } else if (event.type === 'done') {
+              provider = event.provider || '';
+              sources = event.sources || [];
+            } else if (event.type === 'error') {
+              streamError = event.error || 'The AI response stream failed.';
+            }
+          });
+          const m = { ...temp, text: streamed, provider, sources };
+          if (streamEl && streamed) {
+            await BW.db.put('messages', m);
+            const finalEl = await bubble(m);
+            streamEl.replaceWith(finalEl);
+          } else if (streamed) {
+            await add(m);
+          } else if (!streamError) {
+            throw new Error('The AI provider returned an empty response.');
+          }
+          t.remove();
+          if (streamError) throw new Error(streamError);
+          j = { reply: streamed, provider, sources };
+        } else {
+          j = await BW.api('/api/chat', { body: payload, timeout: 120000 });
+          t.remove();
+          await add({ role: 'ai', text: j.reply, sources: j.sources || [], provider: j.provider });
+        }
         if (S.speak) speak(j.reply);
         if ((action === 'web' || S.thread.web) && BW.explore && text) BW.explore.quick(text);
       }
