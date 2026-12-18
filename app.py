@@ -183,7 +183,7 @@ def api_chat_stream():
                 if event.get("type") == "done":
                     event["memory_saved"] = _barangel_remember_if_requested(
                         d.get("owner"), messages, "".join(streamed_reply))
-                yield "data: " + json.dumps(event, ensure_ascii=False) + "\\n\\n"
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
         except apis.AllFailed as e:
             yield "data: " + json.dumps({"type": "error",
                 "error": "No AI provider answered. " + str(e)[:500]}, ensure_ascii=False) + "\n\n"
