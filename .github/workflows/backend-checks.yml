@@ -36,6 +36,7 @@ jobs:
           node --check hub.js
           node --check studio.js
           node --check admin.js
+          node --check --input-type=module < cloudflare/src/index.js
 
       - name: Run backend smoke tests
         run: python -m unittest discover -s tests -v
