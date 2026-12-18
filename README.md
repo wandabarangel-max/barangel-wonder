@@ -27,19 +27,19 @@ render.yaml (Render blueprint)
 
 ## Step 1 - Put the frontend on GitHub Pages
 
-1. In your repo `wandabarangel-max/barangel-wonder`, upload everything **except `backend/.env`**. The `.gitignore` already excludes it, so keep it that way.
+1. In your repo `wandabarangel-max/barangel-wonder`, upload everything **except `.env`**. The `.gitignore` already excludes it, so keep it that way.
 2. Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
 3. Your site is at `https://wandabarangel-max.github.io/barangel-wonder/`.
 
 ## Step 2 - Run the backend (free)
 
-Option A - Render: New → Blueprint → select the repo (it reads `render.yaml`). In the service's Environment tab, add the values from `backend/.env` (see the list below). Your URL looks like `https://barangel-wonder-api.onrender.com`.
+Option A - Render: New → Blueprint → select the repo (it reads `render.yaml`). In the service's Environment tab, add the values from the root `.env.example` (see the list below). Your URL looks like `https://barangel-wonder-api.onrender.com`.
 
-Option B - Hugging Face Spaces (Docker): create a Space, upload the `backend/` folder, add the same variables as Secrets. It listens on port 7860.
+Option B - Hugging Face Spaces (Docker): create a Space, upload the repository root (the folder containing `app.py` and `requirements.txt`), add the same variables as Secrets. It listens on port 7860.
 
 Keys and settings the backend reads (all from environment variables, never from the public page):
 - `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
-- `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (already set in `backend/.env`)
+- `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (set in your hosting provider's environment settings)
 - `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
 - `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
 
