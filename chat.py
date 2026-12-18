@@ -98,7 +98,7 @@ def route_chat_stream(messages, mode="general", agent=None, images=None, web=Fal
     system = prompts.build(mode, agent)
     sources = []
     if web:
-        q = re.sub(r"\\s+", " ", str(msgs[-1]["content"]))[:200]
+        q = re.sub(r"\s+", " ", str(msgs[-1]["content"]))[:200]
         try:
             sources = search.quick(q)
         except Exception:
@@ -106,8 +106,8 @@ def route_chat_stream(messages, mode="general", agent=None, images=None, web=Fal
         if sources:
             lines = [f"[{i + 1}] {item['title']} ({item['source']}): {item.get('snippet', '')[:260]} - {item.get('url', '')}"
                      for i, item in enumerate(sources)]
-            system += ("\\n\\nWEB RESULTS (live, just fetched). Use them when relevant, cite as [1], [2]; "
-                       "if they do not answer the question say so:\\n" + "\\n".join(lines))
+            system += ("\n\nWEB RESULTS (live, just fetched). Use them when relevant, cite as [1], [2]; "
+                       "if they do not answer the question say so:\n" + "\n".join(lines))
 
     full = [{"role": "system", "content": system}] + msgs
     need_vision = bool(images)
