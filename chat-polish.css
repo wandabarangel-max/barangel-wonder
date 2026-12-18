@@ -165,3 +165,32 @@
 .chips .chip{background:#15121a;border-color:#37313d;color:#d8d2df}
 .chips .chip.on{border-color:#9c8757;color:#e5d3a5;background:#211c24}
 @media(max-width:700px){.msg.ai{border-left-width:2px}.source-list{grid-template-columns:1fr}.src-thumb{width:64px;height:48px}}
+
+
+/* Optional sci-fi HUD mode — presentation only, with readable contrast. */
+#ch-display{font-size:.72rem;padding:7px 10px}
+.sci-fi-chat #v-wonder .chat-head{background:linear-gradient(100deg,#071923,#081018);border-bottom-color:rgba(67,210,225,.3)}
+.sci-fi-chat #v-wonder .chat-head .avatar{border-color:rgba(67,210,225,.55);box-shadow:0 0 18px rgba(67,210,225,.18)}
+.sci-fi-chat #v-wonder .msgs{background-color:#050c12;background-image:linear-gradient(rgba(66,190,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(66,190,210,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% -20%,rgba(20,140,160,.12),transparent 55%);background-size:32px 32px,32px 32px,auto}
+.sci-fi-chat #v-wonder .msg.ai{background:linear-gradient(145deg,rgba(8,25,34,.96),rgba(7,15,22,.96));border-color:rgba(75,205,220,.22);border-left-color:#43c6d5;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.sci-fi-chat #v-wonder .msg.ai .md h3,.sci-fi-chat #v-wonder .msg.ai .md h4{color:#82e5ec}
+.sci-fi-chat #v-wonder .msg.user{background:linear-gradient(130deg,#124c5b,#0c2d3c);border-color:rgba(89,218,228,.25)}
+.sci-fi-chat #v-wonder .msg .md a,.sci-fi-chat #v-wonder .msg .src{color:#8be8ed;border-bottom-color:rgba(139,232,237,.45)}
+.sci-fi-chat #v-wonder .msg .tbl th{background:#10313a;color:#a4f0f1}
+.sci-fi-chat #v-wonder .msg .code-h{background:#102b35;color:#a4f0f1}
+.sci-fi-chat #v-wonder .typing-message{background:rgba(8,25,34,.92);border-color:rgba(75,205,220,.25)}
+.sci-fi-chat #v-wonder .typing-meta [data-l]{color:#83e5ec}
+.sci-fi-chat #v-wonder .chips,.sci-fi-chat #v-wonder .tray{background:#07121a}
+.sci-fi-chat #v-wonder .composer{background:linear-gradient(180deg,#07131b,#091923);border-top-color:rgba(67,198,213,.25)}
+.sci-fi-chat #v-wonder .composer textarea{background:#0b202a;border-color:rgba(67,198,213,.3)}
+.sci-fi-chat #v-wonder .composer textarea:focus{border-color:#63dbe4;box-shadow:0 0 0 3px rgba(67,198,213,.1)}
+.sci-fi-chat #v-wonder .composer .go{background:linear-gradient(140deg,#8be8ed,#27899a);color:#041116}
+.sci-fi-chat #v-wonder .chip.on{background:#103b47;border-color:rgba(100,225,230,.6);color:#a5f0f1}
+.sci-fi-chat #v-wonder .macts button{border-color:rgba(75,205,220,.22);background:rgba(20,120,140,.1)}
+.sci-fi-chat #v-wonder .macts button:hover{border-color:#75e3e8;color:#a5f0f1}
+@media(max-width:520px){#ch-display{font-size:.66rem;padding:6px 7px}.chat-head{gap:6px}.chat-head #ch-mode{max-width:88px;overflow:hidden;text-overflow:ellipsis}.chat-head #ch-display{max-width:78px;overflow:hidden;text-overflow:ellipsis}}
+/* Image Studio */
+.iw-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px;border:1px solid rgba(201,162,39,.25);border-radius:16px;background:radial-gradient(circle at 90% 10%,rgba(106,13,173,.18),transparent 38%),linear-gradient(130deg,#171020,#0c0b12);margin-bottom:14px}
+.iw-banner h3{font-size:1.2rem;margin:4px 0}.iw-banner p{color:var(--mut);font-size:.84rem}.iw-kicker{font-size:.68rem;letter-spacing:.16em;color:var(--gold2)}.iw-engine-mark{font:700 .7rem Manrope,sans-serif;letter-spacing:.2em;color:var(--gold2);border:1px solid var(--line);padding:9px 11px;border-radius:10px}
+.iw-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:12px}.iw-panel{min-width:0;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);margin-bottom:12px}.iw-panel h4{font-size:.94rem;color:var(--gold);margin-bottom:8px}.iw-panel textarea{min-height:120px}.iw-hint{font-size:.76rem;line-height:1.55;margin-top:10px}.iw-side-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.iw-side-head h4{margin:0}.iw-provider{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line);font-size:.8rem}.iw-provider>span:nth-child(2){flex:1;min-width:0}.iw-provider small{display:block;font-size:.7rem}.iw-provider-dot{width:8px;height:8px;border-radius:50%;background:#777;flex:none}.iw-provider-dot.ready{background:#43c98b;box-shadow:0 0 8px rgba(67,201,139,.35)}.iw-presets{display:grid;gap:7px;margin-top:10px}.iw-presets button{text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#100d17;color:var(--mut);font-size:.76rem;line-height:1.45}.iw-presets button:hover{border-color:var(--gold2);color:var(--text)}.iw-result-panel{margin-top:12px}.iw-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}.iw-gallery-item{min-width:0;text-align:left;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0c0a11}.iw-gallery-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.iw-gallery-item small{display:block;padding:6px;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.iw-gallery-large{width:100%;max-height:72dvh;object-fit:contain;border-radius:10px}.ba-tech-detail-image{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-bottom:12px}.ba-tech-detail-section{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.ba-tech-detail-section h3{font-size:.95rem;color:var(--gold);margin-bottom:7px}.ba-tech-detail-section p{font-size:.86rem;line-height:1.65}.ba-tech-image{cursor:pointer;transition:transform .2s,filter .2s}.ba-tech-image:hover{filter:brightness(1.08);transform:translateY(-2px)}.ba-tech-detail-view{padding-top:6px}
+@media(max-width:760px){.iw-layout{grid-template-columns:1fr}.iw-banner{padding:14px}.iw-engine-mark{font-size:.6rem}}
