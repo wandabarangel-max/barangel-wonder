@@ -278,12 +278,29 @@
       <p class="mut" style="margin-top:10px;font-size:.8rem">Install on Android, Windows, Ubuntu/Linux or macOS. The app opens in its own window with a barAngel icon.</p>`);
     const b = $('#m-inst', o);
     if (b) b.onclick = async () => {
-      if (installEvt) {
-        installEvt.prompt();
-        const choice = await installEvt.userChoice;
+      const promptEvent = installEvt;
+      if (promptEvent) {
         installEvt = null;
-        if (choice && choice.outcome === 'accepted') { appInstalled = true; o.close(); }
-      } else installHelpSheet();
+        try {
+          // The native browser prompt must be invoked directly from this button gesture.
+          const promptResult = promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          await promptResult;
+          if (choice && choice.outcome === 'accepted') {
+            appInstalled = true;
+            o.close();
+            BW.toast('Wonder AI installation accepted');
+          } else {
+            BW.toast('Installation was not completed. You can try again from the browser install control.');
+          }
+        } catch (err) {
+          BW.toast('The browser could not open its install prompt. Check the browser menu for Install app.');
+          installHelpSheet();
+        }
+      } else {
+        // Browsers only expose the native install prompt when their PWA criteria are met.
+        installHelpSheet();
+      }
     };
   }
 
