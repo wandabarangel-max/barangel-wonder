@@ -55,11 +55,17 @@
   BW.paintIcons = (root = document) => BW.$$('[data-i]', root).forEach(e => { e.innerHTML = BW.icon(e.dataset.i, +e.dataset.s || 22); });
 
   /* ---------- backend + api ---------- */
-  // Multiple backend URLs provide host-level failover (e.g. Render + a separate Docker/HF deployment).
+  // Multiple backend URLs provide host-level failover (e.g. Render + Ubuntu Docker).
   BW.backends = () => {
     const saved = localStorage.getItem('bw_backends') || localStorage.getItem('bw_backend') || '';
-    const configured = saved ? saved.split(/[\\n,;]+/) : (window.BW_BACKENDS || [window.BW_BACKEND || '']);
-    return [...new Set(configured.map(x => String(x || '').trim().replace(/\\/+$/, '')).filter(x => /^https?:\\/\\//i.test(x)))];
+    const configured = saved ? saved.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/))
+      : (window.BW_BACKENDS || [window.BW_BACKEND || '']);
+    return [...new Set(configured.map(x => {
+      let value = String(x || '').trim();
+      while (value.endsWith('/')) value = value.slice(0, -1);
+      try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') ? value : ''; }
+      catch (_) { return ''; }
+    }).filter(Boolean))];
   };
   BW.backend = () => BW.backends()[0] || '';
   BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
@@ -82,14 +88,11 @@
         let j = null; try { j = await res.json(); } catch (_) {}
         if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
         return j;
-      } catch (e) {
-        clearTimeout(timer);
-        last = e;
-      }
+      } catch (e) { clearTimeout(timer); last = e; }
     }
     throw new Error(last && last.name === 'AbortError'
       ? 'All configured backends timed out. A free host may be waking up; try again shortly.'
-      : 'All configured backends failed. Check the addresses in More > Connect and confirm at least one backend is running.');
+      : 'All configured backends failed. Check More > Connect and confirm at least one backend is running.');
   };
 
   // Consume server-sent chat events without buffering the full response.
