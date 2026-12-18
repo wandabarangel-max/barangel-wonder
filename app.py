@@ -1,6 +1,6 @@
 """barAngel Wonder AI - backend (Flask).
 
-Run locally:   python app.py            (reads backend/.env)
+Run locally:   python app.py            (reads .env from the repository root)
 Production:    gunicorn app:app --workers 1 --threads 8 --timeout 180
 (one worker on purpose: video jobs live in memory)
 """
