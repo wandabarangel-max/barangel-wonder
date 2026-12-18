@@ -1,5 +1,5 @@
 /* barAngel Wonder AI - offline shell. APIs and media are never cached. */
-const VERSION = 'bw-v7';
+const VERSION = 'bw-v8';
 const SHELL = ['./', 'index.html', 'style.css', 'chat-polish.css', 'experience.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
   'university.js', 'agents.js', 'workspace.js', 'explore.js', 'hub.js', 'brain-ui.js', 'public-experience.js', 'fresh-websites.js', 'manifest.json', 'data/images.json',
   'wonder-ai.jpg', 'hero-tech.jpg', 'barangel-lab.jpg', 'afro-supercar.jpg', 'tech-ai.jpg', 'tech-automotive.jpg',
