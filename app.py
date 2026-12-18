@@ -11,7 +11,7 @@ import time
 import hmac
 import socket
 import ipaddress
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin, quote
 
 import requests
 from flask import Flask, request, jsonify, send_file, Response, stream_with_context
@@ -91,7 +91,8 @@ def status():
             "id": r["id"], "name": r["name"], "model": r["model"], "enabled": r["enabled"],
             "ready": apis.ready(r), "note": r.get("note", "")})
     return jsonify(ok=True, version=VERSION, providers=out, github=bool(store.gh_conf()),
-                   youtube=bool(os.environ.get("YOUTUBE_KEY")), admin=auth.configured())
+                   youtube=bool(os.environ.get("YOUTUBE_KEY")), web_search=bool(os.environ.get("BRAVE_SEARCH_KEY")),
+                   cloud_configured=store.cloud_configured(), admin=auth.configured())
 
 
 # ------------------------------------------------------------------- AI ----
@@ -223,6 +224,53 @@ def _safe_url(u):
     except Exception:
         return False
     return True
+
+
+@app.post("/api/browse")
+@auth.rate("browse", 24, 60)
+def api_browse():
+    """Read a public HTTPS page for the Wonder AI browser/research assistant."""
+    d = request.get_json(silent=True) or {}
+    target = str(d.get("url") or "").strip()[:2048]
+    if not _safe_url(target):
+        return fail("Only public HTTPS pages can be read.", 400)
+    response = None
+    for _ in range(4):
+        if not _safe_url(target):
+            return fail("The page redirected to an unsafe address.", 400)
+        try:
+            response = requests.get(target, stream=True, timeout=(5, 12), allow_redirects=False,
+                                    headers={"User-Agent": apis.UA, "Accept": "text/html,text/plain"})
+        except requests.RequestException:
+            return fail("Could not reach that page.", 502)
+        if response.status_code in (301, 302, 303, 307, 308) and response.headers.get("Location"):
+            target = urljoin(target, response.headers["Location"])
+            response.close()
+            continue
+        break
+    else:
+        return fail("Too many page redirects.", 502)
+    if response.status_code >= 400:
+        response.close()
+        return fail("The page returned HTTP " + str(response.status_code), 502)
+    content_type = (response.headers.get("Content-Type") or "").split(";")[0].lower()
+    if content_type not in ("text/html", "text/plain", "application/xhtml+xml"):
+        response.close()
+        return fail("The browser reader supports HTML and plain-text pages only.", 415)
+    chunks, size = [], 0
+    try:
+        for chunk in response.iter_content(65536):
+            size += len(chunk)
+            if size > 1_500_000:
+                break
+            chunks.append(chunk)
+    finally:
+        response.close()
+    page = search.extract_page(b"".join(chunks), content_type)
+    if not page["text"]:
+        return fail("No readable page text was found.", 422)
+    return jsonify(ok=True, url=target, title=page["title"], description=page["description"],
+                   text=page["text"], truncated=size > 1_500_000)
 
 
 @app.get("/api/media")
@@ -435,6 +483,125 @@ def admin_data_put(name):
                    if pub["ok"] else pub["reason"]))
 
 
+@app.post("/api/cloud/gallery")
+@auth.rate("cloud_gallery", 8, 60)
+def cloud_gallery_upload():
+    """Back up a generated gallery item to private Cloudflare R2 when configured."""
+    if not store.cloud_configured():
+        return fail("Persistent cloud storage is not configured.", 503)
+    owner = str(request.form.get("owner") or "")
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner):
+        return fail("Invalid gallery owner ID.")
+    try:
+        import uuid
+        uuid.UUID(owner)
+    except ValueError:
+        return fail("Invalid gallery owner ID.")
+    f = request.files.get("file")
+    if not f:
+        return fail("Choose a gallery file.")
+    ext_by_type = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+                   "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm",
+                   "audio/mpeg": "mp3", "audio/wav": "wav"}
+    ext = ext_by_type.get(f.mimetype)
+    if not ext:
+        return fail("Unsupported gallery file type.", 415)
+    data = f.read()
+    if not data or len(data) > 20 * 1024 * 1024:
+        return fail("Gallery backup must be under 20 MB.", 413)
+    object_id = str(uuid.uuid4())
+    key = "gallery/" + owner.lower() + "/" + object_id + "." + ext
+    response = store.cloud_request("PUT", "/v1/storage/" + key, data=data,
+                                   content_type=f.mimetype, timeout=60)
+    if response is None or not response.ok:
+        return fail("Cloud gallery backup failed. Your local gallery copy is still available.", 502)
+    return jsonify(ok=True, key=key, size=len(data), content_type=f.mimetype), 201
+
+
+@app.get("/api/cloud/gallery")
+@auth.rate("cloud_gallery_list", 30, 60)
+def cloud_gallery_list():
+    if not store.cloud_configured():
+        return fail("Persistent cloud storage is not configured.", 503)
+    owner = str(request.args.get("owner") or "")
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner):
+        return fail("Invalid gallery owner ID.")
+    prefix = "gallery/" + owner.lower() + "/"
+    response = store.cloud_request("GET", "/v1/storage?prefix=" + quote(prefix, safe=""), timeout=20)
+    if response is None:
+        return fail("Cloud gallery is unreachable.", 503)
+    try:
+        return jsonify(response.json()), response.status_code
+    except ValueError:
+        return fail("Cloud gallery returned invalid data.", 502)
+
+
+@app.get("/api/cloud/gallery/<owner>/<filename>")
+@auth.rate("cloud_gallery_read", 60, 60)
+def cloud_gallery_read(owner, filename):
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner) or not re.fullmatch(
+            r"[0-9a-fA-F-]{36}\.(jpg|png|webp|gif|mp4|webm|mp3|wav)", filename, re.I):
+        return fail("Invalid gallery object.", 400)
+    key = "gallery/" + owner.lower() + "/" + filename
+    response = store.cloud_request("GET", "/v1/storage/" + key, timeout=30)
+    if response is None:
+        return fail("Cloud gallery is unreachable.", 503)
+    if not response.ok:
+        return fail("Cloud gallery item was not found.", response.status_code)
+    return Response(response.content, mimetype=response.headers.get("Content-Type", "application/octet-stream"),
+                    headers={"Cache-Control": "private, max-age=60"})
+
+
+@app.get("/api/admin/cloud/status")
+@auth.admin_required
+def admin_cloud_status():
+    if not store.cloud_configured():
+        return jsonify(ok=True, configured=False, connected=False, note="Set WONDER_CLOUD_URL and WONDER_CLOUD_TOKEN in backend secrets.")
+    response = store.cloud_request("GET", "/health", timeout=8)
+    if response is None:
+        return jsonify(ok=True, configured=True, connected=False, note="Cloud Worker could not be reached.")
+    try:
+        data = response.json()
+    except ValueError:
+        data = {}
+    return jsonify(ok=True, configured=True, connected=response.ok, cloud=data,
+                   note="Cloud service connected." if response.ok else "Cloud health check failed.")
+
+
+@app.get("/api/admin/cloud/storage")
+@auth.admin_required
+def admin_cloud_storage_list():
+    prefix = request.args.get("prefix", "")[:100]
+    response = store.cloud_request("GET", "/v1/storage?prefix=" + quote(prefix, safe=""), timeout=15)
+    if response is None:
+        return fail("Cloud storage is not configured or unreachable.", 503)
+    try:
+        data = response.json()
+    except ValueError:
+        return fail("Cloud storage returned an invalid response.", 502)
+    return jsonify(data), response.status_code
+
+
+@app.route("/api/admin/cloud/storage/<path:key>", methods=["GET", "DELETE"])
+@auth.admin_required
+def admin_cloud_storage_object(key):
+    safe = "/".join(quote(part, safe="") for part in key.split("/"))
+    response = store.cloud_request(request.method, "/v1/storage/" + safe, timeout=30)
+    if response is None:
+        return fail("Cloud storage is not configured or unreachable.", 503)
+    if request.method == "DELETE":
+        try:
+            return jsonify(response.json()), response.status_code
+        except ValueError:
+            return fail("Cloud storage returned an invalid response.", 502)
+    if not response.ok:
+        try:
+            return jsonify(response.json()), response.status_code
+        except ValueError:
+            return fail("Cloud storage file was not found.", response.status_code)
+    content_type = response.headers.get("Content-Type", "application/octet-stream")
+    return Response(response.content, mimetype=content_type, headers={"Cache-Control": "private, max-age=60"})
+
 @app.post("/api/admin/upload")
 @auth.admin_required
 def admin_upload():
@@ -450,13 +617,18 @@ def admin_upload():
     slot = re.sub(r"[^a-z0-9-]", "", request.form.get("slot", "").lower())[:40]
     fname = f"{slot or 'upload'}-{int(time.time())}.{ext}"
     (store.UPLOADS / fname).write_bytes(data)
+    cloud_saved = False
+    if store.cloud_configured():
+        cloud_response = store.cloud_request("PUT", "/v1/storage/uploads/" + fname,
+                                             data=data, content_type=f.mimetype, timeout=45)
+        cloud_saved = bool(cloud_response and cloud_response.ok)
     pub = store.gh_publish(f"images/uploads/{fname}", data, f"Wonder admin: upload {fname}")
     url = f"images/uploads/{fname}" if pub["ok"] else f"{public_base()}/media/{fname}"
     if slot:
         m = store.load_data("images", {}) or {}
         m[slot] = url
         store.save_data("images", m)
-    return jsonify(ok=True, url=url, published=pub["ok"],
+    return jsonify(ok=True, url=url, published=pub["ok"], cloud_stored=cloud_saved,
                    note=("Published to GitHub; live in about a minute." if pub["ok"] else pub["reason"]))
 
 

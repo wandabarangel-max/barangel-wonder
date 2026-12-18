@@ -4,7 +4,7 @@ Exploring Possibilities. Engineering the Future.
 
 A free, installable AI app (PWA) with:
 - **Wonder AI**: WhatsApp-style chat with text, image, voice and video messages; text-to-image, image-to-image, text-to-video, image-to-video; Draw (SVG), Build Website (HTML), Write, Web search.
-- **Browse + Watch panes**: Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube; videos play in the Watch pane.
+- **Browse + Watch panes**: Live Web Search (optional Brave API), Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube, plus a safe Read Page action that extracts public HTTPS pages for Wonder AI to analyse.
 - **Studio** and **Movie Hub** (script → storyboard → clips → reel).
 - **barAngel University**: 34 modules, lessons in study mode, SM-2 flashcards, AI faculty.
 - **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
@@ -23,6 +23,7 @@ icons/      app icons
 app.py, apis.py, chat.py, image.py, video.py, search.py, prompts.py, auth.py, store.py
             Flask API modules live at the repository root; .env.example documents server secrets.
 render.yaml (Render blueprint)
+cloudflare/ (Workers AI + R2 object storage + D1 metadata service)
 ```
 
 ## Step 1 - Put the frontend on GitHub Pages
@@ -37,17 +38,19 @@ Option A - Render: New → Blueprint → select the repo (it reads `render.yaml`
 
 Option B - Hugging Face Spaces (Docker): create a Space, upload the repository root (the folder containing `app.py` and `requirements.txt`), add the same variables as Secrets. It listens on port 7860.
 
+Option C - Cloudflare Wonder AI Cloud: follow `cloudflare/README.md`. This deploys an independent Workers AI LLM, R2 persistent object storage and D1 metadata database. It complements the Flask backend and is not yet a full replacement for all Flask endpoints.
+
 Keys and settings the backend reads (all from environment variables, never from the public page):
 - `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
 - `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (set in your hosting provider's environment settings)
 - `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
-- `MISTRAL_KEY`, `SAMBANOVA_KEY`, `COHERE_KEY`, `POLLINATIONS_KEY` (optional additional providers), `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
+- `MISTRAL_KEY`, `SAMBANOVA_KEY`, `COHERE_KEY`, `POLLINATIONS_KEY`, `WONDER_CLOUD_URL`, `WONDER_CLOUD_TOKEN` (optional Cloudflare LLM + R2 storage), `BRAVE_SEARCH_KEY` (optional web search; monthly credits require account activation), `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
 
 Free hosts sleep when idle. The first request can take about 30 seconds.
 
 ## Step 3 - Connect the app
 
-Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
+Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. The Wonder Cloud LLM appears when its URL and secret are configured. Browser search can use Brave when its key is set; Read Page is routed through the Flask backend with public-HTTPS and private-network protections. When Cloudflare storage is connected, generated gallery media is also backed up to R2 while retaining the local browser copy. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
 
 ## Step 4 - Admin
 
@@ -60,7 +63,7 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 
 ## AI provider integrations
 
-See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the expanded provider list, video generation, portable backend setup and free-tier limitations. Movie Hub can build a multi-scene storyboard and reel; individual AI video clips may require trial credits or paid balance. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
+See `cloudflare/README.md` for Cloudflare account setup, free quotas, deployment and secret configuration. See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the expanded provider list, video generation, portable backend setup and free-tier limitations. Movie Hub can build a multi-scene storyboard and reel; individual AI video clips may require trial credits or paid balance. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
 
 ## Honest limits
 

@@ -24,6 +24,7 @@
   const GATE = { salt: '88806c5d05c2695e71e26f7ebab3fcf6', hash: '2ef7f8d866f75032917f12052784558fca50aa3586c56c2b365faff27b57fba1', iterations: 200000 };
   const PLATFORMS = [
     ['Wonder AI engine', 'Working', 'Chat, image, video, voice and search through your backend.'],
+    ['Wonder AI Cloud', 'Setup required', 'Cloudflare Workers AI chat, persistent R2 files and D1 metadata. See the cloud setup guide.'],
     ['YouTube', 'Working', 'Search and watch inside the app. Downloads are not included.'],
     ['Internet Archive', 'Working', 'Public books, films and audio with direct downloads.'],
     ['Wikipedia · OpenAlex · DuckDuckGo', 'Working', 'Free public knowledge sources.'],
@@ -81,7 +82,7 @@
         <label class="f" for="cn-url">Backend addresses (one per line, tried in order)</label>
         <textarea id="cn-url" rows="3" placeholder="https://your-backend.example\nhttps://backup-backend.example">${esc(BW.backends().join('\n'))}</textarea>
         <div class="btns"><button class="btn gold sm" id="cn-save">Save backends</button></div>
-        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>
+        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>\n        <p class="mut" style="font-size:.82rem"><a target="_blank" rel="noopener" href="https://github.com/wandabarangel-max/barangel-wonder/blob/main/cloudflare/README.md">Open Wonder AI Cloud setup guide ↗</a></p>
         <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
         <div id="cn-st" style="margin-top:10px"></div>
       </div>
@@ -112,7 +113,7 @@
     try {
       const j = await BW.api('/api/status', { timeout: 60000 });
       const rows = Object.entries(j.providers || {}).map(([type, arr]) => `<div class="kv" style="margin-top:8px"><b class="gold" style="grid-column:1/-1;text-transform:uppercase;font-size:.72rem;letter-spacing:.08em">${esc(type)}</b>${arr.map(r => `<span>${esc(r.name)}</span><b class="${r.ready ? 'ok' : 'mut'}">${r.ready ? 'Ready' : 'Not configured'}</b>`).join('')}</div>`).join('');
-      box.innerHTML = `<p class="ok">Connected · engine ${esc(j.version || '')}</p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
+      box.innerHTML = `<p class="ok">Connected · engine ${esc(j.version || '')}</p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Live web: ${j.web_search ? 'Brave enabled' : 'public sources'} · Wonder Cloud: ${j.cloud_configured ? 'configured' : 'not configured'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
     } catch (e) { box.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; }
   }
   // Hidden entry: five quick taps on the logo open the owner password box. Nothing visible marks it.

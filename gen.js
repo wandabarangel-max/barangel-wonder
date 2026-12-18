@@ -29,7 +29,26 @@
     },
     async saveGallery({ blob, kind, prompt, provider }) {
       const mediaId = await BW.saveMedia(blob);
-      const item = { id: BW.uid(), kind, mediaId, prompt, provider, ts: Date.now() };
+      let cloudKey = null;
+      if (blob && blob.size <= 20 * 1024 * 1024 && BW.backends().length) {
+        try {
+          let owner = localStorage.getItem('bw_cloud_gallery_owner');
+          if (!owner) {
+            owner = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+              const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+            });
+            localStorage.setItem('bw_cloud_gallery_owner', owner);
+          }
+          const form = new FormData();
+          const ext = (blob.type || '').includes('mp4') ? 'mp4' : ((blob.type || '').includes('webm') ? 'webm' :
+            ((blob.type || '').includes('png') ? 'png' : ((blob.type || '').includes('jpeg') ? 'jpg' : 'webp')));
+          form.append('owner', owner);
+          form.append('file', blob, 'wonder-' + Date.now() + '.' + ext);
+          const saved = await BW.api('/api/cloud/gallery', { form, timeout: 60000 });
+          cloudKey = saved.key || null;
+        } catch (_) { /* keep the local IndexedDB gallery even if cloud backup is unavailable */ }
+      }
+      const item = { id: BW.uid(), kind, mediaId, cloudKey, prompt, provider, ts: Date.now() };
       await BW.db.put('gallery', item);
       return item;
     },

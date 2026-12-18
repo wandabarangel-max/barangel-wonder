@@ -54,6 +54,9 @@ CF = "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}"
 
 DEFAULT_APIS = [
     # ------------------------------------------------------------- CHAT ----
+    _a("wonder-cloud-chat", "Wonder AI Cloud (Workers AI)", "chat", "openai_chat",
+       "{WONDER_CLOUD_URL}/v1", "@cf/meta/llama-3.1-8b-instruct-fp8-fast", "WONDER_CLOUD_TOKEN",
+       note="Independent Cloudflare LLM + daily free Workers AI allocation; needs cloud Worker setup"),
     _a("groq-chat", "Groq", "chat", "openai_chat", "https://api.groq.com/openai/v1",
        "openai/gpt-oss-120b", "GROQ_KEY", note="~1000 req/day free, very fast"),
     _a("zai-chat", "Z.AI GLM", "chat", "openai_chat", "https://api.z.ai/api/paas/v4",
@@ -141,7 +144,16 @@ def registry():
         saved = store.gh_get_json("data/apis-config.json", None)
     if not saved:
         return [dict(a) for a in DEFAULT_APIS]
-    return saved
+    # When the owner enables Wonder Cloud, make its provider available even if
+    # an older custom API registry was saved before this integration existed.
+    out = [dict(item) for item in saved]
+    cloud_id = "wonder-cloud-chat"
+    if (os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN")
+            and not any(item.get("id") == cloud_id for item in out)):
+        cloud = next((item for item in DEFAULT_APIS if item["id"] == cloud_id), None)
+        if cloud:
+            out.insert(0, dict(cloud))
+    return out
 
 
 def save_registry(reg):
