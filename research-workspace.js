@@ -149,6 +149,14 @@
   }
   // Capture clicks before the older inline output/chat handlers so every pull opens this workspace.
   document.addEventListener('click', function (e) {
+    const uni = e.target.closest('[data-rw-uni]');
+    if (uni) { e.preventDefault(); e.stopImmediatePropagation(); runBot('study-tutor', 'Teach and research the University module "' + uni.dataset.rwUni + '" from first principles. Include core concepts, worked examples, practical applications, reference images, video lessons, papers and open textbook/library links. Label established knowledge, uncertainty and frontier ideas.', 'barAngel Virtual University'); return; }
+    const tech = e.target.closest('[data-rw-tech-topic]');
+    if (tech) { e.preventDefault(); e.stopImmediatePropagation(); runBot('innovation-scout', 'Research the technology "' + tech.dataset.rwTechTopic + '". Explain its working principles, components, applications, current developments, engineering constraints and African/barAngel innovation opportunities. Include source-backed resources, images, videos and libraries. Clearly label established facts versus concepts.', 'barAngel Technology'); return; }
+    if (e.target.closest('[data-rw-tech-all]')) { e.preventDefault(); e.stopImmediatePropagation(); runBot('resource-scout', 'Map the major barAngel technology fields: mechanical systems, automotive, manufacturing, AI, robotics, electronics, energy, batteries, agriculture and water technologies. Gather high-quality educational resources, images, videos, papers and open libraries, with clear topic labels.', 'barAngel Technology'); return; }
+    if (e.target.closest('[data-rw-tech-library]')) { e.preventDefault(); e.stopImmediatePropagation(); showLibrary(); return; }
+    const agent = e.target.closest('[data-agent]');
+    if (agent) { e.preventDefault(); e.stopImmediatePropagation(); const map={'ba-research':'source-analyst','ba-engineer':'innovation-scout','ba-tutor':'study-tutor','ba-code':'study-tutor','ba-library':'resource-scout','ba-media':'resource-scout'}; runBot(map[agent.dataset.agent]||'study-tutor', 'Research and develop a structured barAngel report on ' + (agent.textContent.trim() || 'this subject') + '. Include evidence, limitations, practical next steps and learning resources.', 'barAngel Intelligence Workspace'); return; }
     const run = e.target.closest('[data-ln-run-bot]');
     if (run) { e.preventDefault(); e.stopImmediatePropagation(); const topic = $('#ln-bot-topic')?.value.trim() || 'Mechanical engineering and practical African innovation'; runBot(run.dataset.lnRunBot, topic, 'barAngel Study Channel'); return; }
     const pull = e.target.closest('[data-ln-pull]');
@@ -167,5 +175,48 @@
     }
   }, true);
   // Public entry point for University, Technology and other sections to open a topic directly.
-  BW.researchWorkspace = { openTopic(topic, track) { const c={id:'topic-'+Date.now(),name:topic,track:track||'Technology',query:topic+' explained engineering lesson research video image paper',image:topic+' engineering diagram'}; return pullChannel(c); }, runBot, openLibrary:showLibrary, close };
+  BW.researchWorkspace = {
+    openTopic(topic, track) { const c={id:'topic-'+Date.now(),name:topic,track:track||'Technology',query:topic+' explained engineering lesson research video image paper',image:topic+' engineering diagram'}; return pullChannel(c); },
+    runBot, openLibrary:showLibrary, close,
+    openBot(topic, bot, track) { return runBot(bot || 'study-tutor', topic, track || 'barAngel Technology'); }
+  };
+
+  // Connect University modules and Technology pillars directly to the same research desk.
+  function connectUniversity() {
+    const view = BW.views && BW.views.university; if (!view || view._rwConnected) return;
+    const original = view.show; if (typeof original !== 'function') return;
+    view.show = async function() {
+      await original.call(this);
+      const list = $('#u-list'); if (!list) return;
+      list.querySelectorAll('.mod').forEach(row => {
+        if (row.querySelector('[data-rw-uni]')) return;
+        const title = row.querySelector('.mi b')?.textContent?.replace(/^\\d+\\.\\s*/, '') || 'University module';
+        const btn = document.createElement('button'); btn.className = 'btn sm pur'; btn.dataset.rwUni = title; btn.textContent = 'Research + resources';
+        row.appendChild(btn);
+      });
+    };
+    view._rwConnected = true;
+  }
+  function connectTechnology() {
+    const view = BW.views && BW.views.technology; if (!view || view._rwConnected) return;
+    const original = view.show; if (typeof original !== 'function') return;
+    view.show = async function() {
+      await original.call(this);
+      const el = $('#v-technology'); if (!el) return;
+      if (!el.querySelector('[data-rw-tech-hub]')) {
+        const panel = document.createElement('section'); panel.className = 'card'; panel.dataset.rwTechHub = '1';
+        panel.innerHTML = '<span class="badge">BARANGEL TECHNOLOGY RESEARCH</span><h3 class="gold">Explore each technology with connected intelligence</h3><p class="mut">Open a dedicated research workspace for source-backed AI explanations, reference images, videos, papers and open libraries — without opening Wonder AI chat.</p><div class="btns"><button class="btn gold" data-rw-tech-all>Open technology research</button><button class="btn" data-rw-tech-library>Open knowledge libraries</button></div>';
+        el.insertBefore(panel, el.firstChild);
+      }
+      el.querySelectorAll('.chan').forEach(row => {
+        if (row.querySelector('[data-rw-tech-topic]')) return;
+        const title = row.querySelector('h3')?.textContent?.trim() || 'barAngel technology';
+        const btn = document.createElement('button'); btn.className = 'btn sm pur'; btn.dataset.rwTechTopic = title; btn.textContent = 'Research this technology';
+        const more = row.querySelector('.more .btns') || row.querySelector('.more');
+        if (more) more.appendChild(btn);
+      });
+    };
+    view._rwConnected = true;
+  }
+  connectUniversity(); connectTechnology();
 })();
