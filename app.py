@@ -427,6 +427,41 @@ def admin_status():
                    apis=[apis.public_view(r) for r in apis.registry()])
 
 
+
+@app.get("/api/admin/huggingface/models")
+@auth.admin_required
+def admin_huggingface_models():
+    """Return the live Hugging Face chat-model catalogue without exposing the token."""
+    try:
+        models = apis.huggingface_models(request.args.get("limit", 100))
+        return jsonify(ok=True, provider="Hugging Face Inference Providers",
+                       count=len(models), models=models)
+    except Exception as exc:
+        message = str(exc)
+        status = 401 if "401" in message or "403" in message else 502
+        return fail("Hugging Face model discovery failed: " + message[:240], status)
+
+
+@app.post("/api/admin/huggingface/test")
+@auth.admin_required
+def admin_huggingface_test():
+    """Test a selected Hugging Face chat model using the server-side secret."""
+    data = request.get_json(silent=True) or {}
+    model = str(data.get("model") or "deepseek-ai/DeepSeek-V4.1-Flash")[:180]
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?::[A-Za-z0-9_.-]+)?", model):
+        return fail("Invalid Hugging Face model identifier.")
+    try:
+        rec = {"id": "huggingface-live-test", "name": "Hugging Face live test",
+               "type": "chat", "adapter": "openai_chat",
+               "base_url": "https://router.huggingface.co/v1", "model": model,
+               "key_env": "HF_TOKEN", "enabled": True, "extra": {}}
+        from chat import openai_chat
+        answer, used_model = openai_chat(rec, [{"role": "user", "content": "Reply with exactly: Wonder AI Hugging Face connection is working."}], None, 80, 0.1)
+        return jsonify(ok=True, model=used_model, reply=answer)
+    except Exception as exc:
+        return fail("Hugging Face inference test failed: " + str(exc)[:260], 502)
+
+
 @app.get("/api/admin/apis")
 @auth.admin_required
 def admin_apis():
