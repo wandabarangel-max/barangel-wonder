@@ -2,7 +2,7 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const ASPECTS = ['1:1', '16:9', '9:16', '4:3'];
-  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [] };
+  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [], imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
 
   function refBox(id) {
     return `<label class="f">Reference image (optional)</label>
@@ -37,19 +37,54 @@
 
   /* ---------- image ---------- */
   function imageTab(root) {
-    root.innerHTML = `<label class="f">Describe the image</label><textarea id="s-p" rows="3" placeholder="A golden lion made of light over Mbale hills, cinematic">${esc(S.prompt || '')}</textarea>
-      ${refBox('s-img')}<label class="f">Shape</label>${ratio()}
-      <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.ref ? 'Image to image' : 'Text to image'}</button></div>
-      <div id="s-out"></div>`;
+    root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
+      <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.prompt || '')}</textarea>
+      <label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
+      ${refBox('s-img')}<label class="f">Image proportions</label>${ratio()}
+      <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.ref ? 'Create variation' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
+      <p class="mut iw-hint">Generation uses image providers configured on the Wonder AI backend. The interface does not claim a provider is ready until the backend reports it.</p></section>
+      <aside class="iw-side"><section class="iw-panel"><div class="iw-side-head"><h4>Image engine</h4><button class="btn sm" id="s-engine-refresh">Refresh</button></div><div id="s-engine-state" class="mut">Checking configured providers…</div><div class="btns"><a class="btn sm" href="admin.html">Admin · API Manager</a></div></section>
+      <section class="iw-panel"><h4>Creation guide</h4><p class="mut">A strong prompt describes the subject, purpose, environment, camera or viewpoint, materials, lighting and desired level of detail.</p><div class="iw-presets"><button data-preset="technical">Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.</button><button data-preset="blueprint">Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.</button><button data-preset="product">Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.</button><button data-preset="afrofuturist">African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.</button></div></section></aside></div>
+      <section class="iw-panel iw-result-panel"><div class="iw-side-head"><h4>Creation output</h4><span class="mut">Your current generation appears here</span></div><div id="s-out"><p class="mut">Your image will appear here after generation.</p></div></section>
+      <section class="iw-panel"><div class="iw-side-head"><h4>Recent image creations</h4><button class="btn sm" id="s-gallery-refresh">Refresh</button></div><div id="s-gallery" class="iw-gallery"><p class="mut">Loading local gallery…</p></div></section>`;
+    const style=$('#s-style',root); style.onchange=()=>{S.imageStyle=style.value;localStorage.setItem('bw_image_style',S.imageStyle);};
+    root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{$('#s-p',root).value=b.dataset.preset==='technical'?'Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.':b.dataset.preset==='blueprint'?'Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.':b.dataset.preset==='product'?'Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.':'African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.';});
+    $('#s-prompt-help',root).onclick=()=>{const p=$('#s-p',root).value.trim();if(!p)return BW.toast('Write a short image idea first');BW.ask('Improve this image-generation prompt. Preserve the intended subject and concept, then make it more specific about composition, viewpoint, materials, lighting and visual quality. Return only the improved prompt.\\n\\n'+p,{mode:'creative'});};
+    $('#s-engine-refresh',root).onclick=()=>refreshImageEngine(root);
+    $('#s-gallery-refresh',root).onclick=()=>refreshImageGallery(root);
+    refreshImageEngine(root); refreshImageGallery(root);
+  }
+  async function refreshImageEngine(root) {
+    const box=$('#s-engine-state',root); if(!box)return; box.textContent='Checking backend image providers…';
+    try {
+      const j=await BW.api('/api/status',{timeout:20000}), rows=(j.providers&&j.providers.image)||[];
+      if(!rows.length){box.innerHTML='<p class="mut">No image provider is listed. Configure one in Admin → API Manager.</p>';return;}
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':'Not ready')+'</strong></div>').join('');
+    } catch(e) { box.innerHTML='<p class="mut">Backend status is unavailable. Check More → Connect and the backend connection.</p>'; }
+  }
+  async function refreshImageGallery(root) {
+    const box=$('#s-gallery',root); if(!box)return;
+    try {
+      const rows=(await BW.db.all('gallery')).filter(x=>x.kind==='image').sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,8);
+      if(!rows.length){box.innerHTML='<p class="mut">No saved images yet. Generated and imported images will appear here.</p>';return;}
+      const cards=[];
+      for(const r of rows){const blob=await BW.mediaBlob(r.mediaId);if(blob)cards.push('<button class="iw-gallery-item" data-gallery-id="'+esc(r.mediaId)+'" title="'+esc(r.prompt||'Saved image')+'"><img loading="lazy" src="'+URL.createObjectURL(blob)+'" alt="'+esc(r.prompt||'Saved image')+'"><small>'+esc((r.prompt||'Image').slice(0,56))+'</small></button>');}
+      box.innerHTML=cards.join('')||'<p class="mut">No local image files could be loaded.</p>';
+      box.onclick=e=>{const b=e.target.closest('[data-gallery-id]');if(!b)return;BW.mediaBlob(b.dataset.galleryId).then(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);BW.sheet('<img class="iw-gallery-large" src="'+url+'" alt="Saved image"><p class="mut">Saved in this browser\'s local gallery.</p>');});};
+    } catch(e){box.innerHTML='<p class="mut">The local gallery could not be read on this device.</p>';}
   }
   async function imageGo(root) {
-    const prompt = $('#s-p', root).value.trim(); if (!prompt) return BW.toast('Describe the image first');
-    S.prompt = prompt; const out = $('#s-out', root);
-    out.innerHTML = `<div class="card"><span class="spin"></span> Painting… (free engines can take up to a minute)</div>`;
+    const raw = $('#s-p', root).value.trim(); if (!raw) return BW.toast('Describe the image first');
+    S.prompt = raw; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
+    const stylePrompts={cinematic:'Cinematic realism, controlled dramatic lighting, detailed composition.',photoreal:'Photorealistic, physically plausible materials, natural lighting, high detail.',technical:'Accurate technical illustration, clear component separation, legible educational composition.',blueprint:'Engineering blueprint style, precise drafting lines, orthographic clarity, technical annotations.',product:'Professional industrial product render, realistic materials, studio lighting, clean background.',afrofuturist:'African futurist visual language, refined African design references, advanced technology, cinematic realism.',concept:'High-quality concept art, coherent visual design, rich environmental detail.'};
+    const prompt=(stylePrompts[S.imageStyle]||'')+' '+raw;
+    const out = $('#s-out', root);
+    out.innerHTML = `<div class="card"><span class="spin"></span> Preparing image request…</div>`;
     try {
       const r = await BW.gen.image({ prompt, aspect: S.aspect, image: S.ref ? S.ref.data : null });
       out.innerHTML = `<div class="card">${resultHTML('image', null, r.provider)}</div>`;
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
+      refreshImageGallery(root);
     } catch (e) { out.innerHTML = `<div class="banner bad">${esc(BW.explain(e))}</div>`; }
   }
 
