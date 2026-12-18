@@ -111,8 +111,9 @@ DEFAULT_APIS = [
        "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
     _a("agnes-image", "Agnes Image", "image", "openai_image", "https://apihub.agnes-ai.com/v1",
        "agnes-image-2.1-flash", "AGNES_KEY"),
-    _a("pollinations-image", "Pollinations (no key)", "image", "pollinations_image",
-       "https://image.pollinations.ai", "flux", "", keyless=True, note="last resort, needs no key"),
+    _a("pollinations-image", "Pollinations Image", "image", "pollinations_image",
+       "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
+       note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
     _a("agnes-video", "Agnes Video", "video", "agnes_video", "https://apihub.agnes-ai.com/v1",
        "agnes-video-2.5-flash", "AGNES_KEY", extra={"poll_url": "https://apihub.agnes-ai.com/agnesapi"},
