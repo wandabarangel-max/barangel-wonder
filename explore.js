@@ -32,6 +32,7 @@
     if (eKeys.length) h += `<p class="mut" style="font-size:.8rem;margin-top:10px">Some sources are slow or unavailable right now: ${eKeys.map(esc).join(', ')}.</p>`;
     if (!h) h = '<p class="mut">No results. Try another word.</p>';
     if (!data.youtube_key) h += `<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube results use a public fallback until the owner adds YOUTUBE_KEY.</p>`;
+    if (!data.brave_key) h += `<p class="mut" style="font-size:.78rem;margin-top:8px">Live Web Search needs the optional BRAVE_SEARCH_KEY. Wikipedia, Scholar, Archive and public Web sources remain available.</p>`;
     return h;
   }
 
