@@ -106,12 +106,12 @@ def _barangel_memory_context(owner):
         resources = learning_memory.list_resources(owner, limit=8)
         parts = []
         if notes:
-            parts.append("SAVED LEARNING NOTES:\\n" + "\\n".join(
+            parts.append("SAVED LEARNING NOTES:\n" + "\n".join(
                 f"- [{n['bot']}] {n['topic']}: {n['note'][:700]}" for n in notes))
         if resources:
-            parts.append("SAVED STUDY RESOURCES (links only; inspect source before relying on it):\\n" + "\\n".join(
+            parts.append("SAVED STUDY RESOURCES (links only; inspect source before relying on it):\n" + "\n".join(
                 f"- {x.get('title','Resource')} | {x.get('source','web')} | {x.get('url','')}" for x in resources[:8]))
-        return "\\n\\n".join(parts)[:6000]
+        return "\n\n".join(parts)[:6000]
     except Exception:
         app.logger.exception("Could not retrieve barAngel learning context")
         return ""
@@ -124,12 +124,12 @@ def _barangel_remember_if_requested(owner, messages, reply):
         return False
     last = messages[-1] if isinstance(messages[-1], dict) else {}
     prompt = str(last.get("content") or "")
-    trigger = re.search(r"\\b(remember this|remember that|save this to (my )?(barangel )?memory|remember for later|keep this in memory)\\b", prompt, re.I)
+    trigger = re.search(r"\b(remember this|remember that|save this to (my )?(barangel )?memory|remember for later|keep this in memory)\b", prompt, re.I)
     if not trigger:
         return False
-    topic = re.sub(r"\\s+", " ", prompt).strip()[:150] or "Saved conversation"
+    topic = re.sub(r"\s+", " ", prompt).strip()[:150] or "Saved conversation"
     note = ("User asked to remember this conversation. User message: " + prompt[:1200]
-            + "\\nWonder AI response: " + str(reply)[:2200])
+            + "\nWonder AI response: " + str(reply)[:2200])
     learning_memory.remember(owner, "wonder-ai", topic, note, confidence=0.75)
     return True
 
