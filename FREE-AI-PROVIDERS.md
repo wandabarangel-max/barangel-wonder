@@ -1,55 +1,91 @@
 # Free and low-cost AI connections
 
-Wonder AI uses a server-side provider registry in `apis.py`. Chat requests try enabled, configured providers in order and fall back when one fails. Add credentials only in the backend host's secret/environment settings or through the authenticated Admin API Manager. Never place keys in frontend JavaScript, GitHub Pages, screenshots, or commits.
+Wonder AI is a multi-provider client. It calls providers from the backend, never directly from public browser JavaScript. The router tries enabled, configured providers in order and falls back when one fails. Add keys only to backend environment settings or authenticated Admin -> API Manager. Never commit keys.
 
-## Providers already represented in the registry
+## Chat and reasoning providers
 
-| Provider | Purpose in Wonder AI | Account / key notes |
+| Provider | Wonder AI integration | Free-access reality |
 |---|---|---|
-| Groq | Chat and speech-to-text | Has a developer free tier with model-specific limits; check your account's live limits. |
-| Google Gemini API | Chat and vision | Free usage availability and quotas depend on model and region. |
-| OpenRouter | Chat | Use `openrouter/free` to route to currently available free models. Free-model limits and availability change. |
-| Cloudflare Workers AI | Chat, image and speech-to-text | Free allocation is limited; current pricing documentation lists 10,000 Neurons/day on Workers Free. |
-| Z.AI | Chat, vision, image and video | Check the current developer plan, model availability and quotas before relying on it. |
-| Qwen / Alibaba Cloud Model Studio | Chat and vision | Free trial quotas and model access vary by region and account. |
-| NVIDIA NIM | Chat | Developer access is for prototyping; endpoint/model availability and limits vary. |
-| Cerebras | Chat | Current developer offer advertises starter credits; do not treat this as permanently free. |
-| fal.ai | Image and video | Trial credits may be available; usage can become paid. |
-| Replicate | Image and video | Check account pricing and credits; not a guaranteed free service. |
-| Pollinations | Keyless text and image fallback | Community service; availability, model selection and rate limits can change. |
+| Groq | Chat + Whisper transcription | Free developer limits vary by model and account. |
+| Google Gemini API | Chat + vision | Selected models have a free tier; inspect AI Studio quotas and data-use terms. |
+| OpenRouter | Dynamic free-model router | Use openrouter/free; free models can disappear, change or be rate-limited. |
+| Cloudflare Workers AI | Chat + image + speech | 10,000 Neurons/day on Workers Free; model eligibility differs. |
+| Z.AI | Chat + vision + image + video | Model availability and zero-cost quota depend on the current account plan. |
+| Alibaba Qwen | Chat + vision | Trial quota and model access vary by region/account. |
+| NVIDIA NIM | Chat | Developer/prototyping access varies by model and account. |
+| Cerebras | Chat | Treat trial credits and free quota as temporary unless your account confirms otherwise. |
+| Mistral | Chat | Free mode and rate limits depend on account/model. |
+| SambaNova Cloud | Chat | Free-tier limits and model catalogue can change. |
+| Cohere | Chat via OpenAI-compatible endpoint | Trial key is free but limited; production use may be paid. |
+| Pollinations | Text, image, audio and video model gateway | Current API key required; check balance, Quest credits, model prices and quotas. |
+| Ollama | Local chat | Runs on your own computer; no hosted API key, but uses local RAM/CPU/GPU. |
 
-## Official links
+## Image and video generation
 
-- Groq Console and API docs: https://console.groq.com/docs
-- Gemini API: https://ai.google.dev/gemini-api/docs
-- OpenRouter free models: https://openrouter.ai/collections/free-models
-- OpenRouter API docs: https://openrouter.ai/docs
+The Studio already contains Image, Video and Movie Hub workflows. Movie Hub can draft a film concept, break it into scenes, generate storyboard images, create clips and play a scene reel.
+
+Video providers supported by the backend:
+- Z.AI video generation
+- Agnes video generation
+- fal.ai queued video generation
+- Replicate video predictions
+- Pollinations synchronous MP4 generation (new)
+
+Pollinations video requires an API key and available balance/credits; it is not guaranteed free. fal.ai and Replicate may offer introductory credits, but later usage can be billed. Check the provider dashboard before generating multiple scenes.
+
+## Keys to configure
+
+Set these in backend host secrets/environment settings, or use Admin -> API Manager after logging in:
+- Chat: GROQ_KEY, GEMINI_KEY, OPENROUTER_KEY, MISTRAL_KEY, SAMBANOVA_KEY, COHERE_KEY, CEREBRAS_KEY, ZAI_KEY, QWEN_KEY, CF_KEY + CF_ACCOUNT_ID
+- Image/video: POLLINATIONS_KEY, FAL_KEY, REPLICATE_KEY, AGNES_KEY, ZAI_KEY, CF_KEY + CF_ACCOUNT_ID
+
+Provider registry defaults appear automatically on a fresh install. If an existing Admin API registry is already saved, new defaults may not overwrite it; add providers in Admin -> API Manager.
+
+## Backend: do not depend on Render
+
+The Flask backend is portable. The same repository can run on Render, Docker-compatible hosts, or your own Ubuntu computer. Keep provider keys on whichever backend is running.
+
+### Option A — Ubuntu / local Docker
+
+1. Install Docker Engine and Docker Compose on Ubuntu.
+2. Clone this repository.
+3. Copy .env.example to .env and fill only the keys you actually use.
+4. Run: docker compose up -d --build
+5. Open http://localhost:8000/api/health. In Wonder AI, open More -> Connect and set http://localhost:8000 (same device/browser only; for remote devices use a secure HTTPS address).
+
+Docker Compose mounts a persistent runtime folder for API keys, provider settings and uploaded files. Protect that folder and the .env file.
+
+### Option B — Hugging Face Spaces (Docker)
+
+Create a Docker Space, connect this Git repository, and set Space secrets in its Settings. Use the included Dockerfile. Set PORT to the Space-provided port and ALLOWED_ORIGINS to the GitHub Pages origin. Free CPU Spaces can sleep and have limited resources; they are suitable for a lightweight API gateway, not heavy local video rendering.
+
+### Option C — Render
+
+Keep using the existing render.yaml Blueprint. Add secrets in Render Environment settings and trigger a deploy after syncing the Blueprint. Render is one deployment target, not the only supported target.
+
+## Important deployment facts
+
+- A static GitHub Pages frontend cannot securely hold provider API keys. Requests must go through a backend.
+- Free backend hosts may sleep, restart, impose bandwidth limits or lose ephemeral disk. The local Docker volume is persistent; remote free-host persistence depends on the host.
+- Background video tasks currently live in process memory. Run one backend worker (the included Gunicorn command uses one worker) or move job state to a durable queue/database before horizontal scaling.
+- Never publish an admin password, API key, or .env file in GitHub.
+- Free-tier quotas, model names and pricing change. Provider dashboards are the source of truth.
+
+## Official documentation
+
+- Groq: https://console.groq.com/docs
+- Gemini: https://ai.google.dev/gemini-api/docs
+- OpenRouter: https://openrouter.ai/docs
 - Cloudflare Workers AI pricing: https://developers.cloudflare.com/workers-ai/platform/pricing/
-- Cloudflare model catalog: https://developers.cloudflare.com/workers-ai/models/
-- Z.AI developer platform: https://docs.z.ai/
-- Alibaba Cloud Model Studio: https://www.alibabacloud.com/help/en/model-studio/
+- Z.AI: https://docs.z.ai/
+- Alibaba Model Studio: https://www.alibabacloud.com/help/en/model-studio/
 - NVIDIA API catalog: https://build.nvidia.com/explore/discover
-- Cerebras Inference: https://inference.cerebras.ai/
-- fal.ai docs: https://fal.ai/docs
-- Replicate docs: https://replicate.com/docs
-- Pollinations API: https://pollinations.ai/
+- Mistral: https://docs.mistral.ai/
+- SambaNova: https://docs.sambanova.ai/
+- Cohere compatibility API: https://docs.cohere.com/docs/compatibility-api
+- Pollinations: https://gen.pollinations.ai/docs
+- fal.ai: https://fal.ai/docs
+- Replicate: https://replicate.com/docs
+- Ollama: https://ollama.com/
 
-## Recommended setup order
-
-1. Configure one primary chat provider and one independent backup.
-2. Configure a separate vision-capable provider for image questions.
-3. Configure speech-to-text only if voice notes are needed.
-4. Add image and video providers separately; these services often have different quotas from chat.
-5. Use Admin → API Manager → Test to verify each configured provider.
-6. Monitor provider usage and disable any provider that unexpectedly requires payment.
-
-## Important limits
-
-- "Free" means subject to provider quotas, model availability, account eligibility and changing terms; it does not mean unlimited.
-- Some providers require a payment method even when a limited free quota exists.
-- Never promise continuous availability from free APIs. Keep graceful errors and provider fallback.
-- Do not paste a provider key into a public issue, chat screenshot, browser code, or repository file.
-- The frontend must call Wonder AI's backend. The backend alone should hold provider credentials.
-- Before public launch, add per-user quotas, abuse protection, request logging with secrets redacted, and a clear privacy notice.
-
-Last reviewed: 18 December 2026. Verify provider terms and quotas before deployment; provider plans change frequently.
+Last reviewed: 18 December 2026.
