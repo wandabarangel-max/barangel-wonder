@@ -35,7 +35,7 @@
     root.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Virtual University</h2>
       <div class="banner">Lessons run in Wonder AI's study mode: one concept, one example, one task, then three quiz questions. Accepted knowledge first; frontier ideas are labelled.</div>
       <div class="kv card" style="margin-bottom:12px"><span>Modules completed</span><b>${doneN} / ${ALL.length}</b><span>Flashcards due today</span><b id="u-due">…</b></div>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button></div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
@@ -62,6 +62,7 @@
     };
     $('#u-cards').onclick = flashcards;
     $('#u-fac').onclick = faculty;
+    $('#u-resources').onclick = resources;
   }
   function $$tabs(root, t) { root.querySelectorAll('#u-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
@@ -92,6 +93,25 @@
       await BW.db.put('flash', upd); i++; draw();
     });
     draw();
+  }
+
+  function resources() {
+    const items = [
+      ['MIT OpenCourseWare','Engineering and science courses','https://ocw.mit.edu/'],
+      ['OpenStax','Free open textbooks','https://openstax.org/'],
+      ['OpenLearn','Free courses and learning materials','https://www.open.edu/openlearn/'],
+      ['NPTEL','Engineering lectures and courses','https://nptel.ac.in/'],
+      ['LibreTexts Engineering','Open engineering textbooks','https://eng.libretexts.org/'],
+      ['Engineering LibreTexts','Engineering reference library','https://eng.libretexts.org/'],
+      ['NASA Open Data','Science and engineering datasets','https://data.nasa.gov/'],
+      ['OpenAlex','Research paper discovery','https://openalex.org/'],
+      ['Internet Archive','Books and public media collections','https://archive.org/'],
+      ['Wikimedia Commons','Openly licensed educational images','https://commons.wikimedia.org/'],
+      ['YouTube Learning','Video lessons from educators','https://www.youtube.com/'],
+      ['Hugging Face Datasets','Open datasets for AI and research','https://huggingface.co/datasets']
+    ];
+    const sheet=BW.sheet(`<h3>barAngel University · Open Knowledge Network</h3><p class="mut">A curated starting directory for courses, textbooks, datasets, research and educational media. Availability and reuse rights vary; check each source's terms.</p><div class="list">${items.map(x=>`<a class="item" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b><small class="mut">${esc(x[1])}</small></a>`).join('')}</div><div class="btns"><button class="btn gold" id="u-resource-plan">Build a study plan from these libraries</button><button class="btn" id="u-resource-search">Research a topic</button></div>`);
+    sheet.addEventListener('click',e=>{if(e.target.closest('#u-resource-plan')){sheet.close();BW.ask('Build a barAngel University study plan using free, openly available courses, textbooks, datasets and educational videos. Prioritise mechanical engineering, AI, robotics, energy, manufacturing and African innovation. Include direct source links, prerequisites, practical projects and licensing cautions.',{mode:'study'});}if(e.target.closest('#u-resource-search')){sheet.close();BW.go('workspace');}});
   }
 
   function faculty() {
