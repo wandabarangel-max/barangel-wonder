@@ -123,9 +123,32 @@
     return el;
   }
   function typing(label) {
-    const box = $('#msgs'), d = document.createElement('div'); d.className = 'msg ai';
-    d.innerHTML = `<div class="typing"><span></span><span></span><span></span></div><small class="mut" data-l>${esc(label || '')}</small>`;
-    box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
+    const box = $('#msgs'), d = document.createElement('div');
+    d.className = 'msg ai typing-message';
+    const stages = label ? [label] : [
+      'Wonder AI is thinking…',
+      'Organising the best approach…',
+      'Checking the conversation context…',
+      'Preparing a clear response…'
+    ];
+    let stage = 0, seconds = 0;
+    d.setAttribute('role', 'status');
+    d.setAttribute('aria-live', 'polite');
+    d.innerHTML = `<div class="typing" aria-label="Wonder AI is responding"><span></span><span></span><span></span></div><div class="typing-meta"><small data-l>${esc(stages[0])}</small><small data-elapsed>0s</small></div>`;
+    const labelNode = d.querySelector('[data-l]');
+    const elapsedNode = d.querySelector('[data-elapsed]');
+    const timer = setInterval(() => {
+      seconds += 1;
+      if (elapsedNode) elapsedNode.textContent = seconds + 's';
+      if (!label && seconds % 3 === 0) {
+        stage = (stage + 1) % stages.length;
+        if (labelNode) labelNode.textContent = stages[stage];
+      }
+    }, 1000);
+    const remove = d.remove.bind(d);
+    d.remove = () => { clearInterval(timer); remove(); };
+    box.appendChild(d); box.scrollTop = box.scrollHeight;
+    return d;
   }
   const busy = b => { S.busy = b; header(); $('#b-go').disabled = false; };
 
