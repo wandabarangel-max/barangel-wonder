@@ -82,7 +82,7 @@
         <label class="f" for="cn-url">Backend addresses (one per line, tried in order)</label>
         <textarea id="cn-url" rows="3" placeholder="https://your-backend.example\nhttps://backup-backend.example">${esc(BW.backends().join('\n'))}</textarea>
         <div class="btns"><button class="btn gold sm" id="cn-save">Save backends</button></div>
-        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>
+        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>\n        <p class="mut" style="font-size:.82rem"><a target="_blank" rel="noopener" href="https://github.com/wandabarangel-max/barangel-wonder/blob/main/cloudflare/README.md">Open Wonder AI Cloud setup guide ↗</a></p>
         <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
         <div id="cn-st" style="margin-top:10px"></div>
       </div>
