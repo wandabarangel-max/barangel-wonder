@@ -130,17 +130,17 @@ def api_chat_stream():
                 agent=d.get("agent"), images=imgs, web=bool(d.get("web")),
                 max_tokens=min(int(d.get("max_tokens") or 1500), 2500)
             ):
-                yield "data: " + json.dumps(event, ensure_ascii=False) + "\\n\\n"
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
         except apis.AllFailed as e:
             yield "data: " + json.dumps({"type": "error",
-                "error": "No AI provider answered. " + str(e)[:500]}, ensure_ascii=False) + "\\n\\n"
+                "error": "No AI provider answered. " + str(e)[:500]}, ensure_ascii=False) + "\n\n"
         except apis.ProviderError as e:
             yield "data: " + json.dumps({"type": "error", "error": str(e)},
-                                         ensure_ascii=False) + "\\n\\n"
+                                         ensure_ascii=False) + "\n\n"
         except Exception:
             app.logger.exception("Chat stream failed")
             yield "data: " + json.dumps({"type": "error",
-                "error": "The response stream failed unexpectedly."}) + "\\n\\n"
+                "error": "The response stream failed unexpectedly."}) + "\n\n"
 
     return Response(events(), mimetype="text/event-stream",
                     headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
