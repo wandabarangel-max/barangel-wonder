@@ -21,7 +21,7 @@ function sameSecret(a, b) {
   return diff === 0;
 }
 function authorized(request, env) {
-  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
+  const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   return !!env.WONDER_CLOUD_TOKEN && sameSecret(token, env.WONDER_CLOUD_TOKEN);
 }
 function safeKey(raw) {
@@ -64,7 +64,7 @@ async function chat(request, env) {
             const part = await reader.read();
             buffer += new TextDecoder().decode(part.value || new Uint8Array(), { stream: !part.done });
             let cut;
-            while ((cut = buffer.indexOf("\\n")) >= 0) {
+            while ((cut = buffer.indexOf("\n")) >= 0) {
               const line = buffer.slice(0, cut).trim(); buffer = buffer.slice(cut + 1);
               if (!line.startsWith("data:")) continue;
               const data = line.slice(5).trim();
@@ -73,7 +73,7 @@ async function chat(request, env) {
                 const packet = JSON.parse(data);
                 const token = typeof packet.response === "string" ? packet.response :
                   (packet.choices?.[0]?.delta?.content || "");
-                if (token) controller.enqueue(encoder.encode("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: token } }] }) + "\\n\\n"));
+                if (token) controller.enqueue(encoder.encode("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: token } }] }) + "\n\n"));
               } catch { /* ignore keepalive frames */ }
             }
             if (part.done) break;
@@ -82,13 +82,13 @@ async function chat(request, env) {
             try {
               const packet = JSON.parse(buffer.trim().slice(5).trim());
               const token = typeof packet.response === "string" ? packet.response : "";
-              if (token) controller.enqueue(encoder.encode("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: token } }] }) + "\\n\\n"));
+              if (token) controller.enqueue(encoder.encode("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: token } }] }) + "\n\n"));
             } catch {}
           }
-          controller.enqueue(encoder.encode("data: [DONE]\\n\\n"));
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
           controller.close();
         } catch {
-          controller.enqueue(encoder.encode("data: " + JSON.stringify({ error: { message: "Cloud model stream interrupted" } }) + "\\n\\n"));
+          controller.enqueue(encoder.encode("data: " + JSON.stringify({ error: { message: "Cloud model stream interrupted" } }) + "\n\n"));
           controller.close();
         } finally { reader.releaseLock(); }
       }
@@ -108,7 +108,7 @@ async function storage(request, env, key) {
   if (!env.WONDER_FILES || !env.DB) return json({ error: "R2 or D1 binding is missing" }, 503);
   if (request.method === "PUT") {
     const type = (request.headers.get("Content-Type") || "application/octet-stream").split(";")[0];
-    if (!/^(image\\/|video\\/|audio\\/|application\\/pdf$|text\\/)/.test(type)) return json({ error: "File type is not allowed" }, 415);
+    if (!/^(image\/|video\/|audio\/|application\/pdf$|text\/)/.test(type)) return json({ error: "File type is not allowed" }, 415);
     const data = await request.arrayBuffer();
     if (!data.byteLength || data.byteLength > MAX_FILE_BYTES) return json({ error: "File must be between 1 byte and 25 MB" }, 413);
     const object = await env.WONDER_FILES.put(key, data, { httpMetadata: { contentType: type } });
