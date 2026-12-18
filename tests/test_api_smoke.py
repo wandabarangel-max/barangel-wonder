@@ -24,6 +24,30 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertTrue(data["ok"])
         self.assertIsInstance(data["time"], int)
 
+    def test_browse_rejects_non_https_url(self):
+        response = self.client.post("/api/browse", json={"url": "http://example.com"})
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(response.get_json()["ok"])
+
+    def test_page_reader_strips_scripts_and_navigation(self):
+        page = wonder_app.search.extract_page(
+            b"<html><head><title>Example page</title><script>secret()</script></head>"
+            b"<body><nav>Menu</nav><main><p>Useful engineering text.</p></main></body></html>",
+            "text/html",
+        )
+        self.assertEqual(page["title"], "Example page")
+        self.assertIn("Useful engineering text.", page["text"])
+        self.assertNotIn("secret()", page["text"])
+        self.assertNotIn("Menu", page["text"])
+
+    def test_cloudflare_worker_provider_is_in_default_catalog(self):
+        ids = {provider["id"] for provider in wonder_app.apis.DEFAULT_APIS}
+        self.assertIn("wonder-cloud-chat", ids)
+
+    def test_cloud_storage_admin_status_requires_auth(self):
+        response = self.client.get("/api/admin/cloud/status")
+        self.assertEqual(response.status_code, 401)
+
     def test_unknown_dataset_is_rejected(self):
         response = self.client.get("/api/data/not-a-real-dataset")
         self.assertEqual(response.status_code, 404)
