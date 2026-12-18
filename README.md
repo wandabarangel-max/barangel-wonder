@@ -20,8 +20,8 @@ admin.html  admin.js  manifest.json  service-worker.js
 data/       site.json, technology.json, universe.json, kingdom.json, feed.json, images.json
 images/     barAngel images (uploads from Admin land here too)
 icons/      app icons
-backend/    Flask API: app.py, apis.py, chat.py, image.py, video.py, search.py, prompts.py, auth.py, store.py
-            .env (your keys - NEVER upload to GitHub), .env.example, Dockerfile, Procfile, requirements.txt
+app.py, apis.py, chat.py, image.py, video.py, search.py, prompts.py, auth.py, store.py
+            Flask API modules live at the repository root; .env.example documents server secrets.
 render.yaml (Render blueprint)
 ```
 
@@ -58,6 +58,10 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 - **API Manager**: each type (chat, image, video, stt) tries its providers top to bottom, skipping any that are off or have no key. Use **Test** to check a provider and its model name. Model names change over time, so edit them here if one fails. Add more free APIs with **+ Add API**.
 - **Settings**: change the password.
 
+## AI provider integrations
+
+See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for provider links, setup order and free-tier limitations. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
+
 ## Honest limits
 
 - Dark web, WhatsApp, Telegram, Gmail, TikTok, brokers, and online GPU are shown as **Planned**. Each needs an official API approval or a paid account.
@@ -69,7 +73,8 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 ## Local test
 
 ```bash
-cd backend && pip install -r requirements.txt && python app.py      # API on :8000
-cd .. && python3 -m http.server 8080                                 # open http://localhost:8080
+pip install -r requirements.txt && python app.py                     # API on :8000
+# In a second terminal, from the repository root:
+python3 -m http.server 8080                                           # open http://localhost:8080
 ```
 Then set the backend to `http://localhost:8000` in More → Connect.
