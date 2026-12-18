@@ -4,9 +4,9 @@ This optional independent cloud service gives Wonder AI a hosted open LLM, persi
 
 ## Free-tier target (check your dashboard before launch)
 
-- Workers AI: 10,000 Neurons/day on Workers Free. When the daily allocation is exhausted, inference stops until the quota resets or the account is upgraded.
+- Workers: 100,000 requests/day on Workers Free.\n- Workers AI: 10,000 Neurons/day on Workers Free. When the daily allocation is exhausted, inference stops until the quota resets or the account is upgraded.
 - R2 Standard: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations/month, with no egress fee.
-- D1 Free: up to 5 GB total account storage, 5 million rows read/day and 100,000 rows written/day; each free D1 database is limited to 500 MB. Workers have separate request limits.
+- D1 Free: up to 5 GB total storage, 5 million rows read/day and 100,000 rows written/day.
 - Some model IDs or features can require paid billing. Avoid enabling models not included in your free allocation.
 
 These are limited free allocations, not unlimited cloud compute. Heavy image/video generation should remain on specialized providers. The cloud LLM is intended for text chat, research assistance and small tasks.
@@ -35,7 +35,7 @@ These are limited free allocations, not unlimited cloud compute. Heavy image/vid
 9. Check the URL printed by Wrangler:
    `curl https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health`
 
-Account creation, resource creation and secret entry require the account owner. R2 setup may require account billing verification. Set spending alerts and keep within free quotas.
+Account creation, resource creation and secret entry require the account owner. Follow Cloudflare's current account eligibility and local age requirements; if you are not eligible to own the account, a parent or guardian must manage it. Do not enter false details or bypass verification. Set usage alerts and keep within free quotas.
 
 ## Connect the Cloud LLM to the Flask backend
 
