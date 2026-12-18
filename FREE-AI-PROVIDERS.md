@@ -55,9 +55,9 @@ The Flask backend is portable. The same repository can run on Render, Docker-com
 
 Docker Compose mounts a persistent runtime folder for API keys, provider settings and uploaded files. Protect that folder and the .env file.
 
-### Option B — Hugging Face Spaces (Docker)
+### Option B — Cloudflare Worker companion
 
-Create a Docker Space, connect this Git repository, and set Space secrets in its Settings. Use the included Dockerfile. Set PORT to the Space-provided port and ALLOWED_ORIGINS to the GitHub Pages origin. Free CPU Spaces can sleep and have limited resources; they are suitable for a lightweight API gateway, not heavy local video rendering.
+The included `cloudflare/` service hosts Workers AI inference and R2/D1 storage. It is a second cloud component, not a replacement for every Flask endpoint. See `cloudflare/README.md` for setup. The Workers AI Free allocation is limited to 10,000 Neurons/day; check the current official pricing page before relying on a model.
 
 ### Option C — Render
 
@@ -89,3 +89,6 @@ Keep using the existing render.yaml Blueprint. Add secrets in Render Environment
 - Ollama: https://ollama.com/
 
 Last reviewed: 18 December 2026.
+
+
+For official provider key pages and the Admin bulk-import JSON example, see [`PROVIDER-KEY-SETUP.md`](PROVIDER-KEY-SETUP.md). Current Hugging Face documentation says Docker/Gradio Spaces compute requires a paid plan; do not assume a free CPU Docker Space is available. See https://huggingface.co/docs/hub/spaces-overview.
