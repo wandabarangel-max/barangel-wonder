@@ -66,7 +66,7 @@ def save_resource(owner, item, channel="Saved research"):
     kind = "video" if source == "youtube" else "image" if source == "images" else "article"
     rid = _resource_id(item)
     payload = dict(item)
-    payload.update(id=rid, channel=str(channel or item.get("channel") or "Saved research")[:100],
+    payload.update(libraryId=rid, channel=str(channel or item.get("channel") or "Saved research")[:100],
                    kind=kind, savedAt=int(time.time() * 1000))
     con = _db()
     try:
