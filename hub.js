@@ -116,7 +116,7 @@
     else { addRow('https://barangel-wonder.onrender.com', 'Render · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
     $('#cn-add').onclick = () => addRow('', 'Additional backend');
     $('#cn-save').onclick = () => {
-      const values = [...list.querySelectorAll('.cn-backend-url')].map(el => el.value.trim().replace(/\\/+$/, '')).filter(Boolean);
+      const values = [...list.querySelectorAll('.cn-backend-url')].map(el => el.value.trim().replace(/\/+$/, '')).filter(Boolean);
       const valid = values.every(v => { try { const u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') && !u.username && !u.password; } catch (_) { return false; } });
       if (!valid) return BW.toast('Check each address: enter a valid http:// or https:// URL');
       if (!values.length) return BW.toast('Add at least one backend address');
