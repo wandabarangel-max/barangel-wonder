@@ -61,7 +61,7 @@
         const level = tier.dataset.tierBot;
         const guidance = level === 'Engineer' ? 'Emphasise first principles, derivations, equations, modelling, assumptions, dimensional checks, design and validation.' : level === 'Technologist' ? 'Emphasise applied engineering, system integration, CAD/CAM, manufacturing, instrumentation, diagnostics, testing and optimisation.' : 'Emphasise component identification, tools, operating principles, inspection, maintenance, repair, fault diagnosis and safe supervised practice.';
         const topic = 'Act as the barAngel Virtual University ' + level + ' Engineering Study Tutor. Teach my chosen subject at ' + level + ' level. ' + guidance + ' Ask which subject I want to study, then teach from the big picture with labelled diagrams, worked examples and questions.';
-        if (BW.researchWorkspace) return BW.researchWorkspace.openBot(topic, 'study-tutor', 'barAngel Virtual University · ' + level);
+        if (BW.researchWorkspace) return BW.researchWorkspace.openBot(topic, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
         return BW.chat.open({name: level + ' Engineering Tutor',mode:'study',prompt:topic,send:true});
       }
       const l = e.target.closest('[data-lesson]');
@@ -84,7 +84,7 @@
     const level = m.track || 'Engineer';
     const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
-    if (BW.researchWorkspace) BW.researchWorkspace.openBot(prompt, 'study-tutor', 'barAngel Virtual University · ' + level);
+    if (BW.researchWorkspace) BW.researchWorkspace.openBot(prompt, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
     else BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true });
     P.done = P.done || {}; P.done[m.id] = P.done[m.id] || Date.now(); save();
   }
