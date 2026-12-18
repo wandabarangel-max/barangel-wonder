@@ -71,7 +71,8 @@
       const read=e.target.closest('[data-read]');if(read)readPage(read.dataset.read,panel);
     };
     if(name==='browser')$('#iw-read',panel).onsubmit=e=>{e.preventDefault();readPage($('#iw-url',panel).value.trim(),panel);};
-    if(name==='library'){renderSavedLibrary(root);panel.onclick=e=>{const open=e.target.closest('[data-open-report]');if(open){const item=savedReports().find(x=>x.id===Number(open.dataset.openReport));if(item)BW.ask('Review and expand this saved research report. Keep its source citations and distinguish evidence from inference.\\n\\n'+item.report,{mode:'research'});return;}const del=e.target.closest('[data-delete-report]');if(del){localStorage.setItem(LIB_KEY,JSON.stringify(savedReports().filter(x=>x.id!==Number(del.dataset.deleteReport))));renderSavedLibrary(root);return;}if(e.target.closest('[data-library-export]')){const blob=new Blob([JSON.stringify(savedReports(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barangel-research-library.json';a.click();URL.revokeObjectURL(a.href);}};}\n    if(name==='watch')$('#iw-video',panel).onsubmit=e=>{e.preventDefault();search($('#iw-vq',panel).value.trim(),root,'video','#iw-video-results');};
+    if(name==='library'){renderSavedLibrary(root);panel.onclick=e=>{const open=e.target.closest('[data-open-report]');if(open){const item=savedReports().find(x=>x.id===Number(open.dataset.openReport));if(item)BW.ask('Review and expand this saved research report. Keep its source citations and distinguish evidence from inference.\\n\\n'+item.report,{mode:'research'});return;}const del=e.target.closest('[data-delete-report]');if(del){localStorage.setItem(LIB_KEY,JSON.stringify(savedReports().filter(x=>x.id!==Number(del.dataset.deleteReport))));renderSavedLibrary(root);return;}if(e.target.closest('[data-library-export]')){const blob=new Blob([JSON.stringify(savedReports(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barangel-research-library.json';a.click();URL.revokeObjectURL(a.href);}};}
+    if(name==='watch')$('#iw-video',panel).onsubmit=e=>{e.preventDefault();search($('#iw-vq',panel).value.trim(),root,'video','#iw-video-results');};
   }
 
   const LIB_KEY='barangel_wonder_research_library_v1';
@@ -107,6 +108,7 @@
         const video=r.source==='youtube'&&r.id;
         return `<article class="iw-result"><div class="iw-result-main"><span class="badge">${src}</span><h3>${title}</h3><p>${snippet}</p><div class="iw-result-actions">${video?`<button class="btn gold sm" data-play="${esc(r.id)}" data-title="${title}">Play here</button>`:''}<a class="btn sm" href="${url}" target="_blank" rel="noopener noreferrer">Open source ↗</a>${r.download?`<a class="btn sm" href="${validUrl(r.download)}" target="_blank" rel="noopener noreferrer">Open collection files ↗</a>`:''}<button class="btn sm" data-read="${esc(url)}">Read page</button><button class="btn sm" data-ask="${esc((r.title||'')+'. '+(r.snippet||'')+' '+(r.url||''))}">Ask Wonder</button></div></div>${video&&r.thumb?`<button class="iw-thumb" data-play="${esc(r.id)}" data-title="${title}"><img loading="lazy" src="${validUrl(r.thumb)}" alt=""><span>▶</span></button>`:''}</article>`;
       }).join('');
+      const synth=$('#iw-synthesise',box);if(synth)synth.onclick=()=>synthesise(q,source,box);
     }catch(err){box.innerHTML='<p class="iw-empty">'+esc(BW.explain(err))+'</p>';}
   }
   async function readPage(url,panel){
