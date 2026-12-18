@@ -4,7 +4,7 @@
   const root = () => $('#a-root');
   const SLOTS = ['hero-tech', 'barangel-lab', 'wonder-ai', 'tech-ai', 'tech-automotive', 'tech-mechanical', 'tech-energy', 'tech-robotics', 'tech-electrical', 'tech-agri', 'tech-water', 'tech-materials', 'tech-construction', 'tech-consumer', 'afro-supercar', 'afro-spaceship', 'golden-city', 'vertical-farm', 'energy-city', 'shamayim'];
   const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images'];
-  const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['agnes_video', 'zai_video', 'fal_video', 'replicate_video'], stt: ['groq_stt', 'cf_stt'] };
+  const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['agnes_video', 'zai_video', 'fal_video', 'replicate_video', 'pollinations_video'], stt: ['groq_stt', 'cf_stt'] };
   let cur = null;
 
   const toast = m => BW.toast(m);
