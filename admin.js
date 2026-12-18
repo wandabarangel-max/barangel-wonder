@@ -68,7 +68,9 @@
   }
   function imageSlotName(file, prefix, index) {
     const base = String(file.name || 'image').replace(/\\.[^.]+$/, '').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 42) || 'image';
-    return [prefix, base, String(index + 1).padStart(2, '0')].filter(Boolean).join('-').slice(0, 64);
+    const suffix = '-' + String(index + 1).padStart(2, '0');
+    const stem = [prefix, base].filter(Boolean).join('-').slice(0, 40 - suffix.length);
+    return stem + suffix;
   }
   async function bulkUpload(body) {
     const files = [...($('#ix-bulk-files', body).files || []), ...($('#ix-bulk-folder', body).files || [])].filter(f => f.type && f.type.startsWith('image/'));
