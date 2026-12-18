@@ -15,6 +15,17 @@ class BarAngelKnowledgeTests(unittest.TestCase):
         self.assertIn("Technologist", data["virtual_university"]["three_tiers"])
         self.assertIn("Technician", data["virtual_university"]["three_tiers"])
 
+    def test_technology_subjects_have_explanations_and_specialist_routes(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "technology.json"
+        subjects = json.loads(path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(subjects), 10)
+        for subject in subjects:
+            self.assertTrue(subject.get("title"))
+            self.assertTrue(subject.get("text"))
+            self.assertTrue(subject.get("detail"))
+            self.assertTrue(subject.get("slot"))
+            self.assertIn(subject.get("bot"), {"innovation-scout", "engineer-tutor", "technologist-tutor", "technician-tutor", "resource-scout", "source-analyst"})
+
     def test_wonder_ai_system_prompt_loads_barangel_knowledge(self):
         prompt = prompts.build("general")
         self.assertIn("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE", prompt)
