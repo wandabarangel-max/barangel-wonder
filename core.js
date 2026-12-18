@@ -124,6 +124,7 @@
           if (!data) return;
           try {
             const event = JSON.parse(data);
+            if (event.type === 'error' && !received) throw new Error(event.error || 'Backend provider chain failed.');
             if (event.type === 'delta') received = true;
             onEvent(event);
           } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
