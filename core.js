@@ -265,15 +265,16 @@
         rows.slice(2).map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>\n';
     });
     const hold = h => { keep.push(h); return '\u0002' + (keep.length - 1) + '\u0002'; };
+    const holdBlock = h => { keep.push(h); return '\u0003' + (keep.length - 1) + '\u0003'; };
     // Render only real HTTP(S) image references. Broken files remove their figure completely.
     s = s.replace(/!\[([^\]\n]*)\]\((https?:\/\/[^\s)]+)(?:\s+"([^"]*)")?\)/g, (m, alt, url, title) => {
       const safeUrl = BW.esc(url), caption = BW.esc(alt || title || '');
-      return hold('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + safeUrl + '" alt="' + caption + '" onerror="this.closest(\\'figure\\').remove()">' + (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>');
+      return holdBlock('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + safeUrl + '" alt="' + caption + '" onerror="this.parentNode.remove()">' + (caption ? '<figcaption>' + caption + '</figcaption>' : '') + '</figure>');
     });
     s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => hold('<a href="' + BW.esc(u) + '" target="_blank" rel="noopener">' + t + '</a>'));
     s = s.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (m, p, u) => {
       if (/\.(?:png|jpe?g|webp|gif)(?:[?#].*)?$/i.test(u)) {
-        return p + hold('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + BW.esc(u) + '" alt="Reference image" onerror="this.closest(\\'figure\\').remove()"></figure>');
+        return p + hold('<figure class="md-image"><img loading="lazy" referrerpolicy="no-referrer" src="' + BW.esc(u) + '" alt="Reference image" onerror="this.parentNode.remove()"></figure>');
       }
       const y = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
       return p + hold('<a href="' + BW.esc(u) + '" target="_blank" rel="noopener">' + (u.length > 48 ? u.slice(0, 46) + '…' : u) + '</a>' + (y ? ' <button class="yt-play" data-yt="' + y[1] + '">▶ Watch</button>' : ''));
@@ -283,8 +284,8 @@
     s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
     s = s.replace(/(?:^|\n)((?:[ \t]*[-*•] .+(?:\n|$))+)/g, (m, b) => '\n<ul>' + b.trim().split('\n').map(l => '<li>' + l.replace(/^[ \t]*[-*•] /, '') + '</li>').join('') + '</ul>\n');
     s = s.replace(/(?:^|\n)((?:[ \t]*\d+[.)] .+(?:\n|$))+)/g, (m, b) => '\n<ol>' + b.trim().split('\n').map(l => '<li>' + l.replace(/^[ \t]*\d+[.)] /, '') + '</li>').join('') + '</ol>\n');
-    s = s.split(/\n{2,}/).map(p => { p = p.trim(); return !p ? '' : /^(<(h3|h4|ul|ol|div|hr)|\u0001)/.test(p) ? p : '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
-    return s.replace(/\u0002(\d+)\u0002/g, (m, i) => keep[i]).replace(/\u0001(\d+)\u0001/g, (m, i) => codeBlock(blocks[i]));
+    s = s.split(/\n{2,}/).map(p => { p = p.trim(); return !p ? '' : /^(<(h3|h4|ul|ol|div|hr|blockquote)|\u0001|\u0003)/.test(p) ? p : '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
+    return s.replace(/\u0002(\d+)\u0002/g, (m, i) => keep[i]).replace(/\u0003(\d+)\u0003/g, (m, i) => keep[i]).replace(/\u0001(\d+)\u0001/g, (m, i) => codeBlock(blocks[i]));
   };
 
   /* ---------- router ---------- */
