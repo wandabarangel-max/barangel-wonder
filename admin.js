@@ -192,7 +192,7 @@
         catch(e) { if(i<0)rows.pop();else rows[i]=r;btn.disabled=false;$('#ts-status',editor).textContent=BW.explain(e);toast('Publish failed — check backend connection and admin login.'); }
       };
     };
-    body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ts-new')return form({},-1);if(b.dataset.tsEdit!==undefined)return form(rows[+b.dataset.tsEdit],+b.dataset.tsEdit);if(b.dataset.tsDel!==undefined){const n=+b.dataset.tsDel;if(confirm('Delete this Technology subject from the public page?')){rows.splice(n,1);draw();editor.replaceChildren();}}if(b.dataset.tsUp!==undefined){const n=+b.dataset.tsUp;if(n>0)[rows[n-1],rows[n]]=[rows[n],rows[n-1]];draw();}if(b.dataset.tsDown!==undefined){const n=+b.dataset.tsDown;if(n<rows.length-1)[rows[n+1],rows[n]]=[rows[n],rows[n+1]];draw();}});
+    body.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ts-new')return form({},-1);if(b.dataset.tsEdit!==undefined)return form(rows[+b.dataset.tsEdit],+b.dataset.tsEdit);if(b.dataset.tsDel!==undefined){const n=+b.dataset.tsDel;if(confirm('Delete this Technology subject from the public page?')){rows.splice(n,1);draw();editor.replaceChildren();}}if(b.dataset.tsUp!==undefined){const n=+b.dataset.tsUp;if(n>0)[rows[n-1],rows[n]]=[rows[n],rows[n-1]];draw();}if(b.dataset.tsDown!==undefined){const n=+b.dataset.tsDown;if(n<rows.length-1)[rows[n+1],rows[n]]=[rows[n],rows[n+1]];draw();}};
     draw();
   }
   /* ---------- API manager ---------- */
