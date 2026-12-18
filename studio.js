@@ -197,15 +197,39 @@
     }
   }
 
+  function assetTab(root) {
+    root.innerHTML = `<div class="banner"><b>barAngel Asset Library</b><br>Import project images, videos and audio into this device's private Studio gallery. Desktop browsers can select a whole folder; Android can select multiple files.</div>
+      <label class="f">Select project folder (supported desktop browsers)</label><input id="asset-folder" type="file" webkitdirectory directory multiple accept="image/*,video/*,audio/*">
+      <label class="f">Or select files (Android and desktop)</label><input id="asset-files" type="file" multiple accept="image/*,video/*,audio/*">
+      <div class="btns"><button class="btn gold" id="asset-import" disabled>Import selected media</button><button class="btn" id="asset-clear">Clear selection</button></div>
+      <p id="asset-summary" class="mut">No files selected.</p><div id="asset-preview" class="grid"></div>
+      <div class="iw-note">Files are stored locally in this browser. Folder names and media types are used for initial organisation. Visual recognition tags require an enabled vision model; this importer does not pretend filenames are visual analysis. Cloud backup can be enabled separately.</div>`;
+    const folder = $('#asset-folder',root), files = $('#asset-files',root), preview = $('#asset-preview',root); let selected = [];
+    const refresh = () => { const m = new Map(); [...(folder.files||[]),...(files.files||[])].forEach(f=>m.set((f.webkitRelativePath||f.name)+':'+f.size,f)); selected=[...m.values()]; $('#asset-import',root).disabled=!selected.length;
+      const counts=selected.reduce((a,f)=>{const k=f.type.startsWith('image/')?'Images':f.type.startsWith('video/')?'Videos':f.type.startsWith('audio/')?'Audio':'Other';a[k]=(a[k]||0)+1;return a;},{});
+      $('#asset-summary',root).textContent=selected.length+' selected · '+Object.entries(counts).map(([k,v])=>k+': '+v).join(' · ');
+      preview.innerHTML=selected.slice(0,48).map(f=>`<article class="iw-card"><div class="asset-thumb">${f.type.startsWith('image/')?`<img src="${URL.createObjectURL(f)}" alt="">`:f.type.startsWith('video/')?'VIDEO':'AUDIO'}</div><b>${esc(f.name)}</b><small class="mut">${esc(f.webkitRelativePath||f.type)}</small></article>`).join('')+(selected.length>48?'<p class="mut">Preview limited to 48 files; all selected files will import.</p>':'');
+    };
+    folder.onchange=refresh; files.onchange=refresh; $('#asset-clear',root).onclick=()=>{folder.value='';files.value='';selected=[];refresh();};
+    $('#asset-import',root).onclick=async()=>{const btn=$('#asset-import',root);btn.disabled=true;let count=0,failed=0;for(let i=0;i<selected.length;i++){const f=selected[i];try{const kind=f.type.startsWith('image/')?'image':f.type.startsWith('video/')?'video':f.type.startsWith('audio/')?'audio':null;if(!kind)continue;const mediaId=await BW.saveMedia(f);await BW.db.put('gallery',{id:BW.uid(),kind,mediaId,prompt:'Imported asset · '+(f.webkitRelativePath||f.name),provider:'Local Asset Library',ts:Date.now(),filename:f.name,folder:f.webkitRelativePath||''});count++;}catch(_){failed++;}btn.textContent='Importing '+(i+1)+' / '+selected.length;}btn.textContent='Import selected media';btn.disabled=false;$('#asset-summary',root).textContent='Imported '+count+' files.'+(failed?' '+failed+' could not be imported.':'');BW.toast('Imported '+count+' media files');};
+  }
+  function audioTab(root) {
+    root.innerHTML = `<div class="banner"><b>Sound Workshop</b><br>Local audio preview and basic trimming. This is a browser-based starter editor, not yet a multitrack DAW.</div><label class="f">Choose an audio file</label><input id="audio-file" type="file" accept="audio/*"><audio id="audio-preview" controls style="width:100%;margin:12px 0"></audio><div class="iw-grid"><label class="f">Start (seconds)<input id="audio-start" type="number" min="0" step="0.1" value="0"></label><label class="f">End (seconds)<input id="audio-end" type="number" min="0" step="0.1" value="0"></label></div><div class="btns"><button class="btn gold" id="audio-trim" disabled>Trim and export WAV</button></div><p id="audio-status" class="mut">Select a file to begin.</p>`;
+    let file=null, buffer=null; const input=$('#audio-file',root), player=$('#audio-preview',root);
+    input.onchange=async()=>{file=input.files[0];if(!file)return;player.src=URL.createObjectURL(file);try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported in this browser.');const ctx=new C();buffer=await ctx.decodeAudioData(await file.arrayBuffer());await ctx.close();$('#audio-end',root).value=buffer.duration.toFixed(2);$('#audio-status',root).textContent='Loaded '+buffer.duration.toFixed(2)+' seconds · '+buffer.numberOfChannels+' channel(s)';$('#audio-trim',root).disabled=false;}catch(e){buffer=null;$('#audio-status',root).textContent='Could not decode this audio format: '+e.message;$('#audio-trim',root).disabled=true;}};
+    $('#audio-trim',root).onclick=()=>{if(!buffer)return;const start=Math.max(0,Number($('#audio-start',root).value)||0),end=Math.min(buffer.duration,Number($('#audio-end',root).value)||buffer.duration);if(end<=start)return BW.toast('End time must be after start time');const rate=buffer.sampleRate,from=Math.floor(start*rate),to=Math.floor(end*rate),frames=to-from,channels=buffer.numberOfChannels;const wav=new ArrayBuffer(44+frames*channels*2),v=new DataView(wav);const str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};str(0,'RIFF');v.setUint32(4,36+frames*channels*2,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,frames*channels*2,true);let p=44;for(let i=0;i<frames;i++)for(let ch=0;ch<channels;ch++){const x=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[from+i]));v.setInt16(p,x<0?x*32768:x*32767,true);p+=2;}const blob=new Blob([wav],{type:'audio/wav'});BW.download(blob,'barangel-audio-trim.wav');$('#audio-status',root).textContent='Trimmed WAV exported · '+(end-start).toFixed(2)+' seconds';};
+  }
   /* ---------- Studio view ---------- */
   function render() {
     const root = $('#v-studio');
-    const tabs = [['image', 'Image'], ['video', 'Video'], ['movie', 'Movie Hub']];
+    const tabs = [['image', 'Image'], ['video', 'Video'], ['movie', 'Movie Hub'], ['assets', 'Asset Library'], ['audio', 'Sound']];
     root.innerHTML = `<h2 class="gold" style="margin-top:0">Studio</h2><div class="tabs">${tabs.map(t => `<button data-t="${t[0]}" class="${S.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="st-body"></div>`;
     const body = $('#st-body', root);
     if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); bindRef(body, 's-img', render); }
     if (S.tab === 'video') { videoTab(body); $('#s-go', body).onclick = () => videoGo(body); bindRef(body, 's-vid', render); }
     if (S.tab === 'movie') { movieTab(body); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
+    if (S.tab === 'assets') assetTab(body);
+    if (S.tab === 'audio') audioTab(body);
     $$t(root);
     if (S.tab !== 'movie') body.querySelectorAll('[data-ar]').forEach(b => b.onclick = () => { S.aspect = b.dataset.ar; render(); });
     BW.paintIcons(root);
