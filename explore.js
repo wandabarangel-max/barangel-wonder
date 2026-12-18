@@ -1,9 +1,9 @@
 /* barAngel Wonder AI - Explore: built-in search (Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube) + Scripture Lab */
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
-  const SRC = [['all', 'All'], ['wiki', 'Wikipedia'], ['papers', 'Scholar'], ['archive', 'Archive'], ['ddg', 'Web'], ['video', 'YouTube']];
-  const ICON = { wiki: 'book', papers: 'cap', archive: 'download', ddg: 'globe', video: 'play' };
-  const LABEL = { wikipedia: 'Wikipedia', papers: 'Scholar', archive: 'Archive', duckduckgo: 'Web', youtube: 'YouTube' };
+  const SRC = [['all', 'All'], ['web', 'Live Web'], ['wiki', 'Wikipedia'], ['papers', 'Scholar'], ['archive', 'Archive'], ['ddg', 'Web'], ['video', 'YouTube']];
+  const ICON = { web: 'globe', wiki: 'book', papers: 'cap', archive: 'download', ddg: 'globe', video: 'play' };
+  const LABEL = { brave: 'Live Web Search', wikipedia: 'Wikipedia', papers: 'Scholar', archive: 'Archive', duckduckgo: 'Web', youtube: 'YouTube' };
   const S = { src: 'all', q: '' };
 
   function resultCard(r, key) {
@@ -14,6 +14,7 @@
       <div class="btns" style="margin-top:6px">
         ${isVid ? `<button class="btn sm gold" data-play="${esc(r.id)}" data-t="${esc(r.title)}">▶ Watch</button>` : `<a class="btn sm" target="_blank" rel="noopener" href="${esc(r.url)}">Open</a>`}
         ${r.download ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(r.download)}">Download</a>` : ''}
+        ${!isVid && r.url ? `<button class="btn sm" data-read="${esc(r.url)}">Read page</button>` : ''}
         <button class="btn sm pur" data-ask="${esc((r.title || '') + ' ' + (r.url || ''))}">Ask Wonder</button>
       </div></div></div>`;
   }
@@ -47,8 +48,18 @@
     box.onclick = e => {
       const s = e.target.closest('[data-s]'); if (s && S.q) return run(S.q, s.dataset.s, box);
       const p = e.target.closest('[data-play]'); if (p) return BW.player.play(p.dataset.play, p.dataset.t);
+      const rd = e.target.closest('[data-read]'); if (rd) { readPage(rd.dataset.read); return; }
       const a = e.target.closest('[data-ask]'); if (a) return BW.ask('Explain this and how it connects to what I am studying: ' + a.dataset.ask);
     };
+  }
+
+  async function readPage(url) {
+    BW.toast('Reading webpage…', 4000);
+    try {
+      const page = await BW.api('/api/browse', { method: 'POST', body: { url }, timeout: 30000 });
+      BW.ask('Read and analyse this webpage. Summarise its main claims, useful facts, limitations and relevance. Cite the page title and URL.\n\nTitle: ' +
+        page.title + '\nURL: ' + page.url + '\nDescription: ' + page.description + '\n\nPage text:\n' + page.text);
+    } catch (e) { BW.toast(BW.explain(e), 5000); }
   }
 
   /* search panel usable in Explore view and the Browse pane of Wonder AI */
