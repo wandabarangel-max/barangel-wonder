@@ -1,9 +1,9 @@
 /* barAngel Wonder AI - offline shell. APIs and media are never cached. */
-const VERSION = 'bw-v6';
-const SHELL = ['./', 'index.html', 'style.css', 'chat-polish.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
-  'university.js', 'agents.js', 'explore.js', 'hub.js', 'manifest.json', 'data/images.json',
+const VERSION = 'bw-v7';
+const SHELL = ['./', 'index.html', 'style.css', 'chat-polish.css', 'experience.css', 'config.js', 'core.js', 'gen.js', 'app.js', 'chat.js', 'studio.js',
+  'university.js', 'agents.js', 'explore.js', 'hub.js', 'brain-ui.js', 'public-experience.js', 'fresh-websites.js', 'manifest.json', 'data/images.json',
   'wonder-ai.jpg', 'hero-tech.jpg', 'barangel-lab.jpg', 'afro-supercar.jpg', 'tech-ai.jpg', 'tech-automotive.jpg',
-  'icons/icon-192.png', 'icons/icon-512.png'];
+  'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
