@@ -55,29 +55,41 @@
   BW.paintIcons = (root = document) => BW.$$('[data-i]', root).forEach(e => { e.innerHTML = BW.icon(e.dataset.i, +e.dataset.s || 22); });
 
   /* ---------- backend + api ---------- */
-  BW.backend = () => (localStorage.getItem('bw_backend') || window.BW_BACKEND || '').replace(/\/+$/, '');
+  // Multiple backend URLs provide host-level failover (e.g. Render + a separate Docker/HF deployment).
+  BW.backends = () => {
+    const saved = localStorage.getItem('bw_backends') || localStorage.getItem('bw_backend') || '';
+    const configured = saved ? saved.split(/[\\n,;]+/) : (window.BW_BACKENDS || [window.BW_BACKEND || '']);
+    return [...new Set(configured.map(x => String(x || '').trim().replace(/\\/+$/, '')).filter(x => /^https?:\\/\\//i.test(x)))];
+  };
+  BW.backend = () => BW.backends()[0] || '';
   BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
   BW.api = async (path, opt = {}) => {
-    const base = BW.backend();
-    if (!base) throw new Error('NO_BACKEND');
-    const headers = {}, tok = BW.adminToken();
-    if (tok) headers.Authorization = 'Bearer ' + tok;
+    const bases = BW.backends();
+    if (!bases.length) throw new Error('NO_BACKEND');
+    const tok = BW.adminToken();
     let body;
     if (opt.form) body = opt.form;
-    else if (opt.body !== undefined) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(opt.body); }
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), opt.timeout || 150000);
-    let res;
-    try {
-      res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
-    } catch (e) {
-      clearTimeout(t);
-      throw new Error(e.name === 'AbortError' ? 'The server took too long. Free hosts sleep when idle - wait 30 seconds and try again.'
-        : 'Cannot reach the backend. Check the address in More > Connect (a sleeping free host needs ~30s to wake).');
+    else if (opt.body !== undefined) body = JSON.stringify(opt.body);
+    let last;
+    for (const base of bases) {
+      const headers = {};
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      if (body && !opt.form) headers['Content-Type'] = 'application/json';
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opt.timeout || 150000);
+      try {
+        const res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
+        clearTimeout(timer);
+        let j = null; try { j = await res.json(); } catch (_) {}
+        if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
+        return j;
+      } catch (e) {
+        clearTimeout(timer);
+        last = e;
+      }
     }
-    clearTimeout(t);
-    let j = null; try { j = await res.json(); } catch (e) { /* not json */ }
-    if (!res.ok || (j && j.ok === false)) throw new Error((j && j.error) || 'Server error ' + res.status);
-    return j;
+    throw new Error(last && last.name === 'AbortError'
+      ? 'All configured backends timed out. A free host may be waking up; try again shortly.'
+      : 'All configured backends failed. Check the addresses in More > Connect and confirm at least one backend is running.');
   };
 
   // Consume server-sent chat events without buffering the full response.
