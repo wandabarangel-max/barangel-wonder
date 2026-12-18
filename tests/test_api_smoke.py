@@ -44,6 +44,13 @@ class WonderApiSmokeTests(unittest.TestCase):
         ids = {provider["id"] for provider in wonder_app.apis.DEFAULT_APIS}
         self.assertIn("wonder-cloud-chat", ids)
 
+    def test_cloud_gallery_upload_reports_unconfigured_storage(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"WONDER_CLOUD_URL": "", "WONDER_CLOUD_TOKEN": ""}):
+            response = self.client.post("/api/cloud/gallery", data={})
+        self.assertEqual(response.status_code, 503)
+        self.assertFalse(response.get_json()["ok"])
+
     def test_cloud_storage_admin_status_requires_auth(self):
         response = self.client.get("/api/admin/cloud/status")
         self.assertEqual(response.status_code, 401)
