@@ -79,10 +79,10 @@
     root.innerHTML = `<h2 class="gold" style="margin-top:0">Connect</h2>
       <div class="card">
         <div class="row" style="justify-content:space-between"><b>Connection settings</b><button class="btn sm" id="cn-lock">Lock</button></div>
-        <label class="f" for="cn-url">Backend addresses (one per line, tried in order)</label>
-        <textarea id="cn-url" rows="3" placeholder="https://your-backend.example\nhttps://backup-backend.example">${esc(BW.backends().join('\n'))}</textarea>
-        <div class="btns"><button class="btn gold sm" id="cn-save">Save backends</button></div>
-        <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>\n        <p class="mut" style="font-size:.82rem"><a target="_blank" rel="noopener" href="https://github.com/wandabarangel-max/barangel-wonder/blob/main/cloudflare/README.md">Open Wonder AI Cloud setup guide ↗</a></p>
+        <div class="row" style="justify-content:space-between;align-items:center"><div><b>Backend connections</b><p class="mut" style="font-size:.8rem">Add multiple servers. Wonder AI tries them in the order shown.</p></div><button class="btn sm" id="cn-add">＋ Add backend</button></div>
+        <div id="cn-backend-list" style="display:grid;gap:10px;margin-top:12px"></div>
+        <div class="btns"><button class="btn gold sm" id="cn-save">Save connections</button></div>
+        <small class="mut">Use the public runtime URL of each backend (for Hugging Face Spaces, the address ends in .hf.space). API tokens belong in server secrets, never here.</small>\n        <p class="mut" style="font-size:.82rem"><a target="_blank" rel="noopener" href="https://github.com/wandabarangel-max/barangel-wonder/blob/main/cloudflare/README.md">Open Wonder AI Cloud setup guide ↗</a></p>
         <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn gold sm" id="cn-test-ai">Test AI response</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
         <div id="cn-st" style="margin-top:10px"></div>
       </div>
@@ -91,17 +91,41 @@
         <a class="btn gold" href="admin.html" style="width:100%">Open admin</a></div>
       <h2>Platforms</h2><div class="list">${PLATFORMS.map(p => `<div class="item" style="cursor:default"><div class="row" style="justify-content:space-between"><b>${esc(p[0])}</b><span class="badge">${esc(p[1])}</span></div><small>${esc(p[2])}</small></div>`).join('')}</div>`;
     $('#cn-lock').onclick = () => { sessionStorage.removeItem(UNLOCK_KEY); root.replaceChildren(); BW.go('home'); BW.toast('Locked'); };
-    $('#cn-save').onclick = () => {
-      const values = $('#cn-url').value.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/)).map(x => {
-        let v = x.trim(); while (v.endsWith('/')) v = v.slice(0, -1); return v;
-      }).filter(Boolean);
-      const valid = values.every(v => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:'; } catch (_) { return false; } });
-      if (!valid) return BW.toast('Every backend must be a valid https:// or http:// address');
-      localStorage.setItem('bw_backends', values.join(','));
-      localStorage.setItem('bw_backend', values[0] || '');
-      BW.toast(values.length + ' backend address(es) saved'); status();
+    const list = $('#cn-backend-list');
+    const existing = BW.backends();
+    const addRow = (value = '', kind = 'Additional backend') => {
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.style.cssText = 'margin:0;padding:10px';
+      const label = document.createElement('label');
+      label.className = 'f';
+      label.textContent = kind;
+      const input = document.createElement('input');
+      input.type = 'url'; input.className = 'cn-backend-url'; input.placeholder = 'https://your-service.hf.space'; input.value = value;
+      input.autocomplete = 'url'; input.spellcheck = false;
+      const actions = document.createElement('div'); actions.className = 'row'; actions.style.cssText = 'justify-content:space-between;margin-top:8px';
+      const up = document.createElement('button'); up.type = 'button'; up.className = 'btn sm'; up.textContent = '↑ Move up';
+      const down = document.createElement('button'); down.type = 'button'; down.className = 'btn sm'; down.textContent = '↓ Move down';
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn sm'; remove.textContent = 'Remove';
+      up.onclick = () => { if (row.previousElementSibling) list.insertBefore(row, row.previousElementSibling); };
+      down.onclick = () => { if (row.nextElementSibling) list.insertBefore(row.nextElementSibling, row); };
+      remove.onclick = () => { row.remove(); if (!list.children.length) addRow('', 'Primary backend'); };
+      actions.append(up, down, remove); row.append(label, input, actions); list.append(row);
     };
-    $('#cn-clear').onclick = () => { localStorage.removeItem('bw_backend'); localStorage.removeItem('bw_backends'); $('#cn-url').value = ''; BW.toast('Saved backend addresses cleared'); status(); };
+    if (existing.length) existing.forEach((url, i) => addRow(url, i === 0 ? 'Primary backend' : 'Alternative backend ' + (i + 1)));
+    else { addRow('https://barangel-wonder.onrender.com', 'Render · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
+    $('#cn-add').onclick = () => addRow('', 'Additional backend');
+    $('#cn-save').onclick = () => {
+      const values = [...list.querySelectorAll('.cn-backend-url')].map(el => el.value.trim().replace(/\/+$/, '')).filter(Boolean);
+      const valid = values.every(v => { try { const u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') && !u.username && !u.password; } catch (_) { return false; } });
+      if (!valid) return BW.toast('Check each address: enter a valid http:// or https:// URL');
+      if (!values.length) return BW.toast('Add at least one backend address');
+      const unique = [...new Set(values)];
+      localStorage.setItem('bw_backends', unique.join(','));
+      localStorage.setItem('bw_backend', unique[0] || '');
+      BW.toast(unique.length + ' backend connection(s) saved'); status();
+    };
+    $('#cn-clear').onclick = () => { localStorage.removeItem('bw_backend'); localStorage.removeItem('bw_backends'); list.replaceChildren(); addRow('', 'Primary backend'); BW.toast('Saved backend addresses cleared'); status(); };
     $('#cn-test').onclick = status;
     $('#cn-test-ai').onclick = testAI;
     status();
