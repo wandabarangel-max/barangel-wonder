@@ -88,14 +88,15 @@ test("storage rejects path traversal", async () => {
 });
 
 test("R2 storage writes and reads authenticated image objects", async () => {
+  const bindings = env();
   const upload = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/test.png", {
     method: "PUT", headers: { Authorization: "Bearer " + token, "Content-Type": "image/png" },
     body: new Uint8Array([1, 2, 3, 4]),
-  }), env());
+  }), bindings);
   assert.equal(upload.status, 201);
   const download = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/test.png", {
     headers: { Authorization: "Bearer " + token },
-  }), env());
+  }), bindings);
   assert.equal(download.status, 200);
   assert.equal(download.headers.get("content-type"), "image/png");
   assert.deepEqual([...new Uint8Array(await download.arrayBuffer())], [1, 2, 3, 4]);
