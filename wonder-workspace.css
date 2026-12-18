@@ -1,0 +1,67 @@
+/* Wonder AI R4 — chat-first responsive workspace.
+   Keep Browse and Watch as tools, never as permanent columns that squeeze chat. */
+#v-wonder.view,#v-wonder.view.on{width:100%;max-width:none;margin:0;padding:0}
+#v-wonder.on{display:flex;flex-direction:column;min-width:0;width:100%;
+  height:calc(100dvh - var(--top) - var(--nav) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#v-wonder .wtabs{display:flex!important;flex:none;min-height:48px;position:relative;z-index:2;
+  background:linear-gradient(90deg,#10091a,#171022 55%,#10091a);
+  border-bottom:1px solid rgba(255,215,0,.2)}
+#v-wonder .wtabs button{flex:1;min-width:0;padding:12px 16px;color:#aaa1b7;
+  font-size:.82rem;font-weight:700;letter-spacing:.045em;border:0;border-bottom:2px solid transparent}
+#v-wonder .wtabs button:hover{color:#fff0b0;background:rgba(255,215,0,.035)}
+#v-wonder .wtabs button.on{color:var(--gold);border-bottom-color:var(--gold);
+  background:linear-gradient(180deg,rgba(106,13,173,.16),transparent)}
+#v-wonder .wgrid{display:flex;flex:1;min-height:0;min-width:0;width:100%;overflow:hidden}
+#v-wonder .wpane,#v-wonder .wpane.on{min-width:0;min-height:0;flex-direction:column}
+#v-wonder .wpane{display:none!important}
+#v-wonder .wpane.on{display:flex!important}
+#v-wonder .wchat{flex:1 1 100%;width:100%;max-width:none;border:0!important}
+#v-wonder .wbrowse,#v-wonder .wwatch{flex:1 1 100%;width:100%;max-width:1180px;margin:0 auto;
+  overflow:auto;padding:clamp(14px,2.5vw,30px);background:
+  radial-gradient(ellipse at 85% 0,rgba(106,13,173,.12),transparent 45%),#09070f}
+#v-wonder .chat-head{min-height:66px;padding:10px clamp(14px,3vw,38px);gap:12px}
+#v-wonder .ch-info{flex:0 1 auto;min-width:110px}
+#v-wonder .msgs{width:100%;padding:clamp(16px,2.6vw,34px) clamp(14px,4vw,58px);
+  gap:18px;scrollbar-gutter:stable}
+#v-wonder .msg.ai{width:min(100%,1080px);max-width:1080px;align-self:center;padding:clamp(16px,2vw,24px);
+  font-size:clamp(.96rem,1vw,1.06rem);line-height:1.78}
+#v-wonder .msg .md{max-width:92ch;width:100%;margin-inline:auto}
+#v-wonder .msg.user{max-width:min(88%,820px)}
+#v-wonder .msg .md p{line-height:1.8}
+#v-wonder .msg .md table{max-width:100%}
+#v-wonder .composer,#v-wonder .chips,#v-wonder .tray{padding-left:clamp(12px,4vw,58px);padding-right:clamp(12px,4vw,58px)}
+#v-wonder .composer{padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#v-wonder .composer textarea{max-height:220px}
+#v-wonder .macts button,#v-wonder .wtabs button{touch-action:manipulation}
+#v-wonder .wtabs button:focus-visible,#v-wonder button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#nav button{transition:color .18s ease,background .18s ease}
+#nav button:hover{color:var(--gold);background:rgba(106,13,173,.12)}
+@media(min-width:900px){
+  #v-wonder.on{height:calc(100dvh - var(--top));}
+  #v-wonder .msgs{padding-left:clamp(24px,5vw,76px);padding-right:clamp(24px,5vw,76px)}
+  #v-wonder .composer,#v-wonder .chips,#v-wonder .tray{padding-left:clamp(24px,5vw,76px);padding-right:clamp(24px,5vw,76px)}
+  #v-wonder .msg.ai{width:min(100%,1120px);max-width:1120px}
+  #v-wonder .msg .md{max-width:96ch}
+}
+@media(max-width:700px){
+  #v-wonder.on{height:calc(100dvh - var(--top) - var(--nav) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #v-wonder .wtabs{min-height:44px}
+  #v-wonder .wtabs button{padding:10px 8px;font-size:.78rem}
+  #v-wonder .chat-head{min-height:58px;padding:7px 10px;gap:7px}
+  #v-wonder .ch-info{min-width:0;flex:1}
+  #v-wonder .chat-head .pill{padding:6px 9px}
+  #v-wonder .msgs{padding:12px 10px;gap:13px}
+  #v-wonder .msg.ai{width:100%;max-width:100%;padding:14px 14px 12px;border-radius:5px 14px 14px 5px}
+  #v-wonder .msg .md{max-width:100%}
+  #v-wonder .msg.user{max-width:94%}
+  #v-wonder .composer{gap:6px;padding:8px 9px max(9px,env(safe-area-inset-bottom))}
+  #v-wonder .composer textarea{font-size:16px;min-height:44px}
+  #v-wonder .composer .ic{width:40px;height:42px}
+  #v-wonder .composer .go{width:44px;height:44px}
+  #v-wonder .chips{padding:7px 9px}
+  #v-wonder .wbrowse,#v-wonder .wwatch{padding:12px}
+}
+@media(min-width:701px) and (max-width:899px){
+  #v-wonder .msg.ai{width:min(100%,900px)}
+}
+@media(prefers-reduced-motion:reduce){#nav button{transition:none}}
