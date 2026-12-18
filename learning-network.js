@@ -42,5 +42,25 @@
   const feed=BW.views.feed;if(feed){const show=feed.show;feed.show=async function(){await show.call(this);appendFeed();};}
   const home=BW.views.home;if(home){const show=home.show;home.show=async function(){await show.call(this);refreshFeed();};}
   document.addEventListener('click',e=>{const play=e.target.closest('[data-ln-play]');if(play)return BW.player.play(play.dataset.lnPlay,play.dataset.lnTitle);const ask=e.target.closest('[data-ln-ask]');if(ask){const x=load()[+ask.dataset.lnAsk];if(x)BW.ask('Teach me from this saved learning resource. State what is known from its title/description and what requires watching the source: '+x.title+' '+x.url+' '+(x.snippet||''),{mode:'study'});return;}const analyst=e.target.closest('[data-ln-analyse]');if(analyst){const x=load()[+analyst.dataset.lnAnalyse];if(x)BW.ask('Evaluate this source, credibility, level, usefulness and limitations. Do not pretend to have watched it: '+x.title+' '+x.url+' '+(x.snippet||''),{mode:'research'});return;}const innov=e.target.closest('[data-ln-innovate]');if(innov){const x=load()[+innov.dataset.lnInnovate];if(x)BW.ask('Connect this resource to barAngel invention and useful African technology opportunities. Separate facts from ideas: '+x.title+' '+x.url+' '+(x.snippet||''),{mode:'engineer'});return;}const del=e.target.closest('[data-ln-remove]');if(del){BW.learning.remove(del.dataset.lnRemove);del.closest('.ln-card')?.remove();const lib=$('#ln-panel-body');if(lib)showLibrary(lib);refreshFeed();}});
+
+  // Bring the same curated study network into Wonder AI's Browser/Watch workspace.
+  function addBrowserBridge(){
+    const box=$('#browse-body');
+    if(!box||!box.querySelector('#sx-f')||box.querySelector('#ln-browser-bridge'))return;
+    const panel=document.createElement('section');
+    panel.id='ln-browser-bridge';panel.className='card';panel.style.marginTop='14px';
+    panel.innerHTML='<div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><span class="badge">BARANGEL KNOWLEDGE NETWORK</span><h3 class="gold">Study channels connected to Browse</h3><p class="mut">Search, save and organise videos, images and research alongside your study topics.</p></div><div class="btns"><button class="btn sm" data-ln-browser-library>My saved library</button><button class="btn sm" data-ln-browser-explore>All channels & bots</button><button class="btn sm" data-ln-browser-feed>Open feed</button></div></div><div class="tabs">'+CHANNELS.slice(0,6).map((x,i)=>'<button data-ln-browser-channel="'+i+'">'+esc(x.name)+'</button>').join('')+'</div><div id="ln-browser-results"></div>';
+    box.appendChild(panel);
+    panel.addEventListener('click',e=>{
+      const channel=e.target.closest('[data-ln-browser-channel]');
+      if(channel){const c=CHANNELS[+channel.dataset.lnBrowserChannel];if(c)pull(c,$('#ln-browser-results',panel));return;}
+      if(e.target.closest('[data-ln-browser-library]')){showLibrary($('#ln-browser-results',panel));return;}
+      if(e.target.closest('[data-ln-browser-explore]')){BW.go('explore');return;}
+      if(e.target.closest('[data-ln-browser-feed]')){BW.go('feed');return;}
+    });
+  }
+  const browseRoot=$('#browse-body');
+  if(browseRoot){new MutationObserver(addBrowserBridge).observe(browseRoot,{childList:true,subtree:true});addBrowserBridge();}
+
   syncLibrary();
 })();
