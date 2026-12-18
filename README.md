@@ -71,6 +71,23 @@ Free hosts sleep when idle. The first request can take about 30 seconds.
 
 Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. The Wonder Cloud LLM appears when its URL and secret are configured. Browser search can use Brave when its key is set; Read Page is routed through the Flask backend with public-HTTPS and private-network protections. When Cloudflare storage is connected, generated gallery media is also backed up to R2 while retaining the local browser copy. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
 
+## barAngel Learning Network: persistent study bots and resource memory
+
+The Explore screen includes ten curated study channels spanning mechanical engineering, automotive systems, fabrication, thermodynamics and fluid mechanics, robotics, AI/Python, energy, African innovation, water technology and Christian/Biblical studies. The Resource Scout can collect public YouTube search results and Wikimedia Commons image references into the Learning Library and Learning Network feed. Videos open in YouTube's player; the library saves their links and metadata, not ripped video files. Image results save their source links, thumbnails and available license metadata, not a copy of every original image.
+
+The backend now provides a persistent learning service:
+- `GET /api/learning/library?owner=<local-profile-id>` — retrieve saved resources and bot memory.
+- `POST /api/learning/library` — save a resource record.
+- `DELETE /api/learning/library/<library-id>?owner=<local-profile-id>` — remove a saved resource.
+- `GET /api/learning/memory?owner=<local-profile-id>&bot=<bot-id>` — recall saved bot notes.
+- `POST /api/learning/bot` — search public sources, retrieve the bot's earlier notes, run a specialist AI task, save discovered resources, and store a concise memory note.
+
+The bot council includes Resource Scout, Study Tutor, Source Analyst, barAngel Innovation Scout and Bible Researcher. The bots use the configured external AI providers; they are specialist workflows, not five independently trained foundation models. Their learning algorithm is retrieval-based: save curated resources and durable notes, recall relevant notes on later tasks, and update notes after new research. It does not change the model's neural-network weights or learn autonomously in the background.
+
+**Persistence requirement:** resource records and bot notes are stored in `runtime/learning.sqlite3`. On Render or Hugging Face, attach a persistent disk/volume and mount it so the repository's `runtime/` directory survives restarts and redeploys. Without persistent storage, the browser copy remains on that device, but server-side memory can be lost when an ephemeral container is replaced. The generated local profile ID is a device-level identifier, not an authenticated account; do not treat this endpoint as private multi-user account storage until account authentication and access controls are added.
+
+**Bible and copyright:** Bible Researcher can discover and compare public Bible resources and study references. It does not copy an entire copyrighted translation into the app. Prefer public-domain texts or sources whose terms permit the intended use; distinguish the biblical text from interpretation and historical claims.
+
 ## Step 4 - Admin
 
 Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
