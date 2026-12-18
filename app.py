@@ -540,7 +540,7 @@ def cloud_gallery_list():
 @auth.rate("cloud_gallery_read", 60, 60)
 def cloud_gallery_read(owner, filename):
     if not re.fullmatch(r"[0-9a-fA-F-]{36}", owner) or not re.fullmatch(
-            r"[0-9a-fA-F-]{36}\\.(jpg|png|webp|gif|mp4|webm|mp3|wav)", filename, re.I):
+            r"[0-9a-fA-F-]{36}\.(jpg|png|webp|gif|mp4|webm|mp3|wav)", filename, re.I):
         return fail("Invalid gallery object.", 400)
     key = "gallery/" + owner.lower() + "/" + filename
     response = store.cloud_request("GET", "/v1/storage/" + key, timeout=30)
