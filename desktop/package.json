@@ -32,12 +32,7 @@
       "icon": "../icon-512.png",
       "synopsis": "barAngel Wonder AI",
       "maintainer": "barAngel",
-      "vendor": "barAngel",
-      "desktop": {
-        "Name": "barAngel Wonder AI",
-        "Comment": "barAngel Wonder AI desktop application",
-        "Categories": "Education;Utility;"
-      }
+      "vendor": "barAngel"
     },
     "win": {
       "icon": "icon.ico",
