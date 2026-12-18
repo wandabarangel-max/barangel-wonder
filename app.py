@@ -211,6 +211,61 @@ def api_search():
     return jsonify(ok=True, **search.run(q, request.args.get("src", "all")))
 
 
+# ---------------------------------------------------------- AI research ----
+@app.post("/api/research")
+@auth.rate("research", 12, 60)
+def api_research():
+    """Search public sources, then use the configured AI router to synthesize a cited brief."""
+    d = request.get_json(silent=True) or {}
+    q = str(d.get("query") or "").strip()[:240]
+    src = str(d.get("source") or "all")[:20]
+    if len(q) < 3:
+        return fail("Enter a research question of at least 3 characters.")
+    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video"):
+        src = "all"
+    found = search.run(q, src)
+    rows = []
+    for group in (found.get("results") or {}).values():
+        rows.extend(group or [])
+    rows = rows[:24]
+    if not rows:
+        return fail("No source results were found. Try another search or source.", 404)
+    refs, context = [], []
+    for i, item in enumerate(rows, 1):
+        ref = {"id": i, "title": str(item.get("title") or "Untitled")[:240],
+               "source": str(item.get("source") or "web")[:40],
+               "url": str(item.get("url") or "")[:1200],
+               "snippet": str(item.get("snippet") or "")[:900]}
+        refs.append(ref)
+        context.append(f"[{i}] {ref['title']} | {ref['source']} | {ref['url']}\n{ref['snippet']}")
+    prompt = (
+        "Prepare a rigorous barAngel Intelligence research brief for this question: " + q +
+        "\n\nUse only the supplied search evidence for factual claims. Do not invent facts, "
+        "paper contents, dates, authors or conclusions. Distinguish source-supported findings "
+        "from engineering interpretation and open questions. Cite factual statements using "
+        "the exact reference numbers [1], [2], etc. If evidence is thin or conflicting, say so. "
+        "Organise the report with: Executive insight; What the sources show; Technical explanation; "
+        "Practical implications for learning, engineering or invention; Limitations and unknowns; "
+        "Next research steps. Keep the response useful and technically clear.\n\n"
+        "SEARCH EVIDENCE (snippets and metadata, not full papers):\n" + "\n\n".join(context)
+    )
+    try:
+        result = chat.route_chat(
+            messages=[{"role": "user", "content": prompt}],
+            mode="research",
+            agent={"id": "barangel-research-orchestrator",
+                   "name": "barAngel AI Research Orchestrator",
+                   "instructions": "You are an evidence-led research synthesis agent. Preserve uncertainty and cite supplied references."},
+            web=False, max_tokens=2200, temperature=0.25)
+    except apis.AllFailed as e:
+        return fail("Research sources were found, but no AI model is currently available to synthesize them. " + str(e)[:300], 502)
+    except apis.ProviderError as e:
+        return fail(str(e))
+    return jsonify(ok=True, query=q, report=result.get("reply", ""), provider=result.get("provider"),
+                   model=result.get("model"), references=refs, source_errors=found.get("errors") or {},
+                   evidence_count=len(refs), generated_at=int(time.time()))
+
+
 # ------------------------------------------------------------------ media ----
 def _safe_url(u):
     p = urlparse(u)
