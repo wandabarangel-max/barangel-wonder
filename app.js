@@ -158,13 +158,44 @@
     }
   };
 
+  function openTechDetails(r) {
+    const points = (r.points || []).map(p => `<span class="chip">${esc(p)}</span>`).join('');
+    const more = r.detail || `${r.title} brings together foundational science, engineering methods, practical systems and emerging research. Study the principles first, compare established solutions, identify technical limits, then develop a measurable design or field application.`;
+    const image = r.slot ? `<img class="ba-tech-detail-image" src="${esc(BW.slot(r.slot))}" alt="${esc(r.title)}" onerror="this.remove()">` : '';
+    const prompt = `Research ${r.title} for barAngel Technology. Begin with first principles and established knowledge. Then identify current research directions, leading technical challenges, relevant standards or test methods, practical applications in Africa, and realistic project opportunities. Distinguish verified facts from frontier ideas and provide trustworthy sources with dates.`;
+    const o = BW.sheet(`<div class="ba-tech-detail-view">${image}<div class="kick">barAngel Technology · Research field</div><h2 class="gold">${esc(r.title)}</h2><p class="mut">${esc(r.text || '')}</p>
+      <div class="chipbar" style="flex-wrap:wrap;overflow:visible">${points}</div>
+      <section class="ba-tech-detail-section"><h3>More information</h3><p>${esc(more)}</p></section>
+      <section class="ba-tech-detail-section"><h3>Research opener</h3><p class="mut">Start a structured investigation: fundamentals → existing technology → current research → engineering opportunities → validation.</p>
+        <div class="btns"><button class="btn gold sm" data-tech-open-action="research">Open research</button><button class="btn sm" data-tech-open-action="frontier">Frontier research</button><button class="btn sm" data-tech-open-action="project">Develop a project</button></div>
+      </section>
+      <section class="ba-tech-detail-section"><h3>Explore by level</h3><div class="btns"><button class="btn sm" data-tech-open-action="engineer">Engineer</button><button class="btn sm" data-tech-open-action="technologist">Technologist</button><button class="btn sm" data-tech-open-action="technician">Technician</button><button class="btn sm" data-tech-open-action="resources">Learning resources</button></div></section>
+    </div>`);
+    o.addEventListener('click', e => {
+      const b = e.target.closest('[data-tech-open-action]'); if (!b) return;
+      const actions = {
+        research: ['innovation-scout', prompt],
+        frontier: ['innovation-scout', prompt + ' Focus especially on recent peer-reviewed work, prototypes, unresolved problems and carefully labelled frontier concepts.'],
+        project: ['engineer-tutor', 'Help develop a practical, safe and measurable engineering project in ' + r.title + '. Define the problem, requirements, constraints, calculations, materials, design, validation and likely cost.'],
+        engineer: ['engineer-tutor', 'Teach ' + r.title + ' at engineer level from first principles, with governing equations, design methods, calculations and verification.'],
+        technologist: ['technologist-tutor', 'Teach ' + r.title + ' at technologist level, focusing on application, selection, integration, testing, maintenance and improvement.'],
+        technician: ['technician-tutor', 'Teach ' + r.title + ' at technician level, focusing on components, tools, inspection, operation, troubleshooting and safe maintenance.'],
+        resources: ['resource-scout', 'Find trustworthy courses, textbooks, open learning materials, research papers, practical demonstrations and project resources for ' + r.title + '. Explain why each resource is useful.']
+      };
+      const [bot, topic] = actions[b.dataset.techOpenAction] || actions.research;
+      o.close();
+      if (BW.researchWorkspace && BW.researchWorkspace.openBot) BW.researchWorkspace.openBot(topic, bot, 'barAngel Technology');
+      else BW.ask(topic, {mode:'research'});
+    });
+  }
+
   /* ---------- TECHNOLOGY (12 pillars) ---------- */
   BW.views.technology = {
     async show() {
       const el=$('#v-technology'); if(el._built)return; el._built=1; const rows=await BW.data('technology',[]);
       el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Research, invention and practical technology — from foundational principles to advanced systems.</p>' + rows.map((r,i)=>
-        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('');
-      el.onclick=e=>{const c=e.target.closest('.ba-tech-card');if(!c)return;const r=rows[+c.dataset.i],b=e.target.closest('[data-tech-bot]');if(!b){c.classList.toggle('open');return;}const topic=r.title+'. '+r.text+' Key topics: '+(r.points||[]).join(', ')+'. Connect this subject to barAngel Technology, practical African innovation, research, design and testing. Include image references and educational resources.';if(BW.researchWorkspace&&BW.researchWorkspace.openBot)BW.researchWorkspace.openBot(topic,b.dataset.techBot,'barAngel Technology');else BW.ask('Research this barAngel Technology subject: '+topic,{mode:'engineer'});};
+        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image').replace('class="ba-tech-image"','class="ba-tech-image" data-tech-open="'+i+'" role="button" tabindex="0" title="Open research and more information"') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('');
+      el.onclick=e=>{const c=e.target.closest('.ba-tech-card');if(!c)return;const r=rows[+c.dataset.i],img=e.target.closest('[data-tech-open]');if(img){openTechDetails(r);return;}const b=e.target.closest('[data-tech-bot]');if(!b){c.classList.toggle('open');return;}const topic=r.title+'. '+r.text+' Key topics: '+(r.points||[]).join(', ')+'. Connect this subject to barAngel Technology, practical African innovation, research, design and testing. Include image references and educational resources.';if(BW.researchWorkspace&&BW.researchWorkspace.openBot)BW.researchWorkspace.openBot(topic,b.dataset.techBot,'barAngel Technology');else BW.ask('Research this barAngel Technology subject: '+topic,{mode:'engineer'});};
     }
   };
 
