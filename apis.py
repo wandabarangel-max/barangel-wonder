@@ -151,6 +151,11 @@ def registry():
     # When the owner enables Wonder Cloud, make its provider available even if
     # an older custom API registry was saved before this integration existed.
     out = [dict(item) for item in saved]
+    # Migrate a saved legacy Pollinations image entry to the current authenticated Gen API.
+    for item in out:
+        if item.get("id") == "pollinations-image" and item.get("adapter") == "pollinations_image":
+            item.update(base_url="https://gen.pollinations.ai", key_env="POLLINATIONS_KEY",
+                        keyless=False, note="Current Gen API; requires a Pollinations API key and available balance/credits")
     cloud_id = "wonder-cloud-chat"
     if (os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN")
             and not any(item.get("id") == cloud_id for item in out)):
