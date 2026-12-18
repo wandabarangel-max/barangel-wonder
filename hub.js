@@ -83,7 +83,7 @@
         <textarea id="cn-url" rows="3" placeholder="https://your-backend.example\nhttps://backup-backend.example">${esc(BW.backends().join('\n'))}</textarea>
         <div class="btns"><button class="btn gold sm" id="cn-save">Save backends</button></div>
         <small class="mut">Add your Render URL, a second hosted backend, or a secure public URL to your Ubuntu Docker server. Requests automatically try the next backend if one fails.</small>\n        <p class="mut" style="font-size:.82rem"><a target="_blank" rel="noopener" href="https://github.com/wandabarangel-max/barangel-wonder/blob/main/cloudflare/README.md">Open Wonder AI Cloud setup guide ↗</a></p>
-        <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
+        <div class="btns"><button class="btn sm" id="cn-test">Test connection</button><button class="btn gold sm" id="cn-test-ai">Test AI response</button><button class="btn sm" id="cn-clear">Clear saved address</button></div>
         <div id="cn-st" style="margin-top:10px"></div>
       </div>
       <h2>Owner admin</h2>
@@ -103,9 +103,20 @@
     };
     $('#cn-clear').onclick = () => { localStorage.removeItem('bw_backend'); localStorage.removeItem('bw_backends'); $('#cn-url').value = ''; BW.toast('Saved backend addresses cleared'); status(); };
     $('#cn-test').onclick = status;
+    $('#cn-test-ai').onclick = testAI;
     status();
   }
 
+  async function testAI() {
+    const box = $('#cn-st'); if (!box) return;
+    box.innerHTML = '<span class="spin"></span> Checking backend and asking Wonder AI to answer a test prompt…';
+    try {
+      const j = await BW.api('/api/chat', {method:'POST', body:{messages:[{role:'user',content:'Reply with exactly: Wonder AI connection is working.'}],mode:'general',max_tokens:40}, timeout:90000});
+      box.innerHTML = '<p class="ok">AI TEST PASSED</p><p>Provider: <b>' + esc(j.provider || 'Connected provider') + '</b></p><p>Model: ' + esc(j.model || 'Model not reported') + '</p><p class="mut">' + esc(j.reply || '') + '</p>';
+    } catch(e) {
+      box.innerHTML = '<p class="bad"><b>AI TEST FAILED</b></p><p>' + esc(BW.explain(e)) + '</p><p class="mut">If the backend is connected but no provider responds, configure or enable a chat provider in Admin → API Manager. Provider keys must be entered in the backend/admin, never in public website code.</p>';
+    }
+  }
   async function status() {
     const box = $('#cn-st'); if (!box) return;
     if (!BW.backend()) { box.innerHTML = '<p class="mut">No backend address is set.</p>'; return; }
@@ -113,7 +124,8 @@
     try {
       const j = await BW.api('/api/status', { timeout: 60000 });
       const rows = Object.entries(j.providers || {}).map(([type, arr]) => `<div class="kv" style="margin-top:8px"><b class="gold" style="grid-column:1/-1;text-transform:uppercase;font-size:.72rem;letter-spacing:.08em">${esc(type)}</b>${arr.map(r => `<span>${esc(r.name)}</span><b class="${r.ready ? 'ok' : 'mut'}">${r.ready ? 'Ready' : 'Not configured'}</b>`).join('')}</div>`).join('');
-      box.innerHTML = `<p class="ok">Connected · engine ${esc(j.version || '')}</p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Live web: ${j.web_search ? 'Brave enabled' : 'public sources'} · Wonder Cloud: ${j.cloud_configured ? 'configured' : 'not configured'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
+      const chatReady = (j.providers && j.providers.chat || []).filter(p => p.ready).length;
+      box.innerHTML = `<p class="ok">Backend connected · engine ${esc(j.version || '')}</p><p class="${chatReady ? 'ok' : 'bad'}"><b>${chatReady ? chatReady + ' chat provider(s) ready' : 'NO CHAT PROVIDER READY'}</b></p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Live web: ${j.web_search ? 'Brave enabled' : 'public sources'} · Wonder Cloud: ${j.cloud_configured ? 'configured' : 'not configured'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
     } catch (e) { box.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; }
   }
   // Hidden entry: five quick taps on the logo open the owner password box. Nothing visible marks it.
