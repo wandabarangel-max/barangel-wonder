@@ -68,7 +68,7 @@ See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the expanded provider lis
 - YouTube videos play in the app. Downloading YouTube videos is not included (it breaks YouTube's terms). Internet Archive results have direct downloads.
 - Money is education only. The app does not place trades or guarantee returns.
 - Bible-cosmology and frontier ideas are labelled as such in Research and Faith modes. Mainstream evidence is shown alongside them.
-- Free AI engines have daily limits. When one fails, the next one in the API Manager is used.
+- Free AI engines have daily limits. Some optional providers are trial-credit or paid services, not permanently free. When one fails, the next one in the API Manager is used.
 
 ## Local test
 
