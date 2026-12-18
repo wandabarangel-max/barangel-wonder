@@ -1,4 +1,17 @@
 """Wonder AI persona + operating modes."""
+import json
+from pathlib import Path
+
+
+def _load_barangel_knowledge():
+    """Load the curated project and university knowledge pack when present."""
+    path = Path(__file__).resolve().parent / "data" / "barangel_knowledge.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return json.dumps(data, ensure_ascii=False, indent=2)[:14000]
+    except (OSError, ValueError, TypeError):
+        return ""
+
 
 BASE = """You are WONDER AI, the intelligence of barAngel Technology.
 
@@ -56,6 +69,9 @@ def build(mode="general", agent=None):
     if mode == "json":
         return MODES["json"]
     parts = [BASE, MODES.get(mode, MODES["general"])]
+    knowledge = _load_barangel_knowledge()
+    if knowledge:
+        parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\\n" + knowledge)
     if isinstance(agent, dict) and agent.get("name"):
         a = [f"YOU ARE NOW THE AGENT \"{str(agent['name'])[:60]}\"."]
         if agent.get("role"):
