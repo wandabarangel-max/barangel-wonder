@@ -58,6 +58,10 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 - **API Manager**: each type (chat, image, video, stt) tries its providers top to bottom, skipping any that are off or have no key. Use **Test** to check a provider and its model name. Model names change over time, so edit them here if one fails. Add more free APIs with **+ Add API**.
 - **Settings**: change the password.
 
+## AI provider integrations
+
+See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for provider links, setup order and free-tier limitations. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
+
 ## Honest limits
 
 - Dark web, WhatsApp, Telegram, Gmail, TikTok, brokers, and online GPU are shown as **Planned**. Each needs an official API approval or a paid account.
