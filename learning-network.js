@@ -14,10 +14,11 @@
     {id:'faith',name:'Christian Studies & Biblical Research',track:'Wisdom & Faith',query:'Bible study Christian apologetics biblical history theology teaching',image:'ancient biblical manuscript open book'}
   ];
   const BOTS = [
-    {id:'scout',name:'Resource Scout',desc:'Finds useful videos and reference images for a topic.'},
-    {id:'tutor',name:'Study Tutor',desc:'Turns selected resources into structured lessons and revision.'},
-    {id:'analyst',name:'Source Analyst',desc:'Checks source quality and separates evidence from claims.'},
-    {id:'inventor',name:'barAngel Innovation Scout',desc:'Connects research to African needs and practical invention.'}
+    {id:'resource-scout',name:'Resource Scout',desc:'Finds useful videos, images, papers and public learning resources.'},
+    {id:'study-tutor',name:'Study Tutor',desc:'Turns saved resources and prior bot notes into lessons and revision.'},
+    {id:'source-analyst',name:'Source Analyst',desc:'Checks source quality and separates evidence from claims.'},
+    {id:'innovation-scout',name:'barAngel Innovation Scout',desc:'Connects research to African needs and practical invention.'},
+    {id:'bible-researcher',name:'Bible Researcher',desc:'Studies scripture in context and compares reputable biblical resources.'}
   ];
   const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(_){return[];}};
   const saveAll=rows=>localStorage.setItem(KEY,JSON.stringify(rows.slice(0,250)));
