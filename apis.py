@@ -38,7 +38,7 @@ class AllFailed(Exception):
 ADAPTER_NAMES = {
     "chat": ["openai_chat"],
     "image": ["openai_image", "cf_image", "fal_image", "replicate_image", "pollinations_image"],
-    "video": ["zai_video", "agnes_video", "fal_video", "replicate_video"],
+    "video": ["zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
     "stt": ["groq_stt", "cf_stt"],
 }
 
@@ -74,6 +74,14 @@ DEFAULT_APIS = [
        "openrouter/free", "OPENROUTER_KEY", note="automatically selects an available free model; free-tier limits apply"),
     _a("cerebras-chat", "Cerebras", "chat", "openai_chat", "https://api.cerebras.ai/v1",
        "llama-3.3-70b", "CEREBRAS_KEY", note="backup"),
+    _a("mistral-chat", "Mistral AI", "chat", "openai_chat", "https://api.mistral.ai/v1",
+       "mistral-small-latest", "MISTRAL_KEY", note="Free mode and limits depend on account/model"),
+    _a("sambanova-chat", "SambaNova Cloud", "chat", "openai_chat", "https://api.sambanova.ai/v1",
+       "Meta-Llama-3.3-70B-Instruct", "SAMBANOVA_KEY", note="Free-tier quota and model catalogue can change"),
+    _a("cohere-chat", "Cohere Trial", "chat", "openai_chat", "https://api.cohere.ai/compatibility/v1",
+       "command-a-plus-05-2026", "COHERE_KEY", note="Free trial key is rate-limited"),
+    _a("pollinations-v2-chat", "Pollinations API", "chat", "openai_chat", "https://gen.pollinations.ai/v1",
+       "openai/gpt-5.4-nano", "POLLINATIONS_KEY", note="Multimodal model gateway; check balance and model price"),
     _a("gemini-chat", "Google Gemini (optional)", "chat", "openai_chat",
        "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_KEY",
        vision_model="gemini-2.5-flash", note="optional, last in line"),
@@ -111,6 +119,9 @@ DEFAULT_APIS = [
     _a("replicate-video", "Replicate Wan 2.2", "video", "replicate_video", "https://api.replicate.com/v1",
        "wan-video/wan-2.2-t2v-fast", "REPLICATE_KEY",
        extra={"i2v_model": "wan-video/wan-2.2-i2v-fast"}, note="text->video + image->video"),
+    _a("pollinations-video", "Pollinations Video", "video", "pollinations_video",
+       "https://gen.pollinations.ai", "alibaba/wan-2.2-fast", "POLLINATIONS_KEY",
+       note="Text-to-video MP4; API key and available balance/credits required; not guaranteed free"),
     # -------------------------------------------------- SPEECH-TO-TEXT ----
     _a("groq-stt", "Groq Whisper", "stt", "groq_stt", "https://api.groq.com/openai/v1",
        "whisper-large-v3-turbo", "GROQ_KEY", note="voice notes -> text"),
