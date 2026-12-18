@@ -1,3 +1,12 @@
+---
+title: barAngel Wonder AI Backend
+emoji: 🧠
+colorFrom: purple
+colorTo: blue
+sdk: docker
+pinned: false
+---
+
 # barAngel Wonder AI
 
 Exploring Possibilities. Engineering the Future.
@@ -32,16 +41,26 @@ cloudflare/ (Workers AI + R2 object storage + D1 metadata service)
 2. Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
 3. Your site is at `https://wandabarangel-max.github.io/barangel-wonder/`.
 
-## Step 2 - Run the backend (free)
+## Step 2 - Deploy two independent backends
 
-Option A - Render: New → Blueprint → select the repo (it reads `render.yaml`). In the service's Environment tab, add the values from the root `.env.example` (see the list below). Your URL looks like `https://barangel-wonder-api.onrender.com`.
+### Primary backend — Render
 
-Option B - Hugging Face Spaces (Docker): create a Space, upload the repository root (the folder containing `app.py` and `requirements.txt`), add the same variables as Secrets. It listens on port 7860.
+Create a Render Blueprint from this repository; Render reads `render.yaml`. Set the private environment values from `.env.example` in the Render Environment tab, including `HF_TOKEN`. Keep the token secret. The service URL will look like `https://barangel-wonder.onrender.com`.
+
+### Alternative backend — Hugging Face Spaces
+
+This repository includes a root `Dockerfile` and Hugging Face Space metadata in this README. Create a new **Docker Space**, connect the same GitHub repository (or upload its complete root), and deploy. Add the required environment values as Space **Secrets**, including `HF_TOKEN`, `ADMIN_PASSWORD_HASH`, and `SECRET_KEY`. Set `ALLOWED_ORIGINS` to the public Wonder AI website origin. The container listens on port `7860`.
+
+For a true failover, configure the same provider credentials on both deployments. Use the same admin username/password hash on both, but generate a separate `SECRET_KEY` for each backend. Each backend has independent runtime storage and usage state; this is a backup deployment, not shared database replication.
+
+### Connect both in Wonder AI
+
+In the app open **More → Connect**, add the Render URL first and the Hugging Face Space URL second, save, then test both. Keep Render first so it remains primary; the frontend can try the second backend when the first is unavailable. Do not put `HF_TOKEN` or any other provider key into the frontend or share it in chat.
 
 Option C - Cloudflare Wonder AI Cloud: follow `cloudflare/README.md`. This deploys an independent Workers AI LLM, R2 persistent object storage and D1 metadata database. It complements the Flask backend and is not yet a full replacement for all Flask endpoints.
 
 Keys and settings the backend reads (all from environment variables, never from the public page):
-- `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
+- `HF_TOKEN` (Hugging Face Inference Providers), `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
 - `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (set in your hosting provider's environment settings)
 - `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
 - `MISTRAL_KEY`, `SAMBANOVA_KEY`, `COHERE_KEY`, `POLLINATIONS_KEY`, `WONDER_CLOUD_URL`, `WONDER_CLOUD_TOKEN` (optional Cloudflare LLM + R2 storage), `BRAVE_SEARCH_KEY` (optional web search; monthly credits require account activation), `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
