@@ -137,7 +137,7 @@
         h += `<div class="md">${BW.md(body)}</div>`;
       }
     }
-    if (m.sources && m.sources.length) h += '<div class="source-list">' + m.sources.slice(0, 8).map(s => '<a class="src source-card" target="_blank" rel="noopener" href="' + esc(s.url) + '">' + (s.thumb ? '<img class="src-thumb" loading="lazy" referrerpolicy="no-referrer" src="' + esc(s.thumb) + '" alt="" onerror="this.remove()">' : '') + '<span><b>' + esc((s.title || s.url || 'Source').slice(0, 100)) + '</b>' + (s.source ? '<small>' + esc(s.source) + '</small>' : '') + '</span></a>').join('') + '</div>';
+    if (m.sources && m.sources.length) h += '<div class="source-list">' + m.sources.filter(s => s && /^https?:\\/\\//i.test(s.url || '')).slice(0, 8).map(s => '<a class="src source-card" target="_blank" rel="noopener" href="' + esc(s.url) + '">' + (s.thumb ? '<img class="src-thumb" loading="lazy" referrerpolicy="no-referrer" src="' + esc(s.thumb) + '" alt="" onerror="this.remove()">' : '') + '<span><b>' + esc((s.title || s.url || 'Source').slice(0, 100)) + '</b>' + (s.source ? '<small>' + esc(s.source) + '</small>' : '') + '</span></a>').join('') + '</div>';
     // actions
     const acts = [];
     if (m.role === 'ai') {
