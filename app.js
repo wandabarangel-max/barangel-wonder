@@ -41,6 +41,7 @@
       const feed = await BW.data('feed', []);
       const tiles = [
         ['wonder', 'spark', 'Wonder AI', 'Chat, voice, images, video'],
+        ['workspace', 'search', 'Intelligence Workspace', 'Research, models, learning, library'],
         ['studio', 'image', 'Studio', 'Text/image to image & video'],
         ['movie', 'film', 'Movie Hub', 'Script to storyboard to reel'],
         ['university', 'cap', 'University', 'Courses, flashcards, faculty'],
@@ -210,7 +211,7 @@
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
   function moreSheet() {
     const items = [
-      ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
+      ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
       ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
     ];
     const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}</div>
