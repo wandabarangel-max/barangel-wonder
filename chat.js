@@ -20,6 +20,21 @@
     ['Explain the Bible\'s picture of the heavens and how to test it', 'faith'], ['Write a one-page website for barAngel Technology', 'site']
   ];
   const S = { thread: null, threads: [], mode: 'general', agent: null, action: null, tray: [], busy: false, speak: false, rec: null, els: {} };
+  // Shared device profile used by the Learning Network and the Intelligence Core.
+  function learningOwnerId() {
+    const key = 'bw_learning_owner_v1';
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
 
   /* ---------- threads ---------- */
   const loadThreads = () => { try { S.threads = JSON.parse(localStorage.getItem('bw_threads') || '[]'); } catch (e) { S.threads = []; } };
@@ -227,6 +242,7 @@
         if (!msgs.length || msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: (text || 'Describe this image.') + docText.slice(0, 9000) });
         else if (docText) msgs[msgs.length - 1].content += docText.slice(0, 9000);
         const payload = { messages: msgs, mode, agent: S.agent, images,
+          owner: learningOwnerId(),
           web: action === 'web' || S.thread.web,
           max_tokens: (mode === 'site' || mode === 'write' || mode === 'code') ? 2500 : 1500 };
         let j;
