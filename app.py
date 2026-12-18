@@ -11,7 +11,7 @@ import time
 import hmac
 import socket
 import ipaddress
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 import requests
 from flask import Flask, request, jsonify, send_file, Response, stream_with_context
@@ -223,6 +223,53 @@ def _safe_url(u):
     except Exception:
         return False
     return True
+
+
+@app.post("/api/browse")
+@auth.rate("browse", 24, 60)
+def api_browse():
+    """Read a public HTTPS page for the Wonder AI browser/research assistant."""
+    d = request.get_json(silent=True) or {}
+    target = str(d.get("url") or "").strip()[:2048]
+    if not _safe_url(target):
+        return fail("Only public HTTPS pages can be read.", 400)
+    response = None
+    for _ in range(4):
+        if not _safe_url(target):
+            return fail("The page redirected to an unsafe address.", 400)
+        try:
+            response = requests.get(target, stream=True, timeout=(5, 12), allow_redirects=False,
+                                    headers={"User-Agent": apis.UA, "Accept": "text/html,text/plain"})
+        except requests.RequestException:
+            return fail("Could not reach that page.", 502)
+        if response.status_code in (301, 302, 303, 307, 308) and response.headers.get("Location"):
+            target = urljoin(target, response.headers["Location"])
+            response.close()
+            continue
+        break
+    else:
+        return fail("Too many page redirects.", 502)
+    if response.status_code >= 400:
+        response.close()
+        return fail("The page returned HTTP " + str(response.status_code), 502)
+    content_type = (response.headers.get("Content-Type") or "").split(";")[0].lower()
+    if content_type not in ("text/html", "text/plain", "application/xhtml+xml"):
+        response.close()
+        return fail("The browser reader supports HTML and plain-text pages only.", 415)
+    chunks, size = [], 0
+    try:
+        for chunk in response.iter_content(65536):
+            size += len(chunk)
+            if size > 1_500_000:
+                break
+            chunks.append(chunk)
+    finally:
+        response.close()
+    page = search.extract_page(b"".join(chunks), content_type)
+    if not page["text"]:
+        return fail("No readable page text was found.", 422)
+    return jsonify(ok=True, url=target, title=page["title"], description=page["description"],
+                   text=page["text"], truncated=size > 1_500_000)
 
 
 @app.get("/api/media")
