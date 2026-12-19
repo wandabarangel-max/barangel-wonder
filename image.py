@@ -73,6 +73,9 @@ def cf_image(rec, prompt, aspect, image=None):
             fields["input_image_0"] = ("reference." + suffix, data, mime)
         r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec),
                        files=fields, timeout=180))
+        mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
+        if mime.startswith("image/"):
+            return _image_payload(r.content, mime)
         return _from_json(r.json())
     if image:
         model = (rec.get("extra") or {}).get("i2i_model") or "@cf/runwayml/stable-diffusion-v1-5-img2img"
