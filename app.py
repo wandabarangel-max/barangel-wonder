@@ -27,6 +27,7 @@ import chat      # noqa: E402
 import image     # noqa: E402
 import video     # noqa: E402
 import search    # noqa: E402
+import media as media_tools  # noqa: E402
 
 VERSION = "2.1.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site"}
@@ -255,6 +256,22 @@ def api_stt():
         app.logger.warning("Speech provider chain exhausted: %s", str(e)[:1200])
         return fail("Voice transcription is temporarily unavailable. Check the enabled Speech providers in Admin -> API Manager, then retry.", 502)
 
+
+# ------------------------------------------------------ Studio movie export ----
+@app.post("/api/media/compose")
+@auth.rate("media-compose", 2, 3600)
+def api_media_compose():
+    clips = request.files.getlist("clips")
+    try:
+        files = [(secure_filename(f.filename or "clip.mp4"), f.read()) for f in clips]
+        result = media_tools.compose_mp4(files)
+        return send_file(io.BytesIO(result), mimetype="video/mp4", as_attachment=True,
+                         download_name="barangel-wonder-movie.mp4", max_age=0)
+    except ValueError as e:
+        return fail(str(e), 400)
+    except Exception:
+        app.logger.exception("Wonder Studio movie export failed")
+        return fail("Movie export could not complete on this backend. Try fewer or shorter clips, or export locally.", 502)
 
 # ----------------------------------------------------------------- search ----
 @app.get("/api/search")
