@@ -254,3 +254,16 @@ footer.foot{margin:30px 0 10px;text-align:center;color:var(--mut);font-size:.8re
 .ba-tech-visual-card span{display:flex;flex-direction:column;gap:4px;padding:0 9px 9px}
 .ba-tech-visual-card b{font-size:.78rem;line-height:1.35}
 .ba-tech-visual-card small{font-size:.68rem;line-height:1.4;color:var(--muted,var(--text))}
+
+
+/* barAngel project atlas */
+.ba-project-atlas{margin:28px 0 16px;border-top:1px solid var(--line);padding-top:18px}
+.ba-project-atlas>h2{font-size:1.25rem;margin:0 0 6px}
+.ba-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin-top:14px}
+.ba-project-card{min-width:0}
+.ba-project-card h3{font-size:.96rem;line-height:1.35;margin:9px 0 6px}
+.ba-project-card p{font-size:.8rem;line-height:1.55}
+.ba-project-card .chipbar{display:flex;flex-wrap:wrap;gap:6px}
+.ba-project-card .chip{font-size:.65rem}
+.ba-project-card .btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+@media(max-width:620px){.ba-project-grid{grid-template-columns:1fr}}
