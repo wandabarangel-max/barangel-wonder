@@ -4,20 +4,36 @@ from pathlib import Path
 
 
 def _load_barangel_knowledge():
-    """Load the canonical barAngel vision plus structured project and visual indexes."""
+    """Load compact canonical, project, visual and media indexes into Wonder AI."""
     root = Path(__file__).resolve().parent / "data"
     try:
         data = json.loads((root / "barangel_knowledge.json").read_text(encoding="utf-8"))
         projects = json.loads((root / "barangel_projects.json").read_text(encoding="utf-8"))
         visuals = json.loads((root / "visual_library.json").read_text(encoding="utf-8"))
         models = json.loads((root / "media_models.json").read_text(encoding="utf-8"))
+        project_index = [
+            {k: p.get(k) for k in ("id", "title", "category", "status", "summary")}
+            for p in projects.get("projects", [])
+        ]
+        visual_index = [
+            {k: v.get(k) for k in ("id", "title", "commons_query")}
+            for v in visuals.get("categories", [])
+        ]
+        model_index = []
+        for group in ("image", "video"):
+            for model in models.get(group, []):
+                model_index.append({
+                    "id": model.get("id"), "provider": model.get("provider"),
+                    "model": model.get("model"), "task": model.get("task"),
+                    "license": model.get("license"), "hosted_cost_note": model.get("hosted_cost_note")
+                })
         return (
-            "CORE BARANGEL CANON:\n" + json.dumps(data, ensure_ascii=False)[:12500]
-            + "\n\nSTRUCTURED PROJECT INDEX:\n" + json.dumps(projects, ensure_ascii=False)[:6500]
-            + "\n\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\n"
-            + json.dumps(visuals, ensure_ascii=False)[:4200]
-            + "\n\nIMAGE/VIDEO MODEL OPTIONS AND LIMITS:\n"
-            + json.dumps(models, ensure_ascii=False)[:4200]
+            "CORE BARANGEL CANON:\\n" + json.dumps(data, ensure_ascii=False)[:10500]
+            + "\\n\\nSTRUCTURED PROJECT INDEX:\\n" + json.dumps(project_index, ensure_ascii=False)[:4200]
+            + "\\n\\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\\n"
+            + json.dumps(visual_index, ensure_ascii=False)[:1800]
+            + "\\n\\nIMAGE/VIDEO MODEL OPTIONS AND LIMITS:\\n"
+            + json.dumps(model_index, ensure_ascii=False)[:3000]
         )
     except (OSError, ValueError, TypeError):
         return ""
