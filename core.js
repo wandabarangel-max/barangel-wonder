@@ -58,9 +58,11 @@
   // Multiple backend URLs provide host-level failover (e.g. Render + Ubuntu Docker).
   BW.backends = () => {
     const saved = localStorage.getItem('bw_backends') || localStorage.getItem('bw_backend') || '';
-    const configured = saved ? saved.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/))
-      : (window.BW_BACKENDS || [window.BW_BACKEND || '']);
-    return [...new Set(configured.map(x => {
+    const preferred = saved ? saved.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/)) : [];
+    const defaults = window.BW_BACKENDS || [window.BW_BACKEND || ''];
+    // Keep owner-selected order, but always append configured fallback hosts.
+    // This prevents a stale/single saved Render URL from disabling Hugging Face failover.
+    return [...new Set([...preferred, ...defaults].map(x => {
       let value = String(x || '').trim();
       while (value.endsWith('/')) value = value.slice(0, -1);
       try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') ? value : ''; }
