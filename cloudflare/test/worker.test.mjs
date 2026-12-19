@@ -9,21 +9,30 @@ function env(overrides = {}) {
   const objects = new Map();
   return {
     WONDER_CLOUD_TOKEN: token,
+    SUPABASE_URL: "https://project.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "test-service-role-key",
+    SUPABASE_BUCKET: "wonder-files",
     DEFAULT_MODEL: "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
     ALLOWED_MODELS: "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
     AI: { run: async () => ({ response: "Hello from Wonder Cloud" }) },
-    WONDER_FILES: {
-      put: async (key, data, options) => {
-        objects.set(key, { data: new Uint8Array(data), type: options.httpMetadata.contentType });
-        return { httpEtag: "test-etag" };
-      },
-      get: async key => {
+    fetch: async (url, init = {}) => {
+      const parsed = new URL(url);
+      const key = decodeURIComponent(parsed.pathname.split("/").slice(5).join("/"));
+      if (init.method === "POST" && parsed.pathname.includes("/storage/v1/object/")) {
+        objects.set(key, { data: new Uint8Array(init.body), type: init.headers["Content-Type"] });
+        return new Response(JSON.stringify({ Key: key }), { status: 200, headers: { ETag: "test-etag" } });
+      }
+      if (init.method === "GET") {
         const item = objects.get(key);
-        if (!item) return null;
-        return { body: new Response(item.data).body, size: item.data.length,
-          httpMetadata: { contentType: item.type }, httpEtag: "test-etag" };
-      },
-      delete: async key => objects.delete(key),
+        if (!item) return new Response("Not found", { status: 404 });
+        return new Response(item.data, { status: 200, headers: { "Content-Type": item.type, ETag: "test-etag" } });
+      }
+      if (init.method === "DELETE") {
+        const body = JSON.parse(init.body);
+        for (const item of body.prefixes) objects.delete(item);
+        return new Response("{}", { status: 200 });
+      }
+      return new Response("Not found", { status: 404 });
     },
     DB: {
       prepare: () => ({
@@ -37,13 +46,14 @@ function env(overrides = {}) {
   };
 }
 
-test("health endpoint reports configured cloud bindings", async () => {
+test("health endpoint reports configured cloud services", async () => {
   const response = await worker.fetch(new Request("https://wonder.test/health"), env());
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.equal(data.ok, true);
   assert.equal(data.llm, true);
   assert.equal(data.storage, true);
+  assert.equal(data.storage_provider, "supabase");
   assert.equal(data.metadata, true);
 });
 
@@ -87,7 +97,7 @@ test("storage rejects path traversal", async () => {
   assert.equal(response.status, 400);
 });
 
-test("R2 storage writes and reads authenticated image objects", async () => {
+test("Supabase storage uploads, downloads and deletes authenticated image objects", async () => {
   const bindings = env();
   const upload = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/test.png", {
     method: "PUT", headers: { Authorization: "Bearer " + token, "Content-Type": "image/png" },
@@ -100,4 +110,8 @@ test("R2 storage writes and reads authenticated image objects", async () => {
   assert.equal(download.status, 200);
   assert.equal(download.headers.get("content-type"), "image/png");
   assert.deepEqual([...new Uint8Array(await download.arrayBuffer())], [1, 2, 3, 4]);
+  const remove = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/test.png", {
+    method: "DELETE", headers: { Authorization: "Bearer " + token },
+  }), bindings);
+  assert.equal(remove.status, 200);
 });

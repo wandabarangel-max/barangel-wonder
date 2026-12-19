@@ -103,27 +103,59 @@ async function chat(request, env) {
   return json({ id: crypto.randomUUID(), object: "chat.completion", model,
     choices: [{ index: 0, message: { role: "assistant", content: answer }, finish_reason: "stop" }] });
 }
+function supabaseObjectUrl(env, key) {
+  const base = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
+  const bucket = encodeURIComponent(env.SUPABASE_BUCKET || "wonder-files");
+  const path = key.split("/").map(encodeURIComponent).join("/");
+  return base + "/storage/v1/object/" + bucket + "/" + path;
+}
+function supabaseHeaders(env, extra = {}) {
+  return { "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+    "apikey": env.SUPABASE_SERVICE_ROLE_KEY, ...extra };
+}
+async function upstreamError(response) {
+  const detail = (await response.text()).slice(0, 240);
+  return json({ error: "Supabase Storage request failed (" + response.status + ")" +
+    (detail ? ": " + detail : "") }, response.status >= 400 && response.status < 500 ? 502 : 503);
+}
 async function storage(request, env, key) {
   if (!authorized(request, env)) return json({ error: "Cloud storage authorization failed" }, 401);
-  if (!env.WONDER_FILES || !env.DB) return json({ error: "R2 or D1 binding is missing" }, 503);
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !env.DB)
+    return json({ error: "Supabase Storage credentials or D1 metadata binding are missing" }, 503);
+  const fetcher = env.fetch || fetch;
   if (request.method === "PUT") {
     const type = (request.headers.get("Content-Type") || "application/octet-stream").split(";")[0];
     if (!/^(image\/|video\/|audio\/|application\/pdf$|text\/)/.test(type)) return json({ error: "File type is not allowed" }, 415);
     const data = await request.arrayBuffer();
     if (!data.byteLength || data.byteLength > MAX_FILE_BYTES) return json({ error: "File must be between 1 byte and 25 MB" }, 413);
-    const object = await env.WONDER_FILES.put(key, data, { httpMetadata: { contentType: type } });
+    const upstream = await fetcher(supabaseObjectUrl(env, key), {
+      method: "POST", headers: supabaseHeaders(env, { "Content-Type": type, "x-upsert": "true" }), body: data
+    });
+    if (!upstream.ok) return upstreamError(upstream);
+    const etag = upstream.headers.get("ETag") || "";
     await env.DB.prepare("INSERT INTO stored_objects(object_key,content_type,size_bytes,etag) VALUES(?,?,?,?) ON CONFLICT(object_key) DO UPDATE SET content_type=excluded.content_type,size_bytes=excluded.size_bytes,etag=excluded.etag,updated_at=CURRENT_TIMESTAMP")
-      .bind(key, type, data.byteLength, object.httpEtag || "").run();
-    return json({ ok: true, key, size: data.byteLength, content_type: type, etag: object.httpEtag || "" }, 201);
+      .bind(key, type, data.byteLength, etag).run();
+    return json({ ok: true, key, size: data.byteLength, content_type: type, etag }, 201);
   }
   if (request.method === "GET") {
-    const object = await env.WONDER_FILES.get(key);
-    if (!object) return json({ error: "Object not found" }, 404);
-    return new Response(object.body, { headers: { "content-type": object.httpMetadata?.contentType || "application/octet-stream",
-      "content-length": String(object.size), "cache-control": "private, max-age=60", "etag": object.httpEtag || "" } });
+    const upstream = await fetcher(supabaseObjectUrl(env, key), {
+      method: "GET", headers: supabaseHeaders(env)
+    });
+    if (upstream.status === 404) return json({ error: "Object not found" }, 404);
+    if (!upstream.ok) return upstreamError(upstream);
+    const data = await upstream.arrayBuffer();
+    return new Response(data, { headers: { "content-type": upstream.headers.get("Content-Type") || "application/octet-stream",
+      "content-length": String(data.byteLength), "cache-control": "private, max-age=60",
+      "etag": upstream.headers.get("ETag") || "" } });
   }
   if (request.method === "DELETE") {
-    await env.WONDER_FILES.delete(key);
+    const base = String(env.SUPABASE_URL).replace(/\/+$/, "");
+    const bucket = encodeURIComponent(env.SUPABASE_BUCKET || "wonder-files");
+    const upstream = await fetcher(base + "/storage/v1/object/" + bucket, {
+      method: "DELETE", headers: supabaseHeaders(env, { "Content-Type": "application/json" }),
+      body: JSON.stringify({ prefixes: [key] })
+    });
+    if (!upstream.ok) return upstreamError(upstream);
     await env.DB.prepare("DELETE FROM stored_objects WHERE object_key=?").bind(key).run();
     return json({ ok: true, deleted: key });
   }
@@ -137,12 +169,14 @@ export default {
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         return json({ ok: true, service: "Wonder AI Cloud", llm: !!env.AI,
-          storage: !!env.WONDER_FILES, metadata: !!env.DB, default_model: env.DEFAULT_MODEL || null }, 200, headers);
+          storage: !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
+          metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")
         return await chat(request, env);
       if (url.pathname === "/v1/storage" && request.method === "GET") {
         if (!authorized(request, env)) return json({ error: "Cloud storage authorization failed" }, 401, headers);
+        if (!env.DB) return json({ error: "D1 metadata binding is missing" }, 503, headers);
         const prefix = (url.searchParams.get("prefix") || "").slice(0, 100);
         const rows = await env.DB.prepare("SELECT object_key,content_type,size_bytes,created_at,updated_at FROM stored_objects WHERE object_key LIKE ? ORDER BY updated_at DESC LIMIT 100")
           .bind(prefix + "%").all();

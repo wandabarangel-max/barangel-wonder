@@ -8,13 +8,10 @@ account_id = "e57e909f4ff093995bf299cb727c447d"
 DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
 ALLOWED_MODELS = "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 CORS_ORIGINS = "https://wandabarangel-max.github.io"
+SUPABASE_BUCKET = "wonder-files"
 
 [ai]
 binding = "AI"
-
-[[r2_buckets]]
-binding = "WONDER_FILES"
-bucket_name = "barangel-wonder-files"
 
 [[d1_databases]]
 binding = "DB"
