@@ -50,7 +50,9 @@
       "Study machine elements, manufacturing and design methods",
       "Use CAD, calculations and simulation to justify a design",
       "Document inspection, testing, maintenance and improvements"
-    ]
+    ],
+    "visual_category": "engineering",
+    "visual_endpoint": "/api/barangel/visuals?category=engineering"
   },
   {
     "id": "automotive",
@@ -102,7 +104,9 @@
       "Understand automotive electricity and electronic diagnostics",
       "Compare ICE, hybrid and electric architectures",
       "Practise structured inspection and evidence-based fault diagnosis"
-    ]
+    ],
+    "visual_category": "automotive",
+    "visual_endpoint": "/api/barangel/visuals?category=automotive"
   },
   {
     "id": "energy",
@@ -154,7 +158,9 @@
       "Understand storage, inverters, control and protection",
       "Perform energy balances and lifecycle comparisons",
       "Validate concepts using measured data and recognised standards"
-    ]
+    ],
+    "visual_category": "energy",
+    "visual_endpoint": "/api/barangel/visuals?category=energy"
   },
   {
     "id": "ai",
@@ -206,7 +212,9 @@
       "Study machine learning and neural-network fundamentals",
       "Build retrieval, tool-use and multimodal applications",
       "Evaluate accuracy, privacy, cost and failure behaviour"
-    ]
+    ],
+    "visual_category": "robotics",
+    "visual_endpoint": "/api/barangel/visuals?category=robotics"
   },
   {
     "id": "robotics",
@@ -258,7 +266,9 @@
       "Understand feedback, control loops and kinematics",
       "Simulate robot motion and sensing",
       "Test safe prototypes with documented limits"
-    ]
+    ],
+    "visual_category": "robotics",
+    "visual_endpoint": "/api/barangel/visuals?category=robotics"
   },
   {
     "id": "electrical",
@@ -310,7 +320,9 @@
       "Understand machines and power electronics",
       "Explore sensors, digital logic and embedded systems",
       "Use simulation and qualified supervision for practical work"
-    ]
+    ],
+    "visual_category": "energy",
+    "visual_endpoint": "/api/barangel/visuals?category=energy"
   },
   {
     "id": "agri",
@@ -362,7 +374,9 @@
       "Learn irrigation, processing, storage and sensing",
       "Calculate capacity, power, water and cost",
       "Test with users and record productivity and maintenance outcomes"
-    ]
+    ],
+    "visual_category": "agriculture",
+    "visual_endpoint": "/api/barangel/visuals?category=agriculture"
   },
   {
     "id": "water",
@@ -414,7 +428,9 @@
       "Understand water-quality parameters and treatment stages",
       "Learn sampling, testing and maintenance plans",
       "Validate drinking-water systems against applicable standards before use"
-    ]
+    ],
+    "visual_category": "water",
+    "visual_endpoint": "/api/barangel/visuals?category=water"
   },
   {
     "id": "materials",
@@ -466,7 +482,9 @@
       "Understand machining, forming, joining and casting",
       "Study inspection, defects and failure mechanisms",
       "Develop process plans and quality records"
-    ]
+    ],
+    "visual_category": "materials",
+    "visual_endpoint": "/api/barangel/visuals?category=materials"
   },
   {
     "id": "construction",
@@ -518,7 +536,9 @@
       "Understand foundations, building services and site constraints",
       "Learn codes, inspection and project quality",
       "Work under qualified design and site supervision"
-    ]
+    ],
+    "visual_category": "construction",
+    "visual_endpoint": "/api/barangel/visuals?category=construction"
   },
   {
     "id": "consumer",
@@ -570,7 +590,9 @@
       "Study common failure modes and maintenance records",
       "Compare efficiency, safety and repairability",
       "Leave hazardous mains repairs to qualified technicians"
-    ]
+    ],
+    "visual_category": "engineering",
+    "visual_endpoint": "/api/barangel/visuals?category=engineering"
   },
   {
     "id": "philosophy",
@@ -625,6 +647,8 @@
       "Generate and compare concepts with calculations",
       "Prototype under appropriate supervision and test against evidence",
       "Document results, limitations, improvements and next steps"
-    ]
+    ],
+    "visual_category": "universe",
+    "visual_endpoint": "/api/barangel/visuals?category=universe"
   }
 ]

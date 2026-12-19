@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "title": "Wonder AI Media Model Catalogue",
+  "policy": "Open weights do not mean free hosted inference. Hosted quotas, Magicubes, GPU availability, model access and licenses can change. Never describe an endpoint as unlimited free.",
+  "image": [
+    {
+      "id": "modelscope-z-image-turbo",
+      "provider": "ModelScope Inference API",
+      "model": "Tongyi-MAI/Z-Image-Turbo",
+      "origin": "China / Alibaba Tongyi-MAI",
+      "task": [
+        "text-to-image"
+      ],
+      "license": "Apache-2.0",
+      "hosted_api": "https://api-inference.modelscope.ai/v1/images/generations",
+      "hosted_cost_note": "ModelScope model page lists 1 Magicube per call. Platform announcements describe free daily inference allowances, but quota and eligibility must be checked in the account; not guaranteed unlimited.",
+      "recommendation": "Primary additional image provider for photorealistic African technology concepts and bilingual text rendering.",
+      "sources": [
+        "https://www.modelscope.cn/models/Tongyi-MAI/Z-Image-Turbo",
+        "https://github.com/Tongyi-MAI/Z-Image"
+      ]
+    },
+    {
+      "id": "cloudflare-flux-2-klein-4b",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "origin": "International hosted model",
+      "task": [
+        "text-to-image",
+        "multi-reference image editing"
+      ],
+      "license": "Partner model; follow current BFL/Cloudflare terms, not Apache-2.0",
+      "hosted_cost_note": "Workers AI free allocation is 10,000 Neurons/day across eligible usage; overage requires Workers Paid. Model uses multipart input; 4 inference steps are fixed.",
+      "recommendation": "Fast hosted image generation and reference-based editing where available under the account quota.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    },
+    {
+      "id": "cloudflare-flux-1-schnell",
+      "provider": "Cloudflare Workers AI",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
+      "origin": "International hosted model",
+      "task": [
+        "text-to-image"
+      ],
+      "license": "Partner model; follow current BFL/Cloudflare terms",
+      "hosted_cost_note": "Uses the same daily Workers AI allocation; keep as fallback rather than assuming unlimited availability.",
+      "recommendation": "Simple, fast fallback image generation.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    }
+  ],
+  "video": [
+    {
+      "id": "modelscope-wan-2-2",
+      "provider": "ModelScope Inference API",
+      "model": "muse/Wan2.2-T2V-A14B-FP8",
+      "image_to_video_model": "muse/Wan2.2-I2V-A14B-FP8",
+      "origin": "China / Alibaba Wan community ecosystem",
+      "task": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "license": "Apache-2.0 for Wan 2.2 model family; verify the exact hosted model card and any community repackaging terms",
+      "hosted_api": "https://api-inference.modelscope.ai/v1/videos/generations",
+      "hosted_cost_note": "Model cards list about 17 Magicubes per generation. ModelScope advertises free daily API allowances, but video credits are consumed and access is not guaranteed free or unlimited.",
+      "recommendation": "Primary hosted open-weight video route to connect to Wonder. Use short 3-second tests first, then scale only after checking quota.",
+      "sources": [
+        "https://www.modelscope.cn/models/muse/Wan2.2-T2V-A14B-FP8",
+        "https://www.modelscope.cn/models/muse/Wan2.2-I2V-A14B-FP8",
+        "https://github.com/Wan-Video/Wan2.2"
+      ]
+    },
+    {
+      "id": "wan-2-2-local",
+      "provider": "Self-hosted GPU / ComfyUI",
+      "model": "Wan2.2-TI2V-5B",
+      "origin": "China / Alibaba Wan",
+      "task": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "license": "Apache-2.0",
+      "hosted_cost_note": "No hosted API charge if run on hardware you control, but GPU, electricity, storage and setup are real costs. Official guide indicates at least 24 GB VRAM for 720p single-GPU inference; not suitable for the user's 15 GB T4 as a reliable production route.",
+      "recommendation": "Long-term self-hosted option if a suitable GPU becomes available; not the first deployment target.",
+      "sources": [
+        "https://github.com/Wan-Video/Wan2.2"
+      ]
+    },
+    {
+      "id": "hunyuan-video-1-5",
+      "provider": "Self-hosted GPU / hosted demo",
+      "model": "HunyuanVideo-1.5",
+      "origin": "China / Tencent Hunyuan",
+      "task": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "license": "Tencent Hunyuan Community License with territorial and use restrictions; review before any deployment or distribution",
+      "hosted_cost_note": "Open weights but still requires substantial GPU. Do not assume a free production API.",
+      "recommendation": "Research alternative only after a legal and hardware review.",
+      "sources": [
+        "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+        "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "ltx-2-3",
+      "provider": "ModelScope / self-hosted GPU",
+      "model": "LTX-2.3",
+      "origin": "International / Lightricks",
+      "task": [
+        "text-to-video",
+        "image-to-video",
+        "synchronized audio-video"
+      ],
+      "license": "LTX community license; check the current terms for commercial eligibility and distribution",
+      "hosted_cost_note": "ModelScope lists a hosted inference option at 17 Magicubes/call; self-hosting requires significant GPU resources.",
+      "recommendation": "Secondary research route for future audio-video and multi-shot film workflows.",
+      "sources": [
+        "https://huggingface.co/Lightricks/LTX-2.3",
+        "https://modelscope.cn/models/Lightricks/LTX-2.3"
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "name": "ModelScope",
+      "region": "China-origin, international endpoint available",
+      "role": "First provider to test for hosted Z-Image and Wan video generation",
+      "free_status": "Platform announces free daily API quotas, while individual model cards show Magicubes per call. Treat generation credits as limited and verify account balance before large jobs.",
+      "links": [
+        "https://modelscope.ai/my/myaccesstoken",
+        "https://modelscope.ai/models?filter=inference_type&page=2&tabKey=task",
+        "https://modelscope.ai/civision"
+      ]
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "region": "Global",
+      "role": "Best existing low-friction image API integration and model fallback",
+      "free_status": "10,000 Neurons/day free allocation across Workers AI; daily reset; overage requires paid plan.",
+      "links": [
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://developers.cloudflare.com/workers-ai/models/"
+      ]
+    },
+    {
+      "name": "Hugging Face ZeroGPU Spaces",
+      "region": "Global",
+      "role": "Manual model testing and demos; not a dependable production backend API",
+      "free_status": "Free accounts have a limited daily GPU quota (currently documented as 5 minutes/day) and queueing. Inference Providers do not include monthly credits for Free accounts.",
+      "links": [
+        "https://huggingface.co/docs/hub/spaces-zerogpu",
+        "https://huggingface.co/docs/inference-providers/main/pricing"
+      ]
+    }
+  ]
+}

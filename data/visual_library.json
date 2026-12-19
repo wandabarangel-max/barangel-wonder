@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "title": "barAngel Visual Research Library",
+  "description": "Curated visual search categories and original generation briefs. Reference images are fetched on demand from Wikimedia Commons; every returned item carries source and license metadata.",
+  "endpoint": "/api/barangel/visuals",
+  "reference_policy": {
+    "founder": "Use only founder images the user has explicitly supplied and approved. Never infer or invent the founder's facial or physical features.",
+    "technical": "Use real source images for factual machinery, engineering parts, buildings and scientific reference. Keep source attribution and license metadata attached.",
+    "cinematic": "Use original generated visual concepts for fictional SHAMAYIM scenes. Label speculative technology as concept art, not documentary evidence.",
+    "reuse": "Check each returned license and attribution before downloading, modifying or publishing."
+  },
+  "style_canon": "Realistic cinematic Afro-futurism; African-rooted design, advanced African engineering and industry, royal black/purple/gold visual language where appropriate, detailed materials and lighting, never cartoonish or stereotyped.",
+  "categories": [
+    {
+      "id": "universe",
+      "title": "BARANGEL SHAMAYIM Universe",
+      "commons_query": "African modern architecture futuristic city skyline African urban architecture",
+      "generation_prompt": "An original cinematic establishing shot of the BARANGEL SHAMAYIM universe: a vast African-rooted high-technology civilisation, royal architectural language, advanced research towers, clean energy infrastructure, lush landscape, cinematic atmospheric depth, photorealistic production design. Do not imitate existing film franchises."
+    },
+    {
+      "id": "founder",
+      "title": "Founder visual references",
+      "commons_query": "African technology entrepreneur inventor engineering laboratory portrait",
+      "generation_prompt": "Use the user's explicitly approved founder reference image to preserve identity and facial likeness. Place the same recognisable founder in a cinematic African high-technology command centre with engineering displays, refined royal black and gold accents and realistic lighting. Do not invent or alter identity traits."
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering and fabrication",
+      "commons_query": "mechanical engineering workshop machining welding fabrication industrial machinery",
+      "generation_prompt": "Photorealistic African engineering innovation laboratory with precision machine tools, fabrication benches, CAD workstations, real mechanical components, organised tooling and professional industrial lighting."
+    },
+    {
+      "id": "automotive",
+      "title": "Automotive and SHAMAYIM R1",
+      "commons_query": "hybrid electric vehicle powertrain engine transmission automotive engineering",
+      "generation_prompt": "Original royal African-rooted performance vehicle concept for SHAMAYIM R1, technically plausible hybrid packaging, elegant aerodynamic bodywork, detailed chassis and powertrain visualisation, cinematic studio lighting. Label all unverified systems as concept design."
+    },
+    {
+      "id": "energy",
+      "title": "Energy and storage",
+      "commons_query": "electric generator alternator battery energy storage solar microgrid industrial power",
+      "generation_prompt": "High-detail engineering visualisation of an African energy research campus with generators, battery storage, solar arrays, power electronics and thermal systems, realistic scale and labelled system zones."
+    },
+    {
+      "id": "robotics",
+      "title": "AI robotics and mechatronics",
+      "commons_query": "industrial robot arm robotic automation mechatronics sensors control system",
+      "generation_prompt": "Cinematic but technically grounded African robotics laboratory with collaborative industrial robots, sensors, actuators, embedded electronics and control workstations."
+    },
+    {
+      "id": "agriculture",
+      "title": "Agricultural technology",
+      "commons_query": "agricultural machinery irrigation food processing equipment Africa",
+      "generation_prompt": "Advanced African agricultural technology campus combining mechanised farming, irrigation, food processing, practical machinery and productive landscapes; realistic equipment and local context."
+    },
+    {
+      "id": "water",
+      "title": "Water and environment",
+      "commons_query": "water purification treatment plant rainwater harvesting pumping station",
+      "generation_prompt": "Photorealistic water technology research and utility facility showing filtration, pumps, storage, monitoring and sustainable water infrastructure serving an African community."
+    },
+    {
+      "id": "materials",
+      "title": "Materials and manufacturing",
+      "commons_query": "materials science laboratory metal fabrication CNC machining additive manufacturing",
+      "generation_prompt": "Professional materials and manufacturing research centre with metal specimens, metrology, CNC equipment, welding and additive manufacturing, accurate industrial details."
+    },
+    {
+      "id": "construction",
+      "title": "Construction and infrastructure",
+      "commons_query": "African sustainable architecture infrastructure bridge building construction",
+      "generation_prompt": "Original African-rooted future city district with advanced housing, transport, bridges, public services and sustainable infrastructure, cinematic photorealism."
+    },
+    {
+      "id": "university",
+      "title": "barAngel Virtual University",
+      "commons_query": "engineering university laboratory lecture hall science research campus",
+      "generation_prompt": "Immersive barAngel Virtual University campus with engineering lecture theatres, virtual research library, laboratories, digital twin studios and practical workshops, cinematic African design."
+    },
+    {
+      "id": "cinema",
+      "title": "Cinematic production and movie scenes",
+      "commons_query": "film production studio virtual production LED volume camera stage",
+      "generation_prompt": "Professional virtual production stage for an original African science-fiction film, camera rigs, LED environment, lighting grid, production monitors and cinematic atmosphere."
+    }
+  ]
+}

@@ -29,8 +29,8 @@ import video     # noqa: E402
 import search    # noqa: E402
 import media as media_tools  # noqa: E402
 
-VERSION = "2.1.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site"}
+VERSION = "2.2.0"
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "visual_library", "media_models"}
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
@@ -512,6 +512,37 @@ def media_upload(name):
     if not p.exists():
         return fail("Not found.", 404)
     return send_file(p)
+
+
+@app.get("/api/barangel/visuals")
+@auth.rate("visuals", 30, 60)
+def api_barangel_visuals():
+    """Pull licensed reference-image candidates from Wikimedia Commons on demand."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent / "data" / "visual_library.json"
+    try:
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fail("The barAngel visual library is temporarily unavailable.", 503)
+    categories = catalog.get("categories") or []
+    category_id = (request.args.get("category") or "").strip()[:80]
+    query = (request.args.get("q") or "").strip()[:200]
+    selected = next((item for item in categories if item.get("id") == category_id), None)
+    if not query and selected:
+        query = selected.get("commons_query") or selected.get("title") or ""
+    if not query:
+        return jsonify(ok=True, catalog=catalog, results=[], message="Choose a category or provide a search query.")
+    try:
+        limit = max(1, min(int(request.args.get("limit") or 8), 12))
+        results = search.commons_images(query, limit)
+        return jsonify(ok=True, category=category_id or None, query=query, results=results,
+                        source="Wikimedia Commons",
+                        note="Review each item's license and attribution before reuse.")
+    except Exception:
+        app.logger.exception("barAngel visual reference search failed")
+        return fail("Reference-image search is temporarily unavailable. Try again shortly.", 502)
 
 
 @app.get("/api/data/<name>")

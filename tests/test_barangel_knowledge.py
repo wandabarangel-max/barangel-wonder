@@ -26,6 +26,19 @@ class BarAngelKnowledgeTests(unittest.TestCase):
             self.assertTrue(subject.get("slot"))
             self.assertIn(subject.get("bot"), {"innovation-scout", "engineer-tutor", "technologist-tutor", "technician-tutor", "resource-scout", "source-analyst"})
 
+    def test_structured_project_and_visual_catalogues_are_available(self):
+        root = Path(__file__).resolve().parents[1] / "data"
+        projects = json.loads((root / "barangel_projects.json").read_text(encoding="utf-8"))
+        visuals = json.loads((root / "visual_library.json").read_text(encoding="utf-8"))
+        models = json.loads((root / "media_models.json").read_text(encoding="utf-8"))
+        project_ids = {p["id"] for p in projects["projects"]}
+        self.assertIn("SHAMAYIM-R1", project_ids)
+        self.assertIn("BAIE-001", project_ids)
+        self.assertIn("WONDER-AI-001", project_ids)
+        self.assertIn("founder", {v["id"] for v in visuals["categories"]})
+        self.assertTrue(any(m["id"] == "modelscope-wan-2-2" for m in models["video"]))
+        self.assertTrue(any(m["id"] == "modelscope-z-image-turbo" for m in models["image"]))
+
     def test_chat_prompt_requires_clear_formatting_and_real_media_sources(self):
         prompt = prompts.build("general")
         self.assertIn("OUTPUT AND CHAT DISPLAY CONTRACT", prompt)
@@ -39,6 +52,8 @@ class BarAngelKnowledgeTests(unittest.TestCase):
         self.assertIn("SHAMAYIM R1", prompt)
         self.assertIn("BARANGEL CONCEPT", prompt)
         self.assertIn("Technologist", prompt)
+        self.assertIn("BA-SH-001", prompt)
+        self.assertIn("/api/barangel/visuals", prompt)
 
 
 if __name__ == "__main__":

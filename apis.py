@@ -37,8 +37,8 @@ class AllFailed(Exception):
 
 ADAPTER_NAMES = {
     "chat": ["openai_chat"],
-    "image": ["openai_image", "cf_image", "fal_image", "replicate_image", "pollinations_image"],
-    "video": ["zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
+    "image": ["openai_image", "cf_image", "modelscope_image", "fal_image", "replicate_image", "pollinations_image"],
+    "video": ["modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
     "stt": ["groq_stt", "cf_stt"],
 }
 
@@ -97,9 +97,15 @@ DEFAULT_APIS = [
     _a("ollama-chat", "Ollama (your own PC)", "chat", "openai_chat", "http://localhost:11434/v1",
        "qwen3:8b", "", keyless=True, enabled=False, note="only if the backend runs next to Ollama"),
     # ------------------------------------------------------------ IMAGE ----
-    _a("cf-image", "Cloudflare FLUX", "image", "cf_image", CF, "@cf/black-forest-labs/flux-1-schnell",
+    _a("cf-image-klein", "Cloudflare FLUX.2 Klein 4B", "image", "cf_image", CF,
+       "@cf/black-forest-labs/flux-2-klein-4b", "CF_KEY",
+       note="Fast text->image + reference-image editing; multipart REST input; Workers AI free allocation is limited"),
+    _a("cf-image", "Cloudflare FLUX.1 Schnell", "image", "cf_image", CF, "@cf/black-forest-labs/flux-1-schnell",
        "CF_KEY", extra={"i2i_model": "@cf/runwayml/stable-diffusion-v1-5-img2img"},
-       note="text->image + image->image, 10k neurons/day free"),
+       note="Fallback text->image + image->image; Workers AI free allocation is limited"),
+    _a("modelscope-image", "ModelScope Z-Image-Turbo", "image", "modelscope_image",
+       "https://api-inference.modelscope.ai", "Tongyi-MAI/Z-Image-Turbo", "MODELSCOPE_TOKEN",
+       note="Open Apache-2.0 Z-Image-Turbo; hosted API currently lists 1 Magicube/call; free allowance/availability may vary"),
     _a("zai-image", "Z.AI CogView", "image", "openai_image", "https://api.z.ai/api/paas/v4",
        "cogview-3-flash", "ZAI_KEY", note="text->image, $0"),
     _a("unorouter-image", "UnoRouter FLUX", "image", "openai_image", "https://api.unorouter.com/v1",
@@ -115,6 +121,11 @@ DEFAULT_APIS = [
        "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
        note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
+    _a("modelscope-video", "ModelScope Wan 2.2", "video", "modelscope_video",
+       "https://api-inference.modelscope.ai", "muse/Wan2.2-T2V-A14B-FP8", "MODELSCOPE_TOKEN",
+       extra={"i2v_model": "muse/Wan2.2-I2V-A14B-FP8", "size": "768x1280",
+              "duration": 3, "steps": 20, "guidance": 7.0},
+       note="Open Apache-2.0 Wan 2.2 T2V + I2V hosted API; model card lists 17 Magicubes/call; free credits are not guaranteed"),
     _a("agnes-video", "Agnes Video", "video", "agnes_video", "https://apihub.agnes-ai.com/v1",
        "agnes-video-2.5-flash", "AGNES_KEY", extra={"poll_url": "https://apihub.agnes-ai.com/agnesapi"},
        note="text->video"),
@@ -136,7 +147,7 @@ DEFAULT_APIS = [
 ]
 
 I2I_ADAPTERS = {"fal_image", "cf_image"}
-I2V_ADAPTERS = {"zai_video", "fal_video", "replicate_video"}
+I2V_ADAPTERS = {"modelscope_video", "zai_video", "fal_video", "replicate_video"}
 
 USAGE = {}
 
@@ -162,6 +173,13 @@ def registry():
         cloud = next((item for item in DEFAULT_APIS if item["id"] == cloud_id), None)
         if cloud:
             out.insert(0, dict(cloud))
+    # Migrate new media providers into older saved registries without overwriting
+    # the owner's existing order, settings, keys, or disabled states.
+    existing = {item.get("id") for item in out}
+    for default in DEFAULT_APIS:
+        if default.get("type") in ("image", "video") and default.get("id") not in existing:
+            out.append(dict(default))
+            existing.add(default.get("id"))
     return out
 
 

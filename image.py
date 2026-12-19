@@ -62,18 +62,68 @@ def _from_json(j):
 # ------------------------------------------------------------- adapters ----
 def cf_image(rec, prompt, aspect, image=None):
     base = resolve_base(rec)
+    model = rec["model"]
+    if model == "@cf/black-forest-labs/flux-2-klein-4b":
+        # FLUX.2 Klein uses multipart/form-data, including for text-only requests.
+        w, h = _wh(aspect)
+        fields = {"prompt": (None, prompt), "width": (None, str(w)), "height": (None, str(h))}
+        if image:
+            mime, data = apis.split_data_uri(image)
+            suffix = "jpg" if mime == "image/jpeg" else "png"
+            fields["input_image_0"] = ("reference." + suffix, data, mime)
+        r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec),
+                       files=fields, timeout=180))
+        mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
+        if mime.startswith("image/"):
+            return _image_payload(r.content, mime)
+        return _from_json(r.json())
     if image:
         model = (rec.get("extra") or {}).get("i2i_model") or "@cf/runwayml/stable-diffusion-v1-5-img2img"
         r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec), timeout=120,
                        json={"prompt": prompt, "image_b64": strip_prefix(image), "strength": 0.7, "num_steps": 20}))
         return _image_payload(r.content, r.headers.get("Content-Type", "image/png"))
-    r = check(http("POST", f"{base}/ai/run/{rec['model']}", headers=bearer(rec), timeout=90,
+    r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec), timeout=90,
                    json={"prompt": prompt, "steps": 6}))
     j = r.json()
     b = (j.get("result") or {}).get("image")
     if not b:
         raise ProviderError("Cloudflare returned no image: " + str(j)[:200])
     return {"b64": b, "mime": "image/jpeg"}
+
+
+def modelscope_image(rec, prompt, aspect, image=None):
+    """Hosted Z-Image-Turbo text-to-image using ModelScope's async inference API."""
+    if image:
+        raise Unsupported("ModelScope Z-Image-Turbo provider is configured for text-to-image only")
+    base = resolve_base(rec)
+    headers = {**bearer(rec), "Content-Type": "application/json",
+               "X-ModelScope-Async-Mode": "true"}
+    body = {"model": rec["model"], "prompt": prompt}
+    body.update(rec.get("extra") or {})
+    submit = check(http("POST", base + "/v1/images/generations", headers=headers,
+                        json=body, timeout=90)).json()
+    direct = (submit.get("images") or [])
+    if direct and isinstance(direct[0], dict) and direct[0].get("url"):
+        return _download(direct[0]["url"])
+    task_id = submit.get("task_id") or submit.get("id")
+    if not task_id:
+        raise ProviderError("ModelScope image API returned no task id: " + str(submit)[:220])
+    deadline = time.time() + 420
+    while time.time() < deadline:
+        result = check(http("GET", f"{base}/v1/tasks/{task_id}",
+                            headers={**bearer(rec), "X-ModelScope-Task-Type": "image_generation"},
+                            timeout=45)).json()
+        state = str(result.get("task_status") or result.get("status") or "").upper()
+        if state in ("SUCCEED", "SUCCESS", "COMPLETED"):
+            urls = result.get("output_images") or []
+            url = urls[0] if urls else first_url(result, (".png", ".jpg", ".jpeg", ".webp"))
+            if not url:
+                raise ProviderError("ModelScope completed image task without an image URL")
+            return _download(url)
+        if state in ("FAILED", "FAIL", "ERROR", "CANCELLED", "CANCELED"):
+            raise ProviderError("ModelScope image task failed: " + str(result.get("errors") or result)[:220])
+        time.sleep(4)
+    raise ProviderError("ModelScope image generation timed out")
 
 
 def openai_image(rec, prompt, aspect, image=None):
@@ -127,7 +177,7 @@ def pollinations_image(rec, prompt, aspect, image=None):
     return _image_payload(r.content, r.headers.get("Content-Type", ""))
 
 
-ADAPTERS = {"cf_image": cf_image, "openai_image": openai_image, "fal_image": fal_image,
+ADAPTERS = {"cf_image": cf_image, "modelscope_image": modelscope_image, "openai_image": openai_image, "fal_image": fal_image,
             "replicate_image": replicate_image, "pollinations_image": pollinations_image}
 
 
