@@ -9,7 +9,7 @@ import apis
 
 
 class ImageOutputTests(unittest.TestCase):
-    PNG = b"\\x89PNG\\r\\n\\x1a\\n" + b"test-image-data"
+    PNG = b"\x89PNG\r\n\x1a\n" + b"test-image-data"
 
     def test_accepts_real_png_payload_and_normalises_mime(self):
         result = image._image_payload(self.PNG, "text/html")
