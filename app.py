@@ -95,6 +95,74 @@ def status():
                    youtube=bool(os.environ.get("YOUTUBE_KEY")), web_search=bool(os.environ.get("BRAVE_SEARCH_KEY")),
                    cloud_configured=store.cloud_configured(), admin=auth.configured())
 
+@app.get("/api/diagnostics")
+def diagnostics():
+    """Read-only connection diagnostics. Never returns credentials or performs paid generations."""
+    groups = {}
+    for rec in apis.registry():
+        kind = rec.get("type", "other")
+        row = {
+            "id": rec.get("id"),
+            "name": rec.get("name"),
+            "model": rec.get("model"),
+            "enabled": bool(rec.get("enabled", True)),
+            "configured": bool(apis.key_of(rec) or rec.get("keyless")),
+            "ready": bool(apis.ready(rec)),
+            "reason": apis.why_not(rec),
+            "usage": apis.USAGE.get(rec.get("id"), {"ok": 0, "fail": 0})
+        }
+        groups.setdefault(kind, []).append(row)
+
+    worker_url = (os.environ.get("WONDER_CLOUD_URL") or "").strip().rstrip("/")
+    worker = {"configured": bool(worker_url), "reachable": False, "http_status": None,
+              "llm": False, "storage": False, "metadata": False}
+    if worker_url:
+        try:
+            response = requests.get(worker_url + "/health", timeout=5,
+                                     headers={"Accept": "application/json"})
+            worker["http_status"] = response.status_code
+            if response.ok:
+                payload = response.json()
+                if not isinstance(payload, dict):
+                    raise ValueError("Worker health response is not an object")
+                worker.update({
+                    "reachable": bool(payload.get("ok")),
+                    "llm": bool(payload.get("llm")),
+                    "storage": bool(payload.get("storage")),
+                    "metadata": bool(payload.get("metadata")),
+                    "storage_provider": payload.get("storage_provider")
+                })
+            else:
+                worker["error"] = "Worker health endpoint returned HTTP " + str(response.status_code)
+        except requests.RequestException:
+            worker["error"] = "Worker health endpoint could not be reached"
+        except ValueError:
+            worker["error"] = "Worker health endpoint did not return JSON"
+
+    configured_counts = {
+        kind: sum(1 for item in rows if item["ready"])
+        for kind, rows in groups.items()
+    }
+    return jsonify(
+        ok=True,
+        version=VERSION,
+        checked_at=int(time.time()),
+        policy="Read-only checks only. Provider readiness means credentials/configuration exist; it does not prove generation works.",
+        providers=groups,
+        ready_counts=configured_counts,
+        cloud_worker=worker,
+        storage={
+            "supabase_configured": bool(os.environ.get("SUPABASE_URL") and
+                (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY"))),
+            "github_publishing_configured": bool(store.gh_conf())
+        },
+        integrations={
+            "web_search": bool(os.environ.get("BRAVE_SEARCH_KEY") or os.environ.get("TAVILY_API_KEY")),
+            "youtube": bool(os.environ.get("YOUTUBE_KEY")),
+            "admin": auth.configured()
+        }
+    )
+
 
 # ------------------------------------------------ Shared Intelligence Core ----
 def _barangel_memory_context(owner):
