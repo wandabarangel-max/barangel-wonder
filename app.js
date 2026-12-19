@@ -178,15 +178,40 @@
       section('Research frontiers',r.research)+
       section('Engineering challenges',r.challenges)+
       section('Practical project directions',r.projects)+
+      '<section class="ba-tech-detail-section"><h3>Reference image library</h3><p class="mut">Pull real, licensed reference images for this field. Source, artist and license information stay attached to each result.</p><button class="btn gold sm" type="button" data-tech-pull-images>Pull reference images</button><div class="ba-tech-visual-results" data-tech-visual-results aria-live="polite"></div></section>'+
       '<section class="ba-tech-detail-section"><h3>African applications and opportunities</h3><p>'+esc(r.africa || 'Investigate local needs, skills, infrastructure, climate, affordability and maintenance capacity before selecting a solution.')+'</p></section>'+
       section('Suggested learning pathway',r.pathway)+
       '<section class="ba-tech-detail-section"><h3>Explore with barAngel AI</h3><p class="mut">Choose a specialist bot. Each one opens a focused research workspace with this technology field as its context.</p><div class="ba-tech-bot-grid">'+bots.map(([id,name,desc])=>'<button class="ba-tech-bot" data-tech-bot-open="'+id+'"><b>'+name+'</b><small>'+desc+'</small><span>Open bot →</span></button>').join('')+'</div></section>'+
       '<section class="ba-tech-detail-section"><h3>Research openers</h3><div class="btns"><button class="btn gold sm" data-tech-open-action="research">Explore this field</button><button class="btn sm" data-tech-open-action="frontier">Frontier research</button><button class="btn sm" data-tech-open-action="project">Develop an invention</button></div></section>'+
       '</div>';
     const o = BW.sheet(html);
-    o.addEventListener('click', e => {
+    o.addEventListener('click', async e => {
       const botButton=e.target.closest('[data-tech-bot-open]');
       const actionButton=e.target.closest('[data-tech-open-action]');
+      const imageButton=e.target.closest('[data-tech-pull-images]');
+      if(imageButton){
+        const holder=o.querySelector('[data-tech-visual-results]');
+        imageButton.disabled=true;
+        imageButton.textContent='Searching licensed references…';
+        holder.innerHTML='<p class="mut">Searching Wikimedia Commons for relevant reference images…</p>';
+        try{
+          const category=encodeURIComponent(r.visual_category||'engineering');
+          const data=await BW.api('/api/barangel/visuals?category='+category,{timeout:45000});
+          const rows=data.results||[];
+          holder.innerHTML=rows.length?'<div class="ba-tech-visual-grid">'+rows.map(item=>
+            '<a class="ba-tech-visual-card" href="'+esc(item.url||'#')+'" target="_blank" rel="noopener noreferrer">'+
+            '<img src="'+esc(item.thumb||'')+'" alt="'+esc(item.title||'Reference image')+'" loading="lazy" onerror="this.style.display=\'none\'">'+
+            '<span><b>'+esc(item.title||'Reference image')+'</b><small>'+esc(item.license||'License not listed')+
+            (item.artist?' · '+esc(item.artist):'')+'</small></span></a>'
+          ).join('')+'</div>':'<p class="mut">No reference images were returned for this category. Try a more specific search in Research.</p>';
+        }catch(err){
+          holder.innerHTML='<p class="mut">Image retrieval could not complete: '+esc(err.message||'backend unavailable')+'. Try again when the backend is online.</p>';
+        }finally{
+          imageButton.disabled=false;
+          imageButton.textContent='Pull reference images';
+        }
+        return;
+      }
       if(!botButton && !actionButton)return;
       const botMap={
         'innovation-scout':['innovation-scout',prompt],
