@@ -28,11 +28,11 @@ def _load_barangel_knowledge():
                     "license": model.get("license"), "hosted_cost_note": model.get("hosted_cost_note")
                 })
         return (
-            "CORE BARANGEL CANON:\\n" + json.dumps(data, ensure_ascii=False)[:10500]
-            + "\\n\\nSTRUCTURED PROJECT INDEX:\\n" + json.dumps(project_index, ensure_ascii=False)[:4200]
-            + "\\n\\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\\n"
+            "CORE BARANGEL CANON:\n" + json.dumps(data, ensure_ascii=False)[:15500]
+            + "\n\nSTRUCTURED PROJECT INDEX:\n" + json.dumps(project_index, ensure_ascii=False)[:4200]
+            + "\n\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\n"
             + json.dumps(visual_index, ensure_ascii=False)[:1800]
-            + "\\n\\nIMAGE/VIDEO MODEL OPTIONS AND LIMITS:\\n"
+            + "\n\nIMAGE/VIDEO MODEL OPTIONS AND LIMITS:\n"
             + json.dumps(model_index, ensure_ascii=False)[:3000]
         )
     except (OSError, ValueError, TypeError):
@@ -104,7 +104,7 @@ def build(mode="general", agent=None):
     parts = [BASE, MODES.get(mode, MODES["general"])]
     knowledge = _load_barangel_knowledge()
     if knowledge:
-        parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\\n" + knowledge)
+        parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\n" + knowledge)
     if isinstance(agent, dict) and agent.get("name"):
         a = [f"YOU ARE NOW THE AGENT \"{str(agent['name'])[:60]}\"."]
         if agent.get("role"):
