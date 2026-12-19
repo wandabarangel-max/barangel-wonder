@@ -147,7 +147,7 @@ DEFAULT_APIS = [
 ]
 
 I2I_ADAPTERS = {"fal_image", "cf_image"}
-I2V_ADAPTERS = {"zai_video", "fal_video", "replicate_video"}
+I2V_ADAPTERS = {"modelscope_video", "zai_video", "fal_video", "replicate_video"}
 
 USAGE = {}
 
