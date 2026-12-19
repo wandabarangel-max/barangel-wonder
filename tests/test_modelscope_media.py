@@ -28,12 +28,12 @@ class ModelScopeImageTests(unittest.TestCase):
              patch.object(image, "check", side_effect=lambda r: r), \
              patch.object(image, "_download", return_value={"b64": "encoded", "mime": "image/png"}), \
              patch.object(image.time, "sleep"):
-            rec = {"base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
+            rec = {"id": "test-modelscope", "key_env": "MODELSCOPE_TOKEN", "base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
             result = image.modelscope_image(rec, "cinematic African technology city", "16:9")
         self.assertEqual(result["mime"], "image/png")
 
     def test_z_image_rejects_image_edit_mode_not_supported_by_adapter(self):
-        rec = {"base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
+        rec = {"id": "test-modelscope", "key_env": "MODELSCOPE_TOKEN", "base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
         with self.assertRaisesRegex(apis.Unsupported, "text-to-image only"):
             image.modelscope_image(rec, "edit this", "1:1", "data:image/png;base64,AAAA")
 
@@ -44,7 +44,7 @@ class ModelScopeImageTests(unittest.TestCase):
         ]
         with patch.object(image, "http", side_effect=responses), \
              patch.object(image, "check", side_effect=lambda r: r):
-            rec = {"base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
+            rec = {"id": "test-modelscope", "key_env": "MODELSCOPE_TOKEN", "base_url": "https://api-inference.modelscope.ai", "model": "Tongyi-MAI/Z-Image-Turbo"}
             with self.assertRaisesRegex(apis.ProviderError, "task failed"):
                 image.modelscope_image(rec, "test", "1:1")
 
@@ -61,7 +61,7 @@ class ModelScopeVideoTests(unittest.TestCase):
              patch.object(video, "check", side_effect=lambda r: r), \
              patch.object(video, "tmp_put", return_value="stored-video"), \
              patch.object(video, "_poll", side_effect=lambda step, timeout, every: step()[1]):
-            rec = {"base_url": "https://api-inference.modelscope.ai", "model": "muse/Wan2.2-T2V-A14B-FP8",
+            rec = {"id": "test-modelscope", "key_env": "MODELSCOPE_TOKEN", "base_url": "https://api-inference.modelscope.ai", "model": "muse/Wan2.2-T2V-A14B-FP8",
                    "extra": {"i2v_model": "muse/Wan2.2-I2V-A14B-FP8", "duration": 3}}
             job = {"public_base": "https://wonder.example"}
             url = video.modelscope_video(rec, "African future city cinematic shot", None, job)
@@ -83,7 +83,7 @@ class ModelScopeVideoTests(unittest.TestCase):
              patch.object(video, "check", side_effect=lambda r: r), \
              patch.object(video, "tmp_put", return_value="stored-i2v"), \
              patch.object(video, "_poll", side_effect=lambda step, timeout, every: step()[1]):
-            rec = {"base_url": "https://api-inference.modelscope.ai", "model": "muse/Wan2.2-T2V-A14B-FP8",
+            rec = {"id": "test-modelscope", "key_env": "MODELSCOPE_TOKEN", "base_url": "https://api-inference.modelscope.ai", "model": "muse/Wan2.2-T2V-A14B-FP8",
                    "extra": {"i2v_model": "muse/Wan2.2-I2V-A14B-FP8"}}
             video.modelscope_video(rec, "Animate the supplied reference image", "https://wonder.example/ref.png",
                                    {"public_base": "https://wonder.example"})
