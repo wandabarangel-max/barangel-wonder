@@ -166,10 +166,16 @@ def _run(jid, prompt, image, public_base):
             return
         except Exception as e:
             note(rec, False, e)
-            errors.append(f"{rec['name']}: {str(e)[:140]}")
+            errors.append(f"{rec['name']}: {str(e)[:240]}")
             job["tried"].append(rec["name"])
             time.sleep(FALLBACK_DELAY)
-    job.update(status="failed", error="; ".join(errors)[:700])
+    # Keep provider internals in server logs; the public job status stays actionable
+    # and does not expose raw URLs, endpoint paths, or upstream response payloads.
+    import logging
+    logging.getLogger(__name__).warning("All video providers failed: %s", " | ".join(errors))
+    job.update(status="failed", error=("Video generation could not complete with the available providers. "
+               "Check Admin → API Manager to confirm a Video provider is enabled, has a valid key, "
+               "and supports the selected text-to-video or image-to-video mode."))
 
 
 def start(prompt, image, public_base):
