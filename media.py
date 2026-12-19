@@ -36,7 +36,7 @@ def compose_mp4(files):
         listing = os.path.join(work, "clips.txt")
         with open(listing, "w", encoding="utf-8") as target:
             for path in paths:
-                target.write("file '" + path.replace("'", "'\\\\''") + "'\\n")
+                target.write("file '" + path.replace("'", "'\\''") + "'\n")
         output = os.path.join(work, "wonder-export.mp4")
         command = [
             ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
