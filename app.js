@@ -237,10 +237,44 @@
   /* ---------- TECHNOLOGY (12 pillars) ---------- */
   BW.views.technology = {
     async show() {
-      const el=$('#v-technology'); if(el._built)return; el._built=1; const rows=await BW.data('technology',[]);
+      const el=$('#v-technology'); if(el._built)return; el._built=1;
+      const [rows,atlas,visuals]=await Promise.all([
+        BW.data('technology',[]),
+        BW.data('barangel_projects',{projects:[]}),
+        BW.data('visual_library',{categories:[]})
+      ]);
+      const projects=atlas.projects||[];
+      const visualCategories=visuals.categories||[];
       el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Research, invention and practical technology — from foundational principles to advanced systems.</p>' + rows.map((r,i)=>
-        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image').replace('class="ba-tech-image"','class="ba-tech-image" data-tech-open="'+i+'" role="button" tabindex="0" title="Open research and more information"') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('');
-      el.onclick=e=>{const c=e.target.closest('.ba-tech-card');if(!c)return;const r=rows[+c.dataset.i],img=e.target.closest('[data-tech-open]');if(img){openTechDetails(r);return;}const b=e.target.closest('[data-tech-bot]');if(!b){c.classList.toggle('open');return;}const topic=r.title+'. '+r.text+' Key topics: '+(r.points||[]).join(', ')+'. Connect this subject to barAngel Technology, practical African innovation, research, design and testing. Include image references and educational resources.';if(BW.researchWorkspace&&BW.researchWorkspace.openBot)BW.researchWorkspace.openBot(topic,b.dataset.techBot,'barAngel Technology');else BW.ask('Research this barAngel Technology subject: '+topic,{mode:'engineer'});};
+        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image').replace('class="ba-tech-image"','class="ba-tech-image" data-tech-open="'+i+'" role="button" tabindex="0" title="Open research and more information"') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('')+
+      '<section class="ba-project-atlas"><h2 class="gold">barAngel Project Atlas</h2><p class="mut">Canonical projects and research directions from the barAngel archive. Status labels distinguish vision, concepts, research and implemented software.</p><div class="ba-project-grid">'+projects.map((p,i)=>
+        '<article class="chan ba-project-card" data-project-index="'+i+'"><div class="cb"><div class="chipbar"><span class="chip">'+esc(p.status||'PROJECT')+'</span><span class="chip">'+esc(p.id||'')+'</span></div><h3>'+esc(p.title||'Project')+'</h3><p class="mut">'+esc(p.summary||'')+'</p><div class="btns"><button class="btn sm pur" data-project-action="ask">Continue project</button><button class="btn sm" data-project-action="visual">Create concept visual</button></div></div></article>'
+      ).join('')+'</div></section>';
+      el.onclick=e=>{
+        const projectAction=e.target.closest('[data-project-action]');
+        if(projectAction){
+          const card=projectAction.closest('[data-project-index]');
+          const p=projects[+(card&&card.dataset.projectIndex)];
+          if(!p)return;
+          if(projectAction.dataset.projectAction==='visual'){
+            const categoryMap={ai:'robotics',education:'university',mechanical:'engineering'};
+            const category=categoryMap[p.category]||p.category||'engineering';
+            const ref=visualCategories.find(v=>v.id===category);
+            const visualPrompt=(ref&&ref.generation_prompt)||'Create an original, photorealistic African-rooted engineering concept visual.';
+            BW.go('studio');
+            setTimeout(()=>BW.studio&&BW.studio.open({tab:'image',prompt:visualPrompt+' Project: '+p.title+'. Context: '+p.summary+'. Keep unvalidated systems clearly in concept-art territory.'}),60);
+          }else{
+            const topic='Continue the canonical barAngel project '+p.id+': '+p.title+'. Status: '+p.status+'. Summary: '+p.summary+'. Workstreams: '+(p.workstreams||[]).join('; ')+'. Next evidence and tasks: '+(p.next_evidence||[]).join('; ')+'. Preserve its existing direction, distinguish concepts from validated results, and propose the next practical step.';
+            BW.ask(topic,{mode:'research'});
+          }
+          return;
+        }
+        const c=e.target.closest('.ba-tech-card');if(!c)return;
+        const r=rows[+c.dataset.i],img=e.target.closest('[data-tech-open]');if(img){openTechDetails(r);return;}
+        const b=e.target.closest('[data-tech-bot]');if(!b){c.classList.toggle('open');return;}
+        const topic=r.title+'. '+r.text+' Key topics: '+(r.points||[]).join(', ')+'. Connect this subject to barAngel Technology, practical African innovation, research, design and testing. Include image references and educational resources.';
+        if(BW.researchWorkspace&&BW.researchWorkspace.openBot)BW.researchWorkspace.openBot(topic,b.dataset.techBot,'barAngel Technology');else BW.ask('Research this barAngel Technology subject: '+topic,{mode:'engineer'});
+      };
       el.onkeydown=e=>{const img=e.target.closest('[data-tech-open]');if(img&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const card=img.closest('.ba-tech-card');if(card)openTechDetails(rows[+card.dataset.i]);}};
     }
   };
