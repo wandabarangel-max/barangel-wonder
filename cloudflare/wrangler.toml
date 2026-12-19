@@ -18,4 +18,4 @@ bucket_name = "barangel-wonder-files"
 [[d1_databases]]
 binding = "DB"
 database_name = "barangel-wonder"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "22be4df1-70ab-4335-a839-722426ad9d48"
