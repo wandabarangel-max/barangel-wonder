@@ -98,6 +98,26 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertIn("pollinations_video", wonder_app.apis.ADAPTER_NAMES["video"])
         self.assertIn("pollinations_video", wonder_app.video.ADAPTERS)
 
+    def test_modelscope_image_and_video_adapters_are_registered(self):
+        self.assertIn("modelscope_image", wonder_app.apis.ADAPTER_NAMES["image"])
+        self.assertIn("modelscope_image", wonder_app.image.ADAPTERS)
+        self.assertIn("modelscope_video", wonder_app.apis.ADAPTER_NAMES["video"])
+        self.assertIn("modelscope_video", wonder_app.video.ADAPTERS)
+        self.assertIn("modelscope_video", wonder_app.apis.I2V_ADAPTERS)
+
+    def test_barangel_visual_endpoint_pulls_licensed_reference_results(self):
+        from unittest.mock import patch
+        sample = [{"title": "Solar panels", "thumb": "https://commons.example/solar.jpg",
+                   "license": "CC BY-SA", "artist": "Example artist", "url": "https://commons.wikimedia.org/wiki/File:Solar.jpg"}]
+        with patch.object(wonder_app.search, "commons_images", return_value=sample) as search_images:
+            response = self.client.get("/api/barangel/visuals?category=energy")
+        self.assertEqual(response.status_code, 200)
+        data = response.get_json()
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["source"], "Wikimedia Commons")
+        self.assertEqual(data["results"][0]["license"], "CC BY-SA")
+        search_images.assert_called_once()
+
     def test_disallowed_origin_does_not_receive_cors_permission(self):
         response = self.client.get(
             "/api/health", headers={"Origin": "https://untrusted.example"}
