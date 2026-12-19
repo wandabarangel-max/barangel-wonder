@@ -1,67 +1,70 @@
-# Wonder AI Cloud (Cloudflare)
+# Wonder AI Cloud (Cloudflare + Supabase Storage)
 
-This optional independent cloud service gives Wonder AI a hosted open LLM, persistent object storage and metadata. Cloudflare Workers AI runs the models, R2 stores files, and D1 indexes file metadata. It complements the Flask backend rather than claiming to replace every Flask route.
+This optional cloud service gives Wonder AI a hosted text LLM and file storage. Cloudflare Workers AI runs the models, D1 indexes file metadata, and **Supabase Storage stores images, audio, video, PDFs and other supported files**. R2 is not used.
 
-## Free-tier target (check your dashboard before launch)
+## Free-tier target (check provider dashboards before launch)
 
-- Workers: 100,000 requests/day on Workers Free.
-- Workers AI: 10,000 Neurons/day on Workers Free. When the daily allocation is exhausted, inference stops until the quota resets or the account is upgraded.
-- R2 Standard: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations/month, with no egress fee.
-- D1 Free: up to 5 GB total storage, 5 million rows read/day and 100,000 rows written/day.
-- Some model IDs or features can require paid billing. Avoid enabling models not included in your free allocation.
+- Workers: the Cloudflare Workers Free request allowance applies.
+- Workers AI: the free daily neuron allowance is limited; inference can stop when it is exhausted.
+- D1 Free: the free database allowance applies to metadata.
+- Supabase Storage Free: currently includes 1 GB file storage and 5 GB egress. Free Supabase projects can pause after a week of inactivity.
+- These are quotas, not unlimited hosting. Large media generation and video rendering should remain on specialist providers.
 
-These are limited free allocations, not unlimited cloud compute. Heavy image/video generation should remain on specialized providers. The cloud LLM is intended for text chat, research assistance and small tasks.
+## 1. Create the Supabase storage project
 
-## One-time Cloudflare setup from Ubuntu
+1. Open [Supabase](https://supabase.com/) and create a Free project (no paid upgrade is needed for the Free plan).
+2. In Storage, create a **private** bucket named `wonder-files`.
+3. In Project Settings -> API, copy the Project URL and the **service_role** key. Keep the service_role key private; never put it in frontend code, GitHub files, screenshots or chat.
+4. Store the Project URL as a Worker variable named `SUPABASE_URL`.
+5. Store the service_role key as a Worker secret:
+   `wrangler secret put SUPABASE_SERVICE_ROLE_KEY`
+6. If the provider requires an adult account owner in your region, have a parent or guardian manage the account. Do not bypass age or identity checks.
 
-1. Create/sign in to your Cloudflare account.
-2. Install Node.js LTS, then Wrangler:
+## 2. Configure and deploy the Cloudflare Worker
+
+1. Install Node.js LTS and Wrangler:
    `npm install --global wrangler`
-3. Authenticate:
+2. Authenticate on the account owner's device:
    `wrangler login`
-4. From the repository root, create the resources only if they do not already exist:
-   ```bash
-   cd cloudflare
-   wrangler r2 bucket create barangel-wonder-files
-   ```
-   The existing D1 database is already referenced in `wrangler.toml`; do not create a duplicate.
-5. The `account_id` and D1 `database_id` are already configured in `cloudflare/wrangler.toml`. Confirm they match your Cloudflare dashboard.
-6. Create the D1 metadata table:
+3. From the repository root, enter `cloudflare`.
+4. The Cloudflare account ID, Workers AI binding, D1 database ID and bucket name are already configured in `wrangler.toml`. No R2 bucket is required.
+5. Create the D1 metadata table if it has not already been applied:
    `wrangler d1 execute barangel-wonder --remote --file=schema.sql`
-7. Generate a long random token and store it as a Worker secret:
+6. Store a long random service token as a Worker secret:
    `wrangler secret put WONDER_CLOUD_TOKEN`
-   Use the exact same value as `WONDER_CLOUD_TOKEN` in the Flask backend's secret environment. Never put this token in browser JavaScript or GitHub.
+7. Set the Supabase project URL:
+   `wrangler secret put SUPABASE_URL`
 8. Deploy:
    `wrangler deploy`
 9. Check the URL printed by Wrangler:
    `curl https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health`
 
-Account creation, resource creation and secret entry require the account owner. Follow Cloudflare's current account eligibility and local age requirements; if you are not eligible to own the account, a parent or guardian must manage it. Do not enter false details or bypass verification. Set usage alerts and keep within free quotas.
+Do not send any API keys or secrets through chat. The service role key and Wonder service token must remain server-side.
 
-## Connect the Cloud LLM to the Flask backend
+## Connect the Worker to the Flask backend
 
-Set these backend environment variables:
+Set these backend environment variables in the Render service:
 - `WONDER_CLOUD_URL=https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev`
-- `WONDER_CLOUD_TOKEN=the-same-secret-entered-in-Wrangler`
+- `WONDER_CLOUD_TOKEN=the-same-random-token-entered-in-Wrangler`
 
-The Flask API registry can then route to Wonder Cloud LLM. Its model allowlist is configured in `wrangler.toml`. If a custom API registry already exists in `runtime/apis.json`, add the provider in Admin -> API Manager; existing custom records are intentionally not overwritten.
+The Flask API registry can then route to Wonder Cloud LLM. If a custom API registry already exists in `runtime/apis.json`, add the provider in Admin -> API Manager; existing custom records are intentionally not overwritten.
 
 ## Authenticated storage API
 
-All storage operations require the service token:
-- `PUT /v1/storage/<key>` uploads file bytes.
-- `GET /v1/storage/<key>` downloads the file.
+All storage operations require the Wonder service token:
+- `PUT /v1/storage/<key>` uploads file bytes to the private Supabase bucket.
+- `GET /v1/storage/<key>` downloads the file through the Worker.
 - `DELETE /v1/storage/<key>` deletes the file.
-- `GET /v1/storage?prefix=gallery/` lists up to 100 metadata records.
+- `GET /v1/storage?prefix=gallery/` lists up to 100 D1 metadata records.
 
-Allowed content types: image, video, audio, PDF and text. Maximum object size is 25 MB. Use namespaced keys such as `gallery/owner/file.webp`.
+Allowed content types: image, video, audio, PDF and text. Maximum object size is 25 MB. Use namespaced keys such as `gallery/owner/file.webp`. The browser never receives the Supabase service_role key.
 
-When this service is configured on the Flask backend, Admin image uploads are copied into R2 and generated Wonder AI gallery media is backed up automatically (up to 20 MB per item). The browser keeps its local IndexedDB copy as well. Gallery backup keys are scoped to a random browser owner ID; they are not a multi-user account system.
+When configured on the Flask backend, Admin image uploads and generated Wonder AI gallery media can be backed up through the authenticated Worker API. The browser retains its local IndexedDB copy as well. Gallery backup keys are scoped to a random browser owner ID; they are not a multi-user account system.
 
 ## Security and operations
 
-- The service token is server-to-server only. Never expose it to the browser.
-- The Worker health endpoint reports service bindings but never reveals secrets.
-- Configure Cloudflare rate-limiting rules and usage alerts before public launch.
-- Back up important objects separately; free-tier quotas and provider policies can change.
-- The service currently uses a single shared service token, not multi-user accounts. Do not store private user records until proper user authentication and per-user authorization are implemented.
+- The Supabase service_role key bypasses normal row-level security; keep it only in Worker secrets.
+- The Wonder service token is server-to-server only. Never expose it to browser JavaScript.
+- Keep the Supabase bucket private; downloads pass through the authenticated Worker.
+- Monitor Supabase storage and egress quotas. Free projects may pause after a week of inactivity.
+- The service currently uses a single shared Wonder service token, not multi-user accounts. Do not store private user records until proper user authentication and per-user authorization are implemented.
