@@ -201,7 +201,8 @@
     try { data = await BW.api('/api/admin/apis'); } catch (e) { body.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; return; }
     const list = data.apis || [];
     body.innerHTML = `<div class="banner">Connect legitimate provider accounts here. Add one provider or import several compatible providers at once. Keys are hidden after saving. Important: pasted keys are stored in the backend runtime; on free hosts with ephemeral storage they may disappear after a restart. For durable keys, add them as Environment / Secrets on your backend host.</div>
-      <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-bulk">Bulk import</button><button class="btn sm" id="ap-reset">Reset to defaults</button></div>
+      <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-bulk">Bulk import</button><button class="btn sm" id="ap-reset">Reset to defaults</button><button class="btn sm" id="ap-diagnostics">Check connections</button></div>
+      <div id="ap-diagnostics-result" class="card mut" style="margin:0 0 12px">Connection check is read-only. It does not spend generation credits.</div>
       <div id="ap-list">${['chat', 'image', 'video', 'stt'].map(t => {
       const arr = list.filter(a => a.type === t);
       return `<h2>${t.toUpperCase()} <small class="mut">fallback order</small></h2>` + (arr.map((a, i) => `<div class="apirow">
@@ -261,7 +262,27 @@
       const t = e.target.closest('button'); if (!t) return;
       const id = t.dataset.test || t.dataset.tog || t.dataset.mv || t.dataset.del || t.dataset.edit;
       try {
-        if (t.dataset.test) { const r = $(`[data-res="${id}"]`, body); r.textContent = 'Testing…'; const j = await BW.api(`/api/admin/apis/${id}/test`, { method: 'POST', timeout: 60000 }); r.innerHTML = j.ok ? `<span class="ok">Works</span> · ${esc(j.message || '')}${j.ms ? ' · ' + j.ms + ' ms' : ''}` : `<span class="bad">${esc(j.error || 'Failed')}</span>`; }
+        if (t.id === 'ap-diagnostics') {
+          const panel = $('#ap-diagnostics-result', body);
+          panel.textContent = 'Checking backend and configured providers…';
+          const d = await BW.api('/api/diagnostics', { timeout: 15000 });
+          const cloud = d.cloud_worker || {};
+          const cloudLine = cloud.configured
+            ? (cloud.reachable ? 'Worker reachable' : 'Worker not verified') +
+              ' · LLM ' + (cloud.llm ? 'bound' : 'not bound') +
+              ' · Supabase ' + (cloud.storage ? 'configured' : 'not configured') +
+              ' · D1 ' + (cloud.metadata ? 'bound' : 'not bound')
+            : 'Cloud Worker URL is not configured on the backend';
+          const groups = Object.entries(d.providers || {}).map(([kind, rows]) =>
+            '<p><b>' + esc(kind.toUpperCase()) + '</b> · ' +
+            rows.filter(x => x.ready).length + '/' + rows.length +
+            ' configured and enabled</p>').join('');
+          panel.innerHTML = '<b>Connection diagnostics</b><p>' + esc(cloudLine) +
+            '</p>' + groups + '<small class="mut">' +
+            esc(d.policy || 'Readiness is configuration, not a generation test.') +
+            '</small>';
+        }
+        else if (t.dataset.test) { const r = $(`[data-res="${id}"]`, body); r.textContent = 'Testing…'; const j = await BW.api(`/api/admin/apis/${id}/test`, { method: 'POST', timeout: 60000 }); r.innerHTML = j.ok ? `<span class="ok">Works</span> · ${esc(j.message || '')}${j.ms ? ' · ' + j.ms + ' ms' : ''}` : `<span class="bad">${esc(j.error || 'Failed')}</span>`; }
         else if (t.dataset.tog) { await BW.api(`/api/admin/apis/${id}/toggle`, { method: 'POST' }); apis(body); }
         else if (t.dataset.mv) { await BW.api(`/api/admin/apis/${id}/move`, { body: { dir: +t.dataset.dir } }); apis(body); }
         else if (t.dataset.del) { if (confirm('Delete this API?')) { await BW.api(`/api/admin/apis/${id}`, { method: 'DELETE' }); apis(body); } }
