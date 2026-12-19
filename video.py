@@ -131,6 +131,62 @@ def pollinations_video(rec, prompt, image, job):
     return f"{job['public_base']}/media/tmp/{tid}"
 
 
+def modelscope_video(rec, prompt, image_url, job):
+    """Hosted Wan 2.2 text-to-video / image-to-video via ModelScope async inference."""
+    base = resolve_base(rec)
+    extra = rec.get("extra") or {}
+    model = extra.get("i2v_model") if image_url else rec["model"]
+    if not model:
+        raise Unsupported("ModelScope image-to-video model is not configured")
+    body = {
+        "model": model,
+        "prompt": prompt,
+        "size": str(extra.get("size") or "768x1280"),
+        "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+        "steps": max(8, min(int(extra.get("steps", 20)), 30)),
+        "guidance": float(extra.get("guidance", 7.0))
+    }
+    if image_url:
+        body["media"] = [{"type": "image", "url": image_url}]
+    headers = {**bearer(rec), "Content-Type": "application/json"}
+    submit = check(http("POST", base + "/v1/videos/generations",
+                        headers=headers, json=body, timeout=90)).json()
+    if str(submit.get("status") or "").upper() in ("FAILED", "FAIL", "ERROR"):
+        raise ProviderError("ModelScope video submission failed: " + str(submit.get("errors") or submit)[:220])
+    task_id = submit.get("task_id") or submit.get("id")
+    if not task_id:
+        raise ProviderError("ModelScope video API returned no task id: " + str(submit)[:220])
+
+    def step():
+        result = check(http("GET", f"{base}/v1/tasks/{task_id}",
+                            headers={**bearer(rec), "X-ModelScope-Task-Type": "video_generation"},
+                            timeout=45)).json()
+        state = str(result.get("task_status") or result.get("status") or "").upper()
+        if state in ("FAILED", "FAIL", "ERROR", "CANCELLED", "CANCELED"):
+            raise ProviderError("ModelScope video task failed: " + str(result.get("errors") or result)[:220])
+        if state in ("SUCCEED", "SUCCESS", "COMPLETED"):
+            output = result.get("outputs") or {}
+            url = output.get("url") if isinstance(output, dict) else None
+            url = url or first_url(result, (".mp4", ".webm", ".mov"))
+            if not url:
+                raise ProviderError("ModelScope completed video task without an output URL")
+            return True, _video_url(url)
+        return False, None
+
+    url = _poll(step, timeout=900, every=5)
+    response = check(http("GET", url, timeout=180))
+    data = response.content
+    mime = (response.headers.get("Content-Type") or "").split(";")[0].lower()
+    is_mp4 = len(data) >= 12 and data[4:8] == b"ftyp"
+    is_webm = data.startswith(b"\\x1aE\\xdf\\xa3")
+    if not data or len(data) > 80 * 1024 * 1024:
+        raise ProviderError("ModelScope video is empty or exceeds the 80 MB limit")
+    if not mime.startswith("video/") and not (is_mp4 or is_webm):
+        raise ProviderError("ModelScope returned a non-video file")
+    tid = tmp_put(data, mime if mime.startswith("video/") else ("video/mp4" if is_mp4 else "video/webm"))
+    return f"{job['public_base']}/media/tmp/{tid}"
+
+
 def replicate_video(rec, prompt, image, job):
     extra = rec.get("extra") or {}
     model = extra.get("i2v_model") if image else rec["model"]
@@ -144,7 +200,7 @@ def replicate_video(rec, prompt, image, job):
     return apis.replicate_wait(j, rec, timeout=MAX_WAIT)
 
 
-ADAPTERS = {"zai_video": zai_video, "agnes_video": agnes_video,
+ADAPTERS = {"modelscope_video": modelscope_video, "zai_video": zai_video, "agnes_video": agnes_video,
             "fal_video": fal_video, "replicate_video": replicate_video,
             "pollinations_video": pollinations_video}
 
