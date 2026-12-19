@@ -1,4 +1,4 @@
-name = "barangel-wonder-cloud"
+name = "barangel-wonder"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
@@ -9,6 +9,7 @@ DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
 ALLOWED_MODELS = "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 CORS_ORIGINS = "https://wandabarangel-max.github.io"
 SUPABASE_BUCKET = "wonder-files"
+SUPABASE_URL = "https://rtmunrftfusleufjitqs.supabase.co"
 
 [ai]
 binding = "AI"
