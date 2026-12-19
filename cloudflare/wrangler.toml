@@ -2,6 +2,7 @@ name = "barangel-wonder-cloud"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
+account_id = "e57e909f4ff093995bf299cb727c447d"
 
 [vars]
 DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"

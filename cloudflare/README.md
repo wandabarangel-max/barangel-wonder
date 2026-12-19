@@ -19,13 +19,13 @@ These are limited free allocations, not unlimited cloud compute. Heavy image/vid
    `npm install --global wrangler`
 3. Authenticate:
    `wrangler login`
-4. From the repository root, create the resources:
+4. From the repository root, create the resources only if they do not already exist:
    ```bash
    cd cloudflare
    wrangler r2 bucket create barangel-wonder-files
-   wrangler d1 create barangel-wonder
    ```
-5. Copy the D1 database ID printed by Wrangler into `cloudflare/wrangler.toml` where it says `REPLACE_WITH_D1_DATABASE_ID`.
+   The existing D1 database is already referenced in `wrangler.toml`; do not create a duplicate.
+5. The `account_id` and D1 `database_id` are already configured in `cloudflare/wrangler.toml`. Confirm they match your Cloudflare dashboard.
 6. Create the D1 metadata table:
    `wrangler d1 execute barangel-wonder --remote --file=schema.sql`
 7. Generate a long random token and store it as a Worker secret:
