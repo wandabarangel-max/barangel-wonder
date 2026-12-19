@@ -178,7 +178,7 @@ def modelscope_video(rec, prompt, image_url, job):
     data = response.content
     mime = (response.headers.get("Content-Type") or "").split(";")[0].lower()
     is_mp4 = len(data) >= 12 and data[4:8] == b"ftyp"
-    is_webm = data.startswith(b"\\x1aE\\xdf\\xa3")
+    is_webm = data.startswith(bytes.fromhex("1A45DFA3"))
     if not data or len(data) > 80 * 1024 * 1024:
         raise ProviderError("ModelScope video is empty or exceeds the 80 MB limit")
     if not mime.startswith("video/") and not (is_mp4 or is_webm):
