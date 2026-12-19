@@ -206,13 +206,14 @@
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
         <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid" ${s.img ? '' : 'disabled'}>${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
         <div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
-      <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export movie</button></div><div id="m-reelbox"></div>`;
+      <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export WebM</button><button class="btn gold" id="m-export-mp4" ${S.scenes.filter(s => s.vid).length >= 2 ? "" : "disabled"}>Export MP4</button></div><div id="m-reelbox"></div>`;
     out.onclick = async e => {
       const b = e.target.closest('[data-a]'); const sc = e.target.closest('[data-s]');
       if (b && sc) { const i = +sc.dataset.s; if (b.dataset.a === 'img') await drawScene(i, out); else await clipScene(i, out); }
       if (e.target.id === 'm-all') { for (let i = 0; i < S.scenes.length; i++) await drawScene(i, out); }
       if (e.target.id === 'm-reel') playReel(out);
       if (e.target.id === 'm-export') exportMovie(out);
+      if (e.target.id === 'm-export-mp4') exportMovieMp4(out);
     };
   }
   async function drawScene(i, out) {
@@ -240,6 +241,37 @@
     go();
   }
 
+  async function exportMovieMp4(out) {
+    const clips = S.scenes.filter(scene => scene.vid);
+    if (clips.length < 2) return BW.toast('Create at least two scene clips first.');
+    const box = $('#m-reelbox', out);
+    box.innerHTML = '<div class="card"><b class="gold">Preparing MP4 export…</b><p id="m-mp4-status" class="mut">Preparing scene clips.</p></div>';
+    const status = $('#m-mp4-status', box);
+    try {
+      let result = null, lastError = null;
+      for (const host of BW.backends()) {
+        try {
+          const form = new FormData();
+          for (let i = 0; i < clips.length; i++) {
+            const response = await fetch(clips[i].vid);
+            if (!response.ok) throw new Error('Could not read scene ' + (i + 1));
+            const blob = await response.blob();
+            const ext = blob.type.includes('webm') ? 'webm' : (blob.type.includes('quicktime') ? 'mov' : 'mp4');
+            form.append('clips', blob, 'scene-' + (i + 1) + '.' + ext);
+          }
+          const response = await fetch(host + '/api/media/compose', { method: 'POST', body: form });
+          if (!response.ok) { let detail = ''; try { detail = (await response.json()).error || ''; } catch (_) {} throw new Error(detail || 'The movie export service is unavailable.'); }
+          result = await response.blob(); break;
+        } catch (error) { lastError = error; }
+      }
+      if (!result || !result.size) throw (lastError || new Error('No movie export backend is connected.'));
+      const title = (S.plan.title || 'barAngel-movie').replace(/[^a-z0-9-_]+/gi, '-').slice(0, 60);
+      await BW.gen.saveGallery({ blob: result, kind: 'video', prompt: 'MP4 movie: ' + (S.plan.title || 'Untitled film'), provider: 'Wonder Studio FFmpeg' });
+      BW.download(result, title + '.mp4');
+      status.textContent = 'MP4 movie exported and saved to your Wonder AI gallery.';
+      BW.toast('MP4 export complete');
+    } catch (error) { status.textContent = BW.explain(error); BW.toast('MP4 export could not finish'); }
+  }
   async function exportMovie(out) {
     const clips = S.scenes.filter(scene => scene.vid);
     if (!clips.length) return BW.toast('Create at least one scene clip first.');
