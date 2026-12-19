@@ -77,7 +77,7 @@ test("streaming chat converts Workers AI chunks to OpenAI SSE", async () => {
   const ai = { run: async (_model, input) => {
     assert.equal(input.stream, true);
     return new ReadableStream({ start(controller) {
-      controller.enqueue(new TextEncoder().encode('data: {"response":"Hello"}\\n\\n'));
+      controller.enqueue(new TextEncoder().encode('data: {"response":"Hello"}\n\n'));
       controller.close();
     }});
   }};
@@ -86,8 +86,8 @@ test("streaming chat converts Workers AI chunks to OpenAI SSE", async () => {
   }), env({ AI: ai }));
   const body = await response.text();
   assert.equal(response.status, 200);
-  assert.match(body, /"delta":\\{"content":"Hello"\\}/);
-  assert.match(body, /data: \\[DONE\\]/);
+  assert.match(body, /"delta":\{"content":"Hello"\}/);
+  assert.match(body, /data: \[DONE\]/);
 });
 
 test("storage rejects path traversal", async () => {
