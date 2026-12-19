@@ -2,7 +2,7 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const ASPECTS = ['1:1', '16:9', '9:16', '4:3'];
-  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [], imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
+  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
 
   function refBox(id) {
     return `<label class="f">Reference image (optional)</label>
@@ -185,10 +185,12 @@
 
   /* ---------- movie hub ---------- */
   function movieTab(root) {
-    root.innerHTML = `<div class="banner">Write an idea. Wonder AI plans the film, draws a storyboard, then makes a short clip per scene. Free engines are limited, so start with 3 scenes.</div>
+    const hasSaved = !!localStorage.getItem('bw_movie_project_v1');
+    root.innerHTML = `<div class="banner">Build a film scene by scene: plan the story, create consistent storyboards, generate short clips, preview the reel and export an MP4. Your project can be resumed on this device.</div>
       <label class="f">Your story idea</label><textarea id="m-idea" rows="3" placeholder="In Mbale, a young engineer builds a robot that helps farmers">${esc(S.idea || '')}</textarea>
       <label class="f">Scenes</label><div class="chipbar">${[2, 3, 4].map(n => `<button class="chip ${n === (S.n || 3) ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
-      <div class="btns"><button class="btn gold" id="m-plan">Plan the film</button></div><div id="m-out"></div>`;
+      <div class="btns"><button class="btn gold" id="m-plan">Plan the film</button><button class="btn" id="m-resume" ${hasSaved ? '' : 'disabled'}>Resume saved film</button></div><div id="m-out"></div>`;
+    $('#m-resume', root).onclick = () => resumeMovieProject(root);
   }
   async function moviePlan(root) {
     const idea = $('#m-idea', root).value.trim(); if (!idea) return BW.toast('Write your story idea');
@@ -197,10 +199,56 @@
     try {
       const txt = await BW.gen.text(`Idea: ${idea}\nReturn JSON exactly: {"title":"","logline":"","style":"","scenes":[{"title":"","narration":"","image_prompt":"","video_prompt":""}]} with ${n} scenes. Keep each character's look identical in every prompt. Each video_prompt describes about 10 seconds of motion.`, { mode: 'json', max: 1800 });
       const plan = BW.parseJSON(txt);
-      S.plan = plan; S.scenes = plan.scenes.slice(0, n).map(s => ({ ...s, img: null, vid: null }));
-      renderBoard(out);
+      S.plan = plan; S.scenes = plan.scenes.slice(0, n).map(s => ({ ...s, img: null, vid: null, imgMediaId: null, vidMediaId: null }));
+      saveMovieProject(); renderBoard(out);
     } catch (e) { out.innerHTML = `<div class="banner bad">${esc(BW.explain(e))}</div>`; }
   }
+  function saveMovieProject() {
+    if (!S.plan || !S.scenes.length) return;
+    const project = {
+      version: 1, savedAt: Date.now(), idea: S.idea, count: S.n || S.scenes.length,
+      plan: S.plan,
+      scenes: S.scenes.map(s => ({
+        title: s.title, narration: s.narration, image_prompt: s.image_prompt, video_prompt: s.video_prompt,
+        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null
+      }))
+    };
+    try { localStorage.setItem('bw_movie_project_v1', JSON.stringify(project)); }
+    catch (_) { BW.toast('Project details could not be saved on this device. Media remains in your gallery.'); }
+  }
+
+  async function resumeMovieProject(root) {
+    const out = $('#m-out', root);
+    out.innerHTML = '<div class="card"><span class="spin"></span> Restoring your saved film and scene media…</div>';
+    try {
+      const raw = localStorage.getItem('bw_movie_project_v1');
+      if (!raw) throw new Error('No saved movie project was found on this device.');
+      const project = JSON.parse(raw);
+      if (!project || project.version !== 1 || !project.plan || !Array.isArray(project.scenes)) {
+        throw new Error('The saved movie project is not in a supported format.');
+      }
+      S.idea = project.idea || ''; S.n = project.count || project.scenes.length; S.plan = project.plan;
+      S.scenes = [];
+      for (const item of project.scenes) {
+        const scene = { ...item, img: null, vid: null };
+        if (scene.imgMediaId) {
+          const blob = await BW.mediaBlob(scene.imgMediaId);
+          if (blob) scene.img = await BW.blobToDataURL(blob);
+        }
+        if (scene.vidMediaId) {
+          const blob = await BW.mediaBlob(scene.vidMediaId);
+          if (blob) scene.vid = URL.createObjectURL(blob);
+        }
+        S.scenes.push(scene);
+      }
+      $('#m-idea', root).value = S.idea;
+      renderBoard(out);
+      BW.toast('Saved film restored. Continue creating your scenes.');
+    } catch (e) {
+      out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>';
+    }
+  }
+
   function renderBoard(out) {
     out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">${esc(S.plan.style || '')}</small></div>
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
@@ -218,8 +266,13 @@
   }
   async function drawScene(i, out) {
     const s = S.scenes[i]; BW.toast('Drawing scene ' + (i + 1) + '…');
-    try { const r = await BW.gen.image({ prompt: `${S.plan.style || ''}. ${s.image_prompt}`, aspect: '16:9' }); s.img = await BW.blobToDataURL(r.blob); renderBoard(out); }
-    catch (e) { BW.toast(BW.explain(e)); }
+    try {
+      const prompt = `${S.plan.style || ''}. ${s.image_prompt}`;
+      const r = await BW.gen.image({ prompt, aspect: '16:9' });
+      const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'image', prompt, provider: r.provider });
+      s.imgMediaId = saved.mediaId; s.img = await BW.blobToDataURL(r.blob);
+      saveMovieProject(); renderBoard(out);
+    } catch (e) { BW.toast(BW.explain(e)); }
   }
   async function clipScene(i, out) {
     const s = S.scenes[i]; if (!s.img) return;
@@ -227,8 +280,9 @@
     try {
       const b = await (await fetch(s.img)).blob();
       const r = await BW.gen.video({ prompt: s.video_prompt, image: await BW.blobToDataURL(await BW.shrink(b, 1024)) });
-      s.vid = URL.createObjectURL(r.blob); await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt: s.video_prompt, provider: r.provider });
-      renderBoard(out);
+      const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt: s.video_prompt, provider: r.provider });
+      s.vidMediaId = saved.mediaId; s.vid = URL.createObjectURL(r.blob);
+      saveMovieProject(); renderBoard(out);
     } catch (e) { BW.toast(BW.explain(e)); }
   }
   function playReel(out) {
