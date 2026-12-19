@@ -16,18 +16,43 @@ def _wh(aspect):
     return SIZES.get(aspect, SIZES["1:1"])
 
 
+def _image_payload(data, mime=""):
+    """Reject HTML/error pages and malformed provider payloads masquerading as images."""
+    if not data or len(data) > 20 * 1024 * 1024:
+        raise ProviderError("image is empty or exceeds the 20 MB limit")
+    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        detected = "image/png"
+    elif data.startswith(b"\\xff\\xd8\\xff"):
+        detected = "image/jpeg"
+    elif data.startswith((b"GIF87a", b"GIF89a")):
+        detected = "image/gif"
+    elif len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        detected = "image/webp"
+    else:
+        raise ProviderError("provider response is not a recognised PNG, JPEG, GIF or WebP image")
+    return {"b64": base64.b64encode(data).decode(), "mime": detected}
+
+
+def _validate_result(result):
+    try:
+        data = base64.b64decode(result.get("b64") or "", validate=True)
+    except Exception as exc:
+        raise ProviderError("provider returned invalid base64 image data") from exc
+    return _image_payload(data, result.get("mime", ""))
+
+
 def _download(url):
     r = check(http("GET", url, timeout=60))
-    if len(r.content) > 20 * 1024 * 1024:
-        raise ProviderError("image too large")
-    mime = (r.headers.get("Content-Type") or "image/jpeg").split(";")[0]
-    return {"b64": base64.b64encode(r.content).decode(), "mime": mime}
+    return _image_payload(r.content, r.headers.get("Content-Type", ""))
 
 
 def _from_json(j):
     b = first_b64(j)
     if b:
-        return {"b64": b, "mime": "image/png"}
+        try:
+            return _validate_result({"b64": b, "mime": "image/png"})
+        except ProviderError:
+            raise
     u = first_url(j, (".png", ".jpg", ".jpeg", ".webp"))
     if u:
         return _download(u)
@@ -41,7 +66,7 @@ def cf_image(rec, prompt, aspect, image=None):
         model = (rec.get("extra") or {}).get("i2i_model") or "@cf/runwayml/stable-diffusion-v1-5-img2img"
         r = check(http("POST", f"{base}/ai/run/{model}", headers=bearer(rec), timeout=120,
                        json={"prompt": prompt, "image_b64": strip_prefix(image), "strength": 0.7, "num_steps": 20}))
-        return {"b64": base64.b64encode(r.content).decode(), "mime": r.headers.get("Content-Type", "image/png")}
+        return _image_payload(r.content, r.headers.get("Content-Type", "image/png"))
     r = check(http("POST", f"{base}/ai/run/{rec['model']}", headers=bearer(rec), timeout=90,
                    json={"prompt": prompt, "steps": 6}))
     j = r.json()
@@ -99,12 +124,7 @@ def pollinations_image(rec, prompt, aspect, image=None):
     url = f"{resolve_base(rec)}/image/{quote(prompt[:900])}"
     r = check(http("GET", url, headers=bearer(rec),
                    params={"width": w, "height": h, "model": rec["model"]}, timeout=180))
-    if len(r.content) > 20 * 1024 * 1024:
-        raise ProviderError("image too large")
-    mime = (r.headers.get("Content-Type") or "image/jpeg").split(";")[0]
-    if not mime.startswith("image/"):
-        raise ProviderError("Pollinations returned a non-image response")
-    return {"b64": base64.b64encode(r.content).decode(), "mime": mime}
+    return _image_payload(r.content, r.headers.get("Content-Type", ""))
 
 
 ADAPTERS = {"cf_image": cf_image, "openai_image": openai_image, "fal_image": fal_image,
@@ -120,6 +140,7 @@ def route_image(prompt, aspect="1:1", image=None, public_base=None):
                 res = fal_image(rec, prompt, aspect, image, public_base)
             else:
                 res = ADAPTERS[rec["adapter"]](rec, prompt, aspect, image)
+            res = _validate_result(res)
             note(rec, True)
             res.update(provider=rec["name"], model=rec["model"])
             return res
