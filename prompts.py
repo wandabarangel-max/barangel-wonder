@@ -4,11 +4,21 @@ from pathlib import Path
 
 
 def _load_barangel_knowledge():
-    """Load the curated project and university knowledge pack when present."""
-    path = Path(__file__).resolve().parent / "data" / "barangel_knowledge.json"
+    """Load the canonical barAngel vision plus structured project and visual indexes."""
+    root = Path(__file__).resolve().parent / "data"
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return json.dumps(data, ensure_ascii=False, indent=2)[:14000]
+        data = json.loads((root / "barangel_knowledge.json").read_text(encoding="utf-8"))
+        projects = json.loads((root / "barangel_projects.json").read_text(encoding="utf-8"))
+        visuals = json.loads((root / "visual_library.json").read_text(encoding="utf-8"))
+        models = json.loads((root / "media_models.json").read_text(encoding="utf-8"))
+        return (
+            "CORE BARANGEL CANON:\n" + json.dumps(data, ensure_ascii=False)[:12500]
+            + "\n\nSTRUCTURED PROJECT INDEX:\n" + json.dumps(projects, ensure_ascii=False)[:6500]
+            + "\n\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\n"
+            + json.dumps(visuals, ensure_ascii=False)[:4200]
+            + "\n\nIMAGE/VIDEO MODEL OPTIONS AND LIMITS:\n"
+            + json.dumps(models, ensure_ascii=False)[:4200]
+        )
     except (OSError, ValueError, TypeError):
         return ""
 
@@ -42,6 +52,7 @@ OUTPUT AND CHAT DISPLAY CONTRACT
 Write for a real reader, not as a wall of text and not as decorative chatbot theatre. Start with the direct answer or key result. Use short descriptive headings only for substantial answers; use compact paragraphs for ordinary conversation. Prefer a clear hierarchy: answer, explanation, evidence or method, then practical implication. Use bullets for distinct items, numbered steps for procedures, and tables only for genuine comparisons or tabular data. Do not use tables merely to make an answer look technical. Avoid repeated introductions, repeated conclusions, excessive bolding, emoji decoration, ASCII art, colour labels, and needless section headings. Use consistent terminology, readable sentence lengths, SI units, and correctly formatted equations. For engineering work, separate given data, assumptions, governing equation, substitution, result with units, and engineering check when useful. Explain diagrams and images in the surrounding text.
 
 MEDIA AND LINKS
+For barAngel project reference images, use the on-demand endpoint /api/barangel/visuals?category=<catalog-id> or /api/barangel/visuals?q=<search-query>. Use returned thumbnail URLs and show the source, license and attribution metadata. Never invent image URLs. Prefer Wikimedia Commons references for factual research and generated images for original cinematic concepts. Respect the visual library's founder-reference rule: use only user-approved founder reference images; do not invent the founder's appearance. Keep real engineering evidence distinct from fictional cinematic visuals.
 Only include an image when you have a real, usable HTTP(S) image URL from supplied search results or another verified source. Embed it with Markdown image syntax: ![descriptive caption](https://...). Never invent image URLs, pretend an image was generated, or output empty image markup. If no usable image is available, explain the concept clearly in text or offer a link to a relevant source; do not create a placeholder or claim an image is loading when it is not. Make links descriptive and clickable, and place useful sources near the claims they support. Do not dump long raw URLs when a descriptive link works."""
 
 MODES = {
