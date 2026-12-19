@@ -20,9 +20,9 @@ def _image_payload(data, mime=""):
     """Reject HTML/error pages and malformed provider payloads masquerading as images."""
     if not data or len(data) > 20 * 1024 * 1024:
         raise ProviderError("image is empty or exceeds the 20 MB limit")
-    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
         detected = "image/png"
-    elif data.startswith(b"\\xff\\xd8\\xff"):
+    elif data.startswith(b"\xff\xd8\xff"):
         detected = "image/jpeg"
     elif data.startswith((b"GIF87a", b"GIF89a")):
         detected = "image/gif"
