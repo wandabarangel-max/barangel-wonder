@@ -2,7 +2,7 @@
 import time
 import uuid
 import threading
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 import apis
 from apis import (http, check, bearer, resolve_base, key_of, note, active, first_url, split_data_uri,
@@ -10,6 +10,13 @@ from apis import (http, check, bearer, resolve_base, key_of, note, active, first
 
 JOBS = {}
 MAX_WAIT = 480
+
+
+def _video_url(value):
+    parsed = urlparse(str(value or ""))
+    if parsed.scheme not in ("https", "http") or not parsed.netloc:
+        raise ProviderError("provider returned an invalid video URL")
+    return str(value)
 
 
 def _poll(step, timeout=MAX_WAIT, every=4):
@@ -43,7 +50,7 @@ def zai_video(rec, prompt, image_url, job):
             if not url:
                 raise ProviderError("finished without a video url")
             return True, url
-        if st == "FAIL":
+        if st in ("FAIL", "FAILED", "ERROR", "CANCELLED", "CANCELED"):
             raise ProviderError("task failed: " + str(r)[:200])
         return False, None
 
@@ -94,12 +101,15 @@ def fal_video(rec, prompt, image, job):
 
     def step():
         s = check(http("GET", status_url, headers=h)).json()
-        if s.get("status") == "COMPLETED":
+        state = str(s.get("status") or "").upper()
+        if state in ("FAILED", "ERROR", "CANCELLED", "CANCELED"):
+            raise ProviderError("fal task failed: " + str(s)[:200])
+        if state == "COMPLETED":
             res = check(http("GET", resp_url, headers=h)).json()
             url = (res.get("video") or {}).get("url") or first_url(res, (".mp4",))
             if not url:
                 raise ProviderError("fal finished without a video: " + str(res)[:200])
-            return True, url
+            return True, _video_url(url)
         return False, None
 
     return _poll(step)
@@ -160,7 +170,7 @@ def _run(jid, prompt, image, public_base):
                 # The browser sends a data URI, which these remote APIs cannot fetch.
                 mime, data = split_data_uri(image)
                 img = f"{public_base}/media/tmp/{tmp_put(data, mime)}"
-            url = ADAPTERS[rec["adapter"]](rec, prompt, img, job)
+            url = _video_url(ADAPTERS[rec["adapter"]](rec, prompt, img, job))
             note(rec, True)
             job.update(status="done", url=url, provider=rec["name"], model=rec["model"])
             return
