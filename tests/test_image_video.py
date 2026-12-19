@@ -27,8 +27,8 @@ class ImageOutputTests(unittest.TestCase):
     def test_falls_back_when_provider_returns_invalid_image(self):
         first = {"id": "first", "name": "First", "adapter": "test"}
         second = {"id": "second", "name": "Second", "adapter": "test"}
-        with patch.object(image, "active", return_value=[first, second]), \\
-             patch.dict(image.ADAPTERS, {"test": lambda *args: {"b64": "bad", "mime": "image/png"}}), \\
+        with patch.object(image, "active", return_value=[first, second]), \
+             patch.dict(image.ADAPTERS, {"test": lambda *args: {"b64": "bad", "mime": "image/png"}}), \
              patch.object(image, "note"):
             with self.assertRaises(apis.AllFailed):
                 image.route_image("a clear test image")
@@ -52,8 +52,8 @@ class VideoOutputTests(unittest.TestCase):
                 "response_url": "https://queue.example/result/1"}})(),
             type("Response", (), {"json": lambda self: {"status": "FAILED", "error": "model unavailable"}})()
         ]
-        with patch.object(video, "http", side_effect=responses), \\
-             patch.object(video, "check", side_effect=lambda response: response), \\
+        with patch.object(video, "http", side_effect=responses), \
+             patch.object(video, "check", side_effect=lambda response: response), \
              patch.object(video, "key_of", return_value="test-key"):
             with self.assertRaisesRegex(apis.ProviderError, "fal task failed"):
                 video.fal_video(rec, "test prompt", None, {})
