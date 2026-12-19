@@ -20,7 +20,6 @@
     {
       "id": "founder",
       "title": "Founder visual references",
-      "commons_query": "African technology entrepreneur inventor engineering laboratory portrait",
       "generation_prompt": "Use the user's explicitly approved founder reference image to preserve identity and facial likeness. Place the same recognisable founder in a cinematic African high-technology command centre with engineering displays, refined royal black and gold accents and realistic lighting. Do not invent or alter identity traits."
     },
     {
