@@ -123,6 +123,8 @@ def diagnostics():
             worker["http_status"] = response.status_code
             if response.ok:
                 payload = response.json()
+                if not isinstance(payload, dict):
+                    raise ValueError("Worker health response is not an object")
                 worker.update({
                     "reachable": bool(payload.get("ok")),
                     "llm": bool(payload.get("llm")),
