@@ -118,6 +118,15 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertEqual(data["results"][0]["license"], "CC BY-SA")
         search_images.assert_called_once()
 
+    def test_founder_visual_search_requires_approved_reference_images(self):
+        from unittest.mock import patch
+        with patch.object(wonder_app.search, "commons_images") as search_images:
+            response = self.client.get("/api/barangel/visuals?category=founder")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["results"], [])
+        self.assertIn("user-approved", response.get_json()["message"])
+        search_images.assert_not_called()
+
     def test_disallowed_origin_does_not_receive_cors_permission(self):
         response = self.client.get(
             "/api/health", headers={"Origin": "https://untrusted.example"}
