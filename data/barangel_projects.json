@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "title": "barAngel Project Atlas",
+  "purpose": "Structured project index for Wonder AI. Preserve the distinction between canonical vision, active software, research directions, early concepts and validated engineering results.",
+  "truth_labels": {
+    "VISION": "long-term aspiration or world-building canon",
+    "RESEARCH": "topic under investigation; not a validated result",
+    "CONCEPT": "proposed design requiring calculations and testing",
+    "SOFTWARE": "implemented code; runtime status must still be verified",
+    "TARGET": "design objective, not measured performance"
+  },
+  "projects": [
+    {
+      "id": "BA-SH-001",
+      "title": "SHAMAYIM Energy Research Archive",
+      "category": "energy",
+      "status": "RESEARCH",
+      "summary": "A research archive covering energy foundations, advanced generators, battery and capacitor storage, environmental and earth-energy topics, motors and engines, supercharging and power systems, and energy for agriculture and African industry.",
+      "workstreams": [
+        "Energy foundations and conversion",
+        "Generator architectures",
+        "Super Battery and storage research",
+        "Motors, engines and power electronics",
+        "Agricultural and workshop energy systems",
+        "Thermal recovery and efficiency"
+      ],
+      "next_evidence": [
+        "Define each proposed energy pathway and its energy source",
+        "Create energy balances and efficiency estimates",
+        "Compare with independently measured experimental data",
+        "Record safety, materials, cost and lifecycle constraints"
+      ],
+      "source_conversations": [
+        "2026-10-16 barAngel Shamayim energy archive"
+      ],
+      "source_documents": [
+        "barAngel_Official_Vision_Revised.docx",
+        "barAngel_Shamayim_Master_Project.pdf"
+      ]
+    },
+    {
+      "id": "BA-SH-FLUX-001",
+      "title": "Shamayim Flux Engine",
+      "category": "energy",
+      "status": "CONCEPT",
+      "summary": "An exploratory generator concept involving copper coils, rotation and magnetic architecture. No net-energy or self-sustaining performance is established by the concept description.",
+      "workstreams": [
+        "Mechanical layout and rotor/stator geometry",
+        "Magnetic-field modelling",
+        "Copper winding and electrical output measurement",
+        "Losses, heat, bearings and mechanical input accounting"
+      ],
+      "next_evidence": [
+        "Draw a complete energy-flow diagram",
+        "Specify measured mechanical input and electrical output",
+        "Calculate copper, magnetic, thermal and mechanical losses",
+        "Test only with suitable supervised electrical and mechanical safety controls"
+      ],
+      "source_conversations": [
+        "2026-10-16 Shamayim engineering concepts"
+      ]
+    },
+    {
+      "id": "BA-SH-ATG-050",
+      "title": "Afro Thermal Generator",
+      "category": "energy",
+      "status": "TARGET",
+      "summary": "A thermal-to-electrical conversion research concept with a 50 kW design target recorded in earlier project notes. The target is not a demonstrated output.",
+      "workstreams": [
+        "Heat-source specification",
+        "Thermodynamic cycle selection",
+        "Heat exchanger and working-fluid research",
+        "Generator and power-electronics integration",
+        "Efficiency and cost model"
+      ],
+      "next_evidence": [
+        "Specify heat source temperature, flow and available power",
+        "Choose and calculate a physically consistent cycle",
+        "Create component-level efficiency and loss budgets",
+        "Validate with measured prototype data before claiming output"
+      ],
+      "source_conversations": [
+        "2026-10-16 Shamayim engineering concepts"
+      ]
+    },
+    {
+      "id": "BA-SB-001",
+      "title": "Super Battery Research",
+      "category": "energy",
+      "status": "RESEARCH",
+      "summary": "Long-term energy-storage research spanning battery chemistry, capacitors, thermal management, safety, durability, charging and recycling. The name is a research direction, not a claim of a completed battery.",
+      "workstreams": [
+        "Cell chemistry and materials",
+        "Battery management systems",
+        "Thermal management and safety",
+        "Hybrid battery-supercapacitor architectures",
+        "Testing, degradation and recycling"
+      ],
+      "next_evidence": [
+        "Compare published cell specifications and independent tests",
+        "Build a requirements matrix for energy, power, cycle life and cost",
+        "Model thermal and electrical behaviour",
+        "Use certified low-voltage educational test equipment and appropriate supervision"
+      ],
+      "source_conversations": [
+        "2026-10-16 Shamayim energy archive"
+      ]
+    },
+    {
+      "id": "SHAMAYIM-R1",
+      "title": "SHAMAYIM R1 Vehicle Concept",
+      "category": "automotive",
+      "status": "CONCEPT",
+      "summary": "A proposed hybrid vehicle with a royal exterior. Research themes include hybrid powertrain architecture, 12 V support systems, capacitors, thermal management and heat reuse, a circular-piston concept, and water/hydrogen-related exploration. Alternative-fuel ideas require independent feasibility and safety review.",
+      "workstreams": [
+        "Vehicle requirements and packaging",
+        "Hybrid powertrain architecture",
+        "Engine and transmission studies",
+        "Electrical support and energy storage",
+        "Thermal management and heat recovery",
+        "Exterior design and CAD visualisation"
+      ],
+      "next_evidence": [
+        "Define intended vehicle class, payload, performance and duty cycle",
+        "Compare established hybrid architectures",
+        "Create a power-flow model and component sizing calculations",
+        "Keep speculative subsystems separate from validated vehicle systems"
+      ],
+      "source_conversations": [
+        "2026-12-07 SHAMAYIM R1 project archive"
+      ],
+      "source_documents": [
+        "barAngel_Shamayim_Master_Project.pdf"
+      ]
+    },
+    {
+      "id": "BAIE-001",
+      "title": "barAngel AI Independent Engineering Lab",
+      "category": "ai",
+      "status": "RESEARCH",
+      "summary": "A first-principles AI learning and development project covering Python, software architecture, model inference, data, retrieval and multimodal AI. Target workflow is Ubuntu/Linux with phone and PC access and low-resource client hardware; heavy inference should run remotely rather than on a 4 GB client.",
+      "workstreams": [
+        "Python and Linux foundations",
+        "Model and API architecture",
+        "Data preparation and retrieval",
+        "Multimodal image and video systems",
+        "Evaluation, reliability and deployment"
+      ],
+      "next_evidence": [
+        "Keep model execution separate from the low-resource client",
+        "Build measurable tests for latency, accuracy and reliability",
+        "Use free hosted quotas without assuming permanent availability",
+        "Keep credentials server-side and out of browser code"
+      ],
+      "source_conversations": [
+        "2026-12-12 Explaining AI From Scratch",
+        "2026-12-18 to 2026-12-20 Wonder AI enhancements"
+      ]
+    },
+    {
+      "id": "BA-MPM-001",
+      "title": "Multipurpose Machine Platform",
+      "category": "mechanical",
+      "status": "CONCEPT",
+      "summary": "A modular machine concept with hybrid-energy exploration, semi-automated operation, light-tyre mobility and extendable working arms. It is an early concept requiring a defined use case and engineering design review.",
+      "workstreams": [
+        "Use cases and operating environment",
+        "Functional decomposition and modular attachments",
+        "Mobility and stability",
+        "Power source and energy budget",
+        "Control and operator interface"
+      ],
+      "next_evidence": [
+        "Choose one primary task and define measurable requirements",
+        "Estimate loads, reach, stability and duty cycle",
+        "Create a safe conceptual layout and CAD assembly",
+        "Review guarding, pinch points, braking and emergency-stop requirements before any physical prototype"
+      ],
+      "source_conversations": [
+        "2026-11-25 BARANGEL UNIVERSITY master prompt"
+      ]
+    },
+    {
+      "id": "BA-SHU-001",
+      "title": "BARANGEL SHAMAYIM UNIVERSE",
+      "category": "universe",
+      "status": "VISION",
+      "summary": "The canonical digital and cinematic manifestation connecting barAngel, barAngel Technology, barAngel Kingdom, barAngel Cinematic Universe and barAngel Virtual University as the fifth dimension. It is distinct from the physical barAngel Kingdom ambition.",
+      "workstreams": [
+        "LIVE Universe: persistent, supervised simulation",
+        "CREATION Universe: places, agents, inventions and experiments",
+        "CINEMATIC Universe: characters, stories, scenes and films",
+        "Technology dimension: research, engineering and prototypes",
+        "Virtual University: learning, research and technical studios"
+      ],
+      "visual_direction": "Realistic cinematic Afro-futurist design, African-rooted heritage, royal high-tech identity and original world-building; hybrid 3D and dashboard experience.",
+      "next_evidence": [
+        "Preserve original identity and canon",
+        "Keep fictional technologies distinguishable from real engineering results",
+        "Build portal and command dashboard before expanding simulation",
+        "Maintain consistent founder character using only user-approved visual references"
+      ],
+      "source_conversations": [
+        "2026-12-07 BARANGEL SHAMAYIM UNIVERSE canonical archive",
+        "2026-12-12 BARANGEL SHAMAYIM UNIVERSE master project"
+      ],
+      "source_documents": [
+        "barAngel_Shamayim_Master_Project.pdf",
+        "barAngel_Shamayim_Visual_Magazine.pdf",
+        "barAngel_Official_Vision_Revised.docx"
+      ]
+    },
+    {
+      "id": "BA-VU-001",
+      "title": "barAngel Virtual University",
+      "category": "education",
+      "status": "VISION",
+      "summary": "The fifth dimension of the SHAMAYIM universe: a connected learning environment with libraries, AI lecturers, research projects, workshops, simulations and practical studios.",
+      "workstreams": [
+        "Engineer track: analysis, modelling, design and research",
+        "Technologist track: application, integration, testing and production",
+        "Technician track: installation, inspection, diagnosis and maintenance",
+        "Project library and practical learning",
+        "Research and visual knowledge systems"
+      ],
+      "next_evidence": [
+        "Organise course and research libraries by subject and level",
+        "Attach sources, diagrams, images and project status to each record",
+        "Separate learning notes from validated technical reference",
+        "Link lessons to practical engineering projects"
+      ],
+      "source_conversations": [
+        "2026-11-25 BARANGEL UNIVERSITY master prompt"
+      ],
+      "source_documents": [
+        "barAngel_Shamayim_Master_Project.pdf"
+      ]
+    },
+    {
+      "id": "WONDER-AI-001",
+      "title": "barAngel Wonder AI Platform",
+      "category": "ai",
+      "status": "SOFTWARE",
+      "summary": "A developing cross-device AI platform with configurable model providers, chat, study, research, image and video generation, a technology library, movie studio and persistent media storage integrations. A passing code test does not by itself prove live provider availability.",
+      "workstreams": [
+        "Chat and provider routing",
+        "Image generation and editing",
+        "Video generation and job recovery",
+        "Movie Studio and MP4 export",
+        "Structured project knowledge and visual reference retrieval",
+        "PWA and desktop delivery"
+      ],
+      "next_evidence": [
+        "Verify every provider with a real generation request",
+        "Store generation outputs and job metadata durably",
+        "Track cost, quota, latency, failures and model version",
+        "Add visual prompt-to-result quality review"
+      ],
+      "source_conversations": [
+        "2026-12-18 to 2026-12-20 Wonder AI enhancements"
+      ],
+      "source_documents": [
+        "barAngel_Shamayim_Master_Project.pdf",
+        "barAngel_Shamayim_Visual_Magazine.pdf"
+      ]
+    }
+  ]
+}
