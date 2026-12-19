@@ -28,7 +28,7 @@ import image     # noqa: E402
 import video     # noqa: E402
 import search    # noqa: E402
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site"}
 
 app = Flask(__name__)
@@ -56,8 +56,8 @@ def cors(resp):
 def on_error(e):
     if isinstance(e, HTTPException):
         return jsonify(ok=False, error=e.description), e.code
-    app.logger.exception(e)
-    return jsonify(ok=False, error="Server error: " + str(e)[:200]), 500
+    app.logger.exception("Unhandled Wonder AI backend exception")
+    return jsonify(ok=False, error="Wonder AI encountered an internal service error. Please retry; if it continues, check backend diagnostics in More -> Connect."), 500
 
 
 def public_base():
@@ -151,7 +151,8 @@ def api_chat():
         res["memory_saved"] = _barangel_remember_if_requested(d.get("owner"), messages, res.get("reply", ""))
         return jsonify(ok=True, **res)
     except apis.AllFailed as e:
-        return fail("No AI provider answered. " + str(e)[:500], 502)
+        app.logger.warning("Chat provider chain exhausted: %s", str(e)[:1200])
+        return fail("Wonder AI could not reach an available chat model. Check the enabled Chat providers in Admin -> API Manager, then retry.", 502)
     except apis.ProviderError as e:
         return fail(str(e))
 
@@ -212,7 +213,8 @@ def api_image():
     try:
         return jsonify(ok=True, **image.route_image(prompt, d.get("aspect") or "1:1", img, public_base()))
     except apis.AllFailed as e:
-        return fail("No image provider answered. " + str(e)[:500], 502)
+        app.logger.warning("Image provider chain exhausted: %s", str(e)[:1200])
+        return fail("Image generation is temporarily unavailable. Check the enabled Image providers in Admin -> API Manager, then retry.", 502)
 
 
 @app.post("/api/video")
@@ -250,7 +252,8 @@ def api_stt():
         return jsonify(ok=True, **chat.transcribe(data, secure_filename(f.filename or "voice.webm"),
                                                   f.mimetype or "audio/webm"))
     except apis.AllFailed as e:
-        return fail("Could not transcribe. " + str(e)[:300], 502)
+        app.logger.warning("Speech provider chain exhausted: %s", str(e)[:1200])
+        return fail("Voice transcription is temporarily unavailable. Check the enabled Speech providers in Admin -> API Manager, then retry.", 502)
 
 
 # ----------------------------------------------------------------- search ----
@@ -310,7 +313,8 @@ def api_research():
                    "instructions": "You are an evidence-led research synthesis agent. Preserve uncertainty and cite supplied references."},
             web=False, max_tokens=2200, temperature=0.25)
     except apis.AllFailed as e:
-        return fail("Research sources were found, but no AI model is currently available to synthesize them. " + str(e)[:300], 502)
+        app.logger.warning("Research synthesis provider chain exhausted: %s", str(e)[:1200])
+        return fail("Research sources were found, but the AI synthesis service is temporarily unavailable. Check Chat providers in Admin -> API Manager.", 502)
     except apis.ProviderError as e:
         return fail(str(e))
     return jsonify(ok=True, query=q, report=result.get("reply", ""), provider=result.get("provider"),
