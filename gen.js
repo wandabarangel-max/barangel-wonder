@@ -8,14 +8,23 @@
     },
     /** Starts a background video job and polls until it finishes (usually 1-4 minutes). */
     async video({ prompt, image = null, onProgress }) {
-      const s = await BW.api('/api/video', { body: { prompt, image } });
+      // The job registry is local to a backend process. Pin start + polling to
+      // one host so a second independent host cannot return a false "unknown job".
+      const hosts = BW.backends();
+      if (!hosts.length) throw new Error('Connect a backend before generating video.');
+      let host = hosts[0], s, startError;
+      for (const candidate of hosts) {
+        try { s = await BW.apiAt(candidate, '/api/video', { body: { prompt, image }, timeout: 45000 }); host = candidate; break; }
+        catch (e) { startError = e; }
+      }
+      if (!s || !s.job) throw new Error('Video service is not responding on the connected backends. Check the Video providers in Admin → API Manager, then retry.');
       const t0 = Date.now();
       let errs = 0;
       for (;;) {
         await BW.sleep(4000);
         let j;
-        try { j = await BW.api('/api/job/' + s.job); errs = 0; }
-        catch (e) { if (/expired/i.test(e.message) || ++errs > 6) throw e; continue; }
+        try { j = await BW.apiAt(host, '/api/job/' + s.job, { timeout: 30000 }); errs = 0; }
+        catch (e) { if (/expired|unknown|not found/i.test(e.message) || ++errs > 10) throw new Error('The video job status is temporarily unavailable on the backend that started it. The job may have been interrupted by a host restart; start a new generation if it does not recover.'); continue; }
         onProgress && onProgress(j);
         if (j.status === 'done') return { blob: await BW.apiBlob(j.url), provider: j.provider };
         if (j.status === 'failed') throw new Error(j.error || 'Video generation failed');

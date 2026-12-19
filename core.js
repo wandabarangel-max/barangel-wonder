@@ -150,6 +150,30 @@
     if (last && last.name === 'AbortError') throw new Error('The AI backend timed out before replying. A free host may be waking up; retry in 30–60 seconds.');
     throw new Error('AI backend failed before the first token: ' + (last && last.message ? last.message : 'network or CORS error') + '. Open More → Connect → Test AI.');
   };
+  // Pin stateful workflows (video jobs) to the host that created them. In-memory
+  // job IDs are not portable across independent backend deployments.
+  BW.apiAt = async (base, path, opt = {}) => {
+    if (!base) throw new Error('No backend selected for this operation.');
+    const tok = BW.adminToken();
+    const body = opt.form || (opt.body !== undefined ? JSON.stringify(opt.body) : undefined);
+    const headers = {};
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    if (body && !opt.form) headers['Content-Type'] = 'application/json';
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opt.timeout || 150000);
+    try {
+      const res = await fetch(base + path, { method: opt.method || (body ? 'POST' : 'GET'), headers, body, signal: ctl.signal });
+      let data = null; try { data = await res.json(); } catch (_) {}
+      if (!res.ok || (data && data.ok === false)) {
+        const error = new Error((data && data.error) || 'The selected service could not complete the request.');
+        error.status = res.status; throw error;
+      }
+      return data;
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error('The selected backend timed out. Its job may still be running; retry the status check shortly.');
+      throw e;
+    } finally { clearTimeout(timer); }
+  };
+
   BW.apiBlob = async url => {
     let last;
     for (const base of BW.backends()) {
