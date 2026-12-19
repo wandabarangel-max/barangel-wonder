@@ -530,7 +530,7 @@ def api_barangel_visuals():
     category_id = (request.args.get("category") or "").strip()[:80]
     query = (request.args.get("q") or "").strip()[:200]
     selected = next((item for item in categories if item.get("id") == category_id), None)
-    if selected and category_id == "founder" and not query:
+    if category_id == "founder":
         return jsonify(ok=True, category=category_id, results=[],
                         message="Founder identity visuals must come from user-approved reference images.")
     if not query and selected:
