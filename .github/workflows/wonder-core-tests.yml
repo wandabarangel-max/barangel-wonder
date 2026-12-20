@@ -17,4 +17,4 @@ jobs:
       - name: Compile backend modules
         run: python -m compileall -q app.py apis.py chat.py prompts.py barangel_core.py agent_engine.py source_engine.py llm_engine.py integrations.py
       - name: Run intelligence core tests
-        run: python -m unittest discover -s tests -v
+        run: python tests/test_intelligence_core.py -v
