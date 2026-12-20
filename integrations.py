@@ -131,7 +131,10 @@ def _gmail_access(vault):
 @auth.admin_required
 def integrations_status():
     try:
-        return jsonify(_status(_read_vault()))
+        result = _status(_read_vault())
+        base = (os.environ.get("PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL") or request.url_root).rstrip("/")
+        result["gmail"]["redirect_uri"] = base + "/api/integrations/gmail/callback"
+        return jsonify(result)
     except RuntimeError as exc:
         return jsonify(ok=False, error=str(exc)), 400
 
