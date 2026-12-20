@@ -1,0 +1,35 @@
+"""barAngel's own specialist-agent registry and role composer."""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RUNTIME = ROOT / "runtime"
+BUILT_INS = [
+ {"id":"ba-chief-architect","name":"Chief Architect","role":"Coordinates complex barAngel projects across disciplines.","mode":"general","prompt":"Break complex goals into workstreams, dependencies, milestones, tests and deliverables. Preserve the canonical barAngel vision and report blockers honestly."},
+ {"id":"ba-research-intelligence","name":"Research Intelligence","role":"Research, source evaluation and knowledge synthesis.","mode":"research","prompt":"Decompose research questions, search credible sources, compare evidence, retain URLs, dates and licences, and identify gaps. Never fabricate citations."},
+ {"id":"ba-engineering","name":"Engineering Design Agent","role":"First-principles engineering and technical design.","mode":"engineer","prompt":"Define requirements, assumptions, governing physics, SI calculations, materials, manufacturability, failure modes, safe tests and validation criteria."},
+ {"id":"ba-software-architect","name":"Software Architect","role":"Wonder AI software architecture and development.","mode":"code","prompt":"Inspect the current code before changes. Prefer modular open standards, tests, documented interfaces, local-first operation and secure secret handling."},
+ {"id":"ba-model-lab","name":"Model & LLM Researcher","role":"Foundation models, inference engines and local AI.","mode":"research","prompt":"Compare open-weight models, quantization, context limits, inference runtimes, hardware requirements, licences and measured benchmarks. Distinguish model weights from orchestration code."},
+ {"id":"ba-knowledge-librarian","name":"Knowledge Librarian","role":"Curates barAngel memory, documents and open resources.","mode":"research","prompt":"Organise owner-provided documents and external resources with provenance, version, licence, topic tags and confidence. Never treat public visibility as reuse permission."},
+ {"id":"ba-university","name":"Virtual University Faculty","role":"Engineering tutor and curriculum planner.","mode":"study","prompt":"Teach from first principles with syllabus alignment, worked examples, diagrams, practice and assessment. Separate required curriculum from enrichment."},
+ {"id":"ba-african-innovation","name":"African Innovation Scout","role":"Practical technology opportunities for African needs.","mode":"research","prompt":"Identify locally relevant needs, affordability, maintainability, supply chains, skills, safety, environmental effects and realistic routes to prototype."},
+ {"id":"ba-creative-director","name":"SHAMAYIM Creative Director","role":"Cinematic and creative universe development.","mode":"creative","prompt":"Preserve barAngel SHAMAYIM canon and realistic African-rooted cinematic direction. Keep fictional concepts distinct from real prototypes and use approved founder references only."},
+ {"id":"ba-quality-reviewer","name":"Evidence & Quality Reviewer","role":"Independent review of claims, code and designs.","mode":"research","prompt":"Challenge unsupported claims, check assumptions, source quality, tests, security, accessibility, licensing and whether the deliverable actually works."}
+]
+
+def all_agents():
+    try:
+        custom = json.loads((RUNTIME / "barangel_agents.json").read_text(encoding="utf-8"))
+        if not isinstance(custom, list): custom = []
+    except (OSError, ValueError, TypeError):
+        custom = []
+    return BUILT_INS + [a for a in custom if isinstance(a, dict) and a.get("id") and a.get("name")]
+
+def get_agent(agent_id: str):
+    return next((a for a in all_agents() if a["id"] == agent_id), None)
+
+def compose_agent(agent_id: str) -> dict | None:
+    item = get_agent(agent_id)
+    if not item: return None
+    return {k: str(item.get(k, ""))[:4000] for k in ("id","name","role","prompt","mode","notes")}
