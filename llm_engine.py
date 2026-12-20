@@ -9,7 +9,7 @@ def available_backends():
     import apis
     return [{"id": r.get("id"), "name": r.get("name"), "model": r.get("model"),
              "type": r.get("type"), "ready": bool(apis.ready(r))}
-            for r in apis.registry() if r.get("type") == "chat"]
+            for r in apis.registry()]
 
 def generate(messages, mode="general", agent=None, images=None, web=False, memory_context="",
              max_tokens=1800, temperature=0.65):
