@@ -80,7 +80,7 @@ def _status(vault):
             "user_id_saved": bool(m.get("user_id")),
             "blog_id_saved": bool(m.get("blog_id")),
             "account": {"instagram": "bar_angel_fire", "tiktok": "barangel.7",
-                        "youtube_channel_id": "UCw4Z3WORwen6IkGXq_Xv8aw"}
+                        "youtube_channel_id": "UCw4Z3WORwen6IkGXq_Xv8aw", "youtube_api_configured": bool(os.environ.get("YOUTUBE_KEY"))}
         },
         "gmail": {
             "oauth_configured": bool(g.get("client_id") and g.get("client_secret")),
