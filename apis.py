@@ -173,11 +173,13 @@ def registry():
         cloud = next((item for item in DEFAULT_APIS if item["id"] == cloud_id), None)
         if cloud:
             out.insert(0, dict(cloud))
-    # Migrate new media providers into older saved registries without overwriting
-    # the owner's existing order, settings, keys, or disabled states.
+    # Migrate every newly introduced built-in provider into older saved registries.
+    # Preserve existing order, custom settings, keys, and disabled states; only append
+    # provider IDs that are genuinely missing. This includes new chat, image, video,
+    # and speech providers so an older runtime registry cannot hide new integrations.
     existing = {item.get("id") for item in out}
     for default in DEFAULT_APIS:
-        if default.get("type") in ("image", "video") and default.get("id") not in existing:
+        if default.get("id") not in existing:
             out.append(dict(default))
             existing.add(default.get("id"))
     return out
