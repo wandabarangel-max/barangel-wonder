@@ -24,6 +24,40 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertTrue(data["ok"])
         self.assertIsInstance(data["time"], int)
 
+    def test_public_github_repository_search_uses_public_api(self):
+        from unittest.mock import patch
+        class FakeResponse:
+            status_code = 200
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"items": [{
+                    "full_name": "ollama/ollama",
+                    "description": "Run models locally",
+                    "html_url": "https://github.com/ollama/ollama",
+                    "stargazers_count": 123,
+                    "forks_count": 12,
+                    "language": "Go",
+                    "license": {"spdx_id": "MIT"},
+                    "pushed_at": "2026-12-20T00:00:00Z",
+                    "topics": ["llm"],
+                    "archived": False
+                }]}
+        with patch.object(wonder_app.requests, "get", return_value=FakeResponse()) as request:
+            response = self.client.get("/api/github/repos?q=topic%3Allm")
+        self.assertEqual(response.status_code, 200)
+        data = response.get_json()
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["source"], "GitHub public REST API")
+        self.assertEqual(data["results"][0]["name"], "ollama/ollama")
+        self.assertEqual(data["results"][0]["license"], "MIT")
+        self.assertNotIn("Authorization", request.call_args.kwargs.get("headers", {}))
+
+    def test_public_github_repository_search_requires_query(self):
+        response = self.client.get("/api/github/repos")
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(response.get_json()["ok"])
+
     def test_browse_rejects_non_https_url(self):
         response = self.client.post("/api/browse", json={"url": "http://example.com"})
         self.assertEqual(response.status_code, 400)
