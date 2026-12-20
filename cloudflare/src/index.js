@@ -25,9 +25,14 @@ function sameSecret(a, b) {
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+function secret(env, ...names) {
+  for (const name of names) if (typeof env[name] === "string" && env[name].trim()) return env[name].trim();
+  return "";
+}
 function authorized(request, env) {
   const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  return !!env.WONDER_CLOUD_TOKEN && sameSecret(token, env.WONDER_CLOUD_TOKEN);
+  const expected = secret(env, "WONDER_CLOUD_TOKEN");
+  return !!expected && sameSecret(token, expected);
 }
 function safeKey(raw) {
   let key;
@@ -51,7 +56,9 @@ async function externalChat(body, env, input) {
     .map(x => String(x).trim().toLowerCase()).filter(x => ["groq", "openrouter"].includes(x));
   const fetcher = env.fetch || fetch;
   for (const provider of order) {
-    const key = provider === "groq" ? env.GROQ_API_KEY : env.OPENROUTER_API_KEY;
+    const key = provider === "groq"
+      ? secret(env, "GROQ_API_KEY", "GROQ_KEY")
+      : secret(env, "OPENROUTER_API_KEY", "OPENROUTER_KEY", "UNOROUTER_KEY");
     if (!key) continue;
     const fallbackModel = provider === "groq"
       ? (env.GROQ_MODEL || "openai/gpt-oss-120b")
@@ -166,8 +173,9 @@ function supabaseObjectUrl(env, key) {
   return base + "/storage/v1/object/" + bucket + "/" + path;
 }
 function supabaseHeaders(env, extra = {}) {
-  return { "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
-    "apikey": env.SUPABASE_SERVICE_ROLE_KEY, ...extra };
+  const serviceKey = secret(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE", "Supabase");
+  return { "Authorization": "Bearer " + serviceKey,
+    "apikey": serviceKey, ...extra };
 }
 async function upstreamError(response) {
   const detail = (await response.text()).slice(0, 240);
@@ -176,7 +184,7 @@ async function upstreamError(response) {
 }
 async function storage(request, env, key) {
   if (!authorized(request, env)) return json({ error: "Cloud storage authorization failed" }, 401);
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY || !env.DB)
+  if (!env.SUPABASE_URL || !secret(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE", "Supabase") || !env.DB)
     return json({ error: "Supabase Storage credentials or D1 metadata binding are missing" }, 503);
   const fetcher = env.fetch || fetch;
   if (request.method === "PUT") {
@@ -225,9 +233,9 @@ export default {
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         return json({ ok: true, service: "Wonder AI Direct Core",
-          llm: !!(env.AI || env.GROQ_API_KEY || env.OPENROUTER_API_KEY),
-          providers: { groq: !!env.GROQ_API_KEY, openrouter: !!env.OPENROUTER_API_KEY, workers_ai: !!env.AI },
-          storage: !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
+          llm: !!(env.AI || secret(env, "GROQ_API_KEY", "GROQ_KEY") || secret(env, "OPENROUTER_API_KEY", "OPENROUTER_KEY", "UNOROUTER_KEY")),
+          providers: { groq: !!secret(env, "GROQ_API_KEY", "GROQ_KEY"), openrouter: !!secret(env, "OPENROUTER_API_KEY", "OPENROUTER_KEY", "UNOROUTER_KEY"), workers_ai: !!env.AI },
+          storage: !!(env.SUPABASE_URL && secret(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE", "Supabase")),
           metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")
