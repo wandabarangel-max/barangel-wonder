@@ -239,6 +239,8 @@ async function publicChat(request, env, stream = false) {
   if (raw.length > MAX_CHAT_BYTES) return json({ error: "Chat request is too large" }, 413);
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return json({ error: "A JSON chat request object is required" }, 400);
   body.stream = stream;
   const internal = new Request("https://wonder-internal/v1/chat/completions", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
