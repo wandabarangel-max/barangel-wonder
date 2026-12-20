@@ -3,7 +3,8 @@
 Vercel's deployed source tree is read-only. On Vercel, the runtime cache therefore
 lives under /tmp; it is intentionally ephemeral. Durable secrets belong in the
 platform's encrypted environment variables, never in the repository.
-""".strip() + "\n" + """import os
+"""
+import os
 import json
 import base64
 import threading
@@ -75,7 +76,6 @@ def cloud_request(method, path, data=None, content_type=None, timeout=30):
         return requests.request(method, base + path, headers=headers, data=data, timeout=timeout)
     except requests.RequestException:
         return None
-
 
 
 # ---------------------------------------------------------------- GitHub ----
