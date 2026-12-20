@@ -96,11 +96,6 @@
     panel.onclick=e=>{
       if(e.target.closest('[data-gh-curated]')){githubCurated(panel);return;}
 
-      const ghForm=e.target.closest('#iw-gh-form');
-      if(ghForm){e.preventDefault();githubRepoSearch($('#iw-gh-q',panel).value.trim(),panel);return;}
-      const ghQuick=e.target.closest('[data-gh-q]');
-      if(ghQuick){$('#iw-gh-q',panel).value=ghQuick.dataset.ghQ;githubRepoSearch(ghQuick.dataset.ghQ,panel);return;}
-
       const a=e.target.closest('[data-learn]');if(a){BW.ask(a.dataset.learn,{mode:'study'});return;}
       if(e.target.closest('[data-topic]')){const q=$('#iw-topic',panel).value.trim();if(q)BW.ask('Teach me '+q+' from first principles in the barAngel University style. Start with the big picture, then foundations, examples, calculations, diagrams to draw, practice and recap.',{mode:'study'});return;}
       const agent=e.target.closest('[data-agent]');if(agent){const profiles={ 'ba-research':'Research Navigator','ba-engineer':'Engineering Architect','ba-tutor':'Virtual University Tutor','ba-code':'Software Builder','ba-library':'Knowledge Librarian','ba-media':'Learning Media Producer'};const id=agent.dataset.agent;BW.ask('You are the '+profiles[id]+'. Introduce your specialist method and ask what project or question I want to work on.',{agent:{id,name:profiles[id]},mode:id==='ba-engineer'?'engineer':id==='ba-tutor'?'study':'research'});return;}
