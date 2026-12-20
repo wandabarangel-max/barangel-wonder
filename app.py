@@ -1081,10 +1081,6 @@ def learning_bot_run():
         return fail("Learning bot could not complete: " + str(e)[:180], 500)
 
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)), debug=False, threaded=True)
-
-
 # ------------------------------------------------------- Wonder Core Admin ----
 @app.get("/api/admin/core/status")
 @auth.admin_required
@@ -1155,4 +1151,9 @@ def admin_core_agents_put():
                        persistence_note=published.get("reason", ""))
     except Exception as exc:
         return fail("Could not save agent registry: " + str(exc)[:180], 500)
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)), debug=False, threaded=True)
+
 
