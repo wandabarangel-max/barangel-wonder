@@ -224,7 +224,9 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/health" && request.method === "GET") {
-        return json({ ok: true, service: "Wonder AI Cloud", llm: !!env.AI,
+        return json({ ok: true, service: "Wonder AI Direct Core",
+          llm: !!(env.AI || env.GROQ_API_KEY || env.OPENROUTER_API_KEY),
+          providers: { groq: !!env.GROQ_API_KEY, openrouter: !!env.OPENROUTER_API_KEY, workers_ai: !!env.AI },
           storage: !!(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
           metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
