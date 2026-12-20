@@ -351,7 +351,7 @@ def api_media_compose():
 _GITHUB_REPO_CACHE = {}
 
 @app.get("/api/github/repos")
-@auth.rate("github-repos", 20, 60)
+@auth.rate("github-repos", 8, 60)
 def api_github_repos():
     """Search public GitHub repositories; no GitHub token or paid service is required."""
     query = re.sub(r"\s+", " ", (request.args.get("q") or "").strip())[:120]
