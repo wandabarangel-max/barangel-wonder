@@ -46,6 +46,55 @@ function validateMessages(messages) {
   return messages.every(m => m && ["system", "user", "assistant"].includes(m.role) &&
     typeof m.content === "string" && m.content.length <= 12000);
 }
+async function externalChat(body, env, input) {
+  const order = (body.provider ? [body.provider] : (env.PROVIDER_ORDER || "groq,openrouter,workers-ai").split(","))
+    .map(x => String(x).trim().toLowerCase()).filter(x => ["groq", "openrouter"].includes(x));
+  const fetcher = env.fetch || fetch;
+  for (const provider of order) {
+    const key = provider === "groq" ? env.GROQ_API_KEY : env.OPENROUTER_API_KEY;
+    if (!key) continue;
+    const fallbackModel = provider === "groq"
+      ? (env.GROQ_MODEL || "openai/gpt-oss-120b")
+      : (env.OPENROUTER_MODEL || "openrouter/free");
+    const requestedModel = typeof body.model === "string" && body.model && !body.model.startsWith("@cf/")
+      ? body.model : fallbackModel;
+    const endpoint = provider === "groq"
+      ? "https://api.groq.com/openai/v1/chat/completions"
+      : "https://openrouter.ai/api/v1/chat/completions";
+    const headers = { "Authorization": "Bearer " + key, "Content-Type": "application/json" };
+    if (provider === "openrouter") {
+      headers["HTTP-Referer"] = env.APP_ORIGIN || "https://wandabarangel-max.github.io";
+      headers["X-Title"] = "barAngel Wonder AI";
+    }
+    try {
+      const upstream = await fetcher(endpoint, {
+        method: "POST", headers,
+        body: JSON.stringify({ model: requestedModel, messages: input.messages,
+          max_tokens: input.max_tokens, temperature: input.temperature, stream: !!body.stream })
+      });
+      if (!upstream.ok) {
+        const detail = (await upstream.text()).slice(0, 240);
+        if (upstream.status === 429 || upstream.status >= 500) continue;
+        return json({ error: provider + " request failed (" + upstream.status + ")" +
+          (detail ? ": " + detail : "") }, 502);
+      }
+      if (body.stream) {
+        return new Response(upstream.body, { status: 200, headers: {
+          "content-type": upstream.headers.get("content-type") || "text/event-stream; charset=utf-8",
+          "cache-control": "no-cache, no-transform"
+        }});
+      }
+      const data = await upstream.json();
+      if (!data?.choices?.[0]?.message?.content) continue;
+      data.model = data.model || requestedModel;
+      data.provider = provider;
+      return json(data);
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
 async function chat(request, env) {
   if (!authorized(request, env)) return json({ error: "Cloud AI authorization failed" }, 401);
   const raw = await request.text();
@@ -53,9 +102,11 @@ async function chat(request, env) {
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400); }
   if (!validateMessages(body.messages)) return json({ error: "Provide 1–24 text messages (each up to 12,000 characters)" }, 400);
-  const model = safeModel(body.model, env);
   const input = { messages: body.messages, max_tokens: Math.max(64, Math.min(Number(body.max_tokens) || 1200, 2048)),
     temperature: Math.max(0, Math.min(Number(body.temperature) || 0.7, 1.5)) };
+  const external = await externalChat(body, env, input);
+  if (external) return external;
+  const model = safeModel(body.model, env);
   if (body.stream) {
     const upstream = await env.AI.run(model, { ...input, stream: true });
     const source = upstream instanceof Response ? upstream.body : upstream;
