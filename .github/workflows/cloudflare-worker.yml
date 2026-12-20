@@ -20,7 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Accept the common repository-secret names used during initial setup.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_TOKEN || secrets.CLOUDFLARE }}
     defaults:
       run:
         working-directory: cloudflare
@@ -47,4 +48,4 @@ jobs:
 
       - name: Explain deployment was skipped
         if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "Build passed. Deployment skipped because repository secret CLOUDFLARE_API_TOKEN is not configured."
+        run: echo "Build passed, but deployment was skipped. Add the token as CLOUDFLARE_API_TOKEN, CLOUDFLARE_TOKEN, or CLOUDFLARE in repository Actions secrets."
