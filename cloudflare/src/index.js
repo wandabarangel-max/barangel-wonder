@@ -236,6 +236,11 @@ export default {
           llm: !!(env.AI || secret(env, "GROQ_API_KEY", "GROQ_KEY") || secret(env, "OPENROUTER_API_KEY", "OPENROUTER_KEY", "UNOROUTER_KEY")),
           providers: { groq: !!secret(env, "GROQ_API_KEY", "GROQ_KEY"), openrouter: !!secret(env, "OPENROUTER_API_KEY", "OPENROUTER_KEY", "UNOROUTER_KEY"), workers_ai: !!env.AI },
           storage: !!(env.SUPABASE_URL && secret(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE", "Supabase")),
+          storage_config: {
+            supabase_url: !!String(env.SUPABASE_URL || "").trim(),
+            service_key: !!secret(env, "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE", "Supabase"),
+            d1_binding: !!env.DB
+          },
           metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")

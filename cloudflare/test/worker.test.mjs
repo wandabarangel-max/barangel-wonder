@@ -53,6 +53,7 @@ test("health endpoint reports configured cloud services", async () => {
   assert.equal(data.ok, true);
   assert.equal(data.llm, true);
   assert.equal(data.storage, true);
+  assert.deepEqual(data.storage_config, { supabase_url: true, service_key: true, d1_binding: true });
   assert.equal(data.storage_provider, "supabase");
   assert.equal(data.metadata, true);
 });
