@@ -1,8 +1,8 @@
 """Tiny persistence layer: .env loader, runtime JSON files, optional GitHub publishing.
 
-Render/HF free tiers have an ephemeral disk, so anything the owner edits in Admin is
-also pushed to the GitHub repo (if GITHUB_TOKEN + GITHUB_REPO are set). GitHub is the
-permanent store; the runtime/ folder is only a cache.
+Vercel's deployed source tree is read-only. On Vercel, the runtime cache therefore
+lives under /tmp; it is intentionally ephemeral. Durable secrets belong in the
+platform's encrypted environment variables, never in the repository.
 """
 import os
 import json
@@ -13,7 +13,15 @@ from pathlib import Path
 import requests
 
 BASE = Path(__file__).resolve().parent
-RUNTIME = BASE / "runtime"
+# Vercel mounts /var/task read-only. /tmp is writable but instance-local, so use it
+# only as a cache; credentials that must survive deploys belong in Vercel env vars.
+_runtime_override = os.environ.get("WONDER_RUNTIME_DIR", "").strip()
+if _runtime_override:
+    RUNTIME = Path(_runtime_override)
+elif os.environ.get("VERCEL") == "1" or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    RUNTIME = Path("/tmp/barangel-wonder-runtime")
+else:
+    RUNTIME = BASE / "runtime"
 UPLOADS = RUNTIME / "uploads"
 for _d in (RUNTIME, UPLOADS):
     _d.mkdir(parents=True, exist_ok=True)
@@ -70,7 +78,6 @@ def cloud_request(method, path, data=None, content_type=None, timeout=30):
         return None
 
 
-
 # ---------------------------------------------------------------- GitHub ----
 def gh_conf():
     tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPO")
@@ -108,7 +115,7 @@ def gh_publish(path, data: bytes, message):
         if r.status_code in (200, 201):
             return {"ok": True, "path": path}
         return {"ok": False, "reason": f"GitHub {r.status_code}: {r.text[:200]}"}
-    except Exception as e:  # network etc.
+    except Exception as e:
         return {"ok": False, "reason": f"GitHub error: {e}"}
 
 
