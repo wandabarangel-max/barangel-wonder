@@ -94,6 +94,8 @@
     if(name==='github')panel.innerHTML=`<div class="iw-section-head"><div><h2>GitHub AI & Free Public API Library</h2><p>Explore open-source AI building blocks, model runtimes, agent frameworks, API gateways and public data APIs. Repository code is free to inspect; running hosted models may still need compute or provider credits.</p></div><span class="badge">OPEN ECOSYSTEM</span></div><form id="iw-gh-form" class="iw-inline"><input id="iw-gh-q" type="search" placeholder="Search GitHub repositories: agents, inference, RAG, vision…" value="topic:large-language-models"><button class="btn gold">Search GitHub</button></form><div class="iw-source-row" id="iw-gh-shortcuts"><button type="button" data-gh-q="topic:large-language-models">LLMs</button><button type="button" data-gh-q="topic:ai-agents">AI agents</button><button type="button" data-gh-q="topic:inference">Inference</button><button type="button" data-gh-q="topic:retrieval-augmented-generation">RAG</button><button type="button" data-gh-q="topic:computer-vision">Vision</button><button type="button" data-gh-q="topic:public-api">Public APIs</button></div><div id="iw-gh-results"><h3>Curated open-source repositories</h3><div class="iw-grid">${GH_REPOS.map(x=>card(x[0],x[1],x[2],'https://github.com/'+x[0],'View repository')).join('')}</div></div><div class="iw-section-head"><div><h2>Public APIs for Wonder's knowledge network</h2><p>Some sources are already used by Wonder's search engine. Others are documented candidates, not yet connected to production routes.</p></div></div><div class="iw-grid">${PUBLIC_API_LINKS.map(x=>card(x[0],x[1],x[3],x[2],'API documentation')).join('')}</div><div class="iw-note"><b>Important:</b> GitHub Models' hosted inference service was retired on 30 July 2026. This library uses public repositories and GitHub's public repository API instead; it does not claim GitHub provides a free hosted model API. Open-source model licences, hardware needs and each hosted provider's quotas must be checked separately.</div>`;
     if(name==='watch')panel.innerHTML=`<div class="iw-section-head"><div><h2>Educational media centre</h2><p>Discover videos and open them inside Wonder AI's player.</p></div></div><form id="iw-video" class="iw-inline"><input id="iw-vq" type="search" placeholder="Search engineering, AI, manufacturing, energy…"><button class="btn gold">Find lessons</button></form><div id="iw-video-results" class="iw-results"></div><div class="iw-note">Playback is embedded from YouTube. Download only where the publisher or platform explicitly permits it; this app does not rip protected streams.</div>`;
     panel.onclick=e=>{
+      if(e.target.closest('[data-gh-curated]')){githubCurated(panel);return;}
+
       const ghForm=e.target.closest('#iw-gh-form');
       if(ghForm){e.preventDefault();githubRepoSearch($('#iw-gh-q',panel).value.trim(),panel);return;}
       const ghQuick=e.target.closest('[data-gh-q]');
@@ -110,10 +112,18 @@
     };
     if(name==='browser')$('#iw-read',panel).onsubmit=e=>{e.preventDefault();readPage($('#iw-url',panel).value.trim(),panel);};
     if(name==='library'){renderSavedLibrary(root);panel.onclick=e=>{const open=e.target.closest('[data-open-report]');if(open){const item=savedReports().find(x=>x.id===Number(open.dataset.openReport));if(item)BW.ask('Review and expand this saved research report. Keep its source citations and distinguish evidence from inference.\\n\\n'+item.report,{mode:'research'});return;}const del=e.target.closest('[data-delete-report]');if(del){localStorage.setItem(LIB_KEY,JSON.stringify(savedReports().filter(x=>x.id!==Number(del.dataset.deleteReport))));renderSavedLibrary(root);return;}if(e.target.closest('[data-library-export]')){const blob=new Blob([JSON.stringify(savedReports(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barangel-research-library.json';a.click();URL.revokeObjectURL(a.href);}};}
+    if(name==='github'){
+      $('#iw-gh-form',panel).onsubmit=e=>{e.preventDefault();githubRepoSearch($('#iw-gh-q',panel).value.trim(),panel);};
+      $('#iw-gh-shortcuts',panel).onclick=e=>{const b=e.target.closest('[data-gh-q]');if(!b)return;$('#iw-gh-q',panel).value=b.dataset.ghQ;githubRepoSearch(b.dataset.ghQ,panel);};
+    }
     if(name==='watch')$('#iw-video',panel).onsubmit=e=>{e.preventDefault();search($('#iw-vq',panel).value.trim(),root,'video','#iw-video-results');};
   }
 
 
+  function githubCurated(panel){
+    const box=$('#iw-gh-results',panel);if(!box)return;
+    box.innerHTML='<h3>Curated open-source repositories</h3><div class="iw-grid">'+GH_REPOS.map(x=>card(x[0],x[1],x[2],'https://github.com/'+x[0],'View repository')).join('')+'</div>';
+  }
   async function githubRepoSearch(query,panel){
     const box=$('#iw-gh-results',panel);if(!box||!query)return;
     box.innerHTML='<p class="iw-empty"><span class="spin"></span> Searching GitHub public repositories…</p>';
