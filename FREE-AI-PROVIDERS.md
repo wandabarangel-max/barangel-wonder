@@ -92,3 +92,10 @@ Last reviewed: 18 December 2026.
 
 
 For official provider key pages and the Admin bulk-import JSON example, see [`PROVIDER-KEY-SETUP.md`](PROVIDER-KEY-SETUP.md). Current Hugging Face documentation says Docker/Gradio Spaces compute requires a paid plan; do not assume a free CPU Docker Space is available. See https://huggingface.co/docs/hub/spaces-overview.
+
+
+## GitHub open-source AI and public API repositories
+
+Wonder Workspace → GitHub AI & APIs contains curated links to open-source model runtimes, model libraries, agent frameworks, API gateways, speech tools and public API directories. It also searches GitHub's public repository API through `GET /api/github/repos?q=...`; no GitHub token is required for public search. This is repository discovery, not hosted inference. Public code can be free while model hosting, compute and upstream API calls still have limits or costs.
+
+**GitHub Models is retired:** GitHub retired its Models playground, catalogue and inference API on 30 July 2026. Wonder does not depend on that service; it uses GitHub's public repository API instead. See https://github.blog/changelog/2026-07-30-github-models-is-now-retired/.

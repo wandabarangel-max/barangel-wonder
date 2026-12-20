@@ -17,6 +17,7 @@ A free, installable AI app (PWA) with:
 - **Studio** and **Movie Hub** (script → storyboard → clips → reel).
 - **barAngel University**: 40 modules across Engineer, Technologist and Technician tracks, three dedicated engineering study bots, lessons, SM-2 flashcards and AI faculty.
 - **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
+- **GitHub AI & APIs**: curated open-source AI repositories, public API directories, and live GitHub repository search through a cached, rate-limited public API endpoint.
 - **Explore**: search, and a Scripture Lab (gematria, equal-skip letter search with shuffled control).
 - **Money** (education and live public prices) and **Connect** (backend status, planned platforms).
 - **Admin** (`admin.html`): image uploads into slots, feed editor, page JSON editor, API Manager (add, edit, on/off, reorder, test, usage), password change.
