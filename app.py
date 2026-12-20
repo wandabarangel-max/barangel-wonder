@@ -346,6 +346,61 @@ def api_media_compose():
         app.logger.exception("Wonder Studio movie export failed")
         return fail("Movie export could not complete on this backend. Try fewer or shorter clips, or export locally.", 502)
 
+
+# ----------------------------------------------------- public GitHub discovery ----
+_GITHUB_REPO_CACHE = {}
+
+@app.get("/api/github/repos")
+@auth.rate("github-repos", 20, 60)
+def api_github_repos():
+    """Search public GitHub repositories; no GitHub token or paid service is required."""
+    query = re.sub(r"\\s+", " ", (request.args.get("q") or "").strip())[:120]
+    if len(query) < 2:
+        return fail("Enter at least two characters to search public GitHub repositories.")
+    cache_key = query.casefold()
+    cached = _GITHUB_REPO_CACHE.get(cache_key)
+    now = time.time()
+    if cached and now - cached["time"] < 600:
+        return jsonify(ok=True, source="GitHub public REST API", cached=True,
+                       query=query, results=cached["results"])
+    try:
+        response = requests.get(
+            "https://api.github.com/search/repositories",
+            params={"q": query, "sort": "stars", "order": "desc", "per_page": 12},
+            headers={"Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "barAngel-Wonder-AI"},
+            timeout=12,
+        )
+        if response.status_code == 403:
+            return fail("GitHub's public search limit has been reached temporarily. Try again later or use the curated repository list below.", 429)
+        response.raise_for_status()
+        payload = response.json()
+        results = []
+        for item in (payload.get("items") or [])[:12]:
+            license_info = item.get("license") or {}
+            results.append({
+                "name": str(item.get("full_name") or "")[:180],
+                "description": str(item.get("description") or "")[:600],
+                "url": str(item.get("html_url") or ""),
+                "stars": int(item.get("stargazers_count") or 0),
+                "forks": int(item.get("forks_count") or 0),
+                "language": str(item.get("language") or "")[:80],
+                "license": str(license_info.get("spdx_id") or license_info.get("name") or "Not specified")[:100],
+                "updated_at": item.get("pushed_at"),
+                "topics": [str(x)[:60] for x in (item.get("topics") or [])[:8]],
+                "archived": bool(item.get("archived")),
+            })
+        _GITHUB_REPO_CACHE[cache_key] = {"time": now, "results": results}
+        return jsonify(ok=True, source="GitHub public REST API", cached=False,
+                       query=query, results=results)
+    except requests.RequestException:
+        app.logger.exception("Public GitHub repository search failed")
+        return fail("GitHub repository search is temporarily unavailable. The curated links remain available.", 502)
+    except (TypeError, ValueError):
+        return fail("GitHub returned an unexpected repository-search response.", 502)
+
+
 # ----------------------------------------------------------------- search ----
 @app.get("/api/search")
 @auth.rate("search", 60, 60)
