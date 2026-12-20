@@ -28,11 +28,13 @@ import image     # noqa: E402
 import video     # noqa: E402
 import search    # noqa: E402
 import media as media_tools  # noqa: E402
+import integrations  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "visual_library", "media_models"}
 
 app = Flask(__name__)
+app.register_blueprint(integrations.bp)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 
 ORIGINS = [o.strip() for o in os.environ.get(
