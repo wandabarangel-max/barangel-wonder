@@ -102,8 +102,8 @@ async function externalChat(body, env, input) {
   }
   return null;
 }
-async function chat(request, env) {
-  if (!authorized(request, env)) return json({ error: "Cloud AI authorization failed" }, 401);
+async function chat(request, env, publicAccess = false) {
+  if (!publicAccess && !authorized(request, env)) return json({ error: "Cloud AI authorization failed" }, 401);
   const raw = await request.text();
   if (raw.length > MAX_CHAT_BYTES) return json({ error: "Chat request is too large" }, 413);
   let body;
@@ -165,6 +165,41 @@ async function chat(request, env) {
   if (!answer.trim()) return json({ error: "Cloud model returned an empty response" }, 502);
   return json({ id: crypto.randomUUID(), object: "chat.completion", model,
     choices: [{ index: 0, message: { role: "assistant", content: answer }, finish_reason: "stop" }] });
+}
+
+const publicHits = new Map();
+function allowPublicChat(request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const recent = (publicHits.get(ip) || []).filter(t => now - t < 60000);
+  if (recent.length >= 12) { publicHits.set(ip, recent); return false; }
+  recent.push(now); publicHits.set(ip, recent);
+  if (publicHits.size > 3000) for (const key of [...publicHits.keys()].slice(0, 1500)) publicHits.delete(key);
+  return true;
+}
+async function websiteChat(request, env, stream = false) {
+  const origin = request.headers.get("Origin") || "";
+  const allowed = (env.CORS_ORIGINS || "https://wandabarangel-max.github.io").split(",").map(x => x.trim());
+  if (!allowed.includes(origin)) return json({ error: "Website origin is not allowed" }, 403);
+  if (!allowPublicChat(request)) return json({ error: "Too many requests. Please wait a minute and try again." }, 429);
+  const raw = await request.text();
+  if (raw.length > MAX_CHAT_BYTES) return json({ error: "Chat request is too large" }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400); }
+  const internal = new Request(request.url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    messages: body.messages, model: body.model, max_tokens: body.max_tokens, temperature: body.temperature
+  }) });
+  const result = await chat(internal, env, true);
+  if (!result.ok) return result;
+  let data;
+  try { data = await result.json(); } catch { return json({ error: "AI returned an unreadable response" }, 502); }
+  const reply = data?.choices?.[0]?.message?.content || "";
+  if (!reply.trim()) return json({ error: "The AI provider returned an empty response" }, 502);
+  const provider = data.provider || (String(data.model || "").startsWith("@cf/") ? "workers-ai" : "direct-provider");
+  if (!stream) return json({ ok: true, reply, provider, model: data.model || "" });
+  const events = "data: " + JSON.stringify({ type: "delta", text: reply }) + "\n\n" +
+    "data: " + JSON.stringify({ type: "done", provider, sources: [] }) + "\n\n" + "data: [DONE]\n\n";
+  return new Response(events, { headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform" } });
 }
 function supabaseObjectUrl(env, key) {
   const base = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -245,6 +280,10 @@ export default {
       }
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")
         return withCors(await chat(request, env), headers);
+      if (url.pathname === "/api/chat" && request.method === "POST")
+        return withCors(await websiteChat(request, env, false), headers);
+      if (url.pathname === "/api/chat/stream" && request.method === "POST")
+        return withCors(await websiteChat(request, env, true), headers);
       if (url.pathname === "/v1/storage" && request.method === "GET") {
         if (!authorized(request, env)) return withCors(json({ error: "Cloud storage authorization failed" }, 401), headers);
         if (!env.DB) return withCors(json({ error: "D1 metadata binding is missing" }, 503), headers);
