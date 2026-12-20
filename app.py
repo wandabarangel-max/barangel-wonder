@@ -354,7 +354,7 @@ _GITHUB_REPO_CACHE = {}
 @auth.rate("github-repos", 20, 60)
 def api_github_repos():
     """Search public GitHub repositories; no GitHub token or paid service is required."""
-    query = re.sub(r"\\s+", " ", (request.args.get("q") or "").strip())[:120]
+    query = re.sub(r"\s+", " ", (request.args.get("q") or "").strip())[:120]
     if len(query) < 2:
         return fail("Enter at least two characters to search public GitHub repositories.")
     cache_key = query.casefold()
