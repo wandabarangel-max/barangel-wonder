@@ -17,6 +17,37 @@
     {name:'Hugging Face Inference Providers',kind:'Hosted inference',url:'https://huggingface.co/docs/inference-providers/index',detail:'Connect supported models through hosted inference APIs.'},
     {name:'GitHub Models',kind:'Model experimentation',url:'https://github.com/marketplace/models',detail:'Explore models and developer workflows available through GitHub.'}
   ];
+
+  const GH_REPOS=[
+    ['ollama/ollama','Local model runner with a simple local API','Local inference'],
+    ['ggml-org/llama.cpp','Portable, quantised inference across CPUs and supported accelerators','Local inference'],
+    ['huggingface/transformers','Model architectures, tokenizers and pretrained model tooling','Model library'],
+    ['vllm-project/vllm','High-throughput model serving with OpenAI-compatible APIs','Model serving'],
+    ['BerriAI/litellm','Unified gateway for routing across model providers','API gateway'],
+    ['langchain-ai/langgraph','Stateful, controllable agent workflows','Agents'],
+    ['run-llama/llama_index','Data ingestion, indexing and retrieval for LLM applications','RAG'],
+    ['modelcontextprotocol/servers','Reference MCP servers for connecting AI to tools and data','Tool connectors'],
+    ['github/github-mcp-server','GitHub tools exposed through the Model Context Protocol','GitHub tools'],
+    ['Comfy-Org/ComfyUI','Node-based open-source image and media workflow engine','Media workflows'],
+    ['openai/whisper','Open-source speech recognition model and code','Speech'],
+    ['open-webui/open-webui','Self-hosted interface for local and hosted models','AI interface'],
+    ['public-apis/public-apis','Community catalogue of free public APIs','API directory'],
+    ['public-api-lists/public-api-lists','Searchable catalogue of public APIs with a JSON API','API directory'],
+    ['ripienaar/free-for-dev','Maintained list of developer services with free tiers','Free services']
+  ];
+  const PUBLIC_API_LINKS=[
+    ['OpenAlex','Scholarly works and authors','https://docs.openalex.org/','Connected'],
+    ['Wikipedia / MediaWiki','Public encyclopedia search','https://www.mediawiki.org/wiki/API:Main_page','Connected'],
+    ['Internet Archive','Books, media and collection search','https://archive.org/developers/','Connected'],
+    ['Wikimedia Commons','Images with attribution and licence metadata','https://www.mediawiki.org/wiki/API:Imageinfo','Connected'],
+    ['DuckDuckGo Instant Answers','Public instant-answer endpoint','https://duckduckgo.com/api','Connected'],
+    ['YouTube via public Piped instances','Best-effort public video search fallback','https://docs.piped.video/docs/api-documentation/','Connected fallback'],
+    ['Crossref','Public scholarly DOI metadata API','https://api.crossref.org/swagger-ui/index.html','Available to connect'],
+    ['arXiv','Public research-paper API','https://info.arxiv.org/help/api/index.html','Available to connect'],
+    ['Open Library','Public books and editions API','https://openlibrary.org/developers/api','Available to connect'],
+    ['Open-Meteo','Public weather API with free non-commercial access','https://open-meteo.com/en/docs','Available to connect'],
+    ['GitHub REST API','Public repository and source metadata','https://docs.github.com/en/rest','Connected here']
+  ];
   const LIBRARY=[
     {name:'MIT OpenCourseWare',topic:'Courses and lecture materials',url:'https://ocw.mit.edu/'},
     {name:'OpenLearn',topic:'Free courses and learning materials',url:'https://www.open.edu/openlearn/'},
@@ -41,7 +72,7 @@
         <div class="iw-source-row" id="iw-source-row">${sources.map((s,i)=>`<button type="button" data-source="${s[0]}" class="${i===0?'on':''}">${esc(s[1])}</button>`).join('')}</div>
       </header>
       <nav class="iw-nav" aria-label="Workspace tools">
-        <button data-iw="research" class="on">Research</button><button data-iw="browser">Browser</button><button data-iw="library">Knowledge Library</button><button data-iw="learn">Learning Studio</button><button data-iw="agents">Agents</button><button data-iw="models">Model Exchange</button><button data-iw="watch">Watch</button>
+        <button data-iw="research" class="on">Research</button><button data-iw="browser">Browser</button><button data-iw="library">Knowledge Library</button><button data-iw="learn">Learning Studio</button><button data-iw="agents">Agents</button><button data-iw="models">Model Exchange</button><button data-iw="github">GitHub AI & APIs</button><button data-iw="watch">Watch</button>
       </nav>
       <div id="iw-panel" class="iw-panel"></div>
       <div class="iw-footer"><b>barAngel method</b><span>IMAGINE → DISCOVER → RESEARCH → LEARN → DESIGN → BUILD → TEST → INVENT</span></div>`;
@@ -59,8 +90,15 @@
     if(name==='learn')panel.innerHTML=`<div class="iw-section-head"><div><h2>Learning studio</h2><p>Turn a subject into a complete learning path using the connected Wonder AI tutor.</p></div></div><div class="iw-grid"><article class="iw-card iw-feature"><span class="badge">BARANGEL UNIVERSITY</span><h3>Engineering from first principles</h3><p>Big picture first, then fundamentals, demonstrations, calculations, design challenges and exam practice.</p><button class="btn gold sm" data-learn="Create a complete, structured mechanical engineering learning pathway from beginner foundations to advanced engineering technology. Include thermodynamics, fluid mechanics, materials, manufacturing, CAD, mechatronics, energy systems and practical projects. Separate core curriculum from research enrichment.">Build my engineering pathway</button></article><article class="iw-card"><h3>Study a specific topic</h3><p>Choose a subject and let a specialist tutor develop lessons and exercises.</p><input id="iw-topic" placeholder="e.g. Fluid mechanics"><button class="btn sm" data-topic>Start topic</button></article><article class="iw-card"><h3>Analyse learning material</h3><p>Ask Wonder to explain a paper, course outline or notes you have found.</p><button class="btn sm" data-learn="Help me analyse a learning resource I provide. Explain its level, prerequisites, key concepts, practical value and how it fits into a barAngel University learning path.">Analyse a resource</button></article></div>`;
     if(name==='agents')panel.innerHTML=`<div class="iw-section-head"><div><h2>Specialist agent council</h2><p>Open purpose-built agents with defined roles and methods.</p></div></div><div class="iw-grid"><article class="iw-card"><h3>Research Navigator</h3><p>Evidence, sources, comparisons and research briefs.</p><button class="btn sm" data-agent="ba-research">Open agent</button></article><article class="iw-card"><h3>Engineering Architect</h3><p>Requirements, first-principles calculations and design review.</p><button class="btn sm" data-agent="ba-engineer">Open agent</button></article><article class="iw-card"><h3>Virtual University Tutor</h3><p>Lessons, worked examples and revision.</p><button class="btn sm" data-agent="ba-tutor">Open agent</button></article><article class="iw-card"><h3>Software Builder</h3><p>Architecture, code, testing and deployment.</p><button class="btn sm" data-agent="ba-code">Open agent</button></article><article class="iw-card"><h3>Knowledge Librarian</h3><p>Open courses, datasets, papers and licensing.</p><button class="btn sm" data-agent="ba-library">Open agent</button></article><article class="iw-card"><h3>Learning Media Producer</h3><p>Educational scripts, demonstrations and storyboards.</p><button class="btn sm" data-agent="ba-media">Open agent</button></article><article class="iw-card"><h3>Question Batch Lab</h3><p>Process up to 120 questions sequentially through a configured online model.</p><button class="btn sm" data-go-agents>Open batch lab</button></article></div>`;
     if(name==='models')panel.innerHTML=`<div class="iw-section-head"><div><h2>Model Exchange</h2><p>Discover models and inference platforms. Wonder AI can connect compatible models when you supply a provider API endpoint and credentials in the secure backend Admin → API Manager.</p></div><span class="badge">MULTI-PROVIDER</span></div><div class="iw-grid">${MODELS.map(x=>card(x.name,x.detail,x.kind,x.url,'Explore models')).join('')}</div><div class="iw-note"><b>Integration reality:</b> a model appearing in a catalogue does not mean it can be called freely. Access may require an account, API key, license acceptance, compute credits or local hardware. Never put provider secrets in browser code.</div><div class="btns"><a class="btn gold" href="admin.html" target="_blank" rel="noopener">Open API Manager</a><button class="btn" data-brains>View connected brains</button></div>`;
+
+    if(name==='github')panel.innerHTML=`<div class="iw-section-head"><div><h2>GitHub AI & Free Public API Library</h2><p>Explore open-source AI building blocks, model runtimes, agent frameworks, API gateways and public data APIs. Repository code is free to inspect; running hosted models may still need compute or provider credits.</p></div><span class="badge">OPEN ECOSYSTEM</span></div><form id="iw-gh-form" class="iw-inline"><input id="iw-gh-q" type="search" placeholder="Search GitHub repositories: agents, inference, RAG, vision…" value="topic:large-language-models"><button class="btn gold">Search GitHub</button></form><div class="iw-source-row" id="iw-gh-shortcuts"><button type="button" data-gh-q="topic:large-language-models">LLMs</button><button type="button" data-gh-q="topic:ai-agents">AI agents</button><button type="button" data-gh-q="topic:inference">Inference</button><button type="button" data-gh-q="topic:retrieval-augmented-generation">RAG</button><button type="button" data-gh-q="topic:computer-vision">Vision</button><button type="button" data-gh-q="topic:public-api">Public APIs</button></div><div id="iw-gh-results"><h3>Curated open-source repositories</h3><div class="iw-grid">${GH_REPOS.map(x=>card(x[0],x[1],x[2],'https://github.com/'+x[0],'View repository')).join('')}</div></div><div class="iw-section-head"><div><h2>Public APIs for Wonder's knowledge network</h2><p>Some sources are already used by Wonder's search engine. Others are documented candidates, not yet connected to production routes.</p></div></div><div class="iw-grid">${PUBLIC_API_LINKS.map(x=>card(x[0],x[1],x[3],x[2],'API documentation')).join('')}</div><div class="iw-note"><b>Important:</b> GitHub Models' hosted inference service was retired on 30 July 2026. This library uses public repositories and GitHub's public repository API instead; it does not claim GitHub provides a free hosted model API. Open-source model licences, hardware needs and each hosted provider's quotas must be checked separately.</div>`;
     if(name==='watch')panel.innerHTML=`<div class="iw-section-head"><div><h2>Educational media centre</h2><p>Discover videos and open them inside Wonder AI's player.</p></div></div><form id="iw-video" class="iw-inline"><input id="iw-vq" type="search" placeholder="Search engineering, AI, manufacturing, energy…"><button class="btn gold">Find lessons</button></form><div id="iw-video-results" class="iw-results"></div><div class="iw-note">Playback is embedded from YouTube. Download only where the publisher or platform explicitly permits it; this app does not rip protected streams.</div>`;
     panel.onclick=e=>{
+      const ghForm=e.target.closest('#iw-gh-form');
+      if(ghForm){e.preventDefault();githubRepoSearch($('#iw-gh-q',panel).value.trim(),panel);return;}
+      const ghQuick=e.target.closest('[data-gh-q]');
+      if(ghQuick){$('#iw-gh-q',panel).value=ghQuick.dataset.ghQ;githubRepoSearch(ghQuick.dataset.ghQ,panel);return;}
+
       const a=e.target.closest('[data-learn]');if(a){BW.ask(a.dataset.learn,{mode:'study'});return;}
       if(e.target.closest('[data-topic]')){const q=$('#iw-topic',panel).value.trim();if(q)BW.ask('Teach me '+q+' from first principles in the barAngel University style. Start with the big picture, then foundations, examples, calculations, diagrams to draw, practice and recap.',{mode:'study'});return;}
       const agent=e.target.closest('[data-agent]');if(agent){const profiles={ 'ba-research':'Research Navigator','ba-engineer':'Engineering Architect','ba-tutor':'Virtual University Tutor','ba-code':'Software Builder','ba-library':'Knowledge Librarian','ba-media':'Learning Media Producer'};const id=agent.dataset.agent;BW.ask('You are the '+profiles[id]+'. Introduce your specialist method and ask what project or question I want to work on.',{agent:{id,name:profiles[id]},mode:id==='ba-engineer'?'engineer':id==='ba-tutor'?'study':'research'});return;}
@@ -75,6 +113,17 @@
     if(name==='watch')$('#iw-video',panel).onsubmit=e=>{e.preventDefault();search($('#iw-vq',panel).value.trim(),root,'video','#iw-video-results');};
   }
 
+
+  async function githubRepoSearch(query,panel){
+    const box=$('#iw-gh-results',panel);if(!box||!query)return;
+    box.innerHTML='<p class="iw-empty"><span class="spin"></span> Searching GitHub public repositories…</p>';
+    try{
+      const data=await BW.api('/api/github/repos?q='+encodeURIComponent(query),{timeout:20000});
+      const rows=data.results||[];
+      if(!rows.length){box.innerHTML='<p class="iw-empty">No repositories found. Try a broader query.</p>';return;}
+      box.innerHTML='<div class="iw-section-head"><div><h3>Live GitHub results</h3><p>'+rows.length+' repositories · public GitHub API · '+(data.cached?'cached result':'fresh search')+'</p></div><button class="btn sm" data-gh-curated>Back to curated list</button></div><div class="iw-grid">'+rows.map(r=>card(r.name,(r.description||'No description')+' · ★ '+Number(r.stars||0).toLocaleString()+' · '+(r.language||'Unknown language')+' · Licence: '+(r.license||'not specified'),r.archived?'ARCHIVED':'GITHUB REPOSITORY',r.url,'View repository')).join('')+'</div>';
+    }catch(err){box.innerHTML='<p class="iw-empty">'+esc(BW.explain(err))+'</p><p class="iw-note">The curated repository links remain available above in the GitHub AI & APIs library.</p>';}
+  }
   const LIB_KEY='barangel_wonder_research_library_v1';
   function savedReports(){try{return JSON.parse(localStorage.getItem(LIB_KEY)||'[]')}catch(_){return[]}}
   function saveReport(item){const list=savedReports();list.unshift(item);localStorage.setItem(LIB_KEY,JSON.stringify(list.slice(0,100))); }
