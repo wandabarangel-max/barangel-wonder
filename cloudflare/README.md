@@ -20,6 +20,20 @@ This optional cloud service gives Wonder AI a hosted text LLM and file storage. 
    `wrangler secret put SUPABASE_SERVICE_ROLE_KEY`
 6. If the provider requires an adult account owner in your region, have a parent or guardian manage the account. Do not bypass age or identity checks.
 
+## Owner-managed AI provider keys
+
+Wonder AI users do not enter provider keys. The project owner configures shared provider credentials as Cloudflare Worker secrets; they are never committed to Git or sent to the browser.
+
+Optional OpenAI-compatible routes:
+- Groq: `wrangler secret put GROQ_API_KEY`
+- OpenRouter: `wrangler secret put OPENROUTER_API_KEY`
+
+The default route order is Groq, then OpenRouter, then the built-in Workers AI binding. Groq and OpenRouter are attempted only when their owner-managed secrets exist. A rate-limit (429), provider outage (5xx), or network failure moves to the next configured route. Invalid credentials and other client errors are returned instead of silently masking a configuration problem.
+
+Non-secret defaults are in `wrangler.toml`: `PROVIDER_ORDER`, `GROQ_MODEL`, and `OPENROUTER_MODEL`. Change these values to adjust routing. The health endpoint reports only whether a provider is configured; it never returns a key.
+
+Free API quotas are provider-controlled and can change. A free endpoint is not unlimited capacity. Do not send confidential or sensitive data to a provider unless its current data-use terms are suitable.
+
 ## 2. Configure and deploy the Cloudflare Worker
 
 1. Install Node.js LTS and Wrangler:
