@@ -25,6 +25,7 @@ services:
       - {key: UNOROUTER_KEY, sync: false}
       - {key: GROQ_KEY, sync: false}
       - {key: HF_TOKEN, sync: false}
+      - {key: MODELSCOPE_TOKEN, sync: false}
       - {key: QWEN_KEY, sync: false}
       - {key: GEMINI_KEY, sync: false}
       - {key: OPENROUTER_KEY, sync: false}
