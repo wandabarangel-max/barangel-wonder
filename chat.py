@@ -5,6 +5,7 @@ import time
 import apis
 import prompts
 import search
+import source_engine
 from apis import (http, check, bearer, resolve_base, key_of, note, active,
                   ProviderError, AllFailed, FALLBACK_DELAY)
 
@@ -62,12 +63,11 @@ def route_chat(messages, mode="general", agent=None, images=None, web=False,
     if web:
         q = re.sub(r"\s+", " ", msgs[-1]["content"])[:200]
         try:
-            sources = search.quick(q)
+            sources = source_engine.quick(q)
         except Exception:
             sources = []
         if sources:
-            lines = [f"[{i + 1}] {s['title']} ({s['source']}): {s.get('snippet', '')[:260]} - {s.get('url', '')}"
-                     for i, s in enumerate(sources)]
+            lines = source_engine.citation_lines(sources)
             system += ("\n\nWEB RESULTS (live, just fetched). Use them when relevant, cite as [1], [2]; "
                        "if they do not answer the question say so:\n" + "\n".join(lines))
 
@@ -108,8 +108,7 @@ def route_chat_stream(messages, mode="general", agent=None, images=None, web=Fal
         except Exception:
             sources = []
         if sources:
-            lines = [f"[{i + 1}] {item['title']} ({item['source']}): {item.get('snippet', '')[:260]} - {item.get('url', '')}"
-                     for i, item in enumerate(sources)]
+            lines = source_engine.citation_lines(sources)
             system += ("\n\nWEB RESULTS (live, just fetched). Use them when relevant, cite as [1], [2]; "
                        "if they do not answer the question say so:\n" + "\n".join(lines))
 
