@@ -39,7 +39,7 @@
       $("#mi-status").textContent = s.metricool.configured ? "API configured" : "API token needed";
       $("#gm-status").textContent = s.gmail.connected ? "Connected" : (s.gmail.oauth_configured ? "Ready to authorize" : "OAuth setup needed");
       $("#gm-result").textContent = s.gmail.email ? "Connected mailbox: " + s.gmail.email : "";
-      $("#mi-result").textContent = s.vault.github_persistence_available ? "Encrypted vault backup is available." : "Encrypted vault is stored on this backend; persistent disk recommended.";
+      $("#mi-result").textContent = !s.vault.encryption_ready ? "Before saving credentials, set a private INTEGRATION_VAULT_KEY (32+ characters) or SECRET_KEY in backend environment." : (s.vault.github_persistence_available ? "Encrypted vault backup is available." : "Encrypted vault is stored on this backend; persistent disk recommended.");
       if (s.metricool.configured) $("#mi-token").placeholder = "Saved securely — leave blank to keep";
     } catch (e) { $("#mi-status").textContent = "Backend unavailable"; $("#gm-status").textContent = "Backend unavailable"; $("#mi-result").textContent = BW.explain(e); }
   }
@@ -71,7 +71,7 @@
     try {
       const range = dateRange();
       const data = await BW.api("/api/integrations/metricool/insights?from=" + encodeURIComponent(range.from) + "&to=" + encodeURIComponent(range.to) + "&timezone=Africa%2FKampala");
-      const names = [["instagram_feed_posts","Instagram feed posts"],["instagram_reels","Instagram reels"],["instagram_stories","Instagram stories"],["tiktok_videos","TikTok videos"]];
+      const names = [["instagram_feed_posts","Instagram feed posts"],["instagram_reels","Instagram reels"],["instagram_stories","Instagram stories"],["tiktok_videos","TikTok videos"],["youtube_videos","YouTube videos"]];
       holder.innerHTML = names.map(pair => {
         const rows = data.content[pair[0]] || [];
         return '<div class="card" style="margin:8px 0"><b>' + esc(pair[1]) + '</b><p class="gold">' + rows.length + ' items returned</p>' +
@@ -83,7 +83,7 @@
   }
   async function connectGmail() {
     const out = $("#gm-result"); out.textContent = "Preparing Google authorization…";
-    try { const r = await BW.api("/api/integrations/gmail/start"); window.open(r.url, "_blank", "noopener"); out.textContent = "Complete Google authorization in the new tab, then return and press Check Gmail."; }
+    try { const r = await BW.api("/api/integrations/gmail/start"); $("#gm-redirect").textContent = r.redirect_uri || $("#gm-redirect").textContent; window.open(r.url, "_blank", "noopener"); out.textContent = "Complete Google authorization in the new tab, then return and press Check Gmail."; }
     catch (e) { out.textContent = "Could not start Gmail connection: " + BW.explain(e); }
   }
   async function checkGmail() {
