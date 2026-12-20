@@ -10,6 +10,8 @@ import json
 import os
 import secrets
 import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from urllib.parse import urlencode
 
@@ -378,5 +380,82 @@ def gmail_draft():
                                  json={"message": {"raw": raw}}, timeout=20)
         response.raise_for_status()
         return jsonify(ok=True, draft=response.json())
+    except Exception as exc:
+        return jsonify(ok=False, error=str(exc)), 502
+
+
+@bp.post("/api/integrations/metricool/draft")
+@auth.admin_required
+def metricool_create_draft():
+    """Create a Metricool planner draft; this route never publishes automatically."""
+    data = request.get_json(silent=True) or {}
+    text_value = str(data.get("text") or "").strip()
+    providers_in = data.get("providers") or []
+    allowed = {"facebook", "instagram", "tiktok"}
+    providers = []
+    for item in providers_in:
+        network = str(item or "").strip().lower()
+        if network in allowed and network not in providers:
+            providers.append(network)
+    date_time = str(data.get("dateTime") or "").strip()
+    timezone = str(data.get("timezone") or "Africa/Kampala").strip()
+    media = data.get("media") or []
+    if not text_value or len(text_value) > 5000:
+        return jsonify(ok=False, error="Post text is required and must be 5,000 characters or fewer."), 400
+    if not providers:
+        return jsonify(ok=False, error="Select at least one social network."), 400
+    if not date_time:
+        return jsonify(ok=False, error="Choose a planner date and time."), 400
+    try:
+        zone = ZoneInfo(timezone)
+        scheduled = datetime.fromisoformat(date_time)
+        if scheduled.tzinfo is None:
+            scheduled = scheduled.replace(tzinfo=zone)
+        if scheduled <= datetime.now(zone):
+            return jsonify(ok=False, error="Choose a future date and time."), 400
+    except Exception:
+        return jsonify(ok=False, error="The date/time or timezone is invalid."), 400
+    if not isinstance(media, list) or len(media) > 10:
+        return jsonify(ok=False, error="Media must be a list of up to 10 public HTTPS URLs."), 400
+    clean_media = []
+    for value in media:
+        url = str(value or "").strip()
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.netloc or len(url) > 2000:
+            return jsonify(ok=False, error="Every media item must be a public HTTPS URL."), 400
+        clean_media.append(url)
+    if any(n in providers for n in ("instagram", "tiktok")) and not clean_media:
+        return jsonify(ok=False, error="Instagram and TikTok posts need at least one public media URL. Facebook text-only posts are supported."), 400
+    body = {
+        "publicationDate": {"dateTime": scheduled.astimezone(zone).strftime("%Y-%m-%dT%H:%M:%S"),
+                            "timezone": timezone},
+        "text": text_value,
+        "providers": [{"network": n} for n in providers],
+        "media": clean_media,
+        "draft": True,
+        "autoPublish": False
+    }
+    if "facebook" in providers:
+        body["facebookData"] = {"type": "POST"}
+    if "instagram" in providers:
+        body["instagramData"] = {"type": "POST", "showReelOnFeed": True}
+    if "tiktok" in providers:
+        body["tiktokData"] = {"privacyOption": "SELF_ONLY"}
+    try:
+        vault = _read_vault()
+        cfg = vault.get("metricool", {})
+        token, user_id, blog_id = cfg.get("api_token"), cfg.get("user_id"), cfg.get("blog_id")
+        if not (token and user_id and blog_id):
+            raise RuntimeError("Metricool API credentials are not configured in Admin → Integrations.")
+        response = requests.post(
+            METRICOOL_BASE + "/v2/scheduler/posts",
+            params={"userId": user_id, "blogId": blog_id},
+            headers={"X-Mc-Auth": token, "Accept": "application/json",
+                     "Content-Type": "application/json"},
+            json=body, timeout=30)
+        if response.status_code >= 400:
+            raise RuntimeError("Metricool API returned HTTP " + str(response.status_code) + ": " + response.text[:350])
+        return jsonify(ok=True, draft=response.json(),
+                       note="Saved to Metricool as a draft. Nothing was published.")
     except Exception as exc:
         return jsonify(ok=False, error=str(exc)), 502
