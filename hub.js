@@ -143,14 +143,54 @@
   }
   async function status() {
     const box = $('#cn-st'); if (!box) return;
-    if (!BW.backend()) { box.innerHTML = '<p class="mut">No backend address is set.</p>'; return; }
-    box.innerHTML = '<span class="spin"></span> Checking…';
-    try {
-      const j = await BW.api('/api/status', { timeout: 60000 });
-      const rows = Object.entries(j.providers || {}).map(([type, arr]) => `<div class="kv" style="margin-top:8px"><b class="gold" style="grid-column:1/-1;text-transform:uppercase;font-size:.72rem;letter-spacing:.08em">${esc(type)}</b>${arr.map(r => `<span>${esc(r.name)}</span><b class="${r.ready ? 'ok' : 'mut'}">${r.ready ? 'Ready' : 'Not configured'}</b>`).join('')}</div>`).join('');
-      const chatReady = (j.providers && j.providers.chat || []).filter(p => p.ready).length;
-      box.innerHTML = `<p class="ok">Backend connected · engine ${esc(j.version || '')}</p><p class="${chatReady ? 'ok' : 'bad'}"><b>${chatReady ? chatReady + ' chat provider(s) ready' : 'NO CHAT PROVIDER READY'}</b></p>${rows}<p class="mut" style="font-size:.78rem;margin-top:8px">YouTube key: ${j.youtube ? 'set' : 'not set (public fallback)'} · Live web: ${j.web_search ? 'Brave enabled' : 'public sources'} · Wonder Cloud: ${j.cloud_configured ? 'configured' : 'not configured'} · Saving to GitHub: ${j.github ? 'on' : 'off'}</p>`;
-    } catch (e) { box.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; }
+    const bases = BW.backends();
+    if (!bases.length) { box.innerHTML = '<p class="mut">No backend address is set.</p>'; return; }
+    box.innerHTML = '<span class="spin"></span> Testing every backend separately…';
+    const reports = [];
+    for (const base of bases) {
+      const report = { base, health: null, status: null, error: '' };
+      try {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 18000);
+        try {
+          const health = await fetch(base + '/api/health', { signal: ctl.signal, cache: 'no-store' });
+          report.health = health.status;
+          if (!health.ok) {
+            report.error = 'Health route returned HTTP ' + health.status + (health.status === 404 ? ' — this host is not serving the Wonder Flask backend, or its deployment is outdated.' : '');
+          } else {
+            const h = await health.json();
+            if (!h || h.ok !== true) report.error = 'Health route responded, but did not identify a healthy Wonder backend.';
+            else {
+              const status = await fetch(base + '/api/status', { signal: ctl.signal, cache: 'no-store' });
+              report.status = status.status;
+              if (!status.ok) report.error = 'Health passed, but provider status returned HTTP ' + status.status + '.';
+              else {
+                report.data = await status.json();
+                if (!report.data || report.data.ok !== true) report.error = 'Provider status response was not valid Wonder status data.';
+              }
+            }
+          }
+        } finally { clearTimeout(timer); }
+      } catch (e) {
+        report.error = e && e.name === 'AbortError' ? 'Timed out (the host may be asleep or unavailable).' : (e.message || 'Network, DNS or CORS failure.');
+      }
+      reports.push(report);
+    }
+    const cards = reports.map(r => {
+      const connected = !!(r.data && r.data.ok);
+      const rows = connected ? Object.entries(r.data.providers || {}).map(([type, arr]) =>
+        '<div class="kv" style="margin-top:8px"><b class="gold" style="grid-column:1/-1;text-transform:uppercase;font-size:.72em;letter-spacing:.08em">' + esc(type) + '</b>' +
+        arr.map(p => '<span>' + esc(p.name) + '</span><b class="' + (p.ready ? 'ok' : 'mut') + '">' + (p.ready ? 'Ready' : 'Not configured') + '</b>').join('') + '</div>').join('') : '';
+      const chatReady = connected ? (r.data.providers && r.data.providers.chat || []).filter(p => p.ready).length : 0;
+      return '<div class="card" style="margin:8px 0;padding:12px"><b>' + esc(r.base) + '</b><p class="' + (connected ? 'ok' : 'bad') + '">' +
+        (connected ? 'Wonder backend connected · version ' + esc(r.data.version || '') : esc(r.error || 'Connection failed')) +
+        '</p>' + (connected ? '<p class="' + (chatReady ? 'ok' : 'bad') + '"><b>' + (chatReady ? chatReady + ' chat provider(s) configured' : 'NO CHAT PROVIDER READY') + '</b></p>' + rows +
+        '<small class="mut">YouTube: ' + (r.data.youtube ? 'configured' : 'public fallback') + ' · Web search: ' + (r.data.web_search ? 'Brave enabled' : 'public sources') + ' · Cloud Worker: ' + (r.data.cloud_configured ? 'configured' : 'not configured') + '</small>' : '') +
+        '</div>';
+    }).join('');
+    const good = reports.filter(r => r.data && r.data.ok).length;
+    box.innerHTML = '<p class="' + (good ? 'ok' : 'bad') + '"><b>' + good + ' of ' + reports.length + ' backend(s) passed the Wonder health and status checks.</b></p>' + cards +
+      '<p class="mut" style="font-size:.78rem">Each address is tested directly. A 404 means that address is not serving the Wonder Flask API at /api/health; it is not evidence that an AI provider key is invalid.</p>';
   }
   // Hidden entry: five quick taps on the logo open the owner password box. Nothing visible marks it.
   const hideStyle = document.createElement('style');
