@@ -67,6 +67,11 @@ def _write_vault(value):
 def _status(vault):
     m = vault.get("metricool", {})
     g = vault.get("gmail", {})
+    try:
+        _cipher()
+        encryption_ready = True
+    except RuntimeError:
+        encryption_ready = False
     return {
         "ok": True,
         "metricool": {
@@ -82,7 +87,7 @@ def _status(vault):
             "connected": bool(g.get("refresh_token")),
             "email": g.get("email", "")
         },
-        "vault": {"encrypted": True, "github_persistence_available": bool(store.gh_conf())}
+        "vault": {"encrypted": bool(vault), "encryption_ready": encryption_ready, "github_persistence_available": bool(store.gh_conf())}
     }
 
 
@@ -199,6 +204,31 @@ def metricool_insights():
         except Exception as exc:
             results[name] = []
             errors[name] = str(exc)[:350]
+    youtube_key = os.environ.get("YOUTUBE_KEY", "").strip()
+    if youtube_key:
+        try:
+            channel_id = os.environ.get("YOUTUBE_CHANNEL_ID", "UCw4Z3WORwen6IkGXq_Xv8aw")
+            search_response = requests.get("https://www.googleapis.com/youtube/v3/search",
+                params={"part": "snippet", "channelId": channel_id, "order": "date",
+                        "type": "video", "maxResults": 10, "key": youtube_key}, timeout=20)
+            search_response.raise_for_status()
+            ids = [x.get("id", {}).get("videoId") for x in search_response.json().get("items", [])]
+            ids = [x for x in ids if x]
+            if ids:
+                video_response = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                    params={"part": "snippet,statistics,contentDetails", "id": ",".join(ids),
+                            "key": youtube_key}, timeout=20)
+                video_response.raise_for_status()
+                results["youtube_videos"] = video_response.json().get("items", [])
+            else:
+                results["youtube_videos"] = []
+        except Exception as exc:
+            results["youtube_videos"] = []
+            errors["youtube_videos"] = str(exc)[:350]
+    else:
+        results["youtube_videos"] = []
+        errors["youtube_videos"] = "YOUTUBE_KEY is not configured on the backend."
+
     counts = {key: len(value) for key, value in results.items()}
     return jsonify(ok=True, from_date=start, to_date=end, timezone=timezone,
                    counts=counts, content=results, errors=errors,
@@ -227,7 +257,7 @@ def gmail_start():
     query = urlencode({"client_id": cfg["client_id"], "redirect_uri": redirect_uri,
                        "response_type": "code", "scope": scopes, "access_type": "offline",
                        "prompt": "consent", "include_granted_scopes": "true", "state": state})
-    return jsonify(ok=True, url=GOOGLE_AUTH_URL + "?" + query)
+    return jsonify(ok=True, url=GOOGLE_AUTH_URL + "?" + query, redirect_uri=redirect_uri)
 
 
 @bp.get("/api/integrations/gmail/callback")
