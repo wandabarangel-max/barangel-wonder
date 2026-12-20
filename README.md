@@ -35,6 +35,10 @@ render.yaml (Render blueprint)
 cloudflare/ (Workers AI + R2 object storage + D1 metadata service)
 ```
 
+
+
+See [BARANGEL-INTELLIGENCE-ARCHITECTURE.md](BARANGEL-INTELLIGENCE-ARCHITECTURE.md) for the Wonder-owned personality, knowledge, agent and LLM orchestration roadmap. Admin → Wonder Core exposes its status and custom agent editor; Admin → Pages exposes the canonical barAngel knowledge and project atlas.
+
 ## Step 1 - Put the frontend on GitHub Pages
 
 1. In your repo `wandabarangel-max/barangel-wonder`, upload everything **except `.env`**. The `.gitignore` already excludes it, so keep it that way.
