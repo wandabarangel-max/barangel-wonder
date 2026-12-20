@@ -23,7 +23,7 @@ def architecture_status():
       "orchestration": "barAngel-owned Python modules",
       "personality": "barangel_core.py + owner knowledge pack",
       "agents": "agent_engine.py",
-      "retrieval": "search.py and Learning Network",
+      "retrieval": "source_engine.py, search.py and Learning Network",
       "inference": "replaceable adapters in apis.py / chat.py",
       "local_model_runtime": "Ollama-compatible endpoint is catalogued; local runtime must be installed and reachable",
       "independent_foundation_model": False,
