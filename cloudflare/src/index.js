@@ -14,6 +14,11 @@ function cors(request, env) {
   if (allowed.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
   return headers;
 }
+function withCors(response, headers) {
+  const merged = new Headers(response.headers);
+  for (const [name, value] of Object.entries(headers)) merged.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers: merged });
+}
 function sameSecret(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   let diff = 0;
@@ -173,23 +178,23 @@ export default {
           metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")
-        return await chat(request, env);
+        return withCors(await chat(request, env), headers);
       if (url.pathname === "/v1/storage" && request.method === "GET") {
-        if (!authorized(request, env)) return json({ error: "Cloud storage authorization failed" }, 401, headers);
-        if (!env.DB) return json({ error: "D1 metadata binding is missing" }, 503, headers);
+        if (!authorized(request, env)) return withCors(json({ error: "Cloud storage authorization failed" }, 401), headers);
+        if (!env.DB) return withCors(json({ error: "D1 metadata binding is missing" }, 503), headers);
         const prefix = (url.searchParams.get("prefix") || "").slice(0, 100);
         const rows = await env.DB.prepare("SELECT object_key,content_type,size_bytes,created_at,updated_at FROM stored_objects WHERE object_key LIKE ? ORDER BY updated_at DESC LIMIT 100")
           .bind(prefix + "%").all();
-        return json({ ok: true, objects: rows.results || [] }, 200, headers);
+        return withCors(json({ ok: true, objects: rows.results || [] }), headers);
       }
       if (url.pathname.startsWith("/v1/storage/")) {
         const key = safeKey(url.pathname.slice("/v1/storage/".length));
-        if (!key) return json({ error: "Invalid storage key" }, 400, headers);
-        return await storage(request, env, key);
+        if (!key) return withCors(json({ error: "Invalid storage key" }, 400), headers);
+        return withCors(await storage(request, env, key), headers);
       }
-      return json({ error: "Not found" }, 404, headers);
+      return withCors(json({ error: "Not found" }, 404), headers);
     } catch (error) {
-      return json({ error: "Cloud service error: " + String(error?.message || error).slice(0, 180) }, 500, headers);
+      return withCors(json({ error: "Cloud service error: " + String(error?.message || error).slice(0, 180) }, 500), headers);
     }
   }
 };
