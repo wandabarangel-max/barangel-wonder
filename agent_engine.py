@@ -24,6 +24,14 @@ def all_agents():
         if not isinstance(custom, list): custom = []
     except (OSError, ValueError, TypeError):
         custom = []
+    if not custom:
+        try:
+            import store
+            remote = store.gh_get_json("runtime/barangel_agents.json", [])
+            if isinstance(remote, list):
+                custom = remote
+        except Exception:
+            pass
     return BUILT_INS + [a for a in custom if isinstance(a, dict) and a.get("id") and a.get("name")]
 
 def get_agent(agent_id: str):
