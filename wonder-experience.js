@@ -5,17 +5,19 @@
   if(!BW||!BW.$)return;
   const $=BW.$;
   const destinations=[
-    ['home','Home'],['wonder','Wonder AI'],['workspace','Workspace'],['studio','Studio'],
-    ['university','University'],['explore','Explore'],['agents','Agents'],['universe','Universe'],
-    ['technology','Technology'],['movie','Movie Hub']
+    ['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence','search'],['studio','Studio','image'],
+    ['university','University','cap'],['explore','Explore','globe'],['agents','AI Council','robot'],['technology','Technology','gear'],
+    ['universe','Universe','globe'],['kingdom','Kingdom','tower'],['movie','Movie Hub','film'],['connect','Connect','link']
   ];
   function installRail(){
     if($('#ba-workspace-rail'))return;
     const rail=document.createElement('nav');rail.id='ba-workspace-rail';rail.setAttribute('aria-label','Workspace navigation');
-    rail.innerHTML='<span class="ba-rail-label">BARANGEL WORKSPACE</span>'+destinations.map(([id,label])=>'<button type="button" data-destination="'+id+'">'+label+'</button>').join('');
+    rail.innerHTML='<span class="ba-rail-label">BARANGEL • LIVE SYSTEM</span>'+destinations.map(([id,label,icon])=>'<button type="button" data-destination="'+id+'" title="Open '+label+'">'+(BW.icon?BW.icon(icon,15):'')+'<span>'+label+'</span></button>').join('');
     const top=$('#topbar');if(top)top.insertAdjacentElement('afterend',rail);
     rail.addEventListener('click',e=>{const b=e.target.closest('[data-destination]');if(!b)return;BW.go(b.dataset.destination);});
+    syncRail();
   }
+  function syncRail(){const current=(location.hash||'#home').replace(/^#\/?/,'').split('/')[0];document.querySelectorAll('#ba-workspace-rail [data-destination]').forEach(b=>{const active=b.dataset.destination===current;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
   function enterChat(){
     document.body.classList.add('wonder-expanded');
     const head=$('#v-wonder .chat-head');
@@ -27,8 +29,8 @@
   }
   function leaveChat(){document.body.classList.remove('wonder-expanded');}
   const originalGo=BW.go;
-  BW.go=function(name,sub){const result=originalGo.call(BW,name,sub);if(name==='wonder')enterChat();else leaveChat();return result;};
-  window.addEventListener('hashchange',()=>{if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();else leaveChat();});
+  BW.go=function(name,sub){const result=originalGo.call(BW,name,sub);if(name==='wonder')enterChat();else leaveChat();requestAnimationFrame(syncRail);return result;};
+  window.addEventListener('hashchange',()=>{if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();else leaveChat();syncRail();});
   function enhanceHome(){
     const root=$('#v-home');if(!root||root.dataset.baEnhanced==='1')return;
     root.dataset.baEnhanced='1';
@@ -37,7 +39,11 @@
     const hero=root.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',intro);else root.prepend(intro);
     const form=$('#ba-home-prompt',intro);
     form.addEventListener('submit',e=>{e.preventDefault();const q=$('#ba-home-query',intro).value.trim();if(q)BW.ask(q);});
+    const control=document.createElement('section');control.className='ba-command-deck';control.innerHTML='<div class="ba-deck-heading"><div><span class="ba-eyebrow">THE BARANGEL ENGINE</span><h2>Imagine. Research. Build. Refine.</h2><p>One connected launchpad for Wonder AI, the independent development engine, learning and the SHAMAYIM vision.</p></div><span class="ba-live-mark"><i></i> APP INTERFACE LIVE</span></div><div class="ba-deck-grid"><button class="ba-deck-card ba-deck-primary" data-destination="agents"><span class="ba-deck-icon">'+(BW.icon?BW.icon('robot',25):'')+'</span><b>Independent Development Engine</b><small>Coordinate specialist bots, plan projects, design systems and turn ideas into tested work.</small><em>Open AI Council ↗</em></button><button class="ba-deck-card" data-destination="workspace"><span class="ba-deck-icon">'+(BW.icon?BW.icon('search',25):'')+'</span><b>Research & Open-Source Lab</b><small>Search GitHub projects, public APIs, models, papers and technical resources.</small><em>Explore the lab ↗</em></button><button class="ba-deck-card" data-destination="studio"><span class="ba-deck-icon">'+(BW.icon?BW.icon('film',25):'')+'</span><b>Creation Studio</b><small>Develop visual concepts, storyboards, images and video workflows.</small><em>Enter studio ↗</em></button><button class="ba-deck-card" data-destination="technology"><span class="ba-deck-icon">'+(BW.icon?BW.icon('gear',25):'')+'</span><b>barAngel Technology</b><small>Explore engineering, energy, mobility, robotics, computing and invention.</small><em>Explore technology ↗</em></button></div><div class="ba-study-desk"><div><span class="ba-eyebrow">KNOWLEDGE & STUDY DESK</span><h3>Bring your learning material</h3><p>Paste notes or a passage, or enter a YouTube lesson link. Ask Wonder to explain, summarise, make revision notes or quiz you.</p></div><form id="ba-study-form"><textarea id="ba-study-text" rows="3" maxlength="12000" placeholder="Paste a passage, book excerpt, notes or a question here…"></textarea><div class="ba-study-actions"><input id="ba-study-video" type="url" placeholder="Optional YouTube lesson URL (https://youtu.be/…)" aria-label="YouTube lesson URL"><button class="btn gold" type="submit">Study with Wonder ↗</button></div><small class="mut">For full books, upload a file in Wonder AI chat when supported and work through it chapter by chapter. Respect copyright and use material you have permission to share.</small></form></div><div class="ba-principles"><span>FIRST PRINCIPLES</span><span>AFRICAN INNOVATION</span><span>OPEN TECHNOLOGY</span><span>PROTOTYPE & TEST</span><span>HUMAN BENEFIT</span></div>';
+    intro.insertAdjacentElement('afterend',control);
+    $('#ba-study-form',control).addEventListener('submit',e=>{e.preventDefault();const text=$('#ba-study-text',control).value.trim(),video=$('#ba-study-video',control).value.trim();if(!text&&!video){BW.toast('Paste study material or add a YouTube link first.');return;}if(video&&!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(video)){BW.toast('Please enter a valid YouTube URL.');return;}const prompt='Act as my barAngel study tutor. Teach from first principles, use clear structured notes, define terms, explain examples, identify key ideas, then create practice questions with answers. '+(text?'Study material:\n'+text:'')+(video?'\nYouTube lesson to analyse as a study resource: '+video+'\nUse available source/search tools where possible; do not pretend to have watched content you cannot access.':'');BW.ask(prompt,{mode:'study'});});
     intro.addEventListener('click',e=>{const p=e.target.closest('[data-prompt]');if(p){BW.ask(p.dataset.prompt);return;}const d=e.target.closest('[data-destination]');if(d)BW.go(d.dataset.destination);});
+    control.addEventListener('click',e=>{const d=e.target.closest('[data-destination]');if(d)BW.go(d.dataset.destination);});
   }
   function addHomeShortcuts(){
     const root=$('#v-home');if(!root)return;
@@ -50,14 +56,15 @@
     BW.views.home.show=async function(...args){await show.apply(this,args);enhanceHome();addHomeShortcuts();};
     BW.views.home._baWrapped=true;
   }
+  let palette=null;
+  function openPalette(){if(palette){palette.remove();palette=null;return;}palette=document.createElement('div');palette.className='ba-command-palette';palette.innerHTML='<div class="ba-palette-panel"><div class="ba-palette-head"><b>barAngel Quick Launch</b><button type="button" data-close aria-label="Close">×</button></div><input id="ba-palette-search" type="search" placeholder="Find a workspace or ask Wonder AI…" autocomplete="off"><div class="ba-palette-results">'+destinations.map(([id,label,icon])=>'<button type="button" data-destination="'+id+'">'+(BW.icon?BW.icon(icon,18):'')+'<span>'+label+'</span><small>Open</small></button>').join('')+'</div><small>Shortcut: Ctrl / Cmd + K · Esc to close</small></div>';document.body.appendChild(palette);const input=$('#ba-palette-search',palette);input.focus();input.addEventListener('input',()=>{const q=input.value.toLowerCase();palette.querySelectorAll('[data-destination]').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));});palette.addEventListener('click',e=>{if(e.target===palette||e.target.closest('[data-close]')){palette.remove();palette=null;return;}const b=e.target.closest('[data-destination]');if(b){const id=b.dataset.destination;palette.remove();palette=null;BW.go(id);}});}
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&palette){palette.remove();palette=null;return;}
     if(e.key==='Escape'&&document.body.classList.contains('wonder-expanded')){leaveChat();BW.go('home');}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
     if((e.ctrlKey||e.metaKey)&&e.key==='/'){e.preventDefault();BW.go('wonder');setTimeout(()=>$('#inp')?.focus(),80);}
   });
-  document.addEventListener('click',e=>{
-    const dest=e.target.closest('[data-destination]');if(dest&&dest.closest('#ba-workspace-rail')){BW.go(dest.dataset.destination);}
-  });
-  installRail();patchHome();
+    installRail();patchHome();
   const observer=new MutationObserver(()=>{if(!$('#ba-workspace-rail'))installRail();if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});
   observer.observe(document.body,{childList:true,subtree:true});
   if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();
