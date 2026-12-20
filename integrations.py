@@ -235,6 +235,22 @@ def metricool_insights():
                    note="Instagram feed posts, reels and stories are reported separately. TikTok content is reported as videos.")
 
 
+@bp.get("/api/integrations/metricool/schedule")
+@auth.admin_required
+def metricool_schedule():
+    start = (request.args.get("start") or "").strip()
+    end = (request.args.get("end") or "").strip()
+    timezone = (request.args.get("timezone") or "Africa/Kampala").strip()
+    if not start or not end or len(start) > 40 or len(end) > 40:
+        return jsonify(ok=False, error="Provide start and end dates in ISO 8601 format."), 400
+    try:
+        payload = _metricool_get("/v2/scheduler/posts", {"start": start, "end": end, "timezone": timezone})
+        rows = payload.get("data") or payload.get("items") or payload.get("result") or [] if isinstance(payload, dict) else payload
+        return jsonify(ok=True, posts=rows if isinstance(rows, list) else [], timezone=timezone)
+    except Exception as exc:
+        return jsonify(ok=False, error=str(exc)), 502
+
+
 @bp.get("/api/integrations/gmail/start")
 @auth.admin_required
 def gmail_start():
