@@ -61,3 +61,47 @@ body.wonder-expanded #v-wonder .chat-head{padding-top:max(10px,env(safe-area-ins
 @media(max-width:720px){#ba-workspace-rail{padding:6px 9px}#ba-workspace-rail .ba-rail-label{display:none}#v-home .ba-home-intro{grid-template-columns:1fr}#v-home .hero{min-height:430px}#v-home .hero-in{padding:20px}#v-home .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#v-home .tile{min-height:112px;padding:12px}#v-home .ba-command form{flex-wrap:wrap}#v-home .ba-command input{flex:1 1 100%}body.wonder-expanded #v-wonder .wtabs{padding-top:env(safe-area-inset-top)}}
 @media(max-width:390px){#v-home .tiles{grid-template-columns:1fr}#v-home .hero .btns{display:grid;grid-template-columns:1fr}#v-home .hero .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){#v-home .tile,#v-workspace .iw-card,#v-workspace .iw-result{transition:none}}
+
+
+/* R6 — Royal barAngel live application shell */
+#ba-workspace-rail{gap:6px;padding:8px clamp(10px,2vw,24px);border-bottom:1px solid rgba(231,195,93,.22);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+#ba-workspace-rail button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid rgba(231,195,93,.15);background:linear-gradient(145deg,rgba(29,18,43,.96),rgba(12,8,19,.96));color:#d8cfe3;white-space:nowrap}
+#ba-workspace-rail button svg{width:15px;height:15px;color:#d7b85c}
+#ba-workspace-rail button.active{background:linear-gradient(135deg,rgba(106,13,173,.42),rgba(33,22,43,.98));border-color:#d7b85c;color:#ffe9a2;box-shadow:0 0 0 1px rgba(231,195,93,.12),0 5px 18px rgba(106,13,173,.16)}
+.ba-command-deck{margin:22px 0 26px;padding:clamp(16px,2.4vw,26px);border:1px solid rgba(231,195,93,.2);border-radius:20px;background:radial-gradient(ellipse at 10% 0,rgba(106,13,173,.24),transparent 45%),linear-gradient(145deg,rgba(24,15,35,.97),rgba(9,7,14,.97));box-shadow:0 16px 48px rgba(0,0,0,.22)}
+.ba-deck-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ba-eyebrow{display:block;color:#d8b95c;font-size:.66rem;font-weight:800;letter-spacing:.18em;margin-bottom:6px}
+.ba-deck-heading h2{margin:0 0 6px;color:#f6e7b6;font-size:clamp(1.1rem,2.2vw,1.55rem)}
+.ba-deck-heading p,.ba-study-desk p{max-width:700px;color:#b7adbf;font-size:.82rem;line-height:1.65}
+.ba-live-mark{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 10px;border:1px solid rgba(74,222,128,.2);border-radius:999px;color:#9be6b5;font-size:.62rem;font-weight:800;letter-spacing:.08em}
+.ba-live-mark i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
+.ba-deck-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ba-deck-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:170px;padding:15px;border:1px solid rgba(231,195,93,.16);border-radius:15px;background:linear-gradient(145deg,rgba(28,20,40,.94),rgba(13,9,19,.96));transition:transform .2s,border-color .2s,box-shadow .2s}
+.ba-deck-card:hover,.ba-deck-card:focus-visible{transform:translateY(-3px);border-color:rgba(231,195,93,.65);box-shadow:0 12px 26px rgba(0,0,0,.24);outline:none}
+.ba-deck-card.ba-deck-primary{background:linear-gradient(145deg,rgba(76,32,105,.55),rgba(18,12,27,.98));border-color:rgba(231,195,93,.34)}
+.ba-deck-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(231,195,93,.3);border-radius:12px;background:rgba(106,13,173,.22);color:#f0d477}
+.ba-deck-card b{color:#f3e6c0;font-family:Cinzel,Georgia,serif;font-size:.88rem;line-height:1.4}
+.ba-deck-card small{color:#b5acbf;font-size:.72rem;line-height:1.55}
+.ba-deck-card em{margin-top:auto;color:#e6c765;font-size:.68rem;font-style:normal;font-weight:800}
+.ba-study-desk{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:18px;margin-top:18px;padding:17px;border:1px solid rgba(231,195,93,.17);border-radius:15px;background:rgba(5,4,9,.38)}
+.ba-study-desk h3{margin:0 0 6px;color:#f4e5b7;font-size:1rem}
+#ba-study-form{display:grid;gap:9px}
+#ba-study-form textarea{min-height:88px;background:rgba(7,5,12,.8);border-color:rgba(231,195,93,.2)}
+.ba-study-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.ba-study-actions input{min-width:0}
+.ba-study-desk form>small{font-size:.65rem;line-height:1.5;color:#968da2}
+.ba-principles{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.ba-principles span{padding:6px 9px;border:1px solid rgba(231,195,93,.15);border-radius:999px;color:#c5b8d2;font-size:.59rem;font-weight:800;letter-spacing:.1em}
+.ba-command-palette{position:fixed;inset:0;z-index:500;background:rgba(3,2,6,.82);backdrop-filter:blur(12px);display:grid;place-items:start center;padding:12vh 14px 20px}
+.ba-palette-panel{width:min(620px,100%);padding:17px;border:1px solid rgba(231,195,93,.3);border-radius:18px;background:#100b18;box-shadow:0 24px 80px #000}
+.ba-palette-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#f3dfa1;font-family:Cinzel,Georgia,serif}
+.ba-palette-head button{font-size:1.5rem;color:#d7c9e0}
+.ba-palette-panel input{margin-bottom:10px}
+.ba-palette-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.ba-palette-results button{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid rgba(231,195,93,.14);border-radius:10px;background:#191123;text-align:left}
+.ba-palette-results button svg{color:#dfc16b}
+.ba-palette-results button span{flex:1;font-size:.8rem}
+.ba-palette-results button small,.ba-palette-panel>small{color:#9e93a9;font-size:.65rem}
+@media(max-width:900px){.ba-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#ba-workspace-rail button{padding:7px 10px;font-size:.68rem}.ba-deck-heading{display:block}.ba-live-mark{margin-top:10px}.ba-study-desk{grid-template-columns:1fr}.ba-study-actions{grid-template-columns:1fr}.ba-study-actions .btn{width:100%}.ba-deck-card{min-height:150px;padding:12px}.ba-palette-results{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ba-deck-card{transition:none}}
