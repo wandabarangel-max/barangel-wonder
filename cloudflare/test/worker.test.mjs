@@ -115,3 +115,21 @@ test("Supabase storage uploads, downloads and deletes authenticated image object
   }), bindings);
   assert.equal(remove.status, 200);
 });
+
+test("chat responses include CORS headers for the Wonder website", async () => {
+  const response = await worker.fetch(new Request("https://wonder.test/v1/chat/completions", {
+    method: "POST",
+    headers: { ...headers, Origin: "https://wandabarangel-max.github.io" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({ CORS_ORIGINS: "https://wandabarangel-max.github.io" }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://wandabarangel-max.github.io");
+});
+
+test("storage responses include CORS headers for the Wonder website", async () => {
+  const response = await worker.fetch(new Request("https://wonder.test/v1/storage?prefix=gallery/", {
+    headers: { Authorization: "Bearer " + token, Origin: "https://wandabarangel-max.github.io" },
+  }), env({ CORS_ORIGINS: "https://wandabarangel-max.github.io" }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://wandabarangel-max.github.io");
+});
