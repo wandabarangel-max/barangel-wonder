@@ -16,7 +16,7 @@
       '<div class="kv"><span>Instagram</span><b>@bar_angel_fire</b><span>TikTok</span><b>@barangel.7</b><span>YouTube</span><b>Connected channel</b></div>' +
       '<label class="f">Metricool API access token</label><input id="mi-token" type="password" autocomplete="new-password" placeholder="Paste token from Metricool → Account Settings → API">' +
       '<div class="row"><div style="flex:1"><label class="f">Metricool user ID</label><input id="mi-user" value="7249893" inputmode="numeric"></div><div style="flex:1"><label class="f">Brand ID (blogId)</label><input id="mi-blog" value="9088962" inputmode="numeric"></div></div>' +
-      '<div class="btns"><button class="btn gold" id="mi-save">Save encrypted connection</button><button class="btn" id="mi-test">Test Metricool</button><button class="btn" id="mi-load">Load last 30 days</button></div><div id="mi-result" class="mut" aria-live="polite"></div><div id="mi-content"></div></section>' +
+      '<div class="btns"><button class="btn gold" id="mi-save">Save encrypted connection</button><button class="btn" id="mi-test">Test Metricool</button><button class="btn" id="mi-load">Load last 30 days</button><button class="btn" id="mi-schedule">Upcoming schedule</button></div><div id="mi-result" class="mut" aria-live="polite"></div><div id="mi-content"></div></section>' +
       '<section class="card"><div class="row" style="justify-content:space-between"><h3 class="gold">Gmail · Personal Office</h3><span id="gm-status" class="badge">Checking…</span></div>' +
       '<p class="mut">Connect with Google OAuth. Wonder can search your mailbox and create drafts. It will not send messages automatically.</p>' +
       '<label class="f">Google OAuth Client ID</label><input id="gm-client" autocomplete="off" placeholder="Google OAuth client ID"><label class="f">Google OAuth Client Secret</label><input id="gm-secret" type="password" autocomplete="new-password" placeholder="Google OAuth client secret">' +
@@ -28,7 +28,7 @@
       '<label class="f">Research topic or creator</label><input id="cr-query" placeholder="African DIY engineering creators building low-cost machines"><div class="btns"><button class="btn gold" id="cr-run">Research creators</button></div><div id="cr-result"></div></section>';
     $("#gm-redirect").textContent = (BW.backend() || "YOUR_BACKEND_URL") + "/api/integrations/gmail/callback";
     $("#mi-save").onclick = saveConfig; $("#gm-save").onclick = saveConfig;
-    $("#mi-test").onclick = testMetricool; $("#mi-load").onclick = loadInsights;
+    $("#mi-test").onclick = testMetricool; $("#mi-load").onclick = loadInsights; $("#mi-schedule").onclick = loadSchedule;
     $("#gm-connect").onclick = connectGmail; $("#gm-check").onclick = checkGmail;
     $("#gm-search").onclick = searchGmail; $("#gm-draft").onclick = createDraft;
     $("#cr-run").onclick = creatorResearch; refreshStatus();
@@ -80,6 +80,20 @@
       out.textContent = "Analytics loaded for " + range.from.slice(0,10) + " to " + range.to.slice(0,10) + ".";
       if (Object.keys(data.errors || {}).length) out.textContent += " Some feeds returned errors: " + Object.keys(data.errors).join(", ");
     } catch (e) { out.textContent = "Analytics load failed: " + BW.explain(e); }
+  }
+  async function loadSchedule() {
+    const out = $("#mi-result"), holder = $("#mi-content");
+    out.textContent = "Loading upcoming Metricool schedule…"; holder.innerHTML = "";
+    try {
+      const now = new Date(), future = new Date(now.getTime() + 29 * 86400000);
+      const fmt = d => { const p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + "T00:00:00+03:00"; };
+      const start = fmt(now), end = fmt(future).replace("T00:00:00", "T23:59:59");
+      const r = await BW.api("/api/integrations/metricool/schedule?start=" + encodeURIComponent(start) + "&end=" + encodeURIComponent(end) + "&timezone=Africa%2FKampala");
+      const posts = r.posts || [];
+      holder.innerHTML = '<div class="card"><b>Upcoming scheduled posts</b><p class="gold">' + posts.length + ' item(s) returned</p>' +
+        posts.slice(0,30).map(post => '<p class="mut">' + esc(JSON.stringify(post).slice(0,700)) + '</p>').join("") + '</div>';
+      out.textContent = "Schedule loaded for the next 30 days. This view is read-only.";
+    } catch (e) { out.textContent = "Schedule load failed: " + BW.explain(e); }
   }
   async function connectGmail() {
     const out = $("#gm-result"); out.textContent = "Preparing Google authorization…";
