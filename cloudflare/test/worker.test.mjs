@@ -223,8 +223,8 @@ test("public website chat is served directly by the Worker without a browser tok
 test("public website streaming uses the legacy Wonder delta event format", async () => {
   const ai = { run: async (_model, input) => new ReadableStream({ start(controller) {
     assert.equal(input.stream, true);
-    controller.enqueue(new TextEncoder().encode('data: {"response":"Direct stream"}\\n\\n'));
-    controller.enqueue(new TextEncoder().encode('data: [DONE]\\n\\n'));
+    controller.enqueue(new TextEncoder().encode('data: {"response":"Direct stream"}\n\n'));
+    controller.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
     controller.close();
   }}) };
   const response = await worker.fetch(new Request("https://wonder.test/api/chat/stream", {
