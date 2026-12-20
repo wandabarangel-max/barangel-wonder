@@ -8,3 +8,11 @@ CREATE TABLE IF NOT EXISTS stored_objects (
 );
 CREATE INDEX IF NOT EXISTS idx_stored_objects_updated
   ON stored_objects(updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS api_rate_limits (
+  client_hash TEXT PRIMARY KEY,
+  window_start INTEGER NOT NULL,
+  request_count INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_api_rate_limits_window
+  ON api_rate_limits(window_start);
