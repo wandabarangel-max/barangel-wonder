@@ -55,13 +55,17 @@ Free API quotas are provider-controlled and can change. A free endpoint is not u
 
 Do not send any API keys or secrets through chat. The service role key and Wonder service token must remain server-side.
 
-## Connect the Worker to the Flask backend
+## Direct application architecture
 
-Set these backend environment variables in the Render service:
-- `WONDER_CLOUD_URL=https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev`
-- `WONDER_CLOUD_TOKEN=the-same-random-token-entered-in-Wrangler`
+The GitHub Pages frontend sends application API traffic to the Cloudflare Worker at:
 
-The Flask API registry can then route to Wonder Cloud LLM. If a custom API registry already exists in `runtime/apis.json`, add the provider in Admin -> API Manager; existing custom records are intentionally not overwritten.
+`https://barangel-wonder.wandabarangel.workers.dev`
+
+The frontend no longer uses Render or Hugging Face as backend fallbacks. Legacy backend URLs saved in browser storage are ignored by the direct-backend policy.
+
+The Worker calls configured model providers directly. Provider credentials belong in Cloudflare Worker secrets, not GitHub source files, GitHub Pages JavaScript, or browser storage. GitHub stores and versions the application code and can run deployment workflows; it is not a secure runtime for private API keys in a static website.
+
+The current Worker exposes `/health`, `/v1/chat/completions`, and authenticated storage routes. The existing Flask Admin API contract has not yet been fully ported to Worker routes; do not treat Admin/API Manager parity as complete until those endpoints are implemented and tested.
 
 ## Authenticated storage API
 
