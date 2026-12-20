@@ -176,3 +176,31 @@ test("storage responses include CORS headers for the Wonder website", async () =
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), "https://wandabarangel-max.github.io");
 });
+
+
+test("legacy dashboard secret names are accepted as provider aliases", async () => {
+  const response = await worker.fetch(new Request("https://wonder.test/v1/chat/completions", {
+    method: "POST", headers, body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({
+    UNOROUTER_KEY: "legacy-openrouter-key",
+    fetch: async (_url, init) => {
+      assert.equal(init.headers.Authorization, "Bearer legacy-openrouter-key");
+      return new Response(JSON.stringify({ id: "test", choices: [{ message: { role: "assistant", content: "Alias works" } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+  }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.provider, "openrouter");
+  assert.equal(data.choices[0].message.content, "Alias works");
+});
+
+test("capitalized Supabase secret alias is accepted for storage", async () => {
+  const bindings = env({ Supabase: "legacy-supabase-key", SUPABASE_SERVICE_ROLE_KEY: undefined });
+  const response = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/alias.png", {
+    method: "PUT", headers: { Authorization: "Bearer " + token, "Content-Type": "image/png" },
+    body: new Uint8Array([1, 2, 3]),
+  }), bindings);
+  assert.equal(response.status, 201);
+});
