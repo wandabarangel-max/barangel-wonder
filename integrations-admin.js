@@ -38,6 +38,7 @@
       const s = await BW.api("/api/integrations/status");
       $("#mi-status").textContent = s.metricool.configured ? "API configured" : "API token needed";
       $("#gm-status").textContent = s.gmail.connected ? "Connected" : (s.gmail.oauth_configured ? "Ready to authorize" : "OAuth setup needed");
+      if (s.gmail.redirect_uri) $("#gm-redirect").textContent = s.gmail.redirect_uri;
       $("#gm-result").textContent = s.gmail.email ? "Connected mailbox: " + s.gmail.email : "";
       $("#mi-result").textContent = !s.vault.encryption_ready ? "Before saving credentials, set a private INTEGRATION_VAULT_KEY (32+ characters) or SECRET_KEY in backend environment." : (s.vault.github_persistence_available ? "Encrypted vault backup is available." : "Encrypted vault is stored on this backend; persistent disk recommended.");
       if (s.metricool.configured) $("#mi-token").placeholder = "Saved securely — leave blank to keep";
