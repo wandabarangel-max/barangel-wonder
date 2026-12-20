@@ -28,11 +28,16 @@ import image     # noqa: E402
 import video     # noqa: E402
 import search    # noqa: E402
 import media as media_tools  # noqa: E402
+import integrations  # noqa: E402
+import barangel_core  # noqa: E402
+import agent_engine  # noqa: E402
+import llm_engine  # noqa: E402
 
 VERSION = "2.2.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "visual_library", "media_models"}
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models"}
 
 app = Flask(__name__)
+app.register_blueprint(integrations.bp)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 
 ORIGINS = [o.strip() for o in os.environ.get(
@@ -1076,5 +1081,79 @@ def learning_bot_run():
         return fail("Learning bot could not complete: " + str(e)[:180], 500)
 
 
+# ------------------------------------------------------- Wonder Core Admin ----
+@app.get("/api/admin/core/status")
+@auth.admin_required
+def admin_core_status():
+    """Return safe architecture/provider readiness; never returns secret values."""
+    try:
+        pack = barangel_core.knowledge_pack()
+        identity = pack.get("identity", {})
+        providers = llm_engine.available_backends()
+        services = {
+            "web_search": bool(os.environ.get("BRAVE_SEARCH_KEY")),
+            "youtube_data": bool(os.environ.get("YOUTUBE_KEY")),
+            "github_publishing": bool(store.gh_conf()),
+            "metricool": False,
+            "gmail": False,
+        }
+        try:
+            from integrations import _read_vault
+            vault = _read_vault()
+            services["metricool"] = bool(vault.get("metricool", {}).get("api_token"))
+            services["gmail"] = bool(vault.get("gmail", {}).get("refresh_token"))
+        except Exception:
+            pass
+        return jsonify(ok=True, version="1.0", identity=identity,
+            project_count=len(barangel_core.project_status_index()),
+            agent_count=len(agent_engine.all_agents()),
+            providers=providers, services=services,
+            architecture=llm_engine.architecture_status(),
+            truth_labels=barangel_core.TRUTH_LABELS)
+    except Exception as exc:
+        app.logger.exception("Wonder Core status failed")
+        return fail("Could not load Wonder Core status: " + str(exc)[:180], 500)
+
+
+@app.get("/api/admin/core/agents")
+@auth.admin_required
+def admin_core_agents_get():
+    return jsonify(ok=True, agents=agent_engine.all_agents())
+
+
+@app.put("/api/admin/core/agents")
+@auth.admin_required
+def admin_core_agents_put():
+    data = request.get_json(silent=True) or {}
+    rows = data.get("agents")
+    if not isinstance(rows, list) or len(rows) > 40:
+        return fail("Provide an agents array with at most 40 custom agents.")
+    clean = []
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            return fail("Every agent must be an object.")
+        item = {k: str(row.get(k, "")).strip()[:4000] for k in ("id", "name", "role", "mode", "prompt", "notes")}
+        if not item["id"].startswith("custom-") or not item["name"] or not item["prompt"]:
+            return fail("Custom agents need a custom- ID, a name and an operating prompt.")
+        if item["id"] in seen:
+            return fail("Custom agent IDs must be unique.")
+        if item["mode"] not in ("general", "research", "engineer", "study", "creative", "code", "faith", "write"):
+            return fail("Unsupported agent mode: " + item["mode"])
+        seen.add(item["id"])
+        clean.append(item)
+    try:
+        store.write_json("barangel_agents.json", clean)
+        published = store.gh_publish("runtime/barangel_agents.json",
+            __import__("json").dumps(clean, ensure_ascii=False, indent=2).encode("utf-8"),
+            "Wonder Admin: update custom barAngel agents")
+        return jsonify(ok=True, saved=len(clean), persisted=bool(published.get("ok")),
+                       persistence_note=published.get("reason", ""))
+    except Exception as exc:
+        return fail("Could not save agent registry: " + str(exc)[:180], 500)
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8000)), debug=False, threaded=True)
+
+

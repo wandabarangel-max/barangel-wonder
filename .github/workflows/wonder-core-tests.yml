@@ -1,0 +1,20 @@
+name: Wonder Core Tests
+
+on:
+  push:
+    branches: ["main", "feat/metricool-gmail-integrations"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  python-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile backend modules
+        run: python -m compileall -q app.py apis.py chat.py prompts.py barangel_core.py agent_engine.py source_engine.py llm_engine.py integrations.py
+      - name: Run intelligence core tests
+        run: python tests/test_intelligence_core.py -v

@@ -3,8 +3,8 @@
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const root = () => $('#a-root');
   const SLOTS = ['hero-tech', 'barangel-lab', 'wonder-ai', 'tech-ai', 'tech-automotive', 'tech-mechanical', 'tech-energy', 'tech-robotics', 'tech-electrical', 'tech-agri', 'tech-water', 'tech-materials', 'tech-construction', 'tech-consumer', 'afro-supercar', 'afro-spaceship', 'golden-city', 'vertical-farm', 'energy-city', 'shamayim'];
-  const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images'];
-  const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['agnes_video', 'zai_video', 'fal_video', 'replicate_video', 'pollinations_video'], stt: ['groq_stt', 'cf_stt'] };
+  const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images', 'barangel_knowledge', 'barangel_projects'];
+  const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'modelscope_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['modelscope_video', 'agnes_video', 'zai_video', 'fal_video', 'replicate_video', 'pollinations_video'], stt: ['groq_stt', 'cf_stt'] };
   let cur = null;
 
   const toast = m => BW.toast(m);
@@ -200,7 +200,7 @@
     let data;
     try { data = await BW.api('/api/admin/apis'); } catch (e) { body.innerHTML = `<p class="bad">${esc(BW.explain(e))}</p>`; return; }
     const list = data.apis || [];
-    body.innerHTML = `<div class="banner">Connect legitimate provider accounts here. Add one provider or import several compatible providers at once. Keys are hidden after saving. Important: pasted keys are stored in the backend runtime; on free hosts with ephemeral storage they may disappear after a restart. For durable keys, add them as Environment / Secrets on your backend host.</div>
+    body.innerHTML = `<div class="banner"><b>API Control Centre · ${list.length} provider records.</b> All built-in chat, image, video and speech providers are listed below. Add, edit, enable, test and reorder them. Add an OpenAI-compatible provider or import up to 30 at once. Keys are sent to the authenticated backend and are never placed in public frontend code. Runtime keys need persistent storage or a private server-side environment backup.</div>
       <div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="ap-new">+ Add API</button><button class="btn sm" id="ap-bulk">Bulk import</button><button class="btn sm" id="ap-reset">Reset to defaults</button><button class="btn sm" id="ap-diagnostics">Check connections</button></div>
       <div id="ap-diagnostics-result" class="card mut" style="margin:0 0 12px">Connection check is read-only. It does not spend generation credits.</div>
       <div id="ap-list">${['chat', 'image', 'video', 'stt'].map(t => {

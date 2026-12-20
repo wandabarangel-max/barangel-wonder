@@ -102,6 +102,19 @@ def build(mode="general", agent=None):
     if mode == "json":
         return MODES["json"]
     parts = [BASE, MODES.get(mode, MODES["general"])]
+    try:
+        import barangel_core
+        parts.append(barangel_core.system_contract(mode))
+    except Exception:
+        pass
+    if isinstance(agent, dict) and agent.get("id"):
+        try:
+            import agent_engine
+            canonical = agent_engine.compose_agent(str(agent["id"]))
+            if canonical:
+                agent = {**canonical, **agent}
+        except Exception:
+            pass
     knowledge = _load_barangel_knowledge()
     if knowledge:
         parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\n" + knowledge)
