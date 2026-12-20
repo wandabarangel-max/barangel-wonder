@@ -41,7 +41,7 @@
       const rows=JSON.parse($("#wc-agents-json").value);
       if(!Array.isArray(rows))throw new Error("Expected a JSON array.");
       const r=await BW.api("/api/admin/core/agents",{method:"PUT",body:{agents:rows}});
-      out.textContent="Saved "+r.saved+" custom agents. "+(r.persisted?"Encrypted? No — agent prompts are project configuration and were published as repository JSON.":"Saved to backend runtime; GitHub publishing is not configured.");
+      out.textContent="Saved "+r.saved+" custom agents. "+(r.persisted?"Repository backup saved.":"Saved to backend runtime; GitHub publishing is not configured.");
       await loadAgents();
     }catch(e){out.textContent="Could not save agents: "+(e.message||BW.explain(e));}
   }
