@@ -73,6 +73,49 @@ test("chat endpoint returns OpenAI-compatible completion data", async () => {
   assert.equal(data.choices[0].message.content, "Hello from Wonder Cloud");
 });
 
+test("owner-configured Groq route is used without exposing its key", async () => {
+  let observedAuthorization = "";
+  const response = await worker.fetch(new Request("https://wonder.test/v1/chat/completions", {
+    method: "POST", headers, body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({
+    GROQ_API_KEY: "owner-only-test-key",
+    fetch: async (_url, init) => {
+      observedAuthorization = init.headers.Authorization;
+      return new Response(JSON.stringify({ id: "test", choices: [{ message: { role: "assistant", content: "Groq answer" } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+  }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.choices[0].message.content, "Groq answer");
+  assert.equal(data.provider, "groq");
+  assert.equal(observedAuthorization, "Bearer owner-only-test-key");
+  assert.equal(JSON.stringify(data).includes("owner-only-test-key"), false);
+});
+
+test("Groq rate limit falls through to owner-configured OpenRouter", async () => {
+  const attempted = [];
+  const response = await worker.fetch(new Request("https://wonder.test/v1/chat/completions", {
+    method: "POST", headers, body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({
+    GROQ_API_KEY: "groq-owner-key",
+    OPENROUTER_API_KEY: "openrouter-owner-key",
+    fetch: async (url) => {
+      attempted.push(String(url));
+      if (String(url).includes("api.groq.com")) return new Response("rate limited", { status: 429 });
+      return new Response(JSON.stringify({ id: "test", choices: [{ message: { role: "assistant", content: "Fallback answer" } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+  }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.choices[0].message.content, "Fallback answer");
+  assert.equal(data.provider, "openrouter");
+  assert.equal(attempted.length, 2);
+});
+
 test("streaming chat converts Workers AI chunks to OpenAI SSE", async () => {
   const ai = { run: async (_model, input) => {
     assert.equal(input.stream, true);
