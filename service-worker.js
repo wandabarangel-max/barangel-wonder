@@ -1,5 +1,5 @@
-/* barAngel Wonder AI - resilient PWA shell. APIs and media are never cached. */
-const VERSION = 'bw-v27';
+/* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
+const VERSION = 'bw-v28';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './wonder-workspace.css', './chat-polish.css', './experience.css',
@@ -17,12 +17,11 @@ const SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    // Missing optional media must not block PWA installation.
     await Promise.allSettled(SHELL.map(async path => {
       try {
         const response = await fetch(path, { cache: 'reload' });
         if (response.ok && response.type !== 'opaque') await cache.put(path, response);
-      } catch (_) { /* continue with the remaining shell resources */ }
+      } catch (_) {}
     }));
     await self.skipWaiting();
   })());
@@ -37,6 +36,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Never cache API data, credentials, chat, admin state, or media jobs.
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
   // Research data and user uploads remain network-first.
   if (url.pathname.includes('/data/') || url.pathname.includes('/images/uploads/')) {
     event.respondWith(fetch(request).catch(() => caches.match(request)));
