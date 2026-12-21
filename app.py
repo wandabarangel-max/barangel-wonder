@@ -107,7 +107,7 @@ def public_contact():
     message = str(d.get("message") or "").strip()[:5000]
     if not name or len(message) < 8:
         return fail("Please enter your name and a message of at least 8 characters.")
-    if email and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
+    if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         return fail("Enter a valid email address or leave the email field blank.")
     import uuid
     from datetime import datetime, timezone
