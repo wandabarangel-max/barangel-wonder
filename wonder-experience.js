@@ -6,15 +6,15 @@
   const $=BW.$;
   const destinations=[
     ['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence','search'],['workshops','Workshops','wrench'],['mediahub','Learning Media','play'],['studio','Studio','image'],
-    ['university','University','cap'],['explore','Explore','globe'],['agents','AI Council','robot'],['technology','Technology','gear'],
+    ['university','University','cap'],['explore','Explore','globe'],['agents','AI Council','robot'],['worlds','Story Worlds','film'],['technology','Technology','gear'],
     ['universe','Universe','globe'],['kingdom','Kingdom','tower'],['movie','Movie Hub','film'],['connect','Connect','link']
   ];
   function installMenu(){
     if($('#ba-menu-overlay'))return;
     const groups=[
-      {name:'CORE',items:[['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence Workspace','search'],['agents','AI Council & Agents','robot']]},
+      {name:'CORE',items:[['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence Workspace','search'],['agents','AI Council & Agents','robot'],['worlds','Story Worlds & Games','film']]},
       {name:'UNIVERSITY & LEARNING',items:[['university','Virtual University','cap'],['workshops','Interactive Workshops','wrench'],['mediahub','Learning Media','play'],['explore','Explore & Resources','globe']]},
-      {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['workshops','CAD & CADCraft Lab','wrench'],['university','Engine Systems & Study','cap'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film']]},
+      {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['workshops','CAD & CADCraft Lab','wrench'],['university','Engine Systems & Study','cap'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film'],['worlds','Story Worlds & Games','film']]},
       {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link']]}
     ];
     const overlay=document.createElement('div');overlay.id='ba-menu-overlay';overlay.className='ba-menu-overlay';overlay.hidden=true;
@@ -25,6 +25,16 @@
     overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-menu-close]')){close();return;}const b=e.target.closest('[data-menu-destination]');if(b){const id=b.dataset.menuDestination;close();BW.go(id);return;}if(e.target.closest('[data-menu-install]')){close();localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
   }
+
+  // Share is always user-initiated. WhatsApp opens a draft; it never sends automatically.
+  BW.shareWhatsApp=function(message){
+    const text=String(message||'Explore barAngel Wonder AI: '+location.href).slice(0,3500);
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+  };
+  BW.shareMetaAI=function(prompt){
+    const text=String(prompt||'Help me explore this barAngel engineering or learning idea: '+location.href).slice(0,3500);
+    try{const w=window.open('https://www.meta.ai/','_blank','noopener,noreferrer');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>BW.toast('Prompt copied. Paste it into Meta AI.'),()=>BW.toast('Meta AI opened. Copy your prompt from the share panel.'));else BW.toast('Meta AI opened. Copy your prompt from the share panel.');return w;}catch(e){BW.toast('Open Meta AI and paste your prompt.');}
+  };
   function installRail(){
     if($('#ba-workspace-rail'))return;
     const rail=document.createElement('nav');rail.id='ba-workspace-rail';rail.setAttribute('aria-label','Workspace navigation');
