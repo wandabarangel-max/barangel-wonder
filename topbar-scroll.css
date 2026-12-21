@@ -1,4 +1,28 @@
-/* Topbar-only auto-hide. Bottom and side navigation are deliberately untouched. */
-#topbar{transition:transform .22s ease,visibility .22s ease;will-change:transform}
-body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibility:hidden!important;pointer-events:none!important}
-@media(prefers-reduced-motion:reduce){#topbar{transition:none}}
+/* barAngel navigation auto-hide: top header and Home/Wonder/Explore navigation both hide while scrolling down and return while scrolling up. */
+#topbar,#nav{
+  transition:transform .24s ease,visibility .24s ease,opacity .2s ease;
+  will-change:transform;
+}
+body.ba-topbar-hidden #topbar{
+  transform:translate3d(0,-110%,0)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.ba-topbar-hidden #nav{
+  visibility:hidden!important;
+  pointer-events:none!important;
+  opacity:0!important;
+}
+@media(max-width:899px){
+  body.ba-topbar-hidden #nav{
+    transform:translate3d(0,110%,0)!important;
+  }
+}
+@media(min-width:900px){
+  body.ba-topbar-hidden #nav{
+    transform:translate3d(-110%,0,0)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #topbar,#nav{transition:none}
+}
