@@ -15,7 +15,7 @@
       {name:'CORE',items:[['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence Workspace','search'],['agents','AI Council & Agents','robot'],['worlds','Story Worlds & Games','film'],['library','barAngel Library & Browser','book-open'],['channels','Channels, TV & Publications','radio']]},
       {name:'UNIVERSITY & LEARNING',items:[['university','Virtual University','cap'],['workshops','Interactive Workshops','wrench'],['mediahub','Learning Media','play'],['explore','Explore & Resources','globe'],['library','Library & Wonder Browser','book-open'],['channels','Channels & TV','radio']]},
       {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['workshops','CAD & CADCraft Lab','wrench'],['university','Engine Systems & Study','cap'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film']]},
-      {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link']]}
+      {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link'],['contact','Contact barAngel','mail']]}
     ];
     const overlay=document.createElement('div');overlay.id='ba-menu-overlay';overlay.className='ba-menu-overlay';overlay.hidden=true;
     overlay.innerHTML='<section class="ba-menu-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><header><div><small>BARANGEL WONDER AI</small><h2>Navigation</h2></div><button type="button" data-menu-close aria-label="Close navigation">×</button></header>'+groups.map(g=>'<section class="ba-menu-group"><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button type="button" data-menu-destination="'+i[0]+'">'+(BW.icon?BW.icon(i[2],19):'')+'<span>'+i[1]+'</span><b>›</b></button>').join('')+'</div></section>').join('')+'<footer><button type="button" data-menu-install>Install Wonder AI</button><button type="button" data-menu-browser>Open Wonder Browser</button><button type="button" data-menu-destination="contact">Contact barAngel</button><a href="https://loveworld.inc/" target="_blank" rel="noopener noreferrer">LoveWorld Kingdom ↗</a><span>Explore · Learn · Research · Create</span></footer></section>';
@@ -97,8 +97,18 @@
     const close=()=>{d.remove();localStorage.setItem('ba_install_dismissed','1');};
     d.querySelector('.ba-install-close').onclick=close;d.querySelector('#ba-install-later').onclick=close;
     d.querySelector('#ba-install-now').onclick=async()=>{
-      if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;deferredInstall=null;if(choice?.outcome==='accepted'){d.remove();return;}}
-      d.querySelector('#ba-install-help').textContent='On Android: open the browser menu (⋮) and select Install app or Add to Home screen. On desktop Chrome/Edge: use the install icon in the address bar or browser menu. On iPhone/iPad Safari: Share → Add to Home Screen.';
+      const promptEvent=deferredInstall;
+      if(promptEvent){
+        deferredInstall=null;
+        try{
+          promptEvent.prompt();
+          const choice=await promptEvent.userChoice;
+          if(choice&&choice.outcome==='accepted'){d.remove();return;}
+          d.querySelector('#ba-install-help').textContent='Installation was not completed. You can try again from the browser menu.';
+          return;
+        }catch(_){deferredInstall=null;}
+      }
+      d.querySelector('#ba-install-help').textContent='On Android: open this site directly in Chrome, tap the browser menu (⋮), then choose Install app or Add to Home screen. On desktop Chrome/Edge: use the install icon in the address bar or browser menu. On iPhone/iPad Safari: Share → Add to Home Screen. Some in-app browsers do not support app installation.';
     };
   }
   window.addEventListener('load',()=>setTimeout(showInstallDialog,1800),{once:true});
