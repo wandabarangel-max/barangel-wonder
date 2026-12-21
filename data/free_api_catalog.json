@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Vercel AI Gateway",
+    "url": "https://vercel.com/docs/ai-gateway/pricing",
+    "kind": "Hosted model gateway",
+    "status": "Limited free monthly credit for eligible models; lower rate limits; valid payment method may be required.",
+    "note": "Current docs list $5/month free credit. It is not unlimited; paid usage is provider-priced."
+  },
+  {
+    "name": "Groq",
+    "url": "https://console.groq.com/docs/overview",
+    "kind": "Hosted inference API",
+    "status": "Free developer tier may be available with rate limits.",
+    "note": "Check current model access, quotas and account requirements before use."
+  },
+  {
+    "name": "Google Gemini API",
+    "url": "https://ai.google.dev/gemini-api/docs",
+    "kind": "Multimodal model API",
+    "status": "Free tier varies by model and region.",
+    "note": "Check current data-use and rate-limit rules; do not send confidential material."
+  },
+  {
+    "name": "Hugging Face Inference Providers",
+    "url": "https://huggingface.co/docs/inference-providers/index",
+    "kind": "Hosted model API",
+    "status": "Free account inference credits are not guaranteed; paid plans and provider billing may apply.",
+    "note": "Model availability and price depend on provider and plan."
+  },
+  {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/docs",
+    "kind": "Model router",
+    "status": "Some models may be free with rate and availability limits.",
+    "note": "Verify the exact model's current price and data policy."
+  },
+  {
+    "name": "NVIDIA API Catalog",
+    "url": "https://build.nvidia.com/",
+    "kind": "Hosted AI model APIs",
+    "status": "Trial credits or free access vary by model and account.",
+    "note": "Check current terms and usage caps."
+  },
+  {
+    "name": "Cerebras Inference",
+    "url": "https://inference-docs.cerebras.ai/",
+    "kind": "Hosted inference API",
+    "status": "Free developer access may have changing limits.",
+    "note": "Check current model availability and quota."
+  },
+  {
+    "name": "Pollinations",
+    "url": "https://pollinations.ai/",
+    "kind": "Creative generation APIs",
+    "status": "Current access requires account/API key; no guaranteed unlimited free tier.",
+    "note": "Check current credit system and model terms."
+  },
+  {
+    "name": "Public API directory",
+    "url": "https://github.com/Ralpberry-Labs/public-apis-ai",
+    "kind": "Free API research index",
+    "status": "Directory, not an API provider.",
+    "note": "Recheck each provider's official pricing and terms."
+  },
+  {
+    "name": "Free AI provider research",
+    "url": "https://github.com/ai-gateways/awesome-free-ai-providers",
+    "kind": "Free API research index",
+    "status": "Directory, not an API provider.",
+    "note": "Provider terms change; do not assume a listed API is permanently free."
+  }
+]

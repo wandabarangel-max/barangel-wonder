@@ -2,3 +2,8 @@
 runtime/
 __pycache__/
 *.pyc
+
+# Local barAngel engineering lab environments
+.venv/
+venv/
+.ipynb_checkpoints/

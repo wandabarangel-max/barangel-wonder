@@ -1,0 +1,146 @@
+[
+  {
+    "group": "AI & creative computing",
+    "name": "ComfyUI",
+    "repo": "Comfy-Org/ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "use": "Node-based image and workflow generation; local GPU required for many models.",
+    "integration": "External local application; workflows and learning guides can be linked from Wonder."
+  },
+  {
+    "group": "AI & creative computing",
+    "name": "Ollama",
+    "repo": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "use": "Run supported open-weight language models locally.",
+    "integration": "Local service adapter; model downloads require disk, RAM and suitable hardware."
+  },
+  {
+    "group": "AI & creative computing",
+    "name": "Open WebUI",
+    "repo": "open-webui/open-webui",
+    "url": "https://github.com/open-webui/open-webui",
+    "use": "Self-hosted interface for local and hosted model connections.",
+    "integration": "Separate self-hosted app; not embedded in Vercel."
+  },
+  {
+    "group": "AI & creative computing",
+    "name": "Wan2.1",
+    "repo": "Wan-Video/Wan2.1",
+    "url": "https://github.com/Wan-Video/Wan2.1",
+    "use": "Open video-generation research and inference workflows.",
+    "integration": "Large model and GPU requirements; not a browser install."
+  },
+  {
+    "group": "AI & creative computing",
+    "name": "LTX-Video",
+    "repo": "Lightricks/LTX-Video",
+    "url": "https://github.com/Lightricks/LTX-Video",
+    "use": "Video generation research and pipelines.",
+    "integration": "Local GPU or supported hosted inference needed."
+  },
+  {
+    "group": "AI & creative computing",
+    "name": "Open-Sora",
+    "repo": "hpcaitech/Open-Sora",
+    "url": "https://github.com/hpcaitech/Open-Sora",
+    "use": "Open video generation research.",
+    "integration": "Research project; check current hardware, dependencies and model licence."
+  },
+  {
+    "group": "CAD & design",
+    "name": "FreeCAD",
+    "repo": "FreeCAD/FreeCAD",
+    "url": "https://github.com/FreeCAD/FreeCAD",
+    "use": "Parametric 3D CAD, assemblies, drawings and engineering design.",
+    "integration": "Desktop installation; native file workflows."
+  },
+  {
+    "group": "CAD & design",
+    "name": "OpenSCAD",
+    "repo": "openscad/openscad",
+    "url": "https://github.com/openscad/openscad",
+    "use": "Script-based solid modelling and parametric geometry.",
+    "integration": "Desktop installation; scripts can be authored in Wonder and opened locally."
+  },
+  {
+    "group": "CAD & design",
+    "name": "LibreCAD",
+    "repo": "LibreCAD/LibreCAD",
+    "url": "https://github.com/LibreCAD/LibreCAD",
+    "use": "2D technical drafting.",
+    "integration": "Desktop installation; project links and tutorials."
+  },
+  {
+    "group": "CAD & design",
+    "name": "Open CASCADE Technology",
+    "repo": "Open-Cascade-SAS/OCCT",
+    "url": "https://github.com/Open-Cascade-SAS/OCCT",
+    "use": "Geometry kernel used by engineering CAD applications.",
+    "integration": "Developer library; advanced build and integration work required."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "OpenFOAM",
+    "repo": "OpenFOAM/OpenFOAM-dev",
+    "url": "https://github.com/OpenFOAM/OpenFOAM-dev",
+    "use": "Computational fluid dynamics and continuum simulation.",
+    "integration": "Linux desktop/server installation; requires a solver workflow and compute resources."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "Gazebo Sim",
+    "repo": "gazebosim/gz-sim",
+    "url": "https://github.com/gazebosim/gz-sim",
+    "use": "Robotics and physical environment simulation.",
+    "integration": "Local installation; ROS ecosystem optional."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "Webots",
+    "repo": "cyberbotics/webots",
+    "url": "https://github.com/cyberbotics/webots",
+    "use": "Robot modelling, sensors and controller simulation.",
+    "integration": "Desktop application."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "MuJoCo",
+    "repo": "google-deepmind/mujoco",
+    "url": "https://github.com/google-deepmind/mujoco",
+    "use": "Physics simulation for robotics and dynamics.",
+    "integration": "Python package and native tools available locally."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "OpenModelica",
+    "repo": "OpenModelica/OpenModelica",
+    "url": "https://github.com/OpenModelica/OpenModelica",
+    "use": "Equation-based modelling and multi-domain simulation.",
+    "integration": "Desktop application and modelling environment."
+  },
+  {
+    "group": "Simulation & robotics",
+    "name": "Project Chrono",
+    "repo": "projectchrono/chrono",
+    "url": "https://github.com/projectchrono/chrono",
+    "use": "Multibody dynamics, vehicle and physics simulation.",
+    "integration": "Developer library; build and compute requirements apply."
+  },
+  {
+    "group": "Visualisation & games",
+    "name": "Blender",
+    "repo": "blender/blender",
+    "url": "https://github.com/blender/blender",
+    "use": "3D modelling, rendering, animation and technical visualisation.",
+    "integration": "Desktop application; assets can be created locally."
+  },
+  {
+    "group": "Visualisation & games",
+    "name": "Godot Engine",
+    "repo": "godotengine/godot",
+    "url": "https://github.com/godotengine/godot",
+    "use": "Open-source game engine for barAngel interactive story worlds.",
+    "integration": "Desktop game-development environment; browser/PWA games remain lightweight."
+  }
+]
