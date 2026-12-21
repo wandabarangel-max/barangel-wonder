@@ -1,4 +1,4 @@
-/* Minimal topbar-only motion. Feed, video players and bottom/side navigation are untouched. */
-#topbar{transition:transform .24s ease,visibility .24s ease;will-change:transform}
-body.ba-topbar-hidden #topbar{transform:translateY(-110%);visibility:hidden;pointer-events:none}
+/* Topbar-only auto-hide. Bottom and side navigation are deliberately untouched. */
+#topbar{transition:transform .22s ease,visibility .22s ease;will-change:transform}
+body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibility:hidden!important;pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){#topbar{transition:none}}
