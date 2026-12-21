@@ -300,3 +300,8 @@ input,textarea,select{background:#0d1310;border-color:rgba(229,195,107,.22)}
   .ba-menu-panel footer{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px}
   .ba-menu-group [data-menu-destination]{min-height:44px}
 }
+
+/* Header/navigation correction: retire the duplicate hanging workspace strip. */
+#ba-workspace-rail{display:none!important}
+#topbar{position:relative!important;inset:auto!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));}
+body.wonder-expanded #topbar{position:relative!important;inset:auto!important}

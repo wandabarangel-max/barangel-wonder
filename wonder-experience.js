@@ -26,15 +26,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
   }
 
-  function installRail(){
-    if($('#ba-workspace-rail'))return;
-    const rail=document.createElement('nav');rail.id='ba-workspace-rail';rail.setAttribute('aria-label','Workspace navigation');
-    rail.innerHTML='<span class="ba-rail-label">BARANGEL • LIVE SYSTEM</span>'+destinations.map(([id,label,icon])=>'<button type="button" data-destination="'+id+'" title="Open '+label+'">'+(BW.icon?BW.icon(icon,15):'')+'<span>'+label+'</span></button>').join('');
-    const top=$('#topbar');if(top)top.insertAdjacentElement('afterend',rail);
-    rail.addEventListener('click',e=>{const b=e.target.closest('[data-destination]');if(!b)return;BW.go(b.dataset.destination);});
-    syncRail();
-  }
-  function syncRail(){const current=(location.hash||'#home').replace(/^#\/?/,'').split('/')[0];document.querySelectorAll('#ba-workspace-rail [data-destination]').forEach(b=>{const active=b.dataset.destination===current;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+  // The competing workspace rail is intentionally retired. Main and More navigation remain available.
   function enterChat(){
     document.body.classList.add('wonder-expanded');
     const head=$('#v-wonder .chat-head');
@@ -114,7 +106,7 @@
   window.addEventListener('load',()=>setTimeout(showInstallDialog,1800),{once:true});
   document.addEventListener('click',e=>{if(e.target.closest('[data-ba-show-install]')){localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();}});
 
-  const observer=new MutationObserver(()=>{if(!$('#ba-workspace-rail'))installRail();if(!$('#ba-menu-overlay'))installMenu();if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});
+  const observer=new MutationObserver(()=>{if(!$('#ba-menu-overlay'))installMenu();if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});
   observer.observe(document.body,{childList:true,subtree:true});
   if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();
 })();
