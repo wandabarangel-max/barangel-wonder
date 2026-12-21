@@ -40,10 +40,16 @@ app = Flask(__name__)
 app.register_blueprint(integrations.bp)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 
-ORIGINS = [o.strip() for o in os.environ.get(
+# Always allow the two official public frontends, even when a host-specific
+# ALLOWED_ORIGINS value is supplied. No wildcard is added.
+_CONFIGURED_ORIGINS = [o.strip() for o in os.environ.get(
     "ALLOWED_ORIGINS",
-    "https://wandabarangel-max.github.io,http://localhost:8000,http://127.0.0.1:8000,"
-    "http://localhost:5500,http://127.0.0.1:5500").split(",") if o.strip()]
+    "http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500"
+).split(",") if o.strip()]
+ORIGINS = sorted(set(_CONFIGURED_ORIGINS + [
+    "https://wandabarangel-max.github.io",
+    "https://barangel-wonder.vercel.app",
+]))
 
 
 @app.after_request

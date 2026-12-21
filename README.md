@@ -53,9 +53,11 @@ The primary production app is deployed from the `main` branch of `wandabarangel-
 
 - https://barangel-wonder.vercel.app
 
-The Vercel Python Function at `api/index.py` serves the existing Flask application. The PWA frontend, API routes and shared app are deployed together. A separate Render, Cloudflare or Hugging Face service is **not required** for the normal production app.
+The Vercel Python Function at `api/index.py` serves the existing Flask application through the `/api/*` rewrite in `vercel.json`. The frontend now selects its same-origin Vercel API when hosted on Vercel. The GitHub Pages mirror uses the production Vercel API first, with Render and Hugging Face retained as failover backends. Chat tries the Cloudflare Worker first and falls back through the configured Flask backends if the Worker is unavailable.
 
-Connect the GitHub repository to the existing Vercel project and deploy from `main`. Keep provider credentials in Vercel Environment Variables. Never place API keys, tokens, passwords or service-role credentials in browser JavaScript, public JSON, commits or chat messages.
+Keep provider credentials in Vercel Environment Variables. The backend uses `GITHUB_TOKEN`, `GITHUB_REPO` and `GITHUB_BRANCH` for authenticated owner publishing; public GitHub repository search does not require a token. The app's `/api/health`, `/api/status` and `/api/github/repos` endpoints support connection checks. Never place API keys, tokens, passwords or service-role credentials in browser JavaScript, public JSON, commits or chat messages.
+
+The Vercel Git integration must deploy the latest `main` commit before these routing changes are considered live. A successful GitHub Pages deployment does not itself update Vercel.
 
 ### Optional static mirror
 
