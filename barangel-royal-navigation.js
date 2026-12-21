@@ -18,20 +18,20 @@
   }
   function paintActive(){
     const current=String(BW.cur||location.hash.replace(/^#\/?/, '').split('/')[0]||'home');
-    document.querySelectorAll('.ba-nav-link').forEach(a=>{const on=a.dataset.go===current;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    document.querySelectorAll('.ba-nav-link').forEach(a=>{const on=a.dataset.baGo===current;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   }
   function open(){
     let d=document.getElementById('ba-nav-drawer');
     if(!d){
       d=document.createElement('div');d.id='ba-nav-drawer';d.setAttribute('aria-hidden','false');
-      d.innerHTML='<button class="ba-nav-scrim" data-ba-close aria-label="Close navigation"></button><aside class="ba-nav-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><div class="ba-nav-brand"><div><span>barAngel</span><small>WONDER AI · SHAMAYIM</small></div><button class="ba-nav-close" data-ba-close aria-label="Close">×</button></div><div class="ba-nav-groups">'+groups.map(g=>'<section><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button class="ba-nav-link" data-go="'+i[0]+'"><span class="ba-nav-mark"></span><span><b>'+i[1]+'</b><small>'+i[2]+'</small></span><i>›</i></button>').join('')+'</div></section>').join('')+'</div><div class="ba-nav-foot">FROM IMAGINATION TO INNOVATION</div></aside>';
+      d.innerHTML='<button class="ba-nav-scrim" data-ba-close aria-label="Close navigation"></button><aside class="ba-nav-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><div class="ba-nav-brand"><div><span>barAngel</span><small>WONDER AI · SHAMAYIM</small></div><button class="ba-nav-close" data-ba-close aria-label="Close">×</button></div><div class="ba-nav-groups">'+groups.map(g=>'<section><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button class="ba-nav-link" data-ba-go="'+i[0]+'"><span class="ba-nav-mark"></span><span><b>'+i[1]+'</b><small>'+i[2]+'</small></span><i>›</i></button>').join('')+'</div></section>').join('')+'</div><div class="ba-nav-foot">FROM IMAGINATION TO INNOVATION</div></aside>';
       document.body.appendChild(d);
       d.addEventListener('click',e=>{
         if(e.target.closest('[data-ba-close]')){close();return;}
-        const link=e.target.closest('.ba-nav-link[data-go]');
+        const link=e.target.closest('.ba-nav-link[data-ba-go]');
         if(link){
           e.preventDefault();
-          const destination=String(link.dataset.go||'').trim();
+          const destination=String(link.dataset.baGo||'').trim();
           close();
           if(destination && BW.views && BW.views[destination] && document.getElementById('v-'+destination)) { document.body.classList.remove('ba-topbar-hidden'); BW.go(destination); paintActive(); }
           else if(destination) { BW.toast && BW.toast('This section is still loading. Please try again.'); }
