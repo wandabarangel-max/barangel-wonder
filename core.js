@@ -331,7 +331,7 @@
 
   /* ---------- router ---------- */
   BW.views = {};
-  const MORE = ['workspace', 'movie', 'agents', 'universe', 'technology', 'kingdom', 'feed', 'money', 'connect'];
+  const MORE = ['workspace', 'movie', 'agents', 'universe', 'technology', 'kingdom', 'feed', 'money', 'connect', 'library', 'channels', 'mediahub', 'workshops'];
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
     let [name, sub] = h.split('/');
