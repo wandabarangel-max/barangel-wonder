@@ -1,0 +1,33 @@
+/* SHAMAYIM Academy visual language: luminous gold, sapphire, jasper and onyx. */
+.ba-shamayim-banner{position:relative;display:flex;align-items:center;gap:18px;overflow:hidden;margin:10px 0 20px;padding:clamp(18px,3vw,30px);border:1px solid #e7c45f;border-radius:20px;background:radial-gradient(ellipse at 84% 8%,#1d5b9b70,transparent 38%),radial-gradient(ellipse at 8% 100%,#8c243855,transparent 42%),linear-gradient(125deg,#071326 0%,#10172a 52%,#24101c 100%);box-shadow:0 16px 42px #0009,inset 0 1px #fff4}
+.ba-shamayim-banner:before{content:"";position:absolute;inset:8px;border:1px solid #e8c86a55;border-radius:14px;pointer-events:none}
+.ba-shamayim-emblem{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;border:1px solid #ffe8a0;border-radius:50%;background:radial-gradient(circle,#fff2bd,#d5a83e 58%,#765019);color:#21150a;font-size:28px;box-shadow:0 0 24px #e9c45a77}
+.ba-shamayim-banner span,.ba-shamayim-labs header>span,.ba-lab-kicker,.ba-sh-game-head span,.ba-shamayim-world-mark{color:#ffe6a0;font-size:.66rem;font-weight:800;letter-spacing:.16em}
+.ba-shamayim-banner h2{margin:5px 0;color:#fff0b8!important;font-family:Cinzel,Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.8rem)}
+.ba-shamayim-banner p{margin:0;max-width:720px;color:#d6e1f1;line-height:1.6;font-size:.86rem}
+.ba-shamayim-seal{margin-left:auto;flex:none;text-align:center;color:#f2d17c;font:700 .58rem/1.5 Cinzel,Georgia,serif;letter-spacing:.14em;border-left:1px solid #d8b85a88;padding-left:18px}
+.ba-shamayim-seal b{font-size:.7rem;color:#fff1bb}
+.ba-shamayim-labs{margin:20px 0;padding:clamp(16px,3vw,25px);border:1px solid #a98748;border-radius:20px;background:radial-gradient(ellipse at 88% 0%,#17477a55,transparent 34%),linear-gradient(145deg,#0b162a,#0a0d18 60%,#1b101d);box-shadow:0 16px 40px #0008,inset 0 1px #fff2}
+.ba-shamayim-labs header h2{margin:7px 0;color:#ffe6a0!important;font:700 clamp(1.15rem,2.8vw,1.8rem) Cinzel,Georgia,serif}
+.ba-shamayim-labs header p{max-width:760px;color:#c9d5e8;line-height:1.65}
+.ba-shamayim-lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.ba-shamayim-lab-tabs button{padding:10px 14px;border:1px solid #927746;border-radius:999px;background:#101c31;color:#e9e4d9;font-weight:700}
+.ba-shamayim-lab-tabs button.on{background:linear-gradient(110deg,#164e87,#322044);border-color:#f4ce6a;color:#fff0b8;box-shadow:0 0 16px #e8bf4c28}
+.ba-shamayim-lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(190px,.7fr);gap:18px;padding:16px;border:1px solid #715d3a;border-radius:16px;background:linear-gradient(145deg,#12223a,#0b101d 70%,#1b101a)}
+.ba-shamayim-lab h3{margin:5px 0;color:#ffe6a0;font:700 1.15rem Cinzel,Georgia,serif}
+.ba-shamayim-lab p{color:#c8d5e8;line-height:1.6;font-size:.85rem}
+.ba-shamayim-lab label{display:flex;justify-content:space-between;gap:12px;margin:13px 0 5px;color:#e6e8ef;font-size:.82rem}
+.ba-shamayim-lab label b{color:#ffe5a0;font-variant-numeric:tabular-nums}
+.ba-shamayim-lab input[type=range]{width:100%;accent-color:#e8bd50}
+.ba-sh-results{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:15px;padding:13px;border:1px solid #a28243;border-radius:12px;background:#071020}
+.ba-sh-results span{color:#b9c8dd;font-size:.78rem}.ba-sh-results b{color:#f4df9c;font-size:.8rem;text-align:right}.ba-sh-results strong{color:#ffe7a0;font-size:1.15rem;text-align:right}
+.ba-shamayim-lab aside{align-self:start;padding:13px;border-left:2px solid #b28b42;background:#111d31;border-radius:0 10px 10px 0}
+.ba-shamayim-lab aside b{color:#ffe3a0}.ba-shamayim-lab aside p{font-size:.8rem}
+.ba-shamayim-game{margin:18px 0;padding:18px;border:1px solid #e0b94f;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#174b8055,transparent 42%),linear-gradient(130deg,#101d34,#17101c);box-shadow:0 12px 30px #0007}
+.ba-sh-game-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.ba-sh-game-head b{color:#ffe4a0;font-size:.76rem}
+.ba-shamayim-game h3{margin:12px 0 5px;color:#fff0b8;font:700 1.2rem Cinzel,Georgia,serif}.ba-shamayim-game p{color:#d4dfef;line-height:1.6}
+.ba-sh-game-actions{display:flex;gap:9px;flex-wrap:wrap}.ba-sh-game-feedback{min-height:24px;margin-bottom:0;color:#ffe3a0!important}
+.ba-shamayim-world-mark{display:inline-block;padding:7px 10px;border:1px solid #e4c66c;border-radius:999px;background:#0a1a30;color:#ffe9a7!important}
+.ba-shamayim-world-note{padding:12px 15px;border-left:3px solid #d7b24f;background:#0d1b31;color:#d6e0ed;border-radius:0 10px 10px 0}
+@media(max-width:640px){.ba-shamayim-banner{align-items:flex-start;gap:11px}.ba-shamayim-emblem{flex-basis:40px;width:40px;height:40px;font-size:20px}.ba-shamayim-seal{display:none}.ba-shamayim-lab{grid-template-columns:1fr}.ba-shamayim-lab aside{border-left:0;border-top:2px solid #b28b42;border-radius:0 0 10px 10px}}
+@media(prefers-reduced-motion:no-preference){.ba-shamayim-emblem{animation:baShamayimGlow 4s ease-in-out infinite alternate}@keyframes baShamayimGlow{from{box-shadow:0 0 12px #e9c45a44}to{box-shadow:0 0 30px #e9c45aaa}}}
