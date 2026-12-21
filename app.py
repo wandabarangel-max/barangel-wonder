@@ -520,6 +520,27 @@ def api_research():
 
 
 # ------------------------------------------------------------------ media ----
+
+def _approved_content_url(target):
+    """Require exact approved social/video profile paths or an approved source domain."""
+    parsed = urlparse(str(target or ""))
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = (parsed.path or "/").rstrip("/") or "/"
+    for row in _approved_content_catalog():
+        approved = urlparse(str(row.get("url") or ""))
+        approved_host = (approved.hostname or "").lower().removeprefix("www.")
+        approved_path = (approved.path or "/").rstrip("/") or "/"
+        platform = str(row.get("platform") or "").lower()
+        if not approved_host:
+            continue
+        if platform in ("youtube", "instagram", "tiktok"):
+            if host == approved_host and (path == approved_path or path.startswith(approved_path + "/")):
+                return True
+        elif host == approved_host or host.endswith("." + approved_host):
+            return True
+    return False
+
+
 def _safe_url(u):
     p = urlparse(u)
     if p.scheme != "https" or not p.hostname:
@@ -542,10 +563,14 @@ def api_browse():
     target = str(d.get("url") or "").strip()[:2048]
     if not _safe_url(target):
         return fail("Only public HTTPS pages can be read.", 400)
+    if not _approved_content_url(target):
+        return fail("This page is outside the owner-approved barAngel content catalogue. The owner must approve its source before Wonder can read or index it.", 403)
     response = None
     for _ in range(4):
         if not _safe_url(target):
             return fail("The page redirected to an unsafe address.", 400)
+        if not _approved_content_url(target):
+            return fail("The page redirected outside the owner-approved content catalogue.", 403)
         try:
             response = requests.get(target, stream=True, timeout=(5, 12), allow_redirects=False,
                                     headers={"User-Agent": apis.UA, "Accept": "text/html,text/plain"})
