@@ -46,7 +46,7 @@ const material=()=>{let f=n('baec-f')*1000,d=n('baec-sd')/1000,E=n('baec-em')*1e
 const machine=()=>{let v=n('baec-cs'),d=n('baec-wd');put('baec-csv',v+' m/min');put('baec-wdv',d+' mm');put('baec-spindle',Math.round(1000*v/(Math.PI*d))+' rpm');};
 [['baec-t1','baec-t2','baec-rpm','baec-tq',gear],['baec-d','baec-v',fluid],['baec-m','baec-c','baec-dt',heat],['baec-e','baec-r',electric],['baec-f','baec-sd','baec-em',material],['baec-cs','baec-wd',machine]].forEach(row=>{let fn=row.pop();row.forEach(id=>$(id).addEventListener('input',fn));});
 gear();fluid();heat();electric();material();machine();
-const examples={basics:'# Variables and units\nlength = 2.5\nwidth = 0.8\nprint("Area:", length * width, "m^2")',engineering:'import math\nforce = 150.0\nradius = 0.2\nprint("Torque:", force * radius, "N m")\nprint("Gear output rpm:", 1200 * 20 / 40)',data:'for diameter_mm in [20, 30, 40, 50]:\n    d = diameter_mm / 1000\n    area = math.pi * d**2 / 4\n    print(diameter_mm, "mm ->", round(area, 6), "m^2")'};
+const examples={basics:'# Variables and units\nlength = 2.5\nwidth = 0.8\nprint("Area:", length * width, "m^2")',engineering:'import math\nforce = 150.0\nradius = 0.2\nprint("Torque:", force * radius, "N m")\nprint("Gear output rpm:", 1200 * 20 / 40)',data:'import math\nfor diameter_mm in [20, 30, 40, 50]:\n    d = diameter_mm / 1000\n    area = math.pi * d**2 / 4\n    print(diameter_mm, "mm ->", round(area, 6), "m^2")'};
 shell.querySelectorAll('[data-baec-example]').forEach(b=>b.addEventListener('click',()=>{$('baec-code').value=examples[b.dataset.baecExample];}));
 $('baec-clear').onclick=()=>$('baec-output').textContent='Output cleared.';
 let runtime=null;
