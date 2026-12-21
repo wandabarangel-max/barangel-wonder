@@ -171,6 +171,7 @@ async function addOpenSourceShelf(root){
  root.appendChild(section);
  section.addEventListener('click',e=>{
   const openProject=e.target.closest('[data-project-open]');if(openProject){const item=projects.find(x=>x.name===openProject.dataset.projectOpen);if(item&&BW.browser)BW.browser.open(item.url,item.name);return;}
+  const openProject=e.target.closest('[data-project-open]');if(openProject){const item=projects.find(x=>x.name===openProject.dataset.projectOpen);if(item&&BW.browser)BW.browser.open(item.url,item.name);return;}
   const ask=e.target.closest('[data-project-ask]');if(ask){BW.ask('Research the open-source project '+ask.dataset.project+' for barAngel. Explain its architecture, capabilities, verified licence, system requirements, installation steps for Ubuntu, integration possibilities and risks. Do not claim it is installed or connected until tested. Link official documentation.',{mode:'research',agent:{id:'ba-open-source-librarian',name:'Open-source Engineering Librarian'}});return;}
   });
 }
