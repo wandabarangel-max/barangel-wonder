@@ -40,41 +40,67 @@ cloudflare/ (Workers AI + R2 object storage + D1 metadata service)
 
 See [BARANGEL-INTELLIGENCE-ARCHITECTURE.md](BARANGEL-INTELLIGENCE-ARCHITECTURE.md) for the Wonder-owned personality, knowledge, agent and LLM orchestration roadmap. Admin → Wonder Core exposes its status and custom agent editor; Admin → Pages exposes the canonical barAngel knowledge and project atlas.
 
-## Step 1 - Put the frontend on GitHub Pages
+## Deployment architecture
 
-1. In your repo `wandabarangel-max/barangel-wonder`, upload everything **except `.env`**. The `.gitignore` already excludes it, so keep it that way.
-2. Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
-3. Your site is at `https://wandabarangel-max.github.io/barangel-wonder/`.
+### Primary production deployment — Vercel
 
-## Step 2 - Deploy two independent backends
+The primary production app is deployed from the `main` branch of `wandabarangel-max/barangel-wonder` to:
 
-### Primary backend — Render
+- https://barangel-wonder.vercel.app
 
-Create a Render Blueprint from this repository; Render reads `render.yaml`. Set the private environment values from `.env.example` in the Render Environment tab, including `HF_TOKEN`. Keep the token secret. The service URL will look like `https://barangel-wonder.onrender.com`.
+The Vercel Python Function at `api/index.py` serves the existing Flask application. The PWA frontend, API routes and shared app are deployed together. A separate Render, Cloudflare or Hugging Face service is **not required** for the normal production app.
 
-### Alternative backend — Hugging Face Spaces
+Connect the GitHub repository to the existing Vercel project and deploy from `main`. Keep provider credentials in Vercel Environment Variables. Never place API keys, tokens, passwords or service-role credentials in browser JavaScript, public JSON, commits or chat messages.
 
-This repository includes a root `Dockerfile` and Hugging Face Space metadata in this README. Create a new **Docker Space**, connect the same GitHub repository (or upload its complete root), and deploy. Add the required environment values as Space **Secrets**, including `HF_TOKEN`, `ADMIN_PASSWORD_HASH`, and `SECRET_KEY`. Set `ALLOWED_ORIGINS` to the public Wonder AI website origin. The container listens on port `7860`.
+### Optional static mirror
 
-For a true failover, configure the same provider credentials on both deployments. Use the same admin username/password hash on both, but generate a separate `SECRET_KEY` for each backend. Each backend has independent runtime storage and usage state; this is a backup deployment, not shared database replication.
+GitHub Pages can host a static mirror of the frontend at:
 
-### Connect both in Wonder AI
+https://wandabarangel-max.github.io/barangel-wonder/
 
-In the app open **More → Connect**, add the Render URL first and the Hugging Face Space URL second, save, then test both. Keep Render first so it remains primary; the frontend can try the second backend when the first is unavailable. Do not put `HF_TOKEN` or any other provider key into the frontend or share it in chat.
+The production Vercel deployment remains the primary app and API host.
 
-Option C - Cloudflare Wonder AI Cloud: follow `cloudflare/README.md`. This deploys an independent Workers AI LLM, R2 persistent object storage and D1 metadata database. It complements the Flask backend and is not yet a full replacement for all Flask endpoints.
+### Optional external services
 
-Keys and settings the backend reads (all from environment variables, never from the public page):
-- `HF_TOKEN` (Hugging Face Inference Providers), `CF_KEY`, `CF_ACCOUNT_ID` (Cloudflare account ID, required for Cloudflare chat and images), `FAL_KEY`, `AGNES_KEY`, `REPLICATE_KEY`, `ZAI_KEY`, `UNOROUTER_KEY`, `GEMINI_KEY`, `GROQ_KEY`, `QWEN_KEY`, `NVIDIA_KEY`, `OPENROUTER_KEY`, `CEREBRAS_KEY`, `YOUTUBE_KEY` (optional)
-- `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (set in your hosting provider's environment settings)
-- `SECRET_KEY`, `ALLOWED_ORIGINS=https://wandabarangel-max.github.io`
-- `MISTRAL_KEY`, `SAMBANOVA_KEY`, `COHERE_KEY`, `POLLINATIONS_KEY`, `WONDER_CLOUD_URL`, `WONDER_CLOUD_TOKEN` (optional Cloudflare LLM + R2 storage), `BRAVE_SEARCH_KEY` (optional web search; monthly credits require account activation), `GITHUB_TOKEN`, `GITHUB_REPO=wandabarangel-max/barangel-wonder`, `GITHUB_BRANCH=main` (lets admin changes publish to the live site; create a token with Contents read/write on this repo)
+Additional backends or storage services are optional integrations only. Do not configure Cloudflare, Render or Hugging Face as mandatory dependencies just to make the Vercel app run. Any extra service must pass its own health check before it is added to the live provider chain.
 
-Free hosts sleep when idle. The first request can take about 30 seconds.
+## Local Ubuntu engineering environment
 
-## Step 3 - Connect the app
+The repository includes an isolated local engineering environment. It does not install development libraries into Vercel's serverless runtime or alter Ubuntu's system Python.
 
-Open the app → **More → Connect** → enter one or more backend URLs (one per line) → **Save** → **Test connection**. Requests automatically fall back to the next backend if the first is unavailable. Configure the same provider keys on every backend you want to use as a failover. The app shows which AI providers are ready. The Wonder Cloud LLM appears when its URL and secret are configured. Browser search can use Brave when its key is set; Read Page is routed through the Flask backend with public-HTTPS and private-network protections. When Cloudflare storage is connected, generated gallery media is also backed up to R2 while retaining the local browser copy. You can also set the default in `config.js`: `window.BW_BACKEND = "https://your-backend"`.
+From the repository root:
+
+```bash
+bash scripts/setup-ubuntu-lab.sh
+source .venv/bin/activate
+jupyter lab
+```
+
+Optional simulation libraries:
+
+```bash
+bash scripts/setup-ubuntu-lab.sh --simulation
+```
+
+Optional desktop CAD and visualisation applications (large downloads):
+
+```bash
+bash scripts/install-ubuntu-desktop-tools.sh
+```
+
+The optional local Python environment uses NumPy, SciPy, SymPy, pandas, Matplotlib, Pint, python-control, JupyterLab and ipywidgets. Simulation extras include PyBullet, MuJoCo and meshio. Desktop applications are installed separately through Ubuntu packages. Check hardware, disk space, package availability and each project's licence before installing large models or simulators.
+
+## Open-source engineering and AI projects
+
+The Workshops and University learning areas include a catalogue of open-source projects for AI workflows, local models, CAD, computational fluid dynamics, robotics, multi-domain simulation, 3D visualisation and game development. The catalogue links to upstream repositories rather than copying their source code into Wonder. Before integrating or redistributing any component, verify its current licence, dependencies, security notices and attribution requirements.
+
+CADCraft and FieldCraft are surfaced as research searches until their exact project identities and official repositories are confirmed.
+
+## Free and free-tier APIs
+
+The Workshops and University areas include a curated API directory. Free quotas, model access, regional availability, account requirements and data-use terms can change. A directory entry is not a promise of unlimited free service. Provider credentials belong in server-side environment settings and must never be exposed in the public frontend.
+
+Vercel AI Gateway currently documents a limited monthly free credit for eligible models; check its live pricing and model availability before relying on it. Other providers may offer changing free tiers or trial access. Review the official provider terms before connecting them.
 
 ## barAngel Knowledge Pack and three-tier study faculty
 
