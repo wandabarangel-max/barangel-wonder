@@ -33,8 +33,10 @@ The Independent Development Engine is the barAngel-owned orchestration layer for
 The Workspace → GitHub AI & APIs catalogue includes discoverable projects for:
 - Local AI runtimes and model-serving: Ollama, llama.cpp, Transformers, vLLM and LiteLLM.
 - Agents and knowledge retrieval: LangGraph, LlamaIndex and MCP reference servers.
-- Image and video workflows: ComfyUI, Wan2.1, LTX-Video and Open-Sora.
-- CAD, 3D and engineering: Blender, FreeCAD, OpenSCAD, LibreCAD, Open CASCADE, OpenFOAM and KiCad.
+- Agent workspaces and orchestration: OpenCat (licence needs verification), OpenAgent and OpenBot.
+- Image and video workflows: ComfyUI, Krita AI Diffusion, Wan2.1, LTX-Video and Open-Sora.
+- CAD, 3D and engineering: Blender, FreeCAD, FreeCAD AI, CADCraft, FieldCraft, OpenSCAD, LibreCAD, Open CASCADE, OpenFOAM and KiCad.
+- Virtual labs and simulation: OpenModelica, Gazebo Sim, Webots, MuJoCo, Project Chrono, FieldCraft and Godot.
 - Documents and productivity: ONLYOFFICE DocumentServer.
 - Public API discovery: public-apis and free-for-dev.
 
@@ -52,3 +54,15 @@ The catalogue links to upstream repositories and supports live public GitHub sea
 ## Important deployment boundary
 
 The production web app is a lightweight orchestration and user-interface layer. It should not attempt to bundle every large open-source AI model, video model, CAD suite or desktop application into a Vercel deployment. Use the web app for coordination and remote APIs; use a separately installed local runtime or workstation for heavy compute and desktop engineering tools.
+
+
+## Virtual Labs and AI Creation catalogue (December 2026)
+
+Wonder Workspace now exposes two additional discovery areas:
+- **Virtual Labs:** FieldCraft, OpenModelica, Gazebo Sim, Webots, MuJoCo, Project Chrono, OpenFOAM, Blender and Godot.
+- **AI Creation:** ComfyUI, OpenCat, Open WebUI, Ollama, Krita AI Diffusion, Blender, Wan 2.1, LTX-Video and Open-Sora.
+- **Expanded GitHub catalogue:** OpenCat, OpenAgent, OpenBot, FieldCraft, CADCraft, FreeCAD AI, OpenCAD, robotics simulators and interactive environment engines.
+
+These entries are project discovery links, not installed integrations. The GitHub metadata currently reports Apache-2.0 for FieldCraft and CADCraft, LGPL-2.1 for FreeCAD AI, and Apache-2.0 for Gazebo Sim, Webots and MuJoCo. OpenCat's repository metadata did not declare a licence in the inspected API response; verify its current repository licence before reuse. OpenModelica's API licence field returned NOASSERTION, so check its official licensing terms. AI model weights and datasets may carry terms separate from their host applications.
+
+The web deployment must not attempt to execute desktop CAD or high-compute simulation workloads. A later local companion should provide explicit user-approved connections to Ubuntu tools, sandboxed project directories, import/export adapters and simulation job tracking. The Vercel layer remains the coordinator and browser UI.
