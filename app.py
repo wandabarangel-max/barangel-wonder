@@ -34,7 +34,7 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 
 VERSION = "2.2.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models"}
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)
@@ -411,6 +411,32 @@ def api_search():
     return jsonify(ok=True, **search.run(q, request.args.get("src", "all")))
 
 
+
+
+# ------------------------------------------------ approved content search ----
+def _approved_content_catalog():
+    """Return only owner-approved channels; this list controls curated discovery."""
+    rows = store.load_data("barangel_channels", [])
+    return [x for x in rows if isinstance(x, dict) and x.get("approved") is True and x.get("url")]
+
+
+@app.get("/api/content/search")
+@auth.rate("content_search", 24, 60)
+def api_content_search():
+    """Search only sources and video channels approved in the barAngel content catalogue."""
+    q = (request.args.get("q") or "").strip()[:200]
+    if len(q) < 2:
+        return fail("Enter at least two characters to search approved learning sources.")
+    src = request.args.get("src", "all")
+    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video", "images"):
+        src = "all"
+    found = search.run(q, src)
+    results = found.get("results") or {}
+    return jsonify(ok=True, results=results, approved_only=True,
+                   source_policy="Only owner-approved source domains, exact social profiles and approved video channels are included.",
+                   result_count=sum(len(v) for v in results.values()),
+                   errors=found.get("errors") or {})
+
 # ---------------------------------------------------------- AI research ----
 @app.post("/api/research")
 @auth.rate("research", 12, 60)
@@ -468,6 +494,27 @@ def api_research():
 
 
 # ------------------------------------------------------------------ media ----
+
+def _approved_content_url(target):
+    """Require exact approved social/video profile paths or an approved source domain."""
+    parsed = urlparse(str(target or ""))
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = ((parsed.path or "/").rstrip("/") or "/").lower()
+    for row in _approved_content_catalog():
+        approved = urlparse(str(row.get("url") or ""))
+        approved_host = (approved.hostname or "").lower().removeprefix("www.")
+        approved_path = ((approved.path or "/").rstrip("/") or "/").lower()
+        platform = str(row.get("platform") or "").lower()
+        if not approved_host:
+            continue
+        if platform in ("youtube", "instagram", "tiktok"):
+            if host == approved_host and (path == approved_path or path.startswith(approved_path + "/")):
+                return True
+        elif host == approved_host or host.endswith("." + approved_host):
+            return True
+    return False
+
+
 def _safe_url(u):
     p = urlparse(u)
     if p.scheme != "https" or not p.hostname:
@@ -490,10 +537,14 @@ def api_browse():
     target = str(d.get("url") or "").strip()[:2048]
     if not _safe_url(target):
         return fail("Only public HTTPS pages can be read.", 400)
+    if not _approved_content_url(target):
+        return fail("This page is outside the owner-approved barAngel content catalogue. The owner must approve its source before Wonder can read or index it.", 403)
     response = None
     for _ in range(4):
         if not _safe_url(target):
             return fail("The page redirected to an unsafe address.", 400)
+        if not _approved_content_url(target):
+            return fail("The page redirected outside the owner-approved content catalogue.", 403)
         try:
             response = requests.get(target, stream=True, timeout=(5, 12), allow_redirects=False,
                                     headers={"User-Agent": apis.UA, "Accept": "text/html,text/plain"})

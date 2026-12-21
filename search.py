@@ -2,10 +2,11 @@
 import os
 import re
 import html
+import json
+from pathlib import Path
+from urllib.parse import quote, urlparse
 from html.parser import HTMLParser
 import concurrent.futures as cf
-from urllib.parse import quote
-
 import requests
 
 import apis
@@ -189,13 +190,71 @@ def youtube(q, n=8):
                 m = re.search(r"v=([\w-]{11})", it.get("url", ""))
                 if m:
                     out.append({"source": "youtube", "id": m.group(1), "title": it.get("title", ""),
-                                "snippet": it.get("uploaderName", ""), "thumb": it.get("thumbnail"),
+                                "snippet": it.get("uploaderName", ""), "channel_name": it.get("uploaderName", ""), "thumb": it.get("thumbnail"),
                                 "url": "https://www.youtube.com/watch?v=" + m.group(1)})
             if out:
                 return out
         except Exception:
             continue
     return []
+
+
+
+def approved_catalog():
+    """Load the owner-maintained, approved content catalogue."""
+    try:
+        try:
+            import store
+            rows = store.load_data("barangel_channels", None)
+        except Exception:
+            rows = None
+        if rows is None:
+            rows = json.loads((Path(__file__).resolve().parent / "data" / "barangel_channels.json").read_text(encoding="utf-8"))
+        return [x for x in rows if isinstance(x, dict) and x.get("approved") is True]
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def approved_filter(groups):
+    """Keep only results from approved source domains and approved video channel names."""
+    catalog = approved_catalog()
+    hosts, channel_names, profiles = set(), set(), []
+    for row in catalog:
+        host = (urlparse(str(row.get("url") or "")).hostname or "").lower().removeprefix("www.")
+        if host:
+            hosts.add(host)
+        platform = str(row.get("platform") or "").lower()
+        if platform in ("youtube", "instagram", "tiktok") and host:
+            profile_path = (urlparse(str(row.get("url") or "")).path or "/").rstrip("/") or "/"
+            profiles.append((host, profile_path))
+        if platform == "youtube":
+            for value in (row.get("channel_name"), row.get("title"), row.get("handle")):
+                if value:
+                    channel_names.add(re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip())
+    output = {}
+    for group, rows in (groups or {}).items():
+        accepted = []
+        for item in rows or []:
+            if not isinstance(item, dict):
+                continue
+            if group == "video" or item.get("source") == "youtube":
+                name = re.sub(r"[^a-z0-9]+", " ", str(item.get("channel_name") or item.get("snippet") or "").lower()).strip()
+                if name and any(name == allowed or name in allowed or allowed in name for allowed in channel_names if allowed):
+                    accepted.append(item)
+                continue
+            parsed = urlparse(str(item.get("url") or ""))
+            host = (parsed.hostname or "").lower().removeprefix("www.")
+            path = (parsed.path or "/").rstrip("/") or "/"
+            if host in ("youtube.com", "instagram.com", "tiktok.com"):
+                if any(host == profile_host and (path == profile_path or path.startswith(profile_path + "/"))
+                       for profile_host, profile_path in profiles):
+                    accepted.append(item)
+                continue
+            if host and any(host == allowed or host.endswith("." + allowed) for allowed in hosts):
+                accepted.append(item)
+        if accepted:
+            output[group] = accepted
+    return output
 
 
 SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "web": brave, "video": youtube, "images": commons_images}
@@ -212,8 +271,8 @@ def run(q, src="all"):
                 res[n] = f.result()
             except Exception as e:
                 res[n], errs[n] = [], str(e)[:120]
-    return {"results": res, "errors": errs, "youtube_key": bool(os.environ.get("YOUTUBE_KEY")),
-            "brave_key": bool(os.environ.get("BRAVE_SEARCH_KEY"))}
+    return {"results": approved_filter(res), "errors": errs, "approved_only": True,
+            "youtube_key": bool(os.environ.get("YOUTUBE_KEY")), "brave_key": bool(os.environ.get("BRAVE_SEARCH_KEY"))}
 
 
 def quick(q):
@@ -228,4 +287,4 @@ def quick(q):
                 out += f.result()
             except Exception:
                 pass
-    return out[:8]
+    return [x for x in out if approved_filter({"quick":[x]}).get("quick")][:8]

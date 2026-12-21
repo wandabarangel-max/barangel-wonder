@@ -1,0 +1,538 @@
+[
+  {
+    "id": "lw-nation-tv",
+    "title": "LoveWorld Nation TV",
+    "category": "LoveWorld TV & Channels",
+    "platform": "youtube",
+    "channel_name": "LOVEWORLD NATION TV",
+    "handle": "@WatchLoveworld",
+    "url": "https://www.youtube.com/@WatchLoveworld",
+    "description": "Official LoveWorld Nation video channel with ministry messages, live services, worship and teaching programmes.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "TV",
+      "sermons",
+      "teaching"
+    ],
+    "embed_url": "https://www.youtube-nocookie.com/embed/videoseries?list=UUSScspbCw2WuN5sIXK2yNRA"
+  },
+  {
+    "id": "cloveworld-live",
+    "title": "cLoveworld — Live TV & Video on Demand",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.cloveworld.org/",
+    "description": "LoveWorld's video platform with live TV networks, catch-up and on-demand programmes. Channel availability may vary by region.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "Live TV",
+      "VOD"
+    ]
+  },
+  {
+    "id": "hello-loveworld",
+    "title": "Hello LoveWorld TV",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://helloloveworld.tv/",
+    "description": "LoveWorld TV discovery portal listing networks including LN 24/7, LoveWorld SAT and LoveWorld USA, with videos and ministry resources.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "TV",
+      "networks"
+    ]
+  },
+  {
+    "id": "lw-languages",
+    "title": "LoveWorld Networks Languages",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldlanguages.org/",
+    "description": "Multilingual LoveWorld channel network with language-specific broadcasts.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "languages",
+      "TV"
+    ]
+  },
+  {
+    "id": "lw-television-ministry",
+    "title": "LoveWorld Television Ministry",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://loveworldtelevisionministry.org/",
+    "description": "Official ministry information and broadcast network resources.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "television",
+      "broadcast"
+    ]
+  },
+  {
+    "id": "lw-radio",
+    "title": "LoveWorld Radio",
+    "category": "LoveWorld TV & Channels",
+    "platform": "radio",
+    "url": "https://www.loveworldradio.fm/",
+    "description": "LoveWorld radio destination for audio programmes and broadcasts.",
+    "source_type": "LoveWorld official directory",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "radio",
+      "audio"
+    ]
+  },
+  {
+    "id": "lw-news",
+    "title": "LoveWorld News — Articles & Reports",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://www.loveworldnews.org/",
+    "description": "LoveWorld news portal for ministry reports, articles, programme updates and features. Read the original article at source.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "articles",
+      "news"
+    ]
+  },
+  {
+    "id": "lw-publishing",
+    "title": "LoveWorld Publishing",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://loveworldpublishing.com/",
+    "description": "Official publisher catalogue with books, devotionals, study materials and Rhapsody of Realities.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "books",
+      "publications"
+    ]
+  },
+  {
+    "id": "ror",
+    "title": "Rhapsody of Realities",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://loveworldpublishing.com/?sl=en",
+    "description": "Daily devotional and Bible-study resources from LoveWorld Publishing. Availability and formats are shown by the publisher.",
+    "source_type": "LoveWorld official publisher",
+    "approved": true,
+    "tags": [
+      "Rhapsody",
+      "devotional",
+      "Bible study"
+    ]
+  },
+  {
+    "id": "ror-bibles",
+    "title": "Rhapsody Bibles & Bible for All",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://loveworldpublishing.org/",
+    "description": "LoveWorld Publishing's Rhapsody Bible and Bible-for-All resources. Follow the publisher's links for official editions and access.",
+    "source_type": "LoveWorld official publisher",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "Rhapsody",
+      "publishing"
+    ]
+  },
+  {
+    "id": "bible-com",
+    "title": "YouVersion Bible App",
+    "category": "Bible & Scripture Study",
+    "platform": "website",
+    "url": "https://www.bible.com/",
+    "description": "Read and listen to Scripture, explore Bible plans and study resources. Check translation and copyright details for quotations.",
+    "source_type": "Bible study resource",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "Scripture",
+      "audio"
+    ]
+  },
+  {
+    "id": "biblegateway",
+    "title": "Bible Gateway",
+    "category": "Bible & Scripture Study",
+    "platform": "website",
+    "url": "https://www.biblegateway.com/",
+    "description": "Searchable Bible text across many translations and languages, with audio and study tools.",
+    "source_type": "Bible study resource",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "Scripture",
+      "search"
+    ]
+  },
+  {
+    "id": "bibleproject",
+    "title": "BibleProject — Videos, Guides & Classes",
+    "category": "Bible & Scripture Study",
+    "platform": "website",
+    "url": "https://bibleproject.com/",
+    "description": "Video explainers, reading guides, podcasts and classes about biblical books and themes. Use as a study aid and compare interpretation with Scripture.",
+    "source_type": "Independent Bible education",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "videos",
+      "guides"
+    ]
+  },
+  {
+    "id": "mit-ocw",
+    "title": "MIT OpenCourseWare",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "MIT OpenCourseWare",
+    "handle": "@mitocw",
+    "url": "https://www.youtube.com/@mitocw",
+    "embed_url": "https://www.youtube-nocookie.com/embed/videoseries?list=UUEBb1b_L6zDS3xTUrIALZOw",
+    "description": "Free course lectures and materials from MIT across engineering, mathematics and science.",
+    "source_type": "University education",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "mathematics",
+      "science",
+      "lectures"
+    ]
+  },
+  {
+    "id": "nptel-mech",
+    "title": "NPTEL Mechanical Engineering",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "Mechanical Engineering",
+    "handle": "@mechanicalengineering2384",
+    "url": "https://www.youtube.com/@mechanicalengineering2384",
+    "description": "Technical lecture playlists in mechanical engineering, including fluid mechanics, thermodynamics, manufacturing, materials and CAD/CAM.",
+    "source_type": "University education",
+    "approved": true,
+    "tags": [
+      "mechanical engineering",
+      "fluid mechanics",
+      "thermodynamics",
+      "manufacturing"
+    ]
+  },
+  {
+    "id": "practical-engineering",
+    "title": "Practical Engineering",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "Practical Engineering",
+    "handle": "@PracticalEngineeringChannel",
+    "url": "https://www.youtube.com/@PracticalEngineeringChannel",
+    "description": "Clear engineering explainers focused on infrastructure, systems and the physical world.",
+    "source_type": "Engineering education",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "infrastructure",
+      "explainers"
+    ]
+  },
+  {
+    "id": "real-engineering",
+    "title": "Real Engineering",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "Real Engineering",
+    "handle": "@RealEngineering",
+    "url": "https://www.youtube.com/@RealEngineering",
+    "description": "Engineering and technology documentaries and explainers. Use the videos as a starting point and verify technical details against primary sources.",
+    "source_type": "Engineering education",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "technology",
+      "documentary"
+    ]
+  },
+  {
+    "id": "sourcecad",
+    "title": "SourceCAD",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "SourceCAD",
+    "handle": "@sourcecad",
+    "url": "https://www.youtube.com/@sourcecad",
+    "description": "CAD and technical drawing tutorials for learning design software workflows.",
+    "source_type": "CAD education",
+    "approved": true,
+    "tags": [
+      "CAD",
+      "AutoCAD",
+      "technical drawing"
+    ]
+  },
+  {
+    "id": "barangel-youtube",
+    "title": "barAngel YouTube — Engineering & Shamayim",
+    "category": "barAngel Original Channels",
+    "platform": "youtube",
+    "channel_name": "barAngel",
+    "handle": "@barangel",
+    "url": "https://www.youtube.com/channel/UCw4Z3WORwen6IkGXq_Xv8aw",
+    "embed_url": "https://www.youtube-nocookie.com/embed/videoseries?list=UUw4Z3WORwen6IkGXq_Xv8aw",
+    "description": "barAngel's own channel for original engineering, technology, invention, African innovation and Shamayim universe content.",
+    "source_type": "barAngel first-party",
+    "approved": true,
+    "tags": [
+      "barAngel",
+      "engineering",
+      "African innovation",
+      "Shamayim"
+    ]
+  },
+  {
+    "id": "barangel-instagram",
+    "title": "barAngel Instagram",
+    "category": "barAngel Original Channels",
+    "platform": "instagram",
+    "url": "https://www.instagram.com/bar_angel_fire/",
+    "description": "barAngel's Instagram profile for original visual updates and creative content. Instagram may require sign-in.",
+    "source_type": "barAngel first-party",
+    "approved": true,
+    "tags": [
+      "barAngel",
+      "Instagram",
+      "visuals"
+    ]
+  },
+  {
+    "id": "barangel-tiktok",
+    "title": "barAngel TikTok",
+    "category": "barAngel Original Channels",
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@barangel.7",
+    "description": "barAngel's TikTok profile for short-form technology, learning and creative content. TikTok availability depends on region and account settings.",
+    "source_type": "barAngel first-party",
+    "approved": true,
+    "tags": [
+      "barAngel",
+      "TikTok",
+      "short videos"
+    ]
+  },
+  {
+    "id": "lw-social-directory",
+    "title": "LoveWorld official website & social links",
+    "category": "LoveWorld TV & Channels",
+    "platform": "website",
+    "url": "https://loveworld.inc/",
+    "description": "Use LoveWorld's official website to follow the ministry's current linked social channels; this avoids guessing at unofficial Instagram or TikTok accounts.",
+    "source_type": "LoveWorld official",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "official social links"
+    ]
+  },
+  {
+    "id": "openstax",
+    "title": "OpenStax — Free Textbooks",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://openstax.org/",
+    "description": "Open educational textbooks for foundational science, mathematics and related subjects.",
+    "source_type": "Open education",
+    "approved": true,
+    "tags": [
+      "textbooks",
+      "science",
+      "mathematics"
+    ]
+  },
+  {
+    "id": "engineering-libretexts",
+    "title": "Engineering LibreTexts",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://eng.libretexts.org/",
+    "description": "Open engineering reference material and learning chapters.",
+    "source_type": "Open education",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "textbooks",
+      "reference"
+    ]
+  },
+  {
+    "id": "arxiv",
+    "title": "arXiv — Research Preprints",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://arxiv.org/",
+    "description": "Research preprints across science and technology. Preprints may not be peer reviewed; check publication status and methods.",
+    "source_type": "Research repository",
+    "approved": true,
+    "tags": [
+      "research",
+      "papers",
+      "preprints"
+    ]
+  },
+  {
+    "id": "lw-sat",
+    "title": "LoveWorld SAT",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldsat.org/",
+    "description": "LoveWorld satellite television destination and broadcast information.",
+    "source_type": "LoveWorld official network",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "SAT",
+      "TV"
+    ]
+  },
+  {
+    "id": "lw-usa",
+    "title": "LoveWorld USA",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldusa.org/",
+    "description": "LoveWorld USA network website and ministry broadcast information.",
+    "source_type": "LoveWorld official network",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "USA",
+      "TV"
+    ]
+  },
+  {
+    "id": "lw-plus",
+    "title": "LoveWorld Plus",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldplus.tv/",
+    "description": "LoveWorld Plus television and programme destination.",
+    "source_type": "LoveWorld official network directory",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "TV",
+      "programmes"
+    ]
+  },
+  {
+    "id": "ceflix",
+    "title": "CEFLIX — LoveWorld Video & Live Channels",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://ceflix.org/",
+    "description": "Christian video and live-channel platform linked by LoveWorld programme announcements. Use its channel listings for available broadcasts.",
+    "source_type": "LoveWorld-linked platform",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "video",
+      "live channels"
+    ]
+  },
+  {
+    "id": "lw-news-tv",
+    "title": "LoveWorld News TV on CEFLIX",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://ceflix.org/channel/profile/2111",
+    "description": "LoveWorld News TV channel page referenced in LoveWorld News programme information.",
+    "source_type": "LoveWorld-linked platform",
+    "approved": true,
+    "tags": [
+      "LoveWorld News",
+      "TV",
+      "CEFLIX"
+    ]
+  },
+  {
+    "id": "watch-pastor-chris",
+    "title": "WatchPastorChris — YouTube",
+    "category": "LoveWorld TV & Channels",
+    "platform": "youtube",
+    "channel_name": "WatchPastorChris",
+    "handle": "@WatchPastorChris",
+    "url": "https://www.youtube.com/c/WatchPastorChris",
+    "description": "Pastor Chris channel listed among LoveWorld social media destinations on the Christ Embassy website.",
+    "source_type": "LoveWorld-linked channel",
+    "approved": true,
+    "tags": [
+      "Pastor Chris",
+      "LoveWorld",
+      "YouTube"
+    ]
+  },
+  {
+    "id": "commons",
+    "title": "Wikimedia Commons — Open Visual References",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://commons.wikimedia.org/",
+    "description": "Openly licensed images and media for visual research. Check each item's licence, attribution and reuse conditions.",
+    "source_type": "Open reference library",
+    "approved": true,
+    "tags": [
+      "images",
+      "diagrams",
+      "visual references",
+      "licensing"
+    ]
+  },
+  {
+    "id": "wikipedia",
+    "title": "Wikipedia — General Reference",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://www.wikipedia.org/",
+    "description": "A starting point for broad orientation only. Verify important claims against primary, scholarly or official sources.",
+    "source_type": "General reference",
+    "approved": true,
+    "tags": [
+      "encyclopedia",
+      "reference",
+      "background"
+    ]
+  },
+  {
+    "id": "bibleproject-youtube",
+    "title": "BibleProject — YouTube Videos",
+    "category": "Bible & Scripture Study",
+    "platform": "youtube",
+    "channel_name": "BibleProject",
+    "handle": "@bibleproject",
+    "url": "https://www.youtube.com/@bibleproject",
+    "description": "BibleProject's official video channel for biblical book overviews and theme studies. Compare explanations with the cited Scripture passages.",
+    "source_type": "Independent Bible education",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "YouTube",
+      "videos",
+      "study"
+    ]
+  }
+]

@@ -18,9 +18,10 @@ A free, installable AI app (PWA) with:
 - **Story Worlds & Games**: four interactive, progress-saving engineering adventures with branching choices, knowledge points and AI review.
 - **Open Technology Library**: 18 open-source AI, CAD, simulation, robotics, visualisation and game-development projects, plus a free/free-tier API directory.
 - **Ubuntu Engineering Lab**: isolated Python virtual-environment setup, JupyterLab, engineering calculation examples and optional simulation libraries; desktop tools install locally, not on Vercel.
-- **Share tools**: user-initiated WhatsApp message drafts for lessons/projects and direct Meta AI access.
+- **Channels & Content**: owner-approved study channels, LoveWorld TV and publications, Bible study resources, barAngel originals and official barAngel social profiles. Shared catalogue edits require authenticated Admin access.
 - **barAngel University**: 40 modules across Engineer, Technologist and Technician tracks, three dedicated engineering study bots, lessons, SM-2 flashcards and AI faculty.
 - **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
+- **Content governance**: owner-maintained approved-source catalogue, allowlisted search results for Wonder research and browser search, clear distinction between biblical perspective, engineering evidence, interpretation and frontier ideas. Public visitors can read the shared directory but cannot publish edits.
 - **GitHub AI & APIs**: curated open-source AI repositories, public API directories, and live GitHub repository search through a cached, rate-limited public API endpoint.
 - **Explore**: search, and a Scripture Lab (gematria, equal-skip letter search with shuffled control).
 - **Money** (education and live public prices) and **Connect** (backend status, planned platforms).

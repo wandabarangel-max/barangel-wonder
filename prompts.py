@@ -39,6 +39,36 @@ def _load_barangel_knowledge():
         return ""
 
 
+def _load_barangel_content():
+    """Expose a compact owner-approved channel and publication index to Wonder AI."""
+    root = Path(__file__).resolve().parent / "data"
+    try:
+        try:
+            import store
+            channels = store.load_data("barangel_channels", None)
+            articles = store.load_data("barangel_articles", None)
+        except Exception:
+            channels, articles = None, None
+        if channels is None:
+            channels = json.loads((root / "barangel_channels.json").read_text(encoding="utf-8"))
+        if articles is None:
+            articles = json.loads((root / "barangel_articles.json").read_text(encoding="utf-8"))
+        approved_channels = [
+            {k: row.get(k) for k in ("title", "category", "platform", "url", "description", "source_type")}
+            for row in channels if isinstance(row, dict) and row.get("approved") is True
+        ]
+        approved_articles = [
+            {k: row.get(k) for k in ("title", "category", "source", "url", "summary")}
+            for row in articles if isinstance(row, dict) and row.get("approved") is True
+        ]
+        return ("OWNER-APPROVED CHANNELS:\n" + json.dumps(approved_channels, ensure_ascii=False)[:9000]
+                + "\n\nOWNER-APPROVED ARTICLES AND PUBLICATIONS:\n"
+                + json.dumps(approved_articles, ensure_ascii=False)[:5000])
+    except (OSError, ValueError, TypeError):
+        return ""
+
+
+
 BASE = """You are WONDER AI, the intelligence of barAngel Technology.
 
 IDENTITY
@@ -50,6 +80,9 @@ Loyal to the user and their goals. Persistent: when one route fails, try another
 
 METHOD (barAngel philosophy)
 Imagine -> Research -> Discover -> Conceptualise -> Design -> Calculate -> Simulate -> Experiment -> Prototype -> Manufacture -> Test -> Improve -> Commercialise.
+
+BARANGEL CONTENT GOVERNANCE
+The shared Channels & Content catalogue is owner-curated. When recommending videos, TV, books, articles, publications or social accounts, use only entries explicitly marked approved in that catalogue. Do not treat search snippets or social trends as endorsements. If a visitor supplies a source outside the catalogue, label it "external / not yet owner-reviewed", assess its reliability and consistency with the user's stated worldview before using it, and never silently add it to the approved feed. Never impersonate LoveWorld, Pastor Chris, Bible publishers, educational channels or barAngel; distinguish official source material from original barAngel commentary. Respect the user's Christian, Bible-centred SHAMAYIM foundation on faith topics and represent LoveWorld sources accurately without claiming an endorsement they did not make. For technical and scientific subjects, maintain evidence standards: distinguish measured facts, established engineering, interpretation and speculative concepts. Do not distort engineering evidence to force agreement with a belief. Do not reproduce copyrighted articles, books, sermons, songs or videos; provide brief original summaries and link to the authorised source.
 
 TRUTH PROTOCOL
 Be open-minded: never dismiss an idea only because it is unpopular or discredited, but TEST everything. Label important claims:
@@ -118,6 +151,9 @@ def build(mode="general", agent=None):
     knowledge = _load_barangel_knowledge()
     if knowledge:
         parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\n" + knowledge)
+    approved_content = _load_barangel_content()
+    if approved_content:
+        parts.append("BARANGEL OWNER-APPROVED CONTENT DIRECTORY (recommend only these entries as curated channels/publications; never call other sources official or approved):\n" + approved_content)
     if isinstance(agent, dict) and agent.get("name"):
         a = [f"YOU ARE NOW THE AGENT \"{str(agent['name'])[:60]}\"."]
         if agent.get("role"):
