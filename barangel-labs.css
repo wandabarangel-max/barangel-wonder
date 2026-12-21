@@ -6,3 +6,6 @@
 
 /* Learning Media Hub */
 .ba-media-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.ba-media-tabs button{border:1px solid rgba(224,190,91,.35);border-radius:999px;padding:10px 17px;background:#17111f;color:#eee;cursor:pointer}.ba-media-tabs button.on{background:linear-gradient(120deg,#8b6a27,#d7b85e);color:#140f18;border-color:#e4c66c;font-weight:700}.ba-social-embed{width:100%;min-height:340px;height:min(68vh,680px);background:#09070d;border:1px solid rgba(224,190,91,.25);border-radius:15px;overflow:hidden}.ba-social-embed iframe{width:100%;height:100%;min-height:340px;border:0;background:#09070d}.ba-media-view{margin:12px 0 24px}.iw-nav [data-ba-tab]{white-space:nowrap}@media(max-width:640px){.ba-social-embed{height:62vh;min-height:320px}.ba-media-tabs button{flex:1 1 auto}}
+
+/* Dedicated top-level lab and learning-media views */
+#v-workshops,#v-mediahub{width:100%;min-width:0;min-height:70vh;padding:clamp(12px,2vw,24px)}#v-workshops .iw-section-head,#v-mediahub .iw-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}#v-mediahub .ba-media-view{width:100%}#v-mediahub .ba-social-embed{min-height:360px}
