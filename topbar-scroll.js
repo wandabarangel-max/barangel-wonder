@@ -1,36 +1,20 @@
-/* barAngel top navigation: hide on downward scroll, reveal on upward scroll. */
+/* barAngel scroll-aware navigation: hide on downward scroll, reveal on upward scroll or at top. */
 (function(){
-  'use strict';
-  const bar=document.getElementById('topbar');
-  if(!bar)return;
-  const positions=new WeakMap();
-  let windowY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
-  let ticking=false;
-  const threshold=5,revealAtTop=18;
-  function apply(y,last,setLast){
-    const delta=y-last;
-    if(y<=revealAtTop)document.body.classList.remove('ba-topbar-hidden');
-    else if(delta>threshold)document.body.classList.add('ba-topbar-hidden');
-    else if(delta < -threshold)document.body.classList.remove('ba-topbar-hidden');
-    setLast(y);
-  }
-  function onWindowScroll(){
-    if(ticking)return;ticking=true;
-    window.requestAnimationFrame(function(){
-      const y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
-      apply(y,windowY,v=>windowY=v);ticking=false;
-    });
-  }
-  function onCapturedScroll(event){
-    const target=event.target;
-    if(!target||target===document||target===document.documentElement||target===document.body||target===bar||bar.contains(target))return;
-    if(typeof target.scrollTop!=='number'||target.scrollHeight<=target.clientHeight+2)return;
-    const previous=positions.has(target)?positions.get(target):target.scrollTop;
-    apply(Math.max(0,target.scrollTop),previous,v=>positions.set(target,v));
-  }
-  window.addEventListener('scroll',onWindowScroll,{passive:true});
-  document.addEventListener('scroll',onCapturedScroll,{passive:true,capture:true});
-  window.addEventListener('pageshow',function(){windowY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);document.body.classList.remove('ba-topbar-hidden');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('ba-topbar-hidden');});
-  window.addEventListener('hashchange',function(){if((window.scrollY||0)<=revealAtTop)document.body.classList.remove('ba-topbar-hidden');});
+ 'use strict';
+ const bar=document.getElementById('topbar'),nav=document.getElementById('nav');
+ if(!bar||!nav)return;
+ const lastPositions=new WeakMap();
+ let lastY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0),ticking=false;
+ const threshold=7,revealAtTop=20;
+ function hidden(v){document.body.classList.toggle('ba-topbar-hidden',!!v);}
+ function evaluate(y,last,setLast){const delta=y-last;if(y<=revealAtTop)hidden(false);else if(delta>threshold)hidden(true);else if(delta< -threshold)hidden(false);setLast(y);}
+ function onWindowScroll(){if(ticking)return;ticking=true;window.requestAnimationFrame(()=>{const y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);evaluate(y,lastY,v=>lastY=v);ticking=false;});}
+ function onNestedScroll(e){const target=e.target;if(!target||target===document||target===document.documentElement||target===document.body||bar.contains(target)||nav.contains(target))return;if(typeof target.scrollTop!=='number'||target.scrollHeight<=target.clientHeight+4)return;const previous=lastPositions.has(target)?lastPositions.get(target):target.scrollTop;evaluate(Math.max(0,target.scrollTop),previous,v=>lastPositions.set(target,v));}
+ function reveal(){hidden(false);lastY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);}
+ window.addEventListener('scroll',onWindowScroll,{passive:true});
+ document.addEventListener('scroll',onNestedScroll,{passive:true,capture:true});
+ window.addEventListener('pageshow',reveal);window.addEventListener('hashchange',reveal);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reveal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')reveal();});
+ window.BA_TOPBAR={reveal};
 })();
