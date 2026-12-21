@@ -159,13 +159,32 @@ function addLessonShelf(root,kind){
   const agent=e.target.closest('[data-ba-agent]');if(agent){const prompt=agent.dataset.baAgent==='architect'?'Act as the barAngel Engineering Architect. Help plan, analyse and validate practical engineering systems using first principles, calculations, safety and testing.':'Act as the barAngel Research Guide. Find reliable open learning resources, compare evidence, explain limitations and build a structured learning path.';BW.ask(prompt,{mode:'study',agent:{id:'ba-'+agent.dataset.baAgent,name:agent.dataset.baAgent==='architect'?'Engineering Architect':'Research Guide'}});}
  });
 }
+
+async function addOpenSourceShelf(root){
+ root.querySelector('.ba-open-source-shelf')?.remove();
+ const [projects,apis]=await Promise.all([BW.data('open_source_labs',[]),BW.data('free_api_catalog',[])]);
+ const groups=[...new Set(projects.map(x=>x.group))];
+ const html=groups.map(g=>'<section class="ba-project-group"><h3>'+esc(g)+'</h3><div class="ba-project-grid">'+projects.filter(x=>x.group===g).map(x=>'<article class="ba-project-card"><span class="ba-project-label">OPEN SOURCE PROJECT</span><h4>'+esc(x.name)+'</h4><p>'+esc(x.use)+'</p><small>'+esc(x.integration)+'</small><div class="ba-project-actions"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Repository ↗</a><button type="button" data-project-ask="'+esc(x.name)+'">Ask Wonder to study it</button></div></article>').join('')+'</div></section>').join('');
+ const apiHtml=apis.map(x=>'<article class="ba-api-card"><h4>'+esc(x.name)+'</h4><p>'+esc(x.status)+'</p><small>'+esc(x.note)+'</small><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Official docs / details ↗</a></article>').join('');
+ const section=document.createElement('section');section.className='ba-open-source-shelf';
+ section.innerHTML='<header class="ba-shelf-head"><div><span class="ba-shelf-kicker">BARANGEL OPEN TECHNOLOGY LIBRARY</span><h2>Open-source projects & virtual laboratories</h2><p>Explore real projects, understand what each does, then launch its official repository or ask a Wonder research agent to prepare an installation and learning plan. Heavy desktop applications run locally, not inside the website.</p></div><span class="ba-shelf-live">● CATALOGUE READY</span></header><div class="ba-open-source-actions"><button class="btn gold" data-lab-share>Share this library on WhatsApp</button><button class="btn" data-lab-meta>Research with Meta AI</button><a class="btn" href="https://github.com/search?q=CADCraft&type=repositories" target="_blank" rel="noopener">Research CADCraft ↗</a><a class="btn" href="https://github.com/search?q=FieldCraft+simulation&type=repositories" target="_blank" rel="noopener">Research FieldCraft ↗</a></div>'+html+'<section class="ba-api-section"><span class="ba-shelf-kicker">FREE & FREE-TIER API DIRECTORY</span><h2>AI providers and public APIs</h2><p>Free access is quota-limited and can change. Wonder must keep all API keys on the backend; never paste keys into public website code.</p><div class="ba-api-grid">'+apiHtml+'</div></section><section class="ba-local-lab"><span class="ba-shelf-kicker">UBUNTU · LOCAL ENVIRONMENT</span><h2>barAngel Engineering Lab setup</h2><p>New isolated Python environment and optional simulation packages are included in the repository. They install on your Ubuntu computer only when you run the scripts.</p><pre><code>bash scripts/setup-ubuntu-lab.sh
+source .venv/bin/activate
+jupyter lab</code></pre><p>Optional simulation packages: <code>bash scripts/setup-ubuntu-lab.sh --simulation</code></p><p>Optional desktop apps: <code>bash scripts/install-ubuntu-desktop-tools.sh</code></p><a href="https://github.com/'+ 'wandabarangel-max/barangel-wonder/tree/main/scripts" target="_blank" rel="noopener">View setup scripts ↗</a></section>';
+ root.appendChild(section);
+ section.addEventListener('click',e=>{
+  const ask=e.target.closest('[data-project-ask]');if(ask){BW.ask('Research the open-source project '+ask.dataset.project+' for barAngel. Explain its architecture, capabilities, verified licence, system requirements, installation steps for Ubuntu, integration possibilities and risks. Do not claim it is installed or connected until tested. Link official documentation.',{mode:'research',agent:{id:'ba-open-source-librarian',name:'Open-source Engineering Librarian'}});return;}
+  if(e.target.closest('[data-lab-share]'))BW.shareWhatsApp('barAngel Open Technology Library — AI, CAD, engineering simulators, robotics and free learning APIs. Explore: '+location.origin+location.pathname+'#workshops');
+  if(e.target.closest('[data-lab-meta]'))BW.shareMetaAI('Research these open-source projects for an African engineering learning lab: FreeCAD, OpenSCAD, OpenFOAM, Gazebo, Webots, MuJoCo, OpenModelica, Blender, Godot, ComfyUI and Ollama. Compare their official licences, Ubuntu installation needs and hardware requirements.');
+ });
+}
+
 const oldWorkshopShow=BW.views.workshops.show;
-BW.views.workshops.show=function(){oldWorkshopShow.call(this);addLessonShelf($('#v-workshops'),'workshop');};
+BW.views.workshops.show=function(){oldWorkshopShow.call(this);addLessonShelf($('#v-workshops'),'workshop');addOpenSourceShelf($('#v-workshops'));};
 const oldMediaShow=BW.views.mediahub.show;
 BW.views.mediahub.show=function(){oldMediaShow.call(this);addLessonShelf($('#v-mediahub'),'media');};
 if(BW.views.university&&BW.views.university.show){
  const oldUniversityShow=BW.views.university.show;
- BW.views.university.show=function(...args){oldUniversityShow.apply(this,args);addLessonShelf($('#v-university'),'university');};
+ BW.views.university.show=function(...args){oldUniversityShow.apply(this,args);addLessonShelf($('#v-university'),'university');addOpenSourceShelf($('#v-university'));};
 }
 
 })();
