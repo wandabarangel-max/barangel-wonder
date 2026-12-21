@@ -127,7 +127,7 @@
     "title": "Rhapsody of Realities",
     "category": "LoveWorld Articles & Publications",
     "platform": "publication",
-    "url": "https://loveworldpublishing.com/collections/rhapsody-of-realities",
+    "url": "https://loveworldpublishing.com/?sl=en",
     "description": "Daily devotional and Bible-study resources from LoveWorld Publishing. Availability and formats are shown by the publisher.",
     "source_type": "LoveWorld official publisher",
     "approved": true,
@@ -391,6 +391,129 @@
       "research",
       "papers",
       "preprints"
+    ]
+  },
+  {
+    "id": "lw-sat",
+    "title": "LoveWorld SAT",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldsat.org/",
+    "description": "LoveWorld satellite television destination and broadcast information.",
+    "source_type": "LoveWorld official network",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "SAT",
+      "TV"
+    ]
+  },
+  {
+    "id": "lw-usa",
+    "title": "LoveWorld USA",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldusa.org/",
+    "description": "LoveWorld USA network website and ministry broadcast information.",
+    "source_type": "LoveWorld official network",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "USA",
+      "TV"
+    ]
+  },
+  {
+    "id": "lw-plus",
+    "title": "LoveWorld Plus",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://www.loveworldplus.tv/",
+    "description": "LoveWorld Plus television and programme destination.",
+    "source_type": "LoveWorld official network directory",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "TV",
+      "programmes"
+    ]
+  },
+  {
+    "id": "ceflix",
+    "title": "CEFLIX — LoveWorld Video & Live Channels",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://ceflix.org/",
+    "description": "Christian video and live-channel platform linked by LoveWorld programme announcements. Use its channel listings for available broadcasts.",
+    "source_type": "LoveWorld-linked platform",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "video",
+      "live channels"
+    ]
+  },
+  {
+    "id": "lw-news-tv",
+    "title": "LoveWorld News TV on CEFLIX",
+    "category": "LoveWorld TV & Channels",
+    "platform": "tv",
+    "url": "https://ceflix.org/channel/profile/2111",
+    "description": "LoveWorld News TV channel page referenced in LoveWorld News programme information.",
+    "source_type": "LoveWorld-linked platform",
+    "approved": true,
+    "tags": [
+      "LoveWorld News",
+      "TV",
+      "CEFLIX"
+    ]
+  },
+  {
+    "id": "watch-pastor-chris",
+    "title": "WatchPastorChris — YouTube",
+    "category": "LoveWorld TV & Channels",
+    "platform": "youtube",
+    "channel_name": "WatchPastorChris",
+    "handle": "@WatchPastorChris",
+    "url": "https://www.youtube.com/c/WatchPastorChris",
+    "description": "Pastor Chris channel listed among LoveWorld social media destinations on the Christ Embassy website.",
+    "source_type": "LoveWorld-linked channel",
+    "approved": true,
+    "tags": [
+      "Pastor Chris",
+      "LoveWorld",
+      "YouTube"
+    ]
+  },
+  {
+    "id": "commons",
+    "title": "Wikimedia Commons — Open Visual References",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://commons.wikimedia.org/",
+    "description": "Openly licensed images and media for visual research. Check each item's licence, attribution and reuse conditions.",
+    "source_type": "Open reference library",
+    "approved": true,
+    "tags": [
+      "images",
+      "diagrams",
+      "visual references",
+      "licensing"
+    ]
+  },
+  {
+    "id": "wikipedia",
+    "title": "Wikipedia — General Reference",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://www.wikipedia.org/",
+    "description": "A starting point for broad orientation only. Verify important claims against primary, scholarly or official sources.",
+    "source_type": "General reference",
+    "approved": true,
+    "tags": [
+      "encyclopedia",
+      "reference",
+      "background"
     ]
   }
 ]
