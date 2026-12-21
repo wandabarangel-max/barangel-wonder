@@ -218,12 +218,16 @@ def approved_catalog():
 def approved_filter(groups):
     """Keep only results from approved source domains and approved video channel names."""
     catalog = approved_catalog()
-    hosts, channel_names = set(), set()
+    hosts, channel_names, profiles = set(), set(), []
     for row in catalog:
         host = (urlparse(str(row.get("url") or "")).hostname or "").lower().removeprefix("www.")
         if host:
             hosts.add(host)
-        if str(row.get("platform") or "").lower() == "youtube":
+        platform = str(row.get("platform") or "").lower()
+        if platform in ("youtube", "instagram", "tiktok") and host:
+            profile_path = (urlparse(str(row.get("url") or "")).path or "/").rstrip("/") or "/"
+            profiles.append((host, profile_path))
+        if platform == "youtube":
             for value in (row.get("channel_name"), row.get("title"), row.get("handle")):
                 if value:
                     channel_names.add(re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip())
@@ -238,7 +242,14 @@ def approved_filter(groups):
                 if name and any(name == allowed or name in allowed or allowed in name for allowed in channel_names if allowed):
                     accepted.append(item)
                 continue
-            host = (urlparse(str(item.get("url") or "")).hostname or "").lower().removeprefix("www.")
+            parsed = urlparse(str(item.get("url") or ""))
+            host = (parsed.hostname or "").lower().removeprefix("www.")
+            path = (parsed.path or "/").rstrip("/") or "/"
+            if host in ("youtube.com", "instagram.com", "tiktok.com"):
+                if any(host == profile_host and (path == profile_path or path.startswith(profile_path + "/"))
+                       for profile_host, profile_path in profiles):
+                    accepted.append(item)
+                continue
             if host and any(host == allowed or host.endswith("." + allowed) for allowed in hosts):
                 accepted.append(item)
         if accepted:
