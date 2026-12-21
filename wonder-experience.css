@@ -150,5 +150,5 @@ body.wonder-expanded #ba-chat-close{display:none}
   body.wonder-expanded #ba-workspace-rail .ba-rail-label{display:none}
   body.wonder-expanded #ba-workspace-rail button{padding:6px 9px;font-size:.68rem}
   body.wonder-expanded #v-wonder .wtabs{padding-top:calc(var(--top) + 38px + env(safe-area-inset-top))}
-  body.wonder-expanded #v-wonder .chat-head{padding-top:calc(var(--top) + 38px + env(safe-area-inset-top))}
+  body.wonder-expanded #v-wonder .chat-head{padding-top:8px;min-height:52px}
 }
