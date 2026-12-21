@@ -5,7 +5,7 @@
   if(!BW||!BW.$)return;
   const $=BW.$;
   const destinations=[
-    ['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence','search'],['studio','Studio','image'],
+    ['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence','search'],['workshops','Workshops','wrench'],['mediahub','Learning Media','play'],['studio','Studio','image'],
     ['university','University','cap'],['explore','Explore','globe'],['agents','AI Council','robot'],['technology','Technology','gear'],
     ['universe','Universe','globe'],['kingdom','Kingdom','tower'],['movie','Movie Hub','film'],['connect','Connect','link']
   ];
