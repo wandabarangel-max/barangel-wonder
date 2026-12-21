@@ -135,7 +135,15 @@
       ['OpenAlex','Research paper discovery','https://openalex.org/'],
       ['Internet Archive','Books and public media collections','https://archive.org/'],
       ['Wikimedia Commons','Openly licensed educational images','https://commons.wikimedia.org/'],
-      ['YouTube Learning','Video lessons from educators','https://www.youtube.com/'],
+      ['YouTube Learning','Video lessons, demonstrations and documentary-style explainers','https://www.youtube.com/'],
+      ['Khan Academy','Free lessons and practice across mathematics and STEM','https://www.khanacademy.org/'],
+      ['LearnersTV','University-level engineering, mathematics and science video lectures','https://learnerstv.org/'],
+      ['iBiology','Free research-led biology lectures, animations and science films','https://www.ibiology.org/'],
+      ['PBS LearningMedia','Educational videos and classroom media','https://www.pbslearningmedia.org/'],
+      ['VideoLectures.NET','Academic lectures, talks and conference recordings','https://videolectures.net/'],
+      ['Science Communication Lab','Cinematic science films and educational explainers','https://www.sci-comm.org/'],
+      ['Academic Earth','University lecture collections','https://academicearth.org/'],
+      ['Open Yale Courses','Free open university courses and lectures','https://oyc.yale.edu/'],
       ['Hugging Face Datasets','Open datasets for AI and research','https://huggingface.co/datasets']
     ];
     const sheet=BW.sheet(`<h3>barAngel University · Open Knowledge Network</h3><p class="mut">A curated starting directory for courses, textbooks, datasets, research and educational media. Availability and reuse rights vary; check each source's terms.</p><div class="list">${items.map(x=>`<a class="item" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b><small class="mut">${esc(x[1])}</small></a>`).join('')}</div><div class="btns"><button class="btn gold" id="u-resource-plan">Build a study plan from these libraries</button><button class="btn" id="u-resource-search">Research a topic</button></div>`);
