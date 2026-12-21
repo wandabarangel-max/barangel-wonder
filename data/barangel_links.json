@@ -1,0 +1,86 @@
+[
+  {
+    "group": "LoveWorld · Word, faith & publications",
+    "name": "LoveWorld Incorporated",
+    "url": "https://loveworld.inc/",
+    "description": "Official LoveWorld home for ministry resources, broadcasts, books and programmes."
+  },
+  {
+    "group": "LoveWorld · Word, faith & publications",
+    "name": "LoveWorld Publishing",
+    "url": "https://loveworldpublishing.com/",
+    "description": "Books, Rhapsody of Realities and other published study resources."
+  },
+  {
+    "group": "LoveWorld · Word, faith & publications",
+    "name": "Rhapsody of Realities USA",
+    "url": "https://www.rhapsodyofrealitiesusa.com/",
+    "description": "Rhapsody devotional and related reading resources."
+  },
+  {
+    "group": "LoveWorld · Word, faith & publications",
+    "name": "LoveWorld Nation TV",
+    "url": "https://www.youtube.com/@WatchLoveworld",
+    "description": "LoveWorld Nation broadcasts and teaching videos."
+  },
+  {
+    "group": "Education · open learning",
+    "name": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/",
+    "description": "Free course materials across engineering and science."
+  },
+  {
+    "group": "Education · open learning",
+    "name": "OpenStax",
+    "url": "https://openstax.org/",
+    "description": "Open textbooks for foundational study."
+  },
+  {
+    "group": "Education · open learning",
+    "name": "Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/",
+    "description": "Open engineering and technical learning materials."
+  },
+  {
+    "group": "Education · open learning",
+    "name": "OpenLearn",
+    "url": "https://www.open.edu/openlearn/",
+    "description": "Free learning courses and study resources."
+  },
+  {
+    "group": "Education · open learning",
+    "name": "PhET Interactive Simulations",
+    "url": "https://phet.colorado.edu/",
+    "description": "Interactive science and mathematics simulations."
+  },
+  {
+    "group": "Engineering · maker ecosystem",
+    "name": "FreeCAD",
+    "url": "https://www.freecad.org/",
+    "description": "Open-source parametric CAD for engineering design."
+  },
+  {
+    "group": "Engineering · maker ecosystem",
+    "name": "OpenFOAM",
+    "url": "https://www.openfoam.com/",
+    "description": "Open-source computational fluid dynamics tools and learning resources."
+  },
+  {
+    "group": "Engineering · maker ecosystem",
+    "name": "Godot Engine",
+    "url": "https://godotengine.org/",
+    "description": "Open-source game engine for interactive stories and simulations."
+  },
+  {
+    "group": "AI · creative tools",
+    "name": "Meta AI",
+    "url": "https://www.meta.ai/",
+    "description": "External AI platform; opens separately and is not embedded in Wonder."
+  },
+  {
+    "group": "AI · creative tools",
+    "name": "GitHub",
+    "url": "https://github.com/",
+    "description": "Explore source code, open-source projects and developer documentation."
+  }
+]
