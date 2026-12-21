@@ -45,3 +45,18 @@
 #v-technology .ba-tech-card{min-width:0}
 #v-universe .ucard{overflow:hidden}
 @media(max-width:520px){.ba-universe-launch{display:grid;grid-template-columns:1fr}.ba-universe-launch button{width:100%}}
+
+/* Afro-royal learning library and local engineering environment */
+.ba-open-source-shelf{margin:24px 0;padding:clamp(14px,2.5vw,24px);border:1px solid rgba(229,195,107,.25);border-radius:20px;background:radial-gradient(circle at 0 0,rgba(112,52,82,.17),transparent 42%),radial-gradient(circle at 100% 100%,rgba(20,99,70,.14),transparent 45%),linear-gradient(145deg,#17101f,#0c1110)}
+.ba-project-group{margin:22px 0}.ba-project-group h3,.ba-api-section h2,.ba-local-lab h2{color:#e7ca7c}
+.ba-project-grid,.ba-api-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;margin-top:10px}
+.ba-project-card,.ba-api-card{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid rgba(229,195,107,.18);border-radius:14px;background:linear-gradient(145deg,rgba(43,25,50,.7),rgba(13,29,24,.72))}
+.ba-project-card h4,.ba-api-card h4{color:#f1d88d;font-size:.95rem}.ba-project-card p,.ba-api-card p{font-size:.8rem;line-height:1.55;color:#e0d7c9}.ba-project-card small,.ba-api-card small{font-size:.72rem;line-height:1.5;color:#bcb2a8}
+.ba-project-label,.ba-shelf-kicker{color:#c98d63;font-size:.62rem;letter-spacing:.14em;font-weight:800}
+.ba-project-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.ba-project-actions a,.ba-project-actions button,.ba-api-card a,.ba-local-lab>a{font-size:.75rem;font-weight:800;color:#f0d98e;text-decoration:none;border:1px solid rgba(229,195,107,.22);border-radius:9px;padding:8px 10px;background:rgba(8,8,12,.25)}
+.ba-open-source-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ba-open-source-actions>*{flex:0 1 auto}
+.ba-api-section,.ba-local-lab{margin-top:24px;padding-top:18px;border-top:1px solid rgba(229,195,107,.18)}
+.ba-local-lab pre{overflow:auto;padding:14px;border-radius:12px;background:#080a0b;border:1px solid rgba(229,195,107,.2);margin:10px 0;color:#e8d8a7}
+.ba-local-lab p{font-size:.82rem;color:#c9c2b9;margin:8px 0}
+.ba-universe-launch button{background:linear-gradient(120deg,#4b285a,#17513e);border-color:rgba(229,195,107,.3);color:#f8e5aa}
+@media(max-width:560px){.ba-project-grid,.ba-api-grid{grid-template-columns:1fr}.ba-open-source-actions>*{flex:1 1 100%}}
