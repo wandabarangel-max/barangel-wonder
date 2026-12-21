@@ -342,8 +342,9 @@
     const v = BW.views[name];
     if (v && !v._i) { v._i = 1; v.init && v.init(); }
     v && v.show && v.show(sub);
-    const navKey = MORE.includes(name) ? 'more' : name;
-    BW.$$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === navKey));
+    // Only the actual More control is active for the drawer itself. A destination
+    // selected inside the drawer must not route/highlight as the More tab.
+    BW.$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === name));
     BW.cur = name;
     if (name !== 'wonder') window.scrollTo(0, 0);
   }
