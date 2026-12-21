@@ -245,8 +245,14 @@ def _barangel_remember_if_requested(owner, messages, reply):
     topic = re.sub(r"\s+", " ", prompt).strip()[:150] or "Saved conversation"
     note = ("User asked to remember this conversation. User message: " + prompt[:1200]
             + "\nWonder AI response: " + str(reply)[:2200])
-    learning_memory.remember(owner, "wonder-ai", topic, note, confidence=0.75)
-    return True
+    try:
+        learning_memory.remember(owner, "wonder-ai", topic, note, confidence=0.75)
+        return True
+    except Exception:
+        # Memory is optional: a storage failure must never turn a successful AI
+        # response into a failed chat request, especially on ephemeral hosts.
+        app.logger.exception("Could not save requested Wonder AI memory")
+        return False
 
 
 # ------------------------------------------------------------------- AI ----
