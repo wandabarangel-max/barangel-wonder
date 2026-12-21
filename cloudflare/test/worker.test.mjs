@@ -142,6 +142,23 @@ test("storage rejects path traversal", async () => {
   assert.equal(response.status, 400);
 });
 
+
+test("Supabase storage accepts JSON contact-message objects", async () => {
+  const bindings = env();
+  const payload = JSON.stringify({ name: "Test visitor", message: "Contact message test" });
+  const upload = await worker.fetch(new Request("https://wonder.test/v1/storage/contact/inbox/test.json", {
+    method: "PUT", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: payload,
+  }), bindings);
+  assert.equal(upload.status, 201);
+  const download = await worker.fetch(new Request("https://wonder.test/v1/storage/contact/inbox/test.json", {
+    headers: { Authorization: "Bearer " + token },
+  }), bindings);
+  assert.equal(download.status, 200);
+  assert.equal(download.headers.get("content-type"), "application/json");
+  assert.equal(await download.text(), payload);
+});
+
 test("Supabase storage uploads, downloads and deletes authenticated image objects", async () => {
   const bindings = env();
   const upload = await worker.fetch(new Request("https://wonder.test/v1/storage/gallery/test.png", {
