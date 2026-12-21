@@ -1,11 +1,7 @@
-/* Directional navigation motion: phone bottom bar + desktop side rail. */
-#topbar{top:0!important;inset:0 0 auto 0!important;z-index:170!important;transform:translate3d(0,0,0)!important}
-#nav{z-index:160!important;transform:translate3d(0,0,0)!important;}
-#topbar,#nav{transition:transform .24s ease,visibility .24s ease,opacity .18s ease;will-change:transform}
-body.ba-topbar-hidden #topbar{transform:translate3d(0,calc(-100% - 3px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
-body.ba-topbar-hidden #nav{transform:translate3d(0,calc(100% + 3px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
-body.ba-nav-open #topbar,body.ba-nav-open #nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-@media(min-width:900px){
- body.ba-topbar-hidden #nav{transform:translate3d(calc(-100% - 3px),0,0)!important}
-}
-@media(prefers-reduced-motion:reduce){#topbar,#nav{transition:none}}
+/* Standard header: hide only while scrolling down. Keep lower navigation accessible. */
+#topbar{z-index:170!important;transition:transform .24s ease,visibility .24s ease,opacity .18s ease;will-change:transform}
+body.ba-header-hidden #topbar{transform:translate3d(0,calc(-100% - 3px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+#nav{transform:none!important;visibility:visible!important;pointer-events:auto!important;opacity:1!important;transition:none!important;will-change:auto!important}
+body.ba-header-hidden #nav{transform:none!important;visibility:visible!important;pointer-events:auto!important;opacity:1!important}
+body.ba-nav-open #topbar{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+@media(prefers-reduced-motion:reduce){#topbar{transition:none}}
