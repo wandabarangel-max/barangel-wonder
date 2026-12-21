@@ -1,0 +1,29 @@
+/* barAngel University STEM expansion + AI launchpad */
+#v-university .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#v-university .tabs button{border:1px solid #66532f;background:#171a22;color:#e8e3d9;border-radius:999px;padding:9px 14px;font-weight:700}
+#v-university .tabs button.on{background:#38205f;border-color:#f6cf62;color:#ffe08a}
+#v-university #u-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+#v-university .ba-lesson-card{display:flex;flex-direction:column;overflow:hidden;padding:0!important;border-radius:16px!important;min-width:0}
+#v-university .ba-lesson-image{height:142px;background-color:#171a22;background-position:center;background-size:cover;position:relative;isolation:isolate}
+#v-university .ba-lesson-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090de8,transparent 72%);z-index:-0}
+#v-university .ba-lesson-image span{position:absolute;left:13px;bottom:12px;color:#ffe08a;font-size:.67rem;font-weight:900;letter-spacing:.16em;text-shadow:0 2px 8px #000}
+#v-university .ba-lesson-copy{padding:13px;display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:start}
+#v-university .ba-lesson-copy .mi{min-width:0}
+#v-university .ba-lesson-copy .mi b{display:block;color:#fff4cf;line-height:1.4}
+#v-university .ba-lesson-copy .mi small{display:block;margin-top:6px}
+#v-university .ba-lesson-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+#v-university .ba-lesson-actions .btn{flex:1}
+.ba-ai-head{margin-bottom:15px}.ba-ai-head h2{margin:10px 0 5px;color:#f6cf62}
+.ba-ai-head p{line-height:1.6}.ba-ai-head input{width:100%;margin-top:10px;padding:12px;border-radius:11px}
+.ba-ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:11px}
+.ba-ai-card{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid #51452d;border-radius:14px;background:linear-gradient(145deg,#1b1e27,#11131a);color:#fff;text-decoration:none;min-height:118px;transition:transform .18s,border-color .18s,background .18s}
+.ba-ai-card:hover{transform:translateY(-2px);border-color:#f6cf62;background:linear-gradient(145deg,#282131,#171a22);color:#fff}
+.ba-ai-symbol{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#38205f,#171a22);border:1px solid #b38a32;color:#ffe08a;font:700 .8rem Cinzel,Georgia,serif}
+.ba-ai-card>div:nth-child(2){min-width:0}
+.ba-ai-card small{display:block;color:#f6cf62!important;font-size:.6rem;letter-spacing:.13em;font-weight:900;margin:1px 0 5px}
+.ba-ai-card b{display:block;color:#fff1bd;font-size:.95rem}
+.ba-ai-card p{margin:5px 0 8px;color:#d0ced5;font-size:.77rem;line-height:1.45}
+.ba-ai-card span{color:#f6cf62;font-size:.7rem;font-weight:800}
+.ba-ai-card[hidden]{display:none}
+.ba-ai-foot{margin-top:15px;line-height:1.6;font-size:.76rem}
+@media(max-width:520px){#v-university #u-list{grid-template-columns:1fr}#v-university .ba-lesson-image{height:125px}.ba-ai-grid{grid-template-columns:1fr}}
