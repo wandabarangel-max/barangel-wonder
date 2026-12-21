@@ -1,0 +1,5 @@
+# Optional local simulation add-ons. Install after requirements-lab.txt in .venv.
+# These do not belong in Vercel's serverless requirements.txt.
+pybullet>=3.2.7
+mujoco>=3.2
+meshio>=5.3
