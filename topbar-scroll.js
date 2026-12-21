@@ -1,20 +1,54 @@
-/* barAngel scroll-aware navigation: hide on downward scroll, reveal on upward scroll or at top. */
+/* barAngel directional navigation controller.
+   Handles the fixed bottom navigation on phones, the fixed side rail on desktop,
+   and scrollable learning/media panes. Both navigation bars hide while moving down
+   and return when moving up or when the scroll position reaches the top. */
 (function(){
  'use strict';
- const bar=document.getElementById('topbar'),nav=document.getElementById('nav');
- if(!bar||!nav)return;
- const lastPositions=new WeakMap();
- let lastY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0),ticking=false;
- const threshold=7,revealAtTop=20;
- function hidden(v){document.body.classList.toggle('ba-topbar-hidden',!!v);}
- function evaluate(y,last,setLast){const delta=y-last;if(y<=revealAtTop)hidden(false);else if(delta>threshold)hidden(true);else if(delta< -threshold)hidden(false);setLast(y);}
- function onWindowScroll(){if(ticking)return;ticking=true;window.requestAnimationFrame(()=>{const y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);evaluate(y,lastY,v=>lastY=v);ticking=false;});}
- function onNestedScroll(e){const target=e.target;if(!target||target===document||target===document.documentElement||target===document.body||bar.contains(target)||nav.contains(target))return;if(typeof target.scrollTop!=='number'||target.scrollHeight<=target.clientHeight+4)return;const previous=lastPositions.has(target)?lastPositions.get(target):target.scrollTop;evaluate(Math.max(0,target.scrollTop),previous,v=>lastPositions.set(target,v));}
- function reveal(){hidden(false);lastY=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);}
- window.addEventListener('scroll',onWindowScroll,{passive:true});
- document.addEventListener('scroll',onNestedScroll,{passive:true,capture:true});
- window.addEventListener('pageshow',reveal);window.addEventListener('hashchange',reveal);
+ const top=document.getElementById('topbar');
+ const nav=document.getElementById('nav');
+ if(!top||!nav||window.__BA_DIRECTIONAL_NAV__)return;
+ window.__BA_DIRECTIONAL_NAV__=true;
+ const positions=new WeakMap();
+ let lastWindow=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+ let hidden=false,raf=false;
+ const threshold=5,topEdge=18;
+ function setHidden(value){
+  hidden=!!value;
+  document.body.classList.toggle('ba-topbar-hidden',hidden);
+ }
+ function update(y,previous,setPrevious){
+  const delta=y-previous;
+  if(y<=topEdge)setHidden(false);
+  else if(delta>threshold)setHidden(true);
+  else if(delta< -threshold)setHidden(false);
+  setPrevious(y);
+ }
+ function windowScroll(){
+  if(raf)return;raf=true;
+  requestAnimationFrame(()=>{
+   const y=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+   update(y,lastWindow,v=>lastWindow=v);raf=false;
+  });
+ }
+ function nestedScroll(e){
+  const target=e.target;
+  if(!target||target===document||target===document.documentElement||target===document.body)return;
+  if(top.contains(target)||nav.contains(target))return;
+  if(typeof target.scrollTop!=='number'||target.scrollHeight<=target.clientHeight+4)return;
+  const previous=positions.has(target)?positions.get(target):Math.max(0,target.scrollTop);
+  const y=Math.max(0,target.scrollTop);
+  update(y,previous,v=>positions.set(target,v));
+ }
+ function reveal(){
+  setHidden(false);
+  lastWindow=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
+ }
+ window.addEventListener('scroll',windowScroll,{passive:true});
+ document.addEventListener('scroll',nestedScroll,{passive:true,capture:true});
+ window.addEventListener('pageshow',reveal);
+ window.addEventListener('hashchange',reveal);
+ window.addEventListener('resize',reveal,{passive:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reveal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')reveal();});
- window.BA_TOPBAR={reveal};
+ window.BA_TOPBAR={reveal,show:reveal,hide:()=>setHidden(true),isHidden:()=>hidden};
 })();
