@@ -131,18 +131,22 @@ function addLessonShelf(root,kind){
  root.querySelector('.ba-learning-shelf')?.remove();
  const isUni=kind==='university',isMedia=kind==='media';
  const items=isUni?[
-  ['Engineering foundations','Units, dimensions, forces and energy','Start with physical quantities, SI units, dimensional consistency and conservation of energy.','study'],
-  ['Mechanical systems','Machines, mechanisms and power transmission','Trace energy through a system; identify input, conversion, transmission and output.','engineer'],
-  ['Thermal and fluid systems','Thermodynamics, heat transfer and fluid mechanics','Connect pressure, temperature, flow, work and energy using simple engineering models.','engineer'],
-  ['Electrical foundations','Voltage, current, resistance and power','Use Ohm’s law and power relationships in ideal low-voltage circuit models.','electrical'],
-  ['CAD and manufacturing','Drawing, modelling, materials and processes','Move from engineering drawing to a parametric model and a manufacturable part.','technologist'],
-  ['Python for engineering','Variables, functions, classes and calculations','Build small reusable programs to solve and check engineering calculations.','python']
+  ['Engineering foundations','Units, dimensions, forces and energy','Start with physical quantities, SI units, dimensional consistency and conservation of energy.'],
+  ['Mechanical systems','Machines, mechanisms and power transmission','Trace energy through a system; identify input, conversion, transmission and output.'],
+  ['Engines & automotive','Engine cycles, cooling, lubrication and vehicle power flow','Study engine subsystems, thermodynamic cycles, power transmission and diagnostics.'],
+  ['Thermal and fluid systems','Thermodynamics, heat transfer and fluid mechanics','Connect pressure, temperature, flow, work and energy using engineering models.'],
+  ['Electrical & energy systems','Circuits, motors, generators, batteries and solar','Understand electrical quantities, energy conversion, storage and system integration.'],
+  ['CAD, CADCraft research & manufacturing','Engineering drawing, parametric CAD, assemblies and CAM','Learn FreeCAD and OpenSCAD workflows; use the CAD research agent to verify emerging CADCraft tools before relying on them.'],
+  ['Materials, welding & fabrication','Material selection, joining, machining and inspection','Connect material properties to manufacturing processes and quality checks.'],
+  ['Python, AI & robotics','Programming, sensors, control and machine intelligence','Build small engineering programs and understand integrated mechatronic systems.']
  ]:[
-  ['Mechanical engineering','Mechanisms, engines, thermodynamics and fluid mechanics','Mechanical engineering fundamentals and worked examples.','mechanical engineering fundamentals lecture'],
-  ['Electrical and electronics','Circuits, motors, generators and power','Electrical principles, circuit theory and practical demonstrations.','electrical engineering basics circuits motors'],
-  ['AI and Python','Programming, machine learning and AI systems','Python foundations, AI concepts and beginner projects.','Python programming artificial intelligence beginner'],
-  ['CAD and 3D design','FreeCAD, OpenSCAD and Blender','Parametric CAD, engineering drawings and 3D modelling.','FreeCAD OpenSCAD mechanical CAD tutorial'],
-  ['Simulation and robotics','CFD, FEA, control and robotics','Understand simulation workflows and robotics fundamentals.','OpenFOAM CFD robotics simulation tutorial'],
+  ['Mechanical engineering','Mechanisms, machine design, materials and workshop practice','Mechanical engineering fundamentals and worked examples.','mechanical engineering mechanisms machine design lecture'],
+  ['Engines & automotive systems','Engine components, cycles, cooling, lubrication and transmission','Study engine architecture and vehicle power flow with diagrams and calculations.','automotive engine technology cooling lubrication power transmission'],
+  ['Thermodynamics & fluid mechanics','Energy, heat, pressure, flow, pumps and turbines','Learn core laws and apply them to thermal and hydraulic systems.','thermodynamics fluid mechanics pumps turbines lectures'],
+  ['Electrical and electronics','Circuits, motors, generators, batteries and power','Electrical principles, circuit theory and demonstrations.','electrical engineering basics circuits motors generators'],
+  ['CAD, CAD/CAM & CADCraft research','FreeCAD, OpenSCAD, technical drawings and digital manufacturing','Launch established CAD tools; ask the research agent to verify CADCraft identity, access and licensing before use.','FreeCAD OpenSCAD mechanical CAD engineering drawing tutorial'],
+  ['Python and AI','Programming, machine learning and engineering computing','Python foundations, AI concepts and beginner projects.','Python programming artificial intelligence beginner engineering'],
+  ['Simulation and robotics','CFD, FEA, control and robotics','Understand simulation workflows and robotics fundamentals.','OpenFOAM CFD finite element robotics simulation tutorial'],
   ['African innovation','Energy, water, agriculture and manufacturing','Engineering solutions designed around local needs and maintainability.','African engineering innovation energy water agriculture']
  ];
  const section=document.createElement('section');section.className='ba-learning-shelf';
