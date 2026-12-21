@@ -83,7 +83,7 @@
         </div>
         <footer class="foot">© barAngel Technology · ${esc(site.tagline)}<a id="admindot2" href="admin.html" title="Admin"></a></footer>`;
       const dot = $('#admindot2'); if (dot) { dot.id = 'admindot'; }
-      renderPosts($('#home-feed'), feed.slice(0, 3));
+      renderPosts($('#home-feed'), [rhapsodyDailyPost(), ...feed.slice(0, 2)]);
       BW.paintIcons(el);
       backendBanner();
     }
@@ -103,6 +103,9 @@
   }
 
   /* ---------- FEED ---------- */
+  function rhapsodyDailyPost() {
+    return { id: 'rhapsody-daily', type: 'article', tag: 'DAILY DEVOTIONAL', title: 'Rhapsody of Realities — Today’s Reading', text: 'Read the current daily devotional from the official Rhapsody reader. The publisher page includes its own PDF and app download options where available.', source: 'https://read.rhapsodyofrealities.org/' };
+  }
   function postHTML(p, i) {
     const yt = p.yt || (p.type === 'video' && p.id);
     const thumb = p.yt ? `https://img.youtube.com/vi/${esc(p.yt)}/hqdefault.jpg` : null;
@@ -115,6 +118,7 @@
         <button class="btn sm" data-a="like">${L ? '♥ Liked' : '♡ Like'}</button>
         <button class="btn sm" data-a="share">Share</button>
         <button class="btn sm pur" data-a="ask">Open in Wonder AI</button>
+        ${p.id === 'rhapsody-daily' ? '<button class="btn sm gold" data-a="read-rhapsody">Read today’s devotional</button>' : ''}
         ${p.type === 'image' || p.prompt ? '<button class="btn sm" data-a="similar">Generate Similar</button>' : ''}
         ${p.yt ? '<button class="btn sm" data-a="video">Generate Video</button>' : (p.prompt ? '<button class="btn sm" data-a="video">Generate Video</button>' : '')}
       </div></div></article>`;
@@ -135,6 +139,7 @@
         localStorage.setItem('bw_liked', JSON.stringify(l)); b.textContent = k >= 0 ? '♡ Like' : '♥ Liked';
       } else if (a === 'share') BW.share(p.title, p.text);
       else if (a === 'ask') BW.ask(`Tell me more about: ${p.title}. ${p.text || ''}`);
+      else if (a === 'read-rhapsody') { if (BW.browser) BW.browser.open('https://read.rhapsodyofrealities.org/', 'Rhapsody of Realities — Daily Reading'); else window.open('https://read.rhapsodyofrealities.org/', '_blank', 'noopener'); }
       else if (a === 'similar') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'image', prompt }), 60); }
       else if (a === 'video') { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: 'video', prompt }), 60); }
     };
@@ -143,7 +148,7 @@
     async show() {
       const el = $('#v-feed');
       if (el._built) return; el._built = 1;
-      const all = await BW.data('feed', []);
+      const all = [rhapsodyDailyPost(), ...(await BW.data('feed', []))];
       el.innerHTML = `<h2 class="gold" style="margin-top:0">Feed</h2><div id="feed-list"></div><div id="feed-end" class="mut" style="text-align:center;padding:20px"></div>`;
       const list = $('#feed-list'); list._posts = all; wirePosts(list);
       let n = 0; const step = 5;
