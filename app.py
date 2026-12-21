@@ -499,11 +499,11 @@ def _approved_content_url(target):
     """Require exact approved social/video profile paths or an approved source domain."""
     parsed = urlparse(str(target or ""))
     host = (parsed.hostname or "").lower().removeprefix("www.")
-    path = (parsed.path or "/").rstrip("/") or "/"
+    path = ((parsed.path or "/").rstrip("/") or "/").lower()
     for row in _approved_content_catalog():
         approved = urlparse(str(row.get("url") or ""))
         approved_host = (approved.hostname or "").lower().removeprefix("www.")
-        approved_path = (approved.path or "/").rstrip("/") or "/"
+        approved_path = ((approved.path or "/").rstrip("/") or "/").lower()
         platform = str(row.get("platform") or "").lower()
         if not approved_host:
             continue
