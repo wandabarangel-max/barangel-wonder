@@ -42,6 +42,7 @@
       const tiles = [
         ['wonder', 'spark', 'Wonder AI', 'Chat, voice, images, video'],
         ['workspace', 'search', 'Intelligence Workspace', 'Research, models, learning, library'],
+        ['library', 'book', 'Library & Browser', 'Books, stories, articles, resources and web research'],
         ['studio', 'image', 'Studio', 'Text/image to image & video'],
         ['movie', 'film', 'Movie Hub', 'Script to storyboard to reel'],
         ['university', 'cap', 'University', 'Courses, flashcards, faculty'],
