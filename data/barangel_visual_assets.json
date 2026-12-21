@@ -1,0 +1,61 @@
+{
+  "title": "barAngel Visual Asset Library",
+  "description": "Existing local visual assets bundled with the repository. These are catalogued separately from future user-approved ChatGPT originals and externally sourced reference imagery.",
+  "assets": [
+    {
+      "id": "hero-tech",
+      "path": "hero-tech.jpg",
+      "role": "technology hero",
+      "status": "bundled"
+    },
+    {
+      "id": "barangel-lab",
+      "path": "barangel-lab.jpg",
+      "role": "barAngel engineering laboratory",
+      "status": "bundled"
+    },
+    {
+      "id": "afro-supercar",
+      "path": "afro-supercar.jpg",
+      "role": "African automotive concept",
+      "status": "bundled"
+    },
+    {
+      "id": "tech-ai",
+      "path": "tech-ai.jpg",
+      "role": "AI and technology",
+      "status": "bundled"
+    },
+    {
+      "id": "tech-automotive",
+      "path": "tech-automotive.jpg",
+      "role": "automotive engineering",
+      "status": "bundled"
+    },
+    {
+      "id": "wonder-ai",
+      "path": "wonder-ai.jpg",
+      "role": "Wonder AI visual",
+      "status": "bundled"
+    },
+    {
+      "id": "supercar-metropolis",
+      "path": "supercar-metropolis-39883511352cdb34.webp",
+      "role": "cinematic city and vehicle concept",
+      "status": "bundled"
+    },
+    {
+      "id": "brand-logo",
+      "path": "barangel-wonder-logo.svg",
+      "role": "brand identity",
+      "status": "bundled"
+    },
+    {
+      "id": "brand-icon",
+      "path": "barangel-wonder-icon.svg",
+      "role": "app icon",
+      "status": "bundled"
+    }
+  ],
+  "migration_note": "These files are already in the repository and are now catalogued as reusable site assets. The repository does not contain a verified export of every image generated in earlier ChatGPT conversations. Add those source files only when they are attached or otherwise made accessible, preserving original quality and provenance."
+}
