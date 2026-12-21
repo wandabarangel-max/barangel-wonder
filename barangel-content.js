@@ -20,7 +20,7 @@
  function renderGrid(){const root=$('#v-channels'),grid=$('#ba-content-grid',root);if(!grid)return;
  const q=query.toLowerCase();
  const channelRows=channels.filter(x=>matchesCategory(x)&&(!q||[x.title,x.category,x.description,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
- const articleRows=articles.filter(x=>(active==='all'||active==='articles'||x.category===active)&&(!q||[x.title,x.category,x.summary,x.source,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+ const articleRows=articles.filter(x=>(active==='all'||active==='articles'||x.category===active||(active==='LoveWorld Articles & Publications'&&String(x.category||'').toLowerCase().includes('loveworld'))||(active==='Bible & Scripture Study'&&String(x.category||'').toLowerCase().includes('bible'))||(active==='barAngel Original Channels'&&x.category==='barAngel Original'))&&(!q||[x.title,x.category,x.summary,x.source,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
  const groups=new Map();
  channelRows.forEach(x=>{if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);});
  let html='';
