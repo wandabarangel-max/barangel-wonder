@@ -20,7 +20,7 @@
   const KEY = 'bw_uni';
   let P; try { P = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { P = {}; }
   const save = () => localStorage.setItem(KEY, JSON.stringify(P));
-  const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t[0] + (i + 1), track: t, title })));
+  const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t + (i + 1), track: t, title })));
   const ALL = modules();
 
   /* ---------- SM-2 flashcards ---------- */
@@ -57,7 +57,7 @@
     const show = t => {
       $$tabs(root, t);
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
-        const id = t[0] + (i + 1), d = done[id];
+        const id = t + (i + 1), d = done[id];
         const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
         return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Completed' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Review lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
       }).join('');
@@ -168,7 +168,7 @@
       ['OpenRouter','Model discovery and API routing platform','https://openrouter.ai/','DEVELOP'],
       ['Khan Academy Khanmigo','AI-supported learning tools','https://www.khanacademy.org/khan-labs','LEARNING']
     ];
-    const sheet = BW.sheet(`<div class="ba-ai-head"><span class="badge">BARANGEL AI NETWORK</span><h2>Explore the AI ecosystem</h2><p class="mut">A curated launchpad for independent AI services. These are external websites, not all connected to Wonder. Availability, account requirements and free limits vary by provider.</p><input id="ba-ai-filter" type="search" placeholder="Search AI tools or categories"></div><div class="ba-ai-grid" id="ba-ai-grid">${tools.map((x,i)=>`<a class="ba-ai-card" href="${x[2]}" target="_blank" rel="noopener noreferrer" data-ai="${esc((x[0]+' '+x[1]+' '+x[3]).toLowerCase())}"><div class="ba-ai-symbol">${esc(x[0].split(/\\s+/).map(y=>y[0]).slice(0,2).join(''))}</div><div><small>${esc(x[3])}</small><b>${esc(x[0])}</b><p>${esc(x[1])}</p><span>Open official site ↗</span></div></a>`).join('')}</div><p class="mut ba-ai-foot">Safety note: use official domains, review privacy settings before uploading personal or school files, and verify important answers with trusted sources.</p>`);
+    const sheet = BW.sheet(`<div class="ba-ai-head"><span class="badge">BARANGEL AI NETWORK</span><h2>Explore the AI ecosystem</h2><p class="mut">A curated launchpad for independent AI services. These are external websites, not all connected to Wonder. Availability, account requirements and free limits vary by provider.</p><input id="ba-ai-filter" type="search" placeholder="Search AI tools or categories"></div><div class="ba-ai-grid" id="ba-ai-grid">${tools.map((x,i)=>`<a class="ba-ai-card" href="${x[2]}" target="_blank" rel="noopener noreferrer" data-ai="${esc((x[0]+' '+x[1]+' '+x[3]).toLowerCase())}"><div class="ba-ai-symbol">${esc(x[0].split(/\s+/).map(y=>y[0]).slice(0,2).join(''))}</div><div><small>${esc(x[3])}</small><b>${esc(x[0])}</b><p>${esc(x[1])}</p><span>Open official site ↗</span></div></a>`).join('')}</div><p class="mut ba-ai-foot">Safety note: use official domains, review privacy settings before uploading personal or school files, and verify important answers with trusted sources.</p>`);
     const filter = sheet.querySelector('#ba-ai-filter');
     filter.addEventListener('input',()=>{const q=filter.value.toLowerCase().trim();sheet.querySelectorAll('[data-ai]').forEach(el=>el.hidden=!el.dataset.ai.includes(q));});
   }
