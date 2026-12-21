@@ -215,3 +215,5 @@ input,textarea,select{background:#0d1310;border-color:rgba(229,195,107,.22)}
 .badge,.chip{border-color:rgba(229,195,107,.22)}
 #nav button.on{color:#f0d58f}
 #nav button.on svg{filter:drop-shadow(0 0 6px rgba(229,195,107,.45))}
+
+.ba-menu-panel footer a{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid rgba(229,195,107,.28);border-radius:10px;color:#f0d98e;text-decoration:none;font-size:.75rem;font-weight:800;background:#20142a}
