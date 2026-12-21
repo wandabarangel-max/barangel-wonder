@@ -56,8 +56,21 @@
   }
   function addHomeShortcuts(){
     const root=$('#v-home');if(!root)return;
-    root.querySelectorAll('.tile[data-go]').forEach(tile=>{tile.setAttribute('aria-label','Open '+(tile.querySelector('b')?.textContent||'workspace'));});
-    root.querySelectorAll('.hero .btn[data-go]').forEach(b=>b.setAttribute('aria-label',b.textContent.trim()));
+    // Bind every home navigation control directly. This makes the hero CTAs and
+    // home tiles independent of document-level click delegation or other overlays.
+    root.querySelectorAll('[data-go]').forEach(button=>{
+      if(button.dataset.baHomeGoBound==='1')return;
+      button.dataset.baHomeGoBound='1';
+      if(button.matches('.tile'))button.setAttribute('aria-label','Open '+(button.querySelector('b')?.textContent||'workspace'));
+      if(button.matches('.hero .btn'))button.setAttribute('aria-label',button.textContent.trim());
+      button.addEventListener('click',e=>{
+        e.preventDefault();
+        e.stopPropagation();
+        const [destination,sub]=String(button.dataset.go||'').split('/');
+        if(destination&&document.getElementById('v-'+destination))BW.go(destination,sub);
+        else if(BW.toast)BW.toast('That section is not available yet.');
+      });
+    });
   }
   function patchHome(){
     if(!BW.views||!BW.views.home||BW.views.home._baWrapped)return;
