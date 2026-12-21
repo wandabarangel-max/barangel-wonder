@@ -34,7 +34,7 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 
 VERSION = "2.2.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models"}
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)
@@ -410,6 +410,58 @@ def api_search():
         return fail("Type something to search.")
     return jsonify(ok=True, **search.run(q, request.args.get("src", "all")))
 
+
+
+
+# ------------------------------------------------ approved content search ----
+def _approved_content_catalog():
+    """Return only owner-approved channels; this list controls curated discovery."""
+    rows = store.load_data("barangel_channels", [])
+    return [x for x in rows if isinstance(x, dict) and x.get("approved") is True and x.get("url")]
+
+
+@app.get("/api/content/search")
+@auth.rate("content_search", 24, 60)
+def api_content_search():
+    """Search only sources and video channels approved in the barAngel content catalogue."""
+    q = (request.args.get("q") or "").strip()[:200]
+    if len(q) < 2:
+        return fail("Enter at least two characters to search approved learning sources.")
+    channels = _approved_content_catalog()
+    approved_hosts = set()
+    approved_video_names = set()
+    for row in channels:
+        host = (urlparse(str(row.get("url") or "")).hostname or "").lower()
+        if host:
+            approved_hosts.add(host.removeprefix("www."))
+        if str(row.get("platform") or "").lower() == "youtube":
+            for value in (row.get("channel_name"), row.get("title"), row.get("handle")):
+                if value:
+                    approved_video_names.add(re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip())
+    src = request.args.get("src", "all")
+    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video"):
+        src = "all"
+    found = search.run(q, src)
+    filtered = {}
+    for group, rows in (found.get("results") or {}).items():
+        kept = []
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            host = (urlparse(str(row.get("url") or "")).hostname or "").lower().removeprefix("www.")
+            if group == "video" or row.get("source") == "youtube":
+                channel_name = re.sub(r"[^a-z0-9]+", " ", str(row.get("snippet") or row.get("channel_title") or "").lower()).strip()
+                if channel_name and any(channel_name == name or channel_name in name or name in channel_name
+                                        for name in approved_video_names if name):
+                    kept.append(row)
+            elif host and any(host == allowed or host.endswith("." + allowed) for allowed in approved_hosts):
+                kept.append(row)
+        if kept:
+            filtered[group] = kept[:20]
+    return jsonify(ok=True, results=filtered, approved_only=True,
+                   source_policy="Only owner-approved domains and video channels are included.",
+                   result_count=sum(len(v) for v in filtered.values()),
+                   errors=found.get("errors") or {})
 
 # ---------------------------------------------------------- AI research ----
 @app.post("/api/research")
