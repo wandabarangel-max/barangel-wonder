@@ -11,7 +11,7 @@ PROVIDER_ORDER = "groq,openrouter,workers-ai"
 GROQ_MODEL = "openai/gpt-oss-120b"
 OPENROUTER_MODEL = "openrouter/free"
 APP_ORIGIN = "https://wandabarangel-max.github.io"
-CORS_ORIGINS = "https://wandabarangel-max.github.io"
+CORS_ORIGINS = "https://wandabarangel-max.github.io,https://barangel-wonder.vercel.app"
 SUPABASE_BUCKET = "wonder-files"
 SUPABASE_URL = "https://rtmunrftfusleufjitqs.supabase.co"
 
