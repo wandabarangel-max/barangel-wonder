@@ -38,8 +38,8 @@
   }
   function leaveChat(){document.body.classList.remove('wonder-expanded');}
   const originalGo=BW.go;
-  BW.go=function(name,sub){const result=originalGo.call(BW,name,sub);if(name==='wonder')enterChat();else leaveChat();requestAnimationFrame(syncRail);return result;};
-  window.addEventListener('hashchange',()=>{if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();else leaveChat();syncRail();});
+  BW.go=function(name,sub){const result=originalGo.call(BW,name,sub);if(name==='wonder')enterChat();else leaveChat();return result;};
+  window.addEventListener('hashchange',()=>{if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();else leaveChat();});
   function enhanceHome(){
     const root=$('#v-home');if(!root||root.dataset.baEnhanced==='1')return;
     root.dataset.baEnhanced='1';
@@ -73,7 +73,7 @@
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();}
     if((e.ctrlKey||e.metaKey)&&e.key==='/'){e.preventDefault();BW.go('wonder');setTimeout(()=>$('#inp')?.focus(),80);}
   });
-    installRail();installMenu();patchHome();
+    patchHome();
   // First-visit PWA installation invitation. Native prompt is used when supported;
   // otherwise the dialog explains the browser's manual install route.
   let deferredInstall=null, installDialogShown=false;
@@ -106,7 +106,7 @@
   window.addEventListener('load',()=>setTimeout(showInstallDialog,1800),{once:true});
   document.addEventListener('click',e=>{if(e.target.closest('[data-ba-show-install]')){localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();}});
 
-  const observer=new MutationObserver(()=>{if(!$('#ba-menu-overlay'))installMenu();if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});
+  const observer=new MutationObserver(()=>{if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});
   observer.observe(document.body,{childList:true,subtree:true});
   if(location.hash.replace(/^#\/?/,'').split('/')[0]==='wonder')enterChat();
 })();
