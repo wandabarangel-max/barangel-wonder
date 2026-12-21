@@ -28,10 +28,10 @@
       document.body.appendChild(d);
       d.addEventListener('click',e=>{
         if(e.target.closest('[data-ba-close]')){close();return;}
-        const link=e.target.closest('.ba-nav-link[data-go]');
+        const link=e.target.closest('.ba-nav-link[data-ba-go]');
         if(link){
           e.preventDefault();
-          const destination=String(link.dataset.go||'').trim();
+          const destination=String(link.dataset.baGo||'').trim();
           close();
           if(destination && BW.views && BW.views[destination] && document.getElementById('v-'+destination)) { document.body.classList.remove('ba-topbar-hidden'); BW.go(destination); paintActive(); }
           else if(destination) { BW.toast && BW.toast('This section is still loading. Please try again.'); }
