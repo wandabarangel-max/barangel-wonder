@@ -39,6 +39,7 @@ function env(overrides = {}) {
         bind: () => ({
           run: async () => ({ success: true }),
           all: async () => ({ results: [] }),
+          first: async () => ({ request_count: 1 }),
         }),
       }),
     },
@@ -204,4 +205,43 @@ test("capitalized Supabase secret alias is accepted for storage", async () => {
     body: new Uint8Array([1, 2, 3]),
   }), bindings);
   assert.equal(response.status, 201);
+});
+
+test("public website chat is served directly by the Worker without a browser token", async () => {
+  const response = await worker.fetch(new Request("https://wonder.test/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Origin": "https://wandabarangel-max.github.io", "CF-Connecting-IP": "203.0.113.10" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({ CORS_ORIGINS: "https://wandabarangel-max.github.io" }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.reply, "Hello from Wonder Cloud");
+  assert.equal(data.provider, "workers-ai");
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://wandabarangel-max.github.io");
+});
+
+test("public website streaming uses the legacy Wonder delta event format", async () => {
+  const ai = { run: async (_model, input) => new ReadableStream({ start(controller) {
+    assert.equal(input.stream, true);
+    controller.enqueue(new TextEncoder().encode('data: {"response":"Direct stream"}\n\n'));
+    controller.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
+    controller.close();
+  }}) };
+  const response = await worker.fetch(new Request("https://wonder.test/api/chat/stream", {
+    method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.11" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), env({ AI: ai }));
+  const body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, /"type":"delta","text":"Direct stream"/);
+  assert.match(body, /"type":"done"/);
+});
+
+test("public chat fails closed if the D1 rate-limit binding is unavailable", async () => {
+  const bindings = env({ DB: undefined });
+  const response = await worker.fetch(new Request("https://wonder.test/api/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
+  }), bindings);
+  assert.equal(response.status, 503);
 });
