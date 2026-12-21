@@ -203,7 +203,13 @@ def youtube(q, n=8):
 def approved_catalog():
     """Load the owner-maintained, approved content catalogue."""
     try:
-        rows = json.loads((Path(__file__).resolve().parent / "data" / "barangel_channels.json").read_text(encoding="utf-8"))
+        try:
+            import store
+            rows = store.load_data("barangel_channels", None)
+        except Exception:
+            rows = None
+        if rows is None:
+            rows = json.loads((Path(__file__).resolve().parent / "data" / "barangel_channels.json").read_text(encoding="utf-8"))
         return [x for x in rows if isinstance(x, dict) and x.get("approved") is True]
     except (OSError, ValueError, TypeError):
         return []
