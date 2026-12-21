@@ -534,5 +534,21 @@
       "videos",
       "study"
     ]
+  },
+  {
+    "id": "ror-daily-reader",
+    "title": "Rhapsody of Realities — Daily Devotional Reader",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://read.rhapsodyofrealities.org/",
+    "description": "Official daily devotional reader with the current day's reading and available edition resources. Wonder displays the publisher's live page where embedding is permitted and links directly to the source.",
+    "source_type": "LoveWorld official Rhapsody portal",
+    "approved": true,
+    "tags": [
+      "Rhapsody",
+      "daily devotional",
+      "daily reading",
+      "Bible study"
+    ]
   }
 ]
