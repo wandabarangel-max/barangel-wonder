@@ -6,3 +6,18 @@
 @media(max-width:600px){.ba-content-search form{flex-wrap:wrap}.ba-content-search input{flex-basis:100%}.ba-content-actions>*{flex:1 1 auto}.ba-content-hero-foot b{flex:1}}
 
 .ba-content-quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.ba-content-quick button{border:1px solid #d9b85b3d;border-radius:999px;background:#1a1024;color:#e9d17f;padding:7px 11px;font-size:.72rem}
+
+/* Daily Rhapsody reader and Bible study desk */
+.ba-ror-feature,.ba-bible-study{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:18px;padding:clamp(16px,3vw,24px);margin:16px 0;border:1px solid #d9b85b55;border-radius:18px;background:radial-gradient(circle at 8% 10%,#6a0dad36,transparent 45%),linear-gradient(135deg,#171020,#0b0910)}
+.ba-ror-kicker{font-size:.66rem;letter-spacing:.15em;font-weight:800;color:#dfc36f}
+.ba-ror-copy h2,.ba-bible-study h2{font:700 clamp(1.2rem,3vw,1.7rem) Cinzel,Georgia,serif;color:#f2d77c;margin:8px 0}
+.ba-ror-copy p,.ba-bible-study p{color:var(--mut);font-size:.85rem;line-height:1.65}
+.ba-ror-actions,.ba-bible-shortcuts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ba-ror-actions a,.ba-bible-shortcuts a{color:#e7cd7c;font-size:.78rem;text-decoration:underline}
+.ba-ror-reader{min-width:0}
+.ba-ror-reader iframe{display:block;width:100%;height:340px;border:1px solid #d9b85b55;border-radius:12px;background:#fff}
+.ba-ror-reader small{display:block;color:var(--mut);font-size:.7rem;line-height:1.5;margin-top:7px}
+.ba-bible-study{grid-template-columns:1fr}
+#ba-bible-study-form{display:flex;gap:8px;flex-wrap:wrap}
+#ba-bible-study-form input{flex:1;min-width:min(100%,240px)}
+@media(max-width:700px){.ba-ror-feature{grid-template-columns:1fr}.ba-ror-reader iframe{height:390px}.ba-ror-actions>*{flex:1 1 auto}#ba-bible-study-form button{width:100%}}
