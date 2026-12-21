@@ -373,39 +373,13 @@
     BW.sheet('<h3 class="gold">Add Wonder AI to your device</h3><p>On mobile, the operating system only allows the browser to create the installed app shortcut after you confirm.</p>'+steps+'<p class="mut">The installed app uses the complete live website and receives site updates automatically when a new service-worker version is published. AI and cloud services require internet access.</p><a class="btn gold" href="'+archive+'" target="_blank" rel="noopener">Download complete project (.zip)</a>',{full:true});
   }
 
-  function moreSheet() {
-    const items = [
-      ['workspace', 'search', 'Intelligence Workspace'], ['movie', 'film', 'Movie Hub'], ['agents', 'robot', 'Agents & Council'], ['universe', 'spark', 'Universe'], ['technology', 'gear', 'Technology'],
-      ['kingdom', 'tower', 'Kingdom'], ['feed', 'play', 'Feed'], ['money', 'coin', 'Money'], ['connect', 'link', 'Connect']
-    ];
-    const o = BW.sheet(`<h3>More</h3><div class="tiles">${items.map(i => `<button class="tile" data-go="${i[0]}">${BW.icon(i[1], 22)}<b>${i[2]}</b></button>`).join('')}<button class="tile" type="button" id="m-inst" ${appInstalled?'disabled':''} aria-label="Install Wonder AI">${BW.icon(appInstalled?'check':'download',22)}<b>${appInstalled?'App installed':'Install Wonder AI'}</b></button></div>
-      <div class="btns"><a class="btn sm" href="admin.html">Admin</a></div>
-      <p class="mut" style="margin-top:10px;font-size:.8rem">Install Wonder AI on Android or add a desktop launcher on PC.</p>`);
-    const b=$('#m-inst',o);installButton=b;
-    if(b)b.onclick=()=>{
-      if(appInstalled){BW.toast('Wonder AI is already installed');return;}
-      const promptEvent=installEvt;
-      if(promptEvent){
-        // Call prompt synchronously in the real click gesture; do not show an instruction sheet first.
-        installEvt=null;
-        let choicePromise;
-        try{choicePromise=promptEvent.prompt();}catch(err){installFallback();return;}
-        Promise.resolve(promptEvent.userChoice).then(choice=>{
-          if(choice&&choice.outcome==='accepted'){appInstalled=true;o.close();BW.toast('Wonder AI installed');}
-          else{BW.toast('Installation was cancelled. Tap Install Wonder AI to try again.');}
-        }).catch(()=>BW.toast('The browser could not complete installation.'));
-        Promise.resolve(choicePromise).catch(()=>{});
-        return;
-      }
-      installFallback();
-    };
-  }
+  // Navigation is owned by barangel-royal-navigation.js. Do not create a second More sheet.
 
   /* ---------- boot ---------- */
   BW.boot = async function () {
     BW.paintIcons();
     try { BW.images = Object.assign({}, await BW.data('images', {})); } catch (e) { /* none */ }
-    BW.$$('#nav [data-v]').forEach(b => b.addEventListener('click', () => b.dataset.v === 'more' ? moreSheet() : BW.go(b.dataset.v)));
+    // Main navigation click routing is handled once by the royal navigation controller.
     $('#topsearch').addEventListener('submit', e => {
       e.preventDefault(); const q = $('#tsq').value.trim(); if (!q) return;
       BW.go('explore'); setTimeout(() => BW.explore && BW.explore.search(q), 60);
