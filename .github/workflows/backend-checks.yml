@@ -32,6 +32,10 @@ jobs:
 
       - name: Check browser JavaScript syntax
         run: |
+          node --check app.js
+          node --check wonder-experience.js
+          node --check barangel-library.js
+          node --check contact.js
           node --check core.js
           node --check hub.js
           node --check studio.js

@@ -73,12 +73,6 @@
   },
   {
     "group": "AI · creative tools",
-    "name": "Meta AI",
-    "url": "https://www.meta.ai/",
-    "description": "External AI platform; opens separately and is not embedded in Wonder."
-  },
-  {
-    "group": "AI · creative tools",
     "name": "GitHub",
     "url": "https://github.com/",
     "description": "Explore source code, open-source projects and developer documentation."

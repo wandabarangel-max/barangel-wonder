@@ -335,7 +335,7 @@
 
   /* ---------- MORE menu + native PWA installation ---------- */
   let installEvt = null;
-  let appInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let appInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem('ba_pwa_installed') === '1';
   let installButton = null;
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
