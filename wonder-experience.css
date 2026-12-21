@@ -105,3 +105,50 @@ body.wonder-expanded #v-wonder .chat-head{padding-top:max(10px,env(safe-area-ins
 @media(max-width:900px){.ba-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#ba-workspace-rail button{padding:7px 10px;font-size:.68rem}.ba-deck-heading{display:block}.ba-live-mark{margin-top:10px}.ba-study-desk{grid-template-columns:1fr}.ba-study-actions{grid-template-columns:1fr}.ba-study-actions .btn{width:100%}.ba-deck-card{min-height:150px;padding:12px}.ba-palette-results{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ba-deck-card{transition:none}}
+
+
+/* Full-screen conversation with persistent app navigation.
+   The chat canvas fills the viewport; the top bar, workspace rail and bottom
+   navigation remain above it as independent navigation controls. */
+body.wonder-expanded{overflow:hidden}
+body.wonder-expanded #topbar{
+  display:flex!important;position:fixed;inset:0 0 auto 0;z-index:112;
+  width:100%;min-height:var(--top);background:rgba(8,6,13,.96);
+  backdrop-filter:blur(18px);padding-top:env(safe-area-inset-top)
+}
+body.wonder-expanded #ba-workspace-rail{
+  display:flex!important;position:fixed;top:calc(var(--top) + env(safe-area-inset-top));
+  left:0;right:0;z-index:111;min-height:40px;
+  background:rgba(10,7,16,.96);backdrop-filter:blur(16px)
+}
+body.wonder-expanded #nav{
+  display:flex!important;position:fixed;inset:auto 0 0 0;z-index:113;
+  padding-bottom:env(safe-area-inset-bottom)
+}
+body.wonder-expanded main{padding:0!important;margin:0!important}
+body.wonder-expanded #v-wonder.view.on{
+  position:fixed;inset:0;z-index:90;width:100vw;height:100dvh!important;
+  max-width:none;margin:0;padding:0;display:flex;flex-direction:column;
+  background:var(--bg);overflow:hidden
+}
+body.wonder-expanded #v-wonder .wtabs{
+  padding-top:calc(var(--top) + 40px + env(safe-area-inset-top))
+}
+body.wonder-expanded #v-wonder .chat-head{
+  padding-top:calc(var(--top) + 40px + env(safe-area-inset-top));
+  min-height:calc(52px + var(--top) + 40px + env(safe-area-inset-top))
+}
+body.wonder-expanded #v-wonder .wgrid{flex:1;min-height:0}
+body.wonder-expanded #v-wonder .wchat{min-height:0}
+body.wonder-expanded #v-wonder .composer{
+  padding-bottom:calc(8px + var(--nav) + env(safe-area-inset-bottom))
+}
+body.wonder-expanded #v-wonder .msgs{overscroll-behavior:contain}
+body.wonder-expanded #ba-chat-close{display:none}
+@media(max-width:700px){
+  body.wonder-expanded #ba-workspace-rail{gap:5px;padding:5px 8px;min-height:38px}
+  body.wonder-expanded #ba-workspace-rail .ba-rail-label{display:none}
+  body.wonder-expanded #ba-workspace-rail button{padding:6px 9px;font-size:.68rem}
+  body.wonder-expanded #v-wonder .wtabs{padding-top:calc(var(--top) + 38px + env(safe-area-inset-top))}
+  body.wonder-expanded #v-wonder .chat-head{padding-top:8px;min-height:52px}
+}
