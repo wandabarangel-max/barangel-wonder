@@ -42,6 +42,10 @@ jobs:
       - name: Build Worker using the repository configuration
         run: npx --yes wrangler@4 deploy --dry-run --outdir .wrangler-dry-run
 
+      - name: Apply D1 schema when the Cloudflare token is configured
+        if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 d1 execute barangel-wonder --remote --file=schema.sql
+
       - name: Deploy Worker when the Cloudflare token is configured
         if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4 deploy
