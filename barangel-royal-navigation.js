@@ -34,7 +34,7 @@
           const destination=String(link.dataset.baGo||'').trim();
           close();
           if(destination && document.getElementById('v-'+destination)) {
-            document.body.classList.remove('ba-topbar-hidden');
+            document.body.classList.remove('ba-topbar-hidden','ba-header-hidden');
             if(window.BA_TOPBAR)window.BA_TOPBAR.reveal();
             BW.go(destination);
             paintActive();
@@ -62,7 +62,7 @@
     const target=tab.dataset.v;
     document.body.classList.remove('ba-topbar-hidden');
     if(target==='more'){open();return;}
-    if(BW.views&&BW.views[target]&&document.getElementById('v-'+target)){BW.go(target);paintActive();}
+    if(document.getElementById('v-'+target)){BW.go(target);paintActive();}
     else if(BW.toast)BW.toast('That section is not available yet.');
   },true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
