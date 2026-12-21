@@ -167,7 +167,7 @@ body.wonder-expanded #ba-chat-close{display:none}
 @media(max-width:480px){.ba-install-card{padding:22px 18px}.ba-install-card h2{font-size:1.35rem}}
 
 /* R7 — always-accessible navigation drawer */
-#topbar{position:relative;z-index:120}
+#topbar{position:fixed;inset:0 0 auto 0;width:100%;z-index:120}
 #ba-menu-button{flex:none;display:grid;place-content:center;gap:4px;width:42px;height:40px;margin:0 8px 0 2px;border:1px solid rgba(231,195,93,.32);border-radius:12px;background:linear-gradient(145deg,#261735,#100b18);color:#f1d77e}
 #ba-menu-button span{display:block;width:18px;height:2px;border-radius:2px;background:#f0d477}
 #ba-menu-button[aria-expanded="true"]{background:#4a2460;border-color:#e6c76b}
