@@ -1,4 +1,5 @@
-/* Only the top header hides on downward scroll. Bottom navigation remains visible and usable. */
-#topbar{transition:transform .24s ease,visibility .24s ease,opacity .2s ease;will-change:transform}
+/* Both navigation bars hide while scrolling down and return while scrolling up or at the top. */
+#topbar,#nav{transition:transform .24s ease,visibility .24s ease,opacity .2s ease;will-change:transform}
 body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
-@media(prefers-reduced-motion:reduce){#topbar{transition:none}}
+body.ba-topbar-hidden #nav{transform:translate3d(0,110%,0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+@media(prefers-reduced-motion:reduce){#topbar,#nav{transition:none}}
