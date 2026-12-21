@@ -355,9 +355,9 @@
   });
 
   function openDesktopInstallers() {
-    const url='https://github.com/wandabarangel-max/barangel-wonder/releases/latest';
-    window.open(url,'_blank','noopener');
-    BW.sheet('<h3 class="gold">Desktop installers</h3><p>Choose the installer for your computer from the release page:</p><ul><li><b>Windows:</b> download the .exe setup file and run it. It creates Start Menu and Desktop shortcuts.</li><li><b>Ubuntu / Debian Linux:</b> download the .deb package and install it, or download the .AppImage and make it executable before running.</li></ul><p class="mut">The desktop app opens Wonder AI in its own application window and needs an internet connection.</p><a class="btn gold" href="'+url+'" target="_blank" rel="noopener">Open desktop downloads</a>',{full:true});
+    const releases='https://github.com/wandabarangel-max/barangel-wonder/releases/latest';
+    const archive='https://github.com/wandabarangel-max/barangel-wonder/archive/refs/heads/main.zip';
+    BW.sheet('<h3 class="gold">Download barAngel Wonder AI</h3><p>Get the complete current project, including the website frontend, app assets, configuration templates and backend source:</p><div class="btns"><a class="btn gold" href="'+archive+'" target="_blank" rel="noopener">Download complete project (.zip)</a><a class="btn" href="'+releases+'" target="_blank" rel="noopener">Check desktop installers</a></div><p class="mut">The ZIP is the complete GitHub source snapshot. Prebuilt Windows or Linux installers are available only when published on the Releases page. For automatic updates, use the installed web app: it checks for new site versions and refreshes the app shell when an update activates. AI and cloud services still require internet access.</p>',{full:true});
   }
 
   function installFallback() {
@@ -369,7 +369,8 @@
     const steps=android
       ? '<ol><li>Open this site directly in Chrome (not inside another app).</li><li>Tap the browser menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li></ol>'
       : '<ol><li>Open this site in Safari.</li><li>Tap Share.</li><li>Choose <b>Add to Home Screen</b>, then tap Add.</li></ol>';
-    BW.sheet('<h3 class="gold">Add Wonder AI to your device</h3><p>On mobile, the operating system only allows the browser to create the installed app shortcut after you confirm.</p>'+steps+'<p class="mut">After confirmation, Wonder AI appears on your home screen with its own icon and opens as an app.</p>',{full:true});
+    const archive='https://github.com/wandabarangel-max/barangel-wonder/archive/refs/heads/main.zip';
+    BW.sheet('<h3 class="gold">Add Wonder AI to your device</h3><p>On mobile, the operating system only allows the browser to create the installed app shortcut after you confirm.</p>'+steps+'<p class="mut">The installed app uses the complete live website and receives site updates automatically when a new service-worker version is published. AI and cloud services require internet access.</p><a class="btn gold" href="'+archive+'" target="_blank" rel="noopener">Download complete project (.zip)</a>',{full:true});
   }
 
   function moreSheet() {
@@ -414,7 +415,19 @@
     // small admin dot in the top bar (as in the design brief)
     const d = document.createElement('a'); d.href = 'admin.html'; d.title = 'Admin'; d.setAttribute('aria-label', 'Admin');
     d.style.cssText = 'width:9px;height:9px;border-radius:50%;background:#c9a227;opacity:.55;flex:none'; $('#topbar').appendChild(d);
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('service-worker.js').catch(() => { });
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      let hadController = !!navigator.serviceWorker.controller, refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController && !refreshing) { refreshing = true; location.reload(); }
+        hadController = true;
+      });
+      navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' }).then(reg => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      }).catch(() => {});
+    }
     BW.route();
   };
 })();
