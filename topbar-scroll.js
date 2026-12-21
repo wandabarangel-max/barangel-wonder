@@ -35,8 +35,10 @@
   if(!target||target===document||target===document.documentElement||target===document.body)return;
   if(top.contains(target)||nav.contains(target))return;
   if(typeof target.scrollTop!=='number'||target.scrollHeight<=target.clientHeight+4)return;
-  const previous=positions.has(target)?positions.get(target):Math.max(0,target.scrollTop);
   const y=Math.max(0,target.scrollTop);
+  // A scroll event arrives after scrollTop has changed. Starting the baseline at
+  // zero (rather than the already-updated value) lets the first gesture register.
+  const previous=positions.has(target)?positions.get(target):0;
   update(y,previous,v=>positions.set(target,v));
  }
  function reveal(){
