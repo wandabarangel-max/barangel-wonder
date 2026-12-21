@@ -279,7 +279,7 @@ async function storage(request, env, key) {
   const fetcher = env.fetch || fetch;
   if (request.method === "PUT") {
     const type = (request.headers.get("Content-Type") || "application/octet-stream").split(";")[0];
-    if (!/^(image\/|video\/|audio\/|application\/pdf$|text\/)/.test(type)) return json({ error: "File type is not allowed" }, 415);
+    if (!/^(image\/|video\/|audio\/|application\/pdf$|application\/json$|text\/)/.test(type)) return json({ error: "File type is not allowed" }, 415);
     const data = await request.arrayBuffer();
     if (!data.byteLength || data.byteLength > MAX_FILE_BYTES) return json({ error: "File must be between 1 byte and 25 MB" }, 413);
     const upstream = await fetcher(supabaseObjectUrl(env, key), {
