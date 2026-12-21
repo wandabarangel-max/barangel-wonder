@@ -152,3 +152,16 @@ body.wonder-expanded #ba-chat-close{display:none}
   body.wonder-expanded #v-wonder .wtabs{padding-top:calc(var(--top) + 38px + env(safe-area-inset-top))}
   body.wonder-expanded #v-wonder .chat-head{padding-top:8px;min-height:52px}
 }
+
+/* First-visit app installation invitation */
+.ba-install-overlay{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:18px;background:rgba(3,2,7,.78);backdrop-filter:blur(12px)}
+.ba-install-card{position:relative;width:min(100%,460px);padding:26px;border:1px solid rgba(231,195,93,.42);border-radius:22px;background:radial-gradient(circle at 100% 0,rgba(106,13,173,.34),transparent 48%),linear-gradient(145deg,#21142e,#09070f);box-shadow:0 24px 90px #000b;color:#f5eedf}
+.ba-install-close{position:absolute;right:13px;top:12px;width:36px;height:36px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0b;color:#fff;font-size:22px}
+.ba-install-kicker{display:block;color:#e2c36a;font-size:.65rem;font-weight:800;letter-spacing:.16em;margin:8px 0 12px}
+.ba-install-card h2{margin:0 0 9px;color:#f5d878;font-family:Cinzel,Georgia,serif;font-size:1.55rem}
+.ba-install-card p{color:#c8bfce;font-size:.88rem;line-height:1.65}
+.ba-install-benefits{display:grid;gap:8px;margin:16px 0;color:#ead9a0;font-size:.78rem}
+.ba-install-card>#ba-install-now{width:100%;min-height:46px}
+.ba-install-later{display:block;width:100%;margin-top:9px;padding:10px;border:0;background:transparent;color:#c6b8d1}
+.ba-install-card small{display:block;margin-top:12px;color:#a99eaf;font-size:.7rem;line-height:1.55}
+@media(max-width:480px){.ba-install-card{padding:22px 18px}.ba-install-card h2{font-size:1.35rem}}
