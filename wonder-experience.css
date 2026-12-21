@@ -187,3 +187,13 @@ body.wonder-expanded #ba-chat-close{display:none}
 .ba-menu-panel footer button{padding:10px 14px;border:1px solid rgba(231,195,93,.35);border-radius:10px;background:#241532;color:#f0d477;font-weight:800}.ba-menu-panel footer span{color:#a99eaf;font-size:.65rem}
 @media(max-width:600px){#topbar{gap:5px}#ba-menu-button{width:38px;height:38px;margin:0 2px}#topsearch{min-width:0;flex:1}#topwonder{padding:7px 9px}}
 @media(min-width:900px){.ba-menu-panel{width:390px}}
+
+/* R7 — Afro-royal barAngel palette and accessible navigation */
+:root{--ba-royal-plum:#24112f;--ba-royal-indigo:#17142d;--ba-royal-copper:#b86b43;--ba-royal-emerald:#176b52;--ba-royal-gold:#e5c36b}
+#topbar,#nav,#ba-workspace-rail{background:linear-gradient(100deg,rgba(13,8,20,.97),rgba(34,15,44,.96) 48%,rgba(9,25,24,.96));border-color:rgba(229,195,107,.24)}
+#topbar{box-shadow:0 8px 32px rgba(0,0,0,.28),inset 0 -1px rgba(229,195,107,.08)}
+#ba-workspace-rail button{background:linear-gradient(145deg,#21152b,#111e1a);border-color:rgba(229,195,107,.2);color:#eee2ca}
+#ba-workspace-rail button.active{background:linear-gradient(120deg,#542b65,#174c3d);border-color:#e5c36b;color:#ffe8a6;box-shadow:0 0 16px rgba(229,195,107,.12)}
+.ba-menu-panel{background:radial-gradient(circle at 0 0,rgba(126,60,83,.25),transparent 40%),radial-gradient(circle at 100% 80%,rgba(23,107,82,.2),transparent 38%),linear-gradient(160deg,#20122b,#0a1010)}
+.ba-menu-group [data-menu-destination]{background:linear-gradient(110deg,rgba(69,37,78,.36),rgba(17,52,41,.22));border-color:rgba(229,195,107,.2)}
+.ba-menu-group [data-menu-destination]:hover,.ba-menu-group [data-menu-destination]:focus-visible{background:linear-gradient(110deg,#59335f,#1a5947)}
