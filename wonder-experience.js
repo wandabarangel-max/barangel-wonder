@@ -7,7 +7,7 @@
   const destinations=[
     ['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence','search'],['workshops','Workshops','wrench'],['mediahub','Learning Media','play'],['studio','Studio','image'],
     ['university','University','cap'],['explore','Explore','globe'],['agents','AI Council','robot'],['worlds','Story Worlds','film'],['library','Library & Browser','book-open'],['channels','Channels & TV','radio'],['technology','Technology','gear'],
-    ['universe','Universe','globe'],['kingdom','Kingdom','tower'],['movie','Movie Hub','film'],['connect','Connect','link']
+    ['universe','Universe','globe'],['kingdom','Kingdom','tower'],['movie','Movie Hub','film'],['connect','Connect','link'],['contact','Contact','mail']
   ];
   function installMenu(){
     if($('#ba-menu-overlay'))return;
@@ -18,11 +18,11 @@
       {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link']]}
     ];
     const overlay=document.createElement('div');overlay.id='ba-menu-overlay';overlay.className='ba-menu-overlay';overlay.hidden=true;
-    overlay.innerHTML='<section class="ba-menu-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><header><div><small>BARANGEL WONDER AI</small><h2>Navigation</h2></div><button type="button" data-menu-close aria-label="Close navigation">×</button></header>'+groups.map(g=>'<section class="ba-menu-group"><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button type="button" data-menu-destination="'+i[0]+'">'+(BW.icon?BW.icon(i[2],19):'')+'<span>'+i[1]+'</span><b>›</b></button>').join('')+'</div></section>').join('')+'<footer><button type="button" data-menu-install>Install Wonder AI</button><button type="button" data-menu-destination="library">Open Library & Browser</button><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">Open Meta AI ↗</a><span>Explore · Learn · Research · Create</span></footer></section>';
+    overlay.innerHTML='<section class="ba-menu-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><header><div><small>BARANGEL WONDER AI</small><h2>Navigation</h2></div><button type="button" data-menu-close aria-label="Close navigation">×</button></header>'+groups.map(g=>'<section class="ba-menu-group"><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button type="button" data-menu-destination="'+i[0]+'">'+(BW.icon?BW.icon(i[2],19):'')+'<span>'+i[1]+'</span><b>›</b></button>').join('')+'</div></section>').join('')+'<footer><button type="button" data-menu-install>Install Wonder AI</button><button type="button" data-menu-browser>Open Wonder Browser</button><button type="button" data-menu-destination="contact">Contact barAngel</button><a href="https://loveworld.inc/" target="_blank" rel="noopener noreferrer">LoveWorld Kingdom ↗</a><span>Explore · Learn · Research · Create</span></footer></section>';
     document.body.appendChild(overlay);const trigger=$('#ba-menu-button');
     const close=()=>{overlay.hidden=true;trigger&&trigger.setAttribute('aria-expanded','false');};
     trigger&&trigger.addEventListener('click',()=>{overlay.hidden=!overlay.hidden;trigger.setAttribute('aria-expanded',String(!overlay.hidden));});
-    overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-menu-close]')){close();return;}const b=e.target.closest('[data-menu-destination]');if(b){const id=b.dataset.menuDestination;close();BW.go(id);return;}if(e.target.closest('[data-menu-install]')){close();localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();return;}});
+    overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-menu-close]')){close();return;}const b=e.target.closest('[data-menu-destination]');if(b){const id=b.dataset.menuDestination;close();BW.go(id);return;}if(e.target.closest('[data-menu-install]')){close();localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();return;}if(e.target.closest('[data-menu-browser]')){close();if(BW.browser&&BW.browser.launch)BW.browser.launch();else BW.go('library');return;}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
   }
 
