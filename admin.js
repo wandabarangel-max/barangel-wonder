@@ -3,7 +3,7 @@
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const root = () => $('#a-root');
   const SLOTS = ['hero-tech', 'barangel-lab', 'wonder-ai', 'tech-ai', 'tech-automotive', 'tech-mechanical', 'tech-energy', 'tech-robotics', 'tech-electrical', 'tech-agri', 'tech-water', 'tech-materials', 'tech-construction', 'tech-consumer', 'afro-supercar', 'afro-spaceship', 'golden-city', 'vertical-farm', 'energy-city', 'shamayim'];
-  const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images', 'barangel_knowledge', 'barangel_projects'];
+  const PAGES = ['site', 'technology', 'universe', 'kingdom', 'university', 'images', 'barangel_knowledge', 'barangel_projects', 'barangel_channels', 'barangel_articles'];
   const ADAPTERS = { chat: ['openai_chat'], image: ['cf_image', 'modelscope_image', 'fal_image', 'replicate_image', 'openai_image', 'pollinations_image', 'zai_image'], video: ['modelscope_video', 'agnes_video', 'zai_video', 'fal_video', 'replicate_video', 'pollinations_video'], stt: ['groq_stt', 'cf_stt'] };
   let cur = null;
 
@@ -34,7 +34,7 @@
     $('#a-out').classList.remove('hide');
     try { await BW.api('/api/admin/me'); } catch (e) { sessionStorage.removeItem('bw_admin'); return login('Please log in again.'); }
     r.innerHTML = `<h2 class="gold" style="margin:8px 0">Admin</h2>
-      <div class="tabs" id="a-tabs"><button data-t="images">Images</button><button data-t="feed">Feed</button><button data-t="pages">Pages</button><button data-t="techstudio">Technology Studio</button><button data-t="apis">API Manager</button><button data-t="settings">Settings</button></div><div id="a-body"></div>`;
+      <div class="tabs" id="a-tabs"><button data-t="images">Images</button><button data-t="feed">Feed</button><button data-t="content">Channels & Content</button><button data-t="pages">Pages</button><button data-t="techstudio">Technology Studio</button><button data-t="apis">API Manager</button><button data-t="settings">Settings</button></div><div id="a-body"></div>`;
     $('#a-tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) tab(b.dataset.t); };
     tab(cur || 'images');
   }
@@ -42,7 +42,7 @@
     cur = t;
     $$tabs(t);
     const body = $('#a-body');
-    ({ images, feed, pages, techstudio: technologyStudio, apis, settings })[t](body);
+    ({ images, feed, pages, content, techstudio: technologyStudio, apis, settings })[t](body);
   }
   function $$tabs(t) { BW.$$('#a-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
@@ -195,6 +195,60 @@
     body.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ts-new')return form({},-1);if(b.dataset.tsEdit!==undefined)return form(rows[+b.dataset.tsEdit],+b.dataset.tsEdit);if(b.dataset.tsDel!==undefined){const n=+b.dataset.tsDel;if(confirm('Delete this Technology subject from the public page?')){rows.splice(n,1);draw();editor.replaceChildren();}}if(b.dataset.tsUp!==undefined){const n=+b.dataset.tsUp;if(n>0)[rows[n-1],rows[n]]=[rows[n],rows[n-1]];draw();}if(b.dataset.tsDown!==undefined){const n=+b.dataset.tsDown;if(n<rows.length-1)[rows[n+1],rows[n]]=[rows[n],rows[n+1]];draw();}};
     draw();
   }
+
+  /* ---------- owner-only channel and publication control ---------- */
+  async function content(body) {
+    let dataset = 'barangel_channels', channels = [], articles = [];
+    body.innerHTML = '<div class="banner"><b>Owner-only content control.</b> Only a valid barAngel Admin session can publish changes. Public visitors can browse approved entries but cannot add, edit, reorder or remove the shared catalogue. External links are not automatically endorsed.</div><div class="tabs" id="bc-tabs"><button data-ds="barangel_channels">Channels & TV</button><button data-ds="barangel_articles">Articles & Publications</button></div><div class="row" style="justify-content:space-between"><h3 class="gold" id="bc-title">Approved channels</h3><button class="btn gold" id="bc-add">＋ Add item</button></div><div id="bc-list"></div><div id="bc-form"></div>';
+    const load = async () => {
+      channels = await BW.data('barangel_channels', []).catch(() => []);
+      articles = await BW.data('barangel_articles', []).catch(() => []);
+      channels = Array.isArray(channels) ? channels.slice() : [];
+      articles = Array.isArray(articles) ? articles.slice() : [];
+      draw();
+    };
+    const current = () => dataset === 'barangel_channels' ? channels : articles;
+    const draw = () => {
+      $('#bc-title', body).textContent = dataset === 'barangel_channels' ? 'Channels, TV and platforms' : 'Articles, books and publications';
+      body.querySelectorAll('[data-ds]').forEach(b => b.classList.toggle('on', b.dataset.ds === dataset));
+      const list = current();
+      $('#bc-list', body).innerHTML = list.map((x,i) => '<article class="card" style="margin:8px 0"><div class="row" style="justify-content:space-between"><b>'+esc(x.title||'Untitled')+'</b><span class="badge">'+(x.approved===false?'Not approved':'Approved')+'</span></div><p class="mut">'+esc(x.category||x.platform||'')+' · '+esc(x.url||'')+'</p><div class="btns"><button class="btn sm" data-edit="'+i+'">Edit</button><button class="btn sm" data-up="'+i+'">↑</button><button class="btn sm" data-down="'+i+'">↓</button><button class="btn sm" data-toggle="'+i+'">'+(x.approved===false?'Approve':'Unapprove')+'</button><button class="btn sm" data-remove="'+i+'">Remove</button></div></article>').join('') || '<p class="mut">No items yet. Add the first approved source.</p>';
+    };
+    const edit = (item={}, index=-1) => {
+      const isChannel = dataset === 'barangel_channels';
+      const f = $('#bc-form', body);
+      const fields = isChannel
+        ? '<label class="f">Category</label><input id="bc-category" value="'+esc(item.category||'')+'" placeholder="LoveWorld TV / Study / Bible / barAngel"><label class="f">Platform</label><select id="bc-platform">'+['website','youtube','tv','publication','instagram','tiktok','radio','other'].map(v=>'<option '+(item.platform===v?'selected':'')+'>'+v+'</option>').join('')+'</select><label class="f">YouTube channel name (for approved video filtering)</label><input id="bc-channel-name" value="'+esc(item.channel_name||'')+'"><label class="f">Channel handle / ID</label><input id="bc-handle" value="'+esc(item.handle||'')+'"><label class="f">Embed URL (optional, e.g. YouTube playlist)</label><input id="bc-embed" value="'+esc(item.embed_url||'')+'">'
+        : '<label class="f">Category</label><input id="bc-category" value="'+esc(item.category||'')+'" placeholder="barAngel Original / LoveWorld Article / Bible study"><label class="f">Source / author</label><input id="bc-source" value="'+esc(item.source||'')+'"><label class="f">Article body (original text only, do not paste copyrighted books or articles)</label><textarea id="bc-body" rows="6">'+esc(item.body||'')+'</textarea>';
+      f.innerHTML = '<section class="card"><h3 class="gold">'+(index<0?'Add':'Edit')+' '+(isChannel?'channel / platform':'article / publication')+'</h3><label class="f">Title / name</label><input id="bc-name" maxlength="180" value="'+esc(item.title||'')+'"><label class="f">URL (HTTPS preferred)</label><input id="bc-url" type="url" value="'+esc(item.url||'')+'">'+fields+'<label class="f">Short description / summary</label><textarea id="bc-description" rows="3" maxlength="1800">'+esc(item.description||item.summary||'')+'</textarea><label class="f">Tags (comma separated)</label><input id="bc-tags" value="'+esc((item.tags||[]).join(', '))+'"><label class="f"><input type="checkbox" id="bc-approved" '+(item.approved===false?'':'checked')+'> Approved for the public barAngel feed</label><div class="btns"><button class="btn gold" id="bc-save">Save & publish</button><button class="btn" id="bc-cancel">Cancel</button></div><p class="mut" id="bc-status"></p></section>';
+      $('#bc-cancel',f).onclick=()=>f.replaceChildren();
+      $('#bc-save',f).onclick=async()=>{
+        const title=$('#bc-name',f).value.trim(),url=$('#bc-url',f).value.trim();
+        if(!title||!url||!/^https:\/\/[^ ]+/i.test(url))return toast('Enter a title and a valid HTTPS URL.');
+        const row={...item,id:item.id||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),title,url,category:$('#bc-category',f).value.trim(),description:$('#bc-description',f).value.trim(),tags:$('#bc-tags',f).value.split(',').map(x=>x.trim()).filter(Boolean),approved:$('#bc-approved',f).checked};
+        if(isChannel){row.platform=$('#bc-platform',f).value;row.channel_name=$('#bc-channel-name',f).value.trim();row.handle=$('#bc-handle',f).value.trim();row.embed_url=$('#bc-embed',f).value.trim();}
+        else{row.source=$('#bc-source',f).value.trim();row.body=$('#bc-body',f).value.trim();row.summary=row.description;delete row.description;}
+        const rows=current();if(index<0)rows.unshift(row);else rows[index]=row;
+        const btn=$('#bc-save',f);btn.disabled=true;$('#bc-status',f).textContent='Publishing through the authenticated owner API…';
+        try{const j=await BW.api('/api/admin/data/'+dataset,{method:'PUT',body:rows,timeout:60000});BW.cache[dataset]=rows;f.innerHTML='<div class="banner good">Saved. '+esc(j.note||'Published to the shared catalogue.')+'</div>';draw();toast('Owner content saved');}
+        catch(e){if(index<0)rows.shift();else rows[index]=item;btn.disabled=false;$('#bc-status',f).textContent=BW.explain(e);toast('Save failed. The server did not confirm publication.');}
+      };
+    };
+    $('#bc-tabs',body).onclick=e=>{const b=e.target.closest('[data-ds]');if(!b)return;dataset=b.dataset.ds;$('#bc-form',body).replaceChildren();draw();};
+    $('#bc-add',body).onclick=()=>edit({},-1);
+    $('#bc-list',body).onclick=async e=>{
+      const b=e.target.closest('button');if(!b)return;const rows=current(),i=Number(b.dataset.edit??b.dataset.up??b.dataset.down??b.dataset.toggle??b.dataset.remove);if(!Number.isInteger(i)||!rows[i])return;
+      if(b.dataset.edit!==undefined)return edit(rows[i],i);
+      if(b.dataset.remove!==undefined){if(!confirm('Remove this shared item from the public catalogue?'))return;rows.splice(i,1);}
+      else if(b.dataset.toggle!==undefined)rows[i].approved=rows[i].approved===false;
+      else if(b.dataset.up!==undefined&&i>0)[rows[i-1],rows[i]]=[rows[i],rows[i-1]];
+      else if(b.dataset.down!==undefined&&i<rows.length-1)[rows[i+1],rows[i]]=[rows[i],rows[i+1]];
+      try{const j=await BW.api('/api/admin/data/'+dataset,{method:'PUT',body:rows,timeout:60000});BW.cache[dataset]=rows;draw();toast(j.note||'Shared content updated');}
+      catch(err){toast('Could not publish this change: '+BW.explain(err));}
+    };
+    await load();
+  }
+
   /* ---------- API manager ---------- */
   async function apis(body) {
     let data;
