@@ -1,0 +1,21 @@
+/* barAngel live presentation and video library */
+.ba-live-studio h2{margin:8px 0;color:#f6cf62}.ba-live-studio>p{line-height:1.65}
+.ba-live-studio input{background:#11131a;color:#fff;border:1px solid #78613b}
+.ba-live-slide{min-height:380px;padding:clamp(20px,4vw,42px);margin:12px 0;border:1px solid #9b7936;border-radius:18px;background:radial-gradient(circle at 85% 8%,#38205f 0,#1b1a24 34%,#0a0b10 78%);box-shadow:0 18px 45px #0008;color:#f5f0e5}
+.ba-slide-kicker{font-size:.67rem;letter-spacing:.2em;color:#f6cf62;font-weight:900}
+.ba-live-slide h2{font-size:clamp(1.6rem,4vw,2.7rem);line-height:1.12;margin:22px 0;color:#ffe08a}
+.ba-live-slide li{font-size:clamp(.95rem,2vw,1.12rem);line-height:1.65;margin:9px 0}
+.ba-slide-visual{margin:20px 0;padding:18px;border-left:3px solid #f6cf62;background:#ffffff0b;border-radius:0 12px 12px 0}
+.ba-slide-visual span,.ba-slide-key b{color:#f6cf62;font-size:.7rem;letter-spacing:.13em}
+.ba-slide-visual p{line-height:1.6;margin:8px 0 0}
+.ba-slide-key{padding:10px 0;color:#eee0b7}
+.ba-speaker-notes{margin-top:18px;padding:12px;background:#ffffff0a;border-radius:10px}.ba-speaker-notes summary{cursor:pointer;color:#f6cf62;font-weight:700}.ba-speaker-notes p{line-height:1.6}
+.ba-slide-top,.ba-slide-controls{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ba-slide-progress{height:5px;background:#ffffff18;border-radius:9px;overflow:hidden;margin:12px 0 20px}.ba-slide-progress span{display:block;height:100%;background:#f6cf62}
+.ba-slide-video{padding:14px;border:1px solid #4d432f;border-radius:14px;background:#151720}.ba-slide-video h3{color:#f6cf62;margin:0 0 7px}
+.ba-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.ba-video-source{display:flex;flex-direction:column;gap:6px;padding:13px;border:1px solid #55482f;border-radius:12px;background:#171923;color:#fff;text-decoration:none}
+.ba-video-source b{color:#ffe08a}.ba-video-source small{color:#d0ced5;line-height:1.45}.ba-video-source span{font-size:.72rem;color:#f6cf62;font-weight:800}
+.ba-video-source:hover{border-color:#f6cf62;transform:translateY(-2px)}
+.ba-live-slide:fullscreen{overflow:auto;background:#090a10;padding:5vw;max-width:none}
+@media(max-width:560px){.ba-slide-controls .btn{flex:1}.ba-live-slide{min-height:0;padding:18px}}
