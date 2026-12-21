@@ -14,7 +14,7 @@
     const groups=[
       {name:'CORE',items:[['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence Workspace','search'],['agents','AI Council & Agents','robot']]},
       {name:'UNIVERSITY & LEARNING',items:[['university','Virtual University','cap'],['workshops','Interactive Workshops','wrench'],['mediahub','Learning Media','play'],['explore','Explore & Resources','globe']]},
-      {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film']]},
+      {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['workshops','CAD & CADCraft Lab','wrench'],['university','Engine Systems & Study','cap'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film']]},
       {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link']]}
     ];
     const overlay=document.createElement('div');overlay.id='ba-menu-overlay';overlay.className='ba-menu-overlay';overlay.hidden=true;
