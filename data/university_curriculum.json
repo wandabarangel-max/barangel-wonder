@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "title": "barAngel University Core Engineering Curriculum",
+  "description": "A structured, expandable first-principles curriculum. Every lesson includes teaching points, a worked example, a practical project and an assessment prompt. AI enrichment must distinguish established engineering facts from conceptual research.",
+  "courses": [
+    {
+      "title": "Mathematics for Engineers",
+      "track": "Engineer",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Use algebra and trigonometry in engineering calculations",
+        "Differentiate and integrate common engineering functions",
+        "Apply vectors, matrices and statistics to technical problems"
+      ],
+      "lessons": [
+        {
+          "title": "Engineering numbers, units and significant figures",
+          "teach": [
+            "SI base and derived units",
+            "Scientific notation, prefixes and significant figures",
+            "Dimensional consistency and unit conversion"
+          ],
+          "example": "Convert 72 km/h to m/s: 72 × 1000 / 3600 = 20 m/s.",
+          "project": "Prepare a one-page SI unit and conversion reference sheet for a workshop.",
+          "assessment": [
+            "Convert 2.5 kW to W",
+            "Explain why dimensional consistency matters"
+          ]
+        },
+        {
+          "title": "Algebra, equations and rearrangement",
+          "teach": [
+            "Variables, constants and coefficients",
+            "Linear and quadratic equations",
+            "Rearranging formulae without changing equality"
+          ],
+          "example": "From P = F/A, make F the subject: F = PA. If P = 200 kPa and A = 0.01 m², F = 200,000 × 0.01 = 2,000 N.",
+          "project": "Build a formula rearrangement sheet for pressure, power and density.",
+          "assessment": [
+            "Make A the subject of P = F/A",
+            "Solve 3x + 7 = 28"
+          ]
+        },
+        {
+          "title": "Trigonometry and engineering triangles",
+          "teach": [
+            "Sine, cosine and tangent",
+            "Resolving forces into perpendicular components",
+            "Radians and angular measurement"
+          ],
+          "example": "A 100 N force at 30° to horizontal has Fx = 100 cos30° = 86.6 N and Fy = 100 sin30° = 50 N.",
+          "project": "Measure and resolve the forces in a simple braced frame model.",
+          "assessment": [
+            "Find the vertical component of 250 N at 40°"
+          ]
+        },
+        {
+          "title": "Vectors and equilibrium",
+          "teach": [
+            "Magnitude and direction",
+            "Vector addition and components",
+            "Resultant force and equilibrium conditions"
+          ],
+          "example": "Perpendicular forces 3 N and 4 N have resultant √(3²+4²) = 5 N.",
+          "project": "Create a free-body diagram for a supported beam and label all forces.",
+          "assessment": [
+            "State the two-dimensional conditions for static equilibrium"
+          ]
+        },
+        {
+          "title": "Differentiation in motion and design",
+          "teach": [
+            "Gradient as rate of change",
+            "Power rule and basic derivatives",
+            "Velocity and acceleration from displacement"
+          ],
+          "example": "If s = 3t² + 2t, v = ds/dt = 6t + 2; at t = 4 s, v = 26 m/s.",
+          "project": "Plot displacement, velocity and acceleration for a simple moving trolley model.",
+          "assessment": [
+            "Differentiate y = 5x³ − 2x"
+          ]
+        },
+        {
+          "title": "Integration and accumulated quantities",
+          "teach": [
+            "Antiderivatives and definite integrals",
+            "Area under a curve",
+            "Work from a variable force"
+          ],
+          "example": "For constant force 20 N over 3 m, W = ∫F dx = 20 × 3 = 60 J.",
+          "project": "Estimate work from a force-displacement graph.",
+          "assessment": [
+            "Integrate 4x³ with respect to x"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Engineering Drawing and CAD",
+      "track": "Engineer",
+      "level": "Foundation to applied",
+      "outcomes": [
+        "Interpret orthographic and isometric drawings",
+        "Apply dimensioning and section conventions",
+        "Create and check a simple CAD part"
+      ],
+      "lessons": [
+        {
+          "title": "Drawing instruments, line types and lettering",
+          "teach": [
+            "Purpose of engineering drawing",
+            "Object, hidden, centre and dimension lines",
+            "Scale, neatness and drawing standards"
+          ],
+          "example": "A 100 mm component drawn at 1:2 scale is represented by 50 mm on paper.",
+          "project": "Produce a line-type practice sheet and a scaled simple component.",
+          "assessment": [
+            "Identify the purpose of a centre line and a hidden line"
+          ]
+        },
+        {
+          "title": "Orthographic projection",
+          "teach": [
+            "Front, plan and end elevations",
+            "First-angle and third-angle projection concepts",
+            "Projection alignment"
+          ],
+          "example": "A rectangular block 60 × 40 × 30 mm has front view 60 × 30 mm and plan 60 × 40 mm.",
+          "project": "Draw the three orthographic views of a stepped block.",
+          "assessment": [
+            "Explain why views must be aligned"
+          ]
+        },
+        {
+          "title": "Isometric drawing",
+          "teach": [
+            "Isometric axes",
+            "Representing length, width and height",
+            "Circles and features in isometric views"
+          ],
+          "example": "A cube of 30 mm edge is represented with three equal edge directions along isometric axes.",
+          "project": "Create an isometric drawing of a simple machine bracket.",
+          "assessment": [
+            "Distinguish isometric from perspective drawing"
+          ]
+        },
+        {
+          "title": "Dimensioning and tolerances",
+          "teach": [
+            "Dimension placement and units",
+            "Limits, fits and tolerances",
+            "Surface finish and geometric control basics"
+          ],
+          "example": "A 20.00 ± 0.05 mm dimension permits sizes from 19.95 to 20.05 mm.",
+          "project": "Dimension a shaft-and-hole assembly drawing.",
+          "assessment": [
+            "Calculate the tolerance range for 12.00 +0.02/−0.01 mm"
+          ]
+        },
+        {
+          "title": "Sections, threads and fasteners",
+          "teach": [
+            "Section views and hatching",
+            "Conventional thread representation",
+            "Bolts, nuts, keys and retaining features"
+          ],
+          "example": "A full section through a symmetric housing reveals internal features hidden in the exterior view.",
+          "project": "Draw a sectional view of a simple bolted bracket.",
+          "assessment": [
+            "State why section views are used"
+          ]
+        },
+        {
+          "title": "CAD modelling and drawing release",
+          "teach": [
+            "Sketch constraints and dimensions",
+            "Extrude, revolve, fillet and hole features",
+            "Drawing sheets, revisions and export"
+          ],
+          "example": "A 2D circle of radius 10 mm extruded 30 mm forms a cylinder of diameter 20 mm and height 30 mm.",
+          "project": "Model a stepped shaft or mounting bracket and produce a dimensioned drawing.",
+          "assessment": [
+            "List three checks before releasing a CAD drawing"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Materials Science and Workshop Testing",
+      "track": "Engineer",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Relate material structure to properties",
+        "Select materials for engineering service",
+        "Interpret basic mechanical test results"
+      ],
+      "lessons": [
+        {
+          "title": "Atomic structure, bonding and material families",
+          "teach": [
+            "Atoms, crystal structures and bonding",
+            "Ferrous and non-ferrous metals",
+            "Polymers, ceramics and composites"
+          ],
+          "example": "Steel is an iron-based alloy whose carbon content and processing influence strength and ductility.",
+          "project": "Build a comparison chart for steel, aluminium, copper, polymer and ceramic.",
+          "assessment": [
+            "Give two engineering uses of aluminium and explain why"
+          ]
+        },
+        {
+          "title": "Mechanical properties",
+          "teach": [
+            "Strength, stiffness, hardness and toughness",
+            "Ductility, brittleness and fatigue",
+            "Stress-strain curve concepts"
+          ],
+          "example": "Stress = force/area. A 10 kN tensile load on 100 mm² produces 100 N/mm² = 100 MPa.",
+          "project": "Compare material datasheets for a bracket application.",
+          "assessment": [
+            "Distinguish strength from stiffness"
+          ]
+        },
+        {
+          "title": "Heat treatment and microstructure",
+          "teach": [
+            "Annealing, normalising, hardening and tempering",
+            "Effect of cooling rate",
+            "Microstructure-property relationship"
+          ],
+          "example": "Tempering hardened steel reduces brittleness while retaining useful hardness.",
+          "project": "Prepare a process-selection table for a shaft and a forming tool.",
+          "assessment": [
+            "Why is tempering commonly performed after hardening?"
+          ]
+        },
+        {
+          "title": "Material testing",
+          "teach": [
+            "Tensile, hardness, impact and fatigue tests",
+            "Test specimens and controlled variables",
+            "Reading results and uncertainty"
+          ],
+          "example": "A specimen extending 0.5 mm from an original gauge length of 50 mm has strain = 0.5/50 = 0.01.",
+          "project": "Design a supervised classroom comparison of hardness-test methods.",
+          "assessment": [
+            "Define engineering strain"
+          ]
+        },
+        {
+          "title": "Corrosion, wear and protection",
+          "teach": [
+            "Electrochemical corrosion basics",
+            "Abrasive, adhesive and fatigue wear",
+            "Coatings, lubrication and material pairing"
+          ],
+          "example": "A protective coating separates steel from moisture and oxygen, slowing corrosion.",
+          "project": "Create a corrosion-control plan for an outdoor steel frame.",
+          "assessment": [
+            "Name three corrosion-control methods"
+          ]
+        },
+        {
+          "title": "Material selection and failure analysis",
+          "teach": [
+            "Service conditions and failure modes",
+            "Cost, availability, manufacturability and sustainability",
+            "Evidence-based selection"
+          ],
+          "example": "A lightweight bracket may use aluminium if stiffness, fatigue, joining and cost requirements are satisfied.",
+          "project": "Select a material for a small pump support and justify the choice.",
+          "assessment": [
+            "List four factors in material selection"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Strength of Materials",
+      "track": "Engineer",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Calculate direct stress and strain",
+        "Analyse simple axial members and beams",
+        "Explain torsion and bending behaviour"
+      ],
+      "lessons": [
+        {
+          "title": "Loads, internal forces and free-body diagrams",
+          "teach": [
+            "Tension, compression, shear, bending and torsion",
+            "Support reactions and load paths",
+            "Free-body diagram conventions"
+          ],
+          "example": "A simply supported beam carrying a central 1 kN point load has equal reactions of 0.5 kN at each support.",
+          "project": "Draw free-body diagrams for a bracket and simply supported beam.",
+          "assessment": [
+            "Identify the internal action in a loaded shaft"
+          ]
+        },
+        {
+          "title": "Direct stress and strain",
+          "teach": [
+            "Normal stress σ = F/A",
+            "Normal strain ε = ΔL/L",
+            "Elastic behaviour and Hooke's law"
+          ],
+          "example": "A 20 kN load on 400 mm² gives σ = 50 N/mm² = 50 MPa.",
+          "project": "Calculate stress in three members with different cross-sections.",
+          "assessment": [
+            "A 5 kN force acts on 250 mm²; calculate stress"
+          ]
+        },
+        {
+          "title": "Elasticity and axial deformation",
+          "teach": [
+            "Young's modulus",
+            "Extension δ = FL/AE",
+            "Series members and compatibility"
+          ],
+          "example": "For F=10 kN, L=2 m, A=200 mm², E=200 GPa: δ = FL/AE = 0.5 mm.",
+          "project": "Estimate extension in a tie rod using a material datasheet.",
+          "assessment": [
+            "State the assumptions behind δ = FL/AE"
+          ]
+        },
+        {
+          "title": "Shear force and bending moment",
+          "teach": [
+            "Shear force diagrams",
+            "Bending moment diagrams",
+            "Sign conventions and critical sections"
+          ],
+          "example": "For a simply supported beam with a central point load W, maximum bending moment is WL/4.",
+          "project": "Draw SFD and BMD for a simply supported beam with one point load.",
+          "assessment": [
+            "Where is maximum bending moment for a central point load?"
+          ]
+        },
+        {
+          "title": "Bending stress and section properties",
+          "teach": [
+            "Neutral axis and second moment of area",
+            "Bending equation σ/y = M/I = E/R",
+            "Section modulus"
+          ],
+          "example": "For a rectangular section, I = bd³/12 about its centroidal horizontal axis.",
+          "project": "Compare I for two beam orientations with the same material area.",
+          "assessment": [
+            "Explain why beam depth strongly affects bending stiffness"
+          ]
+        },
+        {
+          "title": "Shaft torsion and design checks",
+          "teach": [
+            "Torque and angle of twist",
+            "Torsion equation for circular shafts",
+            "Power, torque and rotational speed"
+          ],
+          "example": "Power P = 2πNT/60; for 5 kW at 1000 rpm, T ≈ 47.7 N·m.",
+          "project": "Prepare a preliminary shaft calculation with stated assumptions and safety factors.",
+          "assessment": [
+            "Calculate torque from power and speed"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fluid Mechanics",
+      "track": "Engineer",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Explain fluid properties and pressure",
+        "Apply continuity and Bernoulli equations",
+        "Estimate flow and head in simple systems"
+      ],
+      "lessons": [
+        {
+          "title": "Fluid properties and units",
+          "teach": [
+            "Density, specific weight, specific gravity and viscosity",
+            "Newtonian fluid concept",
+            "SI units and dimensional checks"
+          ],
+          "example": "A 2 kg fluid occupying 0.0015 m³ has density ρ = m/V = 1333 kg/m³.",
+          "project": "Compare density and viscosity data for water, oil and air.",
+          "assessment": [
+            "Define dynamic viscosity and state its SI unit"
+          ]
+        },
+        {
+          "title": "Pressure and hydrostatics",
+          "teach": [
+            "Pressure p = F/A",
+            "Pressure variation p = ρgh",
+            "Absolute, gauge and atmospheric pressure"
+          ],
+          "example": "Water pressure at 2 m depth: p = 1000 × 9.81 × 2 = 19.62 kPa gauge.",
+          "project": "Draw a labelled water tank and calculate pressure at selected depths.",
+          "assessment": [
+            "Calculate water pressure at 3 m depth"
+          ]
+        },
+        {
+          "title": "Manometers and pressure measurement",
+          "teach": [
+            "Piezometers and U-tube manometers",
+            "Pressure head",
+            "Reading columns and sign conventions"
+          ],
+          "example": "A 0.20 m water column corresponds to head 0.20 m and pressure about 1.962 kPa.",
+          "project": "Sketch a U-tube manometer and annotate the pressure balance.",
+          "assessment": [
+            "What does a manometer measure?"
+          ]
+        },
+        {
+          "title": "Continuity and flow rate",
+          "teach": [
+            "Volume flow rate Q = Av",
+            "Mass flow rate ṁ = ρQ",
+            "Continuity in steady incompressible flow"
+          ],
+          "example": "Water flows through area 0.01 m² at 2 m/s: Q = 0.02 m³/s.",
+          "project": "Compare flow velocity at two pipe diameters for the same flow rate.",
+          "assessment": [
+            "A pipe area is 0.005 m² and velocity 3 m/s; find Q"
+          ]
+        },
+        {
+          "title": "Bernoulli equation and applications",
+          "teach": [
+            "Pressure, velocity and elevation heads",
+            "Assumptions and energy equation limitations",
+            "Venturi and nozzle principles"
+          ],
+          "example": "For ideal horizontal flow, p1/ρg + v1²/2g = p2/ρg + v2²/2g.",
+          "project": "Analyse a simplified nozzle using continuity and Bernoulli with assumptions stated.",
+          "assessment": [
+            "List three assumptions of ideal Bernoulli flow"
+          ]
+        },
+        {
+          "title": "Pipe losses, pumps and system curves",
+          "teach": [
+            "Major and minor losses",
+            "Pump head and hydraulic power",
+            "System resistance and efficiency"
+          ],
+          "example": "Hydraulic power Ph = ρgQH; for water, Q=0.01 m³/s and H=10 m gives about 981 W.",
+          "project": "Prepare a preliminary pump duty estimate for a small water supply system.",
+          "assessment": [
+            "Calculate hydraulic power for Q=0.005 m³/s and H=8 m"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Thermodynamics",
+      "track": "Engineer",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Use temperature, pressure and energy properties",
+        "Apply the first law to closed and open systems",
+        "Interpret basic gas and heat-engine processes"
+      ],
+      "lessons": [
+        {
+          "title": "Systems, properties and state",
+          "teach": [
+            "System, surroundings, boundary and control volume",
+            "Intensive and extensive properties",
+            "Pressure, temperature, specific volume and internal energy"
+          ],
+          "example": "A 4 kg gas with volume 2 m³ has specific volume v = V/m = 0.5 m³/kg.",
+          "project": "Classify examples of closed systems and control volumes.",
+          "assessment": [
+            "Differentiate intensive and extensive properties"
+          ]
+        },
+        {
+          "title": "Temperature, pressure and ideal gases",
+          "teach": [
+            "Temperature scales and pressure measurement",
+            "Ideal-gas equation pV=mRT",
+            "Gas constants and unit consistency"
+          ],
+          "example": "For 1 kg air at 100 kPa and 300 K, V = mRT/p ≈ 0.861 m³ using R=287 J/(kg·K).",
+          "project": "Create a spreadsheet to calculate ideal-gas state changes.",
+          "assessment": [
+            "State the ideal-gas equation and define its symbols"
+          ]
+        },
+        {
+          "title": "First law for closed systems",
+          "teach": [
+            "Heat, work and change in internal energy",
+            "Sign convention",
+            "Constant-volume and constant-pressure examples"
+          ],
+          "example": "If a system receives 500 kJ heat and does 120 kJ work, ΔU = Q − W = 380 kJ.",
+          "project": "Prepare an energy balance for a simple piston-cylinder example.",
+          "assessment": [
+            "Calculate ΔU when Q=250 kJ and W=90 kJ"
+          ]
+        },
+        {
+          "title": "Steady-flow energy equation",
+          "teach": [
+            "Enthalpy and flow work",
+            "Turbines, compressors, pumps and nozzles",
+            "Neglecting terms only with justification"
+          ],
+          "example": "For an ideal turbine with negligible kinetic and potential changes, work output per kg ≈ h1 − h2.",
+          "project": "Draw an energy-flow diagram for a pump and turbine.",
+          "assessment": [
+            "Why is enthalpy useful in open-system analysis?"
+          ]
+        },
+        {
+          "title": "Thermodynamic processes and cycles",
+          "teach": [
+            "Isothermal, isobaric, isochoric and adiabatic processes",
+            "P-V diagrams",
+            "Heat-engine efficiency"
+          ],
+          "example": "Thermal efficiency η = Wnet/Qin; if Qin=1000 kJ and Wnet=300 kJ, η=0.30 or 30%.",
+          "project": "Compare the energy transfers in an idealised cycle using a P-V sketch.",
+          "assessment": [
+            "Define thermal efficiency"
+          ]
+        },
+        {
+          "title": "Second law and entropy",
+          "teach": [
+            "Direction of natural processes",
+            "Heat-engine limits and reservoirs",
+            "Entropy as a property and energy quality"
+          ],
+          "example": "A real heat engine cannot convert all supplied heat into net work; some heat must be rejected.",
+          "project": "Create an energy-flow diagram showing input, useful output and rejected heat.",
+          "assessment": [
+            "State one implication of the second law"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Welding and Fabrication Technology",
+      "track": "Technologist",
+      "level": "Diploma / applied",
+      "outcomes": [
+        "Identify common welding processes and joint types",
+        "Interpret fabrication drawings and measurements",
+        "Plan quality checks and safe supervised workshop practice"
+      ],
+      "lessons": [
+        {
+          "title": "Workshop safety, PPE and risk assessment",
+          "teach": [
+            "Hazard identification and risk controls",
+            "PPE selection and ventilation",
+            "Fire prevention and supervised workshop procedures"
+          ],
+          "example": "A task risk assessment identifies hazards, estimates risk and specifies controls before work begins.",
+          "project": "Prepare a risk-assessment sheet for a supervised fabrication task.",
+          "assessment": [
+            "Explain the difference between a hazard and a risk"
+          ]
+        },
+        {
+          "title": "Weld processes and applications",
+          "teach": [
+            "Overview of arc, gas, resistance and solid-state welding",
+            "Process selection factors",
+            "Weld terminology and limitations"
+          ],
+          "example": "MIG/MAG uses a continuously fed wire electrode and shielding gas; process choice depends on material, thickness and production needs.",
+          "project": "Create a process-selection matrix for three non-hazardous sample fabrication jobs.",
+          "assessment": [
+            "Name two factors affecting welding-process selection"
+          ]
+        },
+        {
+          "title": "Joint design and welding symbols",
+          "teach": [
+            "Butt, lap, tee, corner and edge joints",
+            "Basic weld symbols and drawing interpretation",
+            "Fit-up and dimensional control"
+          ],
+          "example": "A fillet weld symbol identifies the weld type and size on a fabrication drawing.",
+          "project": "Annotate a simple bracket drawing with joint types and inspection dimensions.",
+          "assessment": [
+            "Sketch and label three common joint types"
+          ]
+        },
+        {
+          "title": "Fabrication measurement and layout",
+          "teach": [
+            "Datum selection and measuring tools",
+            "Marking-out, allowances and tolerance",
+            "Cutting plans and material utilisation"
+          ],
+          "example": "A 300 mm finished part requiring 2 mm trim allowance is laid out at 302 mm before final finishing, subject to process requirements.",
+          "project": "Prepare a cutting list and inspection plan for a simple plate bracket.",
+          "assessment": [
+            "Why is a datum important in marking-out?"
+          ]
+        },
+        {
+          "title": "Weld quality and inspection",
+          "teach": [
+            "Visual inspection concepts",
+            "Common discontinuity terminology",
+            "Dimensional checks and documentation"
+          ],
+          "example": "A visual inspection checks profile, continuity, dimensions and visible surface indications against the specified acceptance criteria.",
+          "project": "Design a weld inspection checklist using a sample drawing and stated acceptance standard.",
+          "assessment": [
+            "List four items checked during visual inspection"
+          ]
+        },
+        {
+          "title": "Fabrication project planning",
+          "teach": [
+            "Drawing review and bill of materials",
+            "Process sequence and quality gates",
+            "Costing, documentation and review"
+          ],
+          "example": "A process plan orders marking-out, preparation, fit-up, joining, inspection and finishing with quality checks at defined stages.",
+          "project": "Develop a documented plan for a small non-pressure support frame for supervised manufacture.",
+          "assessment": [
+            "List the information required before fabrication begins"
+          ]
+        }
+      ]
+    }
+  ],
+  "expansion_policy": "For courses not yet seeded, Wonder should create and save a full syllabus-aligned lesson sequence using the same schema before presenting the course as complete. Never label an AI-generated draft as an accredited syllabus without a supplied official course outline."
+}
