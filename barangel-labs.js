@@ -178,7 +178,7 @@ async function addOpenSourceShelf(root){
 const oldWorkshopShow=BW.views.workshops.show;
 BW.views.workshops.show=function(){oldWorkshopShow.call(this);addLessonShelf($('#v-workshops'),'workshop');addOpenSourceShelf($('#v-workshops'));};
 const oldMediaShow=BW.views.mediahub.show;
-BW.views.mediahub.show=function(){oldMediaShow.call(this);addLessonShelf($('#v-mediahub'),'media');};
+BW.views.mediahub.show=function(){oldMediaShow.call(this);addLessonShelf($('#v-mediahub'),'media');const r=$('#v-mediahub');if(r&&!r.querySelector('[data-open-approved-content]')){const b=document.createElement('section');b.className='ba-learning-shelf';b.innerHTML='<div class="ba-shelf-head"><div><span class="ba-shelf-kicker">BARANGEL APPROVED MEDIA NETWORK</span><h2>Channels, LoveWorld TV, Bible & publications</h2><p>Open the owner-curated directory of study channels, ministry broadcasts, Bible resources and barAngel originals.</p></div><button class="btn gold" data-open-approved-content>Open Channels & Content ↗</button></div>';r.appendChild(b);b.querySelector('button').onclick=()=>BW.go('channels');}};
 if(BW.views.university&&BW.views.university.show){
  const oldUniversityShow=BW.views.university.show;
  BW.views.university.show=function(...args){oldUniversityShow.apply(this,args);addLessonShelf($('#v-university'),'university');addOpenSourceShelf($('#v-university'));};
