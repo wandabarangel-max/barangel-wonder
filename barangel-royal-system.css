@@ -45,7 +45,9 @@ input:focus,textarea:focus,select:focus{border-color:#f3c85b!important;box-shado
 .hero{background:#10131b!important;border:1px solid #b28b42!important;box-shadow:0 18px 38px #0009!important}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 76% 24%,#38205f24,transparent 38%),linear-gradient(120deg,#08090d 0%,#10131b 48%,#171221 100%);z-index:0}
 .hero::after{background:linear-gradient(90deg,#08090df2 0%,#08090dce 44%,#08090d30 100%),linear-gradient(0deg,#08090d 0%,transparent 65%)!important}
-.hero-img{z-index:1;opacity:.9;filter:contrast(1.12) saturate(1.08)}\n.hero::after{z-index:2!important}\n.hero-in{z-index:3!important}
+.hero-img{z-index:1;opacity:.9;filter:contrast(1.12) saturate(1.08)}
+.hero::after{z-index:2!important}
+.hero-in{z-index:3!important}
 .hero-in{max-width:780px}
 .kick{color:#f3c85b!important;font-weight:900;letter-spacing:.2em}
 .hero h1{color:#ffe08a!important;text-shadow:0 3px 22px #000}
