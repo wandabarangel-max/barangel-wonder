@@ -238,11 +238,23 @@
   BW.views.technology = {
     async show() {
       const el=$('#v-technology'); if(el._built)return; el._built=1;
-      const [rows,atlas,visuals]=await Promise.all([
+      const [loadedRows,atlas,visuals]=await Promise.all([
         BW.data('technology',[]),
         BW.data('barangel_projects',{projects:[]}),
         BW.data('visual_library',{categories:[]})
       ]);
+      const rows=(Array.isArray(loadedRows)&&loadedRows.length)?loadedRows:[
+        {title:'Mechanical Systems & Machine Design',text:'Mechanisms, structures, shafts, bearings, gears and design methods.',overview:'Study how forces, motion, materials and geometry combine in machines.',points:['Statics','Dynamics','Machine elements','Design'],systems:['Linkages and mechanisms','Shafts, bearings and gears','Fasteners and joints'],pathway:['Engineering mathematics','Engineering drawing','Mechanics of materials','Machine design','CAD modelling']},
+        {title:'Engines & Automotive Engineering',text:'Internal-combustion engines, electric drivetrains, cooling, lubrication and diagnostics.',overview:'Understand energy conversion, engine subsystems and vehicle power flow.',points:['Engine cycles','Cooling','Lubrication','Power transmission'],systems:['Petrol and diesel engines','Electric motors and drivetrains','Cooling and lubrication','Transmission and final drive'],pathway:['Thermodynamics','Fluid mechanics','Engine components','Power transmission','Diagnostics']},
+        {title:'Thermodynamics & Heat Transfer',text:'Energy, work, heat, cycles, conduction, convection and radiation.',overview:'Build foundations for engines, refrigeration, power plants and thermal systems.',points:['First law','Second law','Heat engines','Heat exchangers'],systems:['Energy balances','Power and refrigeration cycles','Heat exchangers'],pathway:['Basic physics','First law','Second law','Heat transfer','Thermal analysis']},
+        {title:'Fluid Mechanics & Hydraulic Systems',text:'Pressure, flow, continuity, Bernoulli principles, pumps and turbines.',overview:'Connect fluid properties and conservation laws to real systems.',points:['Pressure','Flow','Pumps','Hydraulics'],systems:['Pipe flow','Pumps and turbines','Hydraulic actuators','Water distribution'],pathway:['Fluid properties','Hydrostatics','Continuity','Bernoulli equation','Pipe losses']},
+        {title:'CAD, CAD/CAM & Digital Manufacturing',text:'2D drawings, parametric 3D models, assemblies, CAM and CNC foundations.',overview:'Move from a design brief to a dimensioned drawing, editable model and manufacturable part.',points:['FreeCAD','OpenSCAD','CAD drawings','CAM'],systems:['Sketches and constraints','Parametric features','Assemblies and drawings'],pathway:['Engineering drawing','Sketch constraints','3D features','Assemblies','CAM fundamentals']},
+        {title:'Materials, Welding & Fabrication',text:'Material properties, joining processes, workshop practice and quality inspection.',overview:'Select materials and processes based on function, cost, performance and safe practice.',points:['Metals','Welding','Machining','Quality'],systems:['Ferrous and non-ferrous materials','Welding process families','Machining operations','Inspection'],pathway:['Material properties','Workshop measurement','Joining processes','Machining','Inspection']},
+        {title:'Electrical, Electronics & Power',text:'Circuits, motors, generators, power electronics, batteries and renewable energy.',overview:'Learn how electrical energy is generated, converted, stored and controlled.',points:['Circuits','Motors','Generators','Batteries'],systems:['DC and AC circuits','Electric machines','Power converters','Energy storage'],pathway:['Electrical quantities','Circuit laws','Electromagnetism','Motors and generators','Power electronics']},
+        {title:'Robotics, Control & Mechatronics',text:'Sensors, actuators, feedback, embedded systems and robotic mechanisms.',overview:'Integrate mechanical, electrical and computational subsystems into useful machines.',points:['Sensors','Control','Actuators','Robotics'],systems:['Sensors and signal conditioning','Motors and actuators','Feedback control','Robot kinematics'],pathway:['Mechanics','Electronics','Programming','Sensors','Control systems']},
+        {title:'Python, AI & Computing',text:'Programming, data, machine learning, computer vision and AI systems.',overview:'Use computational thinking to automate calculations and analyse data.',points:['Python','Data','Machine learning','Computer vision'],systems:['Programming fundamentals','Data processing','Machine learning workflows'],pathway:['Python basics','Functions and classes','Data structures','Numerical computing','Machine learning']},
+        {title:'Energy, Water & African Innovation',text:'Renewable power, storage, water systems, agriculture and locally maintainable technology.',overview:'Develop evidence-led solutions around real needs, affordability, skills and maintainability.',points:['Solar','Storage','Water','Agriculture'],systems:['Solar and hybrid power','Battery systems','Pumps and water treatment','Agricultural machinery'],pathway:['Energy fundamentals','Solar systems','Storage','Water technology','Agricultural mechanisation']}
+      ];
       const projects=atlas.projects||[];
       const visualCategories=visuals.categories||[];
       el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Research, invention and practical technology — from foundational principles to advanced systems.</p>' + rows.map((r,i)=>
@@ -283,14 +295,22 @@
   BW.views.universe = {
     async show() {
       const el = $('#v-universe'); if (el._built) return; el._built = 1;
-      const rows = await BW.data('universe', []);
-      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Universe</h2><div class="grid">` + rows.map((r, i) => `
-        <div class="ucard" data-i="${i}">${BW.img(r.slot, r.title)}<div class="ui"><h3>${esc(r.title)}</h3><small class="mut">${esc(r.text)}</small>
-        <div class="btns" style="margin-top:8px"><button class="btn sm" data-a="img">Generate Image</button><button class="btn sm" data-a="vid">Generate Video</button><button class="btn sm pur" data-a="ask">Ask Wonder</button></div></div></div>`).join('') + '</div>';
+      let rows = await BW.data('universe', []);
+      if(!Array.isArray(rows)||!rows.length) rows=[
+        {title:'SHAMAYIM Mobility & SHAMAYIM R1',text:'A research and concept stream for future mobility, hybrid energy, vehicle systems and responsible prototyping.',prompt:'Develop a clearly labelled concept study for SHAMAYIM R1. Separate established engineering from speculative ideas.'},
+        {title:'barAngel Energy Systems',text:'Generation, conversion, storage, microgrids, batteries and resilient energy access.',prompt:'Build a first-principles learning and research pathway for hybrid energy systems.'},
+        {title:'African Advanced Manufacturing',text:'Fabrication, machining, automation, materials, tooling and locally maintainable production.',prompt:'Research practical advanced manufacturing opportunities for African workshops and small industries.'},
+        {title:'Water & Environmental Technology',text:'Pumping, treatment, harvesting, monitoring and responsible water infrastructure.',prompt:'Explain water engineering systems and identify practical project opportunities.'},
+        {title:'Robotics & Intelligent Machines',text:'Mechatronics, sensors, actuators, control systems, machine vision and automation.',prompt:'Create a staged robotics learning path from mechanics and electronics to control.'},
+        {title:'barAngel Virtual University',text:'A connected learning world for engineering, AI, invention, research and practical skills.',prompt:'Design an integrated barAngel University learning journey across engineering and AI.'},
+        {title:'African Future Systems & Design',text:'African-rooted future design grounded in real engineering, usefulness and human benefit.',prompt:'Develop an African-rooted technology concept with engineering constraints and validation stages.'}
+      ];
+      el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Universe</h2><p class="mut">A connected world of learning, engineering research, creative concepts and practical development. Open a field to study it, explore references or develop a project.</p><div class="ba-universe-launch"><button type="button" data-go="university">Virtual University</button><button type="button" data-go="workshops">Workshops & Labs</button><button type="button" data-go="technology">Engineering Fields</button><button type="button" data-go="agents">AI Council</button></div><div class="grid">' + rows.map((r, i) => '<div class="ucard" data-i="'+i+'">'+(r.slot?BW.img(r.slot,r.title):'<div class="ba-universe-art">✦ BARANGEL · '+esc(r.title)+'</div>')+'<div class="ui"><h3>'+esc(r.title)+'</h3><small class="mut">'+esc(r.text)+'</small><div class="btns" style="margin-top:8px"><button class="btn sm" data-a="img">Generate Image</button><button class="btn sm" data-a="vid">Generate Video</button><button class="btn sm pur" data-a="ask">Ask Wonder</button></div></div></div>').join('') + '</div>';
       el.onclick = e => {
+        const go=e.target.closest('[data-go]');if(go){BW.go(go.dataset.go);return;}
         const a = e.target.closest('[data-a]'), c = e.target.closest('.ucard'); if (!a || !c) return;
         const r = rows[+c.dataset.i];
-        if (a.dataset.a === 'ask') BW.ask(`Tell me the story and design ideas behind "${r.title}": ${r.text}`, { mode: 'creative' });
+        if (a.dataset.a === 'ask') BW.ask((r.prompt||'Explore the story and engineering ideas behind '+r.title)+' Context: '+r.text+' Clearly distinguish established engineering from creative concepts.', { mode: 'creative' });
         else { BW.go('studio'); setTimeout(() => BW.studio && BW.studio.open({ tab: a.dataset.a === 'img' ? 'image' : 'video', prompt: r.prompt || r.title }), 60); }
       };
     }
