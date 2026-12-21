@@ -8,7 +8,7 @@
  const nav=document.getElementById('nav');
  if(!top||!nav||window.__BA_DIRECTIONAL_NAV__)return;
  window.__BA_DIRECTIONAL_NAV__=true;
- const positions=new WeakMap();
+ let positions=new WeakMap();
  let lastWindow=Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
  let hidden=false,raf=false;
  const threshold=5,topEdge=18;
