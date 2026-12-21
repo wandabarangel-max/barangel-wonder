@@ -43,8 +43,16 @@ def _load_barangel_content():
     """Expose a compact owner-approved channel and publication index to Wonder AI."""
     root = Path(__file__).resolve().parent / "data"
     try:
-        channels = json.loads((root / "barangel_channels.json").read_text(encoding="utf-8"))
-        articles = json.loads((root / "barangel_articles.json").read_text(encoding="utf-8"))
+        try:
+            import store
+            channels = store.load_data("barangel_channels", None)
+            articles = store.load_data("barangel_articles", None)
+        except Exception:
+            channels, articles = None, None
+        if channels is None:
+            channels = json.loads((root / "barangel_channels.json").read_text(encoding="utf-8"))
+        if articles is None:
+            articles = json.loads((root / "barangel_articles.json").read_text(encoding="utf-8"))
         approved_channels = [
             {k: row.get(k) for k in ("title", "category", "platform", "url", "description", "source_type")}
             for row in channels if isinstance(row, dict) and row.get("approved") is True
