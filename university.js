@@ -4,13 +4,23 @@
   const TRACKS = {
     Engineer: ['Mathematics for engineers', 'Physics and mechanics', 'Engineering drawing and CAD', 'Materials science', 'Strength of materials', 'Fluid mechanics', 'Thermodynamics', 'Heat transfer', 'Machine design', 'Manufacturing processes', 'Electrical circuits', 'Electronics and power', 'Control systems', 'Robotics and mechatronics', 'Automotive systems', 'Energy systems and batteries', 'Renewable energy engineering', 'Water and environmental engineering', 'Engineering project management', 'Research methods and innovation'],
     Technologist: ['Workshop safety and measurement', 'Welding and fabrication', 'Machining and CNC', 'Hydraulics and pneumatics', 'Engine systems', 'Diagnostics and testing', 'Computing fundamentals', 'Python programming', 'Artificial intelligence basics', 'Data and spreadsheets'],
-    Technician: ['Basic tools and fasteners', 'Vehicle maintenance', 'Electrical wiring basics', 'Cooling and lubrication', 'Brakes and suspension', 'Fuel and ignition systems', 'Solar system installation', 'Financial literacy for small business', 'Online income and digital skills', 'Entrepreneurship and barAngel Technology']
+    Technician: ['Basic tools and fasteners', 'Vehicle maintenance', 'Electrical wiring basics', 'Cooling and lubrication', 'Brakes and suspension', 'Fuel and ignition systems', 'Solar system installation', 'Financial literacy for small business', 'Online income and digital skills', 'Entrepreneurship and barAngel Technology'],
+    Civil: ['Engineering surveying and geomatics', 'Construction materials and testing', 'Structural analysis fundamentals', 'Reinforced concrete design principles', 'Steel structures fundamentals', 'Geotechnical engineering and soil mechanics', 'Highway and transportation engineering', 'Water supply and sanitation engineering', 'Hydrology and drainage', 'Construction planning and site management', 'Building services and sustainability', 'GIS and infrastructure mapping'],
+    Electrical: ['Circuit theory and network analysis', 'Electrical machines and transformers', 'Power generation and distribution', 'Power electronics and converters', 'Electrical measurements and instrumentation', 'Electrical installation design', 'Protection systems and switchgear', 'Renewable power systems', 'Electric drives and motor control', 'Embedded systems fundamentals', 'Digital electronics and logic design', 'Electrical safety and standards'],
+    Chemical: ['Chemical process principles', 'Material and energy balances', 'Fluid flow in process systems', 'Heat and mass transfer', 'Reaction engineering fundamentals', 'Separation processes', 'Process control and instrumentation', 'Industrial chemistry and materials', 'Process safety and environmental management', 'Biochemical engineering introduction'],
+    Computer: ['Computer systems and architecture', 'Programming with Python', 'Algorithms and data structures', 'Web development fundamentals', 'Databases and SQL', 'Computer networks and internet systems', 'Operating systems and Linux', 'Cybersecurity fundamentals', 'Software engineering and testing', 'Cloud computing concepts', 'Artificial intelligence and machine learning', 'Data science and visualisation', 'Computer vision and image processing', 'Internet of Things and edge computing'],
+    Mechatronics: ['Sensors and transducers', 'Actuators and electric drives', 'Microcontrollers and embedded C', 'PLC programming and automation', 'Feedback and control systems', 'Robotics kinematics fundamentals', 'Robot perception and machine vision', 'Industrial automation systems', 'Digital twins and simulation', 'System integration and prototyping'],
+    Science: ['General physics and measurement', 'Classical mechanics', 'Electricity and magnetism', 'Waves, optics and modern physics', 'General chemistry and atomic structure', 'Organic chemistry fundamentals', 'Inorganic chemistry and materials', 'Biology and cell systems', 'Human physiology and biomedical science', 'Earth science and geology', 'Climate and environmental science', 'Scientific method and laboratory practice'],
+    Mathematics: ['Algebra and functions', 'Trigonometry and geometry', 'Calculus I: limits and differentiation', 'Calculus II: integration', 'Differential equations', 'Linear algebra and matrices', 'Probability and statistics', 'Numerical methods and computation', 'Discrete mathematics and logic', 'Operations research and optimisation'],
+    Agriculture: ['Soil science and fertility', 'Crop science and plant systems', 'Agricultural machinery and mechanisation', 'Irrigation and water management', 'Post-harvest engineering and storage', 'Food processing fundamentals', 'Precision agriculture and sensors', 'Agricultural renewable energy', 'Farm structures and environmental control', 'Agri-business and value addition'],
+    BuiltEnvironment: ['Architecture and building science', 'Building information modelling (BIM)', 'Urban planning and infrastructure', 'Quantity surveying fundamentals', 'Building services engineering', 'Sustainable construction and materials', 'Landscape and environmental design'],
+    Research: ['Engineering research methods', 'Technical writing and documentation', 'Experimental design and uncertainty', 'Data analysis with Python', 'Project planning and budgeting', 'Intellectual property and responsible innovation', 'Entrepreneurship and product development']
   };
   const FACULTY = [['Dr. Ada', 'Mathematics and physics', 'study'], ['Prof. Kasozi', 'Mechanical and thermodynamics', 'engineer'], ['Eng. Nakato', 'Automotive and electrical', 'engineer'], ['Mx. Tesla Lab', 'Energy and frontier ideas (labelled)', 'research'], ['Coach Mbale', 'Workshop and practical skills', 'study'], ['Sister Grace', 'Ethics, faith and wisdom', 'faith']];
   const KEY = 'bw_uni';
   let P; try { P = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { P = {}; }
   const save = () => localStorage.setItem(KEY, JSON.stringify(P));
-  const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t[0] + (i + 1), track: t, title })));
+  const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t + (i + 1), track: t, title })));
   const ALL = modules();
 
   /* ---------- SM-2 flashcards ---------- */
@@ -40,16 +50,16 @@
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
         <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
       </div></section>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button></div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn" id="u-ai-directory">AI directory</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
     const show = t => {
       $$tabs(root, t);
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
-        const id = t[0] + (i + 1), d = done[id];
-        return `<div class="mod"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Completed' : 'Not started'}</small></div>
-          <button class="btn sm" data-lesson="${id}">${d ? 'Review' : 'Start'}</button><button class="btn sm" data-cards="${id}">Cards</button></div>`;
+        const id = t + (i + 1), d = done[id];
+        const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
+        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Completed' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Review lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
       }).join('');
       root.dataset.track = t;
     };
@@ -76,6 +86,7 @@
     $('#u-cards').onclick = flashcards;
     $('#u-fac').onclick = faculty;
     $('#u-resources').onclick = resources;
+    $('#u-ai-directory').onclick = aiDirectory;
   }
   function $$tabs(root, t) { root.querySelectorAll('#u-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
@@ -129,6 +140,37 @@
     ];
     const sheet=BW.sheet(`<h3>barAngel University · Open Knowledge Network</h3><p class="mut">A curated starting directory for courses, textbooks, datasets, research and educational media. Availability and reuse rights vary; check each source's terms.</p><div class="list">${items.map(x=>`<a class="item" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b><small class="mut">${esc(x[1])}</small></a>`).join('')}</div><div class="btns"><button class="btn gold" id="u-resource-plan">Build a study plan from these libraries</button><button class="btn" id="u-resource-search">Research a topic</button></div>`);
     sheet.addEventListener('click',e=>{if(e.target.closest('#u-resource-plan')){sheet.close();BW.ask('Build a barAngel University study plan using free, openly available courses, textbooks, datasets and educational videos. Prioritise mechanical engineering, AI, robotics, energy, manufacturing and African innovation. Include direct source links, prerequisites, practical projects and licensing cautions.',{mode:'study'});}if(e.target.closest('#u-resource-search')){sheet.close();BW.go('workspace');}});
+  }
+
+  function aiDirectory() {
+    const tools = [
+      ['ChatGPT','General assistant · learning, analysis and creation','https://chatgpt.com/','GENERAL'],
+      ['Claude','Writing, reasoning and long-document analysis','https://claude.ai/','GENERAL'],
+      ['Google Gemini','Multimodal assistant and Google ecosystem','https://gemini.google.com/','GENERAL'],
+      ['Microsoft Copilot','General assistant and Microsoft productivity','https://copilot.microsoft.com/','GENERAL'],
+      ['GitHub Copilot','AI coding assistant for software development','https://github.com/features/copilot','CODING'],
+      ['Praxiom AI','LoveWorld-linked thinking partner for research, writing and Bible study','https://praxiomai.io/','LOVEWORLD'],
+      ['LoveWorld App Store','Official app-store route for LoveWorld digital tools','https://web.lwappstore.com/','LOVEWORLD'],
+      ['Perplexity','Web research and source-linked answers','https://www.perplexity.ai/','RESEARCH'],
+      ['Google NotebookLM','Research assistant grounded in your own sources','https://notebooklm.google.com/','RESEARCH'],
+      ['Google AI Studio','Experiment with Gemini models and prototypes','https://aistudio.google.com/','DEVELOP'],
+      ['Hugging Face','Explore AI models, datasets and demos','https://huggingface.co/','DEVELOP'],
+      ['DeepSeek','General AI assistant and reasoning tools','https://chat.deepseek.com/','GENERAL'],
+      ['Mistral Le Chat','General assistant from Mistral AI','https://chat.mistral.ai/','GENERAL'],
+      ['Meta AI','General assistant from Meta','https://www.meta.ai/','GENERAL'],
+      ['Grok','General assistant from xAI','https://grok.com/','GENERAL'],
+      ['Qwen Chat','General assistant and multimodal models','https://chat.qwen.ai/','GENERAL'],
+      ['Kimi','AI assistant for research and long-context tasks','https://www.kimi.com/','GENERAL'],
+      ['Poe','Multi-model assistant platform','https://poe.com/','GENERAL'],
+      ['Cursor','AI-assisted code editor','https://www.cursor.com/','CODING'],
+      ['Replit','Online coding workspace with AI tools','https://replit.com/','CODING'],
+      ['Vercel v0','AI-assisted interface and frontend prototyping','https://v0.dev/','CODING'],
+      ['OpenRouter','Model discovery and API routing platform','https://openrouter.ai/','DEVELOP'],
+      ['Khan Academy Khanmigo','AI-supported learning tools','https://www.khanacademy.org/khan-labs','LEARNING']
+    ];
+    const sheet = BW.sheet(`<div class="ba-ai-head"><span class="badge">BARANGEL AI NETWORK</span><h2>Explore the AI ecosystem</h2><p class="mut">A curated launchpad for independent AI services. These are external websites, not all connected to Wonder. Availability, account requirements and free limits vary by provider.</p><input id="ba-ai-filter" type="search" placeholder="Search AI tools or categories"></div><div class="ba-ai-grid" id="ba-ai-grid">${tools.map((x,i)=>`<a class="ba-ai-card" href="${x[2]}" target="_blank" rel="noopener noreferrer" data-ai="${esc((x[0]+' '+x[1]+' '+x[3]).toLowerCase())}"><div class="ba-ai-symbol">${esc(x[0].split(/\s+/).map(y=>y[0]).slice(0,2).join(''))}</div><div><small>${esc(x[3])}</small><b>${esc(x[0])}</b><p>${esc(x[1])}</p><span>Open official site ↗</span></div></a>`).join('')}</div><p class="mut ba-ai-foot">Safety note: use official domains, review privacy settings before uploading personal or school files, and verify important answers with trusted sources.</p>`);
+    const filter = sheet.querySelector('#ba-ai-filter');
+    filter.addEventListener('input',()=>{const q=filter.value.toLowerCase().trim();sheet.querySelectorAll('[data-ai]').forEach(el=>el.hidden=!el.dataset.ai.includes(q));});
   }
 
   function faculty() {
