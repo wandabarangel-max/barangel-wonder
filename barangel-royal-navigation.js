@@ -42,5 +42,6 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-  window.addEventListener('hashchange',paintActive);\n  window.BA_NAV={open,close,groups,paintActive};
+  window.addEventListener('hashchange',paintActive);
+  window.BA_NAV={open,close,groups,paintActive};
 })();
