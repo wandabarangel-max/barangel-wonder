@@ -12,7 +12,13 @@ if ! python3 -m venv --help >/dev/null 2>&1; then
   echo "Python venv support is missing. Install python3-venv, then rerun this script."
   exit 1
 fi
-python3 -m venv .venv
+if ! python3 -m venv .venv; then
+  echo "Installing the Ubuntu venv support package..."
+  rm -rf .venv
+  sudo apt-get update
+  sudo apt-get install -y python3-venv
+  python3 -m venv .venv
+fi
 source .venv/bin/activate
 python -m pip install --upgrade pip wheel
 python -m pip install -r requirements-lab.txt
