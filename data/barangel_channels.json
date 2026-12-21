@@ -15,7 +15,8 @@
       "TV",
       "sermons",
       "teaching"
-    ]
+    ],
+    "embed_url": "https://www.youtube-nocookie.com/embed/videoseries?list=UUSScspbCw2WuN5sIXK2yNRA"
   },
   {
     "id": "cloveworld-live",
@@ -514,6 +515,24 @@
       "encyclopedia",
       "reference",
       "background"
+    ]
+  },
+  {
+    "id": "bibleproject-youtube",
+    "title": "BibleProject — YouTube Videos",
+    "category": "Bible & Scripture Study",
+    "platform": "youtube",
+    "channel_name": "BibleProject",
+    "handle": "@bibleproject",
+    "url": "https://www.youtube.com/@bibleproject",
+    "description": "BibleProject's official video channel for biblical book overviews and theme studies. Compare explanations with the cited Scripture passages.",
+    "source_type": "Independent Bible education",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "YouTube",
+      "videos",
+      "study"
     ]
   }
 ]
