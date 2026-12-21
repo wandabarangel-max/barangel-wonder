@@ -150,7 +150,7 @@ Open `https://wandabarangel-max.github.io/barangel-wonder/admin.html`.
 
 ## AI provider integrations
 
-See `cloudflare/README.md` for Cloudflare account setup, free quotas, deployment and secret configuration. See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the provider catalogue and [`PROVIDER-KEY-SETUP.md`](PROVIDER-KEY-SETUP.md) for official key pages, secure setup, and the new Admin bulk-import format. Movie Hub can build a multi-scene storyboard and reel; individual AI video clips may require trial credits or paid balance. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
+Cloudflare resources in `cloudflare/README.md` are optional experiments only; Vercel remains the primary backend and does not depend on Cloudflare. See [`FREE-AI-PROVIDERS.md`](FREE-AI-PROVIDERS.md) for the provider catalogue and [`PROVIDER-KEY-SETUP.md`](PROVIDER-KEY-SETUP.md) for official key pages, secure setup, and the new Admin bulk-import format. Movie Hub can build a multi-scene storyboard and reel; individual AI video clips may require trial credits or paid balance. OpenRouter chat now uses its dynamic `openrouter/free` router, so model availability can change without a code edit.
 
 ## Honest limits
 
