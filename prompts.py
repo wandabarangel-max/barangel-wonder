@@ -39,6 +39,28 @@ def _load_barangel_knowledge():
         return ""
 
 
+def _load_barangel_content():
+    """Expose a compact owner-approved channel and publication index to Wonder AI."""
+    root = Path(__file__).resolve().parent / "data"
+    try:
+        channels = json.loads((root / "barangel_channels.json").read_text(encoding="utf-8"))
+        articles = json.loads((root / "barangel_articles.json").read_text(encoding="utf-8"))
+        approved_channels = [
+            {k: row.get(k) for k in ("title", "category", "platform", "url", "description", "source_type")}
+            for row in channels if isinstance(row, dict) and row.get("approved") is True
+        ]
+        approved_articles = [
+            {k: row.get(k) for k in ("title", "category", "source", "url", "summary")}
+            for row in articles if isinstance(row, dict) and row.get("approved") is True
+        ]
+        return ("OWNER-APPROVED CHANNELS:\n" + json.dumps(approved_channels, ensure_ascii=False)[:9000]
+                + "\n\nOWNER-APPROVED ARTICLES AND PUBLICATIONS:\n"
+                + json.dumps(approved_articles, ensure_ascii=False)[:5000])
+    except (OSError, ValueError, TypeError):
+        return ""
+
+
+
 BASE = """You are WONDER AI, the intelligence of barAngel Technology.
 
 IDENTITY
@@ -121,6 +143,9 @@ def build(mode="general", agent=None):
     knowledge = _load_barangel_knowledge()
     if knowledge:
         parts.append("BARANGEL PROJECT, KINGDOM, UNIVERSE AND VIRTUAL UNIVERSITY KNOWLEDGE (curated owner-provided context; respect status labels and do not present concepts as proven facts):\n" + knowledge)
+    approved_content = _load_barangel_content()
+    if approved_content:
+        parts.append("BARANGEL OWNER-APPROVED CONTENT DIRECTORY (recommend only these entries as curated channels/publications; never call other sources official or approved):\n" + approved_content)
     if isinstance(agent, dict) and agent.get("name"):
         a = [f"YOU ARE NOW THE AGENT \"{str(agent['name'])[:60]}\"."]
         if agent.get("role"):
