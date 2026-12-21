@@ -60,9 +60,9 @@
     const saved = localStorage.getItem('bw_backends') || localStorage.getItem('bw_backend') || '';
     const preferred = saved ? saved.split(String.fromCharCode(10)).flatMap(x => x.split(/[;,]+/)) : [];
     const defaults = window.BW_BACKENDS || [window.BW_BACKEND || ''];
-    // Keep owner-selected order, but always append configured fallback hosts.
-    // This prevents a stale/single saved Render URL from disabling Hugging Face failover.
-    return [...new Set([...preferred, ...defaults].map(x => {
+    // Keep configured defaults first so Vercel remains primary on GitHub Pages
+    // and the same-origin Vercel deployment; append user-saved hosts as fallbacks.
+    return [...new Set([...defaults, ...preferred].map(x => {
       let value = String(x || '').trim();
       while (value.endsWith('/')) value = value.slice(0, -1);
       try { const u = new URL(value); return (u.protocol === 'https:' || u.protocol === 'http:') ? value : ''; }
@@ -73,7 +73,7 @@
   BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
   BW.api = async (path, opt = {}) => {
     const directChat = /^\/api\/chat(?:\/stream)?$/.test(path);
-    const bases = directChat && window.BW_CLOUD_API ? [...new Set([window.BW_CLOUD_API, ...BW.backends()])] : BW.backends();
+    const bases = directChat && window.BW_CLOUD_API ? [...new Set([...BW.backends(), window.BW_CLOUD_API])] : BW.backends();
     if (!bases.length) throw new Error('NO_BACKEND');
     const tok = BW.adminToken();
     let body;
@@ -100,7 +100,7 @@
   // Consume server-sent chat events; try the next backend if connection fails before tokens arrive.
   BW.apiStream = async (path, opt = {}, onEvent = () => {}) => {
     const directChat = /^\/api\/chat(?:\/stream)?$/.test(path);
-    const bases = directChat && window.BW_CLOUD_API ? [...new Set([window.BW_CLOUD_API, ...BW.backends()])] : BW.backends();
+    const bases = directChat && window.BW_CLOUD_API ? [...new Set([...BW.backends(), window.BW_CLOUD_API])] : BW.backends();
     if (!bases.length) throw new Error('NO_BACKEND');
     const tok = BW.adminToken();
     let last;
