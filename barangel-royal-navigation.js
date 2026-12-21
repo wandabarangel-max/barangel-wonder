@@ -1,0 +1,47 @@
+/* barAngel connected navigation drawer — one route map for mobile and desktop */
+(function(){
+  'use strict';
+  const BW=window.BW;
+  if(!BW||window.__baRoyalNavInstalled)return;
+  window.__baRoyalNavInstalled=true;
+  const groups=[
+    {name:'Discover',items:[['home','Home','House'],['wonder','Wonder AI','Chat, create and ask'],['explore','Explore','Research and discover'],['library','Library & Browser','Knowledge and resources'],['channels','Channels & Content','Approved channels and publications'],['mediahub','Media Hub','Learning and media'],['feed','Live Feed','Latest updates']]},
+    {name:'Create & Build',items:[['studio','Creation Studio','Images and video'],['movie','Movie Hub','Stories and cinematic work'],['technology','Technology','Engineering and invention'],['workshops','Workshops & Labs','Interactive experiments'],['agents','AI Agents','Specialist assistants']]},
+    {name:'Learn & Research',items:[['university','Virtual University','Courses and study'],['workspace','Intelligence Workspace','Research and projects']]},
+    {name:'World & Civilization',items:[['universe','SHAMAYIM Universe','Explore the universe'],['worlds','Story Worlds','Interactive experiences'],['kingdom','barAngel Kingdom','Institutions and systems']]}
+  ];
+  function close(){
+    const d=document.getElementById('ba-nav-drawer');
+    if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('ba-nav-open');
+    const b=document.getElementById('ba-menu-button');if(b)b.setAttribute('aria-expanded','false');
+  }
+  function paintActive(){
+    const current=String(BW.cur||location.hash.replace(/^#\/?/, '').split('/')[0]||'home');
+    document.querySelectorAll('.ba-nav-link').forEach(a=>{const on=a.dataset.go===current;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  }
+  function open(){
+    let d=document.getElementById('ba-nav-drawer');
+    if(!d){
+      d=document.createElement('div');d.id='ba-nav-drawer';d.setAttribute('aria-hidden','false');
+      d.innerHTML='<button class="ba-nav-scrim" data-ba-close aria-label="Close navigation"></button><aside class="ba-nav-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><div class="ba-nav-brand"><div><span>barAngel</span><small>WONDER AI · SHAMAYIM</small></div><button class="ba-nav-close" data-ba-close aria-label="Close">×</button></div><div class="ba-nav-groups">'+groups.map(g=>'<section><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button class="ba-nav-link" data-go="'+i[0]+'"><span class="ba-nav-mark"></span><span><b>'+i[1]+'</b><small>'+i[2]+'</small></span><i>›</i></button>').join('')+'</div></section>').join('')+'</div><div class="ba-nav-foot">FROM IMAGINATION TO INNOVATION</div></aside>';
+      document.body.appendChild(d);
+      d.addEventListener('click',e=>{
+        if(e.target.closest('[data-ba-close]')){close();return;}
+        if(e.target.closest('[data-go]'))close();
+      });
+    }
+    d.classList.add('open');d.setAttribute('aria-hidden','false');document.body.classList.add('ba-nav-open');paintActive();
+    const b=document.getElementById('ba-menu-button');if(b)b.setAttribute('aria-expanded','true');
+  }
+  function bind(){
+    const b=document.getElementById('ba-menu-button');
+    if(b){b.setAttribute('aria-controls','ba-nav-drawer');b.setAttribute('aria-expanded','false');b.addEventListener('click',open);}
+    const more=document.querySelector('#nav [data-v="more"]');
+    if(more){more.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open();},true);more.setAttribute('aria-label','Open all barAngel sections');}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+  window.addEventListener('hashchange',paintActive);
+  window.BA_NAV={open,close,groups,paintActive};
+})();
