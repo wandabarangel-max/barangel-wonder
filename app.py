@@ -427,40 +427,14 @@ def api_content_search():
     q = (request.args.get("q") or "").strip()[:200]
     if len(q) < 2:
         return fail("Enter at least two characters to search approved learning sources.")
-    channels = _approved_content_catalog()
-    approved_hosts = set()
-    approved_video_names = set()
-    for row in channels:
-        host = (urlparse(str(row.get("url") or "")).hostname or "").lower()
-        if host:
-            approved_hosts.add(host.removeprefix("www."))
-        if str(row.get("platform") or "").lower() == "youtube":
-            for value in (row.get("channel_name"), row.get("title"), row.get("handle")):
-                if value:
-                    approved_video_names.add(re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip())
     src = request.args.get("src", "all")
-    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video"):
+    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video", "images"):
         src = "all"
     found = search.run(q, src)
-    filtered = {}
-    for group, rows in (found.get("results") or {}).items():
-        kept = []
-        for row in rows or []:
-            if not isinstance(row, dict):
-                continue
-            host = (urlparse(str(row.get("url") or "")).hostname or "").lower().removeprefix("www.")
-            if group == "video" or row.get("source") == "youtube":
-                channel_name = re.sub(r"[^a-z0-9]+", " ", str(row.get("snippet") or row.get("channel_title") or "").lower()).strip()
-                if channel_name and any(channel_name == name or channel_name in name or name in channel_name
-                                        for name in approved_video_names if name):
-                    kept.append(row)
-            elif host and any(host == allowed or host.endswith("." + allowed) for allowed in approved_hosts):
-                kept.append(row)
-        if kept:
-            filtered[group] = kept[:20]
-    return jsonify(ok=True, results=filtered, approved_only=True,
-                   source_policy="Only owner-approved domains and video channels are included.",
-                   result_count=sum(len(v) for v in filtered.values()),
+    results = found.get("results") or {}
+    return jsonify(ok=True, results=results, approved_only=True,
+                   source_policy="Only owner-approved source domains, exact social profiles and approved video channels are included.",
+                   result_count=sum(len(v) for v in results.values()),
                    errors=found.get("errors") or {})
 
 # ---------------------------------------------------------- AI research ----
