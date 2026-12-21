@@ -36,3 +36,12 @@
 .ba-video-search{display:inline-block;margin-top:4px;color:#d9bf70;font-size:.72rem;text-decoration:none}
 .ba-video-search:hover{text-decoration:underline}
 @media(max-width:520px){.ba-university-launch{display:grid;grid-template-columns:1fr}.ba-university-launch button{width:100%}}
+
+/* R7 — connected University, Universe and engineering launch shelves */
+.ba-universe-launch{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px;padding:12px;border:1px solid rgba(224,190,91,.22);border-radius:14px;background:linear-gradient(135deg,rgba(106,13,173,.16),rgba(10,7,15,.85))}
+.ba-universe-launch button{flex:1 1 155px;min-height:44px;padding:10px 13px;border:1px solid rgba(224,190,91,.28);border-radius:11px;background:linear-gradient(145deg,#2a1937,#120d19);color:#f2d986;font-weight:800}
+.ba-universe-launch button:focus-visible,.ba-universe-launch button:hover{outline:2px solid #d7b85c;outline-offset:2px}
+.ba-universe-art{display:grid;place-items:center;min-height:150px;padding:18px;border:1px solid rgba(224,190,91,.22);border-radius:12px;background:radial-gradient(circle at 70% 15%,rgba(106,13,173,.42),transparent 42%),linear-gradient(145deg,#21142d,#09070d);color:#e8ca71;text-align:center;font:700 .85rem Cinzel,Georgia,serif;letter-spacing:.08em}
+#v-technology .ba-tech-card{min-width:0}
+#v-universe .ucard{overflow:hidden}
+@media(max-width:520px){.ba-universe-launch{display:grid;grid-template-columns:1fr}.ba-universe-launch button{width:100%}}
