@@ -1,0 +1,11 @@
+# Optional Ubuntu/Desktop engineering lab environment.
+# Install only inside the dedicated .venv created by scripts/setup-ubuntu-lab.sh.
+numpy>=2.0
+scipy>=1.13
+sympy>=1.13
+pandas>=2.2
+matplotlib>=3.9
+pint>=0.24
+control>=0.10
+jupyterlab>=4.2
+ipywidgets>=8.1
