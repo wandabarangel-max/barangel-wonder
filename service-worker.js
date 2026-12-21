@@ -1,5 +1,5 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v28';
+const VERSION = 'bw-v29';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './wonder-workspace.css', './chat-polish.css', './experience.css',
@@ -7,7 +7,7 @@ const SHELL = [
   './config.js', './core.js', './gen.js', './app.js', './chat.js', './studio.js',
   './university.js', './agents.js', './workspace.js', './explore.js', './hub.js',
   './brain-ui.js', './public-experience.js', './fresh-websites.js',
-  './learning-network.js', './research-workspace.js',
+  './learning-network.js', './research-workspace.js', './wonder-experience.js', './barangel-labs.js',
   './data/images.json', './data/technology.json',
   './wonder-ai.jpg', './hero-tech.jpg', './barangel-lab.jpg', './afro-supercar.jpg',
   './tech-ai.jpg', './tech-automotive.jpg',
