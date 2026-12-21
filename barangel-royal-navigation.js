@@ -28,7 +28,15 @@
       document.body.appendChild(d);
       d.addEventListener('click',e=>{
         if(e.target.closest('[data-ba-close]')){close();return;}
-        if(e.target.closest('[data-go]'))close();
+        const link=e.target.closest('.ba-nav-link[data-go]');
+        if(link){
+          e.preventDefault();
+          const destination=String(link.dataset.go||'').trim();
+          close();
+          if(destination && BW.views && BW.views[destination]) BW.go(destination);
+          else if(destination) { BW.toast && BW.toast('This section is still loading. Please try again.'); }
+          e.stopPropagation();
+        }
       });
     }
     d.classList.add('open');d.setAttribute('aria-hidden','false');document.body.classList.add('ba-nav-open');paintActive();
