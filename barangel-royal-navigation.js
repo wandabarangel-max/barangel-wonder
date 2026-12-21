@@ -33,8 +33,13 @@
           e.preventDefault();
           const destination=String(link.dataset.baGo||'').trim();
           close();
-          if(destination && BW.views && BW.views[destination] && document.getElementById('v-'+destination)) { document.body.classList.remove('ba-topbar-hidden'); BW.go(destination); paintActive(); }
-          else if(destination) { BW.toast && BW.toast('This section is still loading. Please try again.'); }
+          if(destination && document.getElementById('v-'+destination)) {
+            document.body.classList.remove('ba-topbar-hidden');
+            if(window.BA_TOPBAR)window.BA_TOPBAR.reveal();
+            BW.go(destination);
+            paintActive();
+          } else if(destination) { BW.toast && BW.toast('This section is not available yet.'); }
+          e.stopImmediatePropagation();
           e.stopPropagation();
         }
       });
