@@ -1,8 +1,11 @@
-/* Keep the header flush to the viewport top; hide both bars on downward scroll. */
+/* Directional navigation motion: phone bottom bar + desktop side rail. */
 #topbar{top:0!important;inset:0 0 auto 0!important;z-index:70!important;transform:translate3d(0,0,0)}
 #nav{z-index:60!important;transform:translate3d(0,0,0)}
-#topbar,#nav{transition:transform .22s ease,visibility .22s ease,opacity .18s ease;will-change:transform}
-body.ba-topbar-hidden #topbar{transform:translate3d(0,calc(-100% - 2px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
-body.ba-topbar-hidden #nav{transform:translate3d(0,calc(100% + 2px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+#topbar,#nav{transition:transform .24s ease,visibility .24s ease,opacity .18s ease;will-change:transform}
+body.ba-topbar-hidden #topbar{transform:translate3d(0,calc(-100% - 3px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
+body.ba-topbar-hidden #nav{transform:translate3d(0,calc(100% + 3px),0)!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important}
 body.ba-nav-open #topbar,body.ba-nav-open #nav{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+@media(min-width:900px){
+ body.ba-topbar-hidden #nav{transform:translate3d(calc(-100% - 3px),0,0)!important}
+}
 @media(prefers-reduced-motion:reduce){#topbar,#nav{transition:none}}
