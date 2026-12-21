@@ -49,7 +49,7 @@
         if(bar){const b=document.createElement('button');b.className='btn gold';b.id='u-live-studio';b.textContent='Live lesson studio';b.onclick=open;bar.appendChild(b);}
       }
     });
-    observer.observe(root,{childList:true,subtree:true});root.dataset.liveStudioReady='1';
+    function ensure(){if(!root.querySelector('#u-live-studio')){const bar=root.querySelector('.btns');if(bar){const b=document.createElement('button');b.className='btn gold';b.id='u-live-studio';b.textContent='Live lesson studio';b.onclick=open;bar.appendChild(b);}}}\n    observer.observe(root,{childList:true,subtree:true});ensure();root.dataset.liveStudioReady='1';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach);else attach();
   const original=BW.views&&BW.views.university&&BW.views.university.show;
