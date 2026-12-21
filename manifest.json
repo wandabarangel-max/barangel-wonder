@@ -39,9 +39,9 @@
       "url": "./index.html#wonder",
       "icons": [
         {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "barangel-wonder-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
         }
       ]
     },
@@ -51,9 +51,9 @@
       "url": "./index.html#university",
       "icons": [
         {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
+          "src": "barangel-wonder-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
         }
       ]
     }
