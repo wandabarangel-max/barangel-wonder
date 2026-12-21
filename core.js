@@ -73,7 +73,7 @@
   BW.adminToken = () => sessionStorage.getItem('bw_admin') || '';
   BW.api = async (path, opt = {}) => {
     const directChat = /^\/api\/chat(?:\/stream)?$/.test(path);
-    const bases = directChat && window.BW_CLOUD_API ? [window.BW_CLOUD_API] : BW.backends();
+    const bases = directChat && window.BW_CLOUD_API ? [...new Set([window.BW_CLOUD_API, ...BW.backends()])] : BW.backends();
     if (!bases.length) throw new Error('NO_BACKEND');
     const tok = BW.adminToken();
     let body;
