@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ba-method",
+    "title": "The barAngel Method: From Imagination to Industry",
+    "category": "barAngel Original",
+    "source": "barAngel Editorial",
+    "url": "https://barangel-wonder.vercel.app/#technology",
+    "summary": "A practical method for turning an idea into a tested technology: imagine, research, discover, conceptualise, design, calculate, simulate, experiment, prototype, manufacture, test, improve and commercialise.",
+    "body": "barAngel begins with imagination, but does not end there. An idea becomes useful when it is investigated, explained, designed, calculated, tested and improved. The method moves through a disciplined sequence: Imagine → Research → Discover → Conceptualise → Design → Calculate → Simulate → Experiment → Prototype → Manufacture → Test → Improve → Commercialise. Each stage has a question: What problem matters? What is already known? What evidence supports the concept? What can be calculated before building? What must be tested under controlled and safe conditions? The aim is practical technology that simplifies life and serves people.",
+    "approved": true,
+    "tags": [
+      "barAngel",
+      "engineering",
+      "invention",
+      "method"
+    ]
+  },
+  {
+    "id": "ba-faith-nature-art",
+    "title": "Faith, Nature and Art: The SHAMAYIM Foundation",
+    "category": "barAngel Original",
+    "source": "barAngel Editorial",
+    "url": "https://barangel-wonder.vercel.app/#universe",
+    "summary": "An original barAngel reflection on faith, the study of nature, creativity and excellence as connected foundations for meaningful invention.",
+    "body": "SHAMAYIM expresses the barAngel creative foundation: faith, wisdom, excellence and a God-centred outlook. Nature invites careful observation; art gives form to imagination; engineering disciplines the journey from concept to working system. These dimensions can work together without confusing their methods. Scripture informs faith and purpose. Measurements, experiments and sound engineering methods test physical claims. Creativity explores possibilities. Excellence brings the work into practical service.",
+    "approved": true,
+    "tags": [
+      "SHAMAYIM",
+      "faith",
+      "nature",
+      "art",
+      "creativity"
+    ]
+  },
+  {
+    "id": "ba-african-engineering",
+    "title": "African Engineering for Practical Abundance",
+    "category": "barAngel Original",
+    "source": "barAngel Editorial",
+    "url": "https://barangel-wonder.vercel.app/#technology",
+    "summary": "How locally maintainable energy, water, agriculture, manufacturing and mobility technologies can address practical needs through engineering.",
+    "body": "African engineering should begin with real conditions: available materials, skills, energy, water, maintenance capacity, climate and the needs of communities. Strong solutions are not simply imported or visually impressive. They are measurable, repairable, affordable to operate and suited to the people who use them. barAngel research connects energy systems, agricultural machinery, water technology, transport, fabrication and digital tools into practical projects. Each concept must still be evaluated through calculations, safety reviews, testing and life-cycle cost.",
+    "approved": true,
+    "tags": [
+      "Africa",
+      "engineering",
+      "water",
+      "energy",
+      "agriculture",
+      "manufacturing"
+    ]
+  },
+  {
+    "id": "ba-truth-protocol",
+    "title": "The barAngel Truth Protocol",
+    "category": "barAngel Original",
+    "source": "barAngel Editorial",
+    "url": "https://barangel-wonder.vercel.app/#wonder",
+    "summary": "A clear way to separate established evidence, biblical perspective, interpretation and frontier concepts without confusing one for another.",
+    "body": "Wonder AI should label important claims clearly. ESTABLISHED means supported by reliable measurements, repeatable evidence or accepted engineering practice. BIBLICAL VIEW means a statement grounded in Scripture or a stated theological interpretation. INTERPRETATION means a reasoned explanation that may be debated. FRONTIER means an emerging, speculative or unverified proposal that needs testing. These labels do not diminish curiosity; they make curiosity stronger by showing what is known, what is believed, what is inferred and what remains to be tested.",
+    "approved": true,
+    "tags": [
+      "truth",
+      "evidence",
+      "Bible",
+      "research",
+      "barAngel"
+    ]
+  },
+  {
+    "id": "lw-news-portal",
+    "title": "LoveWorld News — Official Articles & Reports",
+    "category": "LoveWorld Article Portal",
+    "source": "LoveWorld News",
+    "url": "https://www.loveworldnews.org/",
+    "summary": "Official LoveWorld news articles, ministry reports, interviews and programme updates. Read the complete material on the publisher's website.",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "articles",
+      "news"
+    ]
+  },
+  {
+    "id": "lw-publishing-portal",
+    "title": "LoveWorld Publishing — Books & Articles",
+    "category": "LoveWorld Publications",
+    "source": "LoveWorld Publishing",
+    "url": "https://loveworldpublishing.com/",
+    "summary": "Official LoveWorld publisher catalogue for books, devotionals and study resources, including Rhapsody of Realities. Check publisher access and reuse terms.",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "books",
+      "Rhapsody",
+      "publications"
+    ]
+  },
+  {
+    "id": "lw-publishing-org",
+    "title": "LoveWorld Publishing — Rhapsody Bibles & E-Library",
+    "category": "LoveWorld Publications",
+    "source": "LoveWorld Publishing",
+    "url": "https://loveworldpublishing.org/",
+    "summary": "Publisher destination for LoveWorld books, Rhapsody Bibles, Bible-for-All resources and related publications.",
+    "approved": true,
+    "tags": [
+      "LoveWorld",
+      "Bible",
+      "publications"
+    ]
+  },
+  {
+    "id": "bibleproject-guides",
+    "title": "BibleProject — Bible Reading Guides & Articles",
+    "category": "Bible Study Resources",
+    "source": "BibleProject",
+    "url": "https://bibleproject.com/explore/",
+    "summary": "Video, reading-guide, podcast and class resources on biblical books and themes. Treat as a study aid and examine the Scripture references.",
+    "approved": true,
+    "tags": [
+      "Bible",
+      "guides",
+      "articles",
+      "study"
+    ]
+  }
+]
