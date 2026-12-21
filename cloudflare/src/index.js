@@ -88,7 +88,8 @@ async function externalChat(body, env, input) {
       if (body.stream) {
         return new Response(upstream.body, { status: 200, headers: {
           "content-type": upstream.headers.get("content-type") || "text/event-stream; charset=utf-8",
-          "cache-control": "no-cache, no-transform"
+          "cache-control": "no-cache, no-transform",
+          "x-wonder-provider": provider
         }});
       }
       const data = await upstream.json();
@@ -102,8 +103,8 @@ async function externalChat(body, env, input) {
   }
   return null;
 }
-async function chat(request, env) {
-  if (!authorized(request, env)) return json({ error: "Cloud AI authorization failed" }, 401);
+async function chat(request, env, requireToken = true) {
+  if (requireToken && !authorized(request, env)) return json({ error: "Cloud AI authorization failed" }, 401);
   const raw = await request.text();
   if (raw.length > MAX_CHAT_BYTES) return json({ error: "Chat request is too large" }, 413);
   let body;
@@ -157,14 +158,103 @@ async function chat(request, env) {
       }
     });
     return new Response(stream, { headers: { "content-type": "text/event-stream; charset=utf-8",
-      "cache-control": "no-cache, no-transform", "connection": "keep-alive" } });
+      "cache-control": "no-cache, no-transform", "connection": "keep-alive",
+      "x-wonder-provider": "workers-ai" } });
   }
   const result = await env.AI.run(model, input);
   const answer = typeof result?.response === "string" ? result.response :
     (typeof result === "string" ? result : "");
   if (!answer.trim()) return json({ error: "Cloud model returned an empty response" }, 502);
   return json({ id: crypto.randomUUID(), object: "chat.completion", model,
-    choices: [{ index: 0, message: { role: "assistant", content: answer }, finish_reason: "stop" }] });
+    choices: [{ index: 0, message: { role: "assistant", content: answer }, finish_reason: "stop" }], provider: "workers-ai" });
+}
+
+async function consumePublicChatQuota(request, env) {
+  if (!env.DB) return { ok: false, status: 503, error: "Wonder AI rate-limit database is not configured" };
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(ip));
+  const clientHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  const windowStart = Math.floor(Date.now() / 60000);
+  const row = await env.DB.prepare(
+    "INSERT INTO api_rate_limits(client_hash,window_start,request_count) VALUES(?,?,1) " +
+    "ON CONFLICT(client_hash) DO UPDATE SET " +
+    "request_count=CASE WHEN api_rate_limits.window_start=excluded.window_start THEN api_rate_limits.request_count+1 ELSE 1 END, " +
+    "window_start=excluded.window_start RETURNING request_count"
+  ).bind(clientHash, windowStart).first();
+  const limit = Math.max(1, Math.min(Number(env.CHAT_RATE_LIMIT_PER_MINUTE) || 20, 60));
+  return row && row.request_count <= limit
+    ? { ok: true }
+    : { ok: false, status: 429, error: "Wonder AI is receiving too many requests from this connection. Please wait a minute and try again." };
+}
+function legacyChatStream(response) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const provider = response.headers.get("x-wonder-provider") || "cloud-ai";
+  const stream = new ReadableStream({
+    async start(controller) {
+      let buffer = "";
+      const emit = value => controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
+      const parseFrame = frame => {
+        const data = frame.split("\n").filter(line => line.startsWith("data:"))
+          .map(line => line.slice(5).trim()).join("\n");
+        if (!data || data === "[DONE]") return;
+        try {
+          const packet = JSON.parse(data);
+          if (packet.error) { emit({ type: "error", error: packet.error.message || "The AI provider failed." }); return; }
+          const token = packet.choices?.[0]?.delta?.content;
+          if (typeof token === "string" && token) emit({ type: "delta", text: token });
+        } catch { /* Ignore provider keepalive frames. */ }
+      };
+      try {
+        while (true) {
+          const part = await reader.read();
+          buffer += decoder.decode(part.value || new Uint8Array(), { stream: !part.done });
+          buffer = buffer.replace(/\r\n/g, "\n");
+          let cut;
+          while ((cut = buffer.indexOf("\n\n")) >= 0) {
+            parseFrame(buffer.slice(0, cut));
+            buffer = buffer.slice(cut + 2);
+          }
+          if (part.done) break;
+        }
+        if (buffer.trim()) parseFrame(buffer);
+        emit({ type: "done", provider, sources: [], memory_saved: false });
+        controller.close();
+      } catch {
+        emit({ type: "error", error: "The direct Cloudflare chat stream was interrupted." });
+        controller.close();
+      } finally { reader.releaseLock(); }
+    }
+  });
+  return new Response(stream, { headers: {
+    "content-type": "text/event-stream; charset=utf-8",
+    "cache-control": "no-cache, no-transform",
+    "connection": "keep-alive"
+  }});
+}
+async function publicChat(request, env, stream = false) {
+  const quota = await consumePublicChatQuota(request, env);
+  if (!quota.ok) return json({ error: quota.error }, quota.status);
+  const raw = await request.text();
+  if (raw.length > MAX_CHAT_BYTES) return json({ error: "Chat request is too large" }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return json({ error: "A JSON chat request object is required" }, 400);
+  body.stream = stream;
+  const internal = new Request("https://wonder-internal/v1/chat/completions", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  });
+  const upstream = await chat(internal, env, false);
+  if (!upstream.ok) return upstream;
+  if (stream) return legacyChatStream(upstream);
+  const data = await upstream.json();
+  return json({
+    reply: data.choices?.[0]?.message?.content || "",
+    provider: data.provider || "workers-ai",
+    sources: [],
+    memory_saved: false
+  });
 }
 function supabaseObjectUrl(env, key) {
   const base = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -243,6 +333,10 @@ export default {
           },
           metadata: !!env.DB, storage_provider: "supabase", default_model: env.DEFAULT_MODEL || null }, 200, headers);
       }
+      if (url.pathname === "/api/chat" && request.method === "POST")
+        return withCors(await publicChat(request, env, false), headers);
+      if (url.pathname === "/api/chat/stream" && request.method === "POST")
+        return withCors(await publicChat(request, env, true), headers);
       if (url.pathname === "/v1/chat/completions" && request.method === "POST")
         return withCors(await chat(request, env), headers);
       if (url.pathname === "/v1/storage" && request.method === "GET") {
