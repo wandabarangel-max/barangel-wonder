@@ -1,0 +1,73 @@
+/* barAngel Heavenly Royal Architecture — sapphire, jasper and living gold.
+   Inspired by biblical temple geometry, African royal craft and SHAMAYIM architecture. */
+:root{
+ --ba-gold-bright:#ffe7a0;--ba-gold-metal:#e8b83f;--ba-gold-deep:#9e7021;
+ --ba-sapphire:#1255a2;--ba-sapphire-light:#4f9cff;--ba-jasper:#8c2438;
+ --ba-onyx:#05070d;--ba-midnight:#091326;--ba-stone:#172238;
+ --ba-ivory:#fff8e9;--ba-muted:#c5cede;
+}
+html,body{background:radial-gradient(ellipse at 50% -18%,#17345a 0%,#080e1b 36%,#05070d 76%)!important;color:var(--ba-ivory)!important}
+body{background-attachment:fixed!important}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;letter-spacing:.025em}
+h1,.hero h1,.ba-content-hero h1,.ba-world-hero h1{color:var(--ba-gold-bright)!important;text-shadow:0 2px 18px #d69c3a38,0 0 1px #fff3c8}
+h2,.view>h2,.ba-content-group h2{color:#f3cd72!important}
+a{color:#9fc8ff}a:hover{color:#fff0bd}
+#topbar{background:linear-gradient(100deg,#05070df5,#0a1830f5 55%,#080b14f5)!important;border-bottom:1px solid #d6a83f!important;box-shadow:0 5px 28px #000b,0 1px 0 #ffe7a033}
+#nav{background:linear-gradient(180deg,#0a1425f7,#05070df9)!important;border-color:#c49a3e!important;box-shadow:0 0 24px #000a,1px 0 0 #ffe7a02b}
+#nav button{color:#c5cede!important}
+#nav button.on{color:#ffe7a0!important;background:linear-gradient(100deg,#183b68,#282044)!important;border-left:3px solid #f5c85b!important;text-shadow:0 0 12px #f5c85b55}
+#ba-menu-button{background:linear-gradient(145deg,#142a4b,#090f1c)!important;border:1px solid #e6bb59!important;box-shadow:inset 0 1px #fff3,0 4px 16px #0008}
+#ba-menu-button span{background:linear-gradient(90deg,#fff0b8,#e5ad36,#fff0b8)!important;box-shadow:0 0 7px #e5ad3677}
+#topwonder{background:linear-gradient(115deg,#fff0b8 0%,#f0c34e 35%,#b47a1d 72%,#ffe8a0 100%)!important;border:1px solid #fff0b8!important;box-shadow:0 0 18px #e7b74338,inset 0 1px #fff8}
+#topwonder *{color:#17100a!important}
+.btn.gold,.btn.go,.go{background:linear-gradient(115deg,#fff0b8 0%,#f3c64f 28%,#c18a27 65%,#ffe8a0 100%)!important;border:1px solid #fff0b8!important;color:#17100a!important;box-shadow:0 5px 18px #c28b2d38,inset 0 1px #fff9!important}
+.btn.pur{background:linear-gradient(135deg,#153e72,#281a50)!important;border:1px solid #6ba6f1!important}
+.btn,.card,.tile,.post,.chan,.ucard,.scene,.res,.apirow,.ba-library-card,.ba-discover-card,.ba-lab,.ba-world-card{
+ background:linear-gradient(145deg,#142039 0%,#0d1423 55%,#10101b 100%)!important;
+ border:1px solid #8f713b!important;box-shadow:0 10px 28px #0007,inset 0 1px #ffffff0b!important;
+}
+.card:hover,.tile:hover,.ba-library-card:hover,.ba-world-card:hover{border-color:#f0ca70!important;box-shadow:0 12px 32px #0009,0 0 18px #d7a63a20!important}
+.tile b,.chan h3,.ucard h3,.ba-library-card h3,.ba-discover-card h3{color:#ffe5a0!important}
+small,.mut,.src,.m-foot,.typing-meta{color:var(--ba-muted)!important;opacity:1!important}
+input,textarea,select{background:#080f1d!important;color:#fff8e9!important;border:1px solid #80683e!important}
+input:focus,textarea:focus,select:focus{border-color:#74aaff!important;box-shadow:0 0 0 3px #347bd733!important}
+.pill,.chip,.badge{background:#14233b!important;color:#f7d98c!important;border:1px solid #806b43!important}
+.chip.on,.ba-content-tabs button.on,.ba-library-tabs button.on{background:linear-gradient(120deg,#164c89,#30204f)!important;color:#fff!important;border-color:#f2c65b!important}
+.hero,.ba-world-hero,.ba-content-hero,.ba-library-hero,.ba-universe-launch,.ba-university-launch{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 78% 10%,#1b57934d,transparent 37%),radial-gradient(ellipse at 12% 95%,#8c24382c,transparent 40%),linear-gradient(135deg,#101d34 0%,#090f1d 58%,#160f1d 100%)!important;
+ border:1px solid #d7b45e!important;box-shadow:0 18px 42px #0009,inset 0 1px #fff2!important;
+}
+.hero:before,.ba-world-hero:before,.ba-content-hero:before,.ba-library-hero:before{
+ content:"";position:absolute;inset:10px;border:1px solid #e7c66a40;border-radius:inherit;pointer-events:none;z-index:0;
+}
+.hero:after{background:linear-gradient(0deg,#05070dd9 0%,#05070d61 26%,#05070d0a 66%,transparent 100%),linear-gradient(90deg,#05070d52,transparent 68%)!important}
+.hero-img{filter:contrast(1.08) saturate(1.15)!important}
+.hero-in{z-index:2!important}
+.kick,.ba-world-kicker,.ba-content-hero>span,.ba-library-kicker{color:#ffe08a!important;text-shadow:0 0 12px #e8b83f45}
+.motto{background:linear-gradient(110deg,#101c31,#24142b)!important;border:1px solid #d8ad4e!important;color:#ffe6a0!important;box-shadow:inset 0 1px #fff2,0 8px 24px #0006}
+.ba-world-hero h1,.ba-content-hero h1,.ba-library-hero h1{position:relative;z-index:1}
+.ba-world-card{background:linear-gradient(145deg,#142b4b,#101426 65%,#211322)!important}
+.ba-world-card>span{color:#f2c86a!important}
+.ba-world-stats b{background:#0b1830!important;border-color:#a98543!important;color:#ffe3a0!important}
+.ba-content-hero-foot b{background:#102343!important;border-color:#d0a84f!important;color:#ffe4a0!important}
+.ba-content-tabs button,.ba-library-tabs button,.ba-browser-shortcuts button{background:#10203a!important;color:#f5e5bd!important;border-color:#98763e!important}
+.ba-content-card,.ba-article-card,.ba-search-cards article{background:linear-gradient(145deg,#142039,#0b1220)!important;border:1px solid #80683e!important}
+.ba-content-card h3,.ba-article-card h3{color:#ffe4a0!important}
+.ba-ror-feature,.ba-bible-study{background:linear-gradient(130deg,#132747,#171226)!important;border:1px solid #d0a84f!important}
+.ba-nav-panel{background:radial-gradient(ellipse at 80% 0%,#173c68 0%,transparent 42%),linear-gradient(155deg,#0c1830,#080b15 65%,#1c1020)!important;border-right:2px solid #e4b94e!important}
+.ba-nav-brand{border-color:#b68d43!important}
+.ba-nav-brand span{color:#ffe5a0!important;text-shadow:0 0 12px #e4b94e55}
+.ba-nav-groups h3{color:#8fc1ff!important}
+.ba-nav-link{background:linear-gradient(100deg,#122440,#101526)!important;border:1px solid #655337!important}
+.ba-nav-link:hover,.ba-nav-link.active{background:linear-gradient(100deg,#164b83,#2b1c4d)!important;border-color:#f1c65b!important}
+.ba-nav-link b{color:#fff2d0!important}.ba-nav-link small{color:#c1cde0!important}
+.chat-head{background:linear-gradient(100deg,#15294a,#21152d)!important;border-color:#d2a84e!important}
+.avatar{background:linear-gradient(145deg,#164e8c,#342052)!important;border:2px solid #f2c65b!important;box-shadow:0 0 18px #4e9aff55!important}
+.msgs{background:radial-gradient(#f2c65b0c 1px,transparent 1px),#080e1a!important}
+.msg.ai{background:#14213a!important;border:1px solid #5d789b!important;color:#fff8e9!important}
+.msg.user{background:linear-gradient(135deg,#164d88,#38204f)!important;border:1px solid #8ab9f3!important}
+.ba-reader{background:#fff8e9!important;color:#241d27!important}
+#toast{background:#172a49!important;border:1px solid #f0c45a!important;color:#fff8e9!important}
+@media(max-width:640px){.hero{min-height:380px}.hero-in{padding:18px}.ba-nav-panel{width:min(430px,92vw)}}
+@media(prefers-reduced-motion:no-preference){.btn.gold,.btn.go,#topwonder{transition:filter .2s,box-shadow .2s,transform .2s}.btn.gold:hover,.btn.go:hover,#topwonder:hover{filter:brightness(1.1);box-shadow:0 0 22px #e9bc4c55!important;transform:translateY(-1px)}}
