@@ -139,6 +139,22 @@
     ]
   },
   {
+    "id": "ror-daily-reader",
+    "title": "Rhapsody of Realities — Daily Devotional Reader",
+    "category": "LoveWorld Articles & Publications",
+    "platform": "publication",
+    "url": "https://rhapsodyofrealities.org/live",
+    "description": "Official daily devotional reading portal. Wonder provides an in-site reader frame where permitted, plus a direct route to today's reading.",
+    "source_type": "LoveWorld official Rhapsody portal",
+    "approved": true,
+    "tags": [
+      "Rhapsody",
+      "daily devotional",
+      "daily reading",
+      "Bible study"
+    ]
+  },
+  {
     "id": "ror-bibles",
     "title": "Rhapsody Bibles & Bible for All",
     "category": "LoveWorld Articles & Publications",
