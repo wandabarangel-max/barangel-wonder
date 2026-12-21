@@ -65,7 +65,7 @@ function bindWorkshop(p){
     try{
       const src="import { loadPyodide } from 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs';\n"+
         "let ready=loadPyodide();\n"+
-        "self.onmessage=async(e)=>{try{const py=await ready;let output='';py.setStdout({batched:s=>output+=s+'\\n'});py.setStderr({batched:s=>output+=s+'\\n'});await py.runPythonAsync(e.data);self.postMessage({ok:true,output:output||'Code ran successfully.'});}catch(err){self.postMessage({ok:false,error:String(err)});}};";
+        "self.onmessage=async(e)=>{try{const py=await ready;let output='';py.setStdout({batched:s=>output+=s+String.fromCharCode(10)});py.setStderr({batched:s=>output+=s+'\\n'});await py.runPythonAsync(e.data);self.postMessage({ok:true,output:output||'Code ran successfully.'});}catch(err){self.postMessage({ok:false,error:String(err)});}};";
       const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
       const worker=new Worker(url,{type:'module'});
       const timer=setTimeout(()=>{worker.terminate();URL.revokeObjectURL(url);out.textContent='Python timed out. Check your connection and try a smaller example.';},60000);
