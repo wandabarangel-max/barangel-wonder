@@ -50,6 +50,16 @@
     if(more){more.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open();},true);more.setAttribute('aria-label','Open all barAngel sections');}
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();const trigger=document.getElementById('ba-menu-button');if(trigger)trigger.focus();}});
   }
+  document.addEventListener('click',e=>{
+    const tab=e.target.closest('#nav [data-v]');
+    if(!tab)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const target=tab.dataset.v;
+    document.body.classList.remove('ba-topbar-hidden');
+    if(target==='more'){open();return;}
+    if(BW.views&&BW.views[target]&&document.getElementById('v-'+target)){BW.go(target);paintActive();}
+    else if(BW.toast)BW.toast('That section is not available yet.');
+  },true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   window.addEventListener('hashchange',paintActive);
   window.BA_NAV={open,close,groups,paintActive};
