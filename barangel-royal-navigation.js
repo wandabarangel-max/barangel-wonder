@@ -17,7 +17,7 @@
     const b=document.getElementById('ba-menu-button');if(b)b.setAttribute('aria-expanded','false');
   }
   function paintActive(){
-    const current=String(BW.cur||location.hash.replace(/^#\\/?/, '').split('/')[0]||'home');
+    const current=String(BW.cur||location.hash.replace(/^#\/?/, '').split('/')[0]||'home');
     document.querySelectorAll('.ba-nav-link').forEach(a=>{const on=a.dataset.go===current;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   }
   function open(){
