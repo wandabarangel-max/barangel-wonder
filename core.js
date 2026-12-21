@@ -199,7 +199,20 @@
     if (BW.cache[name]) return BW.cache[name];
     let v = def;
     try { let r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (!r.ok) r = await fetch(`${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
-    if (BW.backend()) { try { const r = await fetch(BW.backend() + '/api/data/' + name); if (r.ok) v = await r.json(); } catch (e) { /* none */ } }
+    if (BW.backend()) {
+      try {
+        const r = await fetch(BW.backend() + '/api/data/' + name);
+        if (r.ok) {
+          const remote = await r.json();
+          // A blank backend catalogue must never erase the approved static catalogue.
+          // This is especially important when a free backend wakes with an empty store.
+          const catalogue = ['barangel_channels', 'barangel_articles', 'barangel_links'].includes(name);
+          const remoteEmpty = Array.isArray(remote) && remote.length === 0;
+          const localHasItems = Array.isArray(v) && v.length > 0;
+          if (!(catalogue && remoteEmpty && localHasItems)) v = remote;
+        }
+      } catch (e) { /* keep the local catalogue when the backend is unavailable */ }
+    }
     return (BW.cache[name] = v);
   };
   BW.images = {};
