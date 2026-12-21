@@ -244,7 +244,7 @@
       else if(b.dataset.up!==undefined&&i>0)[rows[i-1],rows[i]]=[rows[i],rows[i-1]];
       else if(b.dataset.down!==undefined&&i<rows.length-1)[rows[i+1],rows[i]]=[rows[i],rows[i+1]];
       try{const j=await BW.api('/api/admin/data/'+dataset,{method:'PUT',body:rows,timeout:60000});BW.cache[dataset]=rows;draw();toast(j.note||'Shared content updated');}
-      catch(err){toast('Could not publish this change: '+BW.explain(err));}
+      catch(err){await load();toast('Could not publish this change: '+BW.explain(err));}
     };
     await load();
   }
