@@ -61,7 +61,7 @@
    if(card.querySelector('[data-ba-video-search]'))return;
    const title=card.querySelector('h3')?.textContent?.trim()||'Engineering study';
    const detail=card.querySelector('b')?.textContent?.trim()||'';
-   const b=document.createElement('button');b.type='button';b.className='ba-video-search';b.dataset.ba-video-search=encodeURIComponent(title+' '+detail);b.textContent='Watch related lessons & videos ↗';card.appendChild(b);
+   const b=document.createElement('button');b.type='button';b.className='ba-video-search';b.dataset.baVideoSearch=encodeURIComponent(title+' '+detail);b.textContent='Watch related lessons & videos ↗';card.appendChild(b);
   });
  }
  function openTopic(q){const root=$('#v-mediahub');if(!root)return;BW.go('mediahub');setTimeout(()=>{const section=$('#ba-media-network');if(!section)return;showTab(section,'videos');const input=$('#ba-media-video-query',section);if(input){input.value=q;searchVideos(q,$('#ba-media-panel',section));}},0)}
