@@ -15,6 +15,10 @@ A free, installable AI app (PWA) with:
 - **Wonder AI**: WhatsApp-style chat with text, image, voice and video messages; text-to-image, image-to-image, text-to-video, image-to-video; Draw (SVG), Build Website (HTML), Write, Web search.
 - **Browse + Watch panes**: Live Web Search (optional Brave API), Wikipedia, OpenAlex scholar, Internet Archive, DuckDuckGo, YouTube, plus a safe Read Page action that extracts public HTTPS pages for Wonder AI to analyse.
 - **Studio** and **Movie Hub** (script → storyboard → clips → reel).
+- **Story Worlds & Games**: four interactive, progress-saving engineering adventures with branching choices, knowledge points and AI review.
+- **Open Technology Library**: 18 open-source AI, CAD, simulation, robotics, visualisation and game-development projects, plus a free/free-tier API directory.
+- **Ubuntu Engineering Lab**: isolated Python virtual-environment setup, JupyterLab, engineering calculation examples and optional simulation libraries; desktop tools install locally, not on Vercel.
+- **Share tools**: user-initiated WhatsApp message drafts for lessons/projects and direct Meta AI access.
 - **barAngel University**: 40 modules across Engineer, Technologist and Technician tracks, three dedicated engineering study bots, lessons, SM-2 flashcards and AI faculty.
 - **Agents**: built-in agents, custom agent builder, Council (several agents, one verdict), Bots.
 - **GitHub AI & APIs**: curated open-source AI repositories, public API directories, and live GitHub repository search through a cached, rate-limited public API endpoint.
