@@ -60,3 +60,7 @@
 .ba-local-lab p{font-size:.82rem;color:#c9c2b9;margin:8px 0}
 .ba-universe-launch button{background:linear-gradient(120deg,#4b285a,#17513e);border-color:rgba(229,195,107,.3);color:#f8e5aa}
 @media(max-width:560px){.ba-project-grid,.ba-api-grid{grid-template-columns:1fr}.ba-open-source-actions>*{flex:1 1 100%}}
+
+.ba-project-image{height:150px;margin:-2px -2px 12px;border-radius:12px;background-size:cover;background-position:center;overflow:hidden;border:1px solid rgba(226,190,98,.2)}
+.ba-project-pathways .ba-op-card{overflow:hidden}
+@media(max-width:520px){.ba-project-image{height:132px}}

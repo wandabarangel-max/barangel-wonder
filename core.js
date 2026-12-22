@@ -221,11 +221,30 @@
     BW.cache[name] = value;
     return value;
   };
+  // Canonical image catalogue. Keep this synchronous because BW.img/BW.slot are
+  // used while page templates are rendered; the catalogue is mirrored from data/images.json.
+  // Every slot resolves to a known asset and BW.img supplies a visible fallback on load failure.
   BW.images = {
-    // Existing branded artwork is reused until the matching original concept renders are added.
+    'hero-tech': 'hero-tech.jpg',
+    'wonder-ai': 'wonder-ai.jpg',
+    'barangel-lab': 'barangel-lab.jpg',
+    'afro-supercar': 'afro-supercar.jpg',
+    'tech-ai': 'tech-ai.jpg',
+    'tech-automotive': 'afro-supercar.jpg',
+    'tech-founder': 'hero-tech.jpg',
+    'tech-agriculture': 'barangel-lab.jpg',
+    'tech-workshop': 'barangel-lab.jpg',
+    'tech-mechanical': 'tech-automotive.jpg',
+    'tech-agri': 'barangel-lab.jpg',
+    'tech-energy': 'barangel-lab.jpg',
+    'tech-robotics': 'tech-ai.jpg',
+    'tech-electrical': 'tech-ai.jpg',
+    'tech-water': 'barangel-lab.jpg',
+    'tech-materials': 'barangel-lab.jpg',
+    'tech-construction': 'supercar-metropolis-39883511352cdb34.webp',
+    'tech-consumer': 'tech-automotive.jpg',
     'afro-spaceship': 'hero-tech.jpg',
     'golden-city': 'supercar-metropolis-39883511352cdb34.webp',
-    'tech-agri': 'barangel-lab.jpg',
     'energy-city': 'tech-ai.jpg',
     'shamayim': 'wonder-ai.jpg',
     'vertical-farm': 'barangel-lab.jpg'
@@ -403,7 +422,12 @@
   }
   document.addEventListener('click', e => {
     const retry = e.target.closest('[data-route-retry]');
-    if (retry) { const name = retry.dataset.routeRetry; const page = BW.views[name]; if (page) page._i = 0; route(); }
+    if (retry) {
+      const name = retry.dataset.routeRetry, page = BW.views[name], root = BW.$('#v-' + name);
+      if (page) { page._i = 0; page._built = 0; }
+      if (root) root.innerHTML = '';
+      route();
+    }
     const home = e.target.closest('[data-route-home]');
     if (home) BW.go('home');
   });

@@ -370,3 +370,64 @@ footer.foot{margin:30px 0 10px;text-align:center;color:var(--mut);font-size:.8re
   #topbar #topwonder{padding-left:7px;padding-right:7px}
   #topbar #topsearch{min-width:56px}
 }
+
+
+/* Technology Centre visual navigation and image-led cards */
+.ba-tech-page-head{padding:18px 0 16px;margin-bottom:14px}
+.ba-tech-page-head h1{font-size:clamp(1.45rem,4vw,2.15rem);line-height:1.15;margin:6px 0 8px}
+.ba-tech-page-head>p{max-width:850px;line-height:1.65}
+.ba-tech-launch{display:flex;gap:8px;overflow-x:auto;padding:10px 0 5px;scrollbar-width:thin}
+.ba-tech-launch button{flex:0 0 auto;border:1px solid var(--gold2);border-radius:999px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(20,12,34,.8));color:var(--text);padding:9px 13px;font-size:.78rem;font-weight:650;cursor:pointer}
+.ba-tech-launch button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ba-tech-card{overflow:hidden}
+.ba-tech-media{width:min(36%,270px);min-width:160px;align-self:stretch;display:flex;flex-direction:column;gap:7px;padding:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#090713;color:var(--gold);cursor:pointer;text-align:left}
+.ba-tech-media .ba-tech-image{display:block;width:100%;height:155px;min-height:155px;max-height:190px;object-fit:cover;border:0;border-radius:0;margin:0;background:#100b19}
+.ba-tech-media>span{display:block;padding:0 10px 10px;font-size:.72rem;font-weight:650;line-height:1.35}
+.ba-tech-media:hover{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(255,215,0,.12)}
+.ba-tech-media:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ba-tech-media-empty{justify-content:center;align-items:center;min-height:155px;padding:14px;text-align:center}
+@media(max-width:620px){.ba-tech-card{display:block}.ba-tech-media{width:100%;min-width:0;margin-bottom:12px}.ba-tech-media .ba-tech-image{height:190px;max-height:210px}.ba-tech-launch{margin-right:-12px;padding-right:12px}}
+
+
+/* Technology page isolation: prevent shared channel/media rules from stretching portrait images or clipping controls. */
+#v-technology .ba-tech-card{
+  display:grid;
+  grid-template-columns:minmax(150px,270px) minmax(0,1fr);
+  align-items:start;
+  gap:14px;
+  min-width:0;
+  overflow:hidden;
+}
+#v-technology .ba-tech-media{
+  display:flex;
+  flex:none;
+  width:100%;
+  min-width:0;
+  max-width:270px;
+  align-self:start;
+  overflow:hidden;
+}
+#v-technology .ba-tech-media .ba-tech-image{
+  display:block;
+  width:100%!important;
+  height:clamp(132px,18vw,190px)!important;
+  min-height:0!important;
+  max-height:190px!important;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  object-position:center 38%;
+  flex:none;
+}
+#v-technology .ba-tech-card .cb{min-width:0;width:100%;overflow-wrap:anywhere}
+#v-technology .ba-tech-card .btns{display:flex;flex-wrap:wrap;gap:7px}
+#v-technology .ba-tech-card .btns .btn{max-width:100%;white-space:normal}
+#v-technology .ba-tech-card .btns svg,
+#v-technology .ba-tech-launch svg{display:block;width:15px;height:15px;flex:none;color:var(--gold)}
+#v-technology .ba-tech-launch button{display:inline-flex;align-items:center;gap:7px}
+#v-technology img{max-width:100%;height:auto}
+@media(max-width:620px){
+  #v-technology .ba-tech-card{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #v-technology .ba-tech-media{width:100%;max-width:none;margin:0}
+  #v-technology .ba-tech-media .ba-tech-image{height:clamp(150px,48vw,210px)!important;max-height:210px!important;aspect-ratio:16/9}
+  #v-technology .ba-tech-card .cb{padding:10px 12px 14px}
+}

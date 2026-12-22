@@ -6,13 +6,21 @@
  const safe=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
  const visualCacheKey='barangel_course_visual_cache_v1';
  function visualImage(query){
-  if(window.WONDER_MEDIA_EXPERIENCE&&typeof window.WONDER_MEDIA_EXPERIENCE.findImage==='function')return window.WONDER_MEDIA_EXPERIENCE.findImage(query);
+  const key=String(query||'').toLowerCase();
   let cache={};try{cache=JSON.parse(localStorage.getItem(visualCacheKey)||'{}')}catch(_){}
-  const key=String(query||'').toLowerCase();if(cache[key])return Promise.resolve(cache[key]);
-  return fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*',{headers:{Accept:'application/json'}})
-   .then(r=>{if(!r.ok)throw new Error('image search unavailable');return r.json()})
-   .then(d=>{const p=Object.values(d.query?.pages||{}).find(x=>x.imageinfo?.[0]?.thumburl);if(!p)return null;const i=p.imageinfo[0],m=i.extmetadata||{},v={url:safe(i.thumburl),source:safe(i.descriptionurl||i.url),license:String(m.LicenseShortName?.value||m.UsageTerms?.value||'Check licence').replace(/<[^>]*>/g,'').slice(0,90)};if(!v.url)return null;cache[key]=v;try{localStorage.setItem(visualCacheKey,JSON.stringify(cache))}catch(_){}return v})
-   .catch(()=>null);
+  const remember=v=>{if(!v||!v.url)return null;cache[key]=v;try{localStorage.setItem(visualCacheKey,JSON.stringify(cache))}catch(_){}return v;};
+  const commons=()=>fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*',{headers:{Accept:'application/json'}})
+   .then(r=>{if(!r.ok)throw new Error('Commons image search unavailable');return r.json()})
+   .then(d=>{const p=Object.values(d.query?.pages||{}).find(x=>x.imageinfo?.[0]?.thumburl);if(!p)return null;const i=p.imageinfo[0],m=i.extmetadata||{};return remember({url:safe(i.thumburl),source:safe(i.descriptionurl||i.url),creator:String(m.Artist?.value||m.Credit?.value||'').replace(/<[^>]*>/g,'').slice(0,140),license:String(m.LicenseShortName?.value||m.UsageTerms?.value||'Check licence').replace(/<[^>]*>/g,'').slice(0,90),licenseUrl:safe(m.LicenseUrl?.value||''),provider:'Wikimedia Commons'});});
+  const openverse=()=>fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(query)+'&page_size=8&mature=false',{headers:{Accept:'application/json'}})
+   .then(r=>{if(!r.ok)throw new Error('Openverse image search unavailable');return r.json()})
+   .then(d=>{const x=(d.results||[]).find(z=>safe(z.thumbnail||z.url)&&safe(z.foreign_landing_url));if(!x)return null;return remember({url:safe(x.thumbnail||x.url),source:safe(x.foreign_landing_url),creator:String(x.creator||'').slice(0,140),license:String(x.license||'Check licence').toUpperCase()+(x.license_version?' '+x.license_version:''),licenseUrl:safe(x.license_url||''),provider:'Openverse',attribution:String(x.attribution||'').replace(/<[^>]*>/g,'').slice(0,220)});});
+  const remote=()=>commons().then(v=>v||openverse()).catch(()=>openverse().catch(()=>null));
+  const curated=window.WONDER_MEDIA_EXPERIENCE&&typeof window.WONDER_MEDIA_EXPERIENCE.findImage==='function'
+   ?()=>Promise.resolve(window.WONDER_MEDIA_EXPERIENCE.findImage(query)).catch(()=>null):()=>Promise.resolve(null);
+  const vault=window.BAImageVault&&typeof window.BAImageVault.find==='function'
+   ?()=>Promise.resolve(window.BAImageVault.find(query)).catch(()=>null):()=>Promise.resolve(null);
+  return vault().then(v=>v||((cache[key]&&safe(cache[key].url))?cache[key]:null)||curated()).then(v=>v||remote());
  }
  function generatedCourseArt(title){
   const t=String(title||'').toLowerCase();
@@ -89,8 +97,8 @@
    const title=card.querySelector('.mi b')?.textContent?.replace(/^\\d+\\.\\s*/,'').trim();if(!title)return;
    const track=root.dataset.track||'Engineer',image=card.querySelector('.ba-lesson-image');
    if(image){
-    image.style.backgroundImage='url("'+(generatedCourseArt(title)||cover(title,track))+'")';image.classList.add('ba-course-art');
-    if(!image.dataset.baOnlineArt){image.dataset.baOnlineArt='1';visualImage(imageQuery(title)).then(v=>{if(v&&image.isConnected){image.style.backgroundImage='linear-gradient(90deg,rgba(5,8,15,.35),rgba(5,8,15,.08)),url("'+v.url.replace(/"/g,'%22')+'")';image.dataset.imageSource=v.source||'';image.dataset.imageLicense=v.license||'';}});}
+    image.style.backgroundImage='url("'+(generatedCourseArt(title)||cover(title,track))+'")';image.classList.add('ba-course-art');image.setAttribute('role','img');image.setAttribute('aria-label',title+' course visual');
+    if(!image.dataset.baOnlineArt){image.dataset.baOnlineArt='1';visualImage(imageQuery(title)).then(v=>{if(v&&image.isConnected){image.style.backgroundImage='linear-gradient(90deg,rgba(5,8,15,.28),rgba(5,8,15,.06)),url("'+v.url.replace(/"/g,'%22')+'")';image.dataset.imageSource=v.source||'';image.dataset.imageLicense=v.license||'';image.title=[v.creator,v.license,v.provider].filter(Boolean).join(' · ');let credit=image.querySelector('.ba-course-image-credit');if(!credit){credit=document.createElement('a');credit.className='ba-course-image-credit';credit.target='_blank';credit.rel='noopener noreferrer';image.appendChild(credit);}credit.href=v.source||'#';credit.textContent=[v.creator,v.provider,v.license].filter(Boolean).join(' · ')||'Image source · View rights';credit.setAttribute('aria-label','Image credit and licence details for '+title);}});}
    }
   });
  }
@@ -146,5 +154,5 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{obs.observe(document.body,{childList:true,subtree:true});watch();},{once:true});else{obs.observe(document.body,{childList:true,subtree:true});watch();}
  const original=window.BW&&BW.views&&BW.views.university&&BW.views.university.show;
  if(original&&BW.views.university)BW.views.university.show=function(){original.apply(this,arguments);setTimeout(watch,0);};
- window.BAUniversityVisualMedia={cover,refresh:watch};
+ window.BAUniversityVisualMedia={cover,refresh:watch,findImage:visualImage};
 })();
