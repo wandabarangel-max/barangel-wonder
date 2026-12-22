@@ -14,6 +14,22 @@
    .then(d=>{const p=Object.values(d.query?.pages||{}).find(x=>x.imageinfo?.[0]?.thumburl);if(!p)return null;const i=p.imageinfo[0],m=i.extmetadata||{},v={url:safe(i.thumburl),source:safe(i.descriptionurl||i.url),license:String(m.LicenseShortName?.value||m.UsageTerms?.value||'Check licence').replace(/<[^>]*>/g,'').slice(0,90)};if(!v.url)return null;cache[key]=v;try{localStorage.setItem(visualCacheKey,JSON.stringify(cache))}catch(_){}return v})
    .catch(()=>null);
  }
+ function generatedCourseArt(title){
+  const t=String(title||'').toLowerCase();
+  if(/weld|fabricat|forge|metalwork/.test(t))return 'assets/practical/weld.svg';
+  if(/engine|automotive|gearbox|transmission|vehicle/.test(t))return 'assets/practical/engine.svg';
+  if(/gear|power transmission|mechanism/.test(t))return 'assets/practical/gears.svg';
+  if(/fluid|pump|hydraulic|water/.test(t))return 'assets/practical/pump.svg';
+  if(/solar|battery|energy|generator|electrical/.test(t))return 'assets/practical/solar.svg';
+  if(/artificial intelligence|machine learning|python|computer|robot/.test(t))return 'assets/practical/ai.svg';
+  if(/shamayim|mobility|multipurpose machine/.test(t))return 'assets/practical/shamayim.svg';
+  if(/carpentry|wood|joinery/.test(t))return 'assets/practical/wood.svg';
+  if(/agri|farm|tractor|irrigation/.test(t))return 'assets/practical/agri.svg';
+  if(/foundry|casting/.test(t))return 'assets/practical/foundry.svg';
+  if(/masonry|civil|construction/.test(t))return 'assets/practical/masonry.svg';
+  if(/ceramic|pottery/.test(t))return 'assets/practical/ceramics.svg';
+  return '';
+ }
  function imageQuery(title){
   const t=String(title||'').toLowerCase();
   if(/weld|fabricat|forge|metal/.test(t))return 'welding metal fabrication workshop welder';
@@ -62,7 +78,7 @@
    const title=card.querySelector('.mi b')?.textContent?.replace(/^\\d+\\.\\s*/,'').trim();if(!title)return;
    const track=root.dataset.track||'Engineer',image=card.querySelector('.ba-lesson-image');
    if(image){
-    image.style.backgroundImage='url("'+cover(title,track)+'")';image.classList.add('ba-course-art');
+    image.style.backgroundImage='url("'+(generatedCourseArt(title)||cover(title,track))+'")';image.classList.add('ba-course-art');
     if(!image.dataset.baOnlineArt){image.dataset.baOnlineArt='1';visualImage(imageQuery(title)).then(v=>{if(v&&image.isConnected){image.style.backgroundImage='linear-gradient(90deg,rgba(5,8,15,.35),rgba(5,8,15,.08)),url("'+v.url.replace(/"/g,'%22')+'")';image.dataset.imageSource=v.source||'';image.dataset.imageLicense=v.license||'';}});}
    }
   });
@@ -90,7 +106,7 @@
  function setupWorkspace(panel){
   if(!panel||panel.dataset.courseMediaReady)return;panel.dataset.courseMediaReady='1';
   const hero=panel.querySelector('.ba-cw-hero'),title=hero?.querySelector('h2')?.textContent||'Engineering course',trackLabel=hero?.querySelector('.badge')?.textContent?.split('·').pop()?.trim()||'Engineer',track=Object.keys(PALETTES).find(k=>k.toUpperCase()===trackLabel.toUpperCase())||'Engineer';
-  if(hero&&!panel.querySelector('[data-cm-course-cover]')){const img=cover(title,track);hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+img+'")';hero.dataset.courseCover='generated-vector';visualImage(imageQuery(title)).then(v=>{if(v&&hero.isConnected){hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+v.url.replace(/"/g,'%22')+'")';hero.dataset.imageSource=v.source||'';hero.dataset.imageLicense=v.license||'';}});}
+  if(hero&&!panel.querySelector('[data-cm-course-cover]')){const img=generatedCourseArt(title)||cover(title,track);hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+img+'")';hero.dataset.courseCover='barangel-generated-library';visualImage(imageQuery(title)).then(v=>{if(v&&hero.isConnected){hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+v.url.replace(/"/g,'%22')+'")';hero.dataset.imageSource=v.source||'';hero.dataset.imageLicense=v.license||'';}});}
   const section=document.createElement('section');section.className='ba-cw-section ba-course-media-library';section.innerHTML='<span class="badge">COURSE MEDIA & PRACTICAL LEARNING</span><h3>Course learning studio</h3><p>One workspace for video lessons, visual references, study files, interactive simulations, practical builds and research. Search across the federated resource network; original publishers retain control of their media.</p><form class="ba-cm-search"><input type="search" name="q" value="'+esc(title+' '+track+' practical tutorial demonstration')+'" placeholder="Search this course across study servers…" required><button class="btn gold">Find course resources</button></form><div class="ba-cm-tabs">'+['Overview','Videos','Images','Study files','Simulations','Hands-on','Research'].map((x,i)=>'<button type="button" data-cm-tab="'+x+'" class="'+(i===0?'on':'')+'">'+x+'</button>').join('')+'</div><div class="ba-cm-status" aria-live="polite">Choose a collection or search the web to populate this course library.</div><div class="ba-cm-results">'+libraryCards('Videos',title+' '+track)+'</div>';
   if(hero)hero.insertAdjacentElement('afterend',section);else panel.prepend(section);
   const tabs=section.querySelector('.ba-cm-tabs'),results=section.querySelector('.ba-cm-results'),status=section.querySelector('.ba-cm-status'),form=section.querySelector('.ba-cm-search'),input=form.querySelector('input');
