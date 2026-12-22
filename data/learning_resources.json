@@ -902,5 +902,41 @@
     "provider": "NASA",
     "embed": "website",
     "discipline": "Independent Research & Claims"
+  },
+  {
+    "id": "lowtech-magazine",
+    "title": "Low-tech Magazine",
+    "category": "African & Craft Knowledge",
+    "discipline": "African & Craft Knowledge",
+    "kind": "Independent technology history and analysis",
+    "url": "https://www.lowtechmagazine.com/",
+    "description": "Independent research and essays on historical technologies, energy use, repair, material limits and low-tech design. Treat individual articles as arguments to examine, not final authority.",
+    "topics": [
+      "history of technology",
+      "craft",
+      "energy",
+      "design"
+    ],
+    "access": "Free articles",
+    "provider": "Low-tech Magazine",
+    "embed": "website"
+  },
+  {
+    "id": "openenergymonitor",
+    "title": "OpenEnergyMonitor",
+    "category": "Engineering & Craft",
+    "discipline": "Engineering & Craft",
+    "kind": "Open energy monitoring and documentation",
+    "url": "https://openenergymonitor.org/",
+    "description": "Open-source tools and learning resources for monitoring electricity, energy systems and real-world performance; useful for understanding measurement rather than relying on device claims.",
+    "topics": [
+      "energy",
+      "measurement",
+      "electronics",
+      "open hardware"
+    ],
+    "access": "Open documentation and projects",
+    "provider": "OpenEnergyMonitor",
+    "embed": "website"
   }
 ]
