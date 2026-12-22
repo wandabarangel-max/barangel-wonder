@@ -243,6 +243,52 @@
     });
   }
 
+
+  // Resolve Technology Centre imagery through the owner's private Image Vault first,
+  // then the shared online visual-media resolver. Bundled art remains the immediate fallback.
+  const TECH_VISUAL_QUERIES = {
+    'tech-mechanical': 'power transmission gearbox gears clutch shaft engineering diagram',
+    'tech-automotive': 'automotive engine four stroke cycle engine components cooling lubrication',
+    'tech-materials': 'welding brazing fabrication metal workshop welding process diagram',
+    'tech-energy': 'renewable energy battery generator solar electrical engineering',
+    'tech-robotics': 'robotics mechatronics sensors actuators engineering laboratory',
+    'tech-electrical': 'electrical engineering motors generators circuits power electronics',
+    'tech-water': 'water pump hydraulic fluid engineering systems',
+    'tech-agriculture': 'agricultural machinery irrigation mechanisation',
+    'tech-construction': 'civil engineering construction structural materials',
+    'tech-consumer': 'consumer product design engineering appliances'
+  };
+  function hydrateTechnologyVisuals(root, rows) {
+    const resolver = window.BAUniversityVisualMedia;
+    if (!root || !resolver || typeof resolver.findImage !== 'function') return;
+    root.querySelectorAll('.ba-tech-card').forEach((card, index) => {
+      const record = rows[index], img = card.querySelector('img.ba-tech-image');
+      if (!record || !img || img.dataset.baVisualResolved) return;
+      const query = TECH_VISUAL_QUERIES[record.slot] || (record.title + ' engineering technology workshop');
+      Promise.resolve(resolver.findImage(query)).then(asset => {
+        const url = asset && /^https:\/\//i.test(String(asset.url || '')) ? asset.url : '';
+        if (!url || !img.isConnected || img.dataset.baVisualResolved) return;
+        img.src = url;
+        img.dataset.baVisualResolved = '1';
+        const body = card.querySelector('.cb');
+        if (!body || body.querySelector('.ba-tech-visual-credit')) return;
+        const label = [asset.provider || 'Online image', asset.creator || '', asset.license || ''].filter(Boolean).join(' · ');
+        const credit = document.createElement(asset.source && /^https:\/\//i.test(String(asset.source)) ? 'a' : 'span');
+        credit.className = 'ba-tech-visual-credit';
+        credit.textContent = label || 'Visual reference';
+        if (credit.tagName === 'A') {
+          credit.href = asset.source;
+          credit.target = '_blank';
+          credit.rel = 'noopener noreferrer';
+          credit.setAttribute('aria-label', 'Open image source and licence details');
+        }
+        body.insertBefore(credit, body.firstChild);
+      }).catch(() => {
+        // Keep the bundled BW.img fallback when a private or online image is unavailable.
+      });
+    });
+  }
+
   /* ---------- TECHNOLOGY (12 pillars) ---------- */
   BW.views.technology = {
     async show() {
@@ -273,6 +319,8 @@
       ).join('')+'</div></section>';
       BW.paintIcons(el);
       el._built=1;
+      // Delay one tick so the later-loaded Library and visual resolver modules are ready.
+      setTimeout(() => hydrateTechnologyVisuals(el, rows), 1200);
       el.onclick=e=>{
         const projectAction=e.target.closest('[data-project-action]');
         if(projectAction){
