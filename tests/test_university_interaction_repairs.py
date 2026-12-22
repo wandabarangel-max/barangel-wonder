@@ -34,6 +34,12 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("player\\.vimeo\\.com\\/video\\/\\d+", source)
         self.assertIn("www\\.dailymotion\\.com\\/embed\\/video", source)
 
+    def test_course_workspaces_load_or_search_course_resources_on_open(self):
+        source = self.read("university-course-visual-media.js")
+        self.assertIn("ba_course_media_cache_v1", source)
+        self.assertIn("form.requestSubmit()", source)
+        self.assertIn("Loaded ", source)
+
     def test_immersive_chat_overrides_conflicting_relative_layout(self):
         source = self.read("barangel-interface-restoration.css")
         self.assertIn("body.wonder-expanded #v-wonder.view.on", source)
