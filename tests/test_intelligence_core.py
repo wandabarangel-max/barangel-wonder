@@ -41,6 +41,19 @@ class BarAngelCoreTests(unittest.TestCase):
         self.assertEqual(vimeo[0]["kind"], "source_search")
         self.assertEqual(daily[0]["kind"], "source_search")
 
+    def test_dailymotion_public_catalogue_returns_playable_video_records(self):
+        class Response:
+            def json(self):
+                return {"list": [{"id": "x123abc", "title": "Hydraulic pump repair lesson",
+                                  "description": "Practical maintenance demonstration",
+                                  "url": "https://www.dailymotion.com/video/x123abc",
+                                  "thumbnail_720_url": "https://example.org/thumb.jpg"}]}
+        with patch.object(resource_engine, "_get", return_value=Response()):
+            rows = resource_engine.dailymotion("hydraulic pump repair")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["kind"], "video")
+        self.assertEqual(rows[0]["embed_url"], "https://www.dailymotion.com/embed/video/x123abc")
+
     @patch.object(resource_engine, "_get", side_effect=RuntimeError("offline"))
     def test_peertube_has_a_federated_search_fallback(self, _get):
         rows = resource_engine.peertube("hydraulic pump repair")
