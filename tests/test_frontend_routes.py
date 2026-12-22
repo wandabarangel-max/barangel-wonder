@@ -357,6 +357,12 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"Missing course illustration: {path}")
                 self.assertIn("'./assets/practical/" + art + ".svg'", worker)
 
+    def test_ai_study_book_contains_readable_python_examples(self):
+        source = (ROOT / "barangel-practical-university.js").read_text(encoding="utf-8")
+        self.assertIn("LABEL_WORDS", source)
+        self.assertIn("def retrieve(question, passages, limit=3)", source)
+        self.assertIn("ch[3]?'<pre class=\"bapu-code\">", source)
+
     def test_practical_course_infographics_are_rendered_and_cached(self):
         source = (ROOT / "barangel-practical-university.js").read_text(encoding="utf-8")
         self.assertIn("function infographic(c)", source)
