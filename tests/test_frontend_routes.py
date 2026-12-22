@@ -294,7 +294,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertIn(visual_track, visuals)
         self.assertIn("university-course-visual-media.js?v=3", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v101", worker)
+        self.assertIn("bw-v102", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
