@@ -116,3 +116,8 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 29. Audited the approved channel catalogue: 49 entries are approved, but only 3 of 11 YouTube channels had explicit playlist embed URLs. The old UI showed `Open inside Wonder` for every other channel, making channel selection feel like a Play action but opening a publisher information page instead.
 30. Updated the channel cards to distinguish playable playlists/live destinations from publisher portals. Known YouTube handles now receive a `Play channel` action that tries the channel's live destination in the in-app player, with a direct-source and Wonder Browser fallback. Explicit playlist embed URLs continue to use the existing embedded player. Non-video portals (radio, publications, general websites) are honestly labelled `Open channel` and are not presented as playable videos.
 31. This is a source-level playback improvement; live-stream availability and iframe permission still require browser/device verification.
+
+
+## PWA cache refresh
+
+32. Incremented the service-worker shell cache from `bw-v109` to `bw-v110` so installed PWA clients request the updated Media Hub channel player rather than remaining on the previous cached shell. External image caching remains bounded and API/user data remains excluded from the service-worker cache.
