@@ -73,6 +73,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertGreaterEqual(len(articles), 3)
         self.assertGreaterEqual(len(feed), 3)
         self.assertTrue(all(x.get("approved") is True for x in channels))
+        channel_ids = {x.get("id") for x in channels}
+        self.assertTrue({"esa-web-tv", "esa-education-watch", "un-web-tv", "videolectures", "khan-academy", "ted-ed"}.issubset(channel_ids))
 
     def test_public_content_starts_with_engineering(self):
         content = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
