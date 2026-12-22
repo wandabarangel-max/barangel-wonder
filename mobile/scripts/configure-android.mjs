@@ -75,7 +75,7 @@ const releaseBlock = /buildTypes\s*\{\s*release\s*\{/;
 if (!releaseBlock.test(gradle)) {
   throw new Error('Could not locate the Android release build type for APK signing.');
 }
-if (!/release\s*\{[\s\\S]*?signingConfig\s+signingConfigs\.debug/.test(gradle)) {
+if (!gradle.includes('signingConfig signingConfigs.debug')) {
   gradle = gradle.replace(releaseBlock, match => match + '\n            signingConfig signingConfigs.debug');
   await writeFile(gradlePath, gradle, 'utf8');
 }
