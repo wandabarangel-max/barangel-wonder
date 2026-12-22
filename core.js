@@ -224,13 +224,13 @@
   BW.images = {};
   BW.ph = (label = 'barAngel') => 'data:image/svg+xml;utf8,' + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0530"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><path d="M400 120l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="none" stroke="#FFD700" stroke-width="3" opacity=".7"/><text x="400" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#FFD700" opacity=".85">${String(label).replace(/[<&>]/g, '')}</text></svg>`);
-  BW.slot = s => { const key = String(s || '').trim().replace(/^\\/+/, ''); return BW.images[key] || (/\\.(?:png|jpe?g|webp|svg)$/i.test(key) ? key : `${key}.jpg`); };
+  BW.slot = s => { const key = String(s || '').trim(); return BW.images[key] || (key.includes('.') ? key : `${key}.jpg`); };
   // Keep image slots stable: a transient/missing asset must never collapse the hero or card layout.
   // The hero is eagerly loaded and receives a branded SVG fallback instead of being removed.
   BW.img = (slot, label, cls = '') => {
     const alt = BW.esc(label || slot);
     const fallback = BW.esc(BW.ph(label || slot));
-    const isHero = String(cls).split(/\\s+/).includes('hero-img');
+    const isHero = String(cls).includes('hero-img');
     const loading = isHero ? 'eager' : 'lazy';
     const priority = isHero ? ' fetchpriority="high"' : '';
     return `<img class="${BW.esc(cls)}" loading="${loading}"${priority} decoding="async" alt="${alt}" src="${BW.esc(BW.slot(slot))}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='${fallback}';this.classList.add('image-fallback')}">`;
