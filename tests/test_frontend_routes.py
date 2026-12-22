@@ -250,6 +250,25 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn(".ba-install-card{position:relative;pointer-events:auto", css)
 
 
+    def test_media_library_keeps_non_youtube_video_sources_and_loads_more(self):
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("kind!=='video'", media)
+        self.assertIn("const key=id||embed||url", media)
+        self.assertIn("data-ba-media-more", media)
+        self.assertIn("unique.slice(0,240)", media)
+        tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("data/barangel_channels.json?tv=", tv)
+        self.assertIn("await response.json()", tv)
+
+    def test_university_has_expanded_practical_and_bible_curriculum_tracks(self):
+        university = (ROOT / "university.js").read_text(encoding="utf-8")
+        for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:"):
+            with self.subTest(track=track):
+                self.assertIn(track, university)
+        self.assertIn("university.js?v=3", self.html)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("bw-v92", worker)
+
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
         self.assertIn("barangel-3d-workshop.css?v=1", self.html)
