@@ -32,6 +32,8 @@ A free, installable AI app (PWA) with:
 ```
 index.html  style.css  app.js  chat.js  studio.js  university.js  agents.js  explore.js  hub.js  core.js  gen.js  config.js
 admin.html  admin.js  manifest.json  service-worker.js
+mobile/     Capacitor Android application, native bridge, offline asset audit and Android build scripts
+desktop/    Electron desktop applications and Windows/Linux installer pipeline
 data/       site.json, technology.json, universe.json, kingdom.json, feed.json, images.json
 images/     barAngel images (uploads from Admin land here too)
 icons/      app icons
@@ -53,7 +55,7 @@ The primary production app is deployed from the `main` branch of `wandabarangel-
 
 - https://barangel-wonder.vercel.app
 
-The Vercel Python Function at `api/index.py` serves the existing Flask application through the `/api/*` rewrite in `vercel.json`. The frontend now selects its same-origin Vercel API when hosted on Vercel. The GitHub Pages mirror uses the production Vercel API first, with Render and Hugging Face retained as failover backends. Chat tries the Cloudflare Worker first and falls back through the configured Flask backends if the Worker is unavailable.
+The Vercel Python Function at `api/index.py` serves the existing Flask application through the `/api/*` rewrite in `vercel.json`. The frontend now selects its same-origin Vercel API when hosted on Vercel. The GitHub Pages mirror and Android app use the production Vercel API. Supabase provides authenticated cross-device data and storage. Cloudflare, Render and Hugging Face are not part of the active production backend chain.
 
 Keep provider credentials in Vercel Environment Variables. The backend uses `GITHUB_TOKEN`, `GITHUB_REPO` and `GITHUB_BRANCH` for authenticated owner publishing; public GitHub repository search does not require a token. The app's `/api/health`, `/api/status` and `/api/github/repos` endpoints support connection checks. Never place API keys, tokens, passwords or service-role credentials in browser JavaScript, public JSON, commits or chat messages.
 
@@ -70,6 +72,13 @@ The production Vercel deployment remains the primary app and API host.
 ### Optional external services
 
 Additional backends or storage services are optional integrations only. Do not configure Cloudflare, Render or Hugging Face as mandatory dependencies just to make the Vercel app run. Any extra service must pass its own health check before it is added to the live provider chain.
+
+
+## Android application
+
+The Android target lives in mobile/ and uses Capacitor to package the same website frontend rather than maintaining a reduced mobile copy. It bundles the local app shell, data catalogues, Three.js for the interactive workshop, Supabase JavaScript SDK and native bridges for network status, external browser links and file sharing. The app can open and use previously bundled or locally saved material offline; hosted AI, cloud sync, web research, YouTube and other external websites require connectivity. See mobile/README.md for exact offline boundaries and the one-time Supabase redirect URL setting.
+
+The GitHub Actions workflow .github/workflows/android-build.yml audits local assets and builds Android APK/AAB artifacts. The existing Electron desktop app and .github/workflows/desktop-installers.yml continue to build Windows and Linux installers independently.
 
 ## Local Ubuntu engineering environment
 
