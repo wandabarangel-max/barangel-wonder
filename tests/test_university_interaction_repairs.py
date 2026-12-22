@@ -20,6 +20,15 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         course = source.split("function showCourse(", 1)[1].split("function showBook(", 1)[0]
         self.assertIn('data-sim-course="\'+c.id+\'"', course)
 
+    def test_lesson_progress_waits_for_a_successful_tutor_result(self):
+        university = self.read("university.js")
+        workspace = self.read("research-workspace.js")
+        lesson = university.split("async function lesson(m)", 1)[1].split("async function flashcards()", 1)[0]
+        self.assertIn("await BW.researchWorkspace.openBot", lesson)
+        self.assertIn("if (!loaded)", lesson)
+        self.assertIn("return Boolean(String(d.answer || '').trim() || refs.length)", workspace)
+        self.assertIn("return false", workspace)
+
     def test_selected_university_track_is_set_before_course_cards_render(self):
         source = self.read("university.js")
         show = source.split("const show = t => {", 1)[1].split("show('Engineer')", 1)[0]
