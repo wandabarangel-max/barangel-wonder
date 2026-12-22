@@ -244,6 +244,7 @@
       if (!result || !img.isConnected || (img.complete && img.naturalWidth > 80)) return;
       img.src = result.url; img.alt = title + ' — ' + (category || 'learning') + ' visual';
       img.dataset.wmeImageSource = result.source || ''; img.dataset.wmeImageLicense = result.license || '';
+      img.title = [result.title, result.license, result.attribution, result.source].filter(Boolean).join(' · ');
     });
   }
   function decorate() {
@@ -258,9 +259,10 @@
               if (result && image.isConnected) {
                 image.style.backgroundImage = 'linear-gradient(90deg,rgba(4,8,15,.42),rgba(4,8,15,.08)),url("' + result.url.replace(/"/g, '%22') + '")';
                 image.dataset.wmeImageSource = result.source || ''; image.dataset.wmeImageLicense = result.license || '';
+                image.title = [result.title, result.license, result.attribution, result.source].filter(Boolean).join(' · ');
               }
             });
-            var tag = doc.createElement('span'); tag.className = 'wme-course-label'; tag.textContent = (card.closest('#v-workshops') ? 'PRACTICAL WORKSHOP' : 'UNIVERSITY COURSE');
+            var tag = doc.createElement('span'); tag.className = 'wme-course-label'; tag.textContent = (card.closest('#v-workshops') ? '⚒' : '🎓'); tag.title = card.closest('#v-workshops') ? 'Practical workshop' : 'University course'; tag.setAttribute('aria-label', tag.title);
             image.appendChild(tag);
           }
         }
