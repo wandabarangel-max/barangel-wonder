@@ -4,7 +4,7 @@
 - Repository: `wandabarangel-max/barangel-wonder`
 - Protected production branch: `main`
 - Working branch: `recovery/master-architecture-page-audit-2026-12-22`
-- Latest recovery commit: `5fdfed3acf3118ba1a83f20bd469032c2f9a34a7`
+- Latest recovery commit: `facff44b3bc11f796e67157276822fcf03a0e7b9`
 
 ## Completed in this recovery session
 1. Added `docs/WONDER-MASTER-ARCHITECTURE-RECOVERY.md` with the connected platform architecture, page order, shared contracts, quality gates and non-regression rules.
@@ -40,3 +40,17 @@ The Vercel API rejected a forced deployment of the latest recovery commit with t
 
 ## Non-regression reminder
 No merge to `main` until the latest preview passes route, image, action, media, connectivity and mobile checks. Keep existing features and content unless a specific defect is proven and a minimal repair is agreed.
+
+
+## Additional work — route coverage and Channels destination
+
+9. Audited the 20 parent-prompt destinations against the HTML view containers and JavaScript route registrations. All 20 now have a registered route handler in the recovery branch.
+10. Found that Channels had a dedicated HTML container and drawer entry but no first-class BW.views.channels handler. The approved-channel catalogue and Sources tab already existed inside Media Hub; the missing route made the standalone destination incomplete.
+11. Added a dedicated Channels route in barangel-media-network.js that reuses the existing approved-channel catalogue, source links, embedded playback actions and save actions. This avoids a duplicate channel data system.
+12. Bumped the media-network script cache token in index.html from v15 to v16 so clients request the route addition.
+
+## Additional validation
+- Static route-registration audit: 20/20 canonical routes have a handler.
+- Channels route: source code reuses the existing build(root) and showTab(section, 'channels') functions; its Sources tab filters to approved entries and retains provider playback/open actions.
+- This is source-level verification only. No real browser/device navigation, playback, image network, console, or touch test has yet been completed.
+- Latest branch head at the time of this log update: see the branch compare result; deployment remains blocked by the previously reported Vercel daily deployment quota.
