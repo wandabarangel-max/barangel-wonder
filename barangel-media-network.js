@@ -75,23 +75,30 @@
   return words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0)+(item.channel_name?1:0);
  }
 
- function renderVideoRows(rows,box,query){
+ function renderVideoRows(rows,box,query,page=1){
   const unique=[],seen=new Set();
   rows.forEach(x=>{
    const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
-   if(!id&&!embed)return;
-   const key=id||url||embed;if(!key||seen.has(key))return;seen.add(key);
+   const kind=String(x.kind||'').toLowerCase();
+   if(!id&&!embed&&kind!=='video')return;
+   const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
    unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
   });
   unique.sort((a,b)=>b.score-a.score);
-  box.innerHTML=unique.length?unique.slice(0,24).map(x=>{
-   const isYT=!!x.id;
+  box._baMediaRows=unique;box._baMediaQuery=query;box._baMediaPage=page;
+  const visible=unique.slice(0,page*24);
+  box.innerHTML=visible.length?visible.map(x=>{
+   const isYT=!!x.id,embed=safe(x.embed_url||''),url=safe(x.url||'');
    const play=isYT
-    ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play</button>'
-    : '<button class="btn gold sm" data-ba-media-play-url="'+esc(x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play</button>';
+    ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play inside Wonder</button>'
+    : embed
+     ? '<button class="btn gold sm" data-ba-media-play-url="'+esc(embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play inside Wonder</button>'
+     : '<button class="btn gold sm" data-ba-media-open-site="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open in Wonder</button>';
    const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
-   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Approved learning media')+'</p><div class="ba-media-card-actions">'+play+'<a class="btn sm" href="'+esc(x.url||x.embed_url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(x.url||x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
-  }).join(''):'<div class="ba-media-empty">No matching videos were found across connected sources. Try another topic or browse guided projects and course libraries.</div>';
+   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
+  }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
+  if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
+  else if(unique.length)box.insertAdjacentHTML('beforeend','<p class="ba-media-note">Showing all '+unique.length+' matching video resources from the current discovery results.</p>');
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
@@ -108,11 +115,11 @@
     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
    }));
    const merged=results.flat(),unique=[],seen=new Set();
-   merged.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
+   merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&kind!=='video')return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
    const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
    unique.forEach(x=>{x.score=scoreVideo(x,x._topic)+priority(x);});
    unique.sort((a,b)=>b.score-a.score);
-   try{localStorage.setItem(key,JSON.stringify(unique.slice(0,36)))}catch(_){}
+   try{localStorage.setItem(key,JSON.stringify(unique.slice(0,240)))}catch(_){}
    renderVideoRows(unique,box,'barAngel engineering learning');
   }catch(_){
    box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the approved video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
@@ -196,7 +203,7 @@
   const galleryImage=e.target.closest('[data-ba-gallery-image]');if(galleryImage){const panel=galleryImage.closest('#ba-media-panel'),box=panel.querySelector('#ba-gallery-image-results');panel.querySelector('#ba-gallery-image-query').value=galleryImage.dataset.baGalleryImage;searchImages(galleryImage.dataset.baGalleryImage,box);return}
   const projectSearch=e.target.closest('[data-ba-media-project-search]');if(projectSearch){openTopic(projectSearch.dataset.baMediaProjectSearch);return}
   const refresh=e.target.closest('[data-ba-media-refresh]');if(refresh){discoverRecommendations(refresh.closest('.ba-media-network'),true);return}
-  const play=e.target.closest('[data-ba-media-play]');if(play){playInline(play.dataset.baMediaPlay,play.dataset.baMediaTitle,play.closest('#ba-media-panel'),play.dataset.baMediaTopic);return}
+  const more=e.target.closest('[data-ba-media-more]');if(more){const box=more.parentElement;renderVideoRows(box._baMediaRows||[],box,box._baMediaQuery||'',(box._baMediaPage||1)+1);return}\n  const play=e.target.closest('[data-ba-media-play]');if(play){playInline(play.dataset.baMediaPlay,play.dataset.baMediaTitle,play.closest('#ba-media-panel'),play.dataset.baMediaTopic);return}
   const playlist=e.target.closest('[data-ba-media-play-url]');if(playlist){const panel=playlist.closest('#ba-media-panel');panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">BARANGEL CHANNEL PLAYER</span><h3>'+esc(playlist.dataset.baMediaTitle)+'</h3></div><button class="btn sm" data-ba-media-tab="channels">← Back to channels</button></div><iframe class="ba-media-frame" src="'+esc(playlist.dataset.baMediaPlayUrl)+'" title="'+esc(playlist.dataset.baMediaTitle)+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe><p class="ba-media-note">If this broadcaster blocks embedded playback, open it in Wonder Browser or its official website.</p>';return}
   const site=e.target.closest('[data-ba-media-open-site]');if(site){openEmbeddedSite(site.closest('#ba-media-panel'),site.dataset.baMediaOpenSite,site.dataset.baMediaTitle,site.closest('#ba-media-channel-results')?'channels':'learning');return}
   const browser=e.target.closest('[data-ba-media-open-browser]');if(browser){if(BW.browser)BW.browser.open(browser.dataset.baMediaOpenBrowser,browser.dataset.baMediaTitle);else openEmbeddedSite(browser.closest('#ba-media-panel'),browser.dataset.baMediaOpenBrowser,browser.dataset.baMediaTitle);return}
