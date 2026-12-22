@@ -32,18 +32,26 @@
       if(error)throw error;
       const remote=new Map((data||[]).map(x=>[x.data_key,x.data_value]));
       const pending=[];
+      const emptyValue=v=>v==null||(Array.isArray(v)&&v.length===0)||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0)||(typeof v==='string'&&!v.trim());
       for(const k of KEYS){
         const local=localStorage.getItem(k);
-        if(local!==null){try{pending.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(local),updated_at:new Date().toISOString()});}catch(_){}}
-        else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
+        if(local!==null){
+          try{const parsed=JSON.parse(local),cloud=remote.get(k);if(remote.has(k)&&emptyValue(parsed)&&!emptyValue(cloud))localStorage.setItem(k,JSON.stringify(cloud));else pending.push({user_id:state.user.id,data_key:k,data_value:parsed,updated_at:new Date().toISOString()});}catch(_){}
+        }else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
       }
       for(const store of IDB_STORES){
         const keyName='idb_'+store;
         const localRows=await BW.db.all(store).catch(()=>[]);
+        const cloudRows=remote.get(keyName);
         if(localRows.length){
-          try{const packed=localRows.slice(-250);if(JSON.stringify(packed).length<1200000)pending.push({user_id:state.user.id,data_key:keyName,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}
-        }else if(remote.has(keyName)&&Array.isArray(remote.get(keyName))){
-          for(const row of remote.get(keyName))if(row&&row.id)await BW.db.put(store,row);
+          try{
+            const merged=new Map((Array.isArray(cloudRows)?cloudRows:[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
+            localRows.forEach(x=>{if(x&&x.id)merged.set(x.id,x);});
+            const packed=[...merged.values()].slice(-250);
+            if(JSON.stringify(packed).length<1200000)pending.push({user_id:state.user.id,data_key:keyName,data_value:packed,updated_at:new Date().toISOString()});
+          }catch(_){}
+        }else if(Array.isArray(cloudRows)){
+          for(const row of cloudRows)if(row&&row.id)await BW.db.put(store,row);
         }
       }
       if(pending.length){const {error:e}=await client.from('user_workspace_data').upsert(pending,{onConflict:'user_id,data_key'});if(e)throw e;}
