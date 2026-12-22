@@ -4,9 +4,9 @@
  const BW=window.BW;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safe=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
- const PALETTES={Engineer:['#f4c95d','#4c2b76'],Technologist:['#f0b84b','#174c69'],Technician:['#e8b95b','#315c49'],Civil:['#e2b35b','#48546c'],Electrical:['#ffe06a','#183e78'],Chemical:['#b8d9f2','#4c2b76'],Computer:['#9ed7e8','#273c78'],Mechatronics:['#f0c76b','#176b72'],Science:['#c4a8ff','#284b76'],Mathematics:['#f4d77a','#4d397c'],Agriculture:['#c7d989','#285c43'],BuiltEnvironment:['#f0c47a','#6a4531'],Research:['#d8c5ff','#34466e'],Industrial:['#e0a35a','#26394d'],Energy:['#f3ca65','#234c6b'],Craft:['#d99c65','#593b2d'],AfricanTechnology:['#d9b76e','#28513f'],BibleStudies:['#e7d19a','#3d315a']};
+ const PALETTES={Engineer:['#f4c95d','#4c2b76'],Technologist:['#f0b84b','#174c69'],Technician:['#e8b95b','#315c49'],Civil:['#e2b35b','#48546c'],Electrical:['#ffe06a','#183e78'],Chemical:['#b8d9f2','#4c2b76'],Computer:['#9ed7e8','#273c78'],Mechatronics:['#f0c76b','#176b72'],Science:['#c4a8ff','#284b76'],Mathematics:['#f4d77a','#4d397c'],Agriculture:['#c7d989','#285c43'],BuiltEnvironment:['#f0c47a','#6a4531'],Research:['#d8c5ff','#34466e'],Industrial:['#e0a35a','#26394d'],Energy:['#f3ca65','#234c6b'],Craft:['#d99c65','#593b2d'],AfricanTechnology:['#d9b76e','#28513f'],BibleStudies:['#e7d19a','#3d315a'],Nations:['#d4b56e','#243d56']};
  const MOTIFS=[
-  ['⚙','◉','╱','⌁'],['⌘','⌬','⌁','◈'],['⛭','⚒','▥','⌁'],['⌂','▤','╱','▦'],['ϟ','⌁','◉','╱'],['⚗','◉','⌁','◇'],['⌘','▦','⌁','◈'],['⚙','⌁','◉','⟲'],['⚛','◉','⌁','◇'],['∑','π','△','∞'],['❧','⌁','◉','◇'],['⌂','▦','╱','◇'],['⌬','◉','∞','⌁'],['⚙','▥','⌁','⛭'],['☼','ϟ','◉','⌁'],['⚒','⌂','◇','⌁'],['◈','⚙','❧','⌁'],['✧','▤','◉','⌂']
+  ['⚙','◉','╱','⌁'],['⌘','⌬','⌁','◈'],['⛭','⚒','▥','⌁'],['⌂','▤','╱','▦'],['ϟ','⌁','◉','╱'],['⚗','◉','⌁','◇'],['⌘','▦','⌁','◈'],['⚙','⌁','◉','⟲'],['⚛','◉','⌁','◇'],['∑','π','△','∞'],['❧','⌁','◉','◇'],['⌂','▦','╱','◇'],['⌬','◉','∞','⌁'],['⚙','▥','⌁','⛭'],['☼','ϟ','◉','⌁'],['⚒','⌂','◇','⌁'],['◈','⚙','❧','⌁'],['✧','▤','◉','⌂'],['◈','⌂','◎','⌁']
  ];
  function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
  function cover(title,track){
