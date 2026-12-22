@@ -1,0 +1,42 @@
+# Wonder AI recovery log — 22 December 2026
+
+## Active baseline
+- Repository: `wandabarangel-max/barangel-wonder`
+- Protected production branch: `main`
+- Working branch: `recovery/master-architecture-page-audit-2026-12-22`
+- Latest recovery commit: `5fdfed3acf3118ba1a83f20bd469032c2f9a34a7`
+
+## Completed in this recovery session
+1. Added `docs/WONDER-MASTER-ARCHITECTURE-RECOVERY.md` with the connected platform architecture, page order, shared contracts, quality gates and non-regression rules.
+2. Repaired the shared image-slot resolver in `core.js` so Technology and brand image slots resolve through a complete, known mapping rather than guessed filenames.
+3. Repaired Technology detail-image rendering to use `BW.img()` and its branded fallback instead of deleting failed images.
+4. Fixed route retry behavior: retry now clears the page root and stale `_built` state, allowing failed lazy-built pages to render again.
+5. Restructured the Technology page heading and added connected navigation shortcuts to workshops, University, media, library and agents.
+6. Changed Technology card imagery into labelled, keyboard-accessible visual launch controls.
+7. Added responsive styles for the Technology visual cards and navigation.
+8. Bumped `style.css`, `core.js` and `app.js` cache versions in `index.html` so browsers and PWA caches can receive the repair.
+
+## Validation completed
+- Parsed `data/images.json`: 23 image slots.
+- Parsed `data/technology.json`: 12 Technology records.
+- All 12 Technology records have image slots.
+- Every catalogue asset filename is present in the repository tree.
+- Every Technology slot exists in the image catalogue.
+- Vercel preview build for commit `cf1fed342273154c1eac1aeb568c1ff0a7e7ae74` completed and reached READY.
+- The preview build log reports a successful build and deployment.
+- Runtime log query for that preview returned no matching errors in the available 30-minute window. This does not test browser-side JavaScript or image rendering.
+
+## Deployment limitation
+The Vercel API rejected a forced deployment of the latest recovery commit with the account/team deployment quota response: `api-deployments-free-per-day`, retry after 24 hours. Therefore, the latest two commits (responsive Technology CSS and cache-version bumps) are on the GitHub recovery branch but are not yet included in the READY preview deployment. Do not describe that preview as containing those latest commits. Production `main` has not been changed.
+
+## Still required before Technology is marked verified
+- Deploy latest branch head after Vercel quota resets or an authorized deployment route is available.
+- Test all 12 Technology cards on mobile and desktop.
+- Confirm each image displays its mapped asset or branded fallback.
+- Test each detail sheet, each of the five specialist bot actions, three research actions and licensed image retrieval behavior.
+- Test all five Technology page navigation shortcuts.
+- Inspect browser console and network requests on a real browser/device.
+- Record defects and fixes before moving to the next page.
+
+## Non-regression reminder
+No merge to `main` until the latest preview passes route, image, action, media, connectivity and mobile checks. Keep existing features and content unless a specific defect is proven and a minimal repair is agreed.
