@@ -91,8 +91,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_router_uses_collection_selector_for_all_views_and_nav(self):
         core = (ROOT / "core.js").read_text(encoding="utf-8")
-        self.assertIn("BW.$('.view').forEach", core)
-        self.assertIn("BW.$('#nav [data-v]').forEach", core)
+        self.assertIn("BW.$$('.view').forEach", core)
+        self.assertIn("BW.$$('#nav [data-v]').forEach", core)
         self.assertNotIn("BW.$('.view').forEach", core)
         self.assertNotIn("BW.$('#nav [data-v]').forEach", core)
 
