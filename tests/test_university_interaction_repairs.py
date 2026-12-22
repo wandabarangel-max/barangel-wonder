@@ -1,0 +1,44 @@
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class UniversityInteractionRepairTests(unittest.TestCase):
+    def read(self, name):
+        return (ROOT / name).read_text(encoding="utf-8")
+
+    def test_practical_university_launcher_has_no_unselected_course_reference(self):
+        source = self.read("barangel-practical-university.js")
+        launcher = source.split("function openPractical()", 1)[1].split("function tab(", 1)[0]
+        self.assertIn("data-search-sim", launcher)
+        self.assertNotIn("c.id", launcher)
+
+    def test_practical_course_simulation_button_is_course_specific(self):
+        source = self.read("barangel-practical-university.js")
+        course = source.split("function showCourse(", 1)[1].split("function showBook(", 1)[0]
+        self.assertIn('data-sim-course="\'+c.id+\'"', course)
+
+    def test_selected_university_track_is_set_before_course_cards_render(self):
+        source = self.read("university.js")
+        show = source.split("const show = t => {", 1)[1].split("show('Engineer')", 1)[0]
+        self.assertLess(show.index("root.dataset.track = t"), show.index("$('#u-list', root).innerHTML"))
+
+    def test_workspace_cover_normalizes_uppercase_faculty_badges(self):
+        source = self.read("university-course-visual-media.js")
+        self.assertIn("k.toUpperCase()===trackLabel.toUpperCase()", source)
+
+    def test_course_video_player_allows_vimeo_and_dailymotion(self):
+        source = self.read("university-course-visual-media.js")
+        self.assertIn("player\\.vimeo\\.com\\/video\\/\\d+", source)
+        self.assertIn("www\\.dailymotion\\.com\\/embed\\/video", source)
+
+    def test_immersive_chat_overrides_conflicting_relative_layout(self):
+        source = self.read("barangel-interface-restoration.css")
+        self.assertIn("body.wonder-expanded #v-wonder.view.on", source)
+        self.assertIn("position:fixed!important", source)
+
+
+if __name__ == "__main__":
+    unittest.main()
