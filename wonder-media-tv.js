@@ -1,0 +1,310 @@
+/* Wonder Media + TV: unified multi-source study media, playable channels and course agents. */
+(function () {
+  'use strict';
+  const BW = window.BW;
+  if (!BW || !BW.views) return;
+
+  const SAVED_KEY = 'wonder_media_saved_v1';
+  const EVENTS_KEY = 'wonder_learning_events_v1';
+  const CATALOG = [
+    {title:'MIT OpenCourseWare',kind:'University lectures',area:'Engineering & STEM',url:'https://ocw.mit.edu/',note:'Lecture videos, notes, assignments and exams.'},
+    {title:'NPTEL / IIT Courses',kind:'Engineering courses',area:'Engineering',url:'https://nptel.ac.in/courses',note:'Structured university engineering courses and lecture series.'},
+    {title:'OpenLearn',kind:'Open university',area:'STEM',url:'https://www.open.edu/openlearn/science-maths-technology',note:'Free courses from The Open University.'},
+    {title:'OER Commons',kind:'Open educational resources',area:'All subjects',url:'https://www.oercommons.org/',note:'Discover openly licensed lessons, modules and media.'},
+    {title:'MERLOT',kind:'Learning materials',area:'All subjects',url:'https://www.merlot.org/',note:'Peer-reviewed online learning materials.'},
+    {title:'OASIS OER Metafinder',kind:'Federated OER search',area:'All subjects',url:'https://oasis.geneseo.edu/',note:'Search across multiple open course and textbook collections.'},
+    {title:'SkillsCommons',kind:'Applied learning archive',area:'Engineering & trades',url:'https://www.skillscommons.org/',note:'Workforce education, technical courses and practical learning materials.'},
+    {title:'African Virtual University OER',kind:'African open learning',area:'African innovation',url:'https://oer.avu.org/',note:'Open course materials and resources from African higher education.'},
+    {title:'OpenStax',kind:'Open textbooks',area:'STEM',url:'https://openstax.org/subjects',note:'Free peer-reviewed foundational textbooks.'},
+    {title:'Engineering LibreTexts',kind:'Engineering reference',area:'Engineering',url:'https://eng.libretexts.org/',note:'Open engineering textbooks and reference chapters.'},
+    {title:'PhET Simulations',kind:'Interactive simulations',area:'STEM',url:'https://phet.colorado.edu/',note:'Interactive science and mathematics experiments.'},
+    {title:'GeoGebra',kind:'Interactive mathematics',area:'STEM',url:'https://www.geogebra.org/',note:'Explore mathematics through dynamic visual tools.'},
+    {title:'JupyterLite',kind:'Browser Python lab',area:'AI & computing',url:'https://jupyterlite.readthedocs.io/en/stable/',note:'Notebook environment that runs in a browser.'},
+    {title:'Pyodide',kind:'Browser Python runtime',area:'AI & computing',url:'https://pyodide.org/en/stable/',note:'Python in the browser using WebAssembly.'},
+    {title:'fast.ai',kind:'Practical AI course',area:'AI & computing',url:'https://course.fast.ai/',note:'Project-centred practical deep learning.'},
+    {title:'Hugging Face Learn',kind:'AI courses and models',area:'AI & computing',url:'https://huggingface.co/learn',note:'Learn machine learning, transformers, datasets and model tooling.'},
+    {title:'Kaggle Learn',kind:'Practical computing',area:'AI & computing',url:'https://www.kaggle.com/learn',note:'Short practical courses and notebooks.'},
+    {title:'arXiv',kind:'Research archive',area:'Research',url:'https://arxiv.org/',note:'Physics, mathematics, computer science and engineering preprints.'},
+    {title:'OpenAlex',kind:'Research index',area:'Research',url:'https://openalex.org/',note:'Discover scholarly works, authors and institutions.'},
+    {title:'Crossref',kind:'Research metadata',area:'Research',url:'https://search.crossref.org/',note:'Find publications and DOI records.'},
+    {title:'DOAJ',kind:'Open-access journals',area:'Research',url:'https://doaj.org/',note:'Directory of open-access journals.'},
+    {title:'NASA Technical Reports Server',kind:'Technical archive',area:'Engineering & science',url:'https://ntrs.nasa.gov/',note:'Historical and contemporary technical reports.'},
+    {title:'NASA Image & Video Library',kind:'Science media',area:'Documentaries',url:'https://images.nasa.gov/',note:'Search NASA audiovisual collections.'},
+    {title:'African Digital Heritage',kind:'African knowledge archive',area:'African innovation',url:'https://africandigitalheritage.org/',note:'African heritage, archives and community knowledge work.'},
+    {title:'Practical Action Knowledge Centre',kind:'Appropriate technology',area:'Engineering & craft',url:'https://practicalaction.org/knowledge-centre/',note:'Technology for energy, agriculture, water and livelihoods.'},
+    {title:'Open Source Ecology',kind:'Open machine projects',area:'Engineering & craft',url:'https://www.opensourceecology.org/',note:'Open documentation for machines and productive infrastructure.'},
+    {title:'Hackaday',kind:'Maker projects',area:'Engineering & craft',url:'https://hackaday.com/',note:'Independent engineering build logs and maker projects.'},
+    {title:'Internet Archive Moving Images',kind:'Documentary archive',area:'Documentaries & history',url:'https://archive.org/details/movies',note:'Historical films, demonstrations and public video records; rights vary by item.'},
+    {title:'PeerTube',kind:'Federated video network',area:'Independent video',url:'https://peertube.tv/',note:'Federated video hosting with independent creators.'},
+    {title:'Vimeo',kind:'Video platform',area:'Video discovery',url:'https://vimeo.com/',note:'Independent films, demonstrations and educational videos.'},
+    {title:'Instagram',kind:'Short-form media',area:'Social learning',url:'https://www.instagram.com/',note:'Public creator posts and reels; sign-in and embed availability vary.'},
+    {title:'TikTok',kind:'Short-form media',area:'Social learning',url:'https://www.tiktok.com/',note:'Public short videos and creator learning content; sign-in and regional availability vary.'}
+  ];
+
+  const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe = value => { try { const u = new URL(String(value || '')); return u.protocol === 'https:' ? u.href : ''; } catch (_) { return ''; } };
+  const read = key => { try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? value : []; } catch (_) { return []; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { if (BW.toast) BW.toast('Local media storage is full.'); } };
+  const events = () => read(EVENTS_KEY);
+  function track(action, item) {
+    const rows = events();
+    rows.unshift({action, title:item.title || '', topic:item.topic || item.area || '', source:item.source || item.platform || '', at:Date.now()});
+    write(EVENTS_KEY, rows.slice(0, 500));
+  }
+  function interestScore(item) {
+    const history = events();
+    const topic = String(item.topic || item.area || item.title || '').toLowerCase();
+    let score = 0;
+    history.slice(0, 160).forEach(event => {
+      const prior = String(event.topic || '').toLowerCase();
+      if (prior && (topic.includes(prior) || prior.includes(topic) || prior.split(/\W+/).some(w => w.length > 3 && topic.includes(w)))) {
+        score += event.action === 'learned' ? 1 : event.action === 'saved' ? 2 : event.action === 'useful' ? 4 : 1;
+      }
+    });
+    return score;
+  }
+  function relevance(item, query) {
+    const words = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+    const title = String(item.title || '').toLowerCase();
+    const body = String(item.snippet || item.description || '').toLowerCase();
+    return words.reduce((sum, word) => sum + (title.includes(word) ? 5 : body.includes(word) ? 2 : 0), 0)
+      + interestScore(item) + (item.owner_approved ? 3 : 0) + (item.open_access ? 2 : 0);
+  }
+  function rank(items, query) {
+    return items.slice().sort((a,b) => relevance(b,query) - relevance(a,query));
+  }
+  function save(item) {
+    const url = safe(item.url);
+    if (!url) return;
+    const rows = read(SAVED_KEY);
+    const key = item.id || url;
+    const next = rows.filter(x => (x.id || x.url) !== key);
+    next.unshift({...item,url,savedAt:Date.now()});
+    write(SAVED_KEY,next.slice(0,300));
+    if (BW.learning && typeof BW.learning.save === 'function') {
+      try { BW.learning.save({...item,url}, item.topic || item.area || 'Wonder Media'); } catch (_) {}
+    }
+    track('saved',item);
+    if (BW.toast) BW.toast('Saved to Wonder Media Library');
+  }
+  function openSource(url,title) {
+    const target = safe(url);
+    if (!target) return;
+    if (BW.browser && typeof BW.browser.open === 'function') BW.browser.open(target,title || 'Learning resource');
+    else window.open(target,'_blank','noopener,noreferrer');
+  }
+  function videoEmbed(item) {
+    if (item.embed_url && safe(item.embed_url)) {
+      const host = new URL(item.embed_url).hostname.toLowerCase();
+      if (host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com' ||
+          host === 'archive.org' || host.endsWith('.peertube.tv') || host === 'peertube.tv' ||
+          host === 'tube.tchncs.de' || host === 'diode.zone') return item.embed_url;
+    }
+    const id = item.id && /^[\w-]{11}$/.test(String(item.id)) && item.source === 'youtube' ? item.id : '';
+    return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) : '';
+  }
+  function playerMarkup(item, backTab) {
+    const embed = videoEmbed(item);
+    if (!embed) {
+      return '<div class="wm-player-fallback"><b>This publisher does not provide an approved in-app player for this result.</b><p>Open the original source to watch it there. Instagram and TikTok posts may require sign-in and cannot always be embedded.</p><button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open original video</button></div>';
+    }
+    return '<div class="wm-player-top"><div><small>NOW PLAYING · WONDER STUDY TV</small><h3>' + esc(item.title || 'Study video') + '</h3><p>' + esc(item.source || item.platform || 'Video source') + (item.channel_name ? ' · ' + esc(item.channel_name) : '') + '</p></div><button class="wm-btn" data-wm-tab="' + esc(backTab || 'videos') + '">Back</button></div><div class="wm-player"><iframe src="' + esc(embed) + '" title="' + esc(item.title || 'Study video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-useful="' + esc(item.url) + '">Useful</button><button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save to library</button><button class="wm-btn" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Original source ↗</button></div>';
+  }
+  function card(item, index, query) {
+    const video = item.kind === 'video' || ['youtube','peertube','archive_video','vimeo','dailymotion'].includes(item.source);
+    const image = item.kind === 'image' && item.thumb;
+    const canPlay = !!videoEmbed(item);
+    const status = item.owner_approved ? 'barAngel approved source' : 'Independent source · check publisher';
+    return '<article class="wm-card">' + (image ? '<img src="' + esc(item.thumb) + '" loading="lazy" alt="">' : '') +
+      '<div class="wm-card-meta"><span>' + esc(item.source || item.kind || 'Resource') + '</span><span>' + (item.owner_approved ? 'APPROVED' : 'DISCOVERY') + '</span></div>' +
+      '<h3>' + esc(item.title || 'Untitled resource') + '</h3><p>' + esc(item.snippet || item.description || status) + '</p>' +
+      (item.license ? '<small>Licence: ' + esc(item.license) + ' · verify reuse terms at source.</small>' : '') +
+      '<div class="wm-card-actions">' +
+      (canPlay ? '<button class="wm-btn wm-primary" data-wm-play="' + index + '">Play</button>' :
+        video ? '<button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Watch at source</button>' :
+        '<button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open resource</button>') +
+      '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save</button>' +
+      '<button class="wm-btn" data-wm-learned="' + esc(item.url) + '">Mark learned</button></div></article>';
+  }
+  function flatten(data) {
+    return Object.values(data && data.results || {}).flat().filter(x => x && safe(x.url));
+  }
+  async function search(query, target, source) {
+    if (!query || !target) return;
+    target.innerHTML = '<div class="wm-loading">Wonder Resource Engine is searching public web indexes, course libraries, research archives and video platforms…</div>';
+    try {
+      const data = await BW.api('/api/search?q=' + encodeURIComponent(query) + '&src=' + encodeURIComponent(source || 'all'), {timeout:90000});
+      const rows = rank(flatten(data), query);
+      target.innerHTML = rows.length ? '<div class="wm-results-head"><b>' + rows.length + ' resources found</b><span>' + (data.source_count || 'Multiple') + ' source connectors · original publisher links</span></div><div class="wm-grid">' + rows.slice(0,60).map((x,i)=>card(x,i,query)).join('') + '</div>' :
+        '<div class="wm-empty">No matching resources returned this time. Try a broader topic or another source category.</div>';
+      target._wmItems = rows;
+      target._wmQuery = query;
+    } catch (error) {
+      target.innerHTML = '<div class="wm-empty">The online discovery service could not be reached. The curated course directory and saved library are still available. ' + esc(BW.explain ? BW.explain(error) : '') + '</div>';
+    }
+  }
+  function getOwnerId() {
+    const key = 'bw_learning_owner_v1';
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, ch => {
+        const r = Math.random() * 16 | 0;
+        return (ch === 'x' ? r : (r & 3 | 8)).toString(16);
+      });
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+  async function runAgent(bot, topic, box) {
+    if (!topic || !box) return;
+    box.innerHTML = '<div class="wm-loading">' + esc(bot) + ' is collecting study resources and preparing learning guidance…</div>';
+    try {
+      const data = await BW.api('/api/learning/bot', {method:'POST',body:{owner:getOwnerId(),bot,topic,channel:'Wonder Media & TV'},timeout:180000});
+      const resources = Array.isArray(data.resources) ? data.resources : [];
+      box._wmItems = resources;
+      resources.forEach(item => save({...item,topic}));
+      box.innerHTML = '<section class="wm-agent-result"><div class="wm-results-head"><b>' + esc(data.name || bot) + '</b><span>' + (data.evidence_count || resources.length) + ' source records</span></div><h3>' + esc(topic) + '</h3><div class="wm-agent-answer">' + esc(data.answer || 'The agent returned resource records without a written explanation.') + '</div><h4>Resources collected by this agent</h4>' +
+        (resources.length ? '<div class="wm-grid">' + resources.map((x,i)=>card({...x,topic},i,topic)).join('') + '</div>' : '<div class="wm-empty">No individual resource records were returned. Use the multi-source search above to browse source results.</div>') + '</section>';
+    } catch (error) {
+      box.innerHTML = '<div class="wm-empty">Course agent could not complete the request: ' + esc(BW.explain ? BW.explain(error) : error.message) + '</div>';
+    }
+  }
+  async function channels() {
+    try { const rows = await BW.data('barangel_channels',[]); return (Array.isArray(rows) ? rows : []).filter(x => x && x.approved === true && safe(x.url)); }
+    catch (_) { return []; }
+  }
+  function channelCard(item, index) {
+    const embedded = item.embed_url && safe(item.embed_url);
+    return '<article class="wm-card"><div class="wm-card-meta"><span>' + esc(item.category || item.platform || 'Channel') + '</span><span>' + esc(item.platform || 'TV') + '</span></div><h3>' + esc(item.title || item.name || 'Channel') + '</h3><p>' + esc(item.description || 'Official channel destination.') + '</p><div class="wm-card-actions">' +
+      (embedded ? '<button class="wm-btn wm-primary" data-wm-channel-play="' + index + '">Play channel</button>' : '<button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open channel</button>') +
+      '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save channel</button></div></article>';
+  }
+  function mount(root) {
+    if (!root) return;
+    root.innerHTML = '<header class="wm-hero"><div><small>BARANGEL · SHAMAYIM KNOWLEDGE NETWORK</small><h1>Wonder Media & TV</h1><p>One organised learning network for engineering, STEM, AI, craft, African innovation, documentaries, independent research and faith-based study.</p></div><div class="wm-hero-stat"><b>19+</b><span>discovery connectors</span></div></header>' +
+      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button></nav><section id="wm-panel"></section>';
+    const panel = root.querySelector('#wm-panel');
+    const state = {tab:'tv',items:[],channels:[]};
+    function tab(name) {
+      state.tab = name;
+      root.querySelectorAll('[data-wm-tab]').forEach(button => button.classList.toggle('on',button.dataset.wmTab === name));
+      if (name === 'tv') {
+        panel.innerHTML = '<div class="wm-tv-layout"><div><div class="wm-section-head"><div><small>LIVE & ON-DEMAND</small><h2>Wonder TV</h2><p>Play available embedded channels here. When a broadcaster does not permit embedding, its official channel opens at the publisher.</p></div><span class="wm-live">CHANNEL PLAYER</span></div><div id="wm-tv-player" class="wm-tv-player"><div class="wm-tv-placeholder"><b>Select a channel to begin</b><p>Study playlists and public video streams appear here when their publishers allow playback.</p></div></div></div><aside class="wm-tv-list"><h3>Channels & networks</h3><div id="wm-tv-channels" class="wm-channel-list">Loading channels…</div></aside></div><h3 class="wm-subhead">Study-first video networks</h3><div class="wm-source-strip"><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OCW</a><a href="https://nptel.ac.in/" target="_blank" rel="noopener">NPTEL</a><a href="https://peertube.tv/" target="_blank" rel="noopener">PeerTube</a><a href="https://archive.org/details/movies" target="_blank" rel="noopener">Internet Archive</a><a href="https://vimeo.com/" target="_blank" rel="noopener">Vimeo</a></div>';
+        loadTV();
+      } else if (name === 'videos') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>MULTI-PLATFORM DISCOVERY</small><h2>Video library</h2><p>Search YouTube, PeerTube, Internet Archive, Vimeo, Dailymotion and public web indexes. Play supported videos here or open the original publisher.</p></div></div><form id="wm-search-form" class="wm-search"><input id="wm-query" type="search" placeholder="Search practical builds, engine systems, CAD, robotics, animations…" required><button class="wm-btn wm-primary">Search videos</button></form><div class="wm-quick-topics"><button data-wm-query="hands-on mechanical engineering projects">Hands-on builds</button><button data-wm-query="animated engineering explainers">Animated explainers</button><button data-wm-query="engineering and craft documentaries">Documentaries</button><button data-wm-query="African indigenous technology and craft history">African craft history</button><button data-wm-query="Python artificial intelligence practical projects">AI & Python</button><button data-wm-query="fluid mechanics practical demonstrations">Fluid mechanics</button></div><div id="wm-search-results"></div>';
+        const form = panel.querySelector('#wm-search-form');
+        form.onsubmit = event => {event.preventDefault();search(panel.querySelector('#wm-query').value.trim(),panel.querySelector('#wm-search-results'),'all');};
+        panel.querySelectorAll('[data-wm-query]').forEach(button => button.onclick = () => {panel.querySelector('#wm-query').value = button.dataset.wmQuery;search(button.dataset.wmQuery,panel.querySelector('#wm-search-results'),'all');});
+      } else if (name === 'courses') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>OPEN & SPECIALIST LEARNING SERVERS</small><h2>Study servers</h2><p>Direct links to less-common open learning collections as well as major universities. These are resource destinations, not endorsements; inspect each publisher and item.</p></div></div><div class="wm-catalog-filters"><button class="on" data-wm-area="all">All</button><button data-wm-area="Engineering">Engineering</button><button data-wm-area="Engineering & craft">Craft & making</button><button data-wm-area="STEM">STEM</button><button data-wm-area="AI & computing">AI & computing</button><button data-wm-area="African innovation">African knowledge</button><button data-wm-area="Research">Research</button><button data-wm-area="Documentaries & history">Media archives</button></div><div id="wm-catalog" class="wm-grid"></div>';
+        const render = area => {
+          const rows = CATALOG.filter(x => area === 'all' || x.area.toLowerCase().includes(area.toLowerCase()));
+          panel.querySelector('#wm-catalog').innerHTML = rows.map((x,i)=>'<article class="wm-card"><div class="wm-card-meta"><span>'+esc(x.area)+'</span><span>'+esc(x.kind)+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.note)+'</p><div class="wm-card-actions"><button class="wm-btn wm-primary" data-wm-open="'+esc(x.url)+'" data-wm-title="'+esc(x.title)+'">Open study server</button></div></article>').join('');
+        };
+        render('all');
+        panel.querySelectorAll('[data-wm-area]').forEach(button=>button.onclick=()=>{panel.querySelectorAll('[data-wm-area]').forEach(x=>x.classList.toggle('on',x===button));render(button.dataset.wmArea);});
+      } else if (name === 'agents') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>AI FACULTY & RESOURCE SCOUTS</small><h2>Course agents</h2><p>Agents collect source links and media records as well as producing learning guidance. They must state when a source is only metadata and has not been watched or read in full.</p></div></div><form id="wm-agent-form" class="wm-search"><input id="wm-agent-topic" type="search" placeholder="Enter a course or topic, e.g. automotive power transmission…" required><button class="wm-btn wm-primary">Find resources with agents</button></form><div class="wm-agent-buttons"><button data-wm-agent="resource-scout">Resource Scout</button><button data-wm-agent="engineer-tutor">Engineer Tutor</button><button data-wm-agent="technologist-tutor">Technologist Tutor</button><button data-wm-agent="technician-tutor">Technician Tutor</button><button data-wm-agent="source-analyst">Source Analyst</button><button data-wm-agent="innovation-scout">Innovation Scout</button></div><div id="wm-agent-output"></div>';
+        let selected = 'resource-scout';
+        panel.querySelectorAll('[data-wm-agent]').forEach(button=>button.onclick=()=>{selected=button.dataset.wmAgent;panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));});
+        panel.querySelector('#wm-agent-form').onsubmit=event=>{event.preventDefault();runAgent(selected,panel.querySelector('#wm-agent-topic').value.trim(),panel.querySelector('#wm-agent-output'));};
+      } else if (name === 'social') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>PUBLIC CREATOR MEDIA</small><h2>Social study discovery</h2><p>Search public Instagram and TikTok indexed results alongside video creators. Social platforms may require sign-in, limit search results or block embedded playback; Wonder links to the original post rather than bypassing those controls.</p></div></div><form id="wm-social-form" class="wm-search"><input id="wm-social-query" type="search" placeholder="Search educational creators, practical demos or short explainers…" required><button class="wm-btn wm-primary">Search public posts</button></form><div class="wm-social-shortcuts"><button data-wm-social="instagram">Instagram</button><button data-wm-social="tiktok">TikTok</button><button data-wm-social="vimeo">Vimeo</button><button data-wm-social="dailymotion">Dailymotion</button><button data-wm-social="web">All public web</button></div><div id="wm-social-results"></div>';
+        let source = 'instagram';
+        panel.querySelectorAll('[data-wm-social]').forEach(button=>button.onclick=()=>{source=button.dataset.wmSocial;panel.querySelectorAll('[data-wm-social]').forEach(x=>x.classList.toggle('on',x===button));});
+        panel.querySelector('#wm-social-form').onsubmit=event=>{event.preventDefault();search(panel.querySelector('#wm-social-query').value.trim(),panel.querySelector('#wm-social-results'),source);};
+      } else if (name === 'saved') {
+        const rows = read(SAVED_KEY);
+        panel.innerHTML = '<div class="wm-section-head"><div><small>YOUR PERSONAL RESOURCE SHELF</small><h2>My media & learning history</h2><p>Saved resources and learning actions are stored locally and can also sync through the existing barAngel learning library when connected.</p></div></div>' +
+          (rows.length ? '<div class="wm-grid">' + rows.map((x,i)=>'<article class="wm-card"><div class="wm-card-meta"><span>'+esc(x.source||x.kind||'Saved')+'</span><span>'+new Date(x.savedAt||Date.now()).toLocaleDateString()+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.snippet||x.topic||'')+'</p><div class="wm-card-actions"><button class="wm-btn wm-primary" data-wm-open="'+esc(x.url)+'" data-wm-title="'+esc(x.title)+'">Open</button><button class="wm-btn" data-wm-remove-saved="'+i+'">Remove</button></div></article>').join('') + '</div>' : '<div class="wm-empty">No saved resources yet. Save a video or course resource to build your library.</div>');
+      }
+    }
+    async function loadTV() {
+      state.channels = await channels();
+      const box = panel.querySelector('#wm-tv-channels');
+      if (!box) return;
+      const rows = state.channels.filter(x => ['tv','youtube','peertube'].includes(String(x.platform||'').toLowerCase()) || String(x.category||'').includes('TV') || String(x.category||'').includes('Engineering'));
+      box.innerHTML = rows.length ? rows.map((x,i)=>'<button class="wm-channel-button" data-wm-tv-index="'+state.channels.indexOf(x)+'"><b>'+esc(x.title)+'</b><small>'+esc(x.category||x.platform||'Channel')+'</small></button>').join('') : '<div class="wm-empty">No approved channels are available in the local catalogue.</div>';
+      const defaultIndex = state.channels.findIndex(x => x.embed_url && /youtube-nocookie\.com/.test(x.embed_url));
+      if (defaultIndex >= 0) playChannel(defaultIndex);
+    }
+    function playChannel(index) {
+      const item = state.channels[index];
+      const box = panel.querySelector('#wm-tv-player');
+      if (!item || !box) return;
+      const embed = item.embed_url && safe(item.embed_url);
+      if (embed && /youtube-nocookie\.com|archive\.org|peertube\.tv|tchncs\.de|diode\.zone/.test(new URL(embed).hostname)) {
+        box.innerHTML = '<div class="wm-player-top"><div><small>CHANNEL PLAYER</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
+      } else {
+        box.innerHTML = '<div class="wm-tv-placeholder"><b>'+esc(item.title)+'</b><p>This broadcaster does not expose a supported public embed here. Open its official site to watch the live stream or on-demand player.</p><button class="wm-btn wm-primary" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Open official broadcaster</button></div>';
+      }
+    }
+    panel.addEventListener('click',event=>{
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.wmTab) return tab(button.dataset.wmTab);
+      if (button.dataset.wmTvIndex != null) return playChannel(Number(button.dataset.wmTvIndex));
+      if (button.dataset.wmPlay != null) {
+        const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output'))?._wmItems?.[Number(button.dataset.wmPlay)];
+        if (item) { const target = panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output'); if(target) target.innerHTML = playerMarkup(item,state.tab); }
+        return;
+      }
+      if (button.dataset.wmOpen) return openSource(button.dataset.wmOpen,button.dataset.wmTitle);
+      if (button.dataset.wmSave) {
+        const item = {url:button.dataset.wmSave,title:button.closest('.wm-card')?.querySelector('h3')?.textContent || 'Saved resource',topic:state.tab};
+        const target = panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output');
+        const found = target?._wmItems?.find(x=>x.url===item.url);
+        save(found || item); return;
+      }
+      if (button.dataset.wmUseful) { const item={url:button.dataset.wmUseful,title:button.closest('.wm-card')?.querySelector('h3')?.textContent||'',topic:state.tab};track('useful',item);if(BW.toast)BW.toast('Your learning preference was updated.');return; }
+      if (button.dataset.wmLearned) { const item={url:button.dataset.wmLearned,title:button.closest('.wm-card')?.querySelector('h3')?.textContent||'',topic:state.tab};track('learned',item);if(BW.toast)BW.toast('Marked as learned. Recommendations will adapt.');return; }
+      if (button.dataset.wmRemoveSaved != null) { const rows=read(SAVED_KEY);rows.splice(Number(button.dataset.wmRemoveSaved),1);write(SAVED_KEY,rows);tab('saved');return; }
+    });
+    panel.addEventListener('click',event=>{
+      const button=event.target.closest('[data-wm-agent]');
+      if(button){panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));}
+    });
+    root.querySelectorAll('[data-wm-tab]').forEach(button=>button.onclick=()=>tab(button.dataset.wmTab));
+    tab('tv');
+  }
+
+  const previous = BW.views.mediahub;
+  BW.views.mediahub = {
+    init() { if (previous && previous.init) previous.init(); },
+    show() { mount(BW.$ ? BW.$('#v-mediahub') : document.querySelector('#v-mediahub')); }
+  };
+
+  function decorateCourses() {
+    document.querySelectorAll('#v-university .ba-lesson-card, #v-university .course-card, #v-workshops .ba-lesson-card').forEach(card => {
+      if (card.querySelector('[data-wm-course-search]')) return;
+      const title = card.querySelector('h3')?.textContent?.trim() || 'Engineering course';
+      const existing = card.querySelector('[data-ba-video-search]');
+      const button = existing || document.createElement('button');
+      button.removeAttribute('data-ba-video-search');
+      button.type = 'button';
+      button.className = 'wm-course-search';
+      button.dataset.wmCourseSearch = title;
+      button.textContent = 'Find videos & study resources';
+      if (!existing) card.appendChild(button);
+    });
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-wm-course-search]');
+    if(!button)return;
+    event.preventDefault();
+    BW.go('mediahub');
+    setTimeout(()=>{
+      const root=document.querySelector('#v-mediahub');
+      const nav=root?.querySelector('[data-wm-tab="videos"]');
+      nav?.click();
+      const input=root?.querySelector('#wm-query');
+      if(input){input.value=button.dataset.wmCourseSearch;const form=root.querySelector('#wm-search-form');form?.requestSubmit();}
+    },50);
+  },true);
+  const university=document.querySelector('#v-university');
+  if(university)new MutationObserver(decorateCourses).observe(university,{childList:true,subtree:true});
+  const workshops=document.querySelector('#v-workshops');
+  if(workshops)new MutationObserver(decorateCourses).observe(workshops,{childList:true,subtree:true});
+  window.WONDER_MEDIA_TV = {catalog:CATALOG,search,runAgent,rank,track};
+})();
