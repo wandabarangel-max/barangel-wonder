@@ -246,7 +246,7 @@
   /* ---------- TECHNOLOGY (12 pillars) ---------- */
   BW.views.technology = {
     async show() {
-      const el=$('#v-technology'); if(el._built)return; el._built=1;
+      const el=$('#v-technology'); if(el._built)return;
       const [loadedRows,atlas,visuals]=await Promise.all([
         BW.data('technology',[]),
         BW.data('barangel_projects',{projects:[]}),
@@ -266,11 +266,12 @@
       ];
       const projects=atlas.projects||[];
       const visualCategories=visuals.categories||[];
-      el.innerHTML = '<h2 class="gold" style="margin-top:0">barAngel Technology</h2><p class="mut" style="margin-bottom:12px">Research, invention and practical technology — from foundational principles to advanced systems.</p>' + rows.map((r,i)=>
-        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? BW.img(r.slot,r.title,'ba-tech-image').replace('class="ba-tech-image"','class="ba-tech-image" data-tech-open="'+i+'" role="button" tabindex="0" title="Open research and more information"') : '') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('')+
+      el.innerHTML = '<header class="ba-tech-page-head"><span class="kick">BARANGEL · ENGINEERING & TECHNOLOGY</span><h1 class="gold">Technology & Innovation Centre</h1><p class="mut">Explore each field through visual guides, core systems, research frontiers, practical projects and specialist learning assistants.</p><nav class="ba-tech-launch" aria-label="Technology destinations"><button type="button" data-go="workshops">Practical workshops</button><button type="button" data-go="university">Structured courses</button><button type="button" data-go="mediahub">Videos & documentaries</button><button type="button" data-go="library">Research library</button><button type="button" data-go="agents">AI research agents</button></nav></header>' + rows.map((r,i)=>
+        '<article class="chan ba-tech-card" data-i="'+i+'">' + (r.slot ? '<button class="ba-tech-media" type="button" data-tech-open="'+i+'" aria-label="Open '+esc(r.title)+' research">'+BW.img(r.slot,r.title,'ba-tech-image')+'<span>Explore field · Open visual guide</span></button>' : '<div class="ba-tech-media ba-tech-media-empty"><span>Visual guide is being prepared</span></div>') + '<div class="cb"><h3>'+esc(r.title)+'</h3><p class="mut">'+esc(r.text)+'</p><div class="more">'+(r.detail?'<p class="mut ba-tech-detail">'+esc(r.detail)+'</p>':'')+'<div class="chipbar" style="flex-wrap:wrap;overflow:visible">'+(r.points||[]).map(p=>'<span class="chip">'+esc(p)+'</span>').join('')+'</div><div class="btns"><button class="btn sm pur" data-tech-bot="innovation-scout">Explore with barAngel AI</button><button class="btn sm" data-tech-bot="engineer-tutor">Engineer</button><button class="btn sm" data-tech-bot="technologist-tutor">Technologist</button><button class="btn sm" data-tech-bot="technician-tutor">Technician</button><button class="btn sm" data-tech-bot="resource-scout">Images & resources</button></div></div></div></article>').join('')+
       '<section class="ba-project-atlas"><h2 class="gold">barAngel Project Atlas</h2><p class="mut">Canonical projects and research directions from the barAngel archive. Status labels distinguish vision, concepts, research and implemented software.</p><div class="ba-project-grid">'+projects.map((p,i)=>
         '<article class="chan ba-project-card" data-project-index="'+i+'"><div class="cb"><div class="chipbar"><span class="chip">'+esc(p.status||'PROJECT')+'</span><span class="chip">'+esc(p.id||'')+'</span></div><h3>'+esc(p.title||'Project')+'</h3><p class="mut">'+esc(p.summary||'')+'</p><div class="btns"><button class="btn sm pur" data-project-action="ask">Continue project</button><button class="btn sm" data-project-action="visual">Create concept visual</button></div></div></article>'
       ).join('')+'</div></section>';
+      el._built=1;
       el.onclick=e=>{
         const projectAction=e.target.closest('[data-project-action]');
         if(projectAction){
