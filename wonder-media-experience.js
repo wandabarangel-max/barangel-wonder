@@ -196,14 +196,55 @@
     root.querySelector('#wme-note').textContent = 'Wonder Browser keeps browsing inside the app where the website allows embedding. Site security policies remain in force.';
     root.classList.add('on'); doc.body.classList.add('wme-locked');
     var address = root.querySelector('#wme-address');
-    address.addEventListener('keydown', function (e) { if (e.key === 'Enter') browserRender(address.value, address.value, true); });
-    root.querySelector('[data-wme-go]').onclick = function () { var v = address.value.trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; browserRender(v, v, true); };
+    address.addEventListener('keydown', function (e) { if (e.key === 'Enter') browserNavigate(address.value); });
+    root.querySelector('[data-wme-go]').onclick = function () { browserNavigate(address.value); };
     root.querySelector('[data-wme-reload]').onclick = function () { browserRender(target, browserState.title, false); };
     root.querySelector('[data-wme-back]').onclick = function () { if (browserState.index > 0) { browserState.index--; browserRender(browserState.history[browserState.index], browserState.title, false); } };
     root.querySelector('[data-wme-forward]').onclick = function () { if (browserState.index < browserState.history.length - 1) { browserState.index++; browserRender(browserState.history[browserState.index], browserState.title, false); } };
   }
+  function browserNavigate(value) {
+    var v = String(value || '').trim();
+    if (!v) return;
+    var lower = v.toLowerCase();
+    var hasScheme = lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0;
+    var looksLikeDomain = v.indexOf(' ') < 0 && v.indexOf('.') > 0;
+    if (hasScheme || looksLikeDomain) {
+      if (!hasScheme) v = 'https://' + v;
+      browserRender(v, v, true);
+    } else searchBrowser(v);
+  }
+  function browserHome() {
+    var root = ensureOverlay(), stage = root.querySelector('#wme-stage');
+    root.querySelector('#wme-mode').textContent = 'WONDER BROWSER';
+    root.querySelector('#wme-title').textContent = 'Explore the web';
+    root.querySelector('#wme-info').innerHTML = '<div class="wme-info-art">⌘</div><small>BARANGEL WEB EXPLORER</small><h3>Search · Browse · Learn</h3><p>Search public learning resources and open sites inside Wonder where publishers permit it.</p><p class="wme-info-hint">Some publishers block embedded browsing. Use the external option when required.</p>';
+    stage.innerHTML = '<div class="wme-browser-home"><form id="wme-browser-search" class="wme-browser-search"><input id="wme-home-query" type="search" placeholder="Search the web or enter a website address…" autocomplete="off"><button type="submit">Explore ↗</button></form><div class="wme-browser-shortcuts"><button data-wme-browser="https://www.youtube.com/" title="YouTube">▶<span>Video</span></button><button data-wme-browser="https://commons.wikimedia.org/" title="Wikimedia Commons">▧<span>Images</span></button><button data-wme-browser="https://openstax.org/" title="OpenStax">▤<span>Books</span></button><button data-wme-browser="https://github.com/" title="GitHub">⌘<span>Code</span></button><button data-wme-browser="https://www.nasa.gov/" title="NASA">✧<span>Science</span></button><button data-wme-browser="https://www.wikipedia.org/" title="Wikipedia">◈<span>Reference</span></button></div><div id="wme-browser-results"><div class="wme-browser-welcome"><b>Welcome to Wonder Browser</b><p>Search for a topic, open a website, or use a learning shortcut.</p></div></div></div>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-close>Close browser</button>';
+    root.querySelector('#wme-note').textContent = 'Wonder Browser searches the public web and opens publisher pages inside the app where permitted.';
+    root.classList.add('on'); doc.body.classList.add('wme-locked');
+    root.querySelector('#wme-browser-search').addEventListener('submit', function (e) { e.preventDefault(); browserNavigate(root.querySelector('#wme-home-query').value); });
+  }
+  async function searchBrowser(query) {
+    var root = ensureOverlay(), results = root.querySelector('#wme-browser-results');
+    if (!results) { browserHome(); results = root.querySelector('#wme-browser-results'); }
+    if (!results) return;
+    root.querySelector('#wme-mode').textContent = 'WEB SEARCH';
+    root.querySelector('#wme-title').textContent = 'Search: ' + query;
+    results.innerHTML = '<div class="wme-browser-welcome">Searching public web and learning sources…</div>';
+    try {
+      var data = await BW.api('/api/search?q=' + encodeURIComponent(query) + '&src=web', { timeout: 35000 });
+      var rows = Object.values(data.results || {}).flat().filter(function (x) { return x && safe(x.url); }).slice(0, 18);
+      results.innerHTML = rows.length ? '<div class="wme-browser-result-grid">' + rows.map(function (x) {
+        return '<article class="wme-browser-result"><small>' + esc(x.source || x.provider || 'WEB') + '</small><h3>' + esc(x.title || 'Web result') + '</h3><p>' + esc(x.snippet || x.description || '') + '</p><button type="button" data-wme-browser="' + esc(x.url) + '">Open in Wonder ↗</button><button type="button" data-wme-external="' + esc(x.url) + '">External ↗</button></article>';
+      }).join('') + '</div>' : '<div class="wme-browser-welcome">No results returned. Try a different phrase or enter a website address.</div>';
+    } catch (_) {
+      results.innerHTML = '<div class="wme-browser-welcome">The search service is unavailable. You can still open a website address or use an external search engine.<p><button type="button" data-wme-external="https://duckduckgo.com/?q=' + encodeURIComponent(query) + '">Search with DuckDuckGo ↗</button></p></div>';
+    }
+  }
   BW.browser = BW.browser || {};
   BW.browser.open = function (url, title) { browserRender(url, title || 'Wonder Browser', true); };
+  BW.browser.launch = browserHome;
+  BW.browser.search = searchBrowser;
   BW.universalPlayer = { open: showPlayer, close: close, embedFor: sourceEmbed };
   function itemFromButton(button) {
     var b = button;
