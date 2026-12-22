@@ -326,9 +326,21 @@
   BW.views.kingdom = {
     async show() {
       const el = $('#v-kingdom'); if (el._built) return; el._built = 1;
-      const rows = await BW.data('kingdom', []);
-      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Kingdom</h2><p class="mut" style="margin-bottom:12px">The institutions and industries this vision builds toward.</p><div class="grid">` +
-        rows.map((r, i) => `<button class="tile" data-i="${i}">${BW.icon(r.icon || 'spark', 26)}<b>${esc(r.title)}</b><small class="mut">Ask Wonder to design it</small></button>`).join('') + '</div>';
+      let rows = await BW.data('kingdom', []);
+      if (!Array.isArray(rows) || !rows.length) rows = [
+        {title:'barAngel University & Research Institute',icon:'cap',text:'Engineering education, open research, practical learning and invention.'},
+        {title:'African Engineering & Manufacturing Works',icon:'gear',text:'Design, fabrication, maintenance, quality and locally maintainable production.'},
+        {title:'Energy & Storage Systems',icon:'bolt',text:'Solar, wind, micro-hydro, storage, power electronics and resilient microgrids.'},
+        {title:'Mobility & Automotive Technology',icon:'tower',text:'Vehicle systems, engines, electric mobility, diagnostics and transport research.'},
+        {title:'Agriculture & Food Technology',icon:'leaf',text:'Mechanisation, irrigation, processing, storage and productive agricultural systems.'},
+        {title:'Water & Environmental Systems',icon:'globe',text:'Water access, pumping, treatment, monitoring and responsible infrastructure.'},
+        {title:'AI, Robotics & Digital Systems',icon:'robot',text:'Software, embedded systems, automation, robotics and digital engineering.'},
+        {title:'Materials & Advanced Manufacturing Centre',icon:'gear',text:'Materials research, machining, additive manufacturing and product development.'},
+        {title:'SHAMAYIM Knowledge & Creative Universe',icon:'spark',text:'Bible study, African knowledge, philosophy, storytelling and creative research.'},
+        {title:'Community Innovation & Enterprise',icon:'users',text:'Practical projects, skills development, entrepreneurship and service to communities.'}
+      ];
+      el.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Kingdom</h2><p class="mut" style="margin-bottom:12px">The institutions and industries this vision builds toward. These are long-term vision pillars, not claims that the institutions already exist.</p><div class="grid">` +
+        rows.map((r, i) => `<button class="tile" data-i="${i}">${BW.icon(r.icon || 'spark', 26)}<b>${esc(r.title)}</b><small class="mut">${esc(r.text || 'Explore the vision and plan practical first steps.')}</small></button>`).join('') + '</div>';
       el.onclick = e => { const t = e.target.closest('.tile'); if (t) BW.ask(`Help me think through building: "${rows[+t.dataset.i].title}". Give a vision, first three practical steps, and what to study.`, { mode: 'engineer' }); };
     }
   };
