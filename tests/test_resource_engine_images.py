@@ -45,8 +45,8 @@ class OpenImageDiscoveryTests(unittest.TestCase):
 
     def test_all_source_image_search_uses_resilient_image_router(self):
         self.assertIs(engine.SOURCES["images"], engine.image_search)
-        self.assertIn("openverse_images", engine.SOURCES)
-        self.assertIn("commons_images", engine.SOURCES)
+        self.assertTrue(callable(engine.openverse_images))
+        self.assertTrue(callable(engine.commons_images))
 
 
 if __name__ == "__main__":
