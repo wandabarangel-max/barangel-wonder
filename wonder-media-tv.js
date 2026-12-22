@@ -252,7 +252,7 @@
       const box = panel.querySelector('#wm-tv-player');
       if (!item || !box) return;
       const embed = item.embed_url && safe(item.embed_url);
-      if (BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
+      if (BW.universalPlayer && typeof BW.universalPlayer.open === 'function' && BW.universalPlayer.embedFor(item)) {
         BW.universalPlayer.open({...item, topic:item.area || item.category || 'Live channel'});
         return;
       }
@@ -266,7 +266,11 @@
         const rows = rank(flatten(data), item.title || item.name || '');
         const playable = rows.find(row => !!videoEmbed(row));
         if (playable) {
-          box.innerHTML = playerMarkup(playable, 'tv') + '<div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title || item.name || 'Channel')+'">Channel page ↗</button></div>';
+          if (BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
+            BW.universalPlayer.open({...playable, topic:item.area || item.category || 'Channel programme'});
+          } else {
+            box.innerHTML = playerMarkup(playable, 'tv');
+          }
           return;
         }
         box.innerHTML = '<div class="wm-tv-placeholder"><b>'+esc(item.title || item.name || 'Channel')+'</b><p>No embeddable video was returned for this channel right now. The channel remains available through its official page; try the Video library search for a specific lesson.</p><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title || item.name || 'Channel')+'">Official channel ↗</button></div>';
