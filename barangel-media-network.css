@@ -52,3 +52,12 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-media-pathway{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:76px;padding:13px;border:1px solid rgba(221,184,88,.38);border-radius:12px;background:linear-gradient(145deg,#1a2230,#11131d);color:#f2d58a;text-align:left;cursor:pointer}
 .ba-media-pathway:hover,.ba-media-pathway:focus-visible{border-color:#e8c66d;background:linear-gradient(145deg,#263448,#1b1623);outline:2px solid rgba(232,198,109,.25)}
 .ba-media-pathway small{color:#b9c2d0;font-size:.72rem;line-height:1.35}
+
+/* Cross-sector visual gallery and books reading room */
+.ba-gallery-section{margin:20px 0;padding:15px;border:1px solid rgba(220,174,61,.28);border-radius:15px;background:linear-gradient(145deg,rgba(22,31,46,.72),rgba(13,15,23,.92))}
+.ba-gallery-section h4{margin:0 0 12px;color:#f1d78d;font-family:Cinzel,Georgia,serif;font-size:1.05rem}
+.ba-gallery-section .ba-media-search{margin-top:14px}
+.ba-book-card{min-height:190px}
+.ba-book-card .ba-media-card-actions{margin-top:auto}
+#ba-books-grid .ba-media-card{display:flex;flex-direction:column}
+@media(max-width:600px){.ba-gallery-section{padding:10px}.ba-gallery-section .ba-media-pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ba-gallery-section .ba-media-pathway{padding:10px;min-height:72px}}
