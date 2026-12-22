@@ -154,5 +154,5 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{obs.observe(document.body,{childList:true,subtree:true});watch();},{once:true});else{obs.observe(document.body,{childList:true,subtree:true});watch();}
  const original=window.BW&&BW.views&&BW.views.university&&BW.views.university.show;
  if(original&&BW.views.university)BW.views.university.show=function(){original.apply(this,arguments);setTimeout(watch,0);};
- window.BAUniversityVisualMedia={cover,refresh:watch};
+ window.BAUniversityVisualMedia={cover,refresh:watch,findImage:visualImage};
 })();
