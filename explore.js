@@ -78,6 +78,9 @@
     }, 90);
   }
 
+  // Shared article reader entry point for Explore, Channels & other Wonder surfaces.
+  BW.openArticle = readPage;
+
   /* search panel usable in Explore view and the Browse pane of Wonder AI */
   BW.searchUI = box => {
     box.innerHTML = `<form id="sx-f" class="row" style="margin-bottom:10px"><input id="sx-q" type="search" placeholder="Search the world's knowledge…" value="${esc(S.q)}"><button class="btn gold sm" type="submit">Search</button></form><div id="sx-r"></div>`;
