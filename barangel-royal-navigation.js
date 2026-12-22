@@ -8,7 +8,8 @@
     {name:'Discover',items:[['home','Home','House'],['wonder','Wonder AI','Chat, create and ask'],['explore','Explore','Research and discover'],['library','Library & Browser','Knowledge and resources'],['channels','Channels & Content','Approved channels and publications'],['mediahub','Media Hub','Learning and media'],['feed','Live Feed','Latest updates']]},
     {name:'Create & Build',items:[['studio','Creation Studio','Images and video'],['movie','Movie Hub','Stories and cinematic work'],['technology','Technology','Engineering and invention'],['workshops','Workshops & Labs','Interactive experiments'],['agents','AI Agents','Specialist assistants']]},
     {name:'Learn & Research',items:[['university','Virtual University','Courses and study'],['workspace','Intelligence Workspace','Research and projects']]},
-    {name:'World & Civilization',items:[['universe','SHAMAYIM Universe','Explore the universe'],['worlds','Story Worlds','Interactive experiences'],['kingdom','barAngel Kingdom','Institutions and systems']]}
+    {name:'World & Civilization',items:[['universe','SHAMAYIM Universe','Explore the universe'],['worlds','Story Worlds','Interactive experiences'],['kingdom','barAngel Kingdom','Institutions and systems']]},
+    {name:'Operations & Enterprise',items:[['money','Finance & Enterprise','Financial literacy and business planning'],['connect','Connections & Integrations','Backend and service connections'],['account','Cloud Account','Secure sign-in and cross-device sync'],['contact','Contact barAngel','Project enquiries and support']]}
   ];
   function close(){
     const d=document.getElementById('ba-nav-drawer');
@@ -33,6 +34,13 @@
           e.preventDefault();
           const destination=String(link.dataset.baGo||'').trim();
           close();
+          if(destination==='account') {
+            if(BW.supabase && typeof BW.supabase.openAccount==='function') BW.supabase.openAccount();
+            else if(BW.toast) BW.toast('Account service is still loading. Please try again.');
+            e.stopImmediatePropagation();
+            e.stopPropagation();
+            return;
+          }
           if(destination && document.getElementById('v-'+destination)) {
             document.body.classList.remove('ba-topbar-hidden','ba-header-hidden');
             if(window.BA_TOPBAR)window.BA_TOPBAR.reveal();
