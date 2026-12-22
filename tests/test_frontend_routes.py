@@ -185,6 +185,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("apksigner", workflow)
         self.assertIn("application-id", workflow)
         self.assertIn("signingConfig signingConfigs.debug", config)
+        self.assertIn("const releaseBlock = /buildTypes\\\\s*", config)
 
 
 if __name__ == "__main__":
