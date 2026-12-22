@@ -93,3 +93,5 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 - Confirmed the private bucket and owner-scoped storage policies via Supabase metadata queries.
 - The user must export/save images from ChatGPT Library to the device and upload them through Wonder's Image Vault; ChatGPT's private Library does not expose a public image URL to the website. This is an intentional authenticated import workflow, not a false claim of automatic cross-product access.
 - Live browser tests of upload, image rendering, Openverse/Commons network availability and mobile layout remain pending until a new preview can be deployed.
+
+- Final image-credit refinement: University course thumbnails now display the image creator, provider and licence in a visible linked credit label; the source landing page opens from the label. The label has keyboard focus styling and a compact mobile-safe layout.
