@@ -166,3 +166,10 @@ Any additional routes such as `account` remain valid extensions and must not dis
 ## Workshops composition audit
 
 The current script order registers the operational Workshops page before the interactive-labs module. The later module owns the final route, so the operational route is not the active page. The recovery branch now keeps the interactive workshop renderer and adds a guided project pathway shelf from the canonical project-course catalogue. This is a deliberate composition rather than a route replacement: the 3D scene, mechanics/electrical/Python labs and browser-tool links remain in place, while staged project briefs are available alongside them. Browser-level verification is still pending.
+
+
+## Visual assets and private user image ownership
+
+The University and guided Workshops project cards use a shared image resolution order: (1) private user-imported Image Vault assets whose title/tags match the subject, (2) locally cached open-web results, (3) the existing Wonder media image connector, (4) Wikimedia Commons and (5) Openverse. If no remote image is available, the locally generated barAngel visual remains in place. Reused open-web images retain source and licence metadata with a visible credit link. No third-party image is silently represented as barAngel-owned artwork.
+
+The Library includes a private Image Vault importer backed by the existing Supabase `wonder-files` private bucket. Images are uploaded under the authenticated user's folder and served with expiring signed URLs. This preserves user ownership and avoids making personal images public. To import an image from ChatGPT Library, the user saves it to their device and uploads it through the Image Vault; the website cannot directly read private ChatGPT Library files. The imported image can then be reused on matching University and project cards. The existing local image fallback remains available offline.
