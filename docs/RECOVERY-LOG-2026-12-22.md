@@ -4,7 +4,7 @@
 - Repository: `wandabarangel-max/barangel-wonder`
 - Protected production branch: `main`
 - Working branch: `recovery/master-architecture-page-audit-2026-12-22`
-- Latest recovery commit: `facff44b3bc11f796e67157276822fcf03a0e7b9`
+- Current recovery branch: `recovery/master-architecture-page-audit-2026-12-22` (check GitHub for the live HEAD; this log does not pin itself to a stale commit SHA).
 
 ## Completed in this recovery session
 1. Added `docs/WONDER-MASTER-ARCHITECTURE-RECOVERY.md` with the connected platform architecture, page order, shared contracts, quality gates and non-regression rules.
