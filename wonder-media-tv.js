@@ -176,7 +176,8 @@
   function channelCard(item, index) {
     const embedded = item.embed_url && safe(item.embed_url);
     return '<article class="wm-card"><div class="wm-card-meta"><span>' + esc(item.category || item.platform || 'Channel') + '</span><span>' + esc(item.platform || 'TV') + '</span></div><h3>' + esc(item.title || item.name || 'Channel') + '</h3><p>' + esc(item.description || 'Official channel destination.') + '</p><div class="wm-card-actions">' +
-      (embedded ? '<button class="wm-btn wm-primary" data-wm-channel-play="' + index + '">Play channel</button>' : '<button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open channel</button>') +
+      '<button class="wm-btn wm-primary" data-wm-channel-play="' + index + '">Play channel</button>' +
+      '<button class="wm-btn" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title || item.name || 'Channel') + '">Channel page ↗</button>' +
       '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save channel</button></div></article>';
   }
   function mount(root) {
@@ -229,15 +230,27 @@
       const defaultIndex = state.channels.findIndex(x => x.embed_url && /youtube-nocookie\.com/.test(x.embed_url));
       if (defaultIndex >= 0) playChannel(defaultIndex);
     }
-    function playChannel(index) {
+    async function playChannel(index) {
       const item = state.channels[index];
       const box = panel.querySelector('#wm-tv-player');
       if (!item || !box) return;
       const embed = item.embed_url && safe(item.embed_url);
       if (embed && /youtube-nocookie\.com|archive\.org|peertube\.tv|tchncs\.de|diode\.zone/.test(new URL(embed).hostname)) {
-        box.innerHTML = '<div class="wm-player-top"><div><small>CHANNEL PLAYER</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
-      } else {
-        box.innerHTML = '<div class="wm-tv-placeholder"><b>'+esc(item.title)+'</b><p>This broadcaster does not expose a supported public embed here. Open its official site to watch the live stream or on-demand player.</p><button class="wm-btn wm-primary" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Open official broadcaster</button></div>';
+        box.innerHTML = '<div class="wm-player-top"><div><small>NOW PLAYING · CHANNEL</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
+        return;
+      }
+      box.innerHTML = '<div class="wm-tv-placeholder"><b>Loading '+esc(item.title)+'</b><p>Finding a playable video from this channel…</p></div>';
+      try {
+        const data = await BW.api('/api/search?q=' + encodeURIComponent((item.title || item.name || 'educational channel') + ' latest videos') + '&src=video', {timeout:60000});
+        const rows = rank(flatten(data), item.title || item.name || '');
+        const playable = rows.find(row => !!videoEmbed(row));
+        if (playable) {
+          box.innerHTML = playerMarkup(playable, 'tv') + '<div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title || item.name || 'Channel')+'">Channel page ↗</button></div>';
+          return;
+        }
+        box.innerHTML = '<div class="wm-tv-placeholder"><b>'+esc(item.title || item.name || 'Channel')+'</b><p>No embeddable video was returned for this channel right now. The channel remains available through its official page; try the Video library search for a specific lesson.</p><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title || item.name || 'Channel')+'">Official channel ↗</button></div>';
+      } catch (error) {
+        box.innerHTML = '<div class="wm-tv-placeholder"><b>'+esc(item.title || item.name || 'Channel')+'</b><p>Channel playback search is temporarily unavailable. Try again when connected.</p><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title || item.name || 'Channel')+'">Official channel ↗</button></div>';
       }
     }
     panel.addEventListener('click',event=>{
