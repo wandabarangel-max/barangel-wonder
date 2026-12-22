@@ -34,7 +34,7 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 
 VERSION = "2.2.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles"}
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)

@@ -25,6 +25,22 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("'./data/feed.json'", source)
         self.assertIn("'./data/site.json'", source)
 
+    def test_learning_catalogue_is_populated_and_cached_offline(self):
+        rows = json.loads((ROOT / "data/learning_resources.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(rows), 20)
+        ids = {row["id"] for row in rows}
+        self.assertTrue({"mit-ocw", "openlearn-engineering", "nptel", "freecad", "pyodide", "openfoam"}.issubset(ids))
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./data/learning_resources.json'", sw)
+
+    def test_media_hub_uses_inline_video_and_embedded_site_viewers(self):
+        source = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("playInline(", source)
+        self.assertIn("youtube-nocookie.com/embed/", source)
+        self.assertIn("openEmbeddedSite(", source)
+        self.assertIn("data-ba-media-open-site", source)
+        self.assertIn("data-ba-media-refresh", source)
+
     def test_loveworld_channels_remain_in_approved_catalogue(self):
         rows = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
         ids = {row["id"] for row in rows if row.get("approved") is True}

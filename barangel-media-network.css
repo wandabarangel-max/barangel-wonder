@@ -33,3 +33,16 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-media-page-head h1{margin:7px 0 9px;color:#f1d78d;font-family:Cinzel,Georgia,serif;font-size:clamp(1.35rem,4vw,2rem)}
 .ba-media-page-head p{max-width:850px;margin:0;color:#c8d0dc;line-height:1.65}
 .ba-media-page-head+.ba-media-network{margin-top:14px}
+
+
+/* Embedded learning media, channel viewer and curated resource cards. */
+.ba-media-feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.ba-media-feed-head h3,.ba-media-player-head h3{margin:4px 0;color:#f1d78d}
+.ba-media-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.ba-media-resource-type{padding:9px 12px 0;color:#e7c66e;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ba-media-resource-meta{padding:0 12px 12px;color:#d7c38b;font-size:.72rem}
+.ba-media-video-frame{aspect-ratio:16/9;min-height:220px}
+.ba-media-site-frame{aspect-ratio:16/10;min-height:340px;background:#fff}
+.ba-media-embed-fallback{margin-top:10px;padding:12px;border:1px solid #665637;border-radius:12px;background:#111a28}
+.ba-media-embed-fallback p{margin:6px 0}
+@media(max-width:600px){.ba-media-site-frame{min-height:260px}.ba-media-video-frame{min-height:200px}}

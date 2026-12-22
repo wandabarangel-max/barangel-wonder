@@ -1,0 +1,489 @@
+[
+  {
+    "id": "mit-ocw",
+    "title": "MIT OpenCourseWare",
+    "category": "University courses",
+    "kind": "Open course library",
+    "url": "https://ocw.mit.edu/",
+    "description": "Free course materials from MIT, including syllabi, lecture notes, assignments, exams and video lectures where published.",
+    "topics": [
+      "mechanical",
+      "engineering",
+      "mathematics",
+      "physics",
+      "thermodynamics",
+      "fluid mechanics",
+      "electrical",
+      "computer science"
+    ],
+    "access": "Free; no enrolment",
+    "provider": "MIT",
+    "embed": "website"
+  },
+  {
+    "id": "mit-open-learning",
+    "title": "MIT Open Learning Library",
+    "category": "University courses",
+    "kind": "Interactive courses",
+    "url": "https://live.ocw.mit.edu/collections/mit-open-learning-library/",
+    "description": "Selected free self-guided courses with interactive assessments and progress features.",
+    "topics": [
+      "engineering",
+      "mathematics",
+      "physics",
+      "programming"
+    ],
+    "access": "Free access; account optional for progress",
+    "provider": "MIT",
+    "embed": "website"
+  },
+  {
+    "id": "openlearn-engineering",
+    "title": "OpenLearn — Introducing Engineering",
+    "category": "University courses",
+    "kind": "Free course",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/introducing-engineering/",
+    "description": "A structured introductory course covering engineering design, manufacturing, materials and solar electricity generation.",
+    "topics": [
+      "mechanical",
+      "manufacturing",
+      "energy",
+      "design"
+    ],
+    "access": "Free course",
+    "provider": "The Open University",
+    "embed": "website"
+  },
+  {
+    "id": "openlearn",
+    "title": "OpenLearn — Science, Maths & Technology",
+    "category": "University courses",
+    "kind": "Free course library",
+    "url": "https://www.open.edu/openlearn/science-maths-technology",
+    "description": "Open University free learning materials across science, mathematics and technology.",
+    "topics": [
+      "engineering",
+      "mathematics",
+      "physics",
+      "technology"
+    ],
+    "access": "Free courses",
+    "provider": "The Open University",
+    "embed": "website"
+  },
+  {
+    "id": "nptel",
+    "title": "NPTEL Courses",
+    "category": "University courses",
+    "kind": "Engineering course library",
+    "url": "https://nptel.ac.in/courses",
+    "description": "Video- and web-based university courses across engineering, basic sciences and technology, with references and self-assessment.",
+    "topics": [
+      "mechanical",
+      "automotive",
+      "thermodynamics",
+      "fluid mechanics",
+      "manufacturing",
+      "electrical",
+      "materials"
+    ],
+    "access": "Course materials free; certificates may cost",
+    "provider": "NPTEL / IITs",
+    "embed": "website"
+  },
+  {
+    "id": "openstax",
+    "title": "OpenStax",
+    "category": "Open textbooks",
+    "kind": "Free textbooks",
+    "url": "https://openstax.org/subjects",
+    "description": "Peer-reviewed, openly licensed textbooks for foundational mathematics, physics, chemistry and related subjects.",
+    "topics": [
+      "mathematics",
+      "physics",
+      "chemistry",
+      "engineering foundations"
+    ],
+    "access": "Free textbooks",
+    "provider": "OpenStax",
+    "embed": "website"
+  },
+  {
+    "id": "engineering-libretexts",
+    "title": "Engineering LibreTexts",
+    "category": "Open textbooks",
+    "kind": "Engineering reference library",
+    "url": "https://eng.libretexts.org/",
+    "description": "Open engineering texts and reference chapters for self-study and technical revision.",
+    "topics": [
+      "mechanical",
+      "materials",
+      "thermodynamics",
+      "fluid mechanics",
+      "electrical",
+      "manufacturing"
+    ],
+    "access": "Open access; licence varies by item",
+    "provider": "LibreTexts",
+    "embed": "website"
+  },
+  {
+    "id": "khan-academy",
+    "title": "Khan Academy",
+    "category": "Foundations",
+    "kind": "Video lessons and practice",
+    "url": "https://www.khanacademy.org/",
+    "description": "Structured mathematics, physics, chemistry and computing foundations with practice exercises.",
+    "topics": [
+      "mathematics",
+      "physics",
+      "chemistry",
+      "programming"
+    ],
+    "access": "Free learning content",
+    "provider": "Khan Academy",
+    "embed": "website"
+  },
+  {
+    "id": "freecodecamp",
+    "title": "freeCodeCamp Learn",
+    "category": "Programming & AI",
+    "kind": "Interactive courses",
+    "url": "https://www.freecodecamp.org/learn/",
+    "description": "Free interactive programming and computing curricula with projects and practice.",
+    "topics": [
+      "python",
+      "programming",
+      "web development",
+      "data science",
+      "ai"
+    ],
+    "access": "Free",
+    "provider": "freeCodeCamp",
+    "embed": "website"
+  },
+  {
+    "id": "python-docs",
+    "title": "Python Official Tutorial",
+    "category": "Programming & AI",
+    "kind": "Documentation and tutorial",
+    "url": "https://docs.python.org/3/tutorial/",
+    "description": "The official Python language tutorial and reference documentation.",
+    "topics": [
+      "python",
+      "programming",
+      "automation",
+      "engineering computing"
+    ],
+    "access": "Free",
+    "provider": "Python Software Foundation",
+    "embed": "website"
+  },
+  {
+    "id": "numpy",
+    "title": "NumPy Learning",
+    "category": "Programming & AI",
+    "kind": "Scientific computing",
+    "url": "https://numpy.org/learn/",
+    "description": "Official learning resources for numerical arrays and scientific computing.",
+    "topics": [
+      "python",
+      "numerical methods",
+      "engineering calculations",
+      "data"
+    ],
+    "access": "Free",
+    "provider": "NumPy",
+    "embed": "website"
+  },
+  {
+    "id": "scipy",
+    "title": "SciPy Documentation",
+    "category": "Programming & AI",
+    "kind": "Scientific computing",
+    "url": "https://docs.scipy.org/doc/scipy/",
+    "description": "Scientific algorithms for optimisation, integration, interpolation, signal processing and more.",
+    "topics": [
+      "python",
+      "numerical methods",
+      "engineering",
+      "simulation"
+    ],
+    "access": "Free",
+    "provider": "SciPy",
+    "embed": "website"
+  },
+  {
+    "id": "matplotlib",
+    "title": "Matplotlib Tutorials",
+    "category": "Programming & AI",
+    "kind": "Data visualisation",
+    "url": "https://matplotlib.org/stable/tutorials/",
+    "description": "Official tutorials for plotting data, functions and engineering results in Python.",
+    "topics": [
+      "python",
+      "plots",
+      "engineering calculations",
+      "data"
+    ],
+    "access": "Free",
+    "provider": "Matplotlib",
+    "embed": "website"
+  },
+  {
+    "id": "pyodide",
+    "title": "Pyodide",
+    "category": "Programming & AI",
+    "kind": "Browser Python runtime",
+    "url": "https://pyodide.org/en/stable/",
+    "description": "Python runtime for WebAssembly; useful for browser-based learning tools and offline-capable experiments after assets are cached.",
+    "topics": [
+      "python",
+      "browser lab",
+      "programming"
+    ],
+    "access": "Open source",
+    "provider": "Pyodide",
+    "embed": "website"
+  },
+  {
+    "id": "jupyterlite",
+    "title": "JupyterLite",
+    "category": "Programming & AI",
+    "kind": "Browser notebook environment",
+    "url": "https://jupyterlite.readthedocs.io/en/stable/",
+    "description": "JupyterLab-style notebooks running in the browser using WebAssembly-based kernels.",
+    "topics": [
+      "python",
+      "notebooks",
+      "engineering calculations",
+      "data"
+    ],
+    "access": "Open source",
+    "provider": "Jupyter",
+    "embed": "website"
+  },
+  {
+    "id": "freecad",
+    "title": "FreeCAD Documentation",
+    "category": "CAD & Design",
+    "kind": "CAD learning and documentation",
+    "url": "https://wiki.freecad.org/",
+    "description": "Official FreeCAD documentation for parametric 3D modelling, assemblies, drawings and workflows.",
+    "topics": [
+      "cad",
+      "mechanical",
+      "design",
+      "manufacturing"
+    ],
+    "access": "Free and open source",
+    "provider": "FreeCAD",
+    "embed": "website"
+  },
+  {
+    "id": "blender",
+    "title": "Blender Manual",
+    "category": "CAD & Design",
+    "kind": "3D modelling documentation",
+    "url": "https://docs.blender.org/manual/en/latest/",
+    "description": "Official manual for 3D modelling, visualisation, animation and rendering.",
+    "topics": [
+      "3d",
+      "visualisation",
+      "design",
+      "simulation"
+    ],
+    "access": "Free and open source",
+    "provider": "Blender",
+    "embed": "website"
+  },
+  {
+    "id": "threejs",
+    "title": "Three.js Documentation",
+    "category": "CAD & Design",
+    "kind": "Interactive 3D web graphics",
+    "url": "https://threejs.org/docs/",
+    "description": "Documentation for browser-based interactive 3D scenes and visual engineering environments.",
+    "topics": [
+      "3d",
+      "webgl",
+      "virtual labs",
+      "visualisation"
+    ],
+    "access": "Free and open source",
+    "provider": "Three.js",
+    "embed": "website"
+  },
+  {
+    "id": "openfoam",
+    "title": "OpenFOAM Documentation",
+    "category": "Simulation & Robotics",
+    "kind": "CFD simulation",
+    "url": "https://www.openfoam.com/documentation/",
+    "description": "Computational fluid dynamics documentation and tutorials for flow and heat-transfer simulation.",
+    "topics": [
+      "fluid mechanics",
+      "cfd",
+      "thermodynamics",
+      "simulation"
+    ],
+    "access": "Open source",
+    "provider": "OpenFOAM",
+    "embed": "website"
+  },
+  {
+    "id": "arduino",
+    "title": "Arduino Documentation",
+    "category": "Simulation & Robotics",
+    "kind": "Electronics and embedded systems",
+    "url": "https://docs.arduino.cc/",
+    "description": "Official guides and references for introductory electronics, sensors, microcontrollers and embedded projects.",
+    "topics": [
+      "electronics",
+      "robotics",
+      "mechatronics",
+      "programming"
+    ],
+    "access": "Free documentation",
+    "provider": "Arduino",
+    "embed": "website"
+  },
+  {
+    "id": "huggingface-course",
+    "title": "Hugging Face Course",
+    "category": "Programming & AI",
+    "kind": "Machine learning course",
+    "url": "https://huggingface.co/learn",
+    "description": "Free learning materials for machine learning, transformers, datasets and model tooling.",
+    "topics": [
+      "ai",
+      "machine learning",
+      "python",
+      "models"
+    ],
+    "access": "Free learning materials; hosted inference may have charges",
+    "provider": "Hugging Face",
+    "embed": "website"
+  },
+  {
+    "id": "openalex",
+    "title": "OpenAlex",
+    "category": "Research & Papers",
+    "kind": "Open scholarly index",
+    "url": "https://openalex.org/",
+    "description": "Discover scholarly works, authors, institutions and topics for research; check each work's access and publication status.",
+    "topics": [
+      "research",
+      "engineering",
+      "ai",
+      "energy",
+      "materials"
+    ],
+    "access": "Open data",
+    "provider": "OpenAlex",
+    "embed": "website"
+  },
+  {
+    "id": "internet-archive",
+    "title": "Internet Archive",
+    "category": "Research & Papers",
+    "kind": "Digital library",
+    "url": "https://archive.org/",
+    "description": "Digital books, videos, audio and archived web resources; item rights and borrowing conditions vary.",
+    "topics": [
+      "books",
+      "videos",
+      "history",
+      "engineering",
+      "research"
+    ],
+    "access": "Mixed; rights and access vary by item",
+    "provider": "Internet Archive",
+    "embed": "website"
+  },
+  {
+    "id": "wikimedia-commons",
+    "title": "Wikimedia Commons",
+    "category": "Visual Research",
+    "kind": "Open media library",
+    "url": "https://commons.wikimedia.org/",
+    "description": "Photographs, diagrams and media for visual research; verify each file's licence and attribution before reuse.",
+    "topics": [
+      "engineering",
+      "diagrams",
+      "african innovation",
+      "visual research"
+    ],
+    "access": "Licence varies by item",
+    "provider": "Wikimedia Foundation",
+    "embed": "website"
+  },
+  {
+    "id": "nasa-stem",
+    "title": "NASA STEM",
+    "category": "Science & Technology",
+    "kind": "STEM learning resources",
+    "url": "https://www.nasa.gov/learning-resources/",
+    "description": "Science, engineering and technology learning resources, activities and educational media.",
+    "topics": [
+      "physics",
+      "aerospace",
+      "robotics",
+      "engineering"
+    ],
+    "access": "Free resources; item rights vary",
+    "provider": "NASA",
+    "embed": "website"
+  },
+  {
+    "id": "mitocw-youtube",
+    "title": "MIT OpenCourseWare — Video Lectures",
+    "category": "Video Channels",
+    "kind": "Verified educational video channel",
+    "url": "https://www.youtube.com/@mitocw",
+    "description": "Video lectures and course playlists from MIT OpenCourseWare. Play supported videos in Wonder's embedded player.",
+    "topics": [
+      "engineering",
+      "mathematics",
+      "physics",
+      "computer science"
+    ],
+    "access": "Free videos",
+    "provider": "MIT OpenCourseWare",
+    "embed": "youtube-channel"
+  },
+  {
+    "id": "engineering-mindset-youtube",
+    "title": "The Engineering Mindset",
+    "category": "Video Channels",
+    "kind": "Verified engineering explainer channel",
+    "url": "https://www.youtube.com/@EngineeringMindset",
+    "description": "Illustrated engineering explainers covering mechanical, electrical, HVAC and energy systems.",
+    "topics": [
+      "mechanical",
+      "electrical",
+      "automotive",
+      "energy"
+    ],
+    "access": "Free videos",
+    "provider": "The Engineering Mindset",
+    "embed": "youtube-channel"
+  },
+  {
+    "id": "freecodecamp-youtube",
+    "title": "freeCodeCamp.org — Full Courses",
+    "category": "Video Channels",
+    "kind": "Verified educational video channel",
+    "url": "https://www.youtube.com/@freecodecamp",
+    "description": "Long-form free courses in Python, programming, data science and AI. Play supported videos in Wonder's embedded player.",
+    "topics": [
+      "python",
+      "programming",
+      "ai",
+      "data science"
+    ],
+    "access": "Free videos",
+    "provider": "freeCodeCamp",
+    "embed": "youtube-channel"
+  }
+]
