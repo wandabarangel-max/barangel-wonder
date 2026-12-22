@@ -5,14 +5,25 @@
  if(!BW||!$)return;
  const STORE='ba_media_saved_v2';
  const TOPICS=[
-  ['Mathematics & foundations','mathematics algebra calculus statistics physics chemistry foundational science lessons'],['Biology & life sciences','biology genetics ecology life sciences documentary course'],['Earth, water & space sciences','geology earth science hydrology astronomy space science documentary'],['Artificial intelligence','artificial intelligence machine learning deep learning neural networks practical course'],['Computer science & data','computer science algorithms Python data science programming course'],['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],['African technology & knowledge','African engineering history indigenous technology agriculture water systems craft knowledge'],['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history'],['Independent research & disputed claims','independent research free energy devices over-unity ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
   ['Mechanical engineering','mechanical engineering mechanisms machine design workshop practice'],
   ['Automotive & engines','automotive engine technology cooling lubrication power transmission gearbox'],
   ['Thermodynamics & fluid mechanics','thermodynamics fluid mechanics pumps turbines heat transfer'],
-  ['Electrical & energy','electrical circuits motors generators batteries solar energy'],
-  ['CAD & manufacturing','AutoCAD FreeCAD engineering drawing CAD CAM manufacturing'],
+  ['Electrical & energy','electrical circuits motors generators batteries solar energy power systems'],
+  ['CAD & manufacturing','AutoCAD FreeCAD engineering drawing CAD CAM machining manufacturing'],
+  ['Welding & fabrication','welding fabrication workshop skills demonstrations metal joining safety training'],
+  ['Robotics & mechatronics','robotics mechatronics sensors actuators control systems practical projects'],
   ['Python & AI','Python programming artificial intelligence machine learning robotics'],
-  ['African innovation','African engineering innovation agriculture water energy manufacturing'],['Hands-on builds','hands on engineering workshop project build fabrication assembly testing'],['Animated explainers','animated engineering explainer mechanism engine thermodynamics fluid simulation'],['Documentaries','engineering documentary industrial manufacturing invention history'],['Automotive projects','car design vehicle systems chassis powertrain CAD engineering project']
+  ['Mathematics & foundations','engineering mathematics algebra calculus statistics physics chemistry foundational science lessons'],
+  ['Hands-on builds','hands on engineering workshop project build fabrication assembly testing'],
+  ['Animated explainers','animated engineering explainer mechanism engine thermodynamics fluid simulation'],
+  ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary'],
+  ['African technology & knowledge','African engineering history indigenous technology agriculture water systems craft knowledge'],
+  ['Biology & life sciences','biology genetics ecology life sciences documentary course'],
+  ['Earth, water & space sciences','geology earth science hydrology astronomy space science documentary'],
+  ['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],
+  ['Documentaries','engineering documentary industrial manufacturing invention history'],
+  ['Independent research & disputed claims','independent research free energy devices ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
+  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history']
  ];
 
  const SUBJECT_PATHS=[
@@ -43,7 +54,7 @@
  function build(root){
   if(!root||root.querySelector('#ba-media-network'))return;
   const section=document.createElement('section');section.id='ba-media-network';section.className='ba-media-network';
-  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL MEDIA & LEARNING ARCHIVE</span><h2>Watch, explore and save</h2><p>Discover online video lessons, course lectures, engineering demonstrations, Bible study media and visual references. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
+  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL ENGINEERING & LEARNING MEDIA</span><h2>Watch, explore and build</h2><p>Discover practical engineering lessons, full course lectures, hands-on builds, animated explainers, manufacturing demonstrations and technology documentaries. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
   root.appendChild(section);section.addEventListener('click',onClick);showTab(section,'videos');
  }
  function resourceCards(rows){
