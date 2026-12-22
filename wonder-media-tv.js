@@ -286,10 +286,51 @@
     tab('tv');
   }
 
+  // One Media Hub route owns both archives: the original barAngel Media Network
+  // and the newer Wonder TV/search workspace. They are presented as two switchable
+  // experiences instead of silently overwriting one another.
   const previous = BW.views.mediahub;
+  function mediaRoot() { return BW.$ ? BW.$('#v-mediahub') : document.querySelector('#v-mediahub'); }
+  function showArchive() {
+    const root = mediaRoot();
+    if (!root || !previous || typeof previous.show !== 'function') return;
+    previous.show();
+    const tabs = root.querySelector('.ba-media-tabs');
+    if (tabs && !tabs.querySelector('[data-ba-open-wonder-tv]')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.baOpenWonderTv = 'true';
+      button.textContent = 'Wonder TV & Research';
+      tabs.appendChild(button);
+    }
+  }
+  function showWonderTV() {
+    const root = mediaRoot();
+    if (!root) return;
+    mount(root);
+    const tabs = root.querySelector('.wm-tabs');
+    if (tabs && !tabs.querySelector('[data-ba-back-archive]')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.baBackArchive = 'true';
+      button.textContent = 'Media Archive';
+      tabs.appendChild(button);
+    }
+  }
   BW.views.mediahub = {
     init() { if (previous && previous.init) previous.init(); },
-    show() { mount(BW.$ ? BW.$('#v-mediahub') : document.querySelector('#v-mediahub')); }
+    show() {
+      const root = mediaRoot();
+      if (!root) return;
+      showArchive();
+      if (!root.__baMediaSwitcherBound) {
+        root.__baMediaSwitcherBound = true;
+        root.addEventListener('click', event => {
+          if (event.target.closest('[data-ba-open-wonder-tv]')) { event.preventDefault(); showWonderTV(); }
+          if (event.target.closest('[data-ba-back-archive]')) { event.preventDefault(); showArchive(); }
+        });
+      }
+    }
   };
 
   function decorateCourses() {
@@ -313,10 +354,13 @@
     BW.go('mediahub');
     setTimeout(()=>{
       const root=document.querySelector('#v-mediahub');
-      const nav=root?.querySelector('[data-wm-tab="videos"]');
-      nav?.click();
-      const input=root?.querySelector('#wm-query');
-      if(input){input.value=button.dataset.wmCourseSearch;const form=root.querySelector('#wm-search-form');form?.requestSubmit();}
+      root?.querySelector('[data-ba-open-wonder-tv]')?.click();
+      setTimeout(()=>{
+        const nav=root?.querySelector('[data-wm-tab="videos"]');
+        nav?.click();
+        const input=root?.querySelector('#wm-query');
+        if(input){input.value=button.dataset.wmCourseSearch;const form=root.querySelector('#wm-search-form');form?.requestSubmit();}
+      },40);
     },50);
   },true);
   const university=document.querySelector('#v-university');

@@ -34,7 +34,7 @@
           e.preventDefault();
           const destination=String(link.dataset.baGo||'').trim();
           close();
-          if(destination==='account') {
+          if(destination==='account' && !document.getElementById('v-account')) {
             if(BW.supabase && typeof BW.supabase.openAccount==='function') BW.supabase.openAccount();
             else if(BW.toast) BW.toast('Account service is still loading. Please try again.');
             e.stopImmediatePropagation();

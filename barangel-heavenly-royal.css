@@ -1,0 +1,74 @@
+/* barAngel Heavenly Royal · Afro-Royal Futuristic design layer */
+:root{
+ --ba-heaven-ink:#050914;--ba-heaven-blue:#10294d;--ba-heaven-gold:#f3cf78;
+ --ba-heaven-ivory:#fff5df;--ba-heaven-muted:#c5cddd;--ba-heaven-violet:#30204e;
+}
+body{background-image:radial-gradient(ellipse at 50% -18%,#1a4675 0%,transparent 44%),radial-gradient(ellipse at 95% 35%,#57213b22,transparent 35%),linear-gradient(180deg,#070d1a,#050914 70%)!important;background-attachment:fixed!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:linear-gradient(30deg,transparent 48%,#e5bf6533 49%,transparent 50%),linear-gradient(150deg,transparent 48%,#6fa6df22 49%,transparent 50%);background-size:42px 72px}
+#topbar,#nav,main,#ba-nav-drawer,#toast{z-index:2}
+#topbar{background:linear-gradient(100deg,#050914f5,#102747f5 52%,#120e20f5)!important;border-bottom:1px solid #d8b45f!important;box-shadow:0 10px 34px #000a,0 1px #fff2}
+#nav{background:linear-gradient(180deg,#0b1b33f5,#060a14f8)!important;border-color:#c59c4b!important}
+#nav button.on{background:linear-gradient(135deg,#173c68,#30204e)!important;color:#ffe8a7!important}
+.view{position:relative}
+.view>h1,.view>header h1,.wm-hero h1,.ba-content-hero h1{color:#ffe4a0!important;text-shadow:0 3px 20px #d6a53a30}
+.hero,.wm-hero,.ba-content-hero,.ba-world-hero,.ba-library-hero{border:1px solid #d9b75e!important;box-shadow:0 18px 44px #0009,inset 0 1px #fff3!important}
+.hero:before,.wm-hero:before,.ba-content-hero:before,.ba-world-hero:before{content:"";position:absolute;inset:8px;border:1px solid #e9cb8050;border-radius:inherit;pointer-events:none;z-index:1}
+.hero-in,.wm-hero>div,.ba-content-hero>*{position:relative;z-index:2}
+.card,.tile,.post,.chan,.ucard,.wm-card,.ba-content-card,.ba-article-card,.ba-media-card,.ba-world-card,.ba-ror-feature,.ba-bible-study{
+ background:linear-gradient(145deg,#142641 0%,#0c1528 58%,#171126 100%)!important;
+ border:1px solid #8d7040!important;box-shadow:0 10px 28px #0007,inset 0 1px #fff1!important;
+}
+.card:hover,.tile:hover,.wm-card:hover,.ba-content-card:hover,.ba-article-card:hover,.ba-media-card:hover{
+ border-color:#f1d080!important;box-shadow:0 14px 34px #0009,0 0 20px #d6ad4a22!important;transform:translateY(-1px)
+}
+.btn,.wm-btn,.ba-content-tabs button,.wm-tabs button,.ba-media-tabs button{
+ border-color:#9a7b45!important;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s
+}
+.btn.gold,.wm-btn.wm-primary{background:linear-gradient(115deg,#fff1bd,#f1c75b 48%,#b77d27)!important;color:#171009!important;border:1px solid #fff0b2!important;box-shadow:0 6px 18px #d7a83b35!important}
+.btn:active,.wm-btn:active,.ba-content-tabs button:active{transform:scale(.98)}
+.ba-content-hero,.wm-hero{background:radial-gradient(ellipse at 82% 5%,#2362a64a,transparent 40%),radial-gradient(ellipse at 8% 100%,#7d26352b,transparent 36%),linear-gradient(130deg,#122846,#090f1d 60%,#1b1027)!important}
+.ba-content-hero h1,.wm-hero h1{font-family:Cinzel,Georgia,serif}
+.ba-content-card h3,.ba-article-card h3,.wm-card h3,.ba-media-card h3{color:#ffe3a0!important}
+.ba-content-card p,.ba-article-card p,.wm-card p,.ba-media-card p{color:#d2d9e5!important}
+.ba-content-tabs,.wm-tabs,.ba-media-tabs{scrollbar-width:thin;scrollbar-color:#9b7b42 #0b1424}
+.ba-content-tabs button.on,.wm-tabs button.on,.ba-media-tabs button.on{background:linear-gradient(125deg,#174b80,#382451)!important;color:#fff1c7!important;border-color:#f1cf76!important}
+.ba-ror-feature,.ba-bible-study{background:radial-gradient(ellipse at 8% 8%,#174b8038,transparent 40%),linear-gradient(135deg,#102847,#171126)!important}
+.ba-ror-reader iframe{background:#fff;border:1px solid #caa85a}
+.ba-scripture-studio{margin:18px 0;padding:clamp(16px,3vw,25px);border:1px solid #d8b45f;border-radius:19px;background:radial-gradient(ellipse at 88% 0%,#3b286a70,transparent 42%),linear-gradient(140deg,#10294a,#0a1222 58%,#21152c);box-shadow:0 14px 36px #0008}
+.ba-scripture-studio h2{color:#ffe4a0!important;margin:4px 0 8px}
+.ba-scripture-studio p{color:#d2d9e5;line-height:1.65}
+.ba-scripture-studio .ba-scripture-kicker{font-size:.65rem;letter-spacing:.16em;color:#f0cf7a;font-weight:800}
+.ba-scripture-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ba-scripture-actions button{padding:10px 13px;border:1px solid #9a7b45;border-radius:12px;background:linear-gradient(135deg,#172d4b,#261a3a);color:#ffe8ae;font-size:.78rem}
+.ba-scripture-actions button:hover{border-color:#ffe19a;background:linear-gradient(135deg,#1b4a7c,#392454)}
+.ba-content-policy{background:linear-gradient(135deg,#102847,#21152d)!important;border-color:#a17c43!important}
+#v-wonder .chat-head{flex-wrap:wrap;row-gap:7px}
+#v-wonder .ch-info{flex:1 1 100px}
+#v-wonder .chat-head .pill{flex:0 1 auto;min-width:0}
+#v-wonder .chat-head .ic{flex:0 0 38px}
+@media(max-width:560px){
+ #v-wonder .chat-head{gap:6px;padding:8px}
+ #v-wonder .chat-head .avatar{width:36px;height:36px}
+ #v-wonder .ch-info{flex:1 1 100px}
+ #v-wonder .chat-head .pill{padding:6px 9px;font-size:.72rem}
+ #v-wonder .chat-head .ic{padding:6px}
+ .ba-scripture-actions button{flex:1 1 145px}
+ .ba-ror-reader iframe{height:330px}
+}
+@media(prefers-reduced-motion:reduce){.card:hover,.tile:hover,.wm-card:hover,.ba-content-card:hover,.ba-article-card:hover,.ba-media-card:hover{transform:none}}
+
+/* Homepage publishing hierarchy: engineering and learning lead the public experience. */
+.ba-home-learning{position:relative;margin:24px 0;padding:clamp(17px,3vw,27px);overflow:hidden;border:1px solid #d9b75e;border-radius:22px;background:radial-gradient(ellipse at 88% 0%,#2464a64a,transparent 40%),radial-gradient(ellipse at 8% 100%,#8c24382a,transparent 38%),linear-gradient(135deg,#102747,#080f1d 62%,#1a1027);box-shadow:0 16px 38px #0008,inset 0 1px #fff2}
+.ba-home-learning:before{content:"";position:absolute;inset:8px;border:1px solid #e9cb8050;border-radius:16px;pointer-events:none}
+.ba-home-learning>header,.ba-home-paths{position:relative;z-index:1}
+.ba-home-learning>header>span{font-size:.65rem;letter-spacing:.18em;font-weight:800;color:#f3d27b}
+.ba-home-learning>header h2{font:700 clamp(1.4rem,4vw,2.1rem) Cinzel,Georgia,serif;color:#ffe5a0;margin:8px 0}
+.ba-home-learning>header p{max-width:760px;color:#d4dceb;line-height:1.65;font-size:.9rem}
+.ba-home-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.ba-home-path{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;min-width:0;padding:17px;border:1px solid #9b7a45;border-radius:15px;background:linear-gradient(145deg,#173252,#0b1425 65%,#21162d);color:#fff5df;cursor:pointer;box-shadow:0 8px 22px #0005;transition:transform .18s,border-color .18s,box-shadow .18s}
+.ba-home-path:hover,.ba-home-path:focus-visible{border-color:#ffe09a;box-shadow:0 12px 28px #0008,0 0 18px #d6ad4a20;transform:translateY(-2px)}
+.ba-home-path>b{font-size:.65rem;letter-spacing:.12em;color:#9fc8ff}
+.ba-home-path>strong{font:700 1.05rem Cinzel,Georgia,serif;color:#ffe5a0}
+.ba-home-path>small{font-size:.78rem;line-height:1.55;color:#cbd5e4}
+.ba-home-path>span{margin-top:auto;padding-top:5px;color:#f4d27b;font-size:.78rem;font-weight:800}
+@media(max-width:560px){.ba-home-paths{grid-template-columns:1fr}.ba-home-path{padding:15px}}

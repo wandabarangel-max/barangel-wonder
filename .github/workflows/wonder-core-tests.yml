@@ -18,3 +18,5 @@ jobs:
         run: python -m compileall -q app.py apis.py chat.py prompts.py barangel_core.py agent_engine.py source_engine.py llm_engine.py integrations.py
       - name: Run intelligence core tests
         run: python tests/test_intelligence_core.py -v
+      - name: Run frontend route and asset integrity tests
+        run: python tests/test_frontend_routes.py -v

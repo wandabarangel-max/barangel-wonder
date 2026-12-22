@@ -5,14 +5,25 @@
  if(!BW||!$)return;
  const STORE='ba_media_saved_v2';
  const TOPICS=[
-  ['Mathematics & foundations','mathematics algebra calculus statistics physics chemistry foundational science lessons'],['Biology & life sciences','biology genetics ecology life sciences documentary course'],['Earth, water & space sciences','geology earth science hydrology astronomy space science documentary'],['Artificial intelligence','artificial intelligence machine learning deep learning neural networks practical course'],['Computer science & data','computer science algorithms Python data science programming course'],['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],['African technology & knowledge','African engineering history indigenous technology agriculture water systems craft knowledge'],['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history'],['Independent research & disputed claims','independent research free energy devices over-unity ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
   ['Mechanical engineering','mechanical engineering mechanisms machine design workshop practice'],
   ['Automotive & engines','automotive engine technology cooling lubrication power transmission gearbox'],
   ['Thermodynamics & fluid mechanics','thermodynamics fluid mechanics pumps turbines heat transfer'],
-  ['Electrical & energy','electrical circuits motors generators batteries solar energy'],
-  ['CAD & manufacturing','AutoCAD FreeCAD engineering drawing CAD CAM manufacturing'],
+  ['Electrical & energy','electrical circuits motors generators batteries solar energy power systems'],
+  ['CAD & manufacturing','AutoCAD FreeCAD engineering drawing CAD CAM machining manufacturing'],
+  ['Welding & fabrication','welding fabrication workshop skills demonstrations metal joining safety training'],
+  ['Robotics & mechatronics','robotics mechatronics sensors actuators control systems practical projects'],
   ['Python & AI','Python programming artificial intelligence machine learning robotics'],
-  ['African innovation','African engineering innovation agriculture water energy manufacturing'],['Hands-on builds','hands on engineering workshop project build fabrication assembly testing'],['Animated explainers','animated engineering explainer mechanism engine thermodynamics fluid simulation'],['Documentaries','engineering documentary industrial manufacturing invention history'],['Automotive projects','car design vehicle systems chassis powertrain CAD engineering project']
+  ['Mathematics & foundations','engineering mathematics algebra calculus statistics physics chemistry foundational science lessons'],
+  ['Hands-on builds','hands on engineering workshop project build fabrication assembly testing'],
+  ['Animated explainers','animated engineering explainer mechanism engine thermodynamics fluid simulation'],
+  ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary'],
+  ['African technology & knowledge','African engineering history indigenous technology agriculture water systems craft knowledge'],
+  ['Biology & life sciences','biology genetics ecology life sciences documentary course'],
+  ['Earth, water & space sciences','geology earth science hydrology astronomy space science documentary'],
+  ['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],
+  ['Documentaries','engineering documentary industrial manufacturing invention history'],
+  ['Independent research & disputed claims','independent research free energy devices ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
+  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history']
  ];
 
  const SUBJECT_PATHS=[
@@ -43,7 +54,7 @@
  function build(root){
   if(!root||root.querySelector('#ba-media-network'))return;
   const section=document.createElement('section');section.id='ba-media-network';section.className='ba-media-network';
-  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL MEDIA & LEARNING ARCHIVE</span><h2>Watch, explore and save</h2><p>Discover online video lessons, course lectures, engineering demonstrations, Bible study media and visual references. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
+  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL ENGINEERING & LEARNING MEDIA</span><h2>Watch, explore and build</h2><p>Discover practical engineering lessons, full course lectures, hands-on builds, animated explainers, manufacturing demonstrations and technology documentaries. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
   root.appendChild(section);section.addEventListener('click',onClick);showTab(section,'videos');
  }
  function resourceCards(rows){
@@ -133,7 +144,30 @@
   }
   if(tab==='learning'){
    panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL OPEN KNOWLEDGE ARCHIVE</span><h3>Engineering leads. Every field of knowledge is welcome.</h3><p>Explore free courses, textbooks, craft archives, AI labs, historical technologies, Bible-world studies and independent research. Compare explanations, inspect original sources and test claims rather than accepting a headline.</p></div></div><div class="ba-media-filter-row" id="ba-media-discipline-filters"><button class="btn gold sm" data-ba-media-discipline="all">All subjects</button><button class="btn sm" data-ba-media-discipline="Engineering & Craft">Engineering & craft</button><button class="btn sm" data-ba-media-discipline="STEM foundations">STEM foundations</button><button class="btn sm" data-ba-media-discipline="AI & Computing">AI & computing</button><button class="btn sm" data-ba-media-discipline="Life & Earth Sciences">Life & earth</button><button class="btn sm" data-ba-media-discipline="African & Craft Knowledge">African & craft knowledge</button><button class="btn sm" data-ba-media-discipline="Bible & Engineering">Bible & engineering</button><button class="btn sm" data-ba-media-discipline="Independent Research & Claims">Independent research</button></div><div class="ba-media-card-grid" id="ba-media-learning-resources"><div class="ba-media-empty">Loading expanded learning catalogue…</div></div>';
-   BW.data('learning_resources',[]).then(rows=>{const box=$('#ba-media-learning-resources',panel);if(!box)return;const all=Array.isArray(rows)?rows:[];const render=discipline=>{box.innerHTML=resourceCards(discipline==='all'?all:all.filter(x=>x.discipline===discipline));};render('all');const filters=$('#ba-media-discipline-filters',panel);filters?.addEventListener('click',e=>{const b=e.target.closest('[data-ba-media-discipline]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('gold',x===b));render(b.dataset.baMediaDiscipline);});}).catch(()=>{$('#ba-media-learning-resources').innerHTML='<div class="ba-media-empty">The bundled learning catalogue could not be loaded. Reconnect and refresh the app.</div>'});return;
+   BW.data('learning_resources',[]).then(rows=>{
+    const box=$('#ba-media-learning-resources',panel);if(!box)return;
+    let all=Array.isArray(rows)?rows.slice():[],current='all';
+    const render=discipline=>{current=discipline;const selected=discipline==='all'?all:all.filter(x=>x.discipline===discipline);box.innerHTML=resourceCards(selected)||'<div class="ba-media-empty">No resources in this subject yet. Explore another subject or search the wider catalogue.</div>';};
+    const filters=$('#ba-media-discipline-filters',panel);
+    filters?.addEventListener('click',e=>{const b=e.target.closest('[data-ba-media-discipline]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('gold',x===b));render(b.dataset.baMediaDiscipline);});
+    render('all');
+    // Enrich the already-visible bundled catalogue in the background. If the
+    // cloud is offline, cached public resources are merged without blocking the page.
+    (async()=>{
+     let shared=[];
+     try{
+      if(BW.supabase&&typeof BW.supabase.resources==='function'){
+       const records=await Promise.race([BW.supabase.resources(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('catalogue timeout')),6500))]);
+       shared=(Array.isArray(records)?records:[]).filter(x=>safe(x.url)).map(x=>({id:'shared-'+x.id,title:x.title,category:x.category,discipline:x.category,description:x.description||'',url:safe(x.url),access:x.access||'Free access',provider:'Shared barAngel resource catalogue',license_note:x.license_note||'Check publisher terms'}));
+       try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(shared));}catch(_){}
+      }
+     }catch(_){try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}}
+     const seen=new Set(all.map(x=>safe(x.url)).filter(Boolean));
+     all=all.concat(shared.filter(x=>!seen.has(x.url)));
+     render(current);
+    })();
+   }).catch(()=>{$('#ba-media-learning-resources').innerHTML='<div class="ba-media-empty">The bundled learning catalogue could not be loaded. Reconnect and refresh the app.</div>'});
+   return;
   }
   if(tab==='images'){panel.innerHTML='<form class="ba-media-search" id="ba-media-image-form"><input id="ba-media-image-query" type="search" placeholder="Search open images: turbines, engines, African architecture, diagrams…" required><button class="btn gold">Find images</button></form><div class="ba-media-card-grid" id="ba-media-image-results"></div><p class="ba-media-note">Image results are from Wikimedia Commons. Open each item to inspect its source and licence before reuse.</p>';$('#ba-media-image-form',panel).onsubmit=e=>{e.preventDefault();searchImages($('#ba-media-image-query',panel).value.trim(),panel)};return}
   if(tab==='channels'){
