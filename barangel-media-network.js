@@ -103,7 +103,7 @@
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v2',ttl=6*60*60*1000;
+  const key='ba_media_discovery_cache_v3',ttl=6*60*60*1000;
   let cached=[];try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
   if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
    renderVideoRows(cached,box,'barAngel study preferences');return;
