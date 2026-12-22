@@ -102,7 +102,11 @@
  function renderVideoRows(rows,box,query,page=1){
   const unique=[],seen=new Set();
   rows.forEach(x=>{
-   const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
+   const id=ytId(x),url=safe(x.url||''),declared=safe(x.embed_url||'');
+   let embed=declared;
+   if(!embed&&BW.universalPlayer&&typeof BW.universalPlayer.embedFor==='function'){
+    try{embed=safe(BW.universalPlayer.embedFor(x));}catch(_){}
+   }
    const kind=String(x.kind||'').toLowerCase();
    if(!id&&!embed&&!isVideoResult(x))return;
    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
@@ -117,7 +121,7 @@
     ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play inside Wonder</button>'
     : embed
      ? '<button class="btn gold sm" data-ba-media-play-url="'+esc(embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play inside Wonder</button>'
-     : '<button class="btn gold sm" data-ba-media-open-site="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open in Wonder</button>';
+     : '<button class="btn gold sm" data-ba-media-open-browser="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open original video</button>';
    const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
    return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+'<button class="btn sm" data-ba-media-study-url="'+esc(url||embed)+'" data-ba-media-study-title="'+esc(x.title||'Video lesson')+'" data-ba-media-study-topic="'+esc(query||'')+'" data-ba-media-study-source="'+esc(x.source||x.platform||'')+'">Study with Wonder AI</button>'+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
   }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
