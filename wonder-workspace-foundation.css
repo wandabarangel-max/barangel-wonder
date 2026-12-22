@@ -1,0 +1,32 @@
+/* Wonder workspace foundation — additive repair.
+   Keep every existing chat feature and visual layer; only establish one reliable viewport layout. */
+:root{--ba-workspace-top:var(--top,72px)}
+#v-wonder.view.on{
+  position:fixed!important;
+  inset:var(--ba-workspace-top) 0 calc(var(--ba-nav-height,68px) + env(safe-area-inset-bottom)) 0!important;
+  width:100vw!important;height:auto!important;min-height:0!important;max-height:none!important;
+  max-width:none!important;margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
+#v-wonder.view.on>.wtabs{flex:0 0 auto!important;min-height:44px!important}
+#v-wonder.view.on>.wgrid{display:flex!important;flex:1 1 0!important;min-height:0!important;min-width:0!important;height:auto!important;overflow:hidden!important}
+#v-wonder .wpane.wchat.on{display:flex!important;flex:1 1 100%!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+#v-wonder .chat-head{flex:0 0 auto!important;min-width:0!important}
+#v-wonder .msgs{display:flex!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#v-wonder .chips,#v-wonder .tray{flex:0 0 auto!important;min-width:0!important}
+#v-wonder .composer{display:flex!important;flex:0 0 auto!important;position:relative!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+#v-wonder #inp{display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;min-height:46px!important;max-height:30vh!important;font-size:16px!important;resize:vertical!important}
+#v-wonder #b-attach,#v-wonder #b-go{display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
+#v-wonder .wpane.wbrowse.on,#v-wonder .wpane.wwatch.on{display:flex!important;flex:1 1 100%!important;min-height:0!important;overflow:auto!important}
+@media(max-width:560px){
+  #v-wonder.view.on>.wtabs{min-height:42px!important}
+  #v-wonder .chat-head{gap:7px!important;flex-wrap:wrap!important}
+  #v-wonder .ch-info{flex:1 1 100px!important;min-width:0!important}
+  #v-wonder .composer{gap:7px!important;padding-left:9px!important;padding-right:9px!important}
+  #v-wonder #inp{min-height:48px!important}
+}
+@media(min-width:900px){
+  #v-wonder.view.on{left:0!important;right:0!important;width:100vw!important}
+  #v-wonder .msgs{padding-left:clamp(24px,8vw,120px)!important;padding-right:clamp(24px,8vw,120px)!important}
+}
