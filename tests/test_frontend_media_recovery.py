@@ -63,6 +63,8 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("data-wme-fullscreen", source)
         self.assertIn("BARANGEL STUDY GUIDE", source)
         self.assertIn("barangel_visual_image_cache_v1", source)
+        self.assertIn("/api/content/search?q=", source)
+        self.assertIn("&src=images", source)
         self.assertIn("tiktok.com/embed/v2/", source)
         self.assertIn("instagram.com/", source)
         self.assertIn("wme-player-layout", (ROOT / "wonder-media-experience.css").read_text(encoding="utf-8"))
