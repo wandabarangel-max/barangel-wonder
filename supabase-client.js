@@ -24,8 +24,10 @@
     return true;
   }
   function allowedKey(k){return KEYS.includes(k);}
+  function isOnline(){return window.__BA_NETWORK_CONNECTED__!==false&&navigator.onLine!==false;}
   async function hydrate(){
     if(!client||!state.user||syncing)return;
+    if(!isOnline()){state.error='Offline. Your work remains saved on this device and will sync when internet returns.';renderButton();return;}
     syncing=true;
     try{
       const {data,error}=await client.from('user_workspace_data').select('data_key,data_value').eq('user_id',state.user.id);
@@ -45,8 +47,11 @@
         const cloudRows=remote.get(keyName);
         if(localRows.length){
           try{
+            const versionOf=x=>{const value=x&&(x.updated_at||x.updatedAt||x.modifiedAt||x.created_at||x.ts);const parsed=typeof value==='number'?value:Date.parse(value||'');return Number.isFinite(parsed)?parsed:0;};
+            const localById=new Map(localRows.filter(x=>x&&x.id).map(x=>[x.id,x]));
             const merged=new Map((Array.isArray(cloudRows)?cloudRows:[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
-            localRows.forEach(x=>{if(x&&x.id)merged.set(x.id,x);});
+            localRows.forEach(x=>{if(!x||!x.id)return;const cloud=merged.get(x.id);if(!cloud||versionOf(x)>=versionOf(cloud))merged.set(x.id,x);});
+            for(const row of merged.values()){const local=localById.get(row.id);if(!local||versionOf(row)>versionOf(local))await BW.db.put(store,row);}
             const packed=[...merged.values()].slice(-250);
             if(JSON.stringify(packed).length<1200000)pending.push({user_id:state.user.id,data_key:keyName,data_value:packed,updated_at:new Date().toISOString()});
           }catch(_){}
@@ -61,13 +66,18 @@
   }
   async function syncNow(){
     if(!client||!state.user)throw new Error('Sign in to your Wonder account before syncing.');
+    if(!isOnline())throw new Error('You are offline. Your changes are stored on this device and will sync when internet returns.');
     const rows=[];
     for(const k of KEYS){const raw=localStorage.getItem(k);if(raw!==null){try{rows.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(_){}}}
     for(const store of IDB_STORES){const values=await BW.db.all(store).catch(()=>[]);if(values.length){try{const packed=values.slice(-250);if(JSON.stringify(packed).length<1200000)rows.push({user_id:state.user.id,data_key:'idb_'+store,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}}}
     if(rows.length){const {error}=await client.from('user_workspace_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;}
     await hydrate();return rows.length;
   }
-  function queueSync(){if(!state.user||!client||syncing)return;clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1600);}
+  function queueSync(){if(!state.user||!client||syncing)return;if(!isOnline()){state.error='Offline. Your work is saved locally and waiting to sync.';renderButton();return;}clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1600);}
+  function resumeSync(){if(state.user&&client&&isOnline()){state.error='';queueSync();}}
+  window.addEventListener('online',resumeSync);
+  window.addEventListener('ba:native-network',event=>{if(event.detail?.connected)resumeSync();else{state.error='Offline. Your work remains saved on this device.';renderButton();}});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeSync();});
   const originalSet=Storage.prototype.setItem;
   Storage.prototype.setItem=function(k,v){
     originalSet.call(this,k,v);
