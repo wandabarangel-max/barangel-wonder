@@ -68,3 +68,11 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 - The project shelf is sourced from the existing seven-record project-course catalogue; a small fallback exists if the catalogue is unavailable.
 - The current interactive lab modules are still loaded after this route and continue to decorate the same Workshops page.
 - Not yet verified in a browser: WebGL/Three.js runtime, Pyodide CDN worker startup, touch gestures, calculator output, or project prompt submission.
+
+
+## Latest source validation pass
+
+- JavaScript syntax compilation passed for app.js, core.js, barangel-media-network.js and barangel-labs.js using a parse-only compile check (the application code was not executed).
+- JSON parsing passed for data/barangel_project_courses.json (7 pathways), data/barangel_channels.json (49 catalogue entries), data/images.json (23 slots) and data/technology.json (12 records).
+- Confirmed index.html requests barangel-media-network.js?v=16 and barangel-labs.js?v=10.
+- These checks do not substitute for real browser testing or a fresh Vercel deployment.
