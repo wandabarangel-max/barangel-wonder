@@ -66,11 +66,22 @@
  };
  function libraryCards(category,query){
   const q=encodeURIComponent(query);
-  const items=(LIBS[category]||[]).map(x=>'<a class="ba-cm-resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><span>Open resource ↗</span></a>');
+  const items=(LIBS[category]||[]).map(x=>'<a class="ba-cm-resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><span class="ba-cm-resource-art" data-cm-art="'+esc(x[0]+' '+query)+'"></span><b>'+esc(x[0])+'</b><span>Open resource ↗</span></a>');
   if(category==='Videos')items.push(...[['YouTube practical videos','https://www.youtube.com/results?search_query='+q],['PeerTube videos','https://peertube.tv/search?search='+q],['Internet Archive films','https://archive.org/search?query='+q],['Vimeo videos','https://vimeo.com/search?q='+q],['Dailymotion videos','https://www.dailymotion.com/search/'+q+'/videos'],['TikTok public search','https://www.tiktok.com/search?q='+q],['Instagram public search','https://www.instagram.com/explore/search/keyword/?q='+q]].map(x=>'<a class="ba-cm-resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><span>Open platform ↗</span></a>'));
   if(category==='Images')items.push(...[['Wikimedia Commons images','https://commons.wikimedia.org/w/index.php?search='+q+'&title=Special:MediaSearch&type=image'],['NASA image library','https://images.nasa.gov/search?q='+q],['Openverse openly licensed media','https://openverse.org/search/image?q='+q]].map(x=>'<a class="ba-cm-resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><span>Explore images ↗</span></a>'));
   if(category==='Research')items.push(...[['OpenAlex papers','https://openalex.org/'],['arXiv papers','https://arxiv.org/search/?query='+q+'&searchtype=all'],['DOAJ open journals','https://doaj.org/search/articles/'+q],['Crossref publications','https://search.crossref.org/?q='+q]].map(x=>'<a class="ba-cm-resource" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><span>Find research ↗</span></a>'));
   return '<div class="ba-cm-grid">'+items.join('')+'</div>';
+ }
+ function hydrateVisualPlaceholders(root){
+  if(!root)return;
+  root.querySelectorAll('[data-cm-art]').forEach(el=>{
+   if(el.dataset.cmArtLoaded)return;el.dataset.cmArtLoaded='1';
+   visualImage(imageQuery(el.dataset.cmArt)).then(v=>{
+    if(!v||!el.isConnected)return;
+    if(el.tagName==='IMG'){el.src=v.url;el.alt=el.dataset.cmArt+' visual';}
+    else{const img=document.createElement('img');img.loading='lazy';img.src=v.url;img.alt=el.dataset.cmArt+' visual';img.title=[v.license,v.source].filter(Boolean).join(' · ');el.replaceChildren(img);}
+   });
+  });
  }
  function initCourseVisuals(){
   const root=document.querySelector('#v-university'),list=root&&root.querySelector('#u-list');if(!list)return;
@@ -109,11 +120,12 @@
   if(hero&&!panel.querySelector('[data-cm-course-cover]')){const img=generatedCourseArt(title)||cover(title,track);hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+img+'")';hero.dataset.courseCover='barangel-generated-library';visualImage(imageQuery(title)).then(v=>{if(v&&hero.isConnected){hero.style.backgroundImage='linear-gradient(0deg,#08090de0,transparent 78%),url("'+v.url.replace(/"/g,'%22')+'")';hero.dataset.imageSource=v.source||'';hero.dataset.imageLicense=v.license||'';}});}
   const section=document.createElement('section');section.className='ba-cw-section ba-course-media-library';section.innerHTML='<span class="badge">COURSE MEDIA & PRACTICAL LEARNING</span><h3>Course learning studio</h3><p>One workspace for video lessons, visual references, study files, interactive simulations, practical builds and research. Search across the federated resource network; original publishers retain control of their media.</p><form class="ba-cm-search"><input type="search" name="q" value="'+esc(title+' '+track+' practical tutorial demonstration')+'" placeholder="Search this course across study servers…" required><button class="btn gold">Find course resources</button></form><div class="ba-cm-tabs">'+['Overview','Videos','Images','Study files','Simulations','Hands-on','Research'].map((x,i)=>'<button type="button" data-cm-tab="'+x+'" class="'+(i===0?'on':'')+'">'+x+'</button>').join('')+'</div><div class="ba-cm-status" aria-live="polite">Choose a collection or search the web to populate this course library.</div><div class="ba-cm-results">'+libraryCards('Videos',title+' '+track)+'</div>';
   if(hero)hero.insertAdjacentElement('afterend',section);else panel.prepend(section);
+  hydrateVisualPlaceholders(section);
   const tabs=section.querySelector('.ba-cm-tabs'),results=section.querySelector('.ba-cm-results'),status=section.querySelector('.ba-cm-status'),form=section.querySelector('.ba-cm-search'),input=form.querySelector('input');
   let allItems=[];
   const cacheKey='ba_course_media_cache_v1:'+encodeURIComponent(title+'|'+track);
   try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'[]');if(Array.isArray(cached))allItems=cached.filter(x=>x&&safe(x.url)).slice(0,120);}catch(_){}
-  function setTab(name){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.cmTab===name));if(name==='Overview'){results.innerHTML='<div class="ba-cm-overview">'+['Videos','Images','Study files','Simulations','Hands-on','Research'].map(k=>'<button type="button" data-cm-tab="'+k+'"><b>'+esc(k)+'</b><span>Explore '+esc(k.toLowerCase())+' for this course ↗</span></button>').join('')+'</div>';return;}renderItems(allItems,name,results);if(!allItems.length)results.innerHTML=libraryCards(name,input.value||title);}
+  function setTab(name){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.cmTab===name));if(name==='Overview'){results.innerHTML='<div class="ba-cm-overview">'+['Videos','Images','Study files','Simulations','Hands-on','Research'].map(k=>'<button type="button" data-cm-tab="'+k+'"><b>'+esc(k)+'</b><span>Explore '+esc(k.toLowerCase())+' for this course ↗</span></button>').join('')+'</div>';return;}renderItems(allItems,name,results);if(!allItems.length){results.innerHTML=libraryCards(name,input.value||title);hydrateVisualPlaceholders(results);}}
   tabs.addEventListener('click',e=>{const b=e.target.closest('[data-cm-tab]');if(b)setTab(b.dataset.cmTab);});
   results.addEventListener('click',e=>{const b=e.target.closest('[data-cm-tab]');if(b)setTab(b.dataset.cmTab);});
   form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(q.length<2)return;status.textContent='Wonder Resource Scout is searching open courses, videos, images, research, GitHub projects and study servers…';results.innerHTML='<div class="ba-cm-empty">Searching public resource indexes…</div>';try{const data=await window.BW.api('/api/search?q='+encodeURIComponent(q)+'&src=all',{timeout:90000});allItems=Array.isArray(data.ranked_results)?data.ranked_results:Object.values(data.results||{}).flat();allItems=allItems.filter(x=>safe(x.url));try{localStorage.setItem(cacheKey,JSON.stringify(allItems.slice(0,120)));}catch(_){}status.textContent='Found '+allItems.length+' indexed resources across '+Object.keys(data.results||{}).length+' source collections. Search errors: '+Object.keys(data.errors||{}).length+'. Open resources at their original publishers.';setTab('Videos');}catch(err){status.textContent='Search could not complete: '+(window.BW.explain?window.BW.explain(err):err.message);results.innerHTML=libraryCards('Videos',q);}});
