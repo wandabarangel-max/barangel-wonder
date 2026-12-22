@@ -1,8 +1,9 @@
 """Wonder Resource Discovery Engine.
 
 Federated, source-aware discovery for educational material across public web indexes,
-open research APIs, video platforms and social search pages. It returns original URLs;
-it does not download or republish third-party media.
+open research APIs, OER indexes, public video platforms, social search indexes and
+public AI model/repository catalogues. It returns original URLs; it does not download
+or republish third-party media.
 """
 from __future__ import annotations
 
@@ -25,7 +26,6 @@ except Exception:
 
 HEADERS = {"User-Agent": UA, "Accept": "application/json,text/html,application/xml;q=0.9,*/*;q=0.8"}
 TIMEOUT = (4, 11)
-MAX_RESULTS = 8
 
 
 def _get(url, **kwargs):
@@ -109,17 +109,13 @@ class _ReadablePage(HTMLParser):
 
 
 def extract_page(raw, content_type="text/html"):
-    """Extract readable text from a bounded HTML or plain-text response."""
     decoded = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
     if "text/html" not in content_type.lower() and "application/xhtml+xml" not in content_type.lower():
         return {"title": "", "description": "", "text": re.sub(r"\s+", " ", decoded).strip()[:14000]}
     parser = _ReadablePage()
     parser.feed(decoded[:1_500_000])
-    return {
-        "title": " ".join(parser.title)[:300],
-        "description": parser.description,
-        "text": re.sub(r"\s+", " ", " ".join(parser.text)).strip()[:14000],
-    }
+    return {"title": " ".join(parser.title)[:300], "description": parser.description,
+            "text": re.sub(r"\s+", " ", " ".join(parser.text)).strip()[:14000]}
 
 
 def wikipedia(q, n=5):
@@ -138,10 +134,8 @@ def wikipedia(q, n=5):
 
 
 def openalex(q, n=6):
-    params = {
-        "search": q, "per-page": min(max(int(n), 1), 10),
-        "select": "id,title,publication_year,doi,primary_location,open_access,authorships,cited_by_count",
-    }
+    params = {"search": q, "per-page": min(max(int(n), 1), 10),
+              "select": "id,title,publication_year,doi,primary_location,open_access,authorships,cited_by_count"}
     if os.environ.get("CONTACT_EMAIL"):
         params["mailto"] = os.environ["CONTACT_EMAIL"]
     data = _get("https://api.openalex.org/works", params=params).json()
@@ -163,15 +157,14 @@ def openalex(q, n=6):
 def arxiv(q, n=6):
     params = {"search_query": "all:" + q, "start": 0, "max_results": min(max(int(n), 1), 10),
               "sortBy": "relevance", "sortOrder": "descending"}
-    raw = _get("https://export.arxiv.org/api/query", params=params).text
-    root = ET.fromstring(raw)
+    root = ET.fromstring(_get("https://export.arxiv.org/api/query", params=params).text)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     out = []
     for item in root.findall("a:entry", ns):
-        title = " ".join((item.findtext("a:title", default="", namespaces=ns)).split())
+        title = " ".join(item.findtext("a:title", default="", namespaces=ns).split())
         url = item.findtext("a:id", default="", namespaces=ns)
         summary = item.findtext("a:summary", default="", namespaces=ns)
-        authors = ", ".join((a.findtext("a:name", default="", namespaces=ns))
+        authors = ", ".join(a.findtext("a:name", default="", namespaces=ns)
                             for a in item.findall("a:author", ns)[:3])
         row = _result("arxiv", title, url, authors + " · " + summary, kind="research",
                       publication_date=item.findtext("a:published", default="", namespaces=ns)[:10],
@@ -207,10 +200,10 @@ def doaj(q, n=6):
     out = []
     for item in data.get("results", []):
         bib = item.get("bibjson") or {}
-        title = bib.get("title") or "Open-access article"
         link = next((x.get("url") for x in (bib.get("link") or []) if _https(x.get("url"))), "")
         authors = ", ".join(a.get("name", "") for a in (bib.get("author") or [])[:3])
-        row = _result("doaj", title, link, authors + " · " + _clean_text(bib.get("abstract"), 420),
+        row = _result("doaj", bib.get("title") or "Open-access article", link,
+                      authors + " · " + _clean_text(bib.get("abstract"), 420),
                       kind="research", license=(bib.get("license") or [{}])[0].get("type", ""))
         if row:
             out.append(row)
@@ -282,12 +275,11 @@ def commons_images(q, n=8):
         meta = info.get("extmetadata") or {}
         def plain(key):
             return _clean_text((meta.get(key) or {}).get("value", ""), 180)
-        thumb = info.get("thumburl") or info.get("url")
         row = _result("images", _clean_text(item.get("title", "")).replace("File:", ""),
             info.get("descriptionurl") or info.get("url", ""),
             plain("ImageDescription") or plain("ObjectName"), kind="image",
-            thumb=thumb, license=plain("LicenseShortName"), artist=plain("Artist"),
-            id=str(item.get("pageid", "")))
+            thumb=info.get("thumburl") or info.get("url"), license=plain("LicenseShortName"),
+            artist=plain("Artist"), id=str(item.get("pageid", "")))
         if row:
             out.append(row)
     return out
@@ -356,7 +348,6 @@ def _ddg_html(q, n=8):
 
 
 def ddg(q, n=8):
-    """Public DuckDuckGo HTML index plus instant-answer fallback."""
     try:
         rows = _ddg_html(q, n)
         if rows:
@@ -376,7 +367,6 @@ def ddg(q, n=8):
 
 
 def web_search(q, n=8):
-    """Search public web indexes; no single provider is treated as the whole web."""
     rows = []
     for fn in (_brave, _ddg_html):
         try:
@@ -397,11 +387,55 @@ def site_search(q, domain, source, n=6, platform=None):
             item["playback"] = "Open on original platform; embed and sign-in availability are controlled by the publisher."
         out.append(item)
     if not out and platform:
-        search_url = ("https://www.instagram.com/" if platform == "instagram" else "https://www.tiktok.com/") + "explore/"
-        out.append(_result(source, platform.title() + " search page for " + q,
-            search_url, "Open the platform's own search page. Individual posts may require sign-in.",
+        search_url = "https://www.instagram.com/" if platform == "instagram" else "https://www.tiktok.com/"
+        out.append(_result(source, platform.title() + " search page for " + q, search_url,
+            "Open the platform's own search page. Individual posts may require sign-in.",
             kind="social", platform=platform, playback="Original platform only."))
     return out
+
+
+def github_ai(q, n=8):
+    """Discover public GitHub repositories for AI, Python tools, agents and integrations without a key."""
+    query = q + " AI agent OR MCP OR machine learning"
+    data = _get("https://api.github.com/search/repositories", params={
+        "q": query, "sort": "stars", "order": "desc", "per_page": min(max(int(n), 1), 10)
+    }, headers={**HEADERS, "Accept": "application/vnd.github+json"}).json()
+    out = []
+    for repo in data.get("items", []):
+        row = _result("github", repo.get("full_name"), repo.get("html_url"),
+            repo.get("description") or "", kind="ai-tool",
+            stars=repo.get("stargazers_count", 0), language=repo.get("language") or "",
+            updated_at=repo.get("pushed_at") or "", license=((repo.get("license") or {}).get("spdx_id") or "Unspecified"),
+            topics=(repo.get("topics") or [])[:8])
+        if row:
+            out.append(row)
+    return out
+
+
+def huggingface_models(q, n=8):
+    """Search the public Hugging Face model catalogue; inference access is separate."""
+    data = _get("https://huggingface.co/api/models", params={
+        "search": q, "limit": min(max(int(n), 1), 10),
+        "sort": "downloads", "direction": "-1"
+    }, timeout=(4, 12)).json()
+    out = []
+    for model in data if isinstance(data, list) else []:
+        model_id = model.get("modelId") or model.get("id") or ""
+        if not model_id:
+            continue
+        tags = model.get("tags") or []
+        row = _result("huggingface", model_id, "https://huggingface.co/" + model_id,
+            " · ".join(str(x) for x in tags[:6]), kind="ai-model",
+            pipeline_tag=model.get("pipeline_tag") or "", downloads=model.get("downloads", 0),
+            likes=model.get("likes", 0), last_modified=model.get("lastModified") or "",
+            inference_note="Model discovery only. Hosted inference may require an account, token or paid quota.")
+        if row:
+            out.append(row)
+    return out
+
+
+def ollama_models(q, n=6):
+    return site_search(q, "ollama.com/library", "ollama", n)
 
 
 def youtube(q, n=8):
@@ -495,11 +529,8 @@ def tiktok(q, n=5):
 
 
 def oer(q, n=8):
-    domains = (
-        "oercommons.org", "skillscommons.org", "merlot.org",
-        "oasis.geneseo.edu", "open.umn.edu/opentextbooks",
-        "oer.avu.org", "openstax.org", "libretexts.org"
-    )
+    domains = ("oercommons.org", "skillscommons.org", "merlot.org", "oasis.geneseo.edu",
+               "open.umn.edu/opentextbooks", "oer.avu.org", "openstax.org", "libretexts.org")
     rows = []
     for domain in domains:
         try:
@@ -540,7 +571,6 @@ def _dedupe(rows):
 
 
 def _mark_owner_approval(groups):
-    """Mark catalogue matches without suppressing useful independent discoveries."""
     try:
         import store
         catalog = store.load_data("barangel_channels", None)
@@ -548,13 +578,11 @@ def _mark_owner_approval(groups):
         catalog = None
     if catalog is None:
         try:
-            path = Path(__file__).resolve().parent / "data" / "barangel_channels.json"
             import json
-            catalog = json.loads(path.read_text(encoding="utf-8"))
+            catalog = json.loads((Path(__file__).resolve().parent / "data" / "barangel_channels.json").read_text(encoding="utf-8"))
         except Exception:
             catalog = []
-    approved_hosts = set()
-    approved_names = set()
+    approved_hosts, approved_names = set(), set()
     for row in catalog or []:
         if not isinstance(row, dict) or row.get("approved") is not True:
             continue
@@ -588,30 +616,17 @@ def _score(item, query):
 
 
 SOURCES = {
-    "web": web_search,
-    "wiki": wikipedia,
-    "papers": openalex,
-    "arxiv": arxiv,
-    "crossref": crossref,
-    "doaj": doaj,
-    "wikiversity": wikiversity,
-    "archive": archive,
-    "archive_video": archive_videos,
-    "peertube": peertube,
-    "video": youtube,
-    "vimeo": vimeo,
-    "dailymotion": dailymotion,
-    "instagram": instagram,
-    "tiktok": tiktok,
-    "oer": oer,
-    "skillscommons": skillscommons,
-    "nasa": nasa,
-    "images": commons_images,
+    "web": web_search, "wiki": wikipedia, "papers": openalex, "arxiv": arxiv,
+    "crossref": crossref, "doaj": doaj, "wikiversity": wikiversity,
+    "archive": archive, "archive_video": archive_videos, "peertube": peertube,
+    "video": youtube, "vimeo": vimeo, "dailymotion": dailymotion,
+    "instagram": instagram, "tiktok": tiktok, "oer": oer,
+    "skillscommons": skillscommons, "nasa": nasa, "images": commons_images,
+    "github": github_ai, "huggingface": huggingface_models, "ollama": ollama_models,
 }
 
 
 def run(q, src="all"):
-    """Federate public educational and media indexes; return source records, not reports only."""
     query = str(q or "").strip()[:240]
     if len(query) < 2:
         return {"results": {}, "errors": {"query": "Enter at least two characters."},
@@ -632,21 +647,18 @@ def run(q, src="all"):
     for rows in results.values():
         rows.sort(key=lambda item: _score(item, query), reverse=True)
     return {
-        "results": results,
-        "errors": errors,
-        "approved_only": False,
-        "source_count": len(names),
+        "results": results, "errors": errors, "approved_only": False, "source_count": len(names),
         "provider_status": {
             "brave_configured": bool(os.environ.get("BRAVE_SEARCH_KEY")),
             "youtube_api_configured": bool(os.environ.get("YOUTUBE_KEY")),
+            "github_public_search": True, "huggingface_public_catalogue": True,
             "public_web_fallback": True,
-            "social_mode": "indexed public results and official search pages; platform sign-in/embed restrictions remain in force",
+            "social_mode": "public indexed results and official search pages; platform sign-in/embed restrictions remain in force",
         },
     }
 
 
 def quick(q):
-    """Compact evidence context for chat's web-search mode."""
     found = run(q, "all")
     rows = []
     for group in found.get("results", {}).values():
