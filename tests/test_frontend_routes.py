@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v89", worker)
+        self.assertIn("bw-v90", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -273,6 +273,20 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertNotIn("cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk", workflow)
         result = subprocess.run(["node", "--check", str(ROOT / "mobile/scripts/configure-android.mjs")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_workshop_enhancements_wrap_the_operational_base_renderer(self):
+        scripts = re.findall(r'<script src="([^"]+)"', self.html)
+        order = {name: next((i for i, path in enumerate(scripts) if name in path), -1) for name in (
+            "barangel-operational-pages.js", "barangel-labs.js", "barangel-media-network.js",
+            "barangel-engineering-centre.js", "barangel-inventor-laboratory.js", "barangel-3d-workshop.js"
+        )}
+        self.assertTrue(all(i >= 0 for i in order.values()), order)
+        self.assertEqual(list(order.values()), sorted(order.values()), order)
+        inventor = (ROOT / "barangel-inventor-laboratory.js").read_text(encoding="utf-8")
+        workshop = (ROOT / "barangel-3d-workshop.js").read_text(encoding="utf-8")
+        self.assertIn("const old=BW.views.workshops&&BW.views.workshops.show", inventor)
+        self.assertIn("const previous=BW.views.workshops&&BW.views.workshops.show", workshop)
+
 
 if __name__ == "__main__":
     unittest.main()
