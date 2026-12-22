@@ -43,6 +43,18 @@ class OpenImageDiscoveryTests(unittest.TestCase):
             rows = engine.image_search("gear assembly", 5)
         self.assertEqual(rows, fallback)
 
+    def test_direct_vimeo_video_results_receive_an_embed_url(self):
+        rows = [
+            {"source": "vimeo", "kind": "video", "url": "https://vimeo.com/123456789",
+             "title": "Workshop demonstration"},
+            {"source": "vimeo", "kind": "source_search", "url": "https://vimeo.com/search?q=workshop",
+             "title": "Vimeo search"}
+        ]
+        with patch.object(engine, "site_search", return_value=rows):
+            found = engine.vimeo("workshop", 5)
+        self.assertEqual(found[0]["embed_url"], "https://player.vimeo.com/video/123456789")
+        self.assertNotIn("embed_url", found[1])
+
     def test_all_source_image_search_uses_resilient_image_router(self):
         self.assertIs(engine.SOURCES["images"], engine.image_search)
         self.assertTrue(callable(engine.openverse_images))
