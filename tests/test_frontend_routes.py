@@ -81,6 +81,19 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertLess(media.index("['Mechanical engineering'"), media.index("['Bible, design & ancient engineering'"))
         self.assertIn("BARANGEL ENGINEERING & LEARNING MEDIA", media)
 
+    def test_supabase_public_catalogue_is_connected_to_learning_pages(self):
+        library = (ROOT / "barangel-library.js").read_text(encoding="utf-8")
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("BW.supabase.resources", library)
+        self.assertIn("BW.supabase.resources", media)
+        self.assertIn("ba_shared_resource_catalog_v1", library)
+        self.assertIn("ba_shared_resource_catalog_v1", media)
+
+    def test_failed_page_renders_a_recovery_surface_instead_of_blank_content(self):
+        core = (ROOT / "core.js").read_text(encoding="utf-8")
+        self.assertIn("function showRouteFallback", core)
+        self.assertIn("We are restoring this section", core)
+
 
 if __name__ == "__main__":
     unittest.main()
