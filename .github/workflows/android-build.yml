@@ -2,7 +2,7 @@ name: Build barAngel Wonder AI Android app
 
 on:
   push:
-    branches: [main]
+    branches: [main, recovery/master-architecture-page-audit-2026-12-22]
     paths:
       - 'mobile/**'
       - 'index.html'
@@ -120,6 +120,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-build-${{ github.run_number }}-${{ github.run_attempt }}
+          target_commitish: ${{ github.sha }}
           name: Wonder AI Android build ${{ github.run_number }}
           prerelease: true
           generate_release_notes: false
