@@ -149,6 +149,27 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("bw-v81", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
+    def test_inline_bootstrap_scripts_parse(self):
+        inline_scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', self.html)
+        scripts = [script for script in inline_scripts if script.strip()]
+        self.assertTrue(scripts, "Expected inline application bootstrap script")
+        for index, script in enumerate(scripts):
+            with self.subTest(inline_script=index):
+                result = subprocess.run(
+                    ["node", "--check", "-"],
+                    input=script,
+                    text=True,
+                    capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_scroll_hides_only_top_header_not_navigation(self):
+        css = (ROOT / "topbar-scroll.css").read_text(encoding="utf-8")
+        self.assertIn("body.ba-topbar-hidden #topbar", css)
+        self.assertNotIn("body.ba-topbar-hidden #nav", css)
+        self.assertNotIn("body.ba-topbar-hidden #ba-workspace-rail", css)
+        self.assertIn("#nav,#ba-workspace-rail", css)
+
 
 if __name__ == "__main__":
     unittest.main()
