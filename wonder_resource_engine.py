@@ -590,7 +590,7 @@ def peertube(q, n=8):
 def vimeo(q, n=6):
     rows = site_search(q, "vimeo.com", "vimeo", n, platform="vimeo")
     for row in rows:
-        match = re.search(r"vimeo\\.com/(?:video/)?(\\d+)", str(row.get("url") or ""))
+        match = re.search(r"vimeo\.com/(?:video/)?(\d+)", str(row.get("url") or ""))
         if match:
             row["embed_url"] = "https://player.vimeo.com/video/" + match.group(1)
             row["playback"] = "Embedded playback is available when the Vimeo publisher permits it."
