@@ -200,8 +200,15 @@
     let v = def;
     try { let r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (!r.ok) r = await fetch(`${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
     if (BW.backend()) {
+      // A remote catalogue must never hold up page rendering indefinitely.
+      // Keep the bundled/local data if Vercel is waking, offline, or unreachable.
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
       try {
-        const r = await fetch(BW.backend() + '/api/data/' + name);
+        const r = await fetch(BW.backend() + '/api/data/' + encodeURIComponent(name), {
+          signal: controller.signal,
+          cache: 'no-store'
+        });
         if (r.ok) {
           const remote = await r.json();
           // An empty or freshly-woken backend store must never erase useful
@@ -217,7 +224,8 @@
             (typeof v === 'string' ? v.trim().length > 0 : v != null));
           if (!(remoteEmpty && localHasContent)) v = remote;
         }
-      } catch (e) { /* keep the local catalogue when the backend is unavailable */ }
+      } catch (e) { /* retain local data when the backend is slow or unavailable */ }
+      finally { clearTimeout(timeout); }
     }
     return (BW.cache[name] = v);
   };

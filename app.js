@@ -391,7 +391,11 @@
   /* ---------- boot ---------- */
   BW.boot = async function () {
     BW.paintIcons();
-    try { BW.images = Object.assign({}, await BW.data('images', {})); } catch (e) { /* none */ }
+    // Load image metadata in the background. Rendering the first route must not
+    // wait for a remote catalogue or a sleeping backend.
+    BW.data('images', {}).then(images => {
+      BW.images = Object.assign({}, images || {});
+    }).catch(() => {});
     // Main navigation click routing is handled once by the royal navigation controller.
     $('#topsearch').addEventListener('submit', e => {
       e.preventDefault(); const q = $('#tsq').value.trim(); if (!q) return;
