@@ -25,6 +25,13 @@
   const FACULTY = [['Dr. Ada', 'Mathematics and physics', 'study'], ['Prof. Kasozi', 'Mechanical and thermodynamics', 'engineer'], ['Eng. Nakato', 'Automotive and electrical', 'engineer'], ['Mx. Tesla Lab', 'Energy and frontier ideas (labelled)', 'research'], ['Coach Mbale', 'Workshop and practical skills', 'study'], ['Sister Grace', 'Ethics, faith and wisdom', 'faith']];
   const KEY = 'bw_uni';
   let P; try { P = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { P = {}; }
+  // Older builds marked a lesson complete as soon as its chat opened. Preserve those
+  // records as started, but do not continue reporting them as completed.
+  if (P.done && Object.keys(P.done).length) {
+    P.started = Object.assign({}, P.done, P.started || {});
+    delete P.done;
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (_) {}
+  }
   const save = () => localStorage.setItem(KEY, JSON.stringify(P));
   const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t + (i + 1), track: t, title })));
   const ALL = modules();
@@ -46,11 +53,11 @@
 
   function home() {
     const root = $('#v-university');
-    const done = P.done || {};
-    const doneN = Object.keys(done).length;
+    const started = P.started || {};
+    const startedN = Object.keys(started).length;
     root.innerHTML = `<h2 class="gold" style="margin-top:0">barAngel Virtual University</h2>
       <div class="banner">Lessons run in Wonder AI's study mode: one concept, one example, one task, then three quiz questions. Accepted knowledge first; frontier ideas are labelled.</div>
-      <div class="kv card" style="margin-bottom:12px"><span>Modules completed</span><b>${doneN} / ${ALL.length}</b><span>Flashcards due today</span><b id="u-due">…</b></div>
+      <div class="kv card" style="margin-bottom:12px"><span>Lessons started</span><b>${startedN} / ${ALL.length}</b><span>Flashcards due today</span><b id="u-due">…</b></div>
       <section class="card" style="margin:12px 0"><span class="badge">THREE-TIER ENGINEERING AI FACULTY</span><h3 class="gold">Choose your engineering study level</h3><p class="mut">The same subject can be studied at three levels, each with a different depth and practical outcome.</p><div class="grid">
         <article class="card"><h3>Engineer AI</h3><p class="mut">Theory, mathematics, modelling, design, simulation and validation.</p><button class="btn sm gold" data-tier-bot="Engineer">Open Engineer tutor</button></article>
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
@@ -64,9 +71,9 @@
       root.dataset.track = t;
       $tabs(root, t);
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
-        const id = t + (i + 1), d = done[id];
+        const id = t + (i + 1), d = started[id];
         const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
-        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Completed' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Review lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
+        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
       }).join('');
       root.dataset.track = t;
     };
@@ -87,7 +94,7 @@
       if (c) { const m = ALL.find(x => x.id === c.dataset.cards); c.disabled = true; c.textContent = '…'; try { const n = await makeCards(m.title); BW.toast(n + ' cards added'); } catch (err) { BW.toast(BW.explain(err)); } c.disabled = false; c.textContent = 'Cards'; }
     };
     $('#u-next').onclick = () => {
-      const next = ALL.find(m => !done[m.id]) || ALL[0];
+      const next = ALL.find(m => !started[m.id]) || ALL[0];
       lesson(next);
     };
     $('#u-cards').onclick = flashcards;
@@ -108,7 +115,7 @@
       else { await BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true }); loaded = true; }
     } catch (err) { BW.toast(BW.explain(err)); return; }
     if (!loaded) { BW.toast('The lesson could not load. Your course progress was not changed. Retry when the study service is available.'); return; }
-    P.done = P.done || {}; P.done[m.id] = P.done[m.id] || Date.now(); save();
+    P.started = P.started || {}; P.started[m.id] = P.started[m.id] || Date.now(); save();
   }
 
   async function flashcards() {
