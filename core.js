@@ -422,7 +422,12 @@
   }
   document.addEventListener('click', e => {
     const retry = e.target.closest('[data-route-retry]');
-    if (retry) { const name = retry.dataset.routeRetry; const page = BW.views[name]; if (page) page._i = 0; route(); }
+    if (retry) {
+      const name = retry.dataset.routeRetry, page = BW.views[name], root = BW.$('#v-' + name);
+      if (page) { page._i = 0; page._built = 0; }
+      if (root) root.innerHTML = '';
+      route();
+    }
     const home = e.target.closest('[data-route-home]');
     if (home) BW.go('home');
   });
