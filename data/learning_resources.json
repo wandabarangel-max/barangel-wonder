@@ -18,7 +18,8 @@
     ],
     "access": "Free; no enrolment",
     "provider": "MIT",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "mit-open-learning",
@@ -35,7 +36,8 @@
     ],
     "access": "Free access; account optional for progress",
     "provider": "MIT",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "openlearn-engineering",
@@ -52,7 +54,8 @@
     ],
     "access": "Free course",
     "provider": "The Open University",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "openlearn",
@@ -69,7 +72,8 @@
     ],
     "access": "Free courses",
     "provider": "The Open University",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "STEM foundations"
   },
   {
     "id": "nptel",
@@ -89,7 +93,8 @@
     ],
     "access": "Course materials free; certificates may cost",
     "provider": "NPTEL / IITs",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "openstax",
@@ -106,7 +111,8 @@
     ],
     "access": "Free textbooks",
     "provider": "OpenStax",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "STEM foundations"
   },
   {
     "id": "engineering-libretexts",
@@ -125,7 +131,8 @@
     ],
     "access": "Open access; licence varies by item",
     "provider": "LibreTexts",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "khan-academy",
@@ -142,7 +149,8 @@
     ],
     "access": "Free learning content",
     "provider": "Khan Academy",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "freecodecamp",
@@ -160,7 +168,8 @@
     ],
     "access": "Free",
     "provider": "freeCodeCamp",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "python-docs",
@@ -177,7 +186,8 @@
     ],
     "access": "Free",
     "provider": "Python Software Foundation",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "numpy",
@@ -194,7 +204,8 @@
     ],
     "access": "Free",
     "provider": "NumPy",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "scipy",
@@ -211,7 +222,8 @@
     ],
     "access": "Free",
     "provider": "SciPy",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "matplotlib",
@@ -228,7 +240,8 @@
     ],
     "access": "Free",
     "provider": "Matplotlib",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "pyodide",
@@ -244,7 +257,8 @@
     ],
     "access": "Open source",
     "provider": "Pyodide",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "jupyterlite",
@@ -261,7 +275,8 @@
     ],
     "access": "Open source",
     "provider": "Jupyter",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "freecad",
@@ -278,7 +293,8 @@
     ],
     "access": "Free and open source",
     "provider": "FreeCAD",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "blender",
@@ -295,7 +311,8 @@
     ],
     "access": "Free and open source",
     "provider": "Blender",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "threejs",
@@ -312,7 +329,8 @@
     ],
     "access": "Free and open source",
     "provider": "Three.js",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "openfoam",
@@ -329,7 +347,8 @@
     ],
     "access": "Open source",
     "provider": "OpenFOAM",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "arduino",
@@ -346,7 +365,8 @@
     ],
     "access": "Free documentation",
     "provider": "Arduino",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "huggingface-course",
@@ -363,7 +383,8 @@
     ],
     "access": "Free learning materials; hosted inference may have charges",
     "provider": "Hugging Face",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "openalex",
@@ -381,7 +402,8 @@
     ],
     "access": "Open data",
     "provider": "OpenAlex",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "AI & Computing"
   },
   {
     "id": "internet-archive",
@@ -399,7 +421,8 @@
     ],
     "access": "Mixed; rights and access vary by item",
     "provider": "Internet Archive",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "African & Craft Knowledge"
   },
   {
     "id": "wikimedia-commons",
@@ -416,7 +439,8 @@
     ],
     "access": "Licence varies by item",
     "provider": "Wikimedia Foundation",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "African & Craft Knowledge"
   },
   {
     "id": "nasa-stem",
@@ -433,7 +457,8 @@
     ],
     "access": "Free resources; item rights vary",
     "provider": "NASA",
-    "embed": "website"
+    "embed": "website",
+    "discipline": "Life & Earth Sciences"
   },
   {
     "id": "mitocw-youtube",
@@ -450,7 +475,8 @@
     ],
     "access": "Free videos",
     "provider": "MIT OpenCourseWare",
-    "embed": "youtube-channel"
+    "embed": "youtube-channel",
+    "discipline": "AI & Computing"
   },
   {
     "id": "engineering-mindset-youtube",
@@ -467,7 +493,8 @@
     ],
     "access": "Free videos",
     "provider": "The Engineering Mindset",
-    "embed": "youtube-channel"
+    "embed": "youtube-channel",
+    "discipline": "Engineering & Craft"
   },
   {
     "id": "freecodecamp-youtube",
@@ -484,6 +511,432 @@
     ],
     "access": "Free videos",
     "provider": "freeCodeCamp",
-    "embed": "youtube-channel"
+    "embed": "youtube-channel",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "ph-et",
+    "title": "PhET Interactive Simulations",
+    "category": "STEM foundations",
+    "kind": "Open learning and research resource",
+    "url": "https://phet.colorado.edu/",
+    "description": "Interactive science and mathematics simulations for exploring physical models, variables and relationships.",
+    "topics": [
+      "physics",
+      "chemistry",
+      "biology",
+      "mathematics"
+    ],
+    "access": "Free interactive simulations",
+    "provider": "University of Colorado Boulder",
+    "embed": "website",
+    "discipline": "STEM foundations"
+  },
+  {
+    "id": "geogebra",
+    "title": "GeoGebra",
+    "category": "STEM foundations",
+    "kind": "Open learning and research resource",
+    "url": "https://www.geogebra.org/",
+    "description": "Interactive mathematics tools and visual resources for algebra, geometry, calculus and statistics.",
+    "topics": [
+      "mathematics",
+      "geometry",
+      "calculus"
+    ],
+    "access": "Free tools and resources",
+    "provider": "GeoGebra",
+    "embed": "website",
+    "discipline": "STEM foundations"
+  },
+  {
+    "id": "ck12",
+    "title": "CK-12 Foundation",
+    "category": "STEM foundations",
+    "kind": "Open learning and research resource",
+    "url": "https://www.ck12.org/",
+    "description": "Free digital textbooks, simulations and practice resources across mathematics and science; check individual resource licensing.",
+    "topics": [
+      "mathematics",
+      "physics",
+      "chemistry",
+      "biology"
+    ],
+    "access": "Free learning resources",
+    "provider": "CK-12 Foundation",
+    "embed": "website",
+    "discipline": "STEM foundations"
+  },
+  {
+    "id": "openstax-biology",
+    "title": "OpenStax Biology",
+    "category": "Life & Earth Sciences",
+    "kind": "Open learning and research resource",
+    "url": "https://openstax.org/details/books/biology-2e",
+    "description": "Open textbook for foundational biology, genetics, ecology and organismal systems.",
+    "topics": [
+      "biology",
+      "life sciences",
+      "ecology"
+    ],
+    "access": "Free open textbook",
+    "provider": "OpenStax",
+    "embed": "website",
+    "discipline": "Life & Earth Sciences"
+  },
+  {
+    "id": "openstax-chemistry",
+    "title": "OpenStax Chemistry",
+    "category": "STEM foundations",
+    "kind": "Open learning and research resource",
+    "url": "https://openstax.org/details/books/chemistry-2e",
+    "description": "Open textbook covering general chemistry concepts, quantitative methods and laboratory foundations.",
+    "topics": [
+      "chemistry",
+      "materials",
+      "science"
+    ],
+    "access": "Free open textbook",
+    "provider": "OpenStax",
+    "embed": "website",
+    "discipline": "STEM foundations"
+  },
+  {
+    "id": "openstax-astronomy",
+    "title": "OpenStax Astronomy",
+    "category": "Life & Earth Sciences",
+    "kind": "Open learning and research resource",
+    "url": "https://openstax.org/details/books/astronomy-2e",
+    "description": "Open introductory astronomy textbook covering the solar system, stars, galaxies and cosmology.",
+    "topics": [
+      "astronomy",
+      "space science",
+      "physics"
+    ],
+    "access": "Free open textbook",
+    "provider": "OpenStax",
+    "embed": "website",
+    "discipline": "Life & Earth Sciences"
+  },
+  {
+    "id": "usgs-education",
+    "title": "USGS Education",
+    "category": "Life & Earth Sciences",
+    "kind": "Open learning and research resource",
+    "url": "https://www.usgs.gov/education",
+    "description": "Earth science learning resources on geology, water, mapping and environmental systems.",
+    "topics": [
+      "earth science",
+      "geology",
+      "water",
+      "environment"
+    ],
+    "access": "Free public resources",
+    "provider": "United States Geological Survey",
+    "embed": "website",
+    "discipline": "Life & Earth Sciences"
+  },
+  {
+    "id": "smithsonian-open-access",
+    "title": "Smithsonian Open Access",
+    "category": "African & Craft Knowledge",
+    "kind": "Open learning and research resource",
+    "url": "https://www.si.edu/openaccess",
+    "description": "Searchable open-access collections of objects, images and research from Smithsonian museums; item rights vary.",
+    "topics": [
+      "history of technology",
+      "craft",
+      "design",
+      "materials"
+    ],
+    "access": "Free open access; check item rights",
+    "provider": "Smithsonian Institution",
+    "embed": "website",
+    "discipline": "African & Craft Knowledge"
+  },
+  {
+    "id": "african-digital-heritage",
+    "title": "African Digital Heritage",
+    "category": "African & Craft Knowledge",
+    "kind": "Open learning and research resource",
+    "url": "https://africandigitalheritage.org/",
+    "description": "Digital heritage practice and resources documenting African cultural heritage, archives and community-led knowledge work.",
+    "topics": [
+      "african history",
+      "craft",
+      "heritage",
+      "technology"
+    ],
+    "access": "Open resources; item terms vary",
+    "provider": "African Digital Heritage",
+    "embed": "website",
+    "discipline": "African & Craft Knowledge"
+  },
+  {
+    "id": "practical-action",
+    "title": "Practical Action Knowledge",
+    "category": "Engineering & Craft",
+    "kind": "Open learning and research resource",
+    "url": "https://practicalaction.org/knowledge-centre/",
+    "description": "Appropriate technology resources for energy, agriculture, water, shelter and livelihoods.",
+    "topics": [
+      "appropriate technology",
+      "agriculture",
+      "energy",
+      "water"
+    ],
+    "access": "Free knowledge resources",
+    "provider": "Practical Action",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "opensourceecology",
+    "title": "Open Source Ecology",
+    "category": "Engineering & Craft",
+    "kind": "Open learning and research resource",
+    "url": "https://www.opensourceecology.org/",
+    "description": "Open-source development and documentation for modular tools, machines and productive infrastructure; study designs critically and safely.",
+    "topics": [
+      "open hardware",
+      "machines",
+      "manufacturing",
+      "agriculture"
+    ],
+    "access": "Open project resources",
+    "provider": "Open Source Ecology",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "hackaday",
+    "title": "Hackaday",
+    "category": "Engineering & Craft",
+    "kind": "Open learning and research resource",
+    "url": "https://hackaday.com/",
+    "description": "Independent maker and engineering project reporting, build logs and technical experimentation; verify claims and methods.",
+    "topics": [
+      "maker projects",
+      "electronics",
+      "robotics",
+      "craft"
+    ],
+    "access": "Free articles; project terms vary",
+    "provider": "Hackaday",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "fastai",
+    "title": "fast.ai Practical Deep Learning",
+    "category": "AI & Computing",
+    "kind": "Open learning and research resource",
+    "url": "https://course.fast.ai/",
+    "description": "Practical, project-centred deep-learning lessons with code, notebooks and explanations.",
+    "topics": [
+      "ai",
+      "machine learning",
+      "deep learning",
+      "python"
+    ],
+    "access": "Free course",
+    "provider": "fast.ai",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "elements-ai",
+    "title": "Elements of AI",
+    "category": "AI & Computing",
+    "kind": "Open learning and research resource",
+    "url": "https://www.elementsofai.com/",
+    "description": "Introductory online course explaining AI concepts, opportunities and limitations for a broad audience.",
+    "topics": [
+      "ai",
+      "ethics",
+      "machine learning"
+    ],
+    "access": "Free course",
+    "provider": "University of Helsinki and MinnaLearn",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "cs50-ai",
+    "title": "Harvard CS50 AI",
+    "category": "AI & Computing",
+    "kind": "Open learning and research resource",
+    "url": "https://cs50.harvard.edu/ai/",
+    "description": "Project-based introduction to artificial intelligence concepts and programming.",
+    "topics": [
+      "ai",
+      "computer science",
+      "python"
+    ],
+    "access": "Free course materials",
+    "provider": "Harvard University",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "kaggle-learn",
+    "title": "Kaggle Learn",
+    "category": "AI & Computing",
+    "kind": "Open learning and research resource",
+    "url": "https://www.kaggle.com/learn",
+    "description": "Short practical courses and notebooks for Python, data analysis, machine learning and visualisation.",
+    "topics": [
+      "python",
+      "data science",
+      "ai",
+      "machine learning"
+    ],
+    "access": "Free courses",
+    "provider": "Kaggle",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "arxiv",
+    "title": "arXiv Open Research",
+    "category": "Independent Research & Claims",
+    "kind": "Open learning and research resource",
+    "url": "https://arxiv.org/",
+    "description": "Preprint repository for physics, mathematics, computer science and engineering. Preprints are not automatically peer reviewed.",
+    "topics": [
+      "research",
+      "physics",
+      "engineering",
+      "ai"
+    ],
+    "access": "Free research access",
+    "provider": "Cornell University Library and community",
+    "embed": "website",
+    "discipline": "Independent Research & Claims"
+  },
+  {
+    "id": "doaj",
+    "title": "Directory of Open Access Journals",
+    "category": "Independent Research & Claims",
+    "kind": "Open learning and research resource",
+    "url": "https://doaj.org/",
+    "description": "Discover open-access journals across scientific and scholarly fields; assess journal quality and individual article methods.",
+    "topics": [
+      "research",
+      "science",
+      "journals"
+    ],
+    "access": "Free index",
+    "provider": "DOAJ",
+    "embed": "website",
+    "discipline": "Independent Research & Claims"
+  },
+  {
+    "id": "ourworldindata",
+    "title": "Our World in Data",
+    "category": "Independent Research & Claims",
+    "kind": "Open learning and research resource",
+    "url": "https://ourworldindata.org/",
+    "description": "Research and data visualisations on energy, health, environment, agriculture and development with linked sources and methods.",
+    "topics": [
+      "data",
+      "energy",
+      "health",
+      "agriculture"
+    ],
+    "access": "Free access",
+    "provider": "Global Change Data Lab",
+    "embed": "website",
+    "discipline": "Independent Research & Claims"
+  },
+  {
+    "id": "bibleproject",
+    "title": "BibleProject Classroom",
+    "category": "Bible & Engineering",
+    "kind": "Open learning and research resource",
+    "url": "https://bibleproject.com/classroom/",
+    "description": "Structured Bible courses and visual explainers for biblical books and themes. Study alongside cited Scripture passages.",
+    "topics": [
+      "bible",
+      "biblical studies",
+      "design",
+      "history"
+    ],
+    "access": "Free and paid offerings vary",
+    "provider": "BibleProject",
+    "embed": "website",
+    "discipline": "Bible & Engineering"
+  },
+  {
+    "id": "biblical-archaeology",
+    "title": "Biblical Archaeology Society",
+    "category": "Bible & Engineering",
+    "kind": "Open learning and research resource",
+    "url": "https://www.biblicalarchaeology.org/",
+    "description": "Educational resources on archaeology, ancient technologies, materials, construction and historical context of the biblical world.",
+    "topics": [
+      "bible",
+      "archaeology",
+      "ancient technology",
+      "craft"
+    ],
+    "access": "Access varies by article",
+    "provider": "Biblical Archaeology Society",
+    "embed": "website",
+    "discipline": "Bible & Engineering"
+  },
+  {
+    "id": "nasa-technology",
+    "title": "NASA Technical Reports Server",
+    "category": "Independent Research & Claims",
+    "kind": "Open learning and research resource",
+    "url": "https://ntrs.nasa.gov/",
+    "description": "Search technical reports and historical engineering research from NASA; distinguish original reports from later interpretations.",
+    "topics": [
+      "aerospace",
+      "engineering history",
+      "research",
+      "materials"
+    ],
+    "access": "Free public technical reports",
+    "provider": "NASA",
+    "embed": "website",
+    "discipline": "Independent Research & Claims"
+  },
+  {
+    "id": "lowtech-magazine",
+    "title": "Low-tech Magazine",
+    "category": "African & Craft Knowledge",
+    "discipline": "African & Craft Knowledge",
+    "kind": "Independent technology history and analysis",
+    "url": "https://www.lowtechmagazine.com/",
+    "description": "Independent research and essays on historical technologies, energy use, repair, material limits and low-tech design. Treat individual articles as arguments to examine, not final authority.",
+    "topics": [
+      "history of technology",
+      "craft",
+      "energy",
+      "design"
+    ],
+    "access": "Free articles",
+    "provider": "Low-tech Magazine",
+    "embed": "website"
+  },
+  {
+    "id": "openenergymonitor",
+    "title": "OpenEnergyMonitor",
+    "category": "Engineering & Craft",
+    "discipline": "Engineering & Craft",
+    "kind": "Open energy monitoring and documentation",
+    "url": "https://openenergymonitor.org/",
+    "description": "Open-source tools and learning resources for monitoring electricity, energy systems and real-world performance; useful for understanding measurement rather than relying on device claims.",
+    "topics": [
+      "energy",
+      "measurement",
+      "electronics",
+      "open hardware"
+    ],
+    "access": "Open documentation and projects",
+    "provider": "OpenEnergyMonitor",
+    "embed": "website"
   }
 ]
