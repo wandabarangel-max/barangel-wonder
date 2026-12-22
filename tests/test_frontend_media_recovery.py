@@ -16,6 +16,8 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
     def test_connect_module_does_not_replace_canonical_data_loader(self):
         source = (ROOT / "hub.js").read_text(encoding="utf-8")
         self.assertNotIn("BW.data = async", source)
+        self.assertNotIn("onrender.com", source)
+        self.assertIn("barangel-wonder.vercel.app", source)
 
     def test_offline_data_cache_ignores_version_query_string(self):
         source = (ROOT / "service-worker.js").read_text(encoding="utf-8")
