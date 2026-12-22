@@ -25,8 +25,9 @@
   }
   function allowedKey(k){return KEYS.includes(k);}
   function mergeValues(local,cloud){
-    if(emptyValue(local))return cloud;
-    if(emptyValue(cloud))return local;
+    const empty=v=>v==null||(Array.isArray(v)&&v.length===0)||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0)||(typeof v==='string'&&!v.trim());
+    if(empty(local))return cloud;
+    if(empty(cloud))return local;
     if(Array.isArray(local)&&Array.isArray(cloud)){
       const objects=[...local,...cloud].every(x=>x&&typeof x==='object'&&x.id);
       if(objects){const map=new Map(cloud.map(x=>[x.id,x]));const stamp=x=>{const v=x.updated_at||x.updatedAt||x.modifiedAt||x.created_at||x.ts;const n=typeof v==='number'?v:Date.parse(v||'');return Number.isFinite(n)?n:0;};for(const item of local){const old=map.get(item.id);if(!old||stamp(item)>=stamp(old))map.set(item.id,item);}return [...map.values()];}
