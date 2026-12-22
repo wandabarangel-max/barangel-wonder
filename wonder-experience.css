@@ -8,9 +8,9 @@
 #ba-workspace-rail button:hover,#ba-workspace-rail button:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
 #ba-workspace-rail button[data-destination="wonder"]{background:linear-gradient(120deg,#4d167b,#21102f);color:#ffe58a;border-color:rgba(255,215,0,.35)}
 body.wonder-expanded{overflow:hidden}
-body.wonder-expanded #topbar,body.wonder-expanded #nav,body.wonder-expanded #ba-workspace-rail{display:none!important}
+body.wonder-expanded #topbar,body.wonder-expanded #ba-workspace-rail{display:none!important}
 body.wonder-expanded main{padding:0!important;margin:0!important}
-body.wonder-expanded #v-wonder.view.on{position:fixed;inset:0;z-index:90;width:100vw;height:100dvh!important;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg)}
+body.wonder-expanded #v-wonder.view.on{position:fixed;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0;z-index:40;width:100vw;height:auto!important;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg)}
 body.wonder-expanded #v-wonder .wtabs{padding-top:env(safe-area-inset-top)}
 body.wonder-expanded #v-wonder .chat-head{padding-top:max(10px,env(safe-area-inset-top))}
 #ba-chat-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,215,0,.25);border-radius:12px;background:#160e22;color:var(--gold);font-size:1.15rem}
@@ -317,3 +317,8 @@ body.wonder-expanded #v-wonder .wonder-article-open{padding:0!important;overflow
 .wonder-article-extract summary{cursor:pointer;color:#e7c35d;font-weight:800}
 .wonder-article-extract article{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){.wonder-article-frame{height:calc(100dvh - 150px);min-height:380px}.wonder-article-toolbar{padding:8px;gap:7px}.wonder-article-extract{padding:14px}}
+
+/* Persistent primary navigation: keep the mobile bottom bar visible in every mode. */
+#nav{position:fixed!important;inset:auto 0 0 0!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:160!important;height:calc(var(--nav) + env(safe-area-inset-bottom))!important}
+#nav button{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+@media(min-width:900px){#nav{inset:var(--top) auto 0 0!important;width:88px!important;height:auto!important;flex-direction:column!important}}
