@@ -61,7 +61,8 @@
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
     const show = t => {
-      $$tabs(root, t);
+      root.dataset.track = t;
+      $tabs(root, t);
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
         const id = t + (i + 1), d = done[id];
         const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
@@ -96,13 +97,17 @@
   }
   function $$tabs(root, t) { root.querySelectorAll('#u-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
-  function lesson(m) {
+  async function lesson(m) {
     if (!m) return;
     const level = m.track || 'Engineer';
     const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
-    if (BW.researchWorkspace) BW.researchWorkspace.openBot(prompt, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
-    else BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true });
+    let loaded = false;
+    try {
+      if (BW.researchWorkspace) loaded = await BW.researchWorkspace.openBot(prompt, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
+      else { await BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true }); loaded = true; }
+    } catch (err) { BW.toast(BW.explain(err)); return; }
+    if (!loaded) { BW.toast('The lesson could not load. Your course progress was not changed. Retry when the study service is available.'); return; }
     P.done = P.done || {}; P.done[m.id] = P.done[m.id] || Date.now(); save();
   }
 

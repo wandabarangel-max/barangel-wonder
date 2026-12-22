@@ -87,3 +87,20 @@ main{padding-bottom:calc(var(--ba-nav-height) + env(safe-area-inset-bottom) + 12
   #v-wonder .composer{gap:6px!important;padding-left:7px!important;padding-right:7px!important}
 }
 @media(prefers-reduced-motion:reduce){#nav button{transition:none!important}}
+
+
+/* Immersive Wonder chat must win over the base restoration layout's relative positioning. */
+body.wonder-expanded #v-wonder.view.on{
+  position:fixed!important;
+  inset:0 0 calc(var(--ba-nav-height,var(--nav)) + env(safe-area-inset-bottom)) 0!important;
+  z-index:40!important;
+  width:100vw!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.wonder-expanded #v-wonder .wgrid,
+body.wonder-expanded #v-wonder .wchat.wpane.on{min-height:0!important;height:100%!important;}
