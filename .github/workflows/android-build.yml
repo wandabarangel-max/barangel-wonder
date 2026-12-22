@@ -102,11 +102,18 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
 
+      - name: Verify branded release APK
+        run: |
+          APK=mobile/android/app/build/outputs/apk/release/app-release.apk
+          test -f "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest application-id "$APK" | grep -Fx 'com.barangel.wonderai'
+
       - name: Prepare direct APK download
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p release-dist
-          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk release-dist/Wonder-AI-barAngel.apk
 
       - name: Publish direct APK download on GitHub Releases
         if: github.event_name != 'pull_request'
