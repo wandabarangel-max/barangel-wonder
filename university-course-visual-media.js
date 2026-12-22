@@ -16,7 +16,9 @@
   const openverse=()=>fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(query)+'&page_size=8&mature=false',{headers:{Accept:'application/json'}})
    .then(r=>{if(!r.ok)throw new Error('Openverse image search unavailable');return r.json()})
    .then(d=>{const x=(d.results||[]).find(z=>safe(z.thumbnail||z.url)&&safe(z.foreign_landing_url));if(!x)return null;return remember({url:safe(x.thumbnail||x.url),source:safe(x.foreign_landing_url),creator:String(x.creator||'').slice(0,140),license:String(x.license||'Check licence').toUpperCase()+(x.license_version?' '+x.license_version:''),licenseUrl:safe(x.license_url||''),provider:'Openverse',attribution:String(x.attribution||'').replace(/<[^>]*>/g,'').slice(0,220)});});
-  return commons().then(v=>v||openverse()).catch(()=>openverse().catch(()=>null));
+  const webSearch=()=>commons().then(v=>v||openverse()).catch(()=>openverse().catch(()=>null));
+  if(window.BAImageVault&&typeof window.BAImageVault.find==='function')return window.BAImageVault.find(query).then(v=>v||webSearch()).catch(webSearch);
+  return webSearch();
  }
  function generatedCourseArt(title){
   const t=String(title||'').toLowerCase();
