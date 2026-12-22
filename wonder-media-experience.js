@@ -135,6 +135,15 @@
     e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     showPlayer(item);
   }, true);
+  function coursePhoto(title) {
+    var t = String(title || '').toLowerCase();
+    if (/shamayim|mobility|vehicle|automotive|engine|gearbox|transmission|brake|suspension/.test(t)) return 'afro-supercar.jpg';
+    if (/artificial intelligence|machine learning|python|computer|robot|software|digital/.test(t)) return 'tech-ai.jpg';
+    if (/weld|fabricat|forge|foundry|machin|workshop|mechanical|manufactur|lathe|milling/.test(t)) return 'barangel-lab.jpg';
+    if (/solar|energy|electrical|battery|generator|motor|power/.test(t)) return 'hero-tech.jpg';
+    if (/water|pump|fluid|hydraulic|agri|agricultur/.test(t)) return 'barangel-lab.jpg';
+    return 'tech-ai.jpg';
+  }
   function decorate() {
     doc.querySelectorAll('#v-university .ba-lesson-card, #v-workshops .ba-lesson-card, #v-mediahub .ba-media-card, #v-mediahub .wm-card, #v-university .ba-cm-item, #v-university .bapu-card, #v-mediahub .bapu-card').forEach(function (card) {
       var heading = card.querySelector('h2,h3,.mi b,b'); var title = heading ? heading.textContent.trim() : 'Learning resource';
