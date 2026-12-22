@@ -273,6 +273,11 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
             with self.subTest(track=track):
                 self.assertIn(track, university)
         self.assertIn("university.js?v=3", self.html)
+        visuals = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:"):
+            with self.subTest(visual_track=visual_track):
+                self.assertIn(visual_track, visuals)
+        self.assertIn("university-course-visual-media.js?v=2", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("bw-v94", worker)
 
