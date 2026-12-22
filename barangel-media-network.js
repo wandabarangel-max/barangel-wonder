@@ -111,10 +111,17 @@
   box.innerHTML='<div class="ba-media-empty">Discovery Agent is checking approved educational video sources…</div>';
   const queries=TOPICS;
   try{
-   const results=await Promise.all(queries.map(async t=>{
-    const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000});
-    return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
-   }));
+   const results=[];
+   // Keep the federated search load controlled: several concurrent queries can
+   // otherwise multiply into hundreds of outbound provider requests.
+   for(let i=0;i<queries.length;i+=3){
+    const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000});
+     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
+    }));
+    results.push(...batch);
+    box.innerHTML='<div class="ba-media-empty">Discovery Agent is gathering subject groups '+Math.min(i+3,queries.length)+' of '+queries.length+' across the connected video sources…</div>';
+   }
    const merged=results.flat(),unique=[],seen=new Set();
    merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&kind!=='video'&&!(kind==='social'&&['instagram','tiktok'].includes(String(x.platform||'').toLowerCase())))return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
    const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
