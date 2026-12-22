@@ -52,11 +52,11 @@ for (const file of required) {
 
 const htmlPath = path.join(webDir, 'index.html');
 let html = await readFile(htmlPath, 'utf8');
+// Native bridge runs before the app scripts so it can provide local plugins and
+// the bundled Supabase SDK before supabase-client.js initialises.
+html = html.replace(/<script id="ba-supabase-sdk"[^>]*><\/script>/i, '');
 if (!html.includes('window.__BA_NATIVE_APP__=true')) {
-  html = html.replace('<head>', '<head>\n<script>window.__BA_NATIVE_APP__=true;</script>');
-}
-if (!html.includes('native-bridge.js')) {
-  html = html.replace('</body>', '<script src="native-bridge.js"></script>\n</body>');
+  html = html.replace('<head>', '<head>\n<script>window.__BA_NATIVE_APP__=true;</script>\n<script src="native-bridge.js"></script>');
 }
 await writeFile(htmlPath, html, 'utf8');
 
