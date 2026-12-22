@@ -168,7 +168,9 @@
   function openTechDetails(r) {
     const escList = (items, cls='') => (items || []).map(x => '<li class="'+cls+'">'+esc(x)+'</li>').join('');
     const section = (title, items) => items && items.length ? '<section class="ba-tech-detail-section"><h3>'+title+'</h3><ul class="ba-tech-detail-list">'+escList(items)+'</ul></section>' : '';
-    const image = r.slot ? '<img class="ba-tech-detail-image" src="'+esc(BW.slot(r.slot))+'" alt="'+esc(r.title)+'" onerror="this.remove()">' : '';
+    // Use the shared image component so detail views inherit the same catalogue and
+    // branded fallback as the Technology cards instead of disappearing on a failed URL.
+    const image = BW.img(r.slot || 'tech-ai', r.title, 'ba-tech-detail-image');
     const bots = [
       ['innovation-scout','Innovation & Research Scout','Research the field, frontier developments, evidence and technical opportunities.'],
       ['engineer-tutor','Engineer Tutor','First principles, engineering science, calculations, modelling and design.'],
