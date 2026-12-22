@@ -1,0 +1,40 @@
+/* Responsive header layout repair: taller, roomier controls without collisions. */
+:root{--top:72px}
+#topbar{
+  height:calc(var(--top) + env(safe-area-inset-top))!important;
+  min-height:calc(var(--top) + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) 14px 0!important;
+  gap:12px!important;
+  align-items:center!important;
+  overflow:visible;
+}
+#logo{width:142px!important;height:48px!important;flex:0 0 142px!important}
+#topsearch{flex:1 1 auto!important;min-width:100px!important;height:42px;align-self:center}
+#topsearch input{height:42px!important;min-height:42px;padding:8px 42px 8px 14px!important;font-size:.88rem}
+#topsearch button{width:34px;height:34px;right:4px;display:grid;place-items:center}
+#topwonder{min-height:42px!important;padding:8px 13px!important;flex:0 0 auto!important}
+#ba-menu-button{width:44px!important;height:44px!important;min-width:44px!important;flex:0 0 44px!important;gap:5px!important}
+#ba-menu-button span{width:20px!important;height:2px!important}
+main{padding-top:calc(var(--top) + env(safe-area-inset-top))!important}
+@media(max-width:640px){
+  :root{--top:70px}
+  #topbar{padding-left:10px!important;padding-right:10px!important;gap:8px!important}
+  #logo{width:104px!important;height:42px!important;flex:0 0 104px!important}
+  #topsearch{min-width:72px!important;height:40px}
+  #topsearch input{height:40px!important;min-height:40px;font-size:.78rem;padding-left:10px!important;padding-right:34px!important}
+  #topsearch button{width:30px;height:30px}
+  #topwonder{min-height:40px!important;padding:7px 9px!important}
+  #ba-menu-button{width:42px!important;height:42px!important;min-width:42px!important;flex-basis:42px!important}
+  #ba-menu-button span{width:18px!important}
+}
+@media(max-width:380px){
+  #topbar{gap:6px!important;padding-left:8px!important;padding-right:8px!important}
+  #logo{width:88px!important;flex-basis:88px!important}
+  #topsearch{min-width:58px!important}
+  #topwonder{padding-left:7px!important;padding-right:7px!important}
+}
+@media(min-width:900px){
+  :root{--top:74px}
+  #topbar{padding-left:18px!important;padding-right:18px!important}
+}
+@media(prefers-reduced-motion:reduce){#topbar{transition:none!important}}
