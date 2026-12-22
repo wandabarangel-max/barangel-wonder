@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
   // Research data and user uploads remain network-first.
   if (url.pathname.includes('/data/') || url.pathname.includes('/images/uploads/')) {
-    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    event.respondWith(fetch(request).catch(() => caches.match(request, { ignoreSearch: true })));
     return;
   }
   event.respondWith((async () => {
