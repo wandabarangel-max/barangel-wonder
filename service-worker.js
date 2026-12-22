@@ -1,10 +1,10 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v60';
+const VERSION = 'bw-v61';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
   './workspace.css', './barangel-identity.css', './learning-network.css',
-  './config.js', './core.js', './gen.js', './app.js', './chat.js', './studio.js',
+  './config.js', './core.js', './supabase-client.js', './gen.js', './app.js', './chat.js', './studio.js',
   './university.js', './university-course-workspaces.js', './university-course-workspaces.css', './university-curriculum.js', './university-curriculum.css', './data/university_curriculum.json', './agents.js', './workspace.js', './explore.js', './hub.js',
   './brain-ui.js', './public-experience.js', './fresh-websites.js',
   './learning-network.js', './research-workspace.js', './wonder-experience.js', './barangel-labs.js', './barangel-library.js', './barangel-content.js', './barangel-worlds.js', './barangel-royal-navigation.js', './contact.js', './shamayim-academy.js', './shamayim-academy.css', './wonder-command-centre.js', './wonder-command-centre.css', './barangel-media-network.js', './barangel-media-network.css', './barangel-engineering-centre.js', './barangel-engineering-centre.css', './barangel-inventor-laboratory.js', './barangel-inventor-laboratory.css', './barangel-ai-tutor-network.js', './barangel-ai-tutor-network.css',
