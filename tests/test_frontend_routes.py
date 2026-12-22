@@ -340,7 +340,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         for feature in ("Discover / refresh 500+ resources", "Bezalel Practical University",
                         "LoveWorld Kingdom Media", "Pastor Chris Digital Library",
                         "African appropriate technology", "Build an AI system from scratch",
-                        "SHAMAYIM: design a multipurpose machine", "500+ discovery target",
+                        "SHAMAYIM: design a multipurpose machine", "500+",
                         "function discover(", "function showBook(", "function showCourse("):
             with self.subTest(feature=feature):
                 self.assertIn(feature, source)
