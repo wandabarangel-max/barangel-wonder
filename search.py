@@ -15,6 +15,8 @@ from wonder_resource_engine import (
     doaj,
     extract_page,
     instagram,
+    image_search,
+    openverse_images,
     nasa,
     openalex,
     oer,
