@@ -3,7 +3,7 @@
 (function(){
  'use strict';
  const BW=window.BW;if(!BW||!BW.views)return;
- const $=(root,s)=>root.querySelector(s);
+ const $=(s,root=document)=>root.querySelector(s);
  const esc=BW.esc||((x)=>String(x));
  const KEY='ba_shamayim_academy_progress_v1';
  let progress={xp:0,cleared:[]};
