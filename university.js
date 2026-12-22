@@ -51,6 +51,47 @@
     return arr.length;
   }
 
+  function hydrateCourseImages(root, track) {
+    const media = window.BAUniversityVisualMedia;
+    if (!media || typeof media.findImage !== 'function' || !root) return;
+    const cards = Array.from(root.querySelectorAll('.ba-lesson-card')).filter(card => !card.dataset.visualImageChecked);
+    const load = card => {
+      if (card.dataset.visualImageChecked) return;
+      card.dataset.visualImageChecked = '1';
+      const title = card.querySelector('.mi b')?.textContent?.replace(/^\\d+\\.\\s*/, '').trim() || 'Engineering course';
+      const image = card.querySelector('.ba-lesson-image');
+      if (!image) return;
+      Promise.resolve(media.findImage(title + ' ' + track + ' practical engineering course')).then(result => {
+        if (!result || !result.url || !image.isConnected) return;
+        let url = '';
+        try { const parsed = new URL(result.url); if (parsed.protocol === 'https:') url = parsed.href; } catch (_) {}
+        if (!url) return;
+        image.style.backgroundImage = 'linear-gradient(0deg,rgba(5,7,12,.48),transparent 70%),url("' + url.replace(/"/g, '%22') + '")';
+        image.setAttribute('aria-label', title + ' course image');
+        if (result.source && !image.querySelector('.ba-image-credit')) {
+          let source = '';
+          try { const parsed = new URL(result.source); if (parsed.protocol === 'https:') source = parsed.href; } catch (_) {}
+          if (source) {
+            const credit = document.createElement('a');
+            credit.className = 'ba-image-credit';
+            credit.href = source;
+            credit.target = '_blank';
+            credit.rel = 'noopener noreferrer';
+            credit.textContent = [result.creator || result.provider || 'Image source', result.license || 'Check licence'].filter(Boolean).join(' · ');
+            credit.title = 'Open original image source and verify its reuse licence';
+            image.appendChild(credit);
+          }
+        }
+      }).catch(() => {});
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { observer.unobserve(entry.target); load(entry.target); }
+      }), { rootMargin: '220px' });
+      cards.forEach(card => observer.observe(card));
+    } else cards.slice(0, 6).forEach(load);
+  }
+
   function home() {
     const root = $('#v-university');
     const started = P.started || {};
@@ -75,6 +116,7 @@
         const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
         return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
       }).join('');
+      hydrateCourseImages(root, t);
       root.dataset.track = t;
     };
     show('Engineer');
