@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v84", worker)
+        self.assertIn("bw-v85", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -205,6 +205,23 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         source = (ROOT / "studio.js").read_text(encoding="utf-8")
         self.assertIn("BW.views.movie = { show() { S.tab = 'movie'; BW.go('studio'); } }", source)
         self.assertIn("movie", self.html)
+
+
+    def test_universe_images_resolve_to_existing_branded_assets(self):
+        source = (ROOT / "core.js").read_text(encoding="utf-8")
+        for asset in ("hero-tech.jpg", "supercar-metropolis-39883511352cdb34.webp", "barangel-lab.jpg", "tech-ai.jpg", "wonder-ai.jpg"):
+            with self.subTest(asset=asset):
+                self.assertIn(asset, source)
+                self.assertTrue((ROOT / asset).is_file(), f"Mapped visual asset is missing: {asset}")
+
+    def test_university_catalogue_is_available_at_first_choice_path_and_offline(self):
+        self.assertTrue((ROOT / "data/university.json").is_file())
+        self.assertEqual(
+            (ROOT / "data/university.json").read_text(encoding="utf-8"),
+            (ROOT / "university.json").read_text(encoding="utf-8"),
+        )
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./data/university.json'", worker)
 
 
 if __name__ == "__main__":
