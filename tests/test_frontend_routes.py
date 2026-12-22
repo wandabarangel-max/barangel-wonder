@@ -13,7 +13,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.script_paths = re.findall(r'<script[^>]+src="([^"]+)"', cls.html)
-        cls.css_paths = re.findall(r'<link[^>]+href="([^"]+\\.css)(?:\\?[^"]*)?"', cls.html)
+        cls.css_paths = [x.split("?", 1)[0] for x in re.findall(r'<link[^>]+href="([^"]+)"', cls.html) if x.split("?", 1)[0].endswith(".css")]
         cls.view_ids = set(re.findall(r'id="v-([a-z0-9_-]+)"', cls.html))
         cls.sources = []
         for path in cls.script_paths:
@@ -23,10 +23,10 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 cls.sources.append((clean, file.read_text(encoding="utf-8")))
 
     def test_every_view_has_a_registered_show_handler(self):
-        source = "\\n".join(text for _, text in self.sources)
+        source = "\n".join(text for _, text in self.sources)
         for view in sorted(self.view_ids):
             with self.subTest(view=view):
-                self.assertRegex(source, rf"BW\\.views\\.{re.escape(view)}\\s*=")
+                self.assertRegex(source, re.escape("BW.views." + view) + r"\s*=")
 
     def test_every_local_script_and_stylesheet_exists(self):
         for path in self.script_paths + self.css_paths:
@@ -47,7 +47,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_all_navigation_destinations_have_pages(self):
         nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
-        destinations = set(re.findall(r"\\['([a-z0-9_-]+)',", nav))
+        destinations = set(re.findall(r"\['([a-z0-9_-]+)'", nav))
         self.assertTrue(destinations)
         self.assertTrue(destinations.issubset(self.view_ids), f"Navigation destinations without page containers: {sorted(destinations - self.view_ids)}")
 
@@ -55,7 +55,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("barangel-operational-pages.js", self.script_paths)
         source = (ROOT / "barangel-operational-pages.js").read_text(encoding="utf-8")
         for view in ("workshops", "money", "account"):
-            self.assertIn(f"BW.views.{view}=", source)
+            self.assertRegex(source, re.escape("BW.views." + view) + r"\s*=")
 
     def test_offline_shell_includes_new_operational_pages(self):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
