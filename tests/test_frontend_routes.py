@@ -52,7 +52,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertTrue(destinations.issubset(self.view_ids), f"Navigation destinations without page containers: {sorted(destinations - self.view_ids)}")
 
     def test_workshop_enterprise_and_account_pages_are_loaded(self):
-        self.assertIn("barangel-operational-pages.js", self.script_paths)
+        self.assertIn("barangel-operational-pages.js", [p.split("?", 1)[0] for p in self.script_paths])
         source = (ROOT / "barangel-operational-pages.js").read_text(encoding="utf-8")
         for view in ("workshops", "money", "account"):
             self.assertRegex(source, re.escape("BW.views." + view) + r"\s*=")
