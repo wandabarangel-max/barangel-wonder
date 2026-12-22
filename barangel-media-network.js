@@ -144,23 +144,30 @@
   }
   if(tab==='learning'){
    panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL OPEN KNOWLEDGE ARCHIVE</span><h3>Engineering leads. Every field of knowledge is welcome.</h3><p>Explore free courses, textbooks, craft archives, AI labs, historical technologies, Bible-world studies and independent research. Compare explanations, inspect original sources and test claims rather than accepting a headline.</p></div></div><div class="ba-media-filter-row" id="ba-media-discipline-filters"><button class="btn gold sm" data-ba-media-discipline="all">All subjects</button><button class="btn sm" data-ba-media-discipline="Engineering & Craft">Engineering & craft</button><button class="btn sm" data-ba-media-discipline="STEM foundations">STEM foundations</button><button class="btn sm" data-ba-media-discipline="AI & Computing">AI & computing</button><button class="btn sm" data-ba-media-discipline="Life & Earth Sciences">Life & earth</button><button class="btn sm" data-ba-media-discipline="African & Craft Knowledge">African & craft knowledge</button><button class="btn sm" data-ba-media-discipline="Bible & Engineering">Bible & engineering</button><button class="btn sm" data-ba-media-discipline="Independent Research & Claims">Independent research</button></div><div class="ba-media-card-grid" id="ba-media-learning-resources"><div class="ba-media-empty">Loading expanded learning catalogue…</div></div>';
-   BW.data('learning_resources',[]).then(async rows=>{
+   BW.data('learning_resources',[]).then(rows=>{
     const box=$('#ba-media-learning-resources',panel);if(!box)return;
-    let all=Array.isArray(rows)?rows.slice():[];
-    let shared=[];
-    try{
-     if(BW.supabase&&typeof BW.supabase.resources==='function'){
-      const records=await BW.supabase.resources();
-      shared=(Array.isArray(records)?records:[]).filter(x=>safe(x.url)).map(x=>({id:'shared-'+x.id,title:x.title,category:x.category,discipline:x.category,description:x.description||'',url:safe(x.url),access:x.access||'Free access',provider:'Shared barAngel resource catalogue',license_note:x.license_note||'Check publisher terms'}));
-      try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(shared));}catch(_){}
-     }
-    }catch(_){try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}}
-    const seen=new Set(all.map(x=>safe(x.url)).filter(Boolean));
-    all=all.concat(shared.filter(x=>!seen.has(x.url)));
-    const render=discipline=>{box.innerHTML=resourceCards(discipline==='all'?all:all.filter(x=>x.discipline===discipline));};
+    let all=Array.isArray(rows)?rows.slice():[],current='all';
+    const render=discipline=>{current=discipline;const selected=discipline==='all'?all:all.filter(x=>x.discipline===discipline);box.innerHTML=resourceCards(selected)||'<div class="ba-media-empty">No resources in this subject yet. Explore another subject or search the wider catalogue.</div>';};
+    const filters=$('#ba-media-discipline-filters',panel);
+    filters?.addEventListener('click',e=>{const b=e.target.closest('[data-ba-media-discipline]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('gold',x===b));render(b.dataset.baMediaDiscipline);});
     render('all');
-    const filters=$('#ba-media-discipline-filters',panel);filters?.addEventListener('click',e=>{const b=e.target.closest('[data-ba-media-discipline]');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('gold',x===b));render(b.dataset.baMediaDiscipline);});
-   }).catch(()=>{$('#ba-media-learning-resources').innerHTML='<div class="ba-media-empty">The bundled learning catalogue could not be loaded. Reconnect and refresh the app.</div>'});return;
+    // Enrich the already-visible bundled catalogue in the background. If the
+    // cloud is offline, cached public resources are merged without blocking the page.
+    (async()=>{
+     let shared=[];
+     try{
+      if(BW.supabase&&typeof BW.supabase.resources==='function'){
+       const records=await Promise.race([BW.supabase.resources(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('catalogue timeout')),6500))]);
+       shared=(Array.isArray(records)?records:[]).filter(x=>safe(x.url)).map(x=>({id:'shared-'+x.id,title:x.title,category:x.category,discipline:x.category,description:x.description||'',url:safe(x.url),access:x.access||'Free access',provider:'Shared barAngel resource catalogue',license_note:x.license_note||'Check publisher terms'}));
+       try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(shared));}catch(_){}
+      }
+     }catch(_){try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}}
+     const seen=new Set(all.map(x=>safe(x.url)).filter(Boolean));
+     all=all.concat(shared.filter(x=>!seen.has(x.url)));
+     render(current);
+    })();
+   }).catch(()=>{$('#ba-media-learning-resources').innerHTML='<div class="ba-media-empty">The bundled learning catalogue could not be loaded. Reconnect and refresh the app.</div>'});
+   return;
   }
   if(tab==='images'){panel.innerHTML='<form class="ba-media-search" id="ba-media-image-form"><input id="ba-media-image-query" type="search" placeholder="Search open images: turbines, engines, African architecture, diagrams…" required><button class="btn gold">Find images</button></form><div class="ba-media-card-grid" id="ba-media-image-results"></div><p class="ba-media-note">Image results are from Wikimedia Commons. Open each item to inspect its source and licence before reuse.</p>';$('#ba-media-image-form',panel).onsubmit=e=>{e.preventDefault();searchImages($('#ba-media-image-query',panel).value.trim(),panel)};return}
   if(tab==='channels'){
