@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v102", worker)
+        self.assertIn("bw-v103", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -294,7 +294,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertIn(visual_track, visuals)
         self.assertIn("university-course-visual-media.js?v=3", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v102", worker)
+        self.assertIn("bw-v103", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
@@ -345,13 +345,13 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
             with self.subTest(feature=feature):
                 self.assertIn(feature, source)
         self.assertGreaterEqual(source.split("const TOPICS=[", 1)[1].split("];", 1)[0].count("','"), 35)
-        self.assertGreaterEqual(source.split("const COURSES=[", 1)[1].split("];", 1)[0].count("{id:"), 10)
+        self.assertGreaterEqual(source.split("const COURSES=[", 1)[1].split("];", 1)[0].count("{id:"), 16)
         self.assertGreaterEqual(source.split("const BOOKS=[", 1)[1].split("];", 1)[0].count("{id:"), 4)
 
     def test_practical_university_artwork_is_loaded_and_cached(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("'./barangel-practical-university.js'", worker)
-        for art in ("engine", "gears", "pump", "solar", "forge", "wood", "weld", "ai", "shamayim", "bezalel", "africa"):
+        for art in ("engine", "gears", "pump", "solar", "forge", "wood", "weld", "ai", "shamayim", "bezalel", "africa", "foundry", "masonry", "textile", "ceramics", "agri", "tools"):
             path = ROOT / "assets" / "practical" / (art + ".svg")
             with self.subTest(art=art):
                 self.assertTrue(path.is_file(), f"Missing course illustration: {path}")
