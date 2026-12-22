@@ -273,6 +273,13 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("host === 'www.dailymotion.com'", tv)
         self.assertIn("host === 'player.vimeo.com'", tv)
 
+    def test_study_discovery_rate_limit_supports_40_topic_refresh(self):
+        app_source = (ROOT / "app.py").read_text(encoding="utf-8")
+        self.assertIn('@auth.rate("content_search", 60, 60)', app_source)
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        topics = media.split("const TOPICS=[", 1)[1].split(" ];", 1)[0]
+        self.assertGreaterEqual(topics.count("["), 40)
+
     def test_university_has_expanded_practical_and_bible_curriculum_tracks(self):
         university = (ROOT / "university.js").read_text(encoding="utf-8")
         for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:"):
