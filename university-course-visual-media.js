@@ -6,9 +6,8 @@
  const safe=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
  const visualCacheKey='barangel_course_visual_cache_v1';
  function visualImage(query){
-  if(window.WONDER_MEDIA_EXPERIENCE&&typeof window.WONDER_MEDIA_EXPERIENCE.findImage==='function')return window.WONDER_MEDIA_EXPERIENCE.findImage(query);
+  const key=String(query||'').toLowerCase();
   let cache={};try{cache=JSON.parse(localStorage.getItem(visualCacheKey)||'{}')}catch(_){}
-  const key=String(query||'').toLowerCase();if(cache[key])return Promise.resolve(cache[key]);
   const remember=v=>{if(!v||!v.url)return null;cache[key]=v;try{localStorage.setItem(visualCacheKey,JSON.stringify(cache))}catch(_){}return v;};
   const commons=()=>fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*',{headers:{Accept:'application/json'}})
    .then(r=>{if(!r.ok)throw new Error('Commons image search unavailable');return r.json()})
@@ -16,9 +15,12 @@
   const openverse=()=>fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(query)+'&page_size=8&mature=false',{headers:{Accept:'application/json'}})
    .then(r=>{if(!r.ok)throw new Error('Openverse image search unavailable');return r.json()})
    .then(d=>{const x=(d.results||[]).find(z=>safe(z.thumbnail||z.url)&&safe(z.foreign_landing_url));if(!x)return null;return remember({url:safe(x.thumbnail||x.url),source:safe(x.foreign_landing_url),creator:String(x.creator||'').slice(0,140),license:String(x.license||'Check licence').toUpperCase()+(x.license_version?' '+x.license_version:''),licenseUrl:safe(x.license_url||''),provider:'Openverse',attribution:String(x.attribution||'').replace(/<[^>]*>/g,'').slice(0,220)});});
-  const webSearch=()=>commons().then(v=>v||openverse()).catch(()=>openverse().catch(()=>null));
-  if(window.BAImageVault&&typeof window.BAImageVault.find==='function')return window.BAImageVault.find(query).then(v=>v||webSearch()).catch(webSearch);
-  return webSearch();
+  const remote=()=>commons().then(v=>v||openverse()).catch(()=>openverse().catch(()=>null));
+  const curated=window.WONDER_MEDIA_EXPERIENCE&&typeof window.WONDER_MEDIA_EXPERIENCE.findImage==='function'
+   ?()=>Promise.resolve(window.WONDER_MEDIA_EXPERIENCE.findImage(query)).catch(()=>null):()=>Promise.resolve(null);
+  const vault=window.BAImageVault&&typeof window.BAImageVault.find==='function'
+   ?()=>Promise.resolve(window.BAImageVault.find(query)).catch(()=>null):()=>Promise.resolve(null);
+  return vault().then(v=>v||((cache[key]&&safe(cache[key].url))?cache[key]:null)||curated()).then(v=>v||remote());
  }
  function generatedCourseArt(title){
   const t=String(title||'').toLowerCase();
