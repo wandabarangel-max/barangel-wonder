@@ -1,6 +1,6 @@
 /* Wonder workspace foundation — additive repair.
    Keep every existing chat feature and visual layer; only establish one reliable viewport layout. */
-:root{--ba-workspace-top:var(--top,72px)}
+:root{--ba-workspace-top:calc(var(--top,72px) + env(safe-area-inset-top))}
 #v-wonder.view.on{
   position:fixed!important;
   inset:var(--ba-workspace-top) 0 calc(var(--ba-nav-height,68px) + env(safe-area-inset-bottom)) 0!important;
