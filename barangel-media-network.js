@@ -141,16 +141,16 @@
   }
   renderSaved(section);panel.innerHTML='<h3>Saved videos, images and courses</h3><div class="ba-media-saved" id="ba-media-saved"></div>';renderSaved(section);
  }
- async function searchVideos(q,panel){
-  const box=$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching approved video lessons…</div>';
+ async function searchVideos(q,panel,target){
+  const box=target||$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching approved video lessons…</div>';
   try{
    const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+' hands-on practical project build animation documentary course')+'&src=all',{timeout:90000});
    const rows=Object.values(data.results||{}).flat();
    renderVideoRows(rows,box,q);
   }catch(err){box.innerHTML='<div class="ba-media-empty">The approved video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
  }
- async function searchImages(q,panel){
-  const box=$('#ba-media-image-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching Wikimedia Commons…</div>';
+ async function searchImages(q,panel,target){
+  const box=target||$('#ba-media-image-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching Wikimedia Commons…</div>';
   try{const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=720&format=json&origin=*';const res=await fetch(url,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('Image search unavailable');const data=await res.json();const rows=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl).slice(0,18);box.innerHTML=rows.length?rows.map(x=>{const info=x.imageinfo[0],src=info.thumburl,original=info.descriptionurl||info.url;return '<article class="ba-media-card"><img class="ba-media-thumb" loading="lazy" src="'+esc(src)+'" alt="'+esc(x.title)+'"><h3>'+esc(x.title.replace(/^File:/,''))+'</h3><p>Wikimedia Commons · check the original licence and attribution.</p><div class="ba-media-card-actions"><a class="btn gold sm" href="'+esc(original)+'" target="_blank" rel="noopener noreferrer">View source & licence ↗</a><button class="btn sm" data-ba-media-save-url="'+esc(original)+'" data-ba-media-title="'+esc(x.title.replace(/^File:/,''))+'" data-ba-media-topic="Wikimedia Commons image">Save reference</button></div></article>'}).join(''):'<div class="ba-media-empty">No image results found. Try another phrase.</div>'}catch(e){box.innerHTML='<div class="ba-media-empty">Online image search could not connect. You can still browse Wikimedia Commons directly: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">open Commons ↗</a></div>'}
  }
  function onClick(e){
