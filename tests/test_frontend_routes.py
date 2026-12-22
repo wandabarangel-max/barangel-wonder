@@ -254,7 +254,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_media_library_keeps_non_youtube_video_sources_and_loads_more(self):
         media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
-        self.assertIn("function isVideoResult", media)
+        self.assertIn("const isVideoResult", media)
         self.assertIn("const key=id||embed||url", media)
         self.assertIn("data-ba-media-more", media)
         self.assertIn("unique.slice(0,240)", media)
