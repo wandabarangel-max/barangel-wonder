@@ -11,7 +11,7 @@
   ['Electrical & energy','electrical circuits motors generators batteries solar energy'],
   ['CAD & manufacturing','AutoCAD FreeCAD engineering drawing CAD CAM manufacturing'],
   ['Python & AI','Python programming artificial intelligence machine learning robotics'],
-  ['African innovation','African engineering innovation agriculture water energy manufacturing']
+  ['African innovation','African engineering innovation agriculture water energy manufacturing'],['Hands-on builds','hands on engineering workshop project build fabrication assembly testing'],['Animated explainers','animated engineering explainer mechanism engine thermodynamics fluid simulation'],['Documentaries','engineering documentary industrial manufacturing invention history'],['Automotive projects','car design vehicle systems chassis powertrain CAD engineering project']
  ];
  const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(_){return[]}};
  const persist=x=>{try{localStorage.setItem(STORE,JSON.stringify(x.slice(0,250)))}catch(_){BW.toast('Saved media storage is full. Export or remove older references.')}};
@@ -22,7 +22,7 @@
  function build(root){
   if(!root||root.querySelector('#ba-media-network'))return;
   const section=document.createElement('section');section.id='ba-media-network';section.className='ba-media-network';
-  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL MEDIA & LEARNING ARCHIVE</span><h2>Watch, explore and save</h2><p>Discover online video lessons, course lectures, engineering demonstrations, Bible study media and visual references. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="channels">Channels</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
+  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL MEDIA & LEARNING ARCHIVE</span><h2>Watch, explore and save</h2><p>Discover online video lessons, course lectures, engineering demonstrations, Bible study media and visual references. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
   root.appendChild(section);section.addEventListener('click',onClick);showTab(section,'videos');
  }
  function resourceCards(rows){
@@ -42,11 +42,24 @@
   const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>2);
   return words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0)+(item.channel_name?1:0);
  }
+
  function renderVideoRows(rows,box,query){
   const unique=[],seen=new Set();
-  rows.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});}});
+  rows.forEach(x=>{
+   const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
+   if(!id&&!embed)return;
+   const key=id||url||embed;if(!key||seen.has(key))return;seen.add(key);
+   unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
+  });
   unique.sort((a,b)=>b.score-a.score);
-  box.innerHTML=unique.length?unique.slice(0,16).map(x=>'<article class="ba-media-card"><img class="ba-media-thumb" loading="lazy" src="'+esc(x.thumb||('https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg'))+'" alt=""><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Approved educational source')+'</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play</button><button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button><button class="btn sm" data-ba-media-tutor="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Study with AI tutor</button></div></article>').join(''):'<div class="ba-media-empty">No approved playable video results were returned. Try a more specific engineering topic or browse the curated course library.</div>';
+  box.innerHTML=unique.length?unique.slice(0,24).map(x=>{
+   const isYT=!!x.id;
+   const play=isYT
+    ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play</button>'
+    : '<button class="btn gold sm" data-ba-media-play-url="'+esc(x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play</button>';
+   const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
+   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Approved learning media')+'</p><div class="ba-media-card-actions">'+play+'<a class="btn sm" href="'+esc(x.url||x.embed_url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(x.url||x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
+  }).join(''):'<div class="ba-media-empty">No matching videos were found across connected sources. Try another topic or browse guided projects and course libraries.</div>';
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
@@ -59,7 +72,7 @@
   const queries=TOPICS;
   try{
    const results=await Promise.all(queries.map(async t=>{
-    const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=video',{timeout:60000});
+    const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000});
     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
    }));
    const merged=results.flat(),unique=[],seen=new Set();
@@ -79,6 +92,11 @@
    $('#ba-media-video-form',panel).onsubmit=e=>{e.preventDefault();searchVideos($('#ba-media-video-query',panel).value.trim(),panel)};
    discoverRecommendations(section);return;
   }
+
+  if(tab==='projects'){
+   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">FROM CONCEPT TO WORKING SYSTEM</span><h3>Guided engineering project pathways</h3><p>Each pathway connects theory, design, CAD, calculations, simulation, project evidence and supervised workshop milestones. Physical fabrication and testing belong in qualified, properly equipped learning environments.</p></div></div><div class="ba-media-card-grid" id="ba-media-project-courses"><div class="ba-media-empty">Loading guided project pathways…</div></div>';
+   BW.data('barangel_project_courses',[]).then(rows=>{const box=$('#ba-media-project-courses',panel);if(!box)return;box.innerHTML=(Array.isArray(rows)?rows:[]).map(x=>'<article class="ba-media-card"><div class="ba-media-resource-type">'+esc(x.level||'Guided project')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary||'')+'</p><div class="ba-media-resource-meta">'+esc((x.stages||[]).length)+' learning stages · '+esc(x.domains||'Engineering')+'</div><details><summary>View project stages</summary><ol>'+((x.stages||[]).map(s=>'<li><b>'+esc(s.title)+'</b><p>'+esc(s.outcome||'')+'</p><span>'+esc(s.mode||'Study')+'</span></li>').join(''))+'</ol></details><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-project-search="'+esc(x.search_query||x.title)+'">Find practical media</button></div></article>').join('')||'<div class="ba-media-empty">Project pathways are not available yet.</div>';}).catch(()=>{$('#ba-media-project-courses',panel).innerHTML='<div class="ba-media-empty">Project pathways could not load while offline. Reconnect and retry.</div>'});return;
+  }
   if(tab==='learning'){
    panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">OPEN KNOWLEDGE · BARANGEL APPROVED</span><h3>Free courses, textbooks, documentation and virtual lab resources</h3><p>Curated learning destinations for engineering, Python, AI, CAD, simulation and research. Open inside Wonder first; publishers that block frames can be continued in Wonder Browser.</p></div></div><div class="ba-media-card-grid" id="ba-media-learning-resources"><div class="ba-media-empty">Loading learning catalogue…</div></div>';
    BW.data('learning_resources',[]).then(rows=>{const box=$('#ba-media-learning-resources',panel);if(box)box.innerHTML=resourceCards((Array.isArray(rows)?rows:[]));}).catch(()=>{$('#ba-media-learning-resources',panel).innerHTML='<div class="ba-media-empty">The bundled learning catalogue could not be loaded. Reconnect and refresh the app.</div>'});return;
@@ -93,7 +111,7 @@
  async function searchVideos(q,panel){
   const box=$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching approved video lessons…</div>';
   try{
-   const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+' lecture tutorial demonstration course')+'&src=video',{timeout:90000});
+   const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+' hands-on practical project build animation documentary course')+'&src=all',{timeout:90000});
    const rows=Object.values(data.results||{}).flat();
    renderVideoRows(rows,box,q);
   }catch(err){box.innerHTML='<div class="ba-media-empty">The approved video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
@@ -104,6 +122,7 @@
  }
  function onClick(e){
   const tab=e.target.closest('[data-ba-media-tab]');if(tab){showTab(tab.closest('.ba-media-network'),tab.dataset.baMediaTab);return}
+  const projectSearch=e.target.closest('[data-ba-media-project-search]');if(projectSearch){openTopic(projectSearch.dataset.baMediaProjectSearch);return}
   const refresh=e.target.closest('[data-ba-media-refresh]');if(refresh){discoverRecommendations(refresh.closest('.ba-media-network'),true);return}
   const play=e.target.closest('[data-ba-media-play]');if(play){playInline(play.dataset.baMediaPlay,play.dataset.baMediaTitle,play.closest('#ba-media-panel'),play.dataset.baMediaTopic);return}
   const playlist=e.target.closest('[data-ba-media-play-url]');if(playlist){const panel=playlist.closest('#ba-media-panel');panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">BARANGEL CHANNEL PLAYER</span><h3>'+esc(playlist.dataset.baMediaTitle)+'</h3></div><button class="btn sm" data-ba-media-tab="channels">← Back to channels</button></div><iframe class="ba-media-frame" src="'+esc(playlist.dataset.baMediaPlayUrl)+'" title="'+esc(playlist.dataset.baMediaTitle)+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe><p class="ba-media-note">If this broadcaster blocks embedded playback, open it in Wonder Browser or its official website.</p>';return}
