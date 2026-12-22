@@ -98,7 +98,7 @@
       actions.append(up, down, remove); row.append(label, input, actions); list.append(row);
     };
     if (existing.length) existing.forEach((url, i) => addRow(url, i === 0 ? 'Primary backend' : 'Alternative backend ' + (i + 1)));
-    else { addRow('https://barangel-wonder.onrender.com', 'Render · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
+    else { addRow('https://barangel-wonder.vercel.app', 'Vercel · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
     $('#cn-add').onclick = () => addRow('', 'Additional backend');
     $('#cn-save').onclick = () => {
       const values = [...list.querySelectorAll('.cn-backend-url')].map(el => el.value.trim().replace(/\/+$/, '')).filter(Boolean);
