@@ -1,5 +1,5 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v59';
+const VERSION = 'bw-v60';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
@@ -8,7 +8,7 @@ const SHELL = [
   './university.js', './university-course-workspaces.js', './university-course-workspaces.css', './university-curriculum.js', './university-curriculum.css', './data/university_curriculum.json', './agents.js', './workspace.js', './explore.js', './hub.js',
   './brain-ui.js', './public-experience.js', './fresh-websites.js',
   './learning-network.js', './research-workspace.js', './wonder-experience.js', './barangel-labs.js', './barangel-library.js', './barangel-content.js', './barangel-worlds.js', './barangel-royal-navigation.js', './contact.js', './shamayim-academy.js', './shamayim-academy.css', './wonder-command-centre.js', './wonder-command-centre.css', './barangel-media-network.js', './barangel-media-network.css', './barangel-engineering-centre.js', './barangel-engineering-centre.css', './barangel-inventor-laboratory.js', './barangel-inventor-laboratory.css', './barangel-ai-tutor-network.js', './barangel-ai-tutor-network.css',
-  './data/barangel_links.json', './data/barangel_channels.json', './data/barangel_articles.json', './data/images.json', './data/technology.json', './data/universe.json', './data/open_source_labs.json', './data/free_api_catalog.json',
+  './data/barangel_links.json', './data/barangel_channels.json', './data/barangel_articles.json', './data/images.json', './data/technology.json', './data/universe.json', './data/kingdom.json', './data/open_source_labs.json', './data/free_api_catalog.json',
   './wonder-ai.jpg', './hero-tech.jpg', './barangel-lab.jpg', './afro-supercar.jpg',
   './tech-ai.jpg', './tech-automotive.jpg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', event => {
       }
       return response;
     } catch (_) {
-      const cached = await caches.match(request);
+      const cached = await caches.match(request, { ignoreSearch: true });
       if (cached) return cached;
       if (request.mode === 'navigate') return (await caches.match('./index.html')) || Response.error();
       return Response.error();
