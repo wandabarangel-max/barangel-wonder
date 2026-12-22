@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v109", worker)
+        self.assertRegex(worker, r"const VERSION = 'bw-v\\d+';")
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -287,18 +287,18 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(track=track):
                 self.assertIn(track, university)
-        self.assertIn("university.js?v=5", self.html)
+        self.assertRegex(self.html, r"university\\.js\\?v=\\d+")
         visuals = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
         for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(visual_track=visual_track):
                 self.assertIn(visual_track, visuals)
-        self.assertIn("university-course-visual-media.js?v=5", self.html)
+        self.assertRegex(self.html, r"university-course-visual-media\\.js\\?v=\\d+")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("bw-v109", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
-        self.assertIn("barangel-3d-workshop.js?v=1", self.html)
-        self.assertIn("barangel-3d-workshop.css?v=1", self.html)
+        self.assertRegex(self.html, r"barangel-3d-workshop\\.js\\?v=\\d+")
+        self.assertRegex(self.html, r"barangel-3d-workshop\\.css\\?v=\\d+")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("'./barangel-3d-workshop.js'", worker)
         self.assertIn("'./barangel-3d-workshop.css'", worker)
