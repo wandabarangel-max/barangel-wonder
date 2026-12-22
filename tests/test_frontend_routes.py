@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v86", worker)
+        self.assertIn("bw-v87", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -239,6 +239,15 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertTrue((ROOT / asset).is_file())
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn("Object.assign({}, BW.images || {}, images || {})", app)
+
+
+    def test_install_invitation_does_not_block_site_navigation(self):
+        js = (ROOT / "wonder-experience.js").read_text(encoding="utf-8")
+        css = (ROOT / "wonder-experience.css").read_text(encoding="utf-8")
+        self.assertIn("setTimeout(showInstallDialog,6000)", js)
+        self.assertNotIn('aria-modal="true" aria-labelledby="ba-install-title"', js)
+        self.assertIn("pointer-events:none", css)
+        self.assertIn(".ba-install-card{position:relative;pointer-events:auto", css)
 
 
 if __name__ == "__main__":
