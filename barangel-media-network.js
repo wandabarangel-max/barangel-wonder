@@ -80,7 +80,7 @@
   rows.forEach(x=>{
    const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
    const kind=String(x.kind||'').toLowerCase();
-   if(!id&&!embed&&kind!=='video')return;
+   if(!id&&!embed&&kind!=='video'&&!(kind==='social'&&['instagram','tiktok'].includes(String(x.platform||'').toLowerCase())))return;
    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
    unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
   });
@@ -97,7 +97,7 @@
    const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
    return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
   }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
-  if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
+  box.insertAdjacentHTML('afterbegin','<p class="ba-media-note">Distinct educational media found in this discovery batch: <b>'+unique.length+'</b> · library target: <b>209+</b>. Results include supported video platforms and social video sources; playback restrictions remain with each publisher.</p>');\n  if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
   else if(unique.length)box.insertAdjacentHTML('beforeend','<p class="ba-media-note">Showing all '+unique.length+' matching video resources from the current discovery results.</p>');
  }
  async function discoverRecommendations(section,force=false){
