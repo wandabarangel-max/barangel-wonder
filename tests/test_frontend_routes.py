@@ -264,6 +264,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
         self.assertIn("data/barangel_channels.json?tv=", tv)
         self.assertIn("await response.json()", tv)
+        self.assertIn("host === 'www.dailymotion.com'", tv)
+        self.assertIn("host === 'player.vimeo.com'", tv)
 
     def test_university_has_expanded_practical_and_bible_curriculum_tracks(self):
         university = (ROOT / "university.js").read_text(encoding="utf-8")
