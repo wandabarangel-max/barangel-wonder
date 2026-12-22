@@ -138,6 +138,40 @@ if (Capacitor.isNativePlatform()) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installUi, { once: true });
   else installUi();
 
+  const handleAuthDeepLink = async url => {
+    try {
+      const incoming = new URL(url);
+      if (incoming.protocol !== 'com.barangel.wonderai:' || incoming.hostname !== 'auth') return;
+      const client = window.BW?.supabase?.client;
+      if (!client) throw new Error('Wonder account service is still starting. Reopen the app and try the sign-in link again.');
+      const params = new URLSearchParams((incoming.hash || incoming.search).replace(/^[#?]/, ''));
+      const code = params.get('code');
+      if (code) {
+        const { error } = await client.auth.exchangeCodeForSession(code);
+        if (error) throw error;
+      } else if (params.get('access_token') && params.get('refresh_token')) {
+        const { error } = await client.auth.setSession({
+          access_token: params.get('access_token'),
+          refresh_token: params.get('refresh_token')
+        });
+        if (error) throw error;
+      } else if (params.get('token_hash')) {
+        const { error } = await client.auth.verifyOtp({
+          token_hash: params.get('token_hash'),
+          type: params.get('type') || 'email'
+        });
+        if (error) throw error;
+      } else {
+        throw new Error('The sign-in link did not contain a recognised session token.');
+      }
+      window.BW?.toast?.('Wonder account connected.');
+    } catch (error) {
+      window.BW?.toast?.(error.message || 'Could not complete account sign-in.');
+    }
+  };
+  App.addListener('appUrlOpen', ({ url }) => handleAuthDeepLink(url)).catch(() => {});
+  App.getLaunchUrl().then(launch => { if (launch?.url) handleAuthDeepLink(launch.url); }).catch(() => {});
+
   App.addListener('backButton', ({ canGoBack }) => {
     if (canGoBack) history.back();
     else window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
