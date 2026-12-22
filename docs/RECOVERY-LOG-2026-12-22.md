@@ -128,3 +128,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 33. Connected Media Hub video-result normalization to the existing `BW.universalPlayer.embedFor()` resolver. Search results now attempt supported YouTube, Vimeo, Dailymotion, TikTok, Instagram, Rumble, PeerTube and Internet Archive embed patterns before falling back to the original publisher link. This reuses the app's existing provider-aware resolver instead of maintaining a second incomplete list.
 34. Unsupported provider pages are now labelled `Open original video` rather than `Open in Wonder`, avoiding a false promise that an information page is a playable video. Refreshed the Media Hub script query token and advanced the PWA cache to `bw-v111`.
 35. JavaScript syntax validation passed. This still requires live provider tests on Android; provider embedding, account sign-in and regional restrictions can prevent playback even when a valid embed URL is generated.
+
+
+## 3D Workshop camera and Android interaction audit
+
+36. Inspected the native WebGL Workshop renderer and found the orbit camera was being transformed twice: yaw and pitch already changed the camera position, then the same orbit angles were applied again through a second view rotation matrix. Removed the redundant transform so drag orbit is applied once and the camera consistently looks at the model.
+37. Confirmed the Workshop canvas has `touch-action:none`, pointer capture for drag orbit, wheel zoom, responsive mobile layout, and pauses the animation when the page becomes hidden. The gear model, shaft, machined block and bracket remain available; gear calculations remain ideal kinematics only.
+38. Passed JavaScript syntax compilation for the updated WebGL module. Updated its script cache token and the PWA shell to `bw-v112`. This is a source-level correction; actual WebGL rendering, touch gestures, performance and Android install behaviour still need a live browser/device test after deployment.
