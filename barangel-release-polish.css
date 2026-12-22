@@ -1,0 +1,65 @@
+/* barAngel Wonder — visible design polish and persistent navigation.
+   This layer enhances existing sections; it never hides routes or content. */
+:root{
+  --ba-polish-gold:#f3d58b;
+  --ba-polish-line:rgba(226,190,105,.34);
+  --ba-polish-panel:rgba(10,20,38,.88);
+}
+#nav{
+  position:fixed!important;
+  inset:auto 0 0 0!important;
+  width:auto!important;
+  height:calc(var(--nav) + env(safe-area-inset-bottom))!important;
+  padding:0 4px env(safe-area-inset-bottom)!important;
+  display:flex!important;
+  flex-direction:row!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform:none!important;
+  pointer-events:auto!important;
+  z-index:90!important;
+  background:linear-gradient(180deg,rgba(13,31,55,.98),rgba(4,9,19,.99))!important;
+  border-top:1px solid var(--ba-polish-gold)!important;
+  box-shadow:0 -12px 34px rgba(0,0,0,.42)!important;
+}
+#nav button{flex:1!important;min-width:0!important;min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:#c5cede!important}
+#nav button.on{color:#ffe6a6!important;background:linear-gradient(180deg,rgba(195,151,66,.18),rgba(64,45,94,.26))!important;border-radius:12px 12px 0 0}
+#nav button svg{width:22px;height:22px}
+main{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px)!important;padding-left:0!important}
+.view{min-height:calc(100dvh - var(--top) - var(--nav) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.view.on{display:block!important;visibility:visible!important;opacity:1!important}
+.hero{min-height:clamp(350px,58vh,560px);border-radius:24px;background:#081426}
+.hero::after{background:linear-gradient(90deg,rgba(4,9,20,.88),rgba(4,9,20,.35) 70%),linear-gradient(0deg,rgba(4,9,20,.94),transparent 68%)}
+.hero-in{max-width:780px;padding:clamp(20px,4vw,42px)}
+.hero h1{font-size:clamp(3rem,10vw,5.8rem);letter-spacing:.035em;text-shadow:0 8px 28px rgba(0,0,0,.55)}
+.hero .sub{font-size:clamp(1rem,2vw,1.2rem);line-height:1.7}
+.motto{border-color:var(--ba-polish-gold);background:linear-gradient(105deg,#0d203b,#201535 60%,#101b2d);font-size:.92rem;padding:18px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.tile{min-height:145px;padding:18px;background:linear-gradient(145deg,rgba(19,42,70,.96),rgba(13,15,32,.98))!important;border-color:var(--ba-polish-line)!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile b{font-size:1rem;color:#fff0cb}
+.tile small{font-size:.82rem;line-height:1.5}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--ba-polish-gold)!important;box-shadow:0 14px 34px rgba(0,0,0,.36),0 0 22px rgba(225,182,91,.12)}
+.ba-home-learning{margin:30px 0;padding:clamp(16px,3vw,28px);border:1px solid var(--ba-polish-line);border-radius:22px;background:linear-gradient(145deg,rgba(17,43,73,.88),rgba(22,13,39,.94));box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.ba-home-learning>header>span{font-size:.72rem;letter-spacing:.2em;color:var(--ba-polish-gold)}
+.ba-home-learning>header h2{font-size:clamp(1.45rem,4vw,2.1rem);margin:8px 0}
+.ba-home-learning>header p{max-width:780px;color:#c5cede;line-height:1.7}
+.ba-home-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:18px}
+.ba-home-path{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:180px;padding:18px;text-align:left;border:1px solid var(--ba-polish-line);border-radius:16px;background:linear-gradient(145deg,rgba(10,25,45,.96),rgba(34,20,51,.92));transition:transform .2s,border-color .2s}
+.ba-home-path:hover,.ba-home-path:focus-visible{transform:translateY(-3px);border-color:var(--ba-polish-gold)}
+.ba-home-path>b{font-size:.68rem;letter-spacing:.12em;color:var(--ba-polish-gold)}
+.ba-home-path>strong{font-family:Georgia,serif;font-size:1.16rem;color:#fff0cc}
+.ba-home-path>small{line-height:1.55;color:#c5cede}
+.ba-home-path>span{margin-top:auto;color:#f3d58b;font-weight:700;font-size:.82rem}
+.card,.post,.chan,.ba-media-card,.ba-world-card{border-radius:18px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f3d58b;outline-offset:3px}
+@media(min-width:900px){
+  #nav{inset:auto 0 0 0!important;width:auto!important;height:68px!important;flex-direction:row!important}
+  main{padding-left:0!important;padding-bottom:82px!important}
+  #nav button{flex:1!important;min-height:60px!important}
+}
+@media(max-width:380px){
+  #logo{width:92px!important}
+  #nav button{font-size:.62rem!important}
+  #nav button svg{width:20px;height:20px}
+  .hero-in{padding:18px}
+}

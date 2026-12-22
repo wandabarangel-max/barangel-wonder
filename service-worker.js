@@ -1,8 +1,8 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v78';
+const VERSION = 'bw-v79';
 const SHELL = [
   './', './index.html', './manifest.json',
-  './style.css', './header-layout.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './barangel-heavenly-royal.css', './barangel-operational-pages.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
+  './style.css', './barangel-release-polish.css', './header-layout.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './barangel-heavenly-royal.css', './barangel-operational-pages.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
   './workspace.css', './barangel-identity.css', './learning-network.css',
   './config.js', './core.js', './supabase-client.js?v=2', './gen.js', './app.js', './chat.js', './studio.js',
   './university.js', './university-course-workspaces.js', './university-course-workspaces.css', './university-course-visual-media.js', './university-course-visual-media.css', './university-curriculum.js', './university-curriculum.css', './data/university_curriculum.json', './agents.js', './workspace.js', './explore.js', './hub.js',
