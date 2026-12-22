@@ -29,7 +29,7 @@ main{padding-top:calc(var(--top) + env(safe-area-inset-top))!important}
   #ba-menu-button{width:42px!important;height:42px!important;min-width:42px!important;flex-basis:42px!important}
   #ba-menu-button span{width:18px!important}
 }
-@media(max-width:380px){
+@media(max-width:420px){
   #topbar{gap:6px!important;padding-left:8px!important;padding-right:8px!important}
   #logo{width:88px!important;flex-basis:88px!important}
   #topsearch{min-width:58px!important}
