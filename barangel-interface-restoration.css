@@ -1,0 +1,89 @@
+/* barAngel Wonder — R3 interface restoration.
+   Preserve the mature cinematic chat, full composer and persistent lower navigation. */
+:root{
+  --ba-ink:#090a0f;--ba-panel:#12131b;--ba-panel-2:#191522;
+  --ba-violet:#38205f;--ba-violet-2:#4b3272;--ba-gold:#f2cc69;
+  --ba-nav-height:68px;
+}
+html,body{min-height:100%;background:var(--ba-ink)}
+main{padding-bottom:calc(var(--ba-nav-height) + env(safe-area-inset-bottom) + 12px)!important;padding-left:0!important}
+#nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  width:100%!important;height:var(--ba-nav-height)!important;
+  min-height:var(--ba-nav-height)!important;max-height:none!important;
+  display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:space-around!important;
+  padding:5px 5px env(safe-area-inset-bottom)!important;gap:3px!important;
+  z-index:220!important;visibility:visible!important;opacity:1!important;transform:none!important;
+  background:linear-gradient(180deg,#171421 0%,#090a0f 100%)!important;
+  border-top:1px solid rgba(242,204,105,.55)!important;
+  box-shadow:0 -10px 30px rgba(0,0,0,.48)!important;
+}
+#nav button{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;height:100%!important;min-height:54px!important;
+  margin:0!important;padding:5px 2px!important;border:1px solid transparent!important;border-radius:11px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  background:transparent!important;color:#b9b5c2!important;font-size:.68rem!important;line-height:1.1!important;
+  white-space:nowrap!important;box-shadow:none!important;
+}
+#nav button [data-i],#nav button svg{display:block!important;width:21px!important;height:21px!important;flex:none!important}
+#nav button.on{background:linear-gradient(145deg,rgba(83,55,119,.5),rgba(28,23,38,.8))!important;border-color:rgba(242,204,105,.38)!important;color:#f5d987!important}
+#nav button:focus-visible{outline:2px solid var(--ba-gold)!important;outline-offset:-2px!important}
+
+/* Chat must remain a full-height application workspace, not a generic block page. */
+#v-wonder.view.on{
+  display:flex!important;flex-direction:column!important;position:relative!important;
+  width:100%!important;max-width:none!important;min-height:0!important;
+  height:calc(100dvh - var(--top) - var(--ba-nav-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - var(--top) - var(--ba-nav-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;padding:0!important;margin:0!important;
+  background:#090a0f!important;
+}
+#v-wonder .wtabs{display:flex!important;flex:0 0 auto!important;min-height:42px!important}
+#v-wonder .wgrid{display:flex!important;flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+#v-wonder .wchat.wpane.on{display:flex!important;flex:1 1 100%!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+#v-wonder .chat-head{flex:0 0 auto!important;min-height:54px!important}
+#v-wonder .msgs{display:flex!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#v-wonder .chips{flex:0 0 auto!important;min-height:42px!important}
+#v-wonder .tray{flex:0 0 auto!important;max-height:90px!important;overflow-x:auto!important;overflow-y:hidden!important}
+#v-wonder .composer{
+  position:relative!important;z-index:2!important;display:flex!important;visibility:visible!important;opacity:1!important;
+  flex:0 0 auto!important;min-height:66px!important;width:100%!important;
+  margin:0!important;padding:10px 12px max(10px,env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,#15121d,#0e0c13)!important;
+  border-top:1px solid rgba(242,204,105,.32)!important;
+}
+#v-wonder #inp{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;min-height:46px!important;
+  max-height:160px!important;resize:none!important;color:#f5f1e8!important;
+  background:#1b1722!important;border:1px solid rgba(242,204,105,.38)!important;
+  border-radius:14px!important;font-size:16px!important;
+}
+#v-wonder #b-attach,#v-wonder #b-go{display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
+#v-wonder #b-go{background:linear-gradient(145deg,#f3d47e,#b68a32)!important;color:#17110a!important}
+#v-wonder .recbar{display:none}
+#v-wonder .recbar.on{display:flex!important}
+#v-wonder .wpane.wbrowse.on,#v-wonder .wpane.wwatch.on{display:flex!important;flex:1 1 100%!important;min-height:0!important;overflow:auto!important}
+#v-wonder .chat-head,#v-wonder .chips{background-color:#111019!important}
+#v-wonder .msg.ai{background:linear-gradient(145deg,#191621,#111018)!important;border-color:rgba(242,204,105,.2)!important}
+#v-wonder .msg.user{background:linear-gradient(135deg,#40235f,#241538)!important}
+#v-wonder .ch-info b{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:.035em!important}
+#v-wonder .composer textarea::placeholder{color:#a9a2b2!important}
+.ba-nav-panel{z-index:221!important}
+@media(min-width:900px){
+  :root{--ba-nav-height:72px}
+  main{padding-left:0!important;padding-bottom:84px!important}
+  #nav{height:72px!important}
+  #nav button{flex-direction:row!important;gap:9px!important;font-size:.78rem!important}
+  #nav button [data-i],#nav button svg{width:20px!important;height:20px!important}
+}
+@media(max-width:380px){
+  :root{--ba-nav-height:64px}
+  #nav{height:64px!important;padding-left:2px!important;padding-right:2px!important}
+  #nav button{font-size:.61rem!important;gap:2px!important}
+  #nav button [data-i],#nav button svg{width:19px!important;height:19px!important}
+  #v-wonder .chat-head{gap:5px!important;padding:7px!important}
+  #v-wonder .chat-head .pill{padding:5px 7px!important;font-size:.66rem!important}
+  #v-wonder .composer{gap:6px!important;padding-left:7px!important;padding-right:7px!important}
+}
+@media(prefers-reduced-motion:reduce){#nav button{transition:none!important}}
