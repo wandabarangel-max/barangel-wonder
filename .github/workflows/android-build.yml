@@ -74,9 +74,13 @@ jobs:
         working-directory: mobile
         run: npm install --no-audit --no-fund
 
-      - name: Assemble current website into Android web assets
+      - name: Assemble current website and native bridge
         working-directory: mobile
         run: npm run sync:web
+
+      - name: Audit bundled app and offline shell assets
+        working-directory: mobile
+        run: npm run audit:web
 
       - name: Generate native Android project
         working-directory: mobile
