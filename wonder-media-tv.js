@@ -98,6 +98,10 @@
     else window.open(target,'_blank','noopener,noreferrer');
   }
   function videoEmbed(item) {
+    if (BW.universalPlayer && typeof BW.universalPlayer.embedFor === 'function') {
+      const shared = BW.universalPlayer.embedFor(item);
+      if (shared) return shared;
+    }
     if (item.embed_url && safe(item.embed_url)) {
       const host = new URL(item.embed_url).hostname.toLowerCase();
       if (host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com' ||
@@ -117,10 +121,11 @@
   }
   function card(item, index, query) {
     const video = item.kind === 'video' || ['youtube','peertube','archive_video','vimeo','dailymotion'].includes(item.source);
-    const image = item.kind === 'image' && item.thumb;
+    const thumb = safe(item.thumb || item.thumbnail || item.thumbnail_url || item.image_url || (item.source === 'youtube' && item.id ? 'https://img.youtube.com/vi/' + item.id + '/hqdefault.jpg' : ''));
+    const image = item.kind === 'image' && thumb;
     const canPlay = !!videoEmbed(item);
     const status = item.owner_approved ? 'barAngel approved source' : 'Independent source · check publisher';
-    return '<article class="wm-card">' + (image ? '<img src="' + esc(item.thumb) + '" loading="lazy" alt="">' : '') +
+    return '<article class="wm-card">' + (thumb ? '<img src="' + esc(thumb) + '" loading="lazy" alt="' + esc(item.title || 'Learning media') + '">' : '') +
       '<div class="wm-card-meta"><span>' + esc(item.source || item.kind || 'Resource') + '</span><span>' + (item.owner_approved ? 'APPROVED' : 'DISCOVERY') + '</span></div>' +
       '<h3>' + esc(item.title || 'Untitled resource') + '</h3><p>' + esc(item.snippet || item.description || status) + '</p>' +
       (item.license ? '<small>Licence: ' + esc(item.license) + ' · verify reuse terms at source.</small>' : '') +
@@ -247,6 +252,10 @@
       const box = panel.querySelector('#wm-tv-player');
       if (!item || !box) return;
       const embed = item.embed_url && safe(item.embed_url);
+      if (BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
+        BW.universalPlayer.open({...item, topic:item.area || item.category || 'Live channel'});
+        return;
+      }
       if (embed && /youtube-nocookie\.com|archive\.org|peertube\.tv|tchncs\.de|diode\.zone/.test(new URL(embed).hostname)) {
         box.innerHTML = '<div class="wm-player-top"><div><small>NOW PLAYING · CHANNEL</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
         return;
