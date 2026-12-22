@@ -12,17 +12,31 @@ This project uses Supabase for private user data, account sessions, the contact 
 
 The database schema and policies are already applied to the hosted project. User-owned tables and storage objects are protected with RLS. Public contact submissions are insert-only; the public role cannot read the inbox.
 
-## One dashboard setting still required for email sign-in
+## Email OTP sign-in configuration
 
-In Supabase Dashboard → Authentication → URL Configuration:
+Wonder now uses a six-digit email verification code. The app does not pass a browser redirect URL when requesting the code, so the login flow no longer depends on a localhost callback or email-link deep linking.
 
-1. Set Site URL to `https://barangel-wonder.vercel.app`.
-2. Add these Redirect URLs:
-   - `https://barangel-wonder.vercel.app/**`
-   - `https://wandabarangel-max.github.io/barangel-wonder/**`
-3. Save the settings.
+In Supabase Dashboard → Authentication → Email Templates, set **both** templates below to send the code:
 
-The app sends passwordless email sign-in links. Email delivery and confirmation depend on the Supabase Auth email provider and its configured rate limits.
+**Magic Link** template:
+```html
+<h2>Your Wonder AI sign-in code</h2>
+<p>Enter this six-digit code in Wonder AI to sign in:</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+<p>If you did not request this code, you can ignore this email.</p>
+```
+
+**Confirm sign up** template:
+```html
+<h2>Confirm your Wonder AI account</h2>
+<p>Enter this six-digit code in Wonder AI to verify your email:</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+<p>If you did not request this code, you can ignore this email.</p>
+```
+
+Use the `{{ .Token }}` variable, not `{{ .ConfirmationURL }}`, in both templates. Supabase uses the confirmation template for new or unconfirmed addresses when email confirmations are enabled; leaving a link in either template can still produce a link instead of a code.
+
+The app sends the code with Supabase Auth and verifies it in-app using `verifyOtp({ email, token, type: 'email' })`. Supabase controls delivery limits and code expiry.
 
 ## Data behaviour
 
