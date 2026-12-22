@@ -38,15 +38,15 @@ class BarAngelCoreTests(unittest.TestCase):
         self.assertTrue(vimeo[0]["url"].startswith("https://vimeo.com/search?"))
         self.assertTrue(daily[0]["url"].startswith("https://www.dailymotion.com/search/"))
         self.assertTrue(instagram[0]["url"].startswith("https://www.instagram.com/"))
-        self.assertEqual(vimeo[0]["kind"], "video")
-        self.assertEqual(daily[0]["kind"], "video")
+        self.assertEqual(vimeo[0]["kind"], "source_search")
+        self.assertEqual(daily[0]["kind"], "source_search")
 
     @patch.object(resource_engine, "_get", side_effect=RuntimeError("offline"))
     def test_peertube_has_a_federated_search_fallback(self, _get):
         rows = resource_engine.peertube("hydraulic pump repair")
         self.assertTrue(rows)
         self.assertIn("peertube.tv/search?search=", rows[0]["url"])
-        self.assertEqual(rows[0]["kind"], "video")
+        self.assertEqual(rows[0]["kind"], "source_search")
 
     def test_source_normalisation_does_not_invent_license_or_date(self):
         row = source_engine.normalise({"title": "Test", "url": "https://example.org/a"})
