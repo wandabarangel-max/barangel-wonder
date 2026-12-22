@@ -421,7 +421,7 @@ def site_search(q, domain, source, n=6, platform=None):
             social = platform in ("instagram", "tiktok")
             out.append(_result(source, platform.title() + " search page for " + q, search_url,
                 "Open the platform's own search page. Individual posts may require sign-in or may restrict embedding.",
-                kind="social" if social else "video", platform=platform,
+                kind="social" if social else "source_search", platform=platform,
                 playback="Original platform only; publisher controls playback and embedding."))
     return out
 
@@ -545,7 +545,7 @@ def peertube(q, n=8):
         search_url = "https://peertube.tv/search?search=" + quote(q)
         out.append(_result("peertube", "PeerTube search for " + q, search_url,
             "No direct PeerTube instance results were returned. Open the federated network search to browse matching educational videos.",
-            kind="video", platform="peertube", playback="Open on PeerTube; availability depends on the selected instance."))
+            kind="source_search", platform="peertube", playback="Open on PeerTube; availability depends on the selected instance."))
     return out[:n]
 
 
