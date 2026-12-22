@@ -78,7 +78,7 @@
   setTimeout(function(){
     var root=document.querySelector('.view.on');
     if(!root){
-      var name=(location.hash||'#home').replace(/^#\\/?/,'').split('/')[0]||'home';
+      var name=(location.hash||'#home').replace(/^#\/?/, '').split('/')[0]||'home';
       root=document.getElementById('v-'+name)||document.getElementById('v-home');
       document.querySelectorAll('.view').forEach(function(view){view.classList.toggle('on',view===root);});
     }
