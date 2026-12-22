@@ -36,7 +36,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-build-${{ github.ref }}
@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   android:
-    name: Build Android APK and AAB
+    name: Build Android APK and Android App Bundle
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -69,10 +69,10 @@ jobs:
         with:
           packages: ''
 
-      - name: Install Android API 37 SDK packages
+      - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
-      - name: Install Capacitor dependencies
+      - name: Install Capacitor dependencies and icon renderer
         working-directory: mobile
         run: npm install --no-audit --no-fund
 
@@ -88,7 +88,7 @@ jobs:
         working-directory: mobile
         run: npx cap add android
 
-      - name: Configure Android account sign-in deep link
+      - name: Configure Android account sign-in and branded launcher icon
         working-directory: mobile
         run: node scripts/configure-android.mjs
 
@@ -101,6 +101,22 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
+
+      - name: Prepare direct APK download
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p release-dist
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk
+
+      - name: Publish direct APK download on GitHub Releases
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: Wonder AI Android build ${{ github.run_number }}
+          prerelease: true
+          generate_release_notes: false
+          files: release-dist/Wonder-AI-barAngel.apk
 
       - name: Upload Android build outputs
         uses: actions/upload-artifact@v4
