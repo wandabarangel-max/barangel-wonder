@@ -29,11 +29,34 @@
     return toHex(bits) === GATE.hash;
   }
 
-  // Public visitors never see Connect: the page is empty and quietly goes home.
+  // Public Connect is a read-only live integration dashboard. Configuration stays owner-gated.
+  function renderPublicStatus(root) {
+    root.innerHTML = `
+      <section class="ba-connect-public">
+        <header class="ba-connect-public-head">
+          <span>BARANGEL WONDER · LIVE SERVICE MAP</span>
+          <h2>Connections & Integrations</h2>
+          <p>See which AI, media, search and cloud services are actually reachable. Provider keys and backend settings remain protected.</p>
+        </header>
+        <div class="ba-connect-public-summary">
+          <div><b>Live backend checks</b><small>Health, provider readiness and service configuration</small></div>
+          <button type="button" class="btn sm" id="cn-refresh-public">Refresh status</button>
+        </div>
+        <div id="cn-st" aria-live="polite"><p class="mut">Checking connected services…</p></div>
+        <div class="ba-connect-public-owner">
+          <div><b>Owner configuration</b><p class="mut">Manage backend addresses and private integrations with protected owner access. Never place provider secrets in the public website.</p></div>
+          <button type="button" class="btn gold sm" id="cn-owner-access">Owner settings</button>
+        </div>
+      </section>`;
+    $('#cn-refresh-public', root).onclick = status;
+    $('#cn-owner-access', root).onclick = ownerLogin;
+    status();
+  }
+
   BW.views.connect = {
     show() {
       const root = $('#v-connect');
-      if (!isUnlocked()) { root.replaceChildren(); BW.go('home'); return; }
+      if (!isUnlocked()) { renderPublicStatus(root); return; }
       render(root);
     }
   };
