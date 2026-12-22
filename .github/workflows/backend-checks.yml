@@ -40,6 +40,7 @@ jobs:
           node --check hub.js
           node --check studio.js
           node --check admin.js
+          node --check agent-admin.js
           node --check explore.js
           node --check learning-network.js
           node --check barangel-media-network.js
