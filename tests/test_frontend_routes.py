@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v105", worker)
+        self.assertIn("bw-v106", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -287,14 +287,14 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(track=track):
                 self.assertIn(track, university)
-        self.assertIn("university.js?v=4", self.html)
+        self.assertIn("university.js?v=5", self.html)
         visuals = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
         for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(visual_track=visual_track):
                 self.assertIn(visual_track, visuals)
-        self.assertIn("university-course-visual-media.js?v=3", self.html)
+        self.assertIn("university-course-visual-media.js?v=4", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v105", worker)
+        self.assertIn("bw-v106", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
@@ -335,7 +335,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
 
     def test_practical_university_and_separate_kingdom_collection_are_loaded(self):
-        self.assertIn("barangel-practical-university.js?v=1", self.html)
+        self.assertIn("barangel-practical-university.js?v=2", self.html)
         source = (ROOT / "barangel-practical-university.js").read_text(encoding="utf-8")
         for feature in ("Discover / refresh 500+ resources", "Bezalel Practical University",
                         "LoveWorld Kingdom Media", "Pastor Chris Digital Library",
