@@ -200,7 +200,7 @@
     if(!items.length){box.innerHTML='<p class="iw-empty">No saved research reports yet. Run a search and choose “Synthesise with Wonder AI”.</p>';return;}
     box.innerHTML=items.map(x=>'<article class="iw-result"><div class="iw-result-main"><span class="badge">'+esc(x.provider||'Wonder AI')+'</span><h3>'+esc(x.query)+'</h3><p>'+esc((x.report||'').slice(0,380))+'…</p><div class="iw-result-actions"><button class="btn sm" data-open-report="'+x.id+'">Open report</button><button class="btn sm" data-delete-report="'+x.id+'">Delete</button></div></div></article>').join('');
   }
-\n  async function search(q,root,forcedSource,target){
+  async function search(q,root,forcedSource,target){
     if(!q)return;lastQuery=q;const source=forcedSource||root.querySelector('[data-source].on')?.dataset.source||'all';
     const box=target?$(target,root):$('#iw-results',root);if(!box)return;
     box.innerHTML='<div class="iw-empty"><span class="spin"></span> Searching selected knowledge sources…</div>';
