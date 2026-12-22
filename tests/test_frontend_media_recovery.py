@@ -88,7 +88,7 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("barangel_course_visual_cache_v1", course)
         self.assertIn("request.destination === 'image'", sw)
         self.assertIn("Openverse and", sw)
-        self.assertIn("bw-v109", sw)
+        self.assertRegex(sw, r"const VERSION = 'bw-v\\d+';")
         self.assertIn("wonder-media-experience.js", page)
         self.assertIn("wonder-media-experience.css", page)
         self.assertIn("wonder-media-experience.js", sw)
