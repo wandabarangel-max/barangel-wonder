@@ -117,7 +117,7 @@
    // otherwise multiply into hundreds of outbound provider requests.
    for(let i=0;i<queries.length;i+=3){
     const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
-     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000});
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
      return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
     }));
     results.push(...batch);
