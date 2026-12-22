@@ -27,3 +27,9 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-media-saved article b{color:#f1d78d}
 .ba-media-empty{padding:18px;border:1px dashed #77643b;border-radius:12px;color:#c8d0dc}
 @media(max-width:600px){.ba-media-network{border-radius:15px}.ba-media-search{flex-direction:column}.ba-media-search input{width:100%}.ba-media-card-grid{grid-template-columns:1fr}}
+
+/* Media Hub page heading and stable responsive content frame. */
+.ba-media-page-head{margin:clamp(12px,2vw,22px) 0 18px;padding:clamp(16px,3vw,28px);border:1px solid rgba(220,174,61,.42);border-radius:18px;background:radial-gradient(ellipse at 85% 0%,rgba(38,63,101,.28),transparent 46%),linear-gradient(135deg,#111a28,#0a0d14 70%,#171222)}
+.ba-media-page-head h1{margin:7px 0 9px;color:#f1d78d;font-family:Cinzel,Georgia,serif;font-size:clamp(1.35rem,4vw,2rem)}
+.ba-media-page-head p{max-width:850px;margin:0;color:#c8d0dc;line-height:1.65}
+.ba-media-page-head+.ba-media-network{margin-top:14px}
