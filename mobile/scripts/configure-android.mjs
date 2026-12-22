@@ -30,11 +30,11 @@ if (!activity[2].includes(scheme)) {
 const iconSvg = await readFile(path.join(repoRoot, 'barangel-wonder-icon.svg'));
 const icon512 = await sharp(iconSvg).resize(512, 512, { fit: 'contain' }).png().toBuffer();
 const density = [
-  ['mipmap-mdpi-v4', 48],
-  ['mipmap-hdpi-v4', 72],
-  ['mipmap-xhdpi-v4', 96],
-  ['mipmap-xxhdpi-v4', 144],
-  ['mipmap-xxxhdpi-v4', 192]
+  ['mipmap-mdpi', 48],
+  ['mipmap-hdpi', 72],
+  ['mipmap-xhdpi', 96],
+  ['mipmap-xxhdpi', 144],
+  ['mipmap-xxxhdpi', 192]
 ];
 for (const [folder, size] of density) {
   const dir = path.join(androidDir, 'app', 'src', 'main', 'res', folder);
@@ -47,7 +47,7 @@ const foreground = await sharp(iconSvg).resize(432, 432, { fit: 'contain' }).png
 const adaptiveForeground = await sharp({
   create: { width: 512, height: 512, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
 }).composite([{ input: foreground, left: 40, top: 40 }]).png().toBuffer();
-const xxx = path.join(androidDir, 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi-v4');
+const xxx = path.join(androidDir, 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi');
 await writeFile(path.join(xxx, 'ic_launcher_foreground.png'), adaptiveForeground);
 const anydpi = path.join(androidDir, 'app', 'src', 'main', 'res', 'mipmap-anydpi-v26');
 await mkdir(anydpi, { recursive: true });
