@@ -286,7 +286,7 @@ def commons_images(q, n=8):
 
 
 def _brave(q, n=8):
-    key = os.environ.get("BRAVE_SEARCH_KEY")
+    key = os.environ.get("BRAVE_SEARCH_API_KEY") or os.environ.get("BRAVE_SEARCH_KEY")
     if not key:
         return []
     data = _get("https://api.search.brave.com/res/v1/web/search",
@@ -366,9 +366,32 @@ def ddg(q, n=8):
     return out
 
 
+def _searxng(q, n=8):
+    """Optional SearXNG metasearch endpoint; no hosted provider is assumed."""
+    base = (os.environ.get("SEARXNG_URL") or "").strip().rstrip("/")
+    if not base:
+        return []
+    if not base.startswith("https://"):
+        raise ValueError("SEARXNG_URL must use HTTPS.")
+    response = _get(base + "/search", params={
+        "q": q, "format": "json", "categories": "general"
+    }, timeout=(4, 12))
+    data = response.json()
+    out = []
+    for item in (data.get("results") or [])[:n]:
+        row = _result("searxng", item.get("title"), item.get("url"),
+                      item.get("content") or item.get("snippet") or "", kind="web",
+                      published_at=item.get("publishedDate") or None)
+        if row:
+            out.append(row)
+    return out
+
+
 def web_search(q, n=8):
     rows = []
-    for fn in (_brave, _ddg_html):
+    # Prefer an owner-configured SearXNG instance, then Brave when configured,
+    # with DuckDuckGo as the existing no-key fallback.
+    for fn in (_searxng, _brave, _ddg_html):
         try:
             rows.extend(fn(q, n))
         except Exception:
