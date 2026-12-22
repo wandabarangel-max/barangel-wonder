@@ -3,4 +3,4 @@ requests>=2.31
 gunicorn>=22.0
 imageio-ffmpeg>=0.6.0
 cryptography>=42.0
-ai[vercel]==0.4.1
+ai[vercel]==0.12.0
