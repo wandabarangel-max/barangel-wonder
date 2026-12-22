@@ -16,7 +16,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlparse, parse_qs
 
-import requests
+try:
+    import requests
+except ImportError:  # Keep pure ranking and fallback tests importable without the optional HTTP client.
+    requests = None
 
 try:
     import apis
@@ -29,6 +32,8 @@ TIMEOUT = (4, 11)
 
 
 def _get(url, **kwargs):
+    if requests is None:
+        raise RuntimeError("The requests package is required for live resource discovery.")
     kwargs.setdefault("timeout", TIMEOUT)
     kwargs.setdefault("headers", HEADERS)
     response = requests.get(url, **kwargs)
