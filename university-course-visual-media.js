@@ -1,6 +1,7 @@
 /* barAngel course visual identity + organised practical media workspace. */
 (function(){
  'use strict';
+ const BW=window.BW;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safe=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
  const PALETTES={Engineer:['#f4c95d','#4c2b76'],Technologist:['#f0b84b','#174c69'],Technician:['#e8b95b','#315c49'],Civil:['#e2b35b','#48546c'],Electrical:['#ffe06a','#183e78'],Chemical:['#b8d9f2','#4c2b76'],Computer:['#9ed7e8','#273c78'],Mechatronics:['#f0c76b','#176b72'],Science:['#c4a8ff','#284b76'],Mathematics:['#f4d77a','#4d397c'],Agriculture:['#c7d989','#285c43'],BuiltEnvironment:['#f0c47a','#6a4531'],Research:['#d8c5ff','#34466e']};
