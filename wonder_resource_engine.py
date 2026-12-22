@@ -717,7 +717,7 @@ SOURCES = {
     "archive": archive, "archive_video": archive_videos, "peertube": peertube,
     "video": youtube, "vimeo": vimeo, "dailymotion": dailymotion,
     "instagram": instagram, "tiktok": tiktok, "oer": oer,
-    "skillscommons": skillscommons, "nasa": nasa, "images": image_search, "commons_images": commons_images, "openverse_images": openverse_images,
+    "skillscommons": skillscommons, "nasa": nasa, "images": image_search,
     "github": github_ai, "huggingface": huggingface_models, "ollama": ollama_models,
 }
 
