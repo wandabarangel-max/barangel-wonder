@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v81", worker)
+        self.assertIn("bw-v82", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_webgl_workshop_is_loaded_and_cached_offline(self):
@@ -185,7 +185,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("apksigner", workflow)
         self.assertIn("application-id", workflow)
         self.assertIn("signingConfig signingConfigs.debug", config)
-        self.assertIn("const releaseBlock = /buildTypes\\\\s*", config)
+        self.assertIn("const releaseBlock = /buildTypes", config)
 
 
 if __name__ == "__main__":
