@@ -123,7 +123,7 @@
     inner.querySelector('#ba-cloud-login').onclick=async()=>{
       const email=inner.querySelector('#ba-cloud-email').value.trim();if(!email){status.textContent='Enter your email address first.';return;}
       const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending…';
-      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;status.textContent='A secure sign-in link has been sent. Open it on this device to connect your account.';}
+      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:window.__BA_NATIVE_APP__?'com.barangel.wonderai://auth/callback':location.origin+location.pathname}});if(error)throw error;status.textContent='A secure sign-in link has been sent. Open it on this device to connect your account.';}
       catch(e){status.textContent=e.message||'Could not send sign-in link.';}
       finally{btn.disabled=false;btn.textContent='Email me a secure sign-in link';}
     };
