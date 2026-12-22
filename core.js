@@ -195,47 +195,31 @@
 
   /* ---------- data + images ---------- */
   BW.cache = {};
+  // Website content is local-first and self-contained. No remote API or database
+  // is consulted to display a page; remote services are reserved for explicit features.
+  BW.cache = BW.cache || Object.create(null);
   BW.data = async (name, def) => {
     if (Object.prototype.hasOwnProperty.call(BW.cache, name)) return BW.cache[name];
-    let local = def;
+    let value = def;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
     try {
-      let r = await fetch(`data/${encodeURIComponent(name)}.json`);
-      if (!r.ok) r = await fetch(`${encodeURIComponent(name)}.json`);
-      if (r.ok) local = await r.json();
-    } catch (e) { /* bundled default remains usable offline */ }
-
-    // Publish local content immediately. A remote service must never keep a
-    // page blank while it wakes up, times out, or loses connectivity.
-    BW.cache[name] = local;
-
-    // Revalidate in the background; the current page does not wait for it.
-    const backend = BW.backend();
-    if (backend && !BW.cache['remote-refresh:' + name]) {
-      BW.cache['remote-refresh:' + name] = true;
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
-      fetch(backend + '/api/data/' + encodeURIComponent(name), {
+      let response = await fetch(new URL('data/' + encodeURIComponent(name) + '.json', document.baseURI), {
         signal: controller.signal,
-        cache: 'no-store'
-      }).then(async response => {
-        if (!response.ok) return;
-        const remote = await response.json();
-        const remoteEmpty = remote == null ||
-          (Array.isArray(remote) && remote.length === 0) ||
-          (typeof remote === 'object' && !Array.isArray(remote) && Object.keys(remote).length === 0) ||
-          (typeof remote === 'string' && remote.trim() === '');
-        const localHasContent = Array.isArray(local) ? local.length > 0 :
-          (local && typeof local === 'object' ? Object.keys(local).length > 0 :
-          (typeof local === 'string' ? local.trim().length > 0 : local != null));
-        if (!(remoteEmpty && localHasContent)) BW.cache[name] = remote;
-      }).catch(() => {
-        // Local content remains available when the backend is offline.
-      }).finally(() => {
-        clearTimeout(timeout);
-        delete BW.cache['remote-refresh:' + name];
+        cache: 'force-cache'
       });
+      if (!response.ok) response = await fetch(new URL(encodeURIComponent(name) + '.json', document.baseURI), {
+        signal: controller.signal,
+        cache: 'force-cache'
+      });
+      if (response.ok) value = await response.json();
+    } catch (_) {
+      // A bundled default keeps the page usable offline or if a catalogue file is absent.
+    } finally {
+      clearTimeout(timeout);
     }
-    return local;
+    BW.cache[name] = value;
+    return value;
   };
   BW.images = {};
   BW.ph = (label = 'barAngel') => 'data:image/svg+xml;utf8,' + encodeURIComponent(
