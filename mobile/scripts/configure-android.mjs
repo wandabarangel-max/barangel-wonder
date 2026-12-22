@@ -64,4 +64,20 @@ await mkdir(valuesDir, { recursive: true });
 await writeFile(path.join(valuesDir, 'ic_launcher_background.xml'), `<?xml version="1.0" encoding="utf-8"?>
 <resources><color name="ic_launcher_background">#03060B</color></resources>
 `);
-console.log('Configured Android auth callback and official barAngel Wonder AI launcher icon.');
+
+// Sign the optimised release variant with the same CI debug keystore used by
+// debug builds. This keeps the APK directly installable without committing a
+// private production keystore; users may need to uninstall an older build if
+// its signing certificate differs.
+const gradlePath = path.join(androidDir, 'app', 'build.gradle');
+let gradle = await readFile(gradlePath, 'utf8');
+const releaseBlock = /buildTypes\s*\{\s*release\s*\{/;
+if (!releaseBlock.test(gradle)) {
+  throw new Error('Could not locate the Android release build type for APK signing.');
+}
+if (!gradle.includes('signingConfig signingConfigs.debug')) {
+  gradle = gradle.replace(releaseBlock, match => match + '\n            signingConfig signingConfigs.debug');
+  await writeFile(gradlePath, gradle, 'utf8');
+}
+
+console.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
