@@ -89,7 +89,13 @@ if (Capacitor.isNativePlatform()) {
     if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
     let url;
     try { url = new URL(href, location.href); } catch (_) { return; }
-    if (!['http:', 'https:'].includes(url.protocol) || url.origin === location.origin) return;
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    if (url.origin === location.origin) {
+      event.preventDefault();
+      event.stopPropagation();
+      location.href = url.href;
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     window.BA_NATIVE.openExternal(url.href).catch(error => {
