@@ -14,19 +14,35 @@
     var key = query.toLowerCase(), cached = imageCache();
     if (cached[key] && cached[key].url) return Promise.resolve(cached[key]);
     if (imagePromises[key]) return imagePromises[key];
-    imagePromises[key] = fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(query) + '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*', { headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error('image search unavailable'); return r.json(); })
+    function remember(result) {
+      if (!result || !result.url) return null;
+      cached[key] = result;
+      try { localStorage.setItem(imageCacheKey, JSON.stringify(cached)); } catch (_) {}
+      return result;
+    }
+    function commonsFallback() {
+      return fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(query) + '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*', { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('image search unavailable'); return r.json(); })
+        .then(function (data) {
+          var page = Object.values(data.query && data.query.pages || {}).find(function (p) { return p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl; });
+          if (!page) return null;
+          var info = page.imageinfo[0], meta = info.extmetadata || {};
+          return remember({ url: safe(info.thumburl), source: safe(info.descriptionurl || info.url), title: page.title || query,
+            license: String(meta.LicenseShortName && meta.LicenseShortName.value || meta.UsageTerms && meta.UsageTerms.value || 'Check source licence').replace(/<[^>]*>/g, '').slice(0, 100),
+            provider: 'Wikimedia Commons' });
+        }).catch(function () { return null; });
+    }
+    var online = BW.api ? BW.api('/api/content/search?q=' + encodeURIComponent(query) + '&src=images', { timeout: 25000 })
       .then(function (data) {
-        var page = Object.values(data.query && data.query.pages || {}).find(function (p) { return p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl; });
-        if (!page) return null;
-        var info = page.imageinfo[0], meta = info.extmetadata || {};
-        var result = { url: safe(info.thumburl), source: safe(info.descriptionurl || info.url), title: page.title || query,
-          license: String(meta.LicenseShortName && meta.LicenseShortName.value || meta.UsageTerms && meta.UsageTerms.value || 'Check source licence').replace(/<[^>]*>/g, '').slice(0, 100) };
-        if (!result.url) return null;
-        cached[key] = result;
-        try { localStorage.setItem(imageCacheKey, JSON.stringify(cached)); } catch (_) {}
-        return result;
-      }).catch(function () { return null; }).finally(function () { delete imagePromises[key]; });
+        var rows = Object.values(data.results || {}).flat();
+        var item = rows.find(function (x) { return x && (x.thumb || x.thumbnail || x.image_url); });
+        if (!item) return null;
+        return remember({ url: safe(item.thumb || item.thumbnail || item.image_url), source: safe(item.url || item.source_url),
+          title: item.title || query, license: item.license || item.license_version || 'Check source licence',
+          attribution: item.attribution || item.creator || '', provider: item.provider || item.source || 'Openverse / public image index' });
+      }).catch(function () { return null; }) : Promise.resolve(null);
+    imagePromises[key] = online.then(function (result) { return result || commonsFallback(); })
+      .finally(function () { delete imagePromises[key]; });
     return imagePromises[key];
   }
   function imageQueryFor(title) {
