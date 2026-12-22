@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v99", worker)
+        self.assertIn("bw-v100", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -257,6 +257,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("const isVideoResult", media)
         self.assertIn("const key=id||embed||url", media)
         self.assertIn("data-ba-media-study-url", media)
+        self.assertIn("cachedGalleryVideos", media)
+        self.assertIn("searchImages('engineering machines gears turbines automotive engines energy systems African architecture'", media)
         self.assertIn("barAngel Study Tutor", media)
         self.assertIn("data-ba-media-more", media)
         self.assertIn("unique.slice(0,240)", media)
@@ -292,7 +294,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertIn(visual_track, visuals)
         self.assertIn("university-course-visual-media.js?v=2", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v99", worker)
+        self.assertIn("bw-v100", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
