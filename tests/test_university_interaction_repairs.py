@@ -43,6 +43,11 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("player\\.vimeo\\.com\\/video\\/\\d+", source)
         self.assertIn("www\\.dailymotion\\.com\\/embed\\/video", source)
 
+    def test_practical_video_cards_use_all_supported_thumbnail_fields(self):
+        source = self.read("barangel-practical-university.js")
+        self.assertIn("x.thumb||x.thumbnail||x.image_url", source)
+        self.assertIn("thumb&&/^https:", source)
+
     def test_video_search_survives_an_unavailable_image_provider(self):
         source = self.read("barangel-practical-university.js")
         self.assertIn("&src=all',{timeout:90000}).catch", source)
