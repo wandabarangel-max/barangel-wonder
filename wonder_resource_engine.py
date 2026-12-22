@@ -646,8 +646,11 @@ def run(q, src="all"):
     _mark_owner_approval(results)
     for rows in results.values():
         rows.sort(key=lambda item: _score(item, query), reverse=True)
+    ranked = _dedupe([item for rows in results.values() for item in (rows or [])])
+    ranked.sort(key=lambda item: _score(item, query), reverse=True)
     return {
-        "results": results, "errors": errors, "approved_only": False, "source_count": len(names),
+        "results": results, "ranked_results": ranked[:60], "errors": errors,
+        "approved_only": False, "source_count": len(names),
         "provider_status": {
             "brave_configured": bool(os.environ.get("BRAVE_SEARCH_KEY")),
             "youtube_api_configured": bool(os.environ.get("YOUTUBE_KEY")),
