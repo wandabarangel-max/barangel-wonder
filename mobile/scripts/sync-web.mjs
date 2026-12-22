@@ -1,6 +1,7 @@
-import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, rm, stat, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 
 const mobileDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(mobileDir, '..');
@@ -43,9 +44,31 @@ await rm(webDir, { recursive: true, force: true });
 await mkdir(webDir, { recursive: true });
 await copyPublicTree(repoRoot, webDir);
 
-const required = ['index.html', 'config.js', 'supabase-client.js', 'manifest.json'];
+const required = ['index.html', 'config.js', 'supabase-client.js', 'manifest.json', 'service-worker.js'];
 for (const file of required) {
   const info = await stat(path.join(webDir, file)).catch(() => null);
-  if (!info?.isFile()) throw new Error(`Required web asset missing from Android bundle: ${file}`);
+  if (!info?.isFile()) throw new Error('Required web asset missing from Android bundle: ' + file);
 }
-console.log(`Prepared Android web bundle at ${webDir}`);
+
+const htmlPath = path.join(webDir, 'index.html');
+let html = await readFile(htmlPath, 'utf8');
+if (!html.includes('window.__BA_NATIVE_APP__=true')) {
+  html = html.replace('<head>', '<head>\n<script>window.__BA_NATIVE_APP__=true;</script>');
+}
+if (!html.includes('native-bridge.js')) {
+  html = html.replace('</body>', '<script src="native-bridge.js"></script>\n</body>');
+}
+await writeFile(htmlPath, html, 'utf8');
+
+await build({
+  entryPoints: [path.join(mobileDir, 'src/native-bridge.js')],
+  outfile: path.join(webDir, 'native-bridge.js'),
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: ['es2020'],
+  minify: true,
+  sourcemap: false
+});
+
+console.log('Prepared the full website bundle and Android native bridge at ' + webDir);
