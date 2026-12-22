@@ -168,5 +168,110 @@
         "mode": "Instructor-led workshop"
       }
     ]
+  },
+  {
+    "id": "ancient-craft-investigation",
+    "title": "Lost History of Craft and Ancient Engineering",
+    "level": "Historical research and design pathway",
+    "domains": "History of technology · Archaeology · African craft · Materials",
+    "summary": "Investigate historical craft traditions, ancient construction and overlooked technologies through artefacts, archives, material science and careful source comparison. Separate documented history from speculation.",
+    "search_query": "ancient engineering traditional craft historical technology archaeology African metallurgy architecture documentary museum collections",
+    "stages": [
+      {
+        "title": "Build a source map",
+        "outcome": "Locate artefacts, excavation reports, oral histories, museum records and scholarly interpretations; record provenance and uncertainty.",
+        "mode": "Archive research"
+      },
+      {
+        "title": "Study the craft process",
+        "outcome": "Analyse materials, tools, geometry, joining methods and production constraints using safe diagrams and documented demonstrations.",
+        "mode": "Visual analysis and animation"
+      },
+      {
+        "title": "Compare African and global traditions",
+        "outcome": "Compare regional techniques without assuming one civilisation's methods explain another's; identify shared principles and local innovation.",
+        "mode": "Comparative history"
+      },
+      {
+        "title": "Reconstruct the engineering logic",
+        "outcome": "Create annotated drawings or CAD models based on documented evidence, marking unknown dimensions and assumptions.",
+        "mode": "CAD and digital reconstruction"
+      },
+      {
+        "title": "Evaluate claims",
+        "outcome": "Trace extraordinary claims to original evidence, compare independent sources and distinguish artefact evidence from later storytelling.",
+        "mode": "Research review"
+      }
+    ]
+  },
+  {
+    "id": "energy-claims-investigation",
+    "title": "Investigate Free-Energy and Unusual Energy-Device Claims",
+    "level": "Evidence-led research pathway",
+    "domains": "Energy systems · Physics · Measurement · History of invention",
+    "summary": "Study devices advertised as free energy, over-unity or unconventional energy systems as research claims. Learn energy accounting, measurement uncertainty, system boundaries and independent replication. No device is assumed to work because of a video or testimonial.",
+    "search_query": "energy harvesting ambient energy unconventional energy device claims independent replication measurement experiment thermodynamics documentary",
+    "stages": [
+      {
+        "title": "Define the claim precisely",
+        "outcome": "Record what energy input, output, operating time and boundary conditions are claimed; distinguish ambient-energy harvesting from claims of energy creation.",
+        "mode": "Claim analysis"
+      },
+      {
+        "title": "Map known energy sources",
+        "outcome": "Study solar, thermal gradients, wind, vibration, radio-frequency and chemical sources, including conversion losses.",
+        "mode": "Animated explainers"
+      },
+      {
+        "title": "Build an energy-accounting model",
+        "outcome": "Draw system boundaries and calculate input, output, stored energy and uncertainty using simulated datasets.",
+        "mode": "Physics and spreadsheet lab"
+      },
+      {
+        "title": "Audit the evidence",
+        "outcome": "Check instrumentation, calibration, hidden inputs, operating conditions, independent replication and publication quality.",
+        "mode": "Research and documentary review"
+      },
+      {
+        "title": "Publish a balanced technical review",
+        "outcome": "Present the strongest supporting evidence, limitations, competing explanations and what further measurement would resolve.",
+        "mode": "Research report"
+      }
+    ]
+  },
+  {
+    "id": "bible-world-engineering",
+    "title": "Bible-World Engineering, Architecture and Materials",
+    "level": "Interdisciplinary study pathway",
+    "domains": "Biblical studies · Ancient history · Architecture · Materials science",
+    "summary": "Explore structures, tools, transport, agriculture, water systems and materials mentioned in biblical settings by combining Scripture, archaeology and engineering principles. Clearly label textual interpretation and historical evidence.",
+    "search_query": "ancient biblical world engineering architecture water systems materials archaeology construction documentary",
+    "stages": [
+      {
+        "title": "Read the textual context",
+        "outcome": "Identify relevant passages, translations, historical setting and the difference between explicit text and later interpretation.",
+        "mode": "Scripture study"
+      },
+      {
+        "title": "Map the historical environment",
+        "outcome": "Research geography, climate, resources, trade and known technologies of the period.",
+        "mode": "Historical documentaries"
+      },
+      {
+        "title": "Analyse structures and systems",
+        "outcome": "Study building materials, water management, agriculture, transport and mechanical principles using diagrams.",
+        "mode": "Engineering explainers"
+      },
+      {
+        "title": "Create an evidence-labelled reconstruction",
+        "outcome": "Develop annotated sketches or CAD models with confidence levels and citations for each assumption.",
+        "mode": "Digital reconstruction"
+      },
+      {
+        "title": "Compare interpretations",
+        "outcome": "Compare archaeological findings and scholarly views while keeping faith reflection distinct from claims of physical proof.",
+        "mode": "Research discussion"
+      }
+    ]
   }
 ]
