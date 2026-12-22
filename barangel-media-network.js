@@ -28,9 +28,9 @@
  function resourceCards(rows){
   return rows.map(x=>'<article class="ba-media-card"><div class="ba-media-resource-type">'+esc(x.category||x.kind||'Learning resource')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'')+'</p><div class="ba-media-resource-meta">'+esc(x.access||'')+' · '+esc(x.provider||'')+'</div><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'">Open inside Wonder</button><button class="btn sm" data-ba-media-open-browser="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'">Wonder Browser</button><button class="btn sm" data-ba-media-save-url="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'" data-ba-media-topic="'+esc(x.category||'Learning resource')+'">Save</button></div></article>').join('');
  }
- function openEmbeddedSite(panel,url,title){
+ function openEmbeddedSite(panel,url,title,backTab='learning'){
   const u=safe(url);if(!panel||!u)return;
-  panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">WONDER IN-APP VIEWER</span><h3>'+esc(title||'Learning resource')+'</h3></div><button class="btn sm" data-ba-media-tab="learning">← Back to resources</button></div><iframe class="ba-media-frame ba-media-site-frame" src="'+esc(u)+'" title="'+esc(title||'Learning resource')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="ba-media-embed-fallback"><b>If the publisher permits embedding, its page appears above.</b><p>Some publishers block embedded pages. If the frame is blank or refuses to load, open the same page in Wonder Browser or the original website.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-browser="'+esc(u)+'" data-ba-media-title="'+esc(title||'Learning resource')+'">Open in Wonder Browser</button><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Original website ↗</a></div></div>';
+  panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">WONDER IN-APP VIEWER</span><h3>'+esc(title||'Learning resource')+'</h3></div><button class="btn sm" data-ba-media-tab="'+esc(backTab)+'">← Back</button></div><iframe class="ba-media-frame ba-media-site-frame" src="'+esc(u)+'" title="'+esc(title||'Learning resource')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="ba-media-embed-fallback"><b>If the publisher permits embedding, its page appears above.</b><p>Some publishers block embedded pages. If the frame is blank or refuses to load, open the same page in Wonder Browser or the original website.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-browser="'+esc(u)+'" data-ba-media-title="'+esc(title||'Learning resource')+'">Open in Wonder Browser</button><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Original website ↗</a></div></div>';
  }
  function playInline(id,title,panel,topic){
   if(!panel||!(/^[\w-]{11}$/.test(id||'')))return;
@@ -44,7 +44,7 @@
  }
  function renderVideoRows(rows,box,query){
   const unique=[],seen=new Set();
-  rows.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:scoreVideo(x,query)});}});
+  rows.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});}});
   unique.sort((a,b)=>b.score-a.score);
   box.innerHTML=unique.length?unique.slice(0,16).map(x=>'<article class="ba-media-card"><img class="ba-media-thumb" loading="lazy" src="'+esc(x.thumb||('https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg'))+'" alt=""><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Approved educational source')+'</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play inside Wonder</button><button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button><button class="btn sm" data-ba-media-tutor="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Study with AI tutor</button></div></article>').join(''):'<div class="ba-media-empty">No approved playable video results were returned. Try a more specific engineering topic or browse the curated course library.</div>';
  }
@@ -56,14 +56,14 @@
    renderVideoRows(cached,box,'barAngel study preferences');return;
   }
   box.innerHTML='<div class="ba-media-empty">Discovery Agent is checking approved educational video sources…</div>';
-  const queries=TOPICS.slice(0,3);
+  const queries=TOPICS;
   try{
    const results=await Promise.all(queries.map(async t=>{
     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=video',{timeout:60000});
     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
    }));
    const merged=results.flat(),unique=[],seen=new Set();
-   merged.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,_cachedAt:Date.now()});}});
+   merged.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
    unique.sort((a,b)=>scoreVideo(b,b._topic)-scoreVideo(a,a._topic));
    try{localStorage.setItem(key,JSON.stringify(unique.slice(0,36)))}catch(_){}
    renderVideoRows(unique,box,'barAngel engineering learning');
@@ -107,7 +107,7 @@
   const refresh=e.target.closest('[data-ba-media-refresh]');if(refresh){discoverRecommendations(refresh.closest('.ba-media-network'),true);return}
   const play=e.target.closest('[data-ba-media-play]');if(play){playInline(play.dataset.baMediaPlay,play.dataset.baMediaTitle,play.closest('#ba-media-panel'),play.dataset.baMediaTopic);return}
   const playlist=e.target.closest('[data-ba-media-play-url]');if(playlist){const panel=playlist.closest('#ba-media-panel');panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">BARANGEL CHANNEL PLAYER</span><h3>'+esc(playlist.dataset.baMediaTitle)+'</h3></div><button class="btn sm" data-ba-media-tab="channels">← Back to channels</button></div><iframe class="ba-media-frame" src="'+esc(playlist.dataset.baMediaPlayUrl)+'" title="'+esc(playlist.dataset.baMediaTitle)+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe><p class="ba-media-note">If this broadcaster blocks embedded playback, open it in Wonder Browser or its official website.</p>';return}
-  const site=e.target.closest('[data-ba-media-open-site]');if(site){openEmbeddedSite(site.closest('#ba-media-panel'),site.dataset.baMediaOpenSite,site.dataset.baMediaTitle);return}
+  const site=e.target.closest('[data-ba-media-open-site]');if(site){openEmbeddedSite(site.closest('#ba-media-panel'),site.dataset.baMediaOpenSite,site.dataset.baMediaTitle,site.closest('#ba-media-channel-results')?'channels':'learning');return}
   const browser=e.target.closest('[data-ba-media-open-browser]');if(browser){if(BW.browser)BW.browser.open(browser.dataset.baMediaOpenBrowser,browser.dataset.baMediaTitle);else openEmbeddedSite(browser.closest('#ba-media-panel'),browser.dataset.baMediaOpenBrowser,browser.dataset.baMediaTitle);return}
   const sv=e.target.closest('[data-ba-media-save-video]');if(sv){add({kind:'video',title:sv.dataset.baMediaTitle,topic:sv.dataset.baMediaTopic,videoId:sv.dataset.baMediaSaveVideo,url:'https://www.youtube.com/watch?v='+sv.dataset.baMediaSaveVideo});return}
   const tutor=e.target.closest('[data-ba-media-tutor]');if(tutor){BW.ask('Help me study this online video lesson. First try to obtain or verify a transcript using available connected research tools. Never pretend to have watched it if you cannot access the transcript. If a transcript is available, explain the lesson in order, identify important terms and equations, and make questions. If not, state that clearly and build only a metadata-based study guide. Topic: '+tutor.dataset.baMediaTopic+'\nTitle: '+tutor.dataset.baMediaTitle+'\nURL: https://www.youtube.com/watch?v='+tutor.dataset.baMediaTutor,{mode:'study',agent:{id:'ba-media-tutor',name:'barAngel Media Study Tutor'}});return}
