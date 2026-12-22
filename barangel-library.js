@@ -15,26 +15,29 @@
  BW.browser={launch:()=>{pendingReader=null;pendingSearch='';BW.go('library','browser');},open,search:q=>{pendingReader=null;pendingSearch=String(q||'');BW.go('library','browser');}};
  function init(){
   render();
-  BW.data('barangel_links',[]).then(async data=>{
+  BW.data('barangel_links',[]).then(data=>{
    links=Array.isArray(data)?data.slice():[];
-   let shared=[];
-   try{
-    if(BW.supabase&&typeof BW.supabase.resources==='function'){
-     const rows=await BW.supabase.resources();
-     shared=(Array.isArray(rows)?rows:[]).filter(x=>cleanUrl(x.url)).map(x=>({id:'supabase-'+x.id,name:x.title,group:x.category||'Shared learning resources',url:cleanUrl(x.url),description:[x.description,x.access||'Free access',x.license_note].filter(Boolean).join(' · '),source:'Supabase public resource catalogue'}));
-     const cached=shared.map(x=>({...x}));
-     try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(cached));}catch(_){}
-    }
-   }catch(_){
-    try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}
-   }
-   const seen=new Set(links.map(x=>cleanUrl(x.url)).filter(Boolean));
-   links=links.concat(shared.filter(x=>!seen.has(x.url)));
-   const priority=x=>/engineering|mechanical|automotive|electrical|energy|cad|manufactur|program|ai|robot|stem|science|course|simulation/i.test(x.group+' '+x.name)?0:/bible|loveworld|scripture/i.test(x.group+' '+x.name)?2:1;
-   links.sort((a,b)=>priority(a)-priority(b));
    if(activeTab==='discover')tab('discover');
-   const stat=document.querySelector('.ba-library-stats');
-   if(stat){const count=stat.querySelector('b:last-child');if(count)count.innerHTML=links.length+'<small>CURATED LINKS</small>';}
+   const updateStats=()=>{const stat=document.querySelector('.ba-library-stats');if(stat){const count=stat.querySelector('b:last-child');if(count)count.innerHTML=links.length+'<small>CURATED LINKS</small>';}}
+   updateStats();
+   // Public Supabase catalogue enriches the bundled directory asynchronously;
+   // the local directory is visible immediately and remains usable offline.
+   (async()=>{
+    let shared=[];
+    try{
+     if(BW.supabase&&typeof BW.supabase.resources==='function'){
+      const rows=await Promise.race([BW.supabase.resources(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('catalogue timeout')),6500))]);
+      shared=(Array.isArray(rows)?rows:[]).filter(x=>cleanUrl(x.url)).map(x=>({id:'supabase-'+x.id,name:x.title,group:x.category||'Shared learning resources',url:cleanUrl(x.url),description:[x.description,x.access||'Free access',x.license_note].filter(Boolean).join(' · '),source:'Supabase public resource catalogue'}));
+      try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(shared));}catch(_){}
+     }
+    }catch(_){try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}}
+    const seen=new Set(links.map(x=>cleanUrl(x.url)).filter(Boolean));
+    links=links.concat(shared.filter(x=>!seen.has(x.url)));
+    const priority=x=>/engineering|mechanical|automotive|electrical|energy|cad|manufactur|program|ai|robot|stem|science|course|simulation/i.test(x.group+' '+x.name)?0:/bible|loveworld|scripture/i.test(x.group+' '+x.name)?2:1;
+    links.sort((a,b)=>priority(a)-priority(b));
+    if(activeTab==='discover')tab('discover');
+    updateStats();
+   })();
   }).catch(()=>{links=[];});
  }
  function render(){const root=$('#v-library');if(!root)return;root.innerHTML='<header class="ba-library-hero"><span class="ba-library-kicker">BARANGEL KNOWLEDGE NETWORK</span><h1>Library & Wonder Browser</h1><p>Your personal saved items live on this device. Shared Channels & Content is owner-approved and read-only to visitors. Browse approved stories, books, articles, publications, courses and projects.</p><div class="ba-library-stats"><b>'+items.length+'<small>YOUR SAVED ITEMS</small></b><b>'+new Set(items.map(x=>x.collection)).size+'<small>COLLECTIONS</small></b><b>'+links.length+'<small>CURATED LINKS</small></b></div></header><nav class="ba-library-tabs"><button data-tab="library">My Library</button><button type="button" data-open-channels>Channels & TV</button><button data-tab="browser">Wonder Browser</button><button data-tab="discover">Discover</button></nav><section id="ba-library-panel"></section>';root.querySelector('.ba-library-tabs').onclick=e=>{if(e.target.closest('[data-open-channels]')){BW.go('channels');return;}const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab);};tab(activeTab);}
