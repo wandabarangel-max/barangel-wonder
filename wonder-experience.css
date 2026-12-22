@@ -305,3 +305,15 @@ input,textarea,select{background:#0d1310;border-color:rgba(229,195,107,.22)}
 #ba-workspace-rail{display:none!important}
 #topbar{position:relative!important;inset:auto!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));}
 body.wonder-expanded #topbar{position:relative!important;inset:auto!important}
+
+
+/* Full-width article reading space inside Wonder AI Browse. */
+body.wonder-expanded #v-wonder .wonder-article-open{padding:0!important;overflow:auto!important}
+.wonder-article-view{display:flex;flex-direction:column;min-height:100%;width:100%;max-width:none;background:#080911}
+.wonder-article-toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid rgba(220,185,95,.24);background:rgba(8,9,17,.96)}
+.wonder-article-toolbar>span{font-size:.68rem;letter-spacing:.13em;color:#e4c879;font-weight:800}
+.wonder-article-frame{display:block;width:100%;height:calc(100dvh - 112px);min-height:480px;border:0;background:#fff}
+.wonder-article-extract{width:100%;max-width:1100px;margin:0 auto;padding:18px 22px;color:#e9e5ef;line-height:1.75}
+.wonder-article-extract summary{cursor:pointer;color:#e7c35d;font-weight:800}
+.wonder-article-extract article{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:640px){.wonder-article-frame{height:calc(100dvh - 150px);min-height:380px}.wonder-article-toolbar{padding:8px;gap:7px}.wonder-article-extract{padding:14px}}
