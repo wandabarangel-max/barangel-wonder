@@ -1,0 +1,93 @@
+/* Wonder AI — Supabase Auth + cross-device workspace sync.
+   Browser uses only the Supabase publishable key. RLS owns every private row. */
+(function () {
+  'use strict';
+  const BW = window.BW = window.BW || {};
+  const url = window.BA_SUPABASE_URL || '';
+  const key = window.BA_SUPABASE_PUBLISHABLE_KEY || '';
+  const KEYS = ['bw_barangel_library_v1','bw_uni','bw_script_agents_v1','bw_liked','bw_saved','bw_memories','bw_projects'];
+  let client = null, session = null, syncing = false, timer = null;
+  const state = { ready:false, user:null, error:'' };
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(s){ if(BW.toast) BW.toast(s); }
+  function initClient(){
+    if (!url || !key || !window.supabase || !window.supabase.createClient) {
+      state.error = 'Supabase client library or public project configuration is unavailable.';
+      return false;
+    }
+    if (client) return true;
+    client = window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    state.ready = true;
+    client.auth.getSession().then(({data})=>{session=data.session||null;state.user=session?.user||null;renderButton();if(state.user)hydrate();});
+    client.auth.onAuthStateChange((_event,s)=>{session=s||null;state.user=s?.user||null;renderButton();if(state.user)hydrate();});
+    return true;
+  }
+  function allowedKey(k){return KEYS.includes(k);}
+  async function hydrate(){
+    if(!client||!state.user||syncing)return;
+    syncing=true;
+    try{
+      const {data,error}=await client.from('user_workspace_data').select('data_key,data_value').eq('user_id',state.user.id);
+      if(error)throw error;
+      const remote=new Map((data||[]).map(x=>[x.data_key,x.data_value]));
+      const pending=[];
+      for(const k of KEYS){
+        const local=localStorage.getItem(k);
+        if(local!==null){try{pending.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(local),updated_at:new Date().toISOString()});}catch(_){}}
+        else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
+      }
+      if(pending.length){const {error:e}=await client.from('user_workspace_data').upsert(pending,{onConflict:'user_id,data_key'});if(e)throw e;}
+      state.error='';
+    }catch(e){state.error=e.message||'Cloud sync failed';console.warn('Wonder Supabase sync:',e);}
+    finally{syncing=false;renderButton();}
+  }
+  async function syncNow(){
+    if(!client||!state.user)throw new Error('Sign in to your Wonder account before syncing.');
+    const rows=[];
+    for(const k of KEYS){const raw=localStorage.getItem(k);if(raw!==null){try{rows.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(_){}}}
+    if(rows.length){const {error}=await client.from('user_workspace_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;}
+    await hydrate();return rows.length;
+  }
+  const originalSet=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    originalSet.call(this,k,v);
+    if(this===localStorage&&allowedKey(String(k))&&state.user&&client&&!syncing){
+      clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1200);
+    }
+  };
+  function mount(){
+    if(document.getElementById('ba-cloud-account'))return;
+    const b=document.createElement('button');b.id='ba-cloud-account';b.type='button';b.textContent='☁ Account';
+    b.style.cssText='border:1px solid rgba(222,185,91,.5);background:#17111f;color:#f2d58a;border-radius:999px;padding:8px 12px;font:600 12px Manrope, sans-serif;cursor:pointer;margin-left:8px;white-space:nowrap';
+    const menu=document.getElementById('ba-menu-button');if(menu&&menu.parentNode)menu.parentNode.insertBefore(b,menu);else document.body.appendChild(b);
+    b.addEventListener('click',openPanel);
+  }
+  function closePanel(){document.getElementById('ba-cloud-panel')?.remove();}
+  function openPanel(){
+    closePanel();
+    const panel=document.createElement('div');panel.id='ba-cloud-panel';
+    panel.style.cssText='position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;font-family:Manrope, sans-serif';
+    const inner=document.createElement('section');inner.style.cssText='width:min(460px,100%);max-height:88vh;overflow:auto;background:#100d17;color:#f5edda;border:1px solid rgba(221,184,88,.55);border-radius:18px;padding:22px;box-shadow:0 18px 70px #000';
+    inner.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#e7c66c;letter-spacing:.08em">WONDER CLOUD ACCOUNT</b><button id="ba-cloud-close" style="background:none;color:#fff;border:0;font-size:24px">×</button></div><p id="ba-cloud-state" style="color:#c6bda9;line-height:1.5"></p><label style="display:block;margin:14px 0 6px">Email address</label><input id="ba-cloud-email" type="email" autocomplete="email" placeholder="you@example.com" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #77613b;background:#211b27;color:white"><button id="ba-cloud-login" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;background:#caa34c;color:#17100a;font-weight:700">Email me a secure sign-in link</button><button id="ba-cloud-sync" style="margin-top:9px;width:100%;padding:11px;border:1px solid #987a3f;border-radius:9px;background:#211b27;color:#f2d58a">Sync this device now</button><button id="ba-cloud-out" style="margin-top:9px;width:100%;padding:10px;border:1px solid #54485c;border-radius:9px;background:transparent;color:#ddd">Sign out</button><small style="display:block;margin-top:12px;color:#9f96a8">Your saved library and study progress are private to your signed-in account. Existing device data is preserved and uploaded after sign-in.</small>';
+    panel.appendChild(inner);document.body.appendChild(panel);
+    const status=inner.querySelector('#ba-cloud-state');
+    const refresh=()=>{status.textContent=state.user?'Signed in as '+state.user.email+'. '+(state.error||'Cloud sync is available.'):'Sign in with your email to synchronise your library, study progress and saved workspace across devices.';};
+    refresh();
+    inner.querySelector('#ba-cloud-close').onclick=closePanel;
+    panel.addEventListener('click',e=>{if(e.target===panel)closePanel();});
+    inner.querySelector('#ba-cloud-login').onclick=async()=>{
+      const email=inner.querySelector('#ba-cloud-email').value.trim();if(!email){status.textContent='Enter your email address first.';return;}
+      const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending…';
+      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;status.textContent='A secure sign-in link has been sent. Open it on this device to connect your account.';}
+      catch(e){status.textContent=e.message||'Could not send sign-in link.';}
+      finally{btn.disabled=false;btn.textContent='Email me a secure sign-in link';}
+    };
+    inner.querySelector('#ba-cloud-sync').onclick=async()=>{try{const n=await syncNow();status.textContent='Sync complete. '+n+' local sections uploaded.';}catch(e){status.textContent=e.message;}};
+    inner.querySelector('#ba-cloud-out').onclick=async()=>{if(client)await client.auth.signOut();session=null;state.user=null;refresh();renderButton();};
+  }
+  function renderButton(){const b=document.getElementById('ba-cloud-account');if(b)b.textContent=state.user?'☁ Synced account':'☁ Account';}
+  BW.supabase={get client(){return client;},get user(){return state.user;},get ready(){return state.ready;},get error(){return state.error;},syncNow,openAccount:openPanel,resources:async()=>{if(!initClient())throw new Error(state.error);const {data,error}=await client.from('resource_catalog').select('*').order('category');if(error)throw error;return data||[];}};
+  function boot(){initClient();mount();renderButton();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  setTimeout(mount,500);
+})();
