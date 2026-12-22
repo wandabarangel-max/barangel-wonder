@@ -52,7 +52,7 @@
         '<div><b>Staging storage</b><p class="mut">' + esc(state.storage || 'unavailable') + '</p></div>' +
         '</div><p class="mut">Python ' + esc(state.python_version || 'unknown') + ' · ' + Number(state.pending_count || 0) + ' pending candidates. ' + esc(state.free_model_note || '') + '</p>' +
         (state.storage_error ? '<p class="bad">' + esc(state.storage_error) + '</p>' : '') +
-        '<p class="mut">The default model is listed at zero token price, but provider quotas and access can change. The agent searches public metadata and short snippets only.</p></section>' +
+        '<p class="mut">The default model is listed at zero token price, but provider quotas and access can change. The agent searches public metadata and short snippets only. Do not enter personal or confidential information; the selected model provider may retain prompts under its own terms.</p></section>' +
         '<section class="card" style="margin-top:12px"><h3 class="gold">Research Scout</h3>' +
         '<label class="f" for="ba-agent-topic">Research topic</label><input id="ba-agent-topic" maxlength="500" value="Hands-on mechanical engineering projects, practical automotive learning and STEM resources">' +
         '<label class="f" for="ba-agent-discipline">Priority discipline</label><select id="ba-agent-discipline"><option>Engineering & STEM</option><option>Mechanical engineering and automotive</option><option>Manufacturing, fabrication and craft</option><option>AI, Python and computing</option><option>Energy, water and agriculture technology</option><option>African innovation and technology heritage</option><option>Mathematics, physics and other sciences</option><option>Bible, craft and historical technology</option></select>' +
@@ -88,10 +88,11 @@
         const result = await api('/api/admin/agent-control/run', {method:'POST', body:{topic, discipline}, timeout:150000});
         body.querySelector('#ba-agent-run-state').textContent =
           'Research complete. ' + result.added + ' new candidates staged. Nothing has been published.';
-        body.querySelector('#ba-agent-report').innerHTML =
-          '<div class="banner">' + esc(result.report || 'The agent returned source records without a written report.') + '</div>' +
+        const reportHtml = '<div class="banner">' + esc(result.report || 'The agent returned source records without a written report.') + '</div>' +
           (result.persistence?.persistent ? '<p class="mut">Saved to the separate GitHub staging branch.</p>' : '<p class="mut">Saved to temporary backend storage only; configure GitHub publishing for durable staging.</p>');
         await render();
+        const reportSlot = body.querySelector('#ba-agent-report');
+        if (reportSlot) reportSlot.innerHTML = reportHtml;
       } catch (error) {
         body.querySelector('#ba-agent-run-state').textContent = BW.explain(error);
       } finally {
