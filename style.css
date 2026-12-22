@@ -431,3 +431,8 @@ footer.foot{margin:30px 0 10px;text-align:center;color:var(--mut);font-size:.8re
   #v-technology .ba-tech-media .ba-tech-image{height:clamp(150px,48vw,210px)!important;max-height:210px!important;aspect-ratio:16/9}
   #v-technology .ba-tech-card .cb{padding:10px 12px 14px}
 }
+
+/* Source credits for Technology Centre visual references. */
+#v-technology .ba-tech-visual-credit{display:block;margin:2px 0 7px;color:var(--muted,#aeb8cc);font-size:10px;line-height:1.35;overflow-wrap:anywhere;text-decoration:none}
+#v-technology a.ba-tech-visual-credit{text-decoration:underline;text-underline-offset:2px}
+#v-technology .ba-tech-visual-credit:hover{color:var(--gold)}
