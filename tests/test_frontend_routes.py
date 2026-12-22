@@ -177,6 +177,15 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn(".ba3d-layout", css)
         self.assertIn("@media(max-width:720px)", css)
 
+    def test_android_release_download_uses_signed_release_variant(self):
+        workflow = (ROOT / ".github/workflows/android-build.yml").read_text(encoding="utf-8")
+        config = (ROOT / "mobile/scripts/configure-android.mjs").read_text(encoding="utf-8")
+        self.assertIn("app/build/outputs/apk/release/app-release.apk", workflow)
+        self.assertNotIn("cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk", workflow)
+        self.assertIn("apksigner", workflow)
+        self.assertIn("application-id", workflow)
+        self.assertIn("signingConfig signingConfigs.debug", config)
+
 
 if __name__ == "__main__":
     unittest.main()
