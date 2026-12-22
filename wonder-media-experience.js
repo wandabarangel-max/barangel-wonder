@@ -119,7 +119,7 @@
       var p = b.closest('#wm-search-results, #wm-agent-output'); return p && p._wmItems ? p._wmItems[Number(b.dataset.wmPlay)] : null;
     }
     if (b.hasAttribute('data-cm-play')) {
-      var slot = b.closest('.ba-cm-play-slot'); return slot && slot._cmItems ? slot._cmItems[Number(b.dataset.cmPlay)] : null;
+      var results = b.closest('.ba-cm-results'); return results && results._cmItems ? results._cmItems[Number(b.dataset.cmPlay)] : null;
     }
     if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
     if (b.hasAttribute('data-ba-media-play-url')) return { embed_url: b.dataset.baMediaPlayUrl, url: b.dataset.baMediaPlayUrl, title: b.dataset.baMediaTitle };
@@ -127,7 +127,7 @@
     return null;
   }
   doc.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-wm-play], [data-cm-play], [data-ba-media-play], [data-ba-media-play-url], [data-play]');
+    var b = e.target.closest('[data-wm-play], [data-cm-play], [data-ba-media-play], [data-ba-media-play-url], #v-university .bapu-card [data-play]');
     if (!b) return;
     var item = itemFromButton(b);
     if (!item && b.hasAttribute('data-play')) item = { url: b.dataset.play, embed_url: b.dataset.play, title: 'Study video' };
