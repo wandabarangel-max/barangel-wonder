@@ -9,6 +9,16 @@ class UniversityInteractionRepairTests(unittest.TestCase):
     def read(self, name):
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def test_pwa_cache_and_changed_asset_versions_are_bumped(self):
+        index = self.read("index.html")
+        worker = self.read("service-worker.js")
+        self.assertIn("const VERSION = 'bw-v106';", worker)
+        self.assertIn("barangel-interface-restoration.css?v=2", index)
+        self.assertIn("university.js?v=5", index)
+        self.assertIn("research-workspace.js?v=2", index)
+        self.assertIn("university-course-visual-media.js?v=4", index)
+        self.assertIn("barangel-practical-university.js?v=2", index)
+
     def test_practical_university_launcher_has_no_unselected_course_reference(self):
         source = self.read("barangel-practical-university.js")
         launcher = source.split("function openPractical()", 1)[1].split("function tab(", 1)[0]
