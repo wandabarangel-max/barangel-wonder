@@ -102,9 +102,11 @@
       $('#bw-rw-content', root).innerHTML = report + '<section class="bw-rw-sources"><h2 class="gold">Sources gathered and saved</h2><div class="bw-rw-grid">' + refs.map(resourceCard).join('') + '</div></section>';
       status('Report loaded · ' + refs.length + ' resources saved to Library and Feed', 'good');
       document.dispatchEvent(new CustomEvent('bw:learning-updated'));
+      return Boolean(String(d.answer || '').trim() || refs.length);
     } catch (e) {
       $('#bw-rw-content', root).innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div><p class="mut">The workspace remains open. You can retry or navigate to another research channel.</p>';
       status('The bot could not complete this run.', 'bad');
+      return false;
     }
   }
   async function showLibrary() {
