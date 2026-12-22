@@ -66,8 +66,17 @@
  }
  function openTopic(q){const root=$('#v-mediahub');if(!root)return;BW.go('mediahub');setTimeout(()=>{const section=$('#ba-media-network');if(!section)return;showTab(section,'videos');const input=$('#ba-media-video-query',section);if(input){input.value=q;searchVideos(q,$('#ba-media-panel',section));}},0)}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ba-video-search]');if(!b)return;e.preventDefault();e.stopPropagation();let q='';try{q=decodeURIComponent(b.dataset.baVideoSearch||'')}catch(_){q=b.dataset.baVideoSearch||''}openTopic(q||'engineering video lessons')},true);
- const oldMedia=BW.views.mediahub&&BW.views.mediahub.show;
- if(BW.views.mediahub&&oldMedia)BW.views.mediahub.show=function(...args){oldMedia.apply(this,args);build($('#v-mediahub'));};
+ // Media Hub is a first-class route. Previously this module only decorated a view
+ // if another script had already created it; no script did, leaving the page blank.
+ BW.views.mediahub = {
+  init() {},
+  show() {
+   const root = $('#v-mediahub');
+   if (!root) return;
+   root.innerHTML = '<header class="ba-media-page-head"><span class="ba-media-network-kicker">BARANGEL · SHAMAYIM MEDIA</span><h1>Media & Live Channels</h1><p>Watch learning videos, explore visual references, and open official LoveWorld and barAngel channels. External broadcasters may restrict in-app playback, so every channel keeps its official source link.</p></header>';
+   build(root);
+  }
+ };
  const oldUni=BW.views.university&&BW.views.university.show;
  if(BW.views.university&&oldUni)BW.views.university.show=function(...args){oldUni.apply(this,args);decorateStudyTriggers();setTimeout(decorateStudyTriggers,80);};
  const oldWork=BW.views.workshops&&BW.views.workshops.show;
