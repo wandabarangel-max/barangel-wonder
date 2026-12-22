@@ -46,6 +46,24 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         ids = {row["id"] for row in rows if row.get("approved") is True}
         self.assertTrue({"lw-nation-tv", "cloveworld-live", "hello-loveworld", "ceflix"}.issubset(ids))
 
+    def test_unified_media_player_browser_and_visual_fallbacks_are_loaded(self):
+        source = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("BW.universalPlayer", source)
+        self.assertIn("BW.browser.open", source)
+        self.assertIn("youtube-nocookie.com/embed/", source)
+        self.assertIn("player.vimeo.com/video/", source)
+        self.assertIn("dailymotion.com/embed/video/", source)
+        self.assertIn("/videos/embed/", source)
+        self.assertIn("archive.org/embed/", source)
+        self.assertIn("wme-generated-poster", source)
+        self.assertIn("wme-course-label", source)
+        self.assertIn("wonder-media-experience.js", page)
+        self.assertIn("wonder-media-experience.css", page)
+        self.assertIn("wonder-media-experience.js", sw)
+        self.assertIn("wonder-media-experience.css", sw)
+
 
 if __name__ == "__main__":
     unittest.main()
