@@ -290,6 +290,39 @@ def commons_images(q, n=8):
     return out
 
 
+
+def openverse_images(q, n=8):
+    """Search openly licensed image references through the Openverse public catalogue."""
+    data = _get("https://api.openverse.org/v1/images/", params={
+        "q": q, "page_size": min(max(int(n), 1), 20), "mature": "false"
+    }, timeout=(4, 12)).json()
+    out = []
+    for item in data.get("results", [])[:n]:
+        landing = item.get("foreign_landing_url") or item.get("detail_url") or item.get("url")
+        row = _result("openverse", item.get("title") or "Openly licensed image",
+            landing, item.get("attribution") or item.get("creator") or "",
+            kind="image", id=item.get("id", ""), thumb=item.get("thumbnail") or "",
+            image_url=item.get("url") or "", creator=item.get("creator") or "",
+            license=item.get("license") or "", license_version=item.get("license_version") or "",
+            license_url=item.get("license_url") or "", attribution=item.get("attribution") or "",
+            provider=item.get("provider") or "", source_name=item.get("source") or "openverse")
+        if row:
+            out.append(row)
+    return out
+
+
+def image_search(q, n=8):
+    """Try Openverse first, then Wikimedia Commons; one provider failure does not blank the image tab."""
+    for provider in (openverse_images, commons_images):
+        try:
+            rows = provider(q, n)
+            if rows:
+                return rows[:n]
+        except Exception:
+            continue
+    return []
+
+
 def _brave(q, n=8):
     key = os.environ.get("BRAVE_SEARCH_API_KEY") or os.environ.get("BRAVE_SEARCH_KEY")
     if not key:
@@ -684,7 +717,7 @@ SOURCES = {
     "archive": archive, "archive_video": archive_videos, "peertube": peertube,
     "video": youtube, "vimeo": vimeo, "dailymotion": dailymotion,
     "instagram": instagram, "tiktok": tiktok, "oer": oer,
-    "skillscommons": skillscommons, "nasa": nasa, "images": commons_images,
+    "skillscommons": skillscommons, "nasa": nasa, "images": image_search, "commons_images": commons_images, "openverse_images": openverse_images,
     "github": github_ai, "huggingface": huggingface_models, "ollama": ollama_models,
 }
 
