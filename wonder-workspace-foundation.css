@@ -9,6 +9,9 @@
   display:flex!important;flex-direction:column!important;overflow:hidden!important;
   z-index:30!important;box-sizing:border-box!important;
 }
+/* Expand into the vacated header area when the direction-aware header hides. */
+body.ba-topbar-hidden #v-wonder.view.on{top:0!important}
+body.wonder-expanded #v-wonder.view.on{top:0!important}
 #v-wonder.view.on>.wtabs{flex:0 0 auto!important;min-height:44px!important}
 #v-wonder.view.on>.wgrid{display:flex!important;flex:1 1 0!important;min-height:0!important;min-width:0!important;height:auto!important;overflow:hidden!important}
 #v-wonder .wpane.wchat.on{display:flex!important;flex:1 1 100%!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important}
