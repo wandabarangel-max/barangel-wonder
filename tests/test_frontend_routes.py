@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v100", worker)
+        self.assertIn("bw-v101", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -284,17 +284,17 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_university_has_expanded_practical_and_bible_curriculum_tracks(self):
         university = (ROOT / "university.js").read_text(encoding="utf-8")
-        for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:"):
+        for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(track=track):
                 self.assertIn(track, university)
-        self.assertIn("university.js?v=3", self.html)
+        self.assertIn("university.js?v=4", self.html)
         visuals = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
-        for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:"):
+        for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
             with self.subTest(visual_track=visual_track):
                 self.assertIn(visual_track, visuals)
-        self.assertIn("university-course-visual-media.js?v=2", self.html)
+        self.assertIn("university-course-visual-media.js?v=3", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v100", worker)
+        self.assertIn("bw-v101", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
