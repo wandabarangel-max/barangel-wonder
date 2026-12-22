@@ -109,7 +109,7 @@
   if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
    renderVideoRows(cached,box,'barAngel study preferences');return;
   }
-  box.innerHTML='<div class="ba-media-empty">Discovery Agent is checking approved educational video sources…</div>';
+  box.innerHTML='<div class="ba-media-empty">barAngel Discovery Agent is checking connected educational video sources…</div>';
   const queries=TOPICS;
   try{
    const results=[];
@@ -131,7 +131,7 @@
    try{localStorage.setItem(key,JSON.stringify(unique.slice(0,240)))}catch(_){}
    renderVideoRows(unique,box,'barAngel engineering learning');
   }catch(_){
-   box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the approved video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
+   box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the multi-source video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
   }
  }
  function showTab(section,tab){
@@ -194,12 +194,12 @@
   renderSaved(section);panel.innerHTML='<h3>Saved videos, images and courses</h3><div class="ba-media-saved" id="ba-media-saved"></div>';renderSaved(section);
  }
  async function searchVideos(q,panel,target){
-  const box=target||$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching approved video lessons…</div>';
+  const box=target||$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching connected educational video sources…</div>';
   try{
    const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+' hands-on practical project build animation documentary course')+'&src=all',{timeout:90000});
    const rows=Object.values(data.results||{}).flat();
    renderVideoRows(rows,box,q);
-  }catch(err){box.innerHTML='<div class="ba-media-empty">The approved video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
+  }catch(err){box.innerHTML='<div class="ba-media-empty">The multi-source video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
  }
  async function searchImages(q,panel,target){
   const box=target||$('#ba-media-image-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching Wikimedia Commons…</div>';
