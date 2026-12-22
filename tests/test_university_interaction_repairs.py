@@ -12,11 +12,11 @@ class UniversityInteractionRepairTests(unittest.TestCase):
     def test_pwa_cache_and_changed_asset_versions_are_bumped(self):
         index = self.read("index.html")
         worker = self.read("service-worker.js")
-        self.assertRegex(worker, r"const VERSION = 'bw-v\\d+';")
+        self.assertRegex(worker, r"const VERSION = 'bw-v\d+';")
         self.assertIn("barangel-interface-restoration.css?v=2", index)
-        self.assertRegex(index, r"university\\.js\\?v=\\d+")
+        self.assertRegex(index, r"university\.js\?v=\d+")
         self.assertIn("research-workspace.js?v=2", index)
-        self.assertRegex(index, r"university-course-visual-media\\.js\\?v=\\d+")
+        self.assertRegex(index, r"university-course-visual-media\.js\?v=\d+")
         self.assertIn("barangel-practical-university.js?v=2", index)
 
     def test_practical_university_launcher_has_no_unselected_course_reference(self):
