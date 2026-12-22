@@ -1,0 +1,86 @@
+import json
+import re
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FrontendRouteIntegrityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.script_paths = re.findall(r'<script[^>]+src="([^"]+)"', cls.html)
+        cls.css_paths = re.findall(r'<link[^>]+href="([^"]+\\.css)(?:\\?[^"]*)?"', cls.html)
+        cls.view_ids = set(re.findall(r'id="v-([a-z0-9_-]+)"', cls.html))
+        cls.sources = []
+        for path in cls.script_paths:
+            clean = path.split("?", 1)[0]
+            file = ROOT / clean
+            if file.exists():
+                cls.sources.append((clean, file.read_text(encoding="utf-8")))
+
+    def test_every_view_has_a_registered_show_handler(self):
+        source = "\\n".join(text for _, text in self.sources)
+        for view in sorted(self.view_ids):
+            with self.subTest(view=view):
+                self.assertRegex(source, rf"BW\\.views\\.{re.escape(view)}\\s*=")
+
+    def test_every_local_script_and_stylesheet_exists(self):
+        for path in self.script_paths + self.css_paths:
+            clean = path.split("?", 1)[0]
+            if clean.startswith(("http://", "https://")):
+                continue
+            with self.subTest(asset=clean):
+                self.assertTrue((ROOT / clean).is_file(), f"Missing local asset: {clean}")
+
+    def test_all_javascript_loaded_by_the_app_parses(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is not installed")
+        for path, _ in self.sources:
+            with self.subTest(script=path):
+                result = subprocess.run([node, "--check", str(ROOT / path)], text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_all_navigation_destinations_have_pages(self):
+        nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
+        destinations = set(re.findall(r"\\['([a-z0-9_-]+)',", nav))
+        self.assertTrue(destinations)
+        self.assertTrue(destinations.issubset(self.view_ids), f"Navigation destinations without page containers: {sorted(destinations - self.view_ids)}")
+
+    def test_workshop_enterprise_and_account_pages_are_loaded(self):
+        self.assertIn("barangel-operational-pages.js", self.script_paths)
+        source = (ROOT / "barangel-operational-pages.js").read_text(encoding="utf-8")
+        for view in ("workshops", "money", "account"):
+            self.assertIn(f"BW.views.{view}=", source)
+
+    def test_offline_shell_includes_new_operational_pages(self):
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./barangel-operational-pages.js'", sw)
+        self.assertIn("'./barangel-operational-pages.css'", sw)
+        self.assertIn("'./barangel-heavenly-royal.css'", sw)
+
+    def test_learning_and_publishing_catalogues_are_not_empty(self):
+        learning = json.loads((ROOT / "data/learning_resources.json").read_text(encoding="utf-8"))
+        channels = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        articles = json.loads((ROOT / "data/barangel_articles.json").read_text(encoding="utf-8"))
+        feed = json.loads((ROOT / "data/feed.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(learning), 20)
+        self.assertGreaterEqual(len(channels), 20)
+        self.assertGreaterEqual(len(articles), 3)
+        self.assertGreaterEqual(len(feed), 3)
+        self.assertTrue(all(x.get("approved") is True for x in channels))
+
+    def test_public_content_starts_with_engineering(self):
+        content = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("active='Engineering & STEM Study'", content)
+        self.assertLess(media.index("['Mechanical engineering'"), media.index("['Bible, design & ancient engineering'"))
+        self.assertIn("BARANGEL ENGINEERING & LEARNING MEDIA", media)
+
+
+if __name__ == "__main__":
+    unittest.main()
