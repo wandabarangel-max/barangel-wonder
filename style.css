@@ -387,3 +387,47 @@ footer.foot{margin:30px 0 10px;text-align:center;color:var(--mut);font-size:.8re
 .ba-tech-media:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .ba-tech-media-empty{justify-content:center;align-items:center;min-height:155px;padding:14px;text-align:center}
 @media(max-width:620px){.ba-tech-card{display:block}.ba-tech-media{width:100%;min-width:0;margin-bottom:12px}.ba-tech-media .ba-tech-image{height:190px;max-height:210px}.ba-tech-launch{margin-right:-12px;padding-right:12px}}
+
+
+/* Technology page isolation: prevent shared channel/media rules from stretching portrait images or clipping controls. */
+#v-technology .ba-tech-card{
+  display:grid;
+  grid-template-columns:minmax(150px,270px) minmax(0,1fr);
+  align-items:start;
+  gap:14px;
+  min-width:0;
+  overflow:hidden;
+}
+#v-technology .ba-tech-media{
+  display:flex;
+  flex:none;
+  width:100%;
+  min-width:0;
+  max-width:270px;
+  align-self:start;
+  overflow:hidden;
+}
+#v-technology .ba-tech-media .ba-tech-image{
+  display:block;
+  width:100%!important;
+  height:clamp(132px,18vw,190px)!important;
+  min-height:0!important;
+  max-height:190px!important;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  object-position:center 38%;
+  flex:none;
+}
+#v-technology .ba-tech-card .cb{min-width:0;width:100%;overflow-wrap:anywhere}
+#v-technology .ba-tech-card .btns{display:flex;flex-wrap:wrap;gap:7px}
+#v-technology .ba-tech-card .btns .btn{max-width:100%;white-space:normal}
+#v-technology .ba-tech-card .btns svg,
+#v-technology .ba-tech-launch svg{display:block;width:15px;height:15px;flex:none;color:var(--gold)}
+#v-technology .ba-tech-launch button{display:inline-flex;align-items:center;gap:7px}
+#v-technology img{max-width:100%;height:auto}
+@media(max-width:620px){
+  #v-technology .ba-tech-card{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #v-technology .ba-tech-media{width:100%;max-width:none;margin:0}
+  #v-technology .ba-tech-media .ba-tech-image{height:clamp(150px,48vw,210px)!important;max-height:210px!important;aspect-ratio:16/9}
+  #v-technology .ba-tech-card .cb{padding:10px 12px 14px}
+}
