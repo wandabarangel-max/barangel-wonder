@@ -1,0 +1,112 @@
+name: Build barAngel Wonder AI Android app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'index.html'
+      - '*.js'
+      - '*.css'
+      - '*.json'
+      - '*.svg'
+      - '*.png'
+      - '*.jpg'
+      - '*.webp'
+      - 'data/**'
+      - 'images/**'
+      - 'icons/**'
+      - '.github/workflows/android-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'index.html'
+      - '*.js'
+      - '*.css'
+      - '*.json'
+      - '*.svg'
+      - '*.png'
+      - '*.jpg'
+      - '*.webp'
+      - 'data/**'
+      - 'images/**'
+      - 'icons/**'
+      - '.github/workflows/android-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Build Android APK and AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 37 SDK packages
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+
+      - name: Install Capacitor dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Assemble current website into Android web assets
+        working-directory: mobile
+        run: npm run sync:web
+
+      - name: Generate native Android project
+        working-directory: mobile
+        run: npx cap add android
+
+      - name: Sync Capacitor Android platform
+        working-directory: mobile
+        run: npx cap sync android
+
+      - name: Build APK and Android App Bundle
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
+
+      - name: Upload Android build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: barangel-wonder-android-${{ github.run_number }}
+          path: |
+            mobile/android/app/build/outputs/apk/debug/*.apk
+            mobile/android/app/build/outputs/apk/release/*.apk
+            mobile/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload generated Android Studio project
+        uses: actions/upload-artifact@v4
+        with:
+          name: barangel-wonder-android-studio-project-${{ github.run_number }}
+          path: mobile/android/
+          if-no-files-found: error
+          retention-days: 14
