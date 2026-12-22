@@ -32,7 +32,8 @@
   const h=node.querySelector('h1,h2,h3,h4,[data-title]');return (h&&h.textContent.trim())||node.getAttribute('data-ba-topic')||'Engineering fundamentals';
  }
  function addTutor(node,kind){
-  if(!node||node.querySelector(':scope > .ba-tutor-entry'))return;
+  if(!node||node.dataset.baTutorEntry==='1'||node.querySelector('.ba-tutor-entry'))return;
+  node.dataset.baTutorEntry='1';
   const topic=titleFor(node);
   const btn=document.createElement('button');btn.type='button';btn.className='ba-tutor-entry';btn.innerHTML='<span>✦</span> Learn step by step with AI Tutor';
   btn.dataset.baTutorTopic=topic;btn.dataset.baTutorKind=kind;
@@ -66,8 +67,12 @@
  }
  function bind(){
   document.addEventListener('click',e=>{const b=e.target.closest('[data-ba-tutor-topic]');if(!b)return;launchTutor(b.dataset.baTutorTopic,b.dataset.baTutorKind||'Learning environment','engineering student / technologist / craftsman');});
-  const observer=new MutationObserver(()=>{buildClassroom();injectContextTutors();});
-  observer.observe(document.body,{childList:true,subtree:true});
+  let queued=false;
+  const observer=new MutationObserver(()=>{
+   if(queued)return;queued=true;
+   requestAnimationFrame(()=>{queued=false;buildClassroom();injectContextTutors();});
+  });
+  ['#v-workshops','#v-university'].forEach(selector=>{const root=document.querySelector(selector);if(root)observer.observe(root,{childList:true,subtree:true});});
   buildClassroom();injectContextTutors();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
