@@ -13,7 +13,30 @@
  function open(url,title){const u=cleanUrl(url);if(!u){BW.toast('Enter a valid http or https address.');return;}pendingReader={url:u,title:title||u};pendingSearch='';BW.go('library','browser');}
  BW.library={add,all:()=>items.slice(),open,remove:key=>{items=items.filter(x=>x.id!==key);persist();renderLibrary();}};
  BW.browser={launch:()=>{pendingReader=null;pendingSearch='';BW.go('library','browser');},open,search:q=>{pendingReader=null;pendingSearch=String(q||'');BW.go('library','browser');}};
- function init(){render();BW.data('barangel_links',[]).then(data=>{links=Array.isArray(data)?data:[];if(activeTab==='discover')tab('discover');}).catch(()=>{links=[];});}
+ function init(){
+  render();
+  BW.data('barangel_links',[]).then(async data=>{
+   links=Array.isArray(data)?data.slice():[];
+   let shared=[];
+   try{
+    if(BW.supabase&&typeof BW.supabase.resources==='function'){
+     const rows=await BW.supabase.resources();
+     shared=(Array.isArray(rows)?rows:[]).filter(x=>cleanUrl(x.url)).map(x=>({id:'supabase-'+x.id,name:x.title,group:x.category||'Shared learning resources',url:cleanUrl(x.url),description:[x.description,x.access||'Free access',x.license_note].filter(Boolean).join(' · '),source:'Supabase public resource catalogue'}));
+     const cached=shared.map(x=>({...x}));
+     try{localStorage.setItem('ba_shared_resource_catalog_v1',JSON.stringify(cached));}catch(_){}
+    }
+   }catch(_){
+    try{const cached=JSON.parse(localStorage.getItem('ba_shared_resource_catalog_v1')||'[]');if(Array.isArray(cached))shared=cached;}catch(__){}
+   }
+   const seen=new Set(links.map(x=>cleanUrl(x.url)).filter(Boolean));
+   links=links.concat(shared.filter(x=>!seen.has(x.url)));
+   const priority=x=>/engineering|mechanical|automotive|electrical|energy|cad|manufactur|program|ai|robot|stem|science|course|simulation/i.test(x.group+' '+x.name)?0:/bible|loveworld|scripture/i.test(x.group+' '+x.name)?2:1;
+   links.sort((a,b)=>priority(a)-priority(b));
+   if(activeTab==='discover')tab('discover');
+   const stat=document.querySelector('.ba-library-stats');
+   if(stat){const count=stat.querySelector('b:last-child');if(count)count.innerHTML=links.length+'<small>CURATED LINKS</small>';}
+  }).catch(()=>{links=[];});
+ }
  function render(){const root=$('#v-library');if(!root)return;root.innerHTML='<header class="ba-library-hero"><span class="ba-library-kicker">BARANGEL KNOWLEDGE NETWORK</span><h1>Library & Wonder Browser</h1><p>Your personal saved items live on this device. Shared Channels & Content is owner-approved and read-only to visitors. Browse approved stories, books, articles, publications, courses and projects.</p><div class="ba-library-stats"><b>'+items.length+'<small>YOUR SAVED ITEMS</small></b><b>'+new Set(items.map(x=>x.collection)).size+'<small>COLLECTIONS</small></b><b>'+links.length+'<small>CURATED LINKS</small></b></div></header><nav class="ba-library-tabs"><button data-tab="library">My Library</button><button type="button" data-open-channels>Channels & TV</button><button data-tab="browser">Wonder Browser</button><button data-tab="discover">Discover</button></nav><section id="ba-library-panel"></section>';root.querySelector('.ba-library-tabs').onclick=e=>{if(e.target.closest('[data-open-channels]')){BW.go('channels');return;}const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab);};tab(activeTab);}
  function tab(name){activeTab=name;const root=$('#v-library');if(!root)return;root.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));const p=$('#ba-library-panel');if(name==='library')renderLibrary(p);else if(name==='browser')renderBrowser(p);else renderDiscover(p);}
  function renderLibrary(p){if(!p)return;const rows=items.filter(x=>(filter==='all'||x.type===filter)&&(!query||[x.title,x.collection,x.creator,x.notes].join(' ').toLowerCase().includes(query.toLowerCase())));p.innerHTML='<div class="ba-library-tools"><input id="ba-library-search" type="search" placeholder="Search your library…" value="'+esc(query)+'"><select id="ba-library-filter"><option value="all">All types</option>'+TYPES.map(x=>'<option value="'+x[0]+'" '+(filter===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select><button class="btn gold" id="ba-library-add">＋ Add resource</button><button class="btn" id="ba-library-export">Export JSON</button><button class="btn" id="ba-library-import">Import JSON</button><input type="file" id="ba-library-file" accept="application/json,.json" hidden></div><div id="ba-library-form-slot"></div><div class="ba-library-grid">'+(rows.length?rows.map(x=>'<article class="ba-library-card"><div class="ba-library-card-top"><span>'+esc(label(x.type))+'</span><small>'+esc(x.collection)+'</small></div><h3>'+esc(x.title)+'</h3>'+(x.creator?'<p>By '+esc(x.creator)+'</p>':'')+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'<div class="ba-library-card-actions">'+(x.url?'<button class="btn gold sm" data-open-item="'+esc(x.id)+'">Open in Wonder</button>':'')+'<button class="btn sm" data-edit-item="'+esc(x.id)+'">Edit</button><button class="btn sm danger" data-delete-item="'+esc(x.id)+'">Remove</button></div></article>').join(''):'<div class="ba-library-empty"><h3>Your library is ready</h3><p>Add stories, books, articles, publications, courses, projects or websites. You control their names, types, collections and notes.</p><button class="btn gold" id="ba-library-add-empty">Add your first resource</button></div>')+'</div>';
