@@ -95,3 +95,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 - Live browser tests of upload, image rendering, Openverse/Commons network availability and mobile layout remain pending until a new preview can be deployed.
 
 - Final image-credit refinement: University course thumbnails now display the image creator, provider and licence in a visible linked credit label; the source landing page opens from the label. The label has keyboard focus styling and a compact mobile-safe layout.
+
+
+## University progress integrity repair
+
+23. Found that the University lesson handler marked a module complete immediately after opening its tutor chat. This overstated learner progress before the lesson, questions or practical task had been completed.
+24. Changed the progress label and stored state to `Lessons started`; the Continue learning action now selects the next not-yet-started module. Existing legacy `done` timestamps are migrated to `started` so no learner history is discarded, but they are no longer presented as completed.
+25. Source-level validation still required after this change; no browser test or deployment has been performed.
