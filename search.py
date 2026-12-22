@@ -200,6 +200,54 @@ def youtube(q, n=8):
 
 
 
+def peertube(q, n=8):
+    """Search public PeerTube instances for independent learning videos."""
+    for base in ("https://peertube.tv", "https://tube.tchncs.de"):
+        try:
+            r = _get(base + "/api/v1/search/videos", params={"search": q, "count": min(max(int(n), 1), 10), "sort": "-match", "nsfw": "false"}, timeout=12)
+            r.raise_for_status()
+            out = []
+            for item in r.json().get("data") or []:
+                uuid = item.get("uuid") or item.get("shortUUID")
+                embed = item.get("embedPath") or ("/videos/embed/" + str(uuid) if uuid else "")
+                if not embed:
+                    continue
+                if embed.startswith("/"):
+                    embed = base + embed
+                out.append({"source": "peertube", "title": item.get("name") or "PeerTube video",
+                    "snippet": (item.get("description") or (item.get("channel") or {}).get("displayName") or "")[:400],
+                    "channel_name": (item.get("channel") or {}).get("displayName", ""),
+                    "url": item.get("url") or embed, "embed_url": embed,
+                    "thumb": item.get("thumbnailPath") or item.get("previewPath"), "id": str(uuid or "")})
+            if out:
+                return out
+        except Exception:
+            continue
+    return []
+
+
+def archive_videos(q, n=8):
+    """Search Internet Archive moving-image records; item rights remain visible for review."""
+    r = _get("https://archive.org/advancedsearch.php", params=[
+        ("q", "mediatype:movies AND (" + q + ")"), ("fl[]", "identifier"),
+        ("fl[]", "title"), ("fl[]", "description"), ("fl[]", "year"),
+        ("rows", min(max(int(n), 1), 10)), ("output", "json"),
+        ("sort[]", "downloads desc")], timeout=15)
+    out = []
+    for item in r.json().get("response", {}).get("docs", []):
+        ident = item.get("identifier")
+        if not ident:
+            continue
+        desc = item.get("description") or ""
+        if isinstance(desc, list):
+            desc = " ".join(desc)
+        out.append({"source": "archive_video", "title": item.get("title") or ident,
+            "snippet": _strip(desc)[:400], "url": "https://archive.org/details/" + ident,
+            "embed_url": "https://archive.org/embed/" + quote(ident, safe=""),
+            "id": ident, "year": item.get("year", ""),
+            "rights_note": "Check this item's rights and reuse conditions."})
+    return out
+
 def approved_catalog():
     """Load the owner-maintained, approved content catalogue."""
     try:
@@ -237,9 +285,15 @@ def approved_filter(groups):
         for item in rows or []:
             if not isinstance(item, dict):
                 continue
-            if group == "video" or item.get("source") == "youtube":
+            if item.get("source") == "youtube":
                 name = re.sub(r"[^a-z0-9]+", " ", str(item.get("channel_name") or item.get("snippet") or "").lower()).strip()
                 if name and any(name == allowed or name in allowed or allowed in name for allowed in channel_names if allowed):
+                    accepted.append(item)
+                continue
+            if group == "video" or item.get("source") in ("peertube", "archive_video"):
+                parsed = urlparse(str(item.get("embed_url") or item.get("url") or ""))
+                host = (parsed.hostname or "").lower().removeprefix("www.")
+                if host and any(host == allowed or host.endswith("." + allowed) for allowed in hosts):
                     accepted.append(item)
                 continue
             parsed = urlparse(str(item.get("url") or ""))
@@ -257,7 +311,7 @@ def approved_filter(groups):
     return output
 
 
-SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "ddg": ddg, "web": brave, "video": youtube, "images": commons_images}
+SOURCES = {"wiki": wikipedia, "papers": openalex, "archive": archive, "archive_video": archive_videos, "peertube": peertube, "ddg": ddg, "web": brave, "video": youtube, "images": commons_images}
 
 
 def run(q, src="all"):

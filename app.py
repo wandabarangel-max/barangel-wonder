@@ -34,7 +34,7 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 
 VERSION = "2.2.0"
-DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources"}
+DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)
@@ -471,7 +471,7 @@ def api_content_search():
     if len(q) < 2:
         return fail("Enter at least two characters to search approved learning sources.")
     src = request.args.get("src", "all")
-    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video", "images"):
+    if src not in ("all", "wiki", "papers", "archive", "archive_video", "peertube", "ddg", "web", "video", "images"):
         src = "all"
     found = search.run(q, src)
     results = found.get("results") or {}

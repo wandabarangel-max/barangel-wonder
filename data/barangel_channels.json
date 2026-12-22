@@ -588,5 +588,82 @@
       "data science",
       "courses"
     ]
+  },
+  {
+    "id": "peertube-network",
+    "title": "PeerTube Federated Video Network",
+    "category": "Engineering & STEM Study",
+    "platform": "peertube",
+    "url": "https://peertube.tv/",
+    "description": "Federated independent video hosting for practical demonstrations, open education and community documentaries. Review each creator and item.",
+    "source_type": "Federated video platform",
+    "approved": true,
+    "tags": [
+      "hands-on",
+      "projects",
+      "engineering",
+      "documentaries"
+    ]
+  },
+  {
+    "id": "internet-archive-moving-images",
+    "title": "Internet Archive — Moving Image Collection",
+    "category": "Engineering & STEM Study",
+    "platform": "archive",
+    "url": "https://archive.org/details/movies",
+    "description": "Public moving-image archive with educational films, documentaries, demonstrations and historical footage. Rights and availability vary by item.",
+    "source_type": "Public digital archive",
+    "approved": true,
+    "tags": [
+      "documentaries",
+      "engineering history",
+      "demonstrations"
+    ]
+  },
+  {
+    "id": "nasa-video-library",
+    "title": "NASA Video & Image Library",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://images.nasa.gov/",
+    "description": "Public audiovisual collection for engineering, aerospace, science and mission documentaries. Check each asset's usage guidance.",
+    "source_type": "Public science media archive",
+    "approved": true,
+    "tags": [
+      "documentary",
+      "engineering",
+      "aerospace"
+    ]
+  },
+  {
+    "id": "nptel-course-site",
+    "title": "NPTEL — Engineering Course Library",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://nptel.ac.in/courses",
+    "description": "University engineering courses with lectures, structured modules and course materials.",
+    "source_type": "University course platform",
+    "approved": true,
+    "tags": [
+      "mechanical",
+      "automotive",
+      "manufacturing",
+      "courses"
+    ]
+  },
+  {
+    "id": "openlearn-course-site",
+    "title": "OpenLearn — Engineering Courses",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://www.open.edu/openlearn/science-maths-technology",
+    "description": "Free structured courses and learning materials from The Open University.",
+    "source_type": "Open university",
+    "approved": true,
+    "tags": [
+      "courses",
+      "engineering",
+      "study"
+    ]
   }
 ]
