@@ -54,3 +54,17 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 - Channels route: source code reuses the existing build(root) and showTab(section, 'channels') functions; its Sources tab filters to approved entries and retains provider playback/open actions.
 - This is source-level verification only. No real browser/device navigation, playback, image network, console, or touch test has yet been completed.
 - Latest branch head at the time of this log update: see the branch compare result; deployment remains blocked by the previously reported Vercel daily deployment quota.
+
+
+## Additional work — Workshops and guided projects
+
+13. Compared script load order with route ownership and found that barangel-labs.js replaces the earlier Workshops route from barangel-operational-pages.js. This explains why the newer interactive workshop appeared while the earlier guided project catalogue/calculator page was no longer the active route.
+14. Preserved the current interactive workshop implementation (3D scene, mechanics, electrical and Python labs, game missions, browser CAD/simulation launchers) and added a guided project pathway shelf sourced from data/barangel_project_courses.json.
+15. Each project card now exposes its staged outcomes and learning modes and launches a contextual Wonder AI project-mentor prompt. This restores guided project progression without replacing the existing interactive labs.
+16. Bumped barangel-labs.js cache token from v9 to v10. Corrected newline escaping in the generated project-mentor prompt.
+
+## Workshops verification status
+- Source inspection confirms the workshop route still calls the existing workshop renderer and bindWorkshop() before loading and appending the project pathway shelf.
+- The project shelf is sourced from the existing seven-record project-course catalogue; a small fallback exists if the catalogue is unavailable.
+- The current interactive lab modules are still loaded after this route and continue to decorate the same Workshops page.
+- Not yet verified in a browser: WebGL/Three.js runtime, Pyodide CDN worker startup, touch gestures, calculator output, or project prompt submission.
