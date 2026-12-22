@@ -143,8 +143,8 @@ BW.views.workshops={init(){},async show(){
   root.addEventListener('click',e=>{
    const b=e.target.closest('[data-ba-project-start]');if(!b)return;
    const p=courses.find(x=>String(x.id)===b.dataset.baProjectStart);if(!p)return;
-   const stages=(p.stages||[]).map((st,i)=>(i+1)+'. '+st.title+' — '+st.outcome+(st.mode?' [Learning mode: '+st.mode+']':'')).join('\\n');
-   BW.ask('Act as my barAngel engineering project mentor. Guide me through this project from first principles, one stage at a time. Project: '+p.title+'. Level: '+p.level+'. Domains: '+p.domains+'. Summary: '+p.summary+'. Stages:\\n'+stages+'\\nStart with the first stage. Give clear learning objectives, diagrams or visual references where useful, assumptions, calculations, design decisions, practical tasks, safety considerations and evidence to record. Distinguish concept work from validated results.',{mode:'research'});
+   const stages=(p.stages||[]).map((st,i)=>(i+1)+'. '+st.title+' — '+st.outcome+(st.mode?' [Learning mode: '+st.mode+']':'')).join('\n');
+   BW.ask('Act as my barAngel engineering project mentor. Guide me through this project from first principles, one stage at a time. Project: '+p.title+'. Level: '+p.level+'. Domains: '+p.domains+'. Summary: '+p.summary+'. Stages:\n'+stages+'\nStart with the first stage. Give clear learning objectives, diagrams or visual references where useful, assumptions, calculations, design decisions, practical tasks, safety considerations and evidence to record. Distinguish concept work from validated results.',{mode:'research'});
   });
  }
  }};BW.views.mediahub={init(){},show(){const root=$('#v-mediahub');root.innerHTML=watch('youtube');bindWatch(root)}};
