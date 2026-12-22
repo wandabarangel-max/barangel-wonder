@@ -102,7 +102,8 @@
       const host = new URL(item.embed_url).hostname.toLowerCase();
       if (host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com' ||
           host === 'archive.org' || host.endsWith('.peertube.tv') || host === 'peertube.tv' ||
-          host === 'tube.tchncs.de' || host === 'diode.zone') return item.embed_url;
+          host === 'tube.tchncs.de' || host === 'diode.zone' ||
+          host === 'www.dailymotion.com' || host === 'player.vimeo.com') return item.embed_url;
     }
     const id = item.id && /^[\w-]{11}$/.test(String(item.id)) && item.source === 'youtube' ? item.id : '';
     return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) : '';
