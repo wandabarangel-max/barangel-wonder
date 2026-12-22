@@ -387,7 +387,7 @@ def site_search(q, domain, source, n=6, platform=None):
             item["playback"] = "Open on original platform; embed and sign-in availability are controlled by the publisher."
         out.append(item)
     if not out and platform:
-        search_url = "https://www.instagram.com/" if platform == "instagram" else "https://www.tiktok.com/"
+        search_url = ("https://www.instagram.com/explore/search/keyword/?q=" + quote(q)) if platform == "instagram" else ("https://www.tiktok.com/search?q=" + quote(q))
         out.append(_result(source, platform.title() + " search page for " + q, search_url,
             "Open the platform's own search page. Individual posts may require sign-in.",
             kind="social", platform=platform, playback="Original platform only."))
