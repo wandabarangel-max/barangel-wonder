@@ -178,6 +178,7 @@
       if(resendCooldown)return;
       const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending sign-in email…';
       try{
+        await loadSupabaseSdk();
         if(!initClient())throw new Error(state.error);
         const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:authRedirectUrl()}});
         if(error)throw error;
