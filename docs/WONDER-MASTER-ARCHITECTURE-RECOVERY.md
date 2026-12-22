@@ -161,3 +161,8 @@ These requirements take precedence over convenience refactors:
 Static source audit confirms a registered page handler for all 20 canonical routes. This is a registration check, not yet a browser-level navigation test.
 
 Any additional routes such as `account` remain valid extensions and must not displace the 20 parent-prompt destinations.
+
+
+## Workshops composition audit
+
+The current script order registers the operational Workshops page before the interactive-labs module. The later module owns the final route, so the operational route is not the active page. The recovery branch now keeps the interactive workshop renderer and adds a guided project pathway shelf from the canonical project-course catalogue. This is a deliberate composition rather than a route replacement: the 3D scene, mechanics/electrical/Python labs and browser-tool links remain in place, while staged project briefs are available alongside them. Browser-level verification is still pending.
