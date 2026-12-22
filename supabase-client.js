@@ -24,6 +24,18 @@
     return true;
   }
   function allowedKey(k){return KEYS.includes(k);}
+  function mergeValues(local,cloud){
+    if(emptyValue(local))return cloud;
+    if(emptyValue(cloud))return local;
+    if(Array.isArray(local)&&Array.isArray(cloud)){
+      const objects=[...local,...cloud].every(x=>x&&typeof x==='object'&&x.id);
+      if(objects){const map=new Map(cloud.map(x=>[x.id,x]));const stamp=x=>{const v=x.updated_at||x.updatedAt||x.modifiedAt||x.created_at||x.ts;const n=typeof v==='number'?v:Date.parse(v||'');return Number.isFinite(n)?n:0;};for(const item of local){const old=map.get(item.id);if(!old||stamp(item)>=stamp(old))map.set(item.id,item);}return [...map.values()];}
+      if([...local,...cloud].every(x=>['string','number','boolean'].includes(typeof x))){const map=new Map();for(const x of [...cloud,...local])map.set(JSON.stringify(x),x);return [...map.values()];}
+      return local;
+    }
+    if(local&&cloud&&typeof local==='object'&&typeof cloud==='object'&&!Array.isArray(local)&&!Array.isArray(cloud))return {...cloud,...local};
+    return local;
+  }
   function isOnline(){return window.__BA_NETWORK_CONNECTED__!==false&&navigator.onLine!==false;}
   async function hydrate(){
     if(!client||!state.user||syncing)return;
@@ -38,7 +50,7 @@
       for(const k of KEYS){
         const local=localStorage.getItem(k);
         if(local!==null){
-          try{const parsed=JSON.parse(local),cloud=remote.get(k);if(remote.has(k)&&emptyValue(parsed)&&!emptyValue(cloud))localStorage.setItem(k,JSON.stringify(cloud));else pending.push({user_id:state.user.id,data_key:k,data_value:parsed,updated_at:new Date().toISOString()});}catch(_){}
+          try{const parsed=JSON.parse(local),cloud=remote.get(k);const merged=remote.has(k)?mergeValues(parsed,cloud):parsed;localStorage.setItem(k,JSON.stringify(merged));pending.push({user_id:state.user.id,data_key:k,data_value:merged,updated_at:new Date().toISOString()});}catch(_){}
         }else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
       }
       for(const store of IDB_STORES){
@@ -67,6 +79,7 @@
   async function syncNow(){
     if(!client||!state.user)throw new Error('Sign in to your Wonder account before syncing.');
     if(!isOnline())throw new Error('You are offline. Your changes are stored on this device and will sync when internet returns.');
+    await hydrate();
     const rows=[];
     for(const k of KEYS){const raw=localStorage.getItem(k);if(raw!==null){try{rows.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(_){}}}
     for(const store of IDB_STORES){const values=await BW.db.all(store).catch(()=>[]);if(values.length){try{const packed=values.slice(-250);if(JSON.stringify(packed).length<1200000)rows.push({user_id:state.user.id,data_key:'idb_'+store,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}}}
