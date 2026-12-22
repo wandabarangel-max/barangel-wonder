@@ -6,6 +6,7 @@
   const url = window.BA_SUPABASE_URL || '';
   const key = window.BA_SUPABASE_PUBLISHABLE_KEY || '';
   const KEYS = ['bw_barangel_library_v1','bw_uni','bw_script_agents_v1','bw_liked','bw_saved','bw_memories','bw_projects'];
+  const IDB_STORES = ['messages','flash','cards','agents','bots','projects'];
   let client = null, session = null, syncing = false, timer = null;
   const state = { ready:false, user:null, error:'' };
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,6 +37,15 @@
         if(local!==null){try{pending.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(local),updated_at:new Date().toISOString()});}catch(_){}}
         else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
       }
+      for(const store of IDB_STORES){
+        const keyName='idb_'+store;
+        const localRows=await BW.db.all(store).catch(()=>[]);
+        if(localRows.length){
+          try{const packed=localRows.slice(-250);if(JSON.stringify(packed).length<1200000)pending.push({user_id:state.user.id,data_key:keyName,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}
+        }else if(remote.has(keyName)&&Array.isArray(remote.get(keyName))){
+          for(const row of remote.get(keyName))if(row&&row.id)await BW.db.put(store,row);
+        }
+      }
       if(pending.length){const {error:e}=await client.from('user_workspace_data').upsert(pending,{onConflict:'user_id,data_key'});if(e)throw e;}
       state.error='';
     }catch(e){state.error=e.message||'Cloud sync failed';console.warn('Wonder Supabase sync:',e);}
@@ -45,16 +55,19 @@
     if(!client||!state.user)throw new Error('Sign in to your Wonder account before syncing.');
     const rows=[];
     for(const k of KEYS){const raw=localStorage.getItem(k);if(raw!==null){try{rows.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(_){}}}
+    for(const store of IDB_STORES){const values=await BW.db.all(store).catch(()=>[]);if(values.length){try{const packed=values.slice(-250);if(JSON.stringify(packed).length<1200000)rows.push({user_id:state.user.id,data_key:'idb_'+store,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}}}
     if(rows.length){const {error}=await client.from('user_workspace_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;}
     await hydrate();return rows.length;
   }
+  function queueSync(){if(!state.user||!client||syncing)return;clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1600);}
   const originalSet=Storage.prototype.setItem;
   Storage.prototype.setItem=function(k,v){
     originalSet.call(this,k,v);
     if(this===localStorage&&allowedKey(String(k))&&state.user&&client&&!syncing){
-      clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1200);
+      queueSync();
     }
   };
+  if(BW.db){const originalPut=BW.db.put.bind(BW.db),originalDel=BW.db.del.bind(BW.db);BW.db.put=(store,value)=>originalPut(store,value).then(r=>{if(IDB_STORES.includes(store))queueSync();return r;});BW.db.del=(store,id)=>originalDel(store,id).then(r=>{if(IDB_STORES.includes(store))queueSync();return r;});}
   function mount(){
     if(document.getElementById('ba-cloud-account'))return;
     const b=document.createElement('button');b.id='ba-cloud-account';b.type='button';b.textContent='☁ Account';
@@ -86,7 +99,7 @@
     inner.querySelector('#ba-cloud-out').onclick=async()=>{if(client)await client.auth.signOut();session=null;state.user=null;refresh();renderButton();};
   }
   function renderButton(){const b=document.getElementById('ba-cloud-account');if(b)b.textContent=state.user?'☁ Synced account':'☁ Account';}
-  BW.supabase={get client(){return client;},get user(){return state.user;},get ready(){return state.ready;},get error(){return state.error;},syncNow,openAccount:openPanel,resources:async()=>{if(!initClient())throw new Error(state.error);const {data,error}=await client.from('resource_catalog').select('*').order('category');if(error)throw error;return data||[];}};
+  BW.supabase={get client(){return client;},get user(){return state.user;},get ready(){return state.ready;},get error(){return state.error;},syncNow,openAccount:openPanel,uploadFile:async(file,path)=>{if(!client||!state.user)throw new Error('Sign in first.');const safe=String(path||file.name).split('/').map(encodeURIComponent).join('/');const keyPath=state.user.id+'/'+safe;const {data,error}=await client.storage.from('wonder-files').upload(keyPath,file,{upsert:true,contentType:file.type||'application/octet-stream'});if(error)throw error;return data;},signedFileUrl:async(path,seconds=3600)=>{if(!client||!state.user)throw new Error('Sign in first.');const {data,error}=await client.storage.from('wonder-files').createSignedUrl(state.user.id+'/'+String(path||'').split('/').map(encodeURIComponent).join('/'),seconds);if(error)throw error;return data.signedUrl;},resources:async()=>{if(!initClient())throw new Error(state.error);const {data,error}=await client.from('resource_catalog').select('*').order('category');if(error)throw error;return data||[];}};
   function boot(){initClient();mount();renderButton();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   setTimeout(mount,500);
