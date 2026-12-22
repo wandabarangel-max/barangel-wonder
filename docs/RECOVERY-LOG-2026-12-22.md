@@ -121,3 +121,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 ## PWA cache refresh
 
 32. Incremented the service-worker shell cache from `bw-v109` to `bw-v110` so installed PWA clients request the updated Media Hub channel player rather than remaining on the previous cached shell. External image caching remains bounded and API/user data remains excluded from the service-worker cache.
+
+
+## Multi-provider Media Hub player integration
+
+33. Connected Media Hub video-result normalization to the existing `BW.universalPlayer.embedFor()` resolver. Search results now attempt supported YouTube, Vimeo, Dailymotion, TikTok, Instagram, Rumble, PeerTube and Internet Archive embed patterns before falling back to the original publisher link. This reuses the app's existing provider-aware resolver instead of maintaining a second incomplete list.
+34. Unsupported provider pages are now labelled `Open original video` rather than `Open in Wonder`, avoiding a false promise that an information page is a playable video. Refreshed the Media Hub script query token and advanced the PWA cache to `bw-v111`.
+35. JavaScript syntax validation passed. This still requires live provider tests on Android; provider embedding, account sign-in and regional restrictions can prevent playback even when a valid embed URL is generated.
