@@ -23,7 +23,28 @@
   ['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],
   ['Documentaries','engineering documentary industrial manufacturing invention history'],
   ['Independent research & disputed claims','independent research free energy devices ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
-  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history']
+  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history'],
+  ['Engine teardown & rebuilds','step by step engine teardown rebuild overhaul workshop practical tutorial'],
+  ['Gearboxes, clutches & differentials','manual gearbox transmission clutch differential repair disassembly practical demonstration'],
+  ['Brakes, suspension & steering','automotive brakes suspension steering diagnosis repair hands on workshop'],
+  ['Vehicle electrical diagnostics','automotive electrical wiring starter alternator sensors fault diagnosis practical course'],
+  ['Hydraulics & pneumatics','hydraulic pneumatic systems cylinders valves pumps practical workshop demonstration'],
+  ['Lathe, milling & CNC','metal lathe milling machine CNC machining setup cutting tools practical tutorial'],
+  ['Welding processes','SMAW stick MIG TIG welding joints fabrication practical demonstrations'],
+  ['Foundry & metal casting','sand casting foundry pattern making melting pouring metal workshop practical'],
+  ['Woodworking & joinery','carpentry woodworking joinery furniture making hand tools practical lessons'],
+  ['Blacksmithing & forging','blacksmithing forging heat treatment tool making metal craft demonstrations'],
+  ['Water pumps & irrigation','water pump repair design irrigation systems hydraulic ram pump practical build'],
+  ['Solar PV & inverters','solar photovoltaic installation inverter wiring system sizing practical course'],
+  ['Batteries & energy storage','battery construction chemistry testing charging battery management systems practical'],
+  ['Electric motors & generators','electric motor winding generator construction alternator repair practical tutorial'],
+  ['Refrigeration & air conditioning','refrigeration air conditioning HVAC compressor diagnosis servicing practical course'],
+  ['Bearings & industrial maintenance','bearing fitting alignment lubrication vibration analysis preventive maintenance workshop'],
+  ['Agricultural machinery & processing','agricultural machinery fabrication repair irrigation milling crop processing practical'],
+  ['Construction & masonry craft','masonry bricklaying stonework concrete construction building techniques demonstration'],
+  ['Textiles, leather & ceramics','textile craft leatherwork pottery ceramics kiln making traditional practical skills'],
+  ['African engineering heritage','African indigenous engineering metallurgy water management architecture craft documentary'],
+  ['Bible-era materials & craftsmanship','Bible history ancient metallurgy carpentry stone masonry textile craftsmanship construction']
  ];
 
  const SUBJECT_PATHS=[
