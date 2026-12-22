@@ -67,6 +67,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Install Android API 37 SDK packages
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+
       - name: Install Capacitor dependencies
         working-directory: mobile
         run: npm install --no-audit --no-fund
