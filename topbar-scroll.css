@@ -1,34 +1,17 @@
-/* Direction-aware barAngel navigation. Content stays scrollable and unobstructed. */
-#topbar, #nav, #ba-workspace-rail {
-  transition: transform .24s ease, visibility .24s ease, opacity .2s ease;
-  will-change: transform;
+/* Direction-aware header only. Primary navigation must remain persistent. */
+#topbar{
+  transition:transform .24s ease,visibility .24s ease,opacity .2s ease;
+  will-change:transform;
 }
-body.ba-topbar-hidden #topbar {
-  transform: translate3d(0,-110%,0) !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+body.ba-topbar-hidden #topbar{
+  transform:translate3d(0,-110%,0)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
 }
-body.ba-topbar-hidden #nav {
-  visibility: hidden !important;
-  pointer-events: none !important;
-  opacity: 0 !important;
+/* Bottom navigation and the desktop workspace rail are intentionally never hidden. */
+#nav,#ba-workspace-rail{
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
 }
-@media (max-width: 899px) {
-  body.ba-topbar-hidden #nav {
-    transform: translate3d(0,110%,0) !important;
-  }
-}
-@media (min-width: 900px) {
-  body.ba-topbar-hidden #nav {
-    transform: translate3d(-110%,0,0) !important;
-  }
-}
-body.ba-topbar-hidden #ba-workspace-rail {
-  transform: translate3d(0,-130%,0);
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  #topbar, #nav, #ba-workspace-rail { transition: none; }
-}
+@media(prefers-reduced-motion:reduce){#topbar{transition:none}}
