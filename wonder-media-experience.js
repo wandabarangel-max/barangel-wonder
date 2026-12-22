@@ -119,8 +119,10 @@
       if (e.target.closest('[data-wme-fullscreen]')) {
         var media = overlay && overlay.querySelector('#wme-stage iframe, #wme-stage video');
         var target = media || (overlay && overlay.querySelector('#wme-stage'));
-        if (target && target.requestFullscreen) target.requestFullscreen().catch(function () {});
-        else if (target && target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+        try {
+          if (target && target.requestFullscreen) { var request = target.requestFullscreen(); if (request && request.catch) request.catch(function () {}); }
+          else if (target && target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+        } catch (_) {}
       }
       if (e.target.closest('[data-wme-external]')) { var u = e.target.closest('[data-wme-external]').dataset.wmeExternal; if (u) window.open(u, '_blank', 'noopener,noreferrer'); }
       if (e.target.closest('[data-wme-browser]')) BW.browser.open(e.target.closest('[data-wme-browser]').dataset.wmeBrowser, 'Wonder Browser');
