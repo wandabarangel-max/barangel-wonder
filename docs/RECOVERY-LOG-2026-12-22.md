@@ -76,3 +76,20 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 - JSON parsing passed for data/barangel_project_courses.json (7 pathways), data/barangel_channels.json (49 catalogue entries), data/images.json (23 slots) and data/technology.json (12 records).
 - Confirmed index.html requests barangel-media-network.js?v=16 and barangel-labs.js?v=10.
 - These checks do not substitute for real browser testing or a fresh Vercel deployment.
+
+
+## Visual asset pipeline and personal Image Vault
+
+17. Extended the University course visual resolver. It now prioritizes images deliberately imported into the user's private Image Vault, then cached images, the existing Wonder media image connector, Wikimedia Commons, and Openverse as fallback. It keeps generated barAngel course art as the local fallback when online image search is unavailable.
+18. Wikimedia Commons image results retain source-page links, creator metadata and licence labels. Openverse results retain the original landing page, creator, licence name and licence URL metadata. Course thumbnails now expose a visible source/licence credit link instead of silently using remote images.
+19. Added image-first thumbnails to the seven guided Workshops project cards, using the same shared image resolver and preserving the existing project stages and actions.
+20. Added a private Image Vault tab to the existing Library. Users can import JPG, PNG, WebP and AVIF files; the page stores them in the existing private Supabase `wonder-files` bucket under the signed-in user's folder and stores only metadata in local storage. The University resolver can reuse those imported images on matching course labels and project cards.
+21. Verified Supabase project `rtmunrftfusleufjitqs` is active and healthy. Confirmed the `wonder-files` bucket exists and is private, with SELECT/INSERT/UPDATE/DELETE policies scoped to the authenticated user's own folder. No new bucket or migration was created.
+22. Bumped University visual media, Library and Workshops asset cache versions.
+
+## Image pipeline validation
+- Syntax compilation passed for `barangel-library.js`, `university-course-visual-media.js` and `barangel-labs.js`.
+- Confirmed the HTML loads the new Image Vault, University visual media and Workshops asset versions.
+- Confirmed the private bucket and owner-scoped storage policies via Supabase metadata queries.
+- The user must export/save images from ChatGPT Library to the device and upload them through Wonder's Image Vault; ChatGPT's private Library does not expose a public image URL to the website. This is an intentional authenticated import workflow, not a false claim of automatic cross-product access.
+- Live browser tests of upload, image rendering, Openverse/Commons network availability and mobile layout remain pending until a new preview can be deployed.
