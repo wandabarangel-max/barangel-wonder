@@ -48,7 +48,8 @@
  const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(_){return[]}};
  const persist=x=>{try{localStorage.setItem(STORE,JSON.stringify(x.slice(0,250)))}catch(_){BW.toast('Saved media storage is full. Export or remove older references.')}};
  const safe=u=>{try{const x=new URL(String(u||''));return /^https?:$/.test(x.protocol)?x.href:''}catch(_){return''}};
- const ytId=x=>{if(x.id&&/^[\w-]{11}$/.test(x.id))return x.id;const u=safe(x.url);if(!u)return'';try{const p=new URL(u);if(p.hostname.includes('youtu.be'))return p.pathname.slice(1,12);if(p.hostname.includes('youtube.com'))return p.searchParams.get('v')||''}catch(_){}return''};
+ const ytId=x=>{if(x.source==='youtube'&&x.id&&/^[\w-]{11}$/.test(x.id))return x.id;const u=safe(x.url);if(!u)return'';try{const p=new URL(u);if(p.hostname.includes('youtu.be'))return p.pathname.slice(1,12);if(p.hostname.includes('youtube.com'))return p.searchParams.get('v')||''}catch(_){}return''};
+ const isVideoResult=x=>{const kind=String(x.kind||'').toLowerCase(),platform=String(x.platform||'').toLowerCase(),title=String(x.title||'').toLowerCase(),url=safe(x.url||'');if(/search page for/.test(title)||/\/(?:search)(?:\/|\?)/i.test(url))return false;if(kind==='video')return true;if(kind==='social'&&platform==='instagram')return /instagram\.com\/(?:p|reel|tv)\//i.test(url);if(kind==='social'&&platform==='tiktok')return /tiktok\.com\/@[^/]+\/video\//i.test(url);return false};
  const add=(x)=>{const rows=saved();if(!rows.some(y=>y.url===x.url)){rows.unshift({...x,savedAt:new Date().toISOString()});persist(rows);BW.toast('Saved to your barAngel Media Library')}else BW.toast('Already saved')};
  function renderSaved(root){const box=$('#ba-media-saved',root);if(!box)return;const rows=saved();box.innerHTML=rows.length?rows.map((x,i)=>'<article><div><b>'+esc(x.title)+'</b><div class="ba-media-note">'+esc(x.topic||x.kind||'Media reference')+'</div></div><div class="ba-media-card-actions">'+(x.videoId?'<button class="btn gold sm" data-ba-media-saved-play="'+i+'">Play</button>':'')+'<a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="btn sm" data-ba-media-remove="'+i+'">Remove</button></div></article>').join(''):'<div class="ba-media-empty">Your saved media references will appear here. Save a lesson or image to keep it in your personal library on this device.</div>'}
  function build(root){
@@ -80,7 +81,7 @@
   rows.forEach(x=>{
    const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
    const kind=String(x.kind||'').toLowerCase();
-   if(!id&&!embed&&kind!=='video'&&!(kind==='social'&&['instagram','tiktok'].includes(String(x.platform||'').toLowerCase())))return;
+   if(!id&&!embed&&!isVideoResult(x))return;
    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
    unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
   });
@@ -123,7 +124,7 @@
     box.innerHTML='<div class="ba-media-empty">Discovery Agent is gathering subject groups '+Math.min(i+3,queries.length)+' of '+queries.length+' across the connected video sources…</div>';
    }
    const merged=results.flat(),unique=[],seen=new Set();
-   merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&kind!=='video'&&!(kind==='social'&&['instagram','tiktok'].includes(String(x.platform||'').toLowerCase())))return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
+   merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&!isVideoResult(x))return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
    const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
    unique.forEach(x=>{x.score=scoreVideo(x,x._topic)+priority(x);});
    unique.sort((a,b)=>b.score-a.score);
