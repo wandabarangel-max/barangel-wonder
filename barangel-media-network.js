@@ -293,6 +293,21 @@
    build(root);
   }
  };
+
+ // Channels is a separate first-class destination in the parent architecture.
+ // Reuse the existing approved-channel catalogue and playback actions rather than
+ // creating a second, drifting channel implementation.
+ BW.views.channels = {
+  init() {},
+  show() {
+   const root = $('#v-channels');
+   if (!root) return;
+   root.innerHTML = '<header class="ba-media-page-head"><span class="ba-media-network-kicker">BARANGEL · APPROVED SOURCES</span><h1>Channels & Learning Sources</h1><p>Browse approved broadcasters, engineering channels and learning publishers. Play supported media here or open the original source when a provider restricts embedding.</p></header>';
+   build(root);
+   const section = $('#ba-media-network', root);
+   if (section) showTab(section, 'channels');
+  }
+ };
  const oldUni=BW.views.university&&BW.views.university.show;
  if(BW.views.university&&oldUni)BW.views.university.show=function(...args){oldUni.apply(this,args);decorateStudyTriggers();setTimeout(decorateStudyTriggers,80);};
  const oldWork=BW.views.workshops&&BW.views.workshops.show;
