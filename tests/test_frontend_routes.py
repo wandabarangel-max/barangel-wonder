@@ -103,6 +103,18 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("visibility:visible", css)
         self.assertIn("barangel-release-polish.css", self.html)
 
+    def test_wonder_chat_composer_and_navigation_restoration_styles_are_loaded(self):
+        css_path = ROOT / "barangel-interface-restoration.css"
+        self.assertTrue(css_path.exists())
+        css = css_path.read_text(encoding="utf-8")
+        self.assertIn("#v-wonder.view.on", css)
+        self.assertIn("#v-wonder .composer", css)
+        self.assertIn("#v-wonder #inp", css)
+        self.assertIn("#nav", css)
+        self.assertIn("position:fixed", css)
+        self.assertIn("z-index:220", css)
+        self.assertIn("barangel-interface-restoration.css", self.html)
+
     def test_failed_page_renders_a_recovery_surface_instead_of_blank_content(self):
         core = (ROOT / "core.js").read_text(encoding="utf-8")
         self.assertIn("function showRouteFallback", core)
