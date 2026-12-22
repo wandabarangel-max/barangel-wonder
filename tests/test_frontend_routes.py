@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v83", worker)
+        self.assertIn("bw-v84", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -186,6 +186,20 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("#v-wonder #inp:focus", css)
         self.assertIn("#v-wonder #b-go", css)
 
+
+    def test_public_connect_page_reports_real_status_without_exposing_admin_settings(self):
+        source = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("function renderPublicStatus(root)", source)
+        self.assertIn("if (!isUnlocked()) { renderPublicStatus(root); return; }", source)
+        self.assertIn("BW.api", source)
+        self.assertIn("cn-owner-access", source)
+        self.assertIn("Provider keys belong in server secrets", source)
+
+    def test_public_navigation_has_no_empty_or_private_destinations(self):
+        nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
+        self.assertIn("['connect','Connections & Integrations'", nav)
+        hub = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("renderPublicStatus(root)", hub)
 
 if __name__ == "__main__":
     unittest.main()
