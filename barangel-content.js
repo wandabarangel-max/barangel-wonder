@@ -3,7 +3,7 @@
  'use strict';
  const BW=window.BW;if(!BW||!BW.$)return;const $=BW.$,esc=BW.esc;
  const categories=[
-  ['all','All approved'],['Engineering & STEM Study','Study channels'],['LoveWorld TV & Channels','LoveWorld TV'],['Bible & Scripture Study','Bible study'],['LoveWorld Articles & Publications','LoveWorld publications'],['barAngel Original Channels','barAngel channels'],['social','Social platforms'],['articles','Articles']
+  ['all','All approved'],['Engineering & STEM Study','Engineering & STEM'],['LoveWorld TV & Channels','LoveWorld TV'],['Bible & Scripture Study','Bible study'],['LoveWorld Articles & Publications','LoveWorld publications'],['barAngel Original Channels','barAngel channels'],['social','Social platforms'],['articles','Articles']
  ];
  let channels=[],articles=[],active='Engineering & STEM Study',query='',searchRows=[];
  const clean=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
