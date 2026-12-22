@@ -35,7 +35,7 @@
   function freshWebsitesTab() {
     const tabs = $('#ex-tabs');
     if (!tabs || $('#ex-websites')) return;
-    const b = document.createElement('button'); b.id = 'ex-websites'; b.dataset-x = 'websites'; b.textContent = 'Fresh Websites'; tabs.appendChild(b);
+    const b = document.createElement('button'); b.id = 'ex-websites'; b.dataset.x = 'websites'; b.textContent = 'Fresh Websites'; tabs.appendChild(b);
   }
   function showWebsites() {
     const root = $('#v-explore'), body = $('#ex-body');
