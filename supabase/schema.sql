@@ -63,38 +63,38 @@ alter table public.contact_messages enable row level security;
 alter table public.resource_catalog enable row level security;
 alter table public.user_workspace_data enable row level security;
 -- Profile ownership
-create policy profiles_owner_select on public.profiles for select to authenticated using(id=auth.uid());
-create policy profiles_owner_insert on public.profiles for insert to authenticated with check(id=auth.uid());
-create policy profiles_owner_update on public.profiles for update to authenticated using(id=auth.uid()) with check(id=auth.uid());
+create policy profiles_owner_select on public.profiles for select to authenticated using(id=(select auth.uid()));
+create policy profiles_owner_insert on public.profiles for insert to authenticated with check(id=(select auth.uid()));
+create policy profiles_owner_update on public.profiles for update to authenticated using(id=(select auth.uid())) with check(id=(select auth.uid()));
 -- User-owned data tables
-create policy library_items_owner_select on public.library_items for select to authenticated using(user_id=auth.uid());
-create policy library_owner_insert on public.library_items for insert to authenticated with check(user_id=auth.uid());
-create policy library_owner_update on public.library_items for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy library_owner_delete on public.library_items for delete to authenticated using(user_id=auth.uid());
-create policy study_progress_owner_select on public.study_progress for select to authenticated using(user_id=auth.uid());
-create policy study_owner_insert on public.study_progress for insert to authenticated with check(user_id=auth.uid());
-create policy study_owner_update on public.study_progress for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy study_owner_delete on public.study_progress for delete to authenticated using(user_id=auth.uid());
-create policy conversations_owner_select on public.conversations for select to authenticated using(user_id=auth.uid());
-create policy conversations_owner_insert on public.conversations for insert to authenticated with check(user_id=auth.uid());
-create policy conversations_owner_update on public.conversations for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy conversations_owner_delete on public.conversations for delete to authenticated using(user_id=auth.uid());
-create policy agent_memories_owner_select on public.agent_memories for select to authenticated using(user_id=auth.uid());
-create policy memories_owner_insert on public.agent_memories for insert to authenticated with check(user_id=auth.uid());
-create policy memories_owner_update on public.agent_memories for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy memories_owner_delete on public.agent_memories for delete to authenticated using(user_id=auth.uid());
-create policy barangel_projects_owner_select on public.barangel_projects for select to authenticated using(user_id=auth.uid());
-create policy projects_owner_insert on public.barangel_projects for insert to authenticated with check(user_id=auth.uid());
-create policy projects_owner_update on public.barangel_projects for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy projects_owner_delete on public.barangel_projects for delete to authenticated using(user_id=auth.uid());
+create policy library_items_owner_select on public.library_items for select to authenticated using(user_id=(select auth.uid()));
+create policy library_owner_insert on public.library_items for insert to authenticated with check(user_id=(select auth.uid()));
+create policy library_owner_update on public.library_items for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy library_owner_delete on public.library_items for delete to authenticated using(user_id=(select auth.uid()));
+create policy study_progress_owner_select on public.study_progress for select to authenticated using(user_id=(select auth.uid()));
+create policy study_owner_insert on public.study_progress for insert to authenticated with check(user_id=(select auth.uid()));
+create policy study_owner_update on public.study_progress for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy study_owner_delete on public.study_progress for delete to authenticated using(user_id=(select auth.uid()));
+create policy conversations_owner_select on public.conversations for select to authenticated using(user_id=(select auth.uid()));
+create policy conversations_owner_insert on public.conversations for insert to authenticated with check(user_id=(select auth.uid()));
+create policy conversations_owner_update on public.conversations for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy conversations_owner_delete on public.conversations for delete to authenticated using(user_id=(select auth.uid()));
+create policy agent_memories_owner_select on public.agent_memories for select to authenticated using(user_id=(select auth.uid()));
+create policy memories_owner_insert on public.agent_memories for insert to authenticated with check(user_id=(select auth.uid()));
+create policy memories_owner_update on public.agent_memories for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy memories_owner_delete on public.agent_memories for delete to authenticated using(user_id=(select auth.uid()));
+create policy barangel_projects_owner_select on public.barangel_projects for select to authenticated using(user_id=(select auth.uid()));
+create policy projects_owner_insert on public.barangel_projects for insert to authenticated with check(user_id=(select auth.uid()));
+create policy projects_owner_update on public.barangel_projects for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy projects_owner_delete on public.barangel_projects for delete to authenticated using(user_id=(select auth.uid()));
 -- Public catalogue is read-only; public contact form is insert-only.
 create policy resource_catalog_public_read on public.resource_catalog for select to anon,authenticated using(true);
 create policy contact_public_insert on public.contact_messages for insert to anon,authenticated with check(status='new');
 -- Generic cross-device sync storage is private to the authenticated owner.
-create policy workspace_owner_select on public.user_workspace_data for select to authenticated using(user_id=auth.uid());
-create policy workspace_owner_insert on public.user_workspace_data for insert to authenticated with check(user_id=auth.uid());
-create policy workspace_owner_update on public.user_workspace_data for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
-create policy workspace_owner_delete on public.user_workspace_data for delete to authenticated using(user_id=auth.uid());
+create policy workspace_owner_select on public.user_workspace_data for select to authenticated using(user_id=(select auth.uid()));
+create policy workspace_owner_insert on public.user_workspace_data for insert to authenticated with check(user_id=(select auth.uid()));
+create policy workspace_owner_update on public.user_workspace_data for update to authenticated using(user_id=(select auth.uid())) with check(user_id=(select auth.uid()));
+create policy workspace_owner_delete on public.user_workspace_data for delete to authenticated using(user_id=(select auth.uid()));
 grant select,insert,update on public.profiles to authenticated;
 grant select,insert,update,delete on public.library_items,public.study_progress,public.conversations,public.agent_memories,public.barangel_projects,public.user_workspace_data to authenticated;
 grant insert on public.contact_messages to anon,authenticated;
@@ -102,16 +102,16 @@ grant select on public.resource_catalog to anon,authenticated;
 revoke all on public.contact_messages from anon,authenticated;
 grant insert on public.contact_messages to anon,authenticated;
 revoke all on public.user_workspace_data from anon;
--- Private Storage: files are stored under <auth.uid()>/<relative-path>.
+-- Private Storage: files are stored under <(select auth.uid())>/<relative-path>.
 create policy "Wonder users can read their own files" on storage.objects for select to authenticated
- using(bucket_id='wonder-files' and (storage.foldername(name))[1]=auth.uid()::text);
+ using(bucket_id='wonder-files' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy "Wonder users can upload their own files" on storage.objects for insert to authenticated
- with check(bucket_id='wonder-files' and (storage.foldername(name))[1]=auth.uid()::text);
+ with check(bucket_id='wonder-files' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy "Wonder users can update their own files" on storage.objects for update to authenticated
- using(bucket_id='wonder-files' and (storage.foldername(name))[1]=auth.uid()::text)
- with check(bucket_id='wonder-files' and (storage.foldername(name))[1]=auth.uid()::text);
+ using(bucket_id='wonder-files' and (storage.foldername(name))[1]=(select auth.uid())::text)
+ with check(bucket_id='wonder-files' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy "Wonder users can delete their own files" on storage.objects for delete to authenticated
- using(bucket_id='wonder-files' and (storage.foldername(name))[1]=auth.uid()::text);
+ using(bucket_id='wonder-files' and (storage.foldername(name))[1]=(select auth.uid())::text);
 insert into public.resource_catalog(id,title,category,url,description,access,license_note) values
 ('mit-ocw','MIT OpenCourseWare','Engineering','https://ocw.mit.edu/','University course materials across engineering and science.','free','Course materials are open for learning; check individual reuse licences.'),
 ('nptel','NPTEL','Engineering','https://nptel.ac.in/','Engineering and technology courses from Indian institutes.','free','Check individual course and content terms.'),
@@ -124,3 +124,8 @@ insert into public.resource_catalog(id,title,category,url,description,access,lic
 ('bible-project','BibleProject','Bible','https://bibleproject.com/','Bible books, themes and educational resources.','free','Check reuse terms for media and teaching resources.'),
 ('youversion','YouVersion Bible','Bible','https://www.bible.com/','Bible reading and study platform.','free','Bible translation rights vary by version.')
 on conflict(id) do update set title=excluded.title,category=excluded.category,url=excluded.url,description=excluded.description,access=excluded.access,license_note=excluded.license_note;
+
+-- Owner lookup indexes for the largest user-owned tables.
+create index if not exists barangel_projects_user_id_idx on public.barangel_projects(user_id);
+create index if not exists conversations_user_id_idx on public.conversations(user_id);
+create index if not exists library_items_user_id_idx on public.library_items(user_id);
