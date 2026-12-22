@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v85", worker)
+        self.assertIn("bw-v86", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -222,6 +222,23 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         )
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("'./data/university.json'", worker)
+
+
+    def test_universe_image_slots_have_real_bundled_mappings(self):
+        import json
+        images = json.loads((ROOT / "data/images.json").read_text(encoding="utf-8"))
+        required = {
+            "afro-spaceship": "hero-tech.jpg",
+            "golden-city": "supercar-metropolis-39883511352cdb34.webp",
+            "energy-city": "tech-ai.jpg",
+            "shamayim": "wonder-ai.jpg",
+        }
+        for slot, asset in required.items():
+            with self.subTest(slot=slot):
+                self.assertEqual(images.get(slot), asset)
+                self.assertTrue((ROOT / asset).is_file())
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("Object.assign({}, BW.images || {}, images || {})", app)
 
 
 if __name__ == "__main__":
