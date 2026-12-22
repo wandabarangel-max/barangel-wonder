@@ -79,6 +79,8 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("function generatedCourseArt(title)", course)
         self.assertIn("assets/practical/weld.svg", course)
         self.assertIn("assets/practical/engine.svg", course)
+        self.assertIn("function hydrateVisualPlaceholders(root)", course)
+        self.assertIn("ba-cm-resource-art", course)
         self.assertIn("barangel_course_visual_cache_v1", course)
         self.assertIn("request.destination === 'image'", sw)
         self.assertIn("Openverse and", sw)
