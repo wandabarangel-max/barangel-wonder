@@ -550,5 +550,43 @@
       "daily reading",
       "Bible study"
     ]
+  },
+  {
+    "id": "engineering-mindset",
+    "title": "The Engineering Mindset",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "The Engineering Mindset",
+    "handle": "@EngineeringMindset",
+    "url": "https://www.youtube.com/@EngineeringMindset",
+    "description": "Verified educational engineering channel with clear illustrated lessons in mechanical, electrical, HVAC and energy systems.",
+    "source_type": "Engineering education",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "mechanical",
+      "electrical",
+      "energy",
+      "tutorials"
+    ]
+  },
+  {
+    "id": "freecodecamp-video",
+    "title": "freeCodeCamp.org",
+    "category": "Engineering & STEM Study",
+    "platform": "youtube",
+    "channel_name": "freeCodeCamp.org",
+    "handle": "@freecodecamp",
+    "url": "https://www.youtube.com/@freecodecamp",
+    "description": "Verified educational channel with free full-length programming, Python, data science and AI courses.",
+    "source_type": "Open programming education",
+    "approved": true,
+    "tags": [
+      "Python",
+      "programming",
+      "AI",
+      "data science",
+      "courses"
+    ]
   }
 ]
