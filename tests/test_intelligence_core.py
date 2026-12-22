@@ -7,6 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import agent_engine
 import barangel_core
 import source_engine
+import wonder_resource_engine as resource_engine
+from unittest.mock import patch
 
 
 class BarAngelCoreTests(unittest.TestCase):
@@ -27,6 +29,24 @@ class BarAngelCoreTests(unittest.TestCase):
         self.assertIn("ba-chief-architect", ids)
         self.assertIn("ba-model-lab", ids)
         self.assertIn("ba-quality-reviewer", ids)
+
+    @patch.object(resource_engine, "web_search", return_value=[])
+    def test_video_platform_fallbacks_use_their_own_search_urls(self, _search):
+        vimeo = resource_engine.site_search("machine design", "vimeo.com", "vimeo", platform="vimeo")
+        daily = resource_engine.site_search("engine repair", "dailymotion.com/video", "dailymotion", platform="dailymotion")
+        instagram = resource_engine.site_search("welding practice", "instagram.com", "instagram", platform="instagram")
+        self.assertTrue(vimeo[0]["url"].startswith("https://vimeo.com/search?"))
+        self.assertTrue(daily[0]["url"].startswith("https://www.dailymotion.com/search/"))
+        self.assertTrue(instagram[0]["url"].startswith("https://www.instagram.com/"))
+        self.assertEqual(vimeo[0]["kind"], "video")
+        self.assertEqual(daily[0]["kind"], "video")
+
+    @patch.object(resource_engine, "_get", side_effect=RuntimeError("offline"))
+    def test_peertube_has_a_federated_search_fallback(self, _get):
+        rows = resource_engine.peertube("hydraulic pump repair")
+        self.assertTrue(rows)
+        self.assertIn("peertube.tv/search?search=", rows[0]["url"])
+        self.assertEqual(rows[0]["kind"], "video")
 
     def test_source_normalisation_does_not_invent_license_or_date(self):
         row = source_engine.normalise({"title": "Test", "url": "https://example.org/a"})
