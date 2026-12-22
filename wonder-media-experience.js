@@ -5,6 +5,43 @@
   var doc = document;
   var overlay = null;
   var browserState = { history: [], index: -1, title: 'Wonder Browser' };
+  var imagePromises = Object.create(null);
+  var imageCacheKey = 'barangel_visual_image_cache_v1';
+  function imageCache() { try { return JSON.parse(localStorage.getItem(imageCacheKey) || '{}'); } catch (_) { return {}; } }
+  function onlineImage(query) {
+    query = String(query || '').trim().slice(0, 110);
+    if (!query) return Promise.resolve(null);
+    var key = query.toLowerCase(), cached = imageCache();
+    if (cached[key] && cached[key].url) return Promise.resolve(cached[key]);
+    if (imagePromises[key]) return imagePromises[key];
+    imagePromises[key] = fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(query) + '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*', { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('image search unavailable'); return r.json(); })
+      .then(function (data) {
+        var page = Object.values(data.query && data.query.pages || {}).find(function (p) { return p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl; });
+        if (!page) return null;
+        var info = page.imageinfo[0], meta = info.extmetadata || {};
+        var result = { url: safe(info.thumburl), source: safe(info.descriptionurl || info.url), title: page.title || query,
+          license: String(meta.LicenseShortName && meta.LicenseShortName.value || meta.UsageTerms && meta.UsageTerms.value || 'Check source licence').replace(/<[^>]*>/g, '').slice(0, 100) };
+        if (!result.url) return null;
+        cached[key] = result;
+        try { localStorage.setItem(imageCacheKey, JSON.stringify(cached)); } catch (_) {}
+        return result;
+      }).catch(function () { return null; }).finally(function () { delete imagePromises[key]; });
+    return imagePromises[key];
+  }
+  function imageQueryFor(title) {
+    var t = String(title || '').toLowerCase();
+    if (/weld|fabricat|forge|metalwork/.test(t)) return 'welding metal fabrication workshop welder';
+    if (/engine|automotive|gearbox|transmission|vehicle/.test(t)) return 'automotive engine mechanical workshop';
+    if (/fluid|pump|hydraulic|turbine/.test(t)) return 'hydraulic pump fluid machinery engineering';
+    if (/solar|battery|energy|generator|electrical/.test(t)) return 'solar energy electrical engineering installation';
+    if (/artificial intelligence|machine learning|python|computer|robot/.test(t)) return 'robotics computer engineering artificial intelligence laboratory';
+    if (/agri|farm|tractor|irrigation/.test(t)) return 'agricultural machinery irrigation engineering';
+    if (/wood|carpentry|joinery/.test(t)) return 'woodworking carpentry workshop craft';
+    if (/civil|construction|masonry|architecture/.test(t)) return 'civil engineering construction site architecture';
+    if (/ceramic|foundry|casting/.test(t)) return 'metal casting foundry ceramics workshop';
+    return String(title || 'engineering technology') + ' practical workshop';
+  }
   var esc = BW.esc || function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); };
   function safe(value) {
     try { var u = new URL(String(value || ''), location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; }
@@ -59,10 +96,16 @@
     overlay = doc.createElement('section');
     overlay.id = 'wonder-media-experience';
     overlay.className = 'wme-overlay';
-    overlay.innerHTML = '<div class="wme-shell"><header class="wme-head"><div class="wme-brand"><b>WONDER</b><span id="wme-mode">MEDIA PLAYER</span></div><button type="button" class="wme-close" data-wme-close aria-label="Close">×</button></header><div class="wme-title" id="wme-title">Now playing</div><div class="wme-stage" id="wme-stage"></div><div class="wme-actions" id="wme-actions"></div><p class="wme-note" id="wme-note">Playback is provided by the original publisher. Availability and regional restrictions may apply.</p></div>';
+    overlay.innerHTML = '<div class="wme-shell"><header class="wme-head"><div class="wme-brand"><b>WONDER</b><span id="wme-mode">MEDIA PLAYER</span></div><button type="button" class="wme-close" data-wme-close aria-label="Close">×</button></header><div class="wme-title" id="wme-title">Now playing</div><div class="wme-player-layout"><div class="wme-stage" id="wme-stage"></div><aside class="wme-info" id="wme-info"><div class="wme-info-art">◈</div><small>BARANGEL STUDY GUIDE</small><h3>Explore this topic</h3><p>Topic notes and source information will appear here.</p></aside></div><div class="wme-actions" id="wme-actions"></div><p class="wme-note" id="wme-note">Playback is provided by the original publisher. Availability and regional restrictions may apply.</p></div>';
     doc.body.appendChild(overlay);
     overlay.addEventListener('click', function (e) {
       if (e.target.closest('[data-wme-close]')) close();
+      if (e.target.closest('[data-wme-fullscreen]')) {
+        var media = overlay && overlay.querySelector('#wme-stage iframe, #wme-stage video');
+        var target = media || (overlay && overlay.querySelector('#wme-stage'));
+        if (target && target.requestFullscreen) target.requestFullscreen().catch(function () {});
+        else if (target && target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+      }
       if (e.target.closest('[data-wme-external]')) { var u = e.target.closest('[data-wme-external]').dataset.wmeExternal; if (u) window.open(u, '_blank', 'noopener,noreferrer'); }
       if (e.target.closest('[data-wme-browser]')) BW.browser.open(e.target.closest('[data-wme-browser]').dataset.wmeBrowser, 'Wonder Browser');
     });
@@ -89,7 +132,21 @@
     } else {
       stage.innerHTML = '<div class="wme-unavailable"><b>Trying the publisher inside Wonder Browser</b><p>This source has no recognised player URL. The browser view will attempt to load the original video page.</p><button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button></div>';
     }
-    root.querySelector('#wme-actions').innerHTML = (url ? '<button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button><button type="button" data-wme-external="' + esc(url) + '">Publisher website ↗</button>' : '') + '<button type="button" data-wme-close>Close player</button>';
+    var description = item.snippet || item.description || item.summary || 'Watch the demonstration, then connect the practical process with its engineering principles.';
+    var topic = item.topic || item.category || item.subject || 'Practical learning';
+    var thumb = safe(item.thumb || item.thumbnail || item.image_url || item.poster);
+    var info = root.querySelector('#wme-info');
+    info.innerHTML = (thumb ? '<img class="wme-info-art" src="' + esc(thumb) + '" alt="' + esc(title) + '">' : '<div class="wme-info-art">◈</div>') +
+      '<small>BARANGEL STUDY GUIDE</small><h3>' + esc(title) + '</h3><span class="wme-topic-chip">' + esc(topic) + '</span><p>' + esc(description) + '</p>' +
+      '<div class="wme-info-meta"><span>Source</span><b>' + esc(item.source || item.platform || item.channel_name || 'Independent publisher') + '</b></div>' +
+      (item.license ? '<div class="wme-info-meta"><span>Media rights</span><b>' + esc(item.license) + '</b></div>' : '') +
+      '<p class="wme-info-hint">Study tip: identify the tools, materials, sequence, safety controls and engineering principle shown. Compare the demonstration with other sources.</p>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-fullscreen>⛶ Full screen</button>' + (url ? '<button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button><button type="button" data-wme-external="' + esc(url) + '">Publisher website ↗</button>' : '') + '<button type="button" data-wme-close>Close player</button>';
+    if (!thumb) onlineImage(imageQueryFor(title)).then(function (image) {
+      if (!image || !root.classList.contains('on') || root.querySelector('#wme-title').textContent !== title) return;
+      var art = root.querySelector('.wme-info-art');
+      if (art) { var img = doc.createElement('img'); img.className = 'wme-info-art'; img.src = image.url; img.alt = title; art.replaceWith(img); }
+    });
     root.classList.add('on'); doc.body.classList.add('wme-locked');
   }
   function browserRender(url, title, push) {
@@ -100,7 +157,8 @@
     root.querySelector('#wme-mode').textContent = 'IN-APP BROWSER';
     root.querySelector('#wme-title').textContent = browserState.title;
     stage.innerHTML = '<div class="wme-browser-bar"><button type="button" data-wme-back>‹</button><button type="button" data-wme-forward>›</button><button type="button" data-wme-reload>↻</button><input id="wme-address" type="url" value="' + esc(target) + '" aria-label="Website address"><button type="button" data-wme-go>Go</button></div><iframe id="wme-browser-frame" src="' + esc(target) + '" title="' + esc(browserState.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe><p class="wme-note-inline">Some sites block in-app frames or require sign-in. Use “Open externally” if the publisher prevents display here.</p>';
-    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-external="' + esc(target) + '">Open externally ↗</button><button type="button" data-wme-close>Close browser</button>';
+    root.querySelector('#wme-info').innerHTML = '<div class="wme-info-art">⌘</div><small>BARANGEL WEB EXPLORER</small><h3>' + esc(browserState.title) + '</h3><p>Browse learning sources, documentation, project pages and media. Some websites deliberately prevent display inside another app.</p><p class="wme-info-hint">If a site blocks this view, use Open externally to continue at the publisher.</p>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-fullscreen>⛶ Full screen</button><button type="button" data-wme-external="' + esc(target) + '">Open externally ↗</button><button type="button" data-wme-close>Close browser</button>';
     root.querySelector('#wme-note').textContent = 'Wonder Browser keeps browsing inside the app where the website allows embedding. Site security policies remain in force.';
     root.classList.add('on'); doc.body.classList.add('wme-locked');
     var address = root.querySelector('#wme-address');
@@ -144,14 +202,30 @@
     if (/water|pump|fluid|hydraulic|agri|agricultur/.test(t)) return 'barangel-lab.jpg';
     return 'tech-ai.jpg';
   }
+  function enrichImage(img, title, category) {
+    if (!img || img.dataset.wmeOnlineLookup) return;
+    img.dataset.wmeOnlineLookup = '1';
+    if (img.complete && img.naturalWidth > 80) return;
+    onlineImage(imageQueryFor(title || category)).then(function (result) {
+      if (!result || !img.isConnected || (img.complete && img.naturalWidth > 80)) return;
+      img.src = result.url; img.alt = title + ' — ' + (category || 'learning') + ' visual';
+      img.dataset.wmeImageSource = result.source || ''; img.dataset.wmeImageLicense = result.license || '';
+    });
+  }
   function decorate() {
-    doc.querySelectorAll('#v-university .ba-lesson-card, #v-workshops .ba-lesson-card, #v-mediahub .ba-media-card, #v-mediahub .wm-card, #v-university .ba-cm-item, #v-university .bapu-card, #v-mediahub .bapu-card').forEach(function (card) {
+    doc.querySelectorAll('#v-university .ba-lesson-card, #v-workshops .ba-lesson-card, .ba-media-card, .wm-card, .ba-cm-item, .bapu-card').forEach(function (card) {
       var heading = card.querySelector('h2,h3,.mi b,b'); var title = heading ? heading.textContent.trim() : 'Learning resource';
       if (card.classList.contains('ba-lesson-card')) {
         if (!card.querySelector('.wme-course-label')) {
           var image = card.querySelector('.ba-lesson-image');
           if (image) {
             image.classList.add('wme-course-art');
+            onlineImage(imageQueryFor(title)).then(function (result) {
+              if (result && image.isConnected) {
+                image.style.backgroundImage = 'linear-gradient(90deg,rgba(4,8,15,.42),rgba(4,8,15,.08)),url("' + result.url.replace(/"/g, '%22') + '")';
+                image.dataset.wmeImageSource = result.source || ''; image.dataset.wmeImageLicense = result.license || '';
+              }
+            });
             var tag = doc.createElement('span'); tag.className = 'wme-course-label'; tag.textContent = (card.closest('#v-workshops') ? 'PRACTICAL WORKSHOP' : 'UNIVERSITY COURSE');
             image.appendChild(tag);
           }
@@ -161,6 +235,7 @@
         card.insertBefore(img, card.firstChild);
       }
       card.querySelectorAll('img').forEach(function (img) {
+        enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
         if (img.dataset.wmeFallback) return;
         img.dataset.wmeFallback = '1';
         img.addEventListener('error', function () { if (!img.src.startsWith('data:image/svg+xml')) img.src = poster(title, 'BARANGEL LEARNING'); });
@@ -170,5 +245,5 @@
   var observer = new MutationObserver(function () { decorate(); });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); });
   else { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); }
-  window.WONDER_MEDIA_EXPERIENCE = { version: '1.0.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open };
+  window.WONDER_MEDIA_EXPERIENCE = { version: '1.1.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open, findImage: onlineImage };
 })();
