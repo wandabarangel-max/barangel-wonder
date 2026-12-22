@@ -475,8 +475,8 @@ def api_content_search():
         src = "all"
     found = search.run(q, src)
     results = found.get("results") or {}
-    return jsonify(ok=True, results=results, approved_only=True,
-                   source_policy="Only owner-approved source domains, exact social profiles and approved video channels are included.",
+    return jsonify(ok=True, results=results, approved_only=bool(found.get("approved_only", False)),
+                   source_policy="Federated public educational discovery. Each record identifies whether it is owner-approved; verify independent publishers and item rights.",
                    result_count=sum(len(v) for v in results.values()),
                    errors=found.get("errors") or {})
 
@@ -1182,9 +1182,10 @@ def learning_bot_run():
     name, instructions = bot_profiles.get(bot, bot_profiles["resource-scout"])
     try:
         found = search.run(topic, "all")
-        rows = []
-        for group in (found.get("results") or {}).values():
-            rows.extend(group or [])
+        rows = list(found.get("ranked_results") or [])
+        if not rows:
+            for group in (found.get("results") or {}).values():
+                rows.extend(group or [])
         rows = rows[:18]
         saved = []
         for item in rows:
