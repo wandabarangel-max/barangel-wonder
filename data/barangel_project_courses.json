@@ -1,0 +1,172 @@
+[
+  {
+    "id": "vehicle-systems-design",
+    "title": "Design a Car from First Principles",
+    "level": "Advanced guided engineering pathway",
+    "domains": "Automotive · Mechanical · Electrical · CAD · Manufacturing",
+    "summary": "A complete vehicle engineering study pathway: define requirements, understand subsystems, develop a digital design, analyse and simulate systems, and plan a professionally supervised prototype. This is a learning programme, not an unsupervised build manual.",
+    "search_query": "automotive vehicle design chassis CAD assembly powertrain engineering project workshop demonstration",
+    "stages": [
+      {
+        "title": "Requirements and vehicle architecture",
+        "outcome": "Define intended use, constraints, performance targets, regulations, serviceability and system boundaries.",
+        "mode": "Research and design brief"
+      },
+      {
+        "title": "Chassis, structure and packaging",
+        "outcome": "Study load paths, materials, ergonomics, packaging and CAD layouts; compare design alternatives.",
+        "mode": "CAD and simulation"
+      },
+      {
+        "title": "Powertrain and energy systems",
+        "outcome": "Compare engine, electric and hybrid architectures, energy flow, transmission concepts and thermal management.",
+        "mode": "Animated explainers and system models"
+      },
+      {
+        "title": "Steering, suspension and braking principles",
+        "outcome": "Understand vehicle dynamics, geometry, component functions and safety-critical design requirements.",
+        "mode": "Animation and engineering analysis"
+      },
+      {
+        "title": "Electrical and control architecture",
+        "outcome": "Map power distribution, sensors, actuators, control units, lighting and diagnostic concepts.",
+        "mode": "Circuit simulation and diagrams"
+      },
+      {
+        "title": "Digital prototype and verification",
+        "outcome": "Assemble a CAD-level digital vehicle, review interfaces, run appropriate simulations and document assumptions.",
+        "mode": "Virtual engineering environment"
+      },
+      {
+        "title": "Manufacturing and supervised prototype planning",
+        "outcome": "Study manufacturing routes, quality plans, professional workshop roles and safety reviews before any physical work.",
+        "mode": "Documentary, case studies and supervised practice"
+      },
+      {
+        "title": "Testing, validation and iteration",
+        "outcome": "Learn test planning, instrumentation concepts, data interpretation, fault reporting and design improvement.",
+        "mode": "Simulation and supervised demonstrations"
+      }
+    ]
+  },
+  {
+    "id": "farm-machine-project",
+    "title": "Design an African Agricultural Machine",
+    "level": "Practical design pathway",
+    "domains": "Mechanical · Agricultural technology · Manufacturing",
+    "summary": "Translate an agricultural need into a maintainable machine concept using CAD, materials selection, engineering analysis, simulation and supervised fabrication planning.",
+    "search_query": "agricultural machinery design fabrication project build demonstration CAD",
+    "stages": [
+      {
+        "title": "Identify the field problem",
+        "outcome": "Document the task, user needs, operating environment and maintenance constraints.",
+        "mode": "Field research"
+      },
+      {
+        "title": "Study mechanisms and existing machines",
+        "outcome": "Compare mechanisms, power sources, capacity and reliability using technical references.",
+        "mode": "Hands-on demonstrations and documentaries"
+      },
+      {
+        "title": "Concept design and CAD",
+        "outcome": "Create layouts, assemblies and engineering drawings for review.",
+        "mode": "CAD lab"
+      },
+      {
+        "title": "Materials and engineering analysis",
+        "outcome": "Study material properties, loads, wear, power requirements and design margins.",
+        "mode": "Calculations and simulation"
+      },
+      {
+        "title": "Manufacturing plan",
+        "outcome": "Compare fabrication and manufacturing processes, quality checks and supervised workshop requirements.",
+        "mode": "Workshop case studies"
+      },
+      {
+        "title": "Evaluation and improvement",
+        "outcome": "Develop a test plan, collect evidence under supervision and document design changes.",
+        "mode": "Project review"
+      }
+    ]
+  },
+  {
+    "id": "water-pumping-system",
+    "title": "Water Pumping and Renewable-Energy System",
+    "level": "Applied systems pathway",
+    "domains": "Fluid mechanics · Energy · Electrical · Control",
+    "summary": "A systems-engineering course covering water demand, pump selection principles, energy supply, storage, controls, efficiency and maintenance through diagrams and simulations.",
+    "search_query": "water pump solar pumping system engineering project animation demonstration",
+    "stages": [
+      {
+        "title": "Water demand and system requirements",
+        "outcome": "Estimate use cases, source conditions, delivery needs and operating constraints.",
+        "mode": "Research and calculations"
+      },
+      {
+        "title": "Fluid system fundamentals",
+        "outcome": "Study head, flow, pressure losses, pump curves and pipe-system behaviour.",
+        "mode": "Animated explainers and simulation"
+      },
+      {
+        "title": "Pump and motor selection principles",
+        "outcome": "Compare pump types, efficiency, operating ranges and maintenance needs.",
+        "mode": "Product teardowns and demonstrations"
+      },
+      {
+        "title": "Energy supply and controls",
+        "outcome": "Model solar, grid or hybrid supply options and basic control architecture.",
+        "mode": "Circuit and energy simulation"
+      },
+      {
+        "title": "Digital system model",
+        "outcome": "Connect the hydraulic and energy models and evaluate operating scenarios.",
+        "mode": "Virtual lab"
+      },
+      {
+        "title": "Installation quality and maintenance planning",
+        "outcome": "Study professional installation checks, inspection schedules and safe maintenance responsibilities.",
+        "mode": "Documentary and supervised demonstrations"
+      }
+    ]
+  },
+  {
+    "id": "robotic-workcell",
+    "title": "Mechatronics and Robotics Workcell",
+    "level": "Practical technology pathway",
+    "domains": "Robotics · Electronics · Control · Python",
+    "summary": "Understand a small automation workcell through simulation, software exercises, CAD layouts, sensors, control logic and supervised lab demonstrations.",
+    "search_query": "robotics mechatronics automation workcell project build tutorial simulation",
+    "stages": [
+      {
+        "title": "Define the automation task",
+        "outcome": "Describe the workcell objective, inputs, outputs, constraints and success criteria.",
+        "mode": "Project brief"
+      },
+      {
+        "title": "Mechanical layout and CAD",
+        "outcome": "Study frames, motion components, reach, clearances and assembly design.",
+        "mode": "CAD and animation"
+      },
+      {
+        "title": "Sensors and control concepts",
+        "outcome": "Understand sensor signals, logic, feedback and control diagrams.",
+        "mode": "Interactive simulation"
+      },
+      {
+        "title": "Python and virtual controller",
+        "outcome": "Model the task in software and test logic in a simulated environment.",
+        "mode": "Browser coding lab"
+      },
+      {
+        "title": "Integration and validation",
+        "outcome": "Review interfaces, document expected behaviour and evaluate simulation results.",
+        "mode": "Virtual commissioning"
+      },
+      {
+        "title": "Supervised physical lab",
+        "outcome": "Observe qualified demonstrations and follow the institution's approved safety procedures.",
+        "mode": "Instructor-led workshop"
+      }
+    ]
+  }
+]
