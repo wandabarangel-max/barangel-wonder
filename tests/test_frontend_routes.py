@@ -250,5 +250,17 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn(".ba-install-card{position:relative;pointer-events:auto", css)
 
 
+    def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
+        self.assertIn("barangel-3d-workshop.js?v=1", self.html)
+        self.assertIn("barangel-3d-workshop.css?v=1", self.html)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./barangel-3d-workshop.js'", worker)
+        self.assertIn("'./barangel-3d-workshop.css'", worker)
+        source = (ROOT / "barangel-3d-workshop.js").read_text(encoding="utf-8")
+        for feature in ("canvas.getContext('webgl'", "gl.drawArrays(gl.TRIANGLES", "function gear(", "function makeModel(", "requestAnimationFrame", "ba3d-t1", "ba3d-t2", "ba3d-rpm"):
+            with self.subTest(feature=feature):
+                self.assertIn(feature, source)
+        self.assertIn("not a finite-element, CFD", source)
+
 if __name__ == "__main__":
     unittest.main()
