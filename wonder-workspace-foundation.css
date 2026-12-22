@@ -33,3 +33,103 @@ body.wonder-expanded #v-wonder.view.on{top:0!important}
   #v-wonder.view.on{left:0!important;right:0!important;width:100vw!important}
   #v-wonder .msgs{padding-left:clamp(24px,8vw,120px)!important;padding-right:clamp(24px,8vw,120px)!important}
 }
+
+
+/* Purpose-built Wonder chat presentation — compact controls, readable conversation, usable composer. */
+#v-wonder.view.on>.wtabs{
+  display:flex!important;align-items:stretch!important;gap:8px!important;
+  padding-left:clamp(10px,2vw,24px)!important;padding-right:clamp(10px,2vw,24px)!important;
+  background:linear-gradient(100deg,#071426,#171022 58%,#0b1420)!important;
+  border-bottom:1px solid rgba(231,195,93,.28)!important;
+}
+#v-wonder .wtabs button{
+  flex:0 1 132px!important;min-width:88px!important;min-height:46px!important;
+  padding:10px 20px!important;border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:10px 10px 0 0!important;background:transparent!important;
+  color:#b9c3d1!important;font-size:.82rem!important;font-weight:750!important;letter-spacing:.035em!important;
+}
+#v-wonder .wtabs button.on{
+  color:#ffe4a0!important;border-bottom-color:#e8bd5d!important;
+  background:linear-gradient(180deg,rgba(75,53,104,.52),rgba(20,18,30,.18))!important;
+}
+#v-wonder .chat-head{
+  display:grid!important;grid-template-columns:40px minmax(0,1fr) auto auto 40px 40px!important;
+  grid-template-areas:"avatar info mode display speak threads"!important;
+  align-items:center!important;gap:9px!important;min-width:0!important;min-height:64px!important;
+  padding:9px clamp(12px,2vw,24px)!important;
+  background:linear-gradient(100deg,#0b1a2b,#151020 62%,#0b1420)!important;
+  border-bottom:1px solid rgba(231,195,93,.24)!important;
+}
+#ch-av{grid-area:avatar!important}
+#v-wonder .ch-info{grid-area:info!important;min-width:0!important;overflow:hidden}
+#ch-mode{grid-area:mode!important}
+#ch-display{grid-area:display!important}
+#ch-speak{grid-area:speak!important}
+#ch-threads{grid-area:threads!important}
+#v-wonder .ch-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe4a0!important;font:700 1rem Cinzel,Georgia,serif!important}
+#v-wonder .ch-info small{display:block;color:#b8c7d7!important;font-size:.7rem!important}
+#v-wonder .chat-head .pill{
+  min-height:36px!important;max-width:128px!important;padding:7px 10px!important;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  border:1px solid rgba(223,190,112,.34)!important;border-radius:10px!important;
+  background:rgba(15,24,39,.92)!important;color:#e9d7ad!important;font-size:.72rem!important;
+}
+#v-wonder .chat-head .ic{
+  display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+  border:1px solid rgba(223,190,112,.24)!important;border-radius:11px!important;
+  background:rgba(18,27,42,.9)!important;color:#d7c28e!important;
+}
+#v-wonder .chat-head .ic.on{background:rgba(76,52,108,.65)!important;color:#ffe4a0!important}
+#v-wonder .msgs{
+  flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;
+  padding:clamp(14px,2.2vw,26px) clamp(12px,5vw,72px)!important;
+  gap:16px!important;background:radial-gradient(ellipse at 50% 0,rgba(33,64,102,.13),transparent 48%),#080d16!important;
+}
+#v-wonder .chips{
+  display:flex!important;gap:7px!important;overflow-x:auto!important;flex:0 0 auto!important;
+  padding:8px clamp(10px,2vw,24px)!important;background:#0c1420!important;
+  border-top:1px solid rgba(231,195,93,.12)!important;
+}
+#v-wonder .chips .chip{
+  flex:none!important;min-height:34px!important;padding:7px 11px!important;
+  border:1px solid rgba(163,174,194,.2)!important;border-radius:999px!important;
+  background:#121d2b!important;color:#cbd5df!important;font-size:.72rem!important;
+}
+#v-wonder .chips .chip.on{border-color:rgba(231,195,93,.55)!important;color:#ffe4a0!important;background:#30213d!important}
+#v-wonder .composer{
+  display:flex!important;align-items:flex-end!important;gap:9px!important;flex:0 0 auto!important;
+  min-height:72px!important;padding:11px clamp(10px,2vw,24px) max(10px,env(safe-area-inset-bottom))!important;
+  border-top:1px solid rgba(231,195,93,.3)!important;
+  background:linear-gradient(180deg,#111a29,#090e17)!important;
+}
+#v-wonder #inp{
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;min-height:48px!important;
+  max-height:30vh!important;padding:12px 16px!important;border:1px solid rgba(190,166,111,.38)!important;
+  border-radius:15px!important;background:#121d2b!important;color:#f5f1e8!important;
+  font-size:16px!important;line-height:1.5!important;resize:none!important;
+}
+#v-wonder #inp:focus{border-color:#e8bd5d!important;box-shadow:0 0 0 3px rgba(232,189,93,.12)!important}
+#v-wonder #inp::placeholder{color:#aab7c8!important}
+#v-wonder #b-attach,#v-wonder #b-go{
+  display:grid!important;place-items:center!important;flex:0 0 46px!important;
+  width:46px!important;height:46px!important;border-radius:13px!important;
+}
+#v-wonder #b-attach{border:1px solid rgba(190,166,111,.3)!important;background:#142133!important;color:#d8c69a!important}
+#v-wonder #b-go{background:linear-gradient(140deg,#ffe6a0,#c3943c)!important;color:#17111a!important;box-shadow:0 5px 16px rgba(196,148,60,.2)!important}
+@media(max-width:640px){
+  #v-wonder .chat-head{
+    grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 38px 38px!important;
+    grid-template-areas:"avatar info info speak threads" "mode mode display display ."!important;
+    gap:7px!important;padding:9px 11px!important;min-height:94px!important;
+  }
+  #v-wonder .chat-head .pill{width:100%!important;max-width:none!important;justify-content:center!important;min-width:0!important}
+  #v-wonder .chat-head .ic{width:36px!important;height:36px!important}
+  #v-wonder .wtabs button{flex:1 1 0!important;min-width:0!important;padding:9px 10px!important}
+  #v-wonder .msgs{padding:14px 10px!important;gap:13px!important}
+  #v-wonder .composer{gap:7px!important;padding:9px 9px max(9px,env(safe-area-inset-bottom))!important}
+  #v-wonder #b-attach,#v-wonder #b-go{flex-basis:43px!important;width:43px!important;height:43px!important}
+}
+@media(max-width:360px){
+  #v-wonder .chat-head{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 34px 34px!important;gap:5px!important}
+  #v-wonder .chat-head .pill{font-size:.67rem!important;padding:6px 7px!important}
+}
