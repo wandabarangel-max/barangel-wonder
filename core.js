@@ -204,12 +204,18 @@
         const r = await fetch(BW.backend() + '/api/data/' + name);
         if (r.ok) {
           const remote = await r.json();
-          // A blank backend catalogue must never erase the approved static catalogue.
-          // This is especially important when a free backend wakes with an empty store.
-          const catalogue = ['barangel_channels', 'barangel_articles', 'barangel_links'].includes(name);
-          const remoteEmpty = Array.isArray(remote) && remote.length === 0;
-          const localHasItems = Array.isArray(v) && v.length > 0;
-          if (!(catalogue && remoteEmpty && localHasItems)) v = remote;
+          // An empty or freshly-woken backend store must never erase useful
+          // static content bundled with the PWA. Keep local data unless the
+          // remote response contains meaningful content; this applies to every
+          // catalogue and object (including site identity and curriculum data).
+          const remoteEmpty = remote == null ||
+            (Array.isArray(remote) && remote.length === 0) ||
+            (typeof remote === 'object' && !Array.isArray(remote) && Object.keys(remote).length === 0) ||
+            (typeof remote === 'string' && remote.trim() === '');
+          const localHasContent = Array.isArray(v) ? v.length > 0 :
+            (v && typeof v === 'object' ? Object.keys(v).length > 0 :
+            (typeof v === 'string' ? v.trim().length > 0 : v != null));
+          if (!(remoteEmpty && localHasContent)) v = remote;
         }
       } catch (e) { /* keep the local catalogue when the backend is unavailable */ }
     }
