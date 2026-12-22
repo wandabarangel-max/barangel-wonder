@@ -193,7 +193,7 @@
       return '<div class="card" style="margin:8px 0;padding:12px"><b>' + esc(r.base) + '</b><p class="' + (connected ? 'ok' : 'bad') + '">' +
         (connected ? 'Wonder backend connected · version ' + esc(r.data.version || '') : esc(r.error || 'Connection failed')) +
         '</p>' + (connected ? '<p class="' + (chatReady ? 'ok' : 'bad') + '"><b>' + (chatReady ? chatReady + ' chat provider(s) configured' : 'NO CHAT PROVIDER READY') + '</b></p>' + rows +
-        '<small class="mut">YouTube: ' + (r.data.youtube ? 'configured' : 'public fallback') + ' · Web search: ' + (r.data.web_search ? 'Brave enabled' : 'public sources') + ' · Cloud Worker: ' + (r.data.cloud_configured ? 'configured' : 'not configured') + '</small>' : '') +
+        '<small class="mut">YouTube API: ' + (r.data.youtube ? 'configured' : 'not configured; public embeds may still work') + ' · Brave web search: ' + (r.data.web_search ? 'configured' : 'not configured; public search sources may be used') + ' · Cloud Worker: ' + (r.data.cloud_configured ? 'configured' : 'not configured') + '</small>' : '') +
         '</div>';
     }).join('');
     const good = reports.filter(r => r.data && r.data.ok).length;
