@@ -359,7 +359,7 @@
     name = name || 'home';
     if (name === 'admin') { location.replace('admin.html'); return; }
     if (!BW.$('#v-' + name)) name = 'home';
-    BW.$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+    BW.$$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     const v = BW.views[name];
     try {
       if (!v) throw new Error('This page has no registered content module yet.');
@@ -389,7 +389,7 @@
     } catch (error) { showRouteFallback(name, error); }
     // Only the actual More control is active for the drawer itself. A destination
     // selected inside the drawer must not route/highlight as the More tab.
-    BW.$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === name));
+    BW.$$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === name));
     BW.cur = name;
     if (name !== 'wonder') window.scrollTo(0, 0);
   }
