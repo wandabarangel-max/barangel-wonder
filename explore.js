@@ -39,7 +39,7 @@
 
   async function run(q, src, box) {
     S.q = q; S.src = src || 'all';
-    box.innerHTML = `<div class="tabs">${SRC.map(s => `<button data-s="${s[0]}" class="${s[0] === S.src ? 'on' : ''}">${s[1]}</button>`).join('')}</div><div class="card" style="margin:0"><span class="spin"></span> Searching…</div>`;
+    box.innerHTML = `<div class="tabs">${SRC.map(s => `<button data-s="${s[0]}" class="${s[0] === S.src ? 'on' : ''}">${s[1]}</button>`).join('')}</div><div class="card" role="status" aria-live="polite" style="margin:0"><span class="spin"></span> Searching public libraries, research indexes, archives and video sources…</div>`;
     try {
       const d = await BW.api('/api/search?q=' + encodeURIComponent(q) + '&src=' + S.src, { timeout: 60000 });
       box.innerHTML = `<div class="tabs">${SRC.map(s => `<button data-s="${s[0]}" class="${s[0] === S.src ? 'on' : ''}">${s[1]}</button>`).join('')}</div>` + resultsHTML(d);

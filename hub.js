@@ -29,11 +29,34 @@
     return toHex(bits) === GATE.hash;
   }
 
-  // Public visitors never see Connect: the page is empty and quietly goes home.
+  // Public Connect is a read-only live integration dashboard. Configuration stays owner-gated.
+  function renderPublicStatus(root) {
+    root.innerHTML = `
+      <section class="ba-connect-public">
+        <header class="ba-connect-public-head">
+          <span>BARANGEL WONDER · LIVE SERVICE MAP</span>
+          <h2>Connections & Integrations</h2>
+          <p>See which AI, media, search and cloud services are actually reachable. Provider keys and backend settings remain protected.</p>
+        </header>
+        <div class="ba-connect-public-summary">
+          <div><b>Live backend checks</b><small>Health, provider readiness and service configuration</small></div>
+          <button type="button" class="btn sm" id="cn-refresh-public">Refresh status</button>
+        </div>
+        <div id="cn-st" aria-live="polite"><p class="mut">Checking connected services…</p></div>
+        <div class="ba-connect-public-owner">
+          <div><b>Owner configuration</b><p class="mut">Manage backend addresses and private integrations with protected owner access. Never place provider secrets in the public website.</p></div>
+          <button type="button" class="btn gold sm" id="cn-owner-access">Owner settings</button>
+        </div>
+      </section>`;
+    $('#cn-refresh-public', root).onclick = status;
+    $('#cn-owner-access', root).onclick = ownerLogin;
+    status();
+  }
+
   BW.views.connect = {
     show() {
       const root = $('#v-connect');
-      if (!isUnlocked()) { root.replaceChildren(); BW.go('home'); return; }
+      if (!isUnlocked()) { renderPublicStatus(root); return; }
       render(root);
     }
   };
@@ -170,7 +193,7 @@
       return '<div class="card" style="margin:8px 0;padding:12px"><b>' + esc(r.base) + '</b><p class="' + (connected ? 'ok' : 'bad') + '">' +
         (connected ? 'Wonder backend connected · version ' + esc(r.data.version || '') : esc(r.error || 'Connection failed')) +
         '</p>' + (connected ? '<p class="' + (chatReady ? 'ok' : 'bad') + '"><b>' + (chatReady ? chatReady + ' chat provider(s) configured' : 'NO CHAT PROVIDER READY') + '</b></p>' + rows +
-        '<small class="mut">YouTube: ' + (r.data.youtube ? 'configured' : 'public fallback') + ' · Web search: ' + (r.data.web_search ? 'Brave enabled' : 'public sources') + ' · Cloud Worker: ' + (r.data.cloud_configured ? 'configured' : 'not configured') + '</small>' : '') +
+        '<small class="mut">YouTube API: ' + (r.data.youtube ? 'configured' : 'not configured; public embeds may still work') + ' · Brave web search: ' + (r.data.web_search ? 'configured' : 'not configured; public search sources may be used') + ' · Cloud Worker: ' + (r.data.cloud_configured ? 'configured' : 'not configured') + '</small>' : '') +
         '</div>';
     }).join('');
     const good = reports.filter(r => r.data && r.data.ok).length;

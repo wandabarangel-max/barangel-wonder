@@ -656,7 +656,7 @@ def run(q, src="all"):
                 "approved_only": False, "source_count": len(SOURCES)}
     names = list(SOURCES) if src == "all" else ([src] if src in SOURCES else [])
     results, errors = {}, {}
-    with cf.ThreadPoolExecutor(max_workers=min(14, max(1, len(names)))) as pool:
+    with cf.ThreadPoolExecutor(max_workers=min(24, max(1, len(names)))) as pool:
         futures = {pool.submit(SOURCES[name], query): name for name in names}
         for future in cf.as_completed(futures):
             name = futures[future]

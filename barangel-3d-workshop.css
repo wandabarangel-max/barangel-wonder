@@ -1,0 +1,25 @@
+/* barAngel interactive WebGL engineering workshop */
+.ba3d-shell{margin-top:14px;padding:clamp(12px,2vw,20px);border:1px solid #b99a59;border-radius:17px;background:linear-gradient(145deg,#0b1725,#101020 70%,#171022);color:#f0eadb}
+.ba3d-shell header>span{color:#f0d78e;font-size:.64rem;font-weight:900;letter-spacing:.14em}
+.ba3d-shell h3{margin:7px 0;color:#ffe5a4;font:700 1.2rem Cinzel,Georgia,serif}
+.ba3d-shell header p,.ba3d-disclaimer{color:#cbd6df;font-size:.77rem;line-height:1.6}
+.ba3d-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:12px;margin-top:13px}
+.ba3d-stage{position:relative;min-width:0;min-height:300px;overflow:hidden;border:1px solid #92794e;border-radius:12px;background:#050b14}
+.ba3d-stage canvas{display:block;width:100%;height:100%;min-height:300px;touch-action:none}
+.ba3d-overlay{position:absolute;left:10px;right:10px;bottom:9px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:#e9d79d;font-size:.64rem;text-shadow:0 1px 3px #000}
+.ba3d-controls{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #9a804d77;border-radius:12px;background:#101b29}
+.ba3d-controls label{display:grid;gap:5px;color:#f0dba3;font-size:.7rem;font-weight:800}
+.ba3d-controls select,.ba3d-controls input{width:100%;min-width:0;padding:9px;border:1px solid #8d7953;border-radius:8px;background:#07111d;color:#f3eee2;font:inherit;font-size:.8rem}
+.ba3d-dimensions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba3d-dimensions label:last-child{grid-column:1/-1}
+.ba3d-results{display:grid;gap:5px;padding:12px;border:1px solid #c3a15b77;border-radius:10px;background:linear-gradient(120deg,#123449,#24152b)}
+.ba3d-results small{color:#f0d68b;font-size:.58rem;letter-spacing:.1em;font-weight:900}
+.ba3d-results b{color:#ffe7a8;font:700 1.25rem Cinzel,Georgia,serif}
+.ba3d-results span{color:#e1e6e7;font-size:.7rem}
+.ba3d-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ba3d-actions button{flex:1;min-width:105px;padding:10px;border:1px solid #b99a59;border-radius:9px;background:#1c2b3b;color:#f1e3bf;font-size:.75rem;font-weight:800}
+.ba3d-actions button.primary{background:linear-gradient(120deg,#946c32,#d0ae62);color:#160f13}
+#ba3d-status{margin:0;color:#b8c8d4;font-size:.67rem;line-height:1.5}
+.ba3d-disclaimer{margin:12px 0 0;color:#b9c4ce;font-size:.68rem}
+@media(max-width:720px){.ba3d-layout{grid-template-columns:1fr}.ba3d-stage,.ba3d-stage canvas{min-height:260px}.ba3d-controls{display:grid;grid-template-columns:1fr 1fr}.ba3d-controls>label:first-child,.ba3d-results,.ba3d-actions,#ba3d-status{grid-column:1/-1}}
+@media(max-width:390px){.ba3d-controls{grid-template-columns:1fr}.ba3d-controls>*{grid-column:1/-1}.ba3d-dimensions{grid-template-columns:1fr 1fr}}

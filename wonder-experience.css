@@ -107,55 +107,48 @@ body.wonder-expanded #v-wonder .chat-head{padding-top:max(10px,env(safe-area-ins
 @media(prefers-reduced-motion:reduce){.ba-deck-card{transition:none}}
 
 
-/* Full-screen conversation with persistent app navigation.
-   The chat canvas fills the viewport; the top bar, workspace rail and bottom
-   navigation remain above it as independent navigation controls. */
+/* Full-screen Wonder workspace with an independent persistent navigation bar. */
 body.wonder-expanded{overflow:hidden}
 body.wonder-expanded #topbar{
-  display:flex!important;position:fixed;inset:0 0 auto 0;z-index:112;
-  width:100%;min-height:var(--top);background:rgba(8,6,13,.96);
-  backdrop-filter:blur(18px);padding-top:env(safe-area-inset-top)
+  display:flex!important;position:fixed!important;inset:0 0 auto 0!important;z-index:112!important;
+  width:100%;height:calc(var(--top) + env(safe-area-inset-top));min-height:calc(var(--top) + env(safe-area-inset-top));
+  background:rgba(8,6,13,.96);backdrop-filter:blur(18px);padding-top:env(safe-area-inset-top)
 }
-body.wonder-expanded #ba-workspace-rail{
-  display:flex!important;position:fixed;top:calc(var(--top) + env(safe-area-inset-top));
-  left:0;right:0;z-index:111;min-height:40px;
-  background:rgba(10,7,16,.96);backdrop-filter:blur(16px)
-}
+body.wonder-expanded #ba-workspace-rail{display:none!important}
 body.wonder-expanded #nav{
-  display:flex!important;position:fixed;inset:auto 0 0 0;z-index:113;
+  display:flex!important;position:fixed!important;inset:auto 0 0 0!important;z-index:220!important;
   padding-bottom:env(safe-area-inset-bottom)
 }
 body.wonder-expanded main{padding:0!important;margin:0!important}
 body.wonder-expanded #v-wonder.view.on{
-  position:fixed;inset:0;z-index:90;width:100vw;height:100dvh!important;
-  max-width:none;margin:0;padding:0;display:flex;flex-direction:column;
-  background:var(--bg);overflow:hidden
+  position:fixed!important;inset:0 0 var(--ba-nav-height,68px) 0!important;
+  z-index:90!important;width:100vw!important;height:auto!important;max-height:none!important;
+  max-width:none!important;margin:0!important;padding:0!important;display:flex!important;
+  flex-direction:column!important;background:var(--bg);overflow:hidden!important
 }
 body.wonder-expanded #v-wonder .wtabs{
-  padding-top:calc(var(--top) + 40px + env(safe-area-inset-top))
+  padding-top:calc(var(--top) + env(safe-area-inset-top))!important
 }
-body.wonder-expanded #v-wonder .chat-head{
-  padding-top:calc(var(--top) + 40px + env(safe-area-inset-top));
-  min-height:calc(52px + var(--top) + 40px + env(safe-area-inset-top))
+body.ba-topbar-hidden.wonder-expanded #v-wonder .wtabs{
+  padding-top:env(safe-area-inset-top)!important
 }
-body.wonder-expanded #v-wonder .wgrid{flex:1;min-height:0}
+body.wonder-expanded #v-wonder .chat-head{padding-top:8px!important;min-height:54px!important}
+body.wonder-expanded #v-wonder .wgrid{flex:1 1 0;min-height:0}
 body.wonder-expanded #v-wonder .wchat{min-height:0}
 body.wonder-expanded #v-wonder .composer{
-  padding-bottom:calc(8px + var(--nav) + env(safe-area-inset-bottom))
+  padding-bottom:max(8px,env(safe-area-inset-bottom))!important
 }
 body.wonder-expanded #v-wonder .msgs{overscroll-behavior:contain}
 body.wonder-expanded #ba-chat-close{display:none}
 @media(max-width:700px){
-  body.wonder-expanded #ba-workspace-rail{gap:5px;padding:5px 8px;min-height:38px}
-  body.wonder-expanded #ba-workspace-rail .ba-rail-label{display:none}
-  body.wonder-expanded #ba-workspace-rail button{padding:6px 9px;font-size:.68rem}
-  body.wonder-expanded #v-wonder .wtabs{padding-top:calc(var(--top) + 38px + env(safe-area-inset-top))}
-  body.wonder-expanded #v-wonder .chat-head{padding-top:8px;min-height:52px}
+  body.wonder-expanded #v-wonder .wtabs{padding-top:calc(var(--top) + env(safe-area-inset-top))!important}
+  body.ba-topbar-hidden.wonder-expanded #v-wonder .wtabs{padding-top:env(safe-area-inset-top)!important}
+  body.wonder-expanded #v-wonder .chat-head{padding-top:7px!important;min-height:0!important}
 }
 
 /* First-visit app installation invitation */
-.ba-install-overlay{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:18px;background:rgba(3,2,7,.78);backdrop-filter:blur(12px)}
-.ba-install-card{position:relative;width:min(100%,460px);padding:26px;border:1px solid rgba(231,195,93,.42);border-radius:22px;background:radial-gradient(circle at 100% 0,rgba(106,13,173,.34),transparent 48%),linear-gradient(145deg,#21142e,#09070f);box-shadow:0 24px 90px #000b;color:#f5eedf}
+.ba-install-overlay{position:fixed;inset:auto 12px calc(var(--ba-nav-height,68px) + 12px + env(safe-area-inset-bottom)) 12px;z-index:2000;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;background:transparent;backdrop-filter:none}
+.ba-install-card{position:relative;pointer-events:auto;width:min(100%,460px);max-height:min(66dvh,560px);overflow:auto;padding:20px;border:1px solid rgba(231,195,93,.42);border-radius:22px;background:radial-gradient(circle at 100% 0,rgba(106,13,173,.34),transparent 48%),linear-gradient(145deg,#21142e,#09070f);box-shadow:0 24px 90px #000b;color:#f5eedf}
 .ba-install-close{position:absolute;right:13px;top:12px;width:36px;height:36px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0b;color:#fff;font-size:22px}
 .ba-install-kicker{display:block;color:#e2c36a;font-size:.65rem;font-weight:800;letter-spacing:.16em;margin:8px 0 12px}
 .ba-install-card h2{margin:0 0 9px;color:#f5d878;font-family:Cinzel,Georgia,serif;font-size:1.55rem}
@@ -164,7 +157,7 @@ body.wonder-expanded #ba-chat-close{display:none}
 .ba-install-card>#ba-install-now{width:100%;min-height:46px}
 .ba-install-later{display:block;width:100%;margin-top:9px;padding:10px;border:0;background:transparent;color:#c6b8d1}
 .ba-install-card small{display:block;margin-top:12px;color:#a99eaf;font-size:.7rem;line-height:1.55}
-@media(max-width:480px){.ba-install-card{padding:22px 18px}.ba-install-card h2{font-size:1.35rem}}
+@media(max-width:480px){.ba-install-overlay{left:9px;right:9px;bottom:calc(var(--ba-nav-height,68px) + 8px + env(safe-area-inset-bottom))}.ba-install-card{padding:17px 15px;max-height:58dvh}.ba-install-card h2{font-size:1.25rem}}
 
 /* R7 — always-accessible navigation drawer */
 #topbar{position:fixed;inset:0 0 auto 0;width:100%;z-index:120}
@@ -303,8 +296,8 @@ input,textarea,select{background:#0d1310;border-color:rgba(229,195,107,.22)}
 
 /* Header/navigation correction: retire the duplicate hanging workspace strip. */
 #ba-workspace-rail{display:none!important}
-#topbar{position:relative!important;inset:auto!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));}
-body.wonder-expanded #topbar{position:relative!important;inset:auto!important}
+#topbar{position:fixed!important;inset:0 0 auto 0!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));z-index:120!important}
+body.wonder-expanded #topbar{position:fixed!important;inset:0 0 auto 0!important}
 
 
 /* Full-width article reading space inside Wonder AI Browse. */

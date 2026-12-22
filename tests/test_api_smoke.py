@@ -1,7 +1,10 @@
 """Fast backend smoke tests. These tests never call external AI providers."""
 import unittest
+from pathlib import Path
 
 import app as wonder_app
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class WonderApiSmokeTests(unittest.TestCase):
@@ -166,6 +169,10 @@ class WonderApiSmokeTests(unittest.TestCase):
             "/api/health", headers={"Origin": "https://untrusted.example"}
         )
         self.assertNotIn("Access-Control-Allow-Origin", response.headers)
+
+    def test_federated_search_uses_single_wave_for_all_public_sources(self):
+        source = (ROOT / "wonder_resource_engine.py").read_text(encoding="utf-8")
+        self.assertIn("max_workers=min(24, max(1, len(names)))", source)
 
 
 if __name__ == "__main__":

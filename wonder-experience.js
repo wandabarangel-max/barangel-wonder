@@ -97,7 +97,7 @@
     if(installed()||localStorage.getItem('ba_install_dismissed')||localStorage.getItem('ba_pwa_installed')||installDialogShown)return;
     installDialogShown=true;
     const d=document.createElement('div');d.id='ba-install-dialog';d.className='ba-install-overlay';
-    d.innerHTML='<section class="ba-install-card" role="dialog" aria-modal="true" aria-labelledby="ba-install-title"><button type="button" class="ba-install-close" aria-label="Close install invitation">×</button><span class="ba-install-kicker">BARANGEL WONDER AI · APP EXPERIENCE</span><h2 id="ba-install-title">Take Wonder with you.</h2><p>Install the barAngel Wonder AI app for a dedicated home-screen experience, faster access and offline app-shell support.</p><div class="ba-install-benefits"><span>✦ University & workshops</span><span>✦ AI Council & creative studio</span><span>✦ Mobile and desktop layout</span></div><button type="button" class="btn gold" id="ba-install-now">Install Wonder AI</button><button type="button" class="ba-install-later" id="ba-install-later">Continue on website</button><small id="ba-install-help">If your browser does not offer automatic installation, use its menu and choose “Install app” or “Add to Home screen”.</small></section>';
+    d.innerHTML='<section class="ba-install-card" role="region" aria-label="Install barAngel Wonder AI" aria-live="polite"><button type="button" class="ba-install-close" aria-label="Close install invitation">×</button><span class="ba-install-kicker">BARANGEL WONDER AI · APP EXPERIENCE</span><h2 id="ba-install-title">Take Wonder with you.</h2><p>Install the barAngel Wonder AI app for a dedicated home-screen experience, faster access and offline app-shell support.</p><div class="ba-install-benefits"><span>✦ University & workshops</span><span>✦ AI Council & creative studio</span><span>✦ Mobile and desktop layout</span></div><button type="button" class="btn gold" id="ba-install-now">Install Wonder AI</button><button type="button" class="ba-install-later" id="ba-install-later">Continue on website</button><small id="ba-install-help">If your browser does not offer automatic installation, use its menu and choose “Install app” or “Add to Home screen”.</small></section>';
     document.body.appendChild(d);
     const close=()=>{d.remove();localStorage.setItem('ba_install_dismissed','1');};
     d.querySelector('.ba-install-close').onclick=close;d.querySelector('#ba-install-later').onclick=close;
@@ -116,7 +116,7 @@
       d.querySelector('#ba-install-help').textContent='On Android: open this site directly in Chrome, tap the browser menu (⋮), then choose Install app or Add to Home screen. On desktop Chrome/Edge: use the install icon in the address bar or browser menu. On iPhone/iPad Safari: Share → Add to Home Screen. Some in-app browsers do not support app installation.';
     };
   }
-  window.addEventListener('load',()=>setTimeout(showInstallDialog,1800),{once:true});
+  window.addEventListener('load',()=>setTimeout(showInstallDialog,6000),{once:true});
   document.addEventListener('click',e=>{if(e.target.closest('[data-ba-show-install]')){localStorage.removeItem('ba_install_dismissed');installDialogShown=false;showInstallDialog();}});
 
   const observer=new MutationObserver(()=>{if(BW.views?.home&&!BW.views.home._baWrapped)patchHome();});

@@ -221,7 +221,15 @@
     BW.cache[name] = value;
     return value;
   };
-  BW.images = {};
+  BW.images = {
+    // Existing branded artwork is reused until the matching original concept renders are added.
+    'afro-spaceship': 'hero-tech.jpg',
+    'golden-city': 'supercar-metropolis-39883511352cdb34.webp',
+    'tech-agri': 'barangel-lab.jpg',
+    'energy-city': 'tech-ai.jpg',
+    'shamayim': 'wonder-ai.jpg',
+    'vertical-farm': 'barangel-lab.jpg'
+  };
   BW.ph = (label = 'barAngel') => 'data:image/svg+xml;utf8,' + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0530"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><path d="M400 120l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="none" stroke="#FFD700" stroke-width="3" opacity=".7"/><text x="400" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#FFD700" opacity=".85">${String(label).replace(/[<&>]/g, '')}</text></svg>`);
   BW.slot = s => { const key = String(s || '').trim(); return BW.images[key] || (key.includes('.') ? key : `${key}.jpg`); };

@@ -146,9 +146,153 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v81", worker)
+        self.assertIn("bw-v91", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
+    def test_inline_bootstrap_scripts_parse(self):
+        inline_scripts = re.findall(r'<script[^>]*>(.*?)</script>', self.html, re.S)
+        scripts = [script for script in inline_scripts if script.strip()]
+        self.assertTrue(scripts, "Expected inline application bootstrap script")
+        for index, script in enumerate(scripts):
+            with self.subTest(inline_script=index):
+                result = subprocess.run(
+                    ["node", "--check", "-"],
+                    input=script,
+                    text=True,
+                    capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_scroll_hides_only_top_header_not_navigation(self):
+        css = (ROOT / "topbar-scroll.css").read_text(encoding="utf-8")
+        self.assertIn("body.ba-topbar-hidden #topbar", css)
+        self.assertNotIn("body.ba-topbar-hidden #nav", css)
+        self.assertNotIn("body.ba-topbar-hidden #ba-workspace-rail", css)
+        self.assertIn("#nav,#ba-workspace-rail", css)
+
+
+    def test_chat_expanded_layout_reserves_navigation_and_header_space_once(self):
+        css = (ROOT / "wonder-experience.css").read_text(encoding="utf-8")
+        self.assertIn("inset:0 0 var(--ba-nav-height,68px) 0", css)
+        self.assertIn("body.ba-topbar-hidden.wonder-expanded #v-wonder .wtabs", css)
+        self.assertIn("body.wonder-expanded #ba-workspace-rail{display:none!important}", css)
+        self.assertNotIn("calc(var(--top) + 40px + env(safe-area-inset-top))", css)
+        self.assertIn("#topbar{position:fixed!important", css)
+
+    def test_chat_has_compact_responsive_header_and_full_composer(self):
+        css = (ROOT / "wonder-workspace-foundation.css").read_text(encoding="utf-8")
+        self.assertIn('grid-template-areas:"avatar info mode display speak threads"', css)
+        self.assertIn('grid-template-areas:"avatar info info speak threads" "mode mode display display ."', css)
+        self.assertIn("#v-wonder #inp:focus", css)
+        self.assertIn("#v-wonder #b-go", css)
+
+
+    def test_public_connect_page_reports_real_status_without_exposing_admin_settings(self):
+        source = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("function renderPublicStatus(root)", source)
+        self.assertIn("if (!isUnlocked()) { renderPublicStatus(root); return; }", source)
+        self.assertIn("fetch(base + '/api/health'", source)
+        self.assertIn("fetch(base + '/api/status'", source)
+        self.assertIn("cn-owner-access", source)
+        self.assertIn("API tokens belong in server secrets", source)
+
+    def test_public_navigation_has_no_empty_or_private_destinations(self):
+        nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
+        self.assertIn("['connect','Connections & Integrations'", nav)
+        hub = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("renderPublicStatus(root)", hub)
+    def test_movie_route_is_a_studio_movie_tab_alias(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("BW.views.movie = { show() { S.tab = 'movie'; BW.go('studio'); } }", source)
+        self.assertIn("movie", self.html)
+
+
+    def test_universe_images_resolve_to_existing_branded_assets(self):
+        source = (ROOT / "core.js").read_text(encoding="utf-8")
+        for asset in ("hero-tech.jpg", "supercar-metropolis-39883511352cdb34.webp", "barangel-lab.jpg", "tech-ai.jpg", "wonder-ai.jpg"):
+            with self.subTest(asset=asset):
+                self.assertIn(asset, source)
+                self.assertTrue((ROOT / asset).is_file(), f"Mapped visual asset is missing: {asset}")
+
+    def test_university_catalogue_is_available_at_first_choice_path_and_offline(self):
+        self.assertTrue((ROOT / "data/university.json").is_file())
+        self.assertEqual(
+            (ROOT / "data/university.json").read_text(encoding="utf-8"),
+            (ROOT / "university.json").read_text(encoding="utf-8"),
+        )
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./data/university.json'", worker)
+
+
+    def test_universe_image_slots_have_real_bundled_mappings(self):
+        import json
+        images = json.loads((ROOT / "data/images.json").read_text(encoding="utf-8"))
+        required = {
+            "afro-spaceship": "hero-tech.jpg",
+            "golden-city": "supercar-metropolis-39883511352cdb34.webp",
+            "energy-city": "tech-ai.jpg",
+            "shamayim": "wonder-ai.jpg",
+        }
+        for slot, asset in required.items():
+            with self.subTest(slot=slot):
+                self.assertEqual(images.get(slot), asset)
+                self.assertTrue((ROOT / asset).is_file())
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("Object.assign({}, BW.images || {}, images || {})", app)
+
+
+    def test_install_invitation_does_not_block_site_navigation(self):
+        js = (ROOT / "wonder-experience.js").read_text(encoding="utf-8")
+        css = (ROOT / "wonder-experience.css").read_text(encoding="utf-8")
+        self.assertIn("setTimeout(showInstallDialog,6000)", js)
+        self.assertNotIn('aria-modal="true" aria-labelledby="ba-install-title"', js)
+        self.assertIn("pointer-events:none", css)
+        self.assertIn(".ba-install-card{position:relative;pointer-events:auto", css)
+
+
+    def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
+        self.assertIn("barangel-3d-workshop.js?v=1", self.html)
+        self.assertIn("barangel-3d-workshop.css?v=1", self.html)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./barangel-3d-workshop.js'", worker)
+        self.assertIn("'./barangel-3d-workshop.css'", worker)
+        source = (ROOT / "barangel-3d-workshop.js").read_text(encoding="utf-8")
+        for feature in ("canvas.getContext('webgl'", "gl.drawArrays(gl.TRIANGLES", "function gear(", "function makeModel(", "requestAnimationFrame", "ba3d-t1", "ba3d-t2", "ba3d-rpm"):
+            with self.subTest(feature=feature):
+                self.assertIn(feature, source)
+        self.assertIn("not a finite-element, CFD", source)
+
+    def test_android_download_publishes_verified_signed_release_not_debug_apk(self):
+        workflow = (ROOT / ".github/workflows/android-build.yml").read_text(encoding="utf-8")
+        config = (ROOT / "mobile/scripts/configure-android.mjs").read_text(encoding="utf-8")
+        self.assertIn("assembleDebug assembleRelease bundleRelease", workflow)
+        self.assertIn("app/build/outputs/apk/release/app-release.apk", workflow)
+        self.assertIn("apksigner", workflow)
+        self.assertIn("application-id", workflow)
+        self.assertIn("signingConfig signingConfigs.debug", config)
+        self.assertNotIn("cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk", workflow)
+        result = subprocess.run(["node", "--check", str(ROOT / "mobile/scripts/configure-android.mjs")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_workshop_enhancements_wrap_the_operational_base_renderer(self):
+        scripts = re.findall(r'<script src="([^"]+)"', self.html)
+        order = {name: next((i for i, path in enumerate(scripts) if name in path), -1) for name in (
+            "barangel-operational-pages.js", "barangel-labs.js", "barangel-media-network.js",
+            "barangel-engineering-centre.js", "barangel-inventor-laboratory.js", "barangel-3d-workshop.js"
+        )}
+        self.assertTrue(all(i >= 0 for i in order.values()), order)
+        self.assertEqual(list(order.values()), sorted(order.values()), order)
+        inventor = (ROOT / "barangel-inventor-laboratory.js").read_text(encoding="utf-8")
+        workshop = (ROOT / "barangel-3d-workshop.js").read_text(encoding="utf-8")
+        self.assertIn("const old=BW.views.workshops&&BW.views.workshops.show", inventor)
+        self.assertIn("const previous=BW.views.workshops&&BW.views.workshops.show", workshop)
+
+
+    def test_shamayim_academy_selector_helper_matches_its_call_sites(self):
+        source = (ROOT / "shamayim-academy.js").read_text(encoding="utf-8")
+        self.assertIn("const $=(s,root=document)=>root.querySelector(s)", source)
+        self.assertIn("function enhanceWorkshops()", source)
+        self.assertIn("function enhanceWorlds()", source)
 
 if __name__ == "__main__":
     unittest.main()

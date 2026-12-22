@@ -7,3 +7,22 @@
 @media(max-width:600px){.ba-op-grid{grid-template-columns:1fr}.ba-op-fields{grid-template-columns:1fr}.ba-op-card{padding:15px}}
 
 .ba-route-error{max-width:760px;margin:32px auto;padding:24px;border:1px solid #d8b45f;border-radius:18px;background:linear-gradient(140deg,#102747,#090f1d 65%,#21142e);box-shadow:0 14px 34px #0008}.ba-route-error>span{font-size:.65rem;letter-spacing:.15em;color:#f3d27b;font-weight:800}.ba-route-error h2{color:#ffe4a0;margin:12px 0}.ba-route-error p,.ba-route-error small{color:#d2dceb;line-height:1.6}.ba-route-error .btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+
+
+/* Public integrations status page — clear, honest, responsive service cards. */
+.ba-connect-public{width:min(100%,1180px);margin:0 auto;padding:clamp(14px,3vw,30px)}
+.ba-connect-public-head{padding:clamp(18px,3vw,30px);border:1px solid rgba(224,190,111,.34);border-radius:18px;background:radial-gradient(ellipse at 90% 0,rgba(35,91,132,.25),transparent 45%),linear-gradient(125deg,#0d1a2b,#171020 72%,#0c1420)}
+.ba-connect-public-head>span{color:#f0d58e;font-size:.66rem;font-weight:850;letter-spacing:.14em}
+.ba-connect-public-head h2{margin:8px 0;color:#ffe4a0;font:700 clamp(1.25rem,3vw,1.8rem) Cinzel,Georgia,serif}
+.ba-connect-public-head p{max-width:760px;color:#c8d2df;font-size:.86rem;line-height:1.65}
+.ba-connect-public-summary,.ba-connect-public-owner{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0;padding:14px 16px;border:1px solid rgba(224,190,111,.2);border-radius:13px;background:#111b2a}
+.ba-connect-public-summary b,.ba-connect-public-owner b{display:block;color:#f4d993;font-size:.88rem}
+.ba-connect-public-summary small{display:block;margin-top:3px;color:#afbdcc;font-size:.72rem}
+.ba-connect-public-owner p{margin-top:4px;font-size:.76rem;line-height:1.5}
+.ba-connect-public-owner .btn{flex:none}
+#v-connect #cn-st{min-width:0}
+#v-connect #cn-st>.card{overflow:hidden}
+#v-connect #cn-st .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+#v-connect #cn-st .kv>span{min-width:0;overflow-wrap:anywhere;color:#cbd5df;font-size:.75rem}
+#v-connect #cn-st .kv>b{font-size:.73rem}
+@media(max-width:560px){.ba-connect-public-summary,.ba-connect-public-owner{align-items:flex-start;flex-direction:column}.ba-connect-public-summary .btn,.ba-connect-public-owner .btn{width:100%}}
