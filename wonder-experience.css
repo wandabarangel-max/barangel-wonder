@@ -296,8 +296,8 @@ input,textarea,select{background:#0d1310;border-color:rgba(229,195,107,.22)}
 
 /* Header/navigation correction: retire the duplicate hanging workspace strip. */
 #ba-workspace-rail{display:none!important}
-#topbar{position:relative!important;inset:auto!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));}
-body.wonder-expanded #topbar{position:relative!important;inset:auto!important}
+#topbar{position:fixed!important;inset:0 0 auto 0!important;width:100%;height:calc(var(--top) + env(safe-area-inset-top));z-index:120!important}
+body.wonder-expanded #topbar{position:fixed!important;inset:0 0 auto 0!important}
 
 
 /* Full-width article reading space inside Wonder AI Browse. */
