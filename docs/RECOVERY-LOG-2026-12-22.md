@@ -135,3 +135,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 36. Inspected the native WebGL Workshop renderer and found the orbit camera was being transformed twice: yaw and pitch already changed the camera position, then the same orbit angles were applied again through a second view rotation matrix. Removed the redundant transform so drag orbit is applied once and the camera consistently looks at the model.
 37. Confirmed the Workshop canvas has `touch-action:none`, pointer capture for drag orbit, wheel zoom, responsive mobile layout, and pauses the animation when the page becomes hidden. The gear model, shaft, machined block and bracket remain available; gear calculations remain ideal kinematics only.
 38. Passed JavaScript syntax compilation for the updated WebGL module. Updated its script cache token and the PWA shell to `bw-v112`. This is a source-level correction; actual WebGL rendering, touch gestures, performance and Android install behaviour still need a live browser/device test after deployment.
+
+
+## Android build pipeline recovery-branch support
+
+39. Audited the Capacitor Android pipeline after the prior debug-APK/install complaints. The workflow already assembles debug and release APKs plus an AAB, replaces the Capacitor placeholder launcher icon with the barAngel icon at Android densities, configures the `com.barangel.wonderai` auth callback, verifies the signed release APK/application ID, and publishes a direct APK release asset.
+40. Found the workflow only auto-triggered on pushes to `main`, so commits on this recovery branch could not produce an Android build automatically. Added the recovery branch to the push trigger and set release `target_commitish` to the exact workflow commit, preventing a recovery APK tag from accidentally targeting a different branch tip.
+41. The workflow change is committed on the recovery branch. A successful Android APK build, installation, launcher-icon verification on a physical Android device and runtime navigation test are not yet confirmed; the next triggered workflow run must pass before an APK is presented as ready.
