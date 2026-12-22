@@ -389,5 +389,17 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("function enhanceWorkshops()", source)
         self.assertIn("function enhanceWorlds()", source)
 
+    def test_technology_page_resolves_private_library_and_online_visuals(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("function hydrateTechnologyVisuals(root, rows)", app)
+        self.assertIn("window.BAUniversityVisualMedia", app)
+        self.assertIn("power transmission gearbox gears clutch shaft", app)
+        self.assertIn("welding brazing fabrication metal workshop", app)
+        self.assertIn("app.js?v=10", index)
+        self.assertIn("bw-v113", worker)
+
+
 if __name__ == "__main__":
     unittest.main()
