@@ -354,10 +354,13 @@
     BW.go('mediahub');
     setTimeout(()=>{
       const root=document.querySelector('#v-mediahub');
-      const nav=root?.querySelector('[data-wm-tab="videos"]');
-      nav?.click();
-      const input=root?.querySelector('#wm-query');
-      if(input){input.value=button.dataset.wmCourseSearch;const form=root.querySelector('#wm-search-form');form?.requestSubmit();}
+      root?.querySelector('[data-ba-open-wonder-tv]')?.click();
+      setTimeout(()=>{
+        const nav=root?.querySelector('[data-wm-tab="videos"]');
+        nav?.click();
+        const input=root?.querySelector('#wm-query');
+        if(input){input.value=button.dataset.wmCourseSearch;const form=root.querySelector('#wm-search-form');form?.requestSubmit();}
+      },40);
     },50);
   },true);
   const university=document.querySelector('#v-university');
