@@ -150,7 +150,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
-        inline_scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', self.html)
+        inline_scripts = re.findall(r'<script[^>]*>(.*?)</script>', self.html, re.S)
         scripts = [script for script in inline_scripts if script.strip()]
         self.assertTrue(scripts, "Expected inline application bootstrap script")
         for index, script in enumerate(scripts):
