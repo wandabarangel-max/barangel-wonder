@@ -148,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v104", worker)
+        self.assertIn("bw-v105", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -294,7 +294,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertIn(visual_track, visuals)
         self.assertIn("university-course-visual-media.js?v=3", self.html)
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v104", worker)
+        self.assertIn("bw-v105", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)
@@ -356,6 +356,15 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
             with self.subTest(art=art):
                 self.assertTrue(path.is_file(), f"Missing course illustration: {path}")
                 self.assertIn("'./assets/practical/" + art + ".svg'", worker)
+
+    def test_practical_course_infographics_are_rendered_and_cached(self):
+        source = (ROOT / "barangel-practical-university.js").read_text(encoding="utf-8")
+        self.assertIn("function infographic(c)", source)
+        for diagram in ("engine", "gears", "pump", "solar", "ai", "shamayim"):
+            path = ROOT / "assets" / "practical" / "infographics" / (diagram + ".svg")
+            with self.subTest(diagram=diagram):
+                self.assertTrue(path.is_file(), f"Missing course infographic: {path}")
+                self.assertIn("'./assets/practical/infographics/" + diagram + ".svg'", (ROOT / "service-worker.js").read_text(encoding="utf-8"))
 
     def test_loveworld_collection_is_separate_and_topic_organised(self):
         source = (ROOT / "barangel-practical-university.js").read_text(encoding="utf-8")
