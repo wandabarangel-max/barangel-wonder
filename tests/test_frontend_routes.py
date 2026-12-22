@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v82", worker)
+        self.assertIn("bw-v83", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -169,6 +169,22 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertNotIn("body.ba-topbar-hidden #nav", css)
         self.assertNotIn("body.ba-topbar-hidden #ba-workspace-rail", css)
         self.assertIn("#nav,#ba-workspace-rail", css)
+
+
+    def test_chat_expanded_layout_reserves_navigation_and_header_space_once(self):
+        css = (ROOT / "wonder-experience.css").read_text(encoding="utf-8")
+        self.assertIn("inset:0 0 var(--ba-nav-height,68px) 0", css)
+        self.assertIn("body.ba-topbar-hidden.wonder-expanded #v-wonder .wtabs", css)
+        self.assertIn("body.wonder-expanded #ba-workspace-rail{display:none!important}", css)
+        self.assertNotIn("calc(var(--top) + 40px + env(safe-area-inset-top))", css)
+        self.assertIn("#topbar{position:fixed!important", css)
+
+    def test_chat_has_compact_responsive_header_and_full_composer(self):
+        css = (ROOT / "wonder-workspace-foundation.css").read_text(encoding="utf-8")
+        self.assertIn('grid-template-areas:"avatar info mode display speak threads"', css)
+        self.assertIn('grid-template-areas:"avatar info info speak threads" "mode mode display display ."', css)
+        self.assertIn("#v-wonder #inp:focus", css)
+        self.assertIn("#v-wonder #b-go", css)
 
 
 if __name__ == "__main__":
