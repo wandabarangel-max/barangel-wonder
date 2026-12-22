@@ -102,3 +102,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 23. Found that the University lesson handler marked a module complete immediately after opening its tutor chat. This overstated learner progress before the lesson, questions or practical task had been completed.
 24. Changed the progress label and stored state to `Lessons started`; the Continue learning action now selects the next not-yet-started module. Existing legacy `done` timestamps are migrated to `started` so no learner history is discarded, but they are no longer presented as completed.
 25. Source-level validation still required after this change; no browser test or deployment has been performed.
+
+
+## University course-card visual upgrade
+
+26. Added lazy, viewport-triggered image hydration to the University course catalogue. Visible course cards now query the shared image resolver, which checks the user's private Image Vault and cached/connected/open-web sources before retaining the existing card fallback.
+27. External course images are accepted only from HTTPS URLs. Where an original source page is available, a visible source/licence credit link is added to the image label. Image loading is lazy to avoid launching a large batch of image searches for every course at once.
+28. Updated the University and course-image CSS cache tokens. This remains source-level work pending a real browser test of image results, attribution visibility, and mobile card layout.
