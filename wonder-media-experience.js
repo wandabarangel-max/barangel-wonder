@@ -61,7 +61,8 @@
   }
   function sourceEmbed(item) {
     var url = safe(item && (item.url || item.link)), embed = safe(item && (item.embed_url || item.embed));
-    var id = ytId(url) || String(item && item.id || '');
+    var source = String(item && (item.source || item.platform) || '').toLowerCase();
+    var id = ytId(url) || (/youtube|youtu\\.be/.test(source) ? String(item && item.id || '') : '');
     if (id && /^[\w-]{11}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
     var target = embed || url;
     if (!target) return '';
@@ -72,6 +73,21 @@
       }
       if (h.indexOf('dailymotion.com') >= 0 && h !== 'geo.dailymotion.com') {
         m = u.pathname.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/); if (m) return 'https://www.dailymotion.com/embed/video/' + m[1] + '?autoplay=1';
+      }
+      if (h.indexOf('tiktok.com') >= 0) {
+        m = u.pathname.match(/\/video\/(\d+)/); if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+      }
+      if (h.indexOf('instagram.com') >= 0) {
+        m = u.pathname.match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/); if (m) return 'https://www.instagram.com/' + (u.pathname.match(/\/(reel|tv)\//) || ['','p'])[1] + '/' + m[1] + '/embed/';
+      }
+      if (h.indexOf('facebook.com') >= 0 || h === 'fb.watch') {
+        return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(target) + '&show_text=0';
+      }
+      if (h.indexOf('rumble.com') >= 0) {
+        m = u.pathname.match(/\/embed\/([A-Za-z0-9]+)/); if (m) return 'https://rumble.com/embed/' + m[1] + '/';
+      }
+      if (/peertube/i.test(h) && /\/w\/([\w-]+)/.test(u.pathname)) {
+        m = u.pathname.match(/\/w\/([\w-]+)/); if (m) return u.origin + '/videos/embed/' + m[1];
       }
       if (h === 'archive.org' || h === 'www.archive.org') {
         m = u.pathname.match(/\/details\/([^/?]+)/); if (m) return 'https://archive.org/embed/' + encodeURIComponent(m[1]);
@@ -179,7 +195,7 @@
     if (b.hasAttribute('data-cm-play')) {
       var results = b.closest('.ba-cm-results'); return results && results._cmItems ? results._cmItems[Number(b.dataset.cmPlay)] : null;
     }
-    if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
+    if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, topic: b.dataset.baMediaTopic || 'Video lesson', url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
     if (b.hasAttribute('data-ba-media-play-url')) return { embed_url: b.dataset.baMediaPlayUrl, url: b.dataset.baMediaPlayUrl, title: b.dataset.baMediaTitle };
     if (b.hasAttribute('data-play')) return { embed_url: b.dataset.play, url: b.dataset.play, title: b.dataset.t || 'Study video' };
     return null;
@@ -230,7 +246,7 @@
             image.appendChild(tag);
           }
         }
-      } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || card.classList.contains('ba-cm-item'))) {
+      } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]')))) {
         var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = title + ' thumbnail'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
         card.insertBefore(img, card.firstChild);
       }
