@@ -40,16 +40,16 @@
       const site = Object.assign({}, SITE, await BW.data('site', {}));
       const feed = await BW.data('feed', []);
       const tiles = [
-        ['wonder', 'spark', 'Wonder AI', 'Chat, voice, images, video'],
-        ['workspace', 'search', 'Intelligence Workspace', 'Research, models, learning, library'],
-        ['library', 'book', 'Library & Browser', 'Books, stories, articles, resources and web research'],
-        ['studio', 'image', 'Studio', 'Text/image to image & video'],
-        ['movie', 'film', 'Movie Hub', 'Script to storyboard to reel'],
-        ['university', 'cap', 'University', 'Courses, flashcards, faculty'],
-        ['explore', 'search', 'Explore', 'Search + Scripture Lab'],
-        ['agents', 'robot', 'Agents', 'Council, bots, builder'],
-        ['money', 'coin', 'Money', 'Finance & online income'],
-        ['connect', 'link', 'Connect', 'Backend & platforms']
+        ['technology', 'settings', 'Engineering Centre', 'Design, calculate, simulate and build'],
+        ['university', 'cap', 'Virtual University', 'Structured courses, lessons and assessments'],
+        ['workshops', 'wrench', 'Practical Workshops', 'Hands-on builds, repair and fabrication'],
+        ['workspace', 'search', 'Research Workspace', 'Investigate ideas, compare sources and plan projects'],
+        ['wonder', 'spark', 'Wonder AI', 'Ask, learn, explain and create'],
+        ['library', 'book', 'Learning Library', 'Books, courses, study notes and technical references'],
+        ['mediahub', 'film', 'Media Hub', 'Engineering videos, demonstrations and documentaries'],
+        ['studio', 'image', 'Creation Studio', 'Visual concepts, diagrams and video creation'],
+        ['explore', 'compass', 'Explore', 'Discover technology, science and new ideas'],
+        ['agents', 'robot', 'AI Research Agents', 'Specialist assistants and research workflows']
       ];
       el.innerHTML = `
         <div id="bannerbox"></div>
@@ -68,7 +68,7 @@
           </div>
         </div>
         <div class="motto">${esc(site.motto)}</div>
-        <h2>AI Tools</h2>
+        <h2>Explore barAngel Learning & Technology</h2>
         <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
         <h2>Latest</h2>
         <div id="home-feed"></div>
@@ -83,7 +83,7 @@
         </div>
         <footer class="foot">© barAngel Technology · ${esc(site.tagline)}<a id="admindot2" href="admin.html" title="Admin"></a></footer>`;
       const dot = $('#admindot2'); if (dot) { dot.id = 'admindot'; }
-      renderPosts($('#home-feed'), [rhapsodyDailyPost(), ...feed.slice(0, 2)]);
+      renderPosts($('#home-feed'), feed.filter(p => !String(p.tag || '').toLowerCase().includes('devotional') && p.id !== 'rhapsody-daily').slice(0, 3));
       BW.paintIcons(el);
       backendBanner();
     }
