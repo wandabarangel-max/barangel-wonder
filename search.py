@@ -291,7 +291,7 @@ def approved_filter(groups):
                     accepted.append(item)
                 continue
             if group == "video" or item.get("source") in ("peertube", "archive_video"):
-                parsed = urlparse(str(item.get("url") or ""))
+                parsed = urlparse(str(item.get("embed_url") or item.get("url") or ""))
                 host = (parsed.hostname or "").lower().removeprefix("www.")
                 if host and any(host == allowed or host.endswith("." + allowed) for allowed in hosts):
                     accepted.append(item)
