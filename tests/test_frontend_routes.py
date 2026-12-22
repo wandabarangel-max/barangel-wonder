@@ -121,5 +121,28 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("We are restoring this section", core)
 
 
+    def test_wonder_workspace_foundation_is_loaded_and_preserves_composer(self):
+        self.assertIn("wonder-workspace-foundation.css", self.html)
+        css = (ROOT / "wonder-workspace-foundation.css").read_text(encoding="utf-8")
+        for required in (
+            "position:fixed!important",
+            "inset:var(--ba-workspace-top)",
+            "#v-wonder .msgs",
+            "#v-wonder .composer",
+            "#v-wonder #inp",
+            "#v-wonder #b-attach",
+            "#v-wonder #b-go",
+            "#v-wonder .wpane.wbrowse.on",
+            "#v-wonder .wpane.wwatch.on",
+        ):
+            with self.subTest(rule=required):
+                self.assertIn(required, css)
+        # Existing application logic and major workspace styles must remain in place.
+        self.assertIn("chat.js", self.html)
+        self.assertIn("wonder-workspace.css", self.html)
+        self.assertIn("wonder-experience.css", self.html)
+        self.assertIn("barangel-interface-restoration.css", self.html)
+
+
 if __name__ == "__main__":
     unittest.main()
