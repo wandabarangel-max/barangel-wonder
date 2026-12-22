@@ -24,6 +24,7 @@ from flask import Blueprint, jsonify, request
 
 import auth
 import store
+import agent_engine
 
 try:
     import ai
@@ -221,18 +222,23 @@ def _make_search_tool():
     return search_open_learning_resources
 
 
-def _run_sdk_agent(topic, discipline, oidc_token=None):
+def _run_sdk_agent(topic, discipline, oidc_token=None, agent_id="ba-research-intelligence"):
     if ai is None:
         raise RuntimeError(
             "The Vercel AI SDK for Python is not installed in this deployment yet."
         )
     model_id = os.environ.get("WONDER_AGENT_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    selected_agent = agent_engine.compose_agent(agent_id) or agent_engine.compose_agent("ba-research-intelligence")
+    agent_name = selected_agent.get("name", "Research Intelligence")
     state = {"results": [], "errors": [], "search_calls": 0}
     token = _RUN_STATE.set(state)
 
     async def run():
         instructions = (
-            "You are barAngel Wonder's online Research Scout and Content Curator. "
+            "You are " + agent_name + ", a specialist agent inside barAngel Wonder. "
+            "Your specialist role: " + selected_agent.get("role", "") + " "
+            "Apply this specialist direction: " + selected_agent.get("prompt", "")[:2500] + " "
+            "You are also operating as a research-capable agent for this task. "
             "Search for useful public learning resources related to the user's topic. "
             "Prioritise mechanical engineering, automotive systems, fabrication, "
             "manufacturing, energy, robotics, CAD, practical craft and hands-on projects; "
@@ -256,6 +262,7 @@ def _run_sdk_agent(topic, discipline, oidc_token=None):
             ai.user_message(
                 "Research topic: " + str(topic)[:500] +
                 "\nPriority discipline: " + str(discipline)[:100] +
+                "\nSelected specialist: " + agent_name +
                 "\nSearch several useful source types and report what should be reviewed."
             ),
         ]
@@ -296,6 +303,8 @@ def _run_sdk_agent(topic, discipline, oidc_token=None):
     return {
         "report": report[:12000],
         "model": model_id,
+        "agent_id": selected_agent.get("id", "ba-research-intelligence"),
+        "agent_name": agent_name,
         "results": state["results"],
         "search_calls": state["search_calls"],
         "source_errors": state["errors"][:5],
@@ -360,6 +369,7 @@ def agent_control_status():
         pending_count=sum(1 for row in candidates if row.get("status") == "pending_review"),
         candidates=candidates[-100:],
         free_model_note="The configured default model is listed at $0 token pricing; provider access and rate limits can change.",
+        agents=[{k: a.get(k, "") for k in ("id", "name", "role", "mode")} for a in agent_engine.all_agents()],
     )
 
 
@@ -370,17 +380,18 @@ def agent_control_run():
     data = request.get_json(silent=True) or {}
     topic = re.sub(r"\s+", " ", str(data.get("topic") or "")).strip()[:500]
     discipline = re.sub(r"\s+", " ", str(data.get("discipline") or "Engineering & STEM")).strip()[:100]
+    agent_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(data.get("agent_id") or "ba-research-intelligence"))[:100]
     if len(topic) < 3:
         return jsonify(ok=False, error="Enter a research topic of at least three characters."), 400
     try:
-        result = _run_sdk_agent(topic, discipline, request.headers.get("x-vercel-oidc-token"))
+        result = _run_sdk_agent(topic, discipline, request.headers.get("x-vercel-oidc-token"), agent_id)
         existing = _read_candidates()
         by_url = {str(row.get("url", "")).lower(): row for row in existing if row.get("url")}
         added = []
         for item in result["results"]:
             if not isinstance(item, dict):
                 continue
-            candidate = _normalise_candidate(item, topic, "Research Scout", discipline)
+            candidate = _normalise_candidate(item, topic, result.get("agent_name", "Research Intelligence"), discipline)
             if not candidate:
                 continue
             prior = by_url.get(candidate["url"].lower())
