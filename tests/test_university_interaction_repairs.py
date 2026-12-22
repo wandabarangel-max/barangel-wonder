@@ -34,6 +34,11 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("player\\.vimeo\\.com\\/video\\/\\d+", source)
         self.assertIn("www\\.dailymotion\\.com\\/embed\\/video", source)
 
+    def test_practical_university_runs_full_resource_sweep_and_refreshes_active_tab(self):
+        source = self.read("barangel-practical-university.js")
+        self.assertIn("discover(TOPICS,root)", source)
+        self.assertIn("current!=='Courses')tab(root,current)", source)
+
     def test_course_workspaces_load_or_search_course_resources_on_open(self):
         source = self.read("university-course-visual-media.js")
         self.assertIn("ba_course_media_cache_v1", source)
