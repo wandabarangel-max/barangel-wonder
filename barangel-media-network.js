@@ -98,7 +98,9 @@
    }));
    const merged=results.flat(),unique=[],seen=new Set();
    merged.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
-   unique.sort((a,b)=>scoreVideo(b,b._topic)-scoreVideo(a,a._topic));
+   const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
+   unique.forEach(x=>{x.score=scoreVideo(x,x._topic)+priority(x);});
+   unique.sort((a,b)=>b.score-a.score);
    try{localStorage.setItem(key,JSON.stringify(unique.slice(0,36)))}catch(_){}
    renderVideoRows(unique,box,'barAngel engineering learning');
   }catch(_){
