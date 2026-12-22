@@ -24,8 +24,23 @@
     return true;
   }
   function allowedKey(k){return KEYS.includes(k);}
+  function mergeValues(local,cloud){
+    const empty=v=>v==null||(Array.isArray(v)&&v.length===0)||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0)||(typeof v==='string'&&!v.trim());
+    if(empty(local))return cloud;
+    if(empty(cloud))return local;
+    if(Array.isArray(local)&&Array.isArray(cloud)){
+      const objects=[...local,...cloud].every(x=>x&&typeof x==='object'&&x.id);
+      if(objects){const map=new Map(cloud.map(x=>[x.id,x]));const stamp=x=>{const v=x.updated_at||x.updatedAt||x.modifiedAt||x.created_at||x.ts;const n=typeof v==='number'?v:Date.parse(v||'');return Number.isFinite(n)?n:0;};for(const item of local){const old=map.get(item.id);if(!old||stamp(item)>=stamp(old))map.set(item.id,item);}return [...map.values()];}
+      if([...local,...cloud].every(x=>['string','number','boolean'].includes(typeof x))){const map=new Map();for(const x of [...cloud,...local])map.set(JSON.stringify(x),x);return [...map.values()];}
+      return local;
+    }
+    if(local&&cloud&&typeof local==='object'&&typeof cloud==='object'&&!Array.isArray(local)&&!Array.isArray(cloud))return {...cloud,...local};
+    return local;
+  }
+  function isOnline(){return window.__BA_NETWORK_CONNECTED__!==false&&navigator.onLine!==false;}
   async function hydrate(){
     if(!client||!state.user||syncing)return;
+    if(!isOnline()){state.error='Offline. Your work remains saved on this device and will sync when internet returns.';renderButton();return;}
     syncing=true;
     try{
       const {data,error}=await client.from('user_workspace_data').select('data_key,data_value').eq('user_id',state.user.id);
@@ -36,7 +51,7 @@
       for(const k of KEYS){
         const local=localStorage.getItem(k);
         if(local!==null){
-          try{const parsed=JSON.parse(local),cloud=remote.get(k);if(remote.has(k)&&emptyValue(parsed)&&!emptyValue(cloud))localStorage.setItem(k,JSON.stringify(cloud));else pending.push({user_id:state.user.id,data_key:k,data_value:parsed,updated_at:new Date().toISOString()});}catch(_){}
+          try{const parsed=JSON.parse(local),cloud=remote.get(k);const merged=remote.has(k)?mergeValues(parsed,cloud):parsed;localStorage.setItem(k,JSON.stringify(merged));pending.push({user_id:state.user.id,data_key:k,data_value:merged,updated_at:new Date().toISOString()});}catch(_){}
         }else if(remote.has(k)){localStorage.setItem(k,JSON.stringify(remote.get(k)));}
       }
       for(const store of IDB_STORES){
@@ -45,8 +60,11 @@
         const cloudRows=remote.get(keyName);
         if(localRows.length){
           try{
+            const versionOf=x=>{const value=x&&(x.updated_at||x.updatedAt||x.modifiedAt||x.created_at||x.ts);const parsed=typeof value==='number'?value:Date.parse(value||'');return Number.isFinite(parsed)?parsed:0;};
+            const localById=new Map(localRows.filter(x=>x&&x.id).map(x=>[x.id,x]));
             const merged=new Map((Array.isArray(cloudRows)?cloudRows:[]).filter(x=>x&&x.id).map(x=>[x.id,x]));
-            localRows.forEach(x=>{if(x&&x.id)merged.set(x.id,x);});
+            localRows.forEach(x=>{if(!x||!x.id)return;const cloud=merged.get(x.id);if(!cloud||versionOf(x)>=versionOf(cloud))merged.set(x.id,x);});
+            for(const row of merged.values()){const local=localById.get(row.id);if(!local||versionOf(row)>versionOf(local))await BW.db.put(store,row);}
             const packed=[...merged.values()].slice(-250);
             if(JSON.stringify(packed).length<1200000)pending.push({user_id:state.user.id,data_key:keyName,data_value:packed,updated_at:new Date().toISOString()});
           }catch(_){}
@@ -61,13 +79,19 @@
   }
   async function syncNow(){
     if(!client||!state.user)throw new Error('Sign in to your Wonder account before syncing.');
+    if(!isOnline())throw new Error('You are offline. Your changes are stored on this device and will sync when internet returns.');
+    await hydrate();
     const rows=[];
     for(const k of KEYS){const raw=localStorage.getItem(k);if(raw!==null){try{rows.push({user_id:state.user.id,data_key:k,data_value:JSON.parse(raw),updated_at:new Date().toISOString()});}catch(_){}}}
     for(const store of IDB_STORES){const values=await BW.db.all(store).catch(()=>[]);if(values.length){try{const packed=values.slice(-250);if(JSON.stringify(packed).length<1200000)rows.push({user_id:state.user.id,data_key:'idb_'+store,data_value:packed,updated_at:new Date().toISOString()});}catch(_){}}}
     if(rows.length){const {error}=await client.from('user_workspace_data').upsert(rows,{onConflict:'user_id,data_key'});if(error)throw error;}
     await hydrate();return rows.length;
   }
-  function queueSync(){if(!state.user||!client||syncing)return;clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1600);}
+  function queueSync(){if(!state.user||!client||syncing)return;if(!isOnline()){state.error='Offline. Your work is saved locally and waiting to sync.';renderButton();return;}clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(e=>{state.error=e.message;renderButton();}),1600);}
+  function resumeSync(){if(state.user&&client&&isOnline()){state.error='';queueSync();}}
+  window.addEventListener('online',resumeSync);
+  window.addEventListener('ba:native-network',event=>{if(event.detail?.connected)resumeSync();else{state.error='Offline. Your work remains saved on this device.';renderButton();}});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeSync();});
   const originalSet=Storage.prototype.setItem;
   Storage.prototype.setItem=function(k,v){
     originalSet.call(this,k,v);
@@ -99,7 +123,7 @@
     inner.querySelector('#ba-cloud-login').onclick=async()=>{
       const email=inner.querySelector('#ba-cloud-email').value.trim();if(!email){status.textContent='Enter your email address first.';return;}
       const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending…';
-      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;status.textContent='A secure sign-in link has been sent. Open it on this device to connect your account.';}
+      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:window.__BA_NATIVE_APP__?'com.barangel.wonderai://auth/callback':location.origin+location.pathname}});if(error)throw error;status.textContent='A secure sign-in link has been sent. Open it on this device to connect your account.';}
       catch(e){status.textContent=e.message||'Could not send sign-in link.';}
       finally{btn.disabled=false;btn.textContent='Email me a secure sign-in link';}
     };

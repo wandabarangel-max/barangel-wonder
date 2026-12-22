@@ -1,59 +1,65 @@
-# barAngel Wonder AI — Android project
+# barAngel Wonder AI — Android
 
-This folder contains the Capacitor application layer. The existing website remains the canonical frontend; the Android bundle is assembled from the same root website files for every CI build.
+The Android app packages the current website frontend as local app assets inside a Capacitor shell. This keeps the same feature set and shared backend rather than maintaining a separate, reduced mobile website.
 
-## Architecture
+## Online and offline behaviour
 
-- Android application ID: `com.barangel.wonderai`
-- Native shell: Capacitor 9
-- Web experience: copied from the repository root into `mobile/www`
-- AI/API backend: the existing Vercel production API configured in root `config.js`
-- Accounts and cross-device data: the existing Supabase project and browser client in root `config.js` and `supabase-client.js`
-- Windows/Linux: existing Electron app and `.github/workflows/desktop-installers.yml` remain separate and unchanged.
+Works offline after installation:
+- App shell, navigation, styles, scripts, icons and bundled JSON catalogues.
+- Locally stored chat history, study progress, flashcards, saved references, projects and interactive-world progress, where the existing feature stores those records in IndexedDB or localStorage.
+- The interactive 3D workshop using the bundled Three.js runtime.
+- Previously downloaded or locally stored work.
 
-No Supabase service-role key or server secret is included in the Android bundle. The browser uses only the public publishable key with Supabase Row Level Security.
+Requires internet:
+- Wonder AI model responses, image/video generation, hosted agents and research APIs.
+- Supabase authentication, cloud backup/synchronisation and storage.
+- YouTube, TikTok, Instagram, external browser websites and remote video streams.
+- Online catalogue refreshes, web search, remote courses and hosted simulation tools.
+- The browser-based Python runtime on first use, because Pyodide is loaded from its upstream CDN.
+
+Offline changes remain on the device. When connectivity returns, the existing Supabase client retries synchronisation. The client merges cloud-only and device-only records and prefers the newer timestamp when the same IndexedDB record exists on both. Do not clear app storage if you want to preserve offline work.
+
+The Android build intentionally does not register the website service worker. Its app shell is bundled locally by Capacitor; this avoids depending on a service-worker cache to start the native app. The PWA service worker remains enabled for the website and browser-installed PWA.
+
+## Native integration
+
+- Browser: external HTTPS links open in an Android system browser tab; embedded YouTube playback remains embedded in Wonder.
+- Network: native connectivity status is shown in the app.
+- Files: generated/downloaded files are written to the app Documents area and can be shared through Android's native share sheet.
+- 3D: Three.js is bundled locally for the interactive workshop.
+- Existing WebGL/canvas, IndexedDB and localStorage functionality remains in the app WebView.
+
+## Shared services
+
+- API: the existing Vercel deployment and routes configured in root config.js.
+- Identity and cross-device data: the existing Supabase project, bundled Supabase JavaScript SDK, public publishable key, auth and RLS-protected tables.
+- Windows/Linux: existing Electron app and desktop installer workflow remain independent and unchanged.
+- Cloudflare is not part of the active Android or website runtime.
+
+No Supabase service-role key or provider secret is shipped in the Android app. The Android magic-link callback is com.barangel.wonderai://auth/callback; add this exact value to Supabase Dashboard → Authentication → URL Configuration → Additional Redirect URLs before testing email sign-in. The website continues to use its own HTTPS redirect.
 
 ## Build locally
 
-Requirements: Node.js 24+, Android Studio, Android SDK Platform API 26 or later, and a physical Android device or emulator.
+Requirements: Node.js 24+, Android Studio, Android SDK, and an Android device or emulator.
 
 From the repository root:
 
-```bash
-cd mobile
-npm install
-npm run sync:web
-npx cap add android
-npx cap sync android
-npx cap open android
-```
+    cd mobile
+    npm install
+    npm run sync:web
+    npm run audit:web
+    npx cap add android
+    node scripts/configure-android.mjs
+    npx cap sync android
+    npx cap open android
 
-Build an installable debug APK in Android Studio, or from a terminal:
+Build a debug APK in Android Studio or run:
 
-```bash
-cd android
-./gradlew assembleDebug
-```
+    cd android
+    ./gradlew assembleDebug
 
-The APK is written to `mobile/android/app/build/outputs/apk/debug/`.
+The APK is written to mobile/android/app/build/outputs/apk/debug/.
 
-## GitHub Actions
+## Release signing
 
-The Android workflow builds on pull requests to main, pushes to main when app/web source files change, and manual dispatch. It uploads:
-- a debug APK for direct device testing;
-- a release APK and AAB (unsigned until release signing is configured);
-- the generated Android Studio project source.
-
-The release AAB must be signed with a protected Android upload key before Play Store distribution. Signing secrets are deliberately not created or committed by this setup.
-
-## API origin / CORS
-
-The Android WebView uses the secure `https://localhost` origin. The Vercel Flask API must allow that origin. Set the Vercel project environment variable `ALLOWED_ORIGINS` to include:
-
-`https://localhost,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500,https://wandabarangel-max.github.io,https://barangel-wonder.vercel.app`
-
-Keep the existing GitHub Pages and Vercel origins in that list. Redeploy the Vercel project after changing the variable. The Supabase Data API uses the existing public browser configuration and its own RLS policies.
-
-## Scope and safeguards
-
-This project does not change the website deployment, Supabase schema, or desktop application. It does not activate Cloudflare. Native Android output is built independently by GitHub Actions; no production release is automatically published.
+CI produces a debug APK and unsigned release APK/AAB. A distributable Play Store release needs an Android upload key stored as protected GitHub Actions secrets and a signing step. No signing credentials are committed by this project.

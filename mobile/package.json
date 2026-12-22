@@ -1,19 +1,29 @@
 {
   "name": "barangel-wonder-android",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Capacitor Android application for barAngel Wonder AI",
   "scripts": {
     "sync:web": "node scripts/sync-web.mjs",
+    "audit:web": "node scripts/audit-assets.mjs",
+    "prepare:android": "npm run sync:web && npm run audit:web && cap sync android",
     "cap:add:android": "cap add android",
     "cap:sync": "cap sync android",
     "cap:open": "cap open android"
   },
   "dependencies": {
     "@capacitor/android": "9.0.0",
-    "@capacitor/core": "9.0.0"
+    "@capacitor/app": "9.0.0",
+    "@capacitor/browser": "9.0.0",
+    "@capacitor/core": "9.0.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/network": "9.0.0",
+    "@capacitor/share": "9.0.0",
+    "three": "0.180.0",
+    "@supabase/supabase-js": "2.57.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "9.0.0"
+    "@capacitor/cli": "9.0.0",
+    "esbuild": "0.25.12"
   }
 }
