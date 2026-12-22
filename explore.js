@@ -57,12 +57,25 @@
   }
 
   async function readPage(url) {
-    BW.toast('Reading webpage…', 4000);
-    try {
-      const page = await BW.api('/api/browse', { method: 'POST', body: { url }, timeout: 30000 });
-      BW.ask('Read and analyse this webpage. Summarise its main claims, useful facts, limitations and relevance. Cite the page title and URL.\n\nTitle: ' +
-        page.title + '\nURL: ' + page.url + '\nDescription: ' + page.description + '\n\nPage text:\n' + page.text);
-    } catch (e) { BW.toast(BW.explain(e), 5000); }
+    const target = String(url || '');
+    if (!/^https?:\/\//i.test(target)) { BW.toast('This article address is not valid.'); return; }
+    BW.go('wonder');
+    setTimeout(async () => {
+      BW.wonderTab && BW.wonderTab('browse');
+      const box = $('#browse-body');
+      if (!box) return;
+      box.classList.add('wonder-article-open');
+      box.innerHTML = '<section class="wonder-article-view"><header class="wonder-article-toolbar"><button type="button" class="btn sm" id="wonder-article-back">← Back to results</button><span>WONDER AI · READING SPACE</span><a class="btn sm" href="' + esc(target) + '" target="_blank" rel="noopener noreferrer">Original site ↗</a></header><iframe class="wonder-article-frame" src="' + esc(target) + '" title="Article reader" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="wonder-article-extract" id="wonder-article-extract">Preparing readable article text…</div></section>';
+      $('#wonder-article-back', box).onclick = () => { box.classList.remove('wonder-article-open'); BW.searchUI(box); };
+      try {
+        const page = await BW.api('/api/browse', { method: 'POST', body: { url: target }, timeout: 30000 });
+        const extract = $('#wonder-article-extract', box);
+        if (extract) extract.innerHTML = '<details open><summary>Readable article text</summary><h2>' + esc(page.title || target) + '</h2>' + (page.description ? '<p>' + esc(page.description) + '</p>' : '') + '<article>' + esc(page.text || 'The publisher did not provide extractable text. Use the page above or original site link.') + '</article></details>';
+      } catch (e) {
+        const extract = $('#wonder-article-extract', box);
+        if (extract) extract.innerHTML = '<p>The article page is shown above when the publisher permits in-app display. If it is blocked, use the Original site link.</p>';
+      }
+    }, 90);
   }
 
   /* search panel usable in Explore view and the Browse pane of Wonder AI */
