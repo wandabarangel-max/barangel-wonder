@@ -174,8 +174,15 @@
     }
   }
   async function channels() {
-    try { const rows = await BW.data('barangel_channels',[]); return (Array.isArray(rows) ? rows : []).filter(x => x && x.approved === true && safe(x.url)); }
-    catch (_) { return []; }
+    let rows = [];
+    try { rows = await BW.data('barangel_channels',[]); } catch (_) { rows = []; }
+    if (!Array.isArray(rows) || !rows.length) {
+      try {
+        const response = await fetch('data/barangel_channels.json?tv=' + Date.now(), {cache:'no-store'});
+        if (response.ok) rows = await response.json();
+      } catch (_) { rows = []; }
+    }
+    return (Array.isArray(rows) ? rows : []).filter(x => x && x.approved === true && safe(x.url));
   }
   function channelCard(item, index) {
     const embedded = item.embed_url && safe(item.embed_url);
