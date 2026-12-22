@@ -256,6 +256,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("const key=id||embed||url", media)
         self.assertIn("data-ba-media-more", media)
         self.assertIn("unique.slice(0,240)", media)
+        self.assertIn("kind==='social'", media)
+        self.assertIn("ba_media_discovery_cache_v3", media)
         tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
         self.assertIn("data/barangel_channels.json?tv=", tv)
         self.assertIn("await response.json()", tv)
