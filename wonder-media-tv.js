@@ -68,7 +68,11 @@
     const title = String(item.title || '').toLowerCase();
     const body = String(item.snippet || item.description || '').toLowerCase();
     return words.reduce((sum, word) => sum + (title.includes(word) ? 5 : body.includes(word) ? 2 : 0), 0)
-      + interestScore(item) + (item.owner_approved ? 3 : 0) + (item.open_access ? 2 : 0);
+      + interestScore(item) + (item.owner_approved ? 3 : 0) + (item.open_access ? 2 : 0)
+      // Keep the discovery feed study-first: engineering and STEM resources receive a
+      // modest relevance lift without excluding faith, craft, history or other subjects.
+      + (/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|\bai\b|python|manufacturing/i.test([item.title,item.snippet,item.description,item.area,item.kind,(item.tags||[]).join(' ')].join(' ')) ? 4 : 0)
+      + (/course|lecture|tutorial|hands-on|practical|workshop|demonstration|explainer|study/i.test([item.title,item.snippet,item.description,item.kind].join(' ')) ? 2 : 0);
   }
   function rank(items, query) {
     return items.slice().sort((a,b) => relevance(b,query) - relevance(a,query));
