@@ -146,7 +146,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v90", worker)
+        self.assertIn("bw-v91", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -287,6 +287,12 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("const old=BW.views.workshops&&BW.views.workshops.show", inventor)
         self.assertIn("const previous=BW.views.workshops&&BW.views.workshops.show", workshop)
 
+
+    def test_shamayim_academy_selector_helper_matches_its_call_sites(self):
+        source = (ROOT / "shamayim-academy.js").read_text(encoding="utf-8")
+        self.assertIn("const $=(s,root=document)=>root.querySelector(s)", source)
+        self.assertIn("function enhanceWorkshops()", source)
+        self.assertIn("function enhanceWorlds()", source)
 
 if __name__ == "__main__":
     unittest.main()
