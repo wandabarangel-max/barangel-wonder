@@ -109,3 +109,10 @@ No merge to `main` until the latest preview passes route, image, action, media, 
 26. Added lazy, viewport-triggered image hydration to the University course catalogue. Visible course cards now query the shared image resolver, which checks the user's private Image Vault and cached/connected/open-web sources before retaining the existing card fallback.
 27. External course images are accepted only from HTTPS URLs. Where an original source page is available, a visible source/licence credit link is added to the image label. Image loading is lazy to avoid launching a large batch of image searches for every course at once.
 28. Updated the University and course-image CSS cache tokens. This remains source-level work pending a real browser test of image results, attribution visibility, and mobile card layout.
+
+
+## Media Hub channel playback repair
+
+29. Audited the approved channel catalogue: 49 entries are approved, but only 3 of 11 YouTube channels had explicit playlist embed URLs. The old UI showed `Open inside Wonder` for every other channel, making channel selection feel like a Play action but opening a publisher information page instead.
+30. Updated the channel cards to distinguish playable playlists/live destinations from publisher portals. Known YouTube handles now receive a `Play channel` action that tries the channel's live destination in the in-app player, with a direct-source and Wonder Browser fallback. Explicit playlist embed URLs continue to use the existing embedded player. Non-video portals (radio, publications, general websites) are honestly labelled `Open channel` and are not presented as playable videos.
+31. This is a source-level playback improvement; live-stream availability and iframe permission still require browser/device verification.
