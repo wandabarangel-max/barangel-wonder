@@ -191,15 +191,21 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         source = (ROOT / "hub.js").read_text(encoding="utf-8")
         self.assertIn("function renderPublicStatus(root)", source)
         self.assertIn("if (!isUnlocked()) { renderPublicStatus(root); return; }", source)
-        self.assertIn("BW.api", source)
+        self.assertIn("fetch(base + '/api/health'", source)
+        self.assertIn("fetch(base + '/api/status'", source)
         self.assertIn("cn-owner-access", source)
-        self.assertIn("Provider keys belong in server secrets", source)
+        self.assertIn("API tokens belong in server secrets", source)
 
     def test_public_navigation_has_no_empty_or_private_destinations(self):
         nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
         self.assertIn("['connect','Connections & Integrations'", nav)
         hub = (ROOT / "hub.js").read_text(encoding="utf-8")
         self.assertIn("renderPublicStatus(root)", hub)
+    def test_movie_route_is_a_studio_movie_tab_alias(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("BW.views.movie = { show() { S.tab = 'movie'; BW.go('studio'); } }", source)
+        self.assertIn("movie", self.html)
+
 
 if __name__ == "__main__":
     unittest.main()
