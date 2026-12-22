@@ -5,6 +5,9 @@ import { Network } from '@capacitor/network';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import * as THREE from 'three';
+import { createClient } from '@supabase/supabase-js';
+
+window.supabase = window.supabase || { createClient };
 
 if (Capacitor.isNativePlatform()) {
   const safeName = name => String(name || 'wonder-download').replace(/[\\/:*?"<>|\\u0000-\\u001f]/g, '_').slice(0, 120);
