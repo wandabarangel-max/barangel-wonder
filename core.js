@@ -381,8 +381,27 @@
       if (!v) throw new Error('This page has no registered content module yet.');
       if (!v._i) { if (v.init) v.init(); v._i = 1; }
       if (typeof v.show !== 'function') throw new Error('This page is missing its display handler.');
+      const root = BW.$('#v-' + name);
+      let finished = false;
+      const contentWatchdog = setTimeout(() => {
+        if (!finished && root && !root.innerHTML.trim()) {
+          showRouteFallback(name, new Error('This section did not finish rendering. Your local content is still available; use Try again to reload the section.'));
+        }
+      }, 9000);
       const result = v.show(sub);
-      if (result && typeof result.catch === 'function') result.catch(error => showRouteFallback(name, error));
+      if (result && typeof result.then === 'function') {
+        result.then(() => {
+          finished = true;
+          clearTimeout(contentWatchdog);
+          if (root && !root.innerHTML.trim()) {
+            showRouteFallback(name, new Error('This section opened without producing its page content.'));
+          }
+        }).catch(error => {
+          finished = true;
+          clearTimeout(contentWatchdog);
+          showRouteFallback(name, error);
+        });
+      }
     } catch (error) { showRouteFallback(name, error); }
     // Only the actual More control is active for the drawer itself. A destination
     // selected inside the drawer must not route/highlight as the More tab.
