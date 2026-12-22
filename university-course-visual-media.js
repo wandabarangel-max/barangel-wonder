@@ -54,7 +54,7 @@
   if(!selected.length){slot.innerHTML='<div class="ba-cm-empty">No indexed '+esc(category.toLowerCase())+' were returned for this query yet. Use the curated study servers below or broaden the search.</div>'+libraryCards(category,slot.dataset.query||'engineering');return;}
   slot.innerHTML='<div class="ba-cm-grid">'+selected.slice(0,30).map((x,i)=>{
    const url=safe(x.url),thumb=safe(x.thumb||x.thumbnail||x.image_url),embed=safe(x.embed_url);
-   const canEmbed=embed&&(/^https:\/\/(www\.)?(youtube-nocookie\.com|archive\.org|peertube\.tv|tube\.tchncs\.de|diode\.zone)\//.test(embed));
+   const canEmbed=embed&&(/^https:\/\/(www\.)?(youtube-nocookie\.com|archive\.org|peertube\.tv|tube\.tchncs\.de|diode\.zone)\//.test(embed)||/^https:\/\/player\.vimeo\.com\/video\/\d+/.test(embed)||/^https:\/\/www\.dailymotion\.com\/embed\/video\/[A-Za-z0-9]+/.test(embed));
    const video=String(x.kind||'').toLowerCase()==='video';
    return '<article class="ba-cm-item">'+(thumb?'<img loading="lazy" src="'+thumb+'" alt="">':'<div class="ba-cm-symbol">'+(video?'▶':category==='Images'?'▧':'✧')+'</div>')+'<div class="ba-cm-item-copy"><small>'+esc(x.source||'Study resource')+(x.owner_approved?' · APPROVED':'')+'</small><b>'+esc(x.title||'Learning resource')+'</b><p>'+esc(x.snippet||'')+'</p><div class="ba-cm-actions">'+(canEmbed?'<button type="button" data-cm-play="'+i+'">Play here</button>':'')+(url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">Open source ↗</a>':'')+'</div>'+(canEmbed?'<div class="ba-cm-play-slot" data-cm-slot="'+i+'"></div>':'')+'</div></article>';
   }).join('')+'</div>';
