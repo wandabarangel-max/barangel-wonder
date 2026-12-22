@@ -10,7 +10,7 @@ import { createClient } from '@supabase/supabase-js';
 window.supabase = window.supabase || { createClient };
 
 if (Capacitor.isNativePlatform()) {
-  const safeName = name => String(name || 'wonder-download').replace(/[\\/:*?"<>|\\u0000-\\u001f]/g, '_').slice(0, 120);
+  const safeName = name => String(name || 'wonder-download').replace(/[<>|?*"]/g, '_').replaceAll('/', '_').replaceAll(String.fromCharCode(92), '_').slice(0, 120);
   const blobToBase64 = blob => new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
