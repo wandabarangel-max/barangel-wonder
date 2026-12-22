@@ -144,5 +144,11 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("barangel-interface-restoration.css", self.html)
 
 
+    def test_wonder_workspace_foundation_is_in_offline_shell(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("bw-v81", worker)
+        self.assertIn("./wonder-workspace-foundation.css", worker)
+
+
 if __name__ == "__main__":
     unittest.main()
