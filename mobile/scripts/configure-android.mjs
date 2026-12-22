@@ -71,12 +71,12 @@ await writeFile(path.join(valuesDir, 'ic_launcher_background.xml'), `<?xml versi
 // its signing certificate differs.
 const gradlePath = path.join(androidDir, 'app', 'build.gradle');
 let gradle = await readFile(gradlePath, 'utf8');
-const releaseBlock = /buildTypes\\s*\\{\\s*release\\s*\\{/;
+const releaseBlock = /buildTypes\s*\{\s*release\s*\{/;
 if (!releaseBlock.test(gradle)) {
   throw new Error('Could not locate the Android release build type for APK signing.');
 }
-if (!/release\\s*\\{[\\s\\S]*?signingConfig\\s+signingConfigs\\.debug/.test(gradle)) {
-  gradle = gradle.replace(releaseBlock, match => match + '\\n            signingConfig signingConfigs.debug');
+if (!/release\s*\{[\s\\S]*?signingConfig\s+signingConfigs\.debug/.test(gradle)) {
+  gradle = gradle.replace(releaseBlock, match => match + '\n            signingConfig signingConfigs.debug');
   await writeFile(gradlePath, gradle, 'utf8');
 }
 
