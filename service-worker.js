@@ -37,16 +37,18 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
   if (request.method !== 'GET') return;
-  // Public Wikimedia thumbnails are cached after first view so course and media
-  // artwork remains available offline in the installed PWA.
-  if (url.hostname === 'upload.wikimedia.org' && /\\.(?:jpe?g|png|webp|gif|svg)$/i.test(url.pathname)) {
+  // Cache public online artwork after first view. This includes Openverse and
+  // Wikimedia thumbnails, so the installed PWA can reuse viewed course images offline.
+  if (request.destination === 'image' && url.origin !== self.location.origin && url.protocol === 'https:') {
     event.respondWith((async () => {
       const cache = await caches.open(VERSION);
       const cached = await cache.match(request);
       try {
         const response = await fetch(request);
         if ((response.ok && (response.type === 'cors' || response.type === 'basic')) || response.type === 'opaque') {
-          cache.put(request, response.clone()).catch(() => {});
+          await cache.put(request, response.clone()).catch(() => {});
+          const keys = await cache.keys();
+          if (keys.length > 120) await cache.delete(keys[0]).catch(() => {});
         }
         return response;
       } catch (_) { return cached || Response.error(); }
