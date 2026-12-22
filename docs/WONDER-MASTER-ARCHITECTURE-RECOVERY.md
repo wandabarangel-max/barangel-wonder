@@ -135,27 +135,29 @@ These requirements take precedence over convenience refactors:
 
 ## Complete navigation inventory to map against the current routes
 
-| Parent-prompt destination | Current route mapping to verify |
-|---|---|
-| Home | `home` |
-| Wonder AI | `wonder` |
-| Intelligence Workspace | `workspace` |
-| Workshops & Labs | `workshops` |
-| Media Hub | `mediahub` |
-| Story Worlds | `worlds` |
-| Library | `library` |
-| Channels | `channels` |
-| Creation Studio | `studio` |
-| Movie Hub | `movie` |
-| University | `university` |
-| Explore | `explore` |
-| AI Agents | `agents` |
-| SHAMAYIM Universe | `universe` |
-| Technology | `technology` |
-| Kingdom | `kingdom` |
-| Live Feed | `feed` |
-| Money | `money` |
-| Connect | `connect` |
-| Contact | `contact` |
+| Parent-prompt destination | Canonical route | Route owner / registration |
+|---|---|---|
+| Home | `home` | `app.js` |
+| Wonder AI | `wonder` | `chat.js` |
+| Intelligence Workspace | `workspace` | `workspace.js` |
+| Workshops & Labs | `workshops` | `barangel-operational-pages.js` |
+| Media Hub | `mediahub` | `barangel-media-network.js` |
+| Story Worlds | `worlds` | `barangel-worlds.js` |
+| Library | `library` | `barangel-library.js` |
+| Channels | `channels` | `barangel-media-network.js` (dedicated route; shares approved catalogue and source actions) |
+| Creation Studio | `studio` | `studio.js` |
+| Movie Hub | `movie` | `studio.js` |
+| University | `university` | `university.js` |
+| Explore | `explore` | `explore.js` |
+| AI Agents | `agents` | `agents.js` |
+| SHAMAYIM Universe | `universe` | `app.js` |
+| Technology | `technology` | `app.js` |
+| Kingdom | `kingdom` | `app.js` |
+| Live Feed | `feed` | `app.js` |
+| Money | `money` | `barangel-operational-pages.js` |
+| Connect | `connect` | `hub.js` |
+| Contact | `contact` | `contact.js` |
+
+Static source audit confirms a registered page handler for all 20 canonical routes. This is a registration check, not yet a browser-level navigation test.
 
 Any additional routes such as `account` remain valid extensions and must not displace the 20 parent-prompt destinations.
