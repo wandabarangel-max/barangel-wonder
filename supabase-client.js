@@ -11,6 +11,11 @@
   const state = { ready:false, user:null, error:'' };
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function toast(s){ if(BW.toast) BW.toast(s); }
+  // Always return auth emails to the exact frontend currently in use.
+  // This supports both the Vercel production domain and the GitHub Pages mirror.
+  function authRedirectUrl(){
+    return window.location.origin + window.location.pathname;
+  }
   function initClient(){
     if (!url || !key || !window.supabase || !window.supabase.createClient) {
       state.error = 'Supabase client library or public project configuration is unavailable.';
@@ -113,19 +118,65 @@
     const panel=document.createElement('div');panel.id='ba-cloud-panel';
     panel.style.cssText='position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;font-family:Manrope, sans-serif';
     const inner=document.createElement('section');inner.style.cssText='width:min(460px,100%);max-height:88vh;overflow:auto;background:#100d17;color:#f5edda;border:1px solid rgba(221,184,88,.55);border-radius:18px;padding:22px;box-shadow:0 18px 70px #000';
-    inner.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#e7c66c;letter-spacing:.08em">WONDER CLOUD ACCOUNT</b><button id="ba-cloud-close" style="background:none;color:#fff;border:0;font-size:24px">×</button></div><p id="ba-cloud-state" style="color:#c6bda9;line-height:1.5"></p><label style="display:block;margin:14px 0 6px">Email address</label><input id="ba-cloud-email" type="email" autocomplete="email" placeholder="you@example.com" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #77613b;background:#211b27;color:white"><button id="ba-cloud-login" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;background:#caa34c;color:#17100a;font-weight:700">Send email code</button><div id="ba-cloud-otp-wrap" style="display:none;margin-top:12px"><label for="ba-cloud-otp">Six-digit verification code</label><input id="ba-cloud-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;background:#211b27;color:white"><button id="ba-cloud-verify" style="margin-top:9px;width:100%;padding:12px;background:#caa34c;color:#17100a">Verify code and sign in</button></div><button id="ba-cloud-sync" style="margin-top:9px;width:100%;padding:11px;border:1px solid #987a3f;border-radius:9px;background:#211b27;color:#f2d58a">Sync this device now</button><button id="ba-cloud-out" style="margin-top:9px;width:100%;padding:10px;border:1px solid #54485c;border-radius:9px;background:transparent;color:#ddd">Sign out</button><small style="display:block;margin-top:12px;color:#9f96a8">Your saved library and study progress are private to your signed-in account. Existing device data is preserved and uploaded after sign-in.</small>';
+    inner.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#e7c66c;letter-spacing:.08em">WONDER CLOUD ACCOUNT</b><button id="ba-cloud-close" style="background:none;color:#fff;border:0;font-size:24px">×</button></div><p id="ba-cloud-state" style="color:#c6bda9;line-height:1.5"></p><label style="display:block;margin:14px 0 6px">Email address</label><input id="ba-cloud-email" type="email" autocomplete="email" placeholder="you@example.com" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #77613b;background:#211b27;color:white"><button id="ba-cloud-google" type="button" style="margin-top:12px;width:100%;padding:12px;border:1px solid #77613b;border-radius:9px;background:#211b27;color:#f5edda;font-weight:700">Continue with Google</button><button id="ba-cloud-login" type="button" style="margin-top:9px;width:100%;padding:12px;border:0;border-radius:9px;background:#caa34c;color:#17100a;font-weight:700">Send email link / code</button><div id="ba-cloud-otp-wrap" style="display:none;margin-top:12px"><label for="ba-cloud-otp">Six-digit verification code</label><input id="ba-cloud-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter code" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;background:#211b27;color:white"><button id="ba-cloud-verify" style="margin-top:9px;width:100%;padding:12px;background:#caa34c;color:#17100a">Verify code and sign in</button></div><button id="ba-cloud-sync" style="margin-top:9px;width:100%;padding:11px;border:1px solid #987a3f;border-radius:9px;background:#211b27;color:#f2d58a">Sync this device now</button><button id="ba-cloud-out" style="margin-top:9px;width:100%;padding:10px;border:1px solid #54485c;border-radius:9px;background:transparent;color:#ddd">Sign out</button><small style="display:block;margin-top:12px;color:#9f96a8">Your saved library and study progress are private to your signed-in account. Existing device data is preserved and uploaded after sign-in.</small>';
     panel.appendChild(inner);document.body.appendChild(panel);
     const status=inner.querySelector('#ba-cloud-state');
     const refresh=()=>{status.textContent=state.user?'Signed in as '+state.user.email+'. '+(state.error||'Cloud sync is available.'):'Sign in with your email to synchronise your library, study progress and saved workspace across devices.';};
     refresh();
     inner.querySelector('#ba-cloud-close').onclick=closePanel;
     panel.addEventListener('click',e=>{if(e.target===panel)closePanel();});
+    inner.querySelector('#ba-cloud-google').onclick=async()=>{
+      const btn=inner.querySelector('#ba-cloud-google');
+      btn.disabled=true;btn.textContent='Opening Google sign-in…';
+      try{
+        if(!initClient())throw new Error(state.error);
+        const {error}=await client.auth.signInWithOAuth({
+          provider:'google',
+          options:{
+            redirectTo:authRedirectUrl(),
+            queryParams:{access_type:'online',prompt:'select_account'}
+          }
+        });
+        if(error)throw error;
+      }catch(e){
+        const message=String(e.message||'Google sign-in could not start.');
+        status.textContent=/provider.*(disabled|not enabled|unsupported)|unsupported.*provider/i.test(message)
+          ?'Google sign-in is not enabled in the Supabase project yet. Email sign-in remains available.'
+          :message;
+        btn.disabled=false;btn.textContent='Continue with Google';
+      }
+    };
+    let resendCooldown=false;
+    function startResendCooldown(seconds){
+      const btn=inner.querySelector('#ba-cloud-login');
+      resendCooldown=true;let remaining=seconds||60;
+      btn.disabled=true;
+      const tick=()=>{
+        btn.textContent='Resend in '+remaining+'s';
+        if(remaining<=0){resendCooldown=false;btn.disabled=false;btn.textContent='Resend email link / code';return;}
+        remaining--;setTimeout(tick,1000);
+      };
+      tick();
+    }
     inner.querySelector('#ba-cloud-login').onclick=async()=>{
       const email=inner.querySelector('#ba-cloud-email').value.trim();if(!email){status.textContent='Enter your email address first.';return;}
-      const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending code…';
-      try{if(!initClient())throw new Error(state.error);const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;inner.querySelector('#ba-cloud-otp-wrap').style.display='block';inner.querySelector('#ba-cloud-otp').focus();status.textContent='A six-digit code was sent to '+email+'. Enter it here to sign in.';}
-      catch(e){status.textContent=e.message||'Could not send verification code.';}
-      finally{btn.disabled=false;btn.textContent='Send code again';}
+      if(resendCooldown)return;
+      const btn=inner.querySelector('#ba-cloud-login');btn.disabled=true;btn.textContent='Sending sign-in email…';
+      try{
+        if(!initClient())throw new Error(state.error);
+        const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:authRedirectUrl()}});
+        if(error)throw error;
+        inner.querySelector('#ba-cloud-otp-wrap').style.display='block';
+        inner.querySelector('#ba-cloud-otp').focus();
+        status.textContent='A sign-in link or one-time code has been sent to '+email+'. Open the link on this device, or enter the six-digit code if your email includes one.';
+        startResendCooldown(60);
+      }catch(e){
+        const message=String(e.message||'Could not send sign-in email.');
+        status.textContent=/rate limit|too many requests|429/i.test(message)
+          ?'Supabase has temporarily limited email requests. Wait at least 60 seconds before trying again.'
+          :message;
+        btn.disabled=false;btn.textContent='Try email sign-in again';
+      }
     };
     inner.querySelector('#ba-cloud-verify').onclick=async()=>{
       const email=inner.querySelector('#ba-cloud-email').value.trim(),token=inner.querySelector('#ba-cloud-otp').value.trim();
