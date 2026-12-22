@@ -347,22 +347,41 @@
   /* ---------- router ---------- */
   BW.views = {};
   const MORE = ['workspace', 'movie', 'agents', 'universe', 'technology', 'kingdom', 'feed', 'money', 'connect', 'library', 'channels', 'mediahub', 'workshops'];
+  function showRouteFallback(name, error) {
+    const root = BW.$('#v-' + name);
+    if (!root) return;
+    const message = error && error.message ? error.message : 'This section could not be loaded.';
+    root.innerHTML = '<section class="ba-route-error" role="alert"><span>BARANGEL · WONDER RECOVERY</span><h2>We are restoring this section</h2><p>' + BW.esc(message) + '</p><div class="btns"><button class="btn gold" type="button" data-route-retry="' + BW.esc(name) + '">Try again</button><button class="btn" type="button" data-route-home>Return home</button></div><small>Your other pages and saved learning data are not affected by this page error.</small></section>';
+    root.querySelector('[data-route-retry]')?.addEventListener('click', () => { const page = BW.views[name]; if (page) page._i = 0; route(); });
+    root.querySelector('[data-route-home]')?.addEventListener('click', () => BW.go('home'));
+  }
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
     let [name, sub] = h.split('/');
     name = name || 'home';
     if (name === 'admin') { location.replace('admin.html'); return; }
     if (!BW.$('#v-' + name)) name = 'home';
-    BW.$$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+    BW.$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     const v = BW.views[name];
-    if (v && !v._i) { v._i = 1; v.init && v.init(); }
-    v && v.show && v.show(sub);
+    try {
+      if (!v) throw new Error('This page has no registered content module yet.');
+      if (!v._i) { if (v.init) v.init(); v._i = 1; }
+      if (typeof v.show !== 'function') throw new Error('This page is missing its display handler.');
+      const result = v.show(sub);
+      if (result && typeof result.catch === 'function') result.catch(error => showRouteFallback(name, error));
+    } catch (error) { showRouteFallback(name, error); }
     // Only the actual More control is active for the drawer itself. A destination
     // selected inside the drawer must not route/highlight as the More tab.
     BW.$('#nav [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === name));
     BW.cur = name;
     if (name !== 'wonder') window.scrollTo(0, 0);
   }
+  document.addEventListener('click', e => {
+    const retry = e.target.closest('[data-route-retry]');
+    if (retry) { const name = retry.dataset.routeRetry; const page = BW.views[name]; if (page) page._i = 0; route(); }
+    const home = e.target.closest('[data-route-home]');
+    if (home) BW.go('home');
+  });
   BW.go = (name, sub) => {
     const h = '#' + name + (sub ? '/' + sub : '');
     if (location.hash !== h) history.pushState(null, '', h);
