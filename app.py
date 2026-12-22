@@ -98,37 +98,33 @@ def health():
 @app.post("/api/contact")
 @auth.rate("public_contact", 5, 3600)
 def public_contact():
-    """Store public contact submissions in private cloud storage; never expose the inbox."""
-    if not store.cloud_configured():
-        return fail("The secure message inbox is not connected yet. Please use the WhatsApp or email contact links.", 503)
+    """Save a public message in the private Supabase inbox using an insert-only publishable key."""
+    base = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    public_key = os.environ.get("SUPABASE_KEY") or os.environ.get("SUPABASE_PUBLISHABLE_KEY", "")
+    if not (base and public_key):
+        return fail("The secure Supabase inbox is not configured yet. Please use the WhatsApp or email contact links.", 503)
     d = request.get_json(silent=True) or {}
     name = str(d.get("name") or "").strip()[:100]
     email = str(d.get("email") or "").strip()[:254]
     message = str(d.get("message") or "").strip()[:5000]
     if not name or len(message) < 8:
         return fail("Please enter your name and a message of at least 8 characters.")
-    if email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+    if email and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
         return fail("Enter a valid email address or leave the email field blank.")
-    import uuid
-    from datetime import datetime, timezone
-    record = {
-        "id": str(uuid.uuid4()),
-        "name": name,
-        "email": email,
-        "message": message,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "status": "new"
-    }
-    key = "contact/inbox/" + record["id"] + ".json"
-    response = store.cloud_request(
-        "PUT", "/v1/storage/" + key,
-        data=__import__("json").dumps(record, ensure_ascii=False).encode("utf-8"),
-        content_type="application/json", timeout=20
-    )
-    if response is None or not response.ok:
+    payload = {"name": name, "email": email or None, "message": message, "status": "new"}
+    try:
+        response = requests.post(
+            base + "/rest/v1/contact_messages",
+            headers={"apikey": public_key, "Authorization": "Bearer " + public_key,
+                     "Content-Type": "application/json", "Prefer": "return=minimal"},
+            json=payload, timeout=20
+        )
+    except requests.RequestException:
+        return fail("The secure message inbox could not be reached. Please use WhatsApp or email instead.", 502)
+    if response.status_code not in (200, 201, 204):
+        app.logger.warning("Supabase contact insert failed: HTTP %s", response.status_code)
         return fail("Your message could not be saved. Please use WhatsApp or email instead.", 502)
     return jsonify(ok=True, saved=True, message="Your message has been securely saved."), 201
-
 
 @app.get("/api/status")
 def status():
