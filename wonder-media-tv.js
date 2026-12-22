@@ -143,12 +143,25 @@
       target.innerHTML = '<div class="wm-empty">The online discovery service could not be reached. The curated course directory and saved library are still available. ' + esc(BW.explain ? BW.explain(error) : '') + '</div>';
     }
   }
+  function getOwnerId() {
+    const key = 'bw_learning_owner_v1';
+    let id = localStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, ch => {
+        const r = Math.random() * 16 | 0;
+        return (ch === 'x' ? r : (r & 3 | 8)).toString(16);
+      });
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
   async function runAgent(bot, topic, box) {
     if (!topic || !box) return;
     box.innerHTML = '<div class="wm-loading">' + esc(bot) + ' is collecting study resources and preparing learning guidance…</div>';
     try {
-      const data = await BW.api('/api/learning/bot', {method:'POST',body:{owner:'wonder-media-course-agent',bot,topic,channel:'Wonder Media & TV'},timeout:180000});
+      const data = await BW.api('/api/learning/bot', {method:'POST',body:{owner:getOwnerId(),bot,topic,channel:'Wonder Media & TV'},timeout:180000});
       const resources = Array.isArray(data.resources) ? data.resources : [];
+      box._wmItems = resources;
       resources.forEach(item => save({...item,topic}));
       box.innerHTML = '<section class="wm-agent-result"><div class="wm-results-head"><b>' + esc(data.name || bot) + '</b><span>' + (data.evidence_count || resources.length) + ' source records</span></div><h3>' + esc(topic) + '</h3><div class="wm-agent-answer">' + esc(data.answer || 'The agent returned resource records without a written explanation.') + '</div><h4>Resources collected by this agent</h4>' +
         (resources.length ? '<div class="wm-grid">' + resources.map((x,i)=>card({...x,topic},i,topic)).join('') + '</div>' : '<div class="wm-empty">No individual resource records were returned. Use the multi-source search above to browse source results.</div>') + '</section>';
@@ -266,12 +279,14 @@
     document.querySelectorAll('#v-university .ba-lesson-card, #v-university .course-card, #v-workshops .ba-lesson-card').forEach(card => {
       if (card.querySelector('[data-wm-course-search]')) return;
       const title = card.querySelector('h3')?.textContent?.trim() || 'Engineering course';
-      const button = document.createElement('button');
+      const existing = card.querySelector('[data-ba-video-search]');
+      const button = existing || document.createElement('button');
+      button.removeAttribute('data-ba-video-search');
       button.type = 'button';
       button.className = 'wm-course-search';
       button.dataset.wmCourseSearch = title;
       button.textContent = 'Find videos & study resources';
-      card.appendChild(button);
+      if (!existing) card.appendChild(button);
     });
   }
   document.addEventListener('click',event=>{
