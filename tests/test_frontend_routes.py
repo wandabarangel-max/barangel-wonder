@@ -73,6 +73,8 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertGreaterEqual(len(articles), 3)
         self.assertGreaterEqual(len(feed), 3)
         self.assertTrue(all(x.get("approved") is True for x in channels))
+        channel_ids = {x.get("id") for x in channels}
+        self.assertTrue({"esa-web-tv", "esa-education-watch", "un-web-tv", "videolectures", "khan-academy", "ted-ed"}.issubset(channel_ids))
 
     def test_public_content_starts_with_engineering(self):
         content = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
@@ -146,7 +148,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
     def test_wonder_workspace_foundation_is_in_offline_shell(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("bw-v91", worker)
+        self.assertIn("bw-v101", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
     def test_inline_bootstrap_scripts_parse(self):
@@ -249,6 +251,50 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("pointer-events:none", css)
         self.assertIn(".ba-install-card{position:relative;pointer-events:auto", css)
 
+
+    def test_media_library_keeps_non_youtube_video_sources_and_loads_more(self):
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("const isVideoResult", media)
+        self.assertIn("const key=id||embed||url", media)
+        self.assertIn("data-ba-media-study-url", media)
+        self.assertIn("cachedGalleryVideos", media)
+        self.assertIn("searchImages('engineering machines gears turbines automotive engines energy systems African architecture'", media)
+        self.assertIn("barAngel Study Tutor", media)
+        self.assertIn("data-ba-media-more", media)
+        self.assertIn("unique.slice(0,240)", media)
+        self.assertIn("const isVideoResult", media)
+        self.assertIn("source_search", (ROOT / "wonder_resource_engine.py").read_text(encoding="utf-8"))
+        self.assertIn("ba_media_discovery_cache_v3", media)
+        topics = media.split("const TOPICS=[", 1)[1].split(" ];", 1)[0]
+        self.assertGreaterEqual(topics.count("["), 40)
+        self.assertIn("library target: <b>209+</b>", media)
+        self.assertIn(".catch(()=>({results:{}}))", media)
+        tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("data/barangel_channels.json?tv=", tv)
+        self.assertIn("await response.json()", tv)
+        self.assertIn("host === 'www.dailymotion.com'", tv)
+        self.assertIn("host === 'player.vimeo.com'", tv)
+
+    def test_study_discovery_rate_limit_supports_40_topic_refresh(self):
+        app_source = (ROOT / "app.py").read_text(encoding="utf-8")
+        self.assertIn('@auth.rate("content_search", 60, 60)', app_source)
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        topics = media.split("const TOPICS=[", 1)[1].split(" ];", 1)[0]
+        self.assertGreaterEqual(topics.count("["), 40)
+
+    def test_university_has_expanded_practical_and_bible_curriculum_tracks(self):
+        university = (ROOT / "university.js").read_text(encoding="utf-8")
+        for track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
+            with self.subTest(track=track):
+                self.assertIn(track, university)
+        self.assertIn("university.js?v=4", self.html)
+        visuals = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        for visual_track in ("Industrial:", "Energy:", "Craft:", "AfricanTechnology:", "BibleStudies:", "Nations:"):
+            with self.subTest(visual_track=visual_track):
+                self.assertIn(visual_track, visuals)
+        self.assertIn("university-course-visual-media.js?v=3", self.html)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("bw-v101", worker)
 
     def test_real_webgl_workshop_is_loaded_and_cached_offline(self):
         self.assertIn("barangel-3d-workshop.js?v=1", self.html)

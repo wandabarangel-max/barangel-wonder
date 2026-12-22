@@ -665,5 +665,124 @@
       "engineering",
       "study"
     ]
+  },
+  {
+    "id": "esa-web-tv",
+    "title": "ESA Web TV — Live & On-Demand",
+    "category": "Engineering & STEM Study",
+    "platform": "tv",
+    "url": "https://watch.esa.int/",
+    "description": "European Space Agency's official broadcast service for live transmissions, launches, space science programmes and on-demand documentaries.",
+    "source_type": "Official space and engineering broadcaster",
+    "approved": true,
+    "tags": [
+      "space",
+      "engineering",
+      "earth observation",
+      "live broadcast",
+      "documentary"
+    ]
+  },
+  {
+    "id": "esa-education-watch",
+    "title": "ESA Education — Watch",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://education.esa.int/watch2/",
+    "description": "Educational video collection from the European Space Agency, including astronaut training, space technology and science explainers.",
+    "source_type": "Official education video library",
+    "approved": true,
+    "tags": [
+      "space",
+      "engineering",
+      "astronautics",
+      "education",
+      "videos"
+    ]
+  },
+  {
+    "id": "un-web-tv",
+    "title": "UN Web TV — Live & On-Demand Broadcasts",
+    "category": "articles",
+    "platform": "tv",
+    "url": "https://webtv.un.org/",
+    "description": "Official United Nations live and on-demand coverage of public meetings, briefings and international events. Useful for global affairs, development and country studies.",
+    "source_type": "Official public broadcaster",
+    "approved": true,
+    "tags": [
+      "live",
+      "broadcast",
+      "nations",
+      "development",
+      "international"
+    ]
+  },
+  {
+    "id": "videolectures",
+    "title": "VideoLectures.NET — Academic Video Library",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://videolectures.net/",
+    "description": "Academic lectures, conference talks, summer schools and workshops across science, engineering and technology.",
+    "source_type": "Academic video library",
+    "approved": true,
+    "tags": [
+      "lectures",
+      "engineering",
+      "science",
+      "workshops",
+      "courses"
+    ]
+  },
+  {
+    "id": "khan-academy",
+    "title": "Khan Academy — Lessons & Practice",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://www.khanacademy.org/",
+    "description": "Free structured lessons and practice in mathematics, physics, chemistry, computing and other foundations.",
+    "source_type": "Education platform",
+    "approved": true,
+    "tags": [
+      "mathematics",
+      "physics",
+      "chemistry",
+      "computing",
+      "courses"
+    ]
+  },
+  {
+    "id": "ted-ed",
+    "title": "TED-Ed — Animated Lessons",
+    "category": "Engineering & STEM Study",
+    "platform": "website",
+    "url": "https://ed.ted.com/",
+    "description": "Short animated educational lessons and discussion resources across science, engineering-related topics, history and humanities.",
+    "source_type": "Educational animation library",
+    "approved": true,
+    "tags": [
+      "animation",
+      "explainers",
+      "science",
+      "history",
+      "lessons"
+    ]
+  },
+  {
+    "id": "prelinger-archive",
+    "title": "Prelinger Archives — Historical & Industrial Films",
+    "category": "articles",
+    "platform": "website",
+    "url": "https://archive.org/details/prelinger",
+    "description": "Historical films including industrial, educational and social-history material. Review item-level rights and context before reuse.",
+    "source_type": "Internet Archive moving-image collection",
+    "approved": true,
+    "tags": [
+      "craft",
+      "industry",
+      "history",
+      "documentary",
+      "archive"
+    ]
   }
 ]

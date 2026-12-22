@@ -23,7 +23,29 @@
   ['Craft, invention & maker knowledge','traditional craft techniques historical inventions maker projects workshop documentary'],
   ['Documentaries','engineering documentary industrial manufacturing invention history'],
   ['Independent research & disputed claims','independent research free energy devices ambient energy harvesting experimental evidence replication energy technology invention claims analysis'],
-  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history']
+  ['Bible, design & ancient engineering','biblical engineering ancient construction materials architecture archaeology Bible history'],
+  ['Engine teardown & rebuilds','step by step engine teardown rebuild overhaul workshop practical tutorial'],
+  ['Gearboxes, clutches & differentials','manual gearbox transmission clutch differential repair disassembly practical demonstration'],
+  ['Brakes, suspension & steering','automotive brakes suspension steering diagnosis repair hands on workshop'],
+  ['Vehicle electrical diagnostics','automotive electrical wiring starter alternator sensors fault diagnosis practical course'],
+  ['Hydraulics & pneumatics','hydraulic pneumatic systems cylinders valves pumps practical workshop demonstration'],
+  ['Lathe, milling & CNC','metal lathe milling machine CNC machining setup cutting tools practical tutorial'],
+  ['Welding processes','SMAW stick MIG TIG welding joints fabrication practical demonstrations'],
+  ['Foundry & metal casting','sand casting foundry pattern making melting pouring metal workshop practical'],
+  ['Woodworking & joinery','carpentry woodworking joinery furniture making hand tools practical lessons'],
+  ['Blacksmithing & forging','blacksmithing forging heat treatment tool making metal craft demonstrations'],
+  ['Water pumps & irrigation','water pump repair design irrigation systems hydraulic ram pump practical build'],
+  ['Solar PV & inverters','solar photovoltaic installation inverter wiring system sizing practical course'],
+  ['Batteries & energy storage','battery construction chemistry testing charging battery management systems practical'],
+  ['Electric motors & generators','electric motor winding generator construction alternator repair practical tutorial'],
+  ['Refrigeration & air conditioning','refrigeration air conditioning HVAC compressor diagnosis servicing practical course'],
+  ['Bearings & industrial maintenance','bearing fitting alignment lubrication vibration analysis preventive maintenance workshop'],
+  ['Agricultural machinery & processing','agricultural machinery fabrication repair irrigation milling crop processing practical'],
+  ['Construction & masonry craft','masonry bricklaying stonework concrete construction building techniques demonstration'],
+  ['Textiles, leather & ceramics','textile craft leatherwork pottery ceramics kiln making traditional practical skills'],
+  ['African engineering heritage','African indigenous engineering metallurgy water management architecture craft documentary'],
+  ['Bible-era materials & craftsmanship','Bible history ancient metallurgy carpentry stone masonry textile craftsmanship construction'],
+  ['Nations & civilizations','world geography African nations country histories civilizations culture infrastructure economy development energy transport trade']
  ];
 
  const SUBJECT_PATHS=[
@@ -42,13 +64,15 @@
   ['Biology & life sciences','biology life sciences genetics ecology full course animation documentary'],
   ['African technology & craft','African indigenous technology craft engineering traditional making practical documentary'],
   ['Animated explainers','animated engineering science technology explainers mechanisms simulations'],
-  ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary']
+  ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary'],
+  ['Nations & civilizations','world geography African nations country studies history economy infrastructure energy trade']
  ];
 
  const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(_){return[]}};
  const persist=x=>{try{localStorage.setItem(STORE,JSON.stringify(x.slice(0,250)))}catch(_){BW.toast('Saved media storage is full. Export or remove older references.')}};
  const safe=u=>{try{const x=new URL(String(u||''));return /^https?:$/.test(x.protocol)?x.href:''}catch(_){return''}};
- const ytId=x=>{if(x.id&&/^[\w-]{11}$/.test(x.id))return x.id;const u=safe(x.url);if(!u)return'';try{const p=new URL(u);if(p.hostname.includes('youtu.be'))return p.pathname.slice(1,12);if(p.hostname.includes('youtube.com'))return p.searchParams.get('v')||''}catch(_){}return''};
+ const ytId=x=>{if(x.source==='youtube'&&x.id&&/^[\w-]{11}$/.test(x.id))return x.id;const u=safe(x.url);if(!u)return'';try{const p=new URL(u);if(p.hostname.includes('youtu.be'))return p.pathname.slice(1,12);if(p.hostname.includes('youtube.com'))return p.searchParams.get('v')||''}catch(_){}return''};
+ const isVideoResult=x=>{const kind=String(x.kind||'').toLowerCase(),platform=String(x.platform||'').toLowerCase(),title=String(x.title||'').toLowerCase(),url=safe(x.url||'');if(/search page for/.test(title)||/\/(?:search)(?:\/|\?)/i.test(url))return false;if(kind==='video')return true;if(kind==='social'&&platform==='instagram')return /instagram\.com\/(?:p|reel|tv)\//i.test(url);if(kind==='social'&&platform==='tiktok')return /tiktok\.com\/@[^/]+\/video\//i.test(url);return false};
  const add=(x)=>{const rows=saved();if(!rows.some(y=>y.url===x.url)){rows.unshift({...x,savedAt:new Date().toISOString()});persist(rows);BW.toast('Saved to your barAngel Media Library')}else BW.toast('Already saved')};
  function renderSaved(root){const box=$('#ba-media-saved',root);if(!box)return;const rows=saved();box.innerHTML=rows.length?rows.map((x,i)=>'<article><div><b>'+esc(x.title)+'</b><div class="ba-media-note">'+esc(x.topic||x.kind||'Media reference')+'</div></div><div class="ba-media-card-actions">'+(x.videoId?'<button class="btn gold sm" data-ba-media-saved-play="'+i+'">Play</button>':'')+'<a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="btn sm" data-ba-media-remove="'+i+'">Remove</button></div></article>').join(''):'<div class="ba-media-empty">Your saved media references will appear here. Save a lesson or image to keep it in your personal library on this device.</div>'}
  function build(root){
@@ -75,47 +99,62 @@
   return words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0)+(item.channel_name?1:0);
  }
 
- function renderVideoRows(rows,box,query){
+ function renderVideoRows(rows,box,query,page=1){
   const unique=[],seen=new Set();
   rows.forEach(x=>{
    const id=ytId(x),url=safe(x.url||''),embed=safe(x.embed_url||'');
-   if(!id&&!embed)return;
-   const key=id||url||embed;if(!key||seen.has(key))return;seen.add(key);
+   const kind=String(x.kind||'').toLowerCase();
+   if(!id&&!embed&&!isVideoResult(x))return;
+   const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
    unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
   });
   unique.sort((a,b)=>b.score-a.score);
-  box.innerHTML=unique.length?unique.slice(0,24).map(x=>{
-   const isYT=!!x.id;
+  box._baMediaRows=unique;box._baMediaQuery=query;box._baMediaPage=page;
+  const visible=unique.slice(0,page*24);
+  box.innerHTML=visible.length?visible.map(x=>{
+   const isYT=!!x.id,embed=safe(x.embed_url||''),url=safe(x.url||'');
    const play=isYT
-    ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play</button>'
-    : '<button class="btn gold sm" data-ba-media-play-url="'+esc(x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play</button>';
+    ? '<button class="btn gold sm" data-ba-media-play="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Play inside Wonder</button>'
+    : embed
+     ? '<button class="btn gold sm" data-ba-media-play-url="'+esc(embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play inside Wonder</button>'
+     : '<button class="btn gold sm" data-ba-media-open-site="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open in Wonder</button>';
    const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
-   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Approved learning media')+'</p><div class="ba-media-card-actions">'+play+'<a class="btn sm" href="'+esc(x.url||x.embed_url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(x.url||x.embed_url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
-  }).join(''):'<div class="ba-media-empty">No matching videos were found across connected sources. Try another topic or browse guided projects and course libraries.</div>';
+   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+'<button class="btn sm" data-ba-media-study-url="'+esc(url||embed)+'" data-ba-media-study-title="'+esc(x.title||'Video lesson')+'" data-ba-media-study-topic="'+esc(query||'')+'" data-ba-media-study-source="'+esc(x.source||x.platform||'')+'">Study with Wonder AI</button>'+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
+  }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
+  box.insertAdjacentHTML('afterbegin','<p class="ba-media-note">Distinct educational media found in this discovery batch: <b>'+unique.length+'</b> · library target: <b>209+</b>. Results include supported video platforms and social video sources; playback restrictions remain with each publisher.</p>');
+  if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
+  else if(unique.length)box.insertAdjacentHTML('beforeend','<p class="ba-media-note">Showing all '+unique.length+' matching video resources from the current discovery results.</p>');
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v2',ttl=6*60*60*1000;
+  const key='ba_media_discovery_cache_v3',ttl=6*60*60*1000;
   let cached=[];try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
   if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
    renderVideoRows(cached,box,'barAngel study preferences');return;
   }
-  box.innerHTML='<div class="ba-media-empty">Discovery Agent is checking approved educational video sources…</div>';
+  box.innerHTML='<div class="ba-media-empty">barAngel Discovery Agent is checking connected educational video sources…</div>';
   const queries=TOPICS;
   try{
-   const results=await Promise.all(queries.map(async t=>{
-    const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000});
-    return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
-   }));
+   const results=[];
+   // Keep the federated search load controlled: several concurrent queries can
+   // otherwise multiply into hundreds of outbound provider requests.
+   for(let i=0;i<queries.length;i+=3){
+    const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
+     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
+    }));
+    results.push(...batch);
+    box.innerHTML='<div class="ba-media-empty">Discovery Agent is gathering subject groups '+Math.min(i+3,queries.length)+' of '+queries.length+' across the connected video sources…</div>';
+   }
    const merged=results.flat(),unique=[],seen=new Set();
-   merged.forEach(x=>{const id=ytId(x);if(id&&!seen.has(id)){seen.add(id);unique.push({...x,id,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
+   merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&!isVideoResult(x))return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
    const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
    unique.forEach(x=>{x.score=scoreVideo(x,x._topic)+priority(x);});
    unique.sort((a,b)=>b.score-a.score);
-   try{localStorage.setItem(key,JSON.stringify(unique.slice(0,36)))}catch(_){}
+   try{localStorage.setItem(key,JSON.stringify(unique.slice(0,240)))}catch(_){}
    renderVideoRows(unique,box,'barAngel engineering learning');
   }catch(_){
-   box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the approved video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
+   box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the multi-source video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
   }
  }
  function showTab(section,tab){
@@ -128,9 +167,14 @@
   }
 
   if(tab==='gallery'){
-   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL VISUAL KNOWLEDGE GALLERY</span><h3>Videos, demonstrations, diagrams & visual references</h3><p>A cross-sector gallery for engineering, STEM, AI, computing, craft, agriculture, health sciences, architecture, energy, Bible studies and African innovation. Search real media sources; every item links back to its publisher.</p></div></div><div class="ba-gallery-section"><h4>Explore video collections</h4><div class="ba-media-pathway-grid">'+[['Engineering & machines','mechanical engineering machine design workshop practical demonstration'],['Vehicles & mobility','automotive engineering car systems engine transmission vehicle design'],['Energy & power','energy generation storage batteries solar wind hydropower generators'],['AI & computing','artificial intelligence Python robotics computer science practical course'],['Agriculture & food systems','agricultural engineering irrigation food processing machinery'],['Architecture & construction','architecture structures construction materials civil engineering'],['Science animations','physics chemistry biology science animated explainer'],['African craft & innovation','African indigenous technology craft traditional engineering documentary'],['Bible & ancient world','Bible history ancient engineering architecture archaeology study']].map(x=>'<button class="ba-media-pathway" type="button" data-ba-gallery-video="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Open video collection</small></button>').join('')+'</div><div id="ba-gallery-video-results" class="ba-media-card-grid"><div class="ba-media-empty">Choose a collection to load videos, or search below.</div></div><form class="ba-media-search" id="ba-gallery-video-form"><input id="ba-gallery-video-query" type="search" placeholder="Search videos across subjects and skills…" required><button class="btn gold">Search videos</button></form></div><div class="ba-gallery-section"><h4>Explore image collections</h4><div class="ba-media-pathway-grid">'+[['Machines & mechanisms','engineering machines mechanisms gears turbines'],['Automotive systems','automotive engine gearbox vehicle components'],['Energy technology','solar panels batteries generators wind turbines'],['Electronics & robotics','electronics circuit boards robots sensors'],['Biology & medicine','biology anatomy cells medical science diagrams'],['Agriculture & water','agricultural machinery irrigation water systems'],['Architecture & heritage','African architecture traditional craft buildings'],['Space & earth','astronomy geology earth science space']].map(x=>'<button class="ba-media-pathway" type="button" data-ba-gallery-image="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Open image collection</small></button>').join('')+'</div><div id="ba-gallery-image-results" class="ba-media-card-grid"><div class="ba-media-empty">Choose an image collection to load visual references.</div></div><form class="ba-media-search" id="ba-gallery-image-form"><input id="ba-gallery-image-query" type="search" placeholder="Search educational images, diagrams and photographs…" required><button class="btn gold">Search images</button></form></div><p class="ba-media-note">Images are discovered through Wikimedia Commons. Check each source page for creator, licence and attribution before reuse. Video availability depends on the source publisher.</p>';
+   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL VISUAL KNOWLEDGE GALLERY</span><h3>Videos, demonstrations, diagrams & visual references</h3><p>A cross-sector gallery for engineering, STEM, AI, computing, craft, agriculture, health sciences, architecture, energy, Bible studies and African innovation. Search real media sources; every item links back to its publisher.</p></div></div><div class="ba-gallery-section"><h4>Explore video collections</h4><div class="ba-media-pathway-grid">'+[['Engineering & machines','mechanical engineering machine design workshop practical demonstration'],['Vehicles & mobility','automotive engineering car systems engine transmission vehicle design'],['Energy & power','energy generation storage batteries solar wind hydropower generators'],['AI & computing','artificial intelligence Python robotics computer science practical course'],['Agriculture & food systems','agricultural engineering irrigation food processing machinery'],['Architecture & construction','architecture structures construction materials civil engineering'],['Science animations','physics chemistry biology science animated explainer'],['African craft & innovation','African indigenous technology craft traditional engineering documentary'],['Bible & ancient world','Bible history ancient engineering architecture archaeology study'],['Nations & civilizations','world geography African nations country history infrastructure development energy trade']].map(x=>'<button class="ba-media-pathway" type="button" data-ba-gallery-video="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Open video collection</small></button>').join('')+'</div><div id="ba-gallery-video-results" class="ba-media-card-grid"><div class="ba-media-empty">Choose a collection to load videos, or search below.</div></div><form class="ba-media-search" id="ba-gallery-video-form"><input id="ba-gallery-video-query" type="search" placeholder="Search videos across subjects and skills…" required><button class="btn gold">Search videos</button></form></div><div class="ba-gallery-section"><h4>Explore image collections</h4><div class="ba-media-pathway-grid">'+[['Machines & mechanisms','engineering machines mechanisms gears turbines'],['Automotive systems','automotive engine gearbox vehicle components'],['Energy technology','solar panels batteries generators wind turbines'],['Electronics & robotics','electronics circuit boards robots sensors'],['Biology & medicine','biology anatomy cells medical science diagrams'],['Agriculture & water','agricultural machinery irrigation water systems'],['Architecture & heritage','African architecture traditional craft buildings'],['Space & earth','astronomy geology earth science space'],['Nations & infrastructure','world map African countries cities transport energy infrastructure']].map(x=>'<button class="ba-media-pathway" type="button" data-ba-gallery-image="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Open image collection</small></button>').join('')+'</div><div id="ba-gallery-image-results" class="ba-media-card-grid"><div class="ba-media-empty">Choose an image collection to load visual references.</div></div><form class="ba-media-search" id="ba-gallery-image-form"><input id="ba-gallery-image-query" type="search" placeholder="Search educational images, diagrams and photographs…" required><button class="btn gold">Search images</button></form></div><p class="ba-media-note">Images are discovered through Wikimedia Commons. Check each source page for creator, licence and attribution before reuse. Video availability depends on the source publisher.</p>';
    $('#ba-gallery-video-form',panel).onsubmit=e=>{e.preventDefault();searchVideos($('#ba-gallery-video-query',panel).value.trim(),panel.querySelector('#ba-gallery-video-results'));};
    $('#ba-gallery-image-form',panel).onsubmit=e=>{e.preventDefault();searchImages($('#ba-gallery-image-query',panel).value.trim(),panel.querySelector('#ba-gallery-image-results'));};
+   const galleryVideoBox=panel.querySelector('#ba-gallery-video-results');
+   let cachedGalleryVideos=[];try{cachedGalleryVideos=JSON.parse(localStorage.getItem('ba_media_discovery_cache_v3')||'[]')}catch(_){}
+   if(cachedGalleryVideos.length)renderVideoRows(cachedGalleryVideos,galleryVideoBox,'barAngel study gallery');
+   else searchVideos('mechanical engineering practical workshop automotive energy manufacturing craft tutorials',panel,galleryVideoBox);
+   searchImages('engineering machines gears turbines automotive engines energy systems African architecture',panel,panel.querySelector('#ba-gallery-image-results'));
    return;
   }
   if(tab==='books'){
@@ -178,12 +222,12 @@
   renderSaved(section);panel.innerHTML='<h3>Saved videos, images and courses</h3><div class="ba-media-saved" id="ba-media-saved"></div>';renderSaved(section);
  }
  async function searchVideos(q,panel,target){
-  const box=target||$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching approved video lessons…</div>';
+  const box=target||$('#ba-media-video-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching connected educational video sources…</div>';
   try{
    const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+' hands-on practical project build animation documentary course')+'&src=all',{timeout:90000});
    const rows=Object.values(data.results||{}).flat();
    renderVideoRows(rows,box,q);
-  }catch(err){box.innerHTML='<div class="ba-media-empty">The approved video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
+  }catch(err){box.innerHTML='<div class="ba-media-empty">The multi-source video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
  }
  async function searchImages(q,panel,target){
   const box=target||$('#ba-media-image-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching Wikimedia Commons…</div>';
@@ -196,6 +240,8 @@
   const galleryImage=e.target.closest('[data-ba-gallery-image]');if(galleryImage){const panel=galleryImage.closest('#ba-media-panel'),box=panel.querySelector('#ba-gallery-image-results');panel.querySelector('#ba-gallery-image-query').value=galleryImage.dataset.baGalleryImage;searchImages(galleryImage.dataset.baGalleryImage,box);return}
   const projectSearch=e.target.closest('[data-ba-media-project-search]');if(projectSearch){openTopic(projectSearch.dataset.baMediaProjectSearch);return}
   const refresh=e.target.closest('[data-ba-media-refresh]');if(refresh){discoverRecommendations(refresh.closest('.ba-media-network'),true);return}
+  const more=e.target.closest('[data-ba-media-more]');if(more){const box=more.parentElement.parentElement;renderVideoRows(box._baMediaRows||[],box,box._baMediaQuery||'',(box._baMediaPage||1)+1);return}
+  const study=e.target.closest('[data-ba-media-study-url]');if(study){BW.ask('You are the barAngel Study Tutor. Study this resource through the barAngel knowledge approach: practical skill, first principles, transparent reasoning, biblical and historical context where relevant, and open comparison of different explanations. First try to obtain or verify a transcript or readable source text. Never claim to have watched or read material you cannot access. If a transcript/text is available, teach it in sequence with key terms, tools, equations, step-by-step process, practical application, limitations and a short knowledge check. If not, clearly label the response metadata-based and do not invent lesson contents. Topic: '+study.dataset.baMediaStudyTopic+'\nTitle: '+study.dataset.baMediaStudyTitle+'\nSource: '+study.dataset.baMediaStudySource+'\nURL: '+study.dataset.baMediaStudyUrl,{mode:'study',agent:{id:'ba-media-study-tutor',name:'barAngel Study Tutor'}});return}
   const play=e.target.closest('[data-ba-media-play]');if(play){playInline(play.dataset.baMediaPlay,play.dataset.baMediaTitle,play.closest('#ba-media-panel'),play.dataset.baMediaTopic);return}
   const playlist=e.target.closest('[data-ba-media-play-url]');if(playlist){const panel=playlist.closest('#ba-media-panel');panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">BARANGEL CHANNEL PLAYER</span><h3>'+esc(playlist.dataset.baMediaTitle)+'</h3></div><button class="btn sm" data-ba-media-tab="channels">← Back to channels</button></div><iframe class="ba-media-frame" src="'+esc(playlist.dataset.baMediaPlayUrl)+'" title="'+esc(playlist.dataset.baMediaTitle)+'" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe><p class="ba-media-note">If this broadcaster blocks embedded playback, open it in Wonder Browser or its official website.</p>';return}
   const site=e.target.closest('[data-ba-media-open-site]');if(site){openEmbeddedSite(site.closest('#ba-media-panel'),site.dataset.baMediaOpenSite,site.dataset.baMediaTitle,site.closest('#ba-media-channel-results')?'channels':'learning');return}

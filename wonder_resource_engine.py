@@ -16,7 +16,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlparse, parse_qs
 
-import requests
+try:
+    import requests
+except ImportError:  # Keep pure ranking and fallback tests importable without the optional HTTP client.
+    requests = None
 
 try:
     import apis
@@ -29,6 +32,8 @@ TIMEOUT = (4, 11)
 
 
 def _get(url, **kwargs):
+    if requests is None:
+        raise RuntimeError("The requests package is required for live resource discovery.")
     kwargs.setdefault("timeout", TIMEOUT)
     kwargs.setdefault("headers", HEADERS)
     response = requests.get(url, **kwargs)
@@ -410,10 +415,19 @@ def site_search(q, domain, source, n=6, platform=None):
             item["playback"] = "Open on original platform; embed and sign-in availability are controlled by the publisher."
         out.append(item)
     if not out and platform:
-        search_url = ("https://www.instagram.com/explore/search/keyword/?q=" + quote(q)) if platform == "instagram" else ("https://www.tiktok.com/search?q=" + quote(q))
-        out.append(_result(source, platform.title() + " search page for " + q, search_url,
-            "Open the platform's own search page. Individual posts may require sign-in.",
-            kind="social", platform=platform, playback="Original platform only."))
+        search_urls = {
+            "instagram": "https://www.instagram.com/explore/search/keyword/?q=" + quote(q),
+            "tiktok": "https://www.tiktok.com/search?q=" + quote(q),
+            "vimeo": "https://vimeo.com/search?q=" + quote(q),
+            "dailymotion": "https://www.dailymotion.com/search/" + quote(q, safe="") + "/videos",
+        }
+        search_url = search_urls.get(platform, "")
+        if search_url:
+            social = platform in ("instagram", "tiktok")
+            out.append(_result(source, platform.title() + " search page for " + q, search_url,
+                "Open the platform's own search page. Individual posts may require sign-in or may restrict embedding.",
+                kind="social" if social else "source_search", platform=platform,
+                playback="Original platform only; publisher controls playback and embedding."))
     return out
 
 
@@ -532,6 +546,11 @@ def peertube(q, n=8):
                 break
         except Exception:
             continue
+    if not out:
+        search_url = "https://peertube.tv/search?search=" + quote(q)
+        out.append(_result("peertube", "PeerTube search for " + q, search_url,
+            "No direct PeerTube instance results were returned. Open the federated network search to browse matching educational videos.",
+            kind="source_search", platform="peertube", playback="Open on PeerTube; availability depends on the selected instance."))
     return out[:n]
 
 
@@ -540,6 +559,27 @@ def vimeo(q, n=6):
 
 
 def dailymotion(q, n=6):
+    """Try Dailymotion's public video catalogue first, then indexed publisher search."""
+    out = []
+    try:
+        data = _get("https://api.dailymotion.com/videos", params={
+            "search": q, "fields": "id,title,description,url,thumbnail_720_url,channel",
+            "limit": min(max(int(n), 1), 10), "sort": "relevance"
+        }, timeout=(4, 10)).json()
+        for item in data.get("list") or data.get("data") or []:
+            video_id = str(item.get("id") or "")
+            url = item.get("url") or ("https://www.dailymotion.com/video/" + video_id if video_id else "")
+            embed = "https://www.dailymotion.com/embed/video/" + video_id if video_id else ""
+            row = _result("dailymotion", item.get("title") or "Dailymotion video", url,
+                item.get("description") or item.get("channel") or "",
+                kind="video", id=video_id, platform="dailymotion", embed_url=embed,
+                thumb=item.get("thumbnail_720_url") or "")
+            if row:
+                out.append(row)
+        if out:
+            return out[:n]
+    except Exception:
+        pass
     return site_search(q, "dailymotion.com/video", "dailymotion", n, platform="dailymotion")
 
 

@@ -102,7 +102,8 @@
       const host = new URL(item.embed_url).hostname.toLowerCase();
       if (host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com' ||
           host === 'archive.org' || host.endsWith('.peertube.tv') || host === 'peertube.tv' ||
-          host === 'tube.tchncs.de' || host === 'diode.zone') return item.embed_url;
+          host === 'tube.tchncs.de' || host === 'diode.zone' ||
+          host === 'www.dailymotion.com' || host === 'player.vimeo.com') return item.embed_url;
     }
     const id = item.id && /^[\w-]{11}$/.test(String(item.id)) && item.source === 'youtube' ? item.id : '';
     return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) : '';
@@ -174,8 +175,15 @@
     }
   }
   async function channels() {
-    try { const rows = await BW.data('barangel_channels',[]); return (Array.isArray(rows) ? rows : []).filter(x => x && x.approved === true && safe(x.url)); }
-    catch (_) { return []; }
+    let rows = [];
+    try { rows = await BW.data('barangel_channels',[]); } catch (_) { rows = []; }
+    if (!Array.isArray(rows) || !rows.length) {
+      try {
+        const response = await fetch('data/barangel_channels.json?tv=' + Date.now(), {cache:'no-store'});
+        if (response.ok) rows = await response.json();
+      } catch (_) { rows = []; }
+    }
+    return (Array.isArray(rows) ? rows : []).filter(x => x && x.approved === true && safe(x.url));
   }
   function channelCard(item, index) {
     const embedded = item.embed_url && safe(item.embed_url);

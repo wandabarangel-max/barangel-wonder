@@ -464,7 +464,7 @@ def _approved_content_catalog():
 
 
 @app.get("/api/content/search")
-@auth.rate("content_search", 24, 60)
+@auth.rate("content_search", 60, 60)
 def api_content_search():
     """Search only sources and video channels approved in the barAngel content catalogue."""
     q = (request.args.get("q") or "").strip()[:200]
