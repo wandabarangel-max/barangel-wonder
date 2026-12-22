@@ -115,3 +115,47 @@ A page is **implemented** only when its content is present, its primary actions 
 - Compare each change against the current production baseline and prior improvements.
 - Preserve the Android wrapper until the website release passes; rebuild Android only from the verified website release.
 - Record every defect, fix, test result and remaining limitation in this document or its linked audit log.
+
+
+## Parent-prompt constraints recovered from the project history
+
+These requirements take precedence over convenience refactors:
+
+- Preserve every existing working implementation. Repair and enhance page-by-page; do not replace the app with a simplified parallel shell.
+- The complete experience has 20 named spaces: Home, Wonder AI, Intelligence Workspace, Workshops & Labs, Media Hub, Story Worlds, Library, Channels, Creation Studio, Movie Hub, University, Explore, AI Agents, SHAMAYIM Universe, Technology, Kingdom, Live Feed, Money, Connect and Contact. Some route names in the current implementation differ; map them explicitly rather than dropping a destination.
+- Wonder AI is intended as a long-term multipurpose, multimodal, research-and-engineering intelligence platform with specialist sub-agents, orchestration, memory, provider failover, web/media/library connectivity, learning, creation and practical work. Do not represent unfinished capabilities as already operational.
+- Research must accommodate Bible-informed, African, ancient-history, alternative-paradigm and non-mainstream inquiry. Keep claims, source quality, interpretation, hypotheses and experimentally validated results clearly distinguished; do not suppress a subject merely because it is unconventional.
+- Keep engineering and practical learning prominent: workshops, 3D labs, virtual environments, CAD, simulations, hands-on builds and guided projects must be real destinations, not decorative labels.
+- Media must support more than one source/provider. A Play control must play the selected video when permitted; where a provider blocks embedding, explain and provide the publisher link instead of opening an unrelated channel information page.
+- Android is a priority, but maintain the website and the intended Windows/Linux desktop pathways. Preserve online/offline use without breaking external websites, YouTube, browser workspaces, 3D labs or shared Supabase connectivity.
+- Vercel + GitHub are the primary web deployment path; Supabase is the shared account/database/storage service. The website must remain useful without Cloudflare. Do not make Cloudflare a required dependency.
+- Keep free/open-source options as the default where practical. External provider limits and costs must be disclosed rather than hidden.
+- Do not blindly merge PR #135 or its ZIP catalogues. Review changes against the active architecture and working implementation first. Preserve the local-content-first and empty-backend protection work associated with PR #136.
+- Do not remove any previously working improvement during repair. Every change must have a small scope, a recorded reason, and a non-regression check.
+
+## Complete navigation inventory to map against the current routes
+
+| Parent-prompt destination | Current route mapping to verify |
+|---|---|
+| Home | `home` |
+| Wonder AI | `wonder` |
+| Intelligence Workspace | `workspace` |
+| Workshops & Labs | `workshops` |
+| Media Hub | `mediahub` |
+| Story Worlds | `worlds` |
+| Library | `library` |
+| Channels | `channels` |
+| Creation Studio | `studio` |
+| Movie Hub | `movie` |
+| University | `university` |
+| Explore | `explore` |
+| AI Agents | `agents` |
+| SHAMAYIM Universe | `universe` |
+| Technology | `technology` |
+| Kingdom | `kingdom` |
+| Live Feed | `feed` |
+| Money | `money` |
+| Connect | `connect` |
+| Contact | `contact` |
+
+Any additional routes such as `account` remain valid extensions and must not displace the 20 parent-prompt destinations.
