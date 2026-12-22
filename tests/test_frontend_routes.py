@@ -262,5 +262,17 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 self.assertIn(feature, source)
         self.assertIn("not a finite-element, CFD", source)
 
+    def test_android_download_publishes_verified_signed_release_not_debug_apk(self):
+        workflow = (ROOT / ".github/workflows/android-build.yml").read_text(encoding="utf-8")
+        config = (ROOT / "mobile/scripts/configure-android.mjs").read_text(encoding="utf-8")
+        self.assertIn("assembleDebug assembleRelease bundleRelease", workflow)
+        self.assertIn("app/build/outputs/apk/release/app-release.apk", workflow)
+        self.assertIn("apksigner", workflow)
+        self.assertIn("application-id", workflow)
+        self.assertIn("signingConfig signingConfigs.debug", config)
+        self.assertNotIn("cp mobile/android/app/build/outputs/apk/debug/app-debug.apk release-dist/Wonder-AI-barAngel.apk", workflow)
+        result = subprocess.run(["node", "--check", str(ROOT / "mobile/scripts/configure-android.mjs")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
 if __name__ == "__main__":
     unittest.main()
