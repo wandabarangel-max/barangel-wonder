@@ -10,7 +10,7 @@ import asyncio
 import base64
 import contextvars
 import hashlib
-import importlib.util
+from importlib.metadata import PackageNotFoundError, version as package_version
 import json
 import os
 import re
@@ -37,6 +37,7 @@ DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning-free"
 _RUN_STATE = contextvars.ContextVar("wonder_agent_run_state", default=None)
 MAX_SEARCH_CALLS = 3
 MAX_RESULTS_PER_SEARCH = 8
+SAFETY_BLOCKLIST = ("weapon", "explosive", "self-harm", "suicide", "dangerous chemical", "drug", "gambling", "dangerous stunt")
 _GATEWAY_ENV_LOCK = threading.RLock()
 
 
@@ -209,6 +210,9 @@ def _make_search_tool():
                 "licence": row.get("licence"),
                 "evidence_type": str(row.get("evidence_type") or "web_result")[:80],
             }
+            safety_text = " ".join((safe["title"], safe["snippet"], safe["url"])).lower()
+            if any(term in safety_text for term in SAFETY_BLOCKLIST):
+                continue
             if safe["url"].startswith("https://"):
                 safe_rows.append(safe)
                 state["results"].append(safe)
@@ -241,7 +245,7 @@ def _run_sdk_agent(topic, discipline, oidc_token=None):
             "search_open_learning_resources tool for source discovery. Compare relevance, "
             "practical value, level, source quality and available licence metadata. "
             "Return a concise research report with the strongest links and limitations. "
-            "Do not copy copyrighted works. Do not publish, edit site settings, or claim "
+            "Exclude results about weapons, explosives, dangerous substances, self-harm, gambling or dangerous stunts. Do not copy copyrighted works. Do not publish, edit site settings, or claim "
             "that a source is verified when the supplied metadata is insufficient. "
             "Only use public resource metadata; do not request or disclose private data."
         )
@@ -337,10 +341,14 @@ def agent_control_status():
         storage_error = ""
     except Exception as exc:
         candidates, storage, storage_error = [], "unavailable", str(exc)[:220]
+    try:
+        sdk_version = package_version("ai") + " beta" if ai is not None else None
+    except PackageNotFoundError:
+        sdk_version = "installed beta" if ai is not None else None
     return jsonify(
         ok=True,
         sdk_available=ai is not None,
-        sdk_version="0.4.1 beta" if ai is not None else None,
+        sdk_version=sdk_version,
         python_version=sys.version.split()[0],
         model=os.environ.get("WONDER_AGENT_MODEL", DEFAULT_MODEL),
         gateway_auth="Vercel OIDC" if request.headers.get("x-vercel-oidc-token") or os.environ.get("VERCEL_OIDC_TOKEN") else (
