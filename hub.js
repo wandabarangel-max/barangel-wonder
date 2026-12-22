@@ -2,24 +2,9 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
 
-  // Content loads from the site's own files straight away, so pages never wait on a sleeping backend.
-  // The backend copy is checked in the background (up to 4 seconds) and used from the next load.
-  BW.data = async (name, def) => {
-    if (BW.cache[name]) return BW.cache[name];
-    let v = def;
-    try { const r = await fetch(`data/${name}.json?v=${Math.floor(Date.now() / 60000)}`); if (r.ok) v = await r.json(); } catch (e) { /* offline */ }
-    BW.cache[name] = v;
-    if (BW.backend()) {
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 4000);
-      fetch(BW.backend() + '/api/data/' + name, { signal: ctl.signal })
-        .then(r => (r.ok ? r.json() : null))
-        .then(fresh => { if (fresh) { BW.cache[name] = fresh; localStorage.setItem('bw_data_' + name, JSON.stringify(fresh)); } })
-        .catch(() => { /* backend asleep or slow: keep the site copy */ })
-        .finally(() => clearTimeout(timer));
-    }
-    return v;
-  };
+  // Use the canonical BW.data loader from core.js. It preserves bundled catalogues
+  // when a remote backend is asleep or returns an empty dataset; redefining it here
+  // previously allowed an empty backend response to erase working local content.
   const UNLOCK_KEY = 'bw_connect_unlock';
   const GATE = { salt: '88806c5d05c2695e71e26f7ebab3fcf6', hash: '2ef7f8d866f75032917f12052784558fca50aa3586c56c2b365faff27b57fba1', iterations: 200000 };
   const PLATFORMS = [
@@ -113,7 +98,7 @@
       actions.append(up, down, remove); row.append(label, input, actions); list.append(row);
     };
     if (existing.length) existing.forEach((url, i) => addRow(url, i === 0 ? 'Primary backend' : 'Alternative backend ' + (i + 1)));
-    else { addRow('https://barangel-wonder.onrender.com', 'Render · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
+    else { addRow('https://barangel-wonder.vercel.app', 'Vercel · Primary backend'); addRow('', 'Hugging Face Space · Alternative backend'); }
     $('#cn-add').onclick = () => addRow('', 'Additional backend');
     $('#cn-save').onclick = () => {
       const values = [...list.querySelectorAll('.cn-backend-url')].map(el => el.value.trim().replace(/\/+$/, '')).filter(Boolean);

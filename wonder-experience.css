@@ -16,7 +16,7 @@ body.wonder-expanded #v-wonder .chat-head{padding-top:max(10px,env(safe-area-ins
 #ba-chat-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,215,0,.25);border-radius:12px;background:#160e22;color:var(--gold);font-size:1.15rem}
 #ba-chat-close:hover{background:#2b1740}
 #v-home .hero{min-height:clamp(390px,55vw,590px);box-shadow:0 24px 70px rgba(0,0,0,.28)}
-#v-home .hero-in{width:100%;padding:clamp(22px,5vw,52px);background:linear-gradient(90deg,rgba(5,3,9,.35),transparent)}
+#v-home .hero-in{width:100%;padding:clamp(22px,5vw,52px);background:transparent}
 #v-home .hero .sub{font-size:clamp(.95rem,1.5vw,1.12rem);line-height:1.65}
 #v-home .hero .btns{gap:10px}
 #v-home .hero .btn{min-height:44px}

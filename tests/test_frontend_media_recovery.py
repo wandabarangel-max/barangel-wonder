@@ -1,0 +1,35 @@
+"""Regression checks for the browser media routes and offline catalogue loading."""
+from pathlib import Path
+import json
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FrontendMediaRecoveryTests(unittest.TestCase):
+    def test_media_hub_registers_its_own_route(self):
+        source = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("BW.views.mediahub =", source)
+        self.assertIn("build(root)", source)
+        self.assertIn("data-ba-media-tab=\"channels\"", source)
+
+    def test_connect_module_does_not_replace_canonical_data_loader(self):
+        source = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertNotIn("BW.data = async", source)
+        self.assertNotIn("onrender.com", source)
+        self.assertIn("barangel-wonder.vercel.app", source)
+
+    def test_offline_data_cache_ignores_version_query_string(self):
+        source = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("caches.match(request, { ignoreSearch: true })", source)
+        self.assertIn("'./data/feed.json'", source)
+        self.assertIn("'./data/site.json'", source)
+
+    def test_loveworld_channels_remain_in_approved_catalogue(self):
+        rows = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        ids = {row["id"] for row in rows if row.get("approved") is True}
+        self.assertTrue({"lw-nation-tv", "cloveworld-live", "hello-loveworld", "ceflix"}.issubset(ids))
+
+
+if __name__ == "__main__":
+    unittest.main()
