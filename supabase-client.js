@@ -14,6 +14,7 @@
   // Always return auth emails to the exact frontend currently in use.
   // This supports both the Vercel production domain and the GitHub Pages mirror.
   function authRedirectUrl(){
+    if(window.BA_NATIVE?.isNative)return 'com.barangel.wonderai://auth/callback';
     return window.location.origin + window.location.pathname;
   }
   function initClient(){
