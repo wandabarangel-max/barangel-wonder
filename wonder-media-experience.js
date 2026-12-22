@@ -5,6 +5,59 @@
   var doc = document;
   var overlay = null;
   var browserState = { history: [], index: -1, title: 'Wonder Browser' };
+  var imagePromises = Object.create(null);
+  var imageCacheKey = 'barangel_visual_image_cache_v1';
+  function imageCache() { try { return JSON.parse(localStorage.getItem(imageCacheKey) || '{}'); } catch (_) { return {}; } }
+  function onlineImage(query) {
+    query = String(query || '').trim().slice(0, 110);
+    if (!query) return Promise.resolve(null);
+    var key = query.toLowerCase(), cached = imageCache();
+    if (cached[key] && cached[key].url) return Promise.resolve(cached[key]);
+    if (imagePromises[key]) return imagePromises[key];
+    function remember(result) {
+      if (!result || !result.url) return null;
+      cached[key] = result;
+      try { localStorage.setItem(imageCacheKey, JSON.stringify(cached)); } catch (_) {}
+      return result;
+    }
+    function commonsFallback() {
+      return fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(query) + '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*', { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('image search unavailable'); return r.json(); })
+        .then(function (data) {
+          var page = Object.values(data.query && data.query.pages || {}).find(function (p) { return p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl; });
+          if (!page) return null;
+          var info = page.imageinfo[0], meta = info.extmetadata || {};
+          return remember({ url: safe(info.thumburl), source: safe(info.descriptionurl || info.url), title: page.title || query,
+            license: String(meta.LicenseShortName && meta.LicenseShortName.value || meta.UsageTerms && meta.UsageTerms.value || 'Check source licence').replace(/<[^>]*>/g, '').slice(0, 100),
+            provider: 'Wikimedia Commons' });
+        }).catch(function () { return null; });
+    }
+    var online = BW.api ? BW.api('/api/content/search?q=' + encodeURIComponent(query) + '&src=images', { timeout: 25000 })
+      .then(function (data) {
+        var rows = Object.values(data.results || {}).flat();
+        var item = rows.find(function (x) { return x && (x.thumb || x.thumbnail || x.image_url); });
+        if (!item) return null;
+        return remember({ url: safe(item.thumb || item.thumbnail || item.image_url), source: safe(item.url || item.source_url),
+          title: item.title || query, license: item.license || item.license_version || 'Check source licence',
+          attribution: item.attribution || item.creator || '', provider: item.provider || item.source || 'Openverse / public image index' });
+      }).catch(function () { return null; }) : Promise.resolve(null);
+    imagePromises[key] = online.then(function (result) { return result || commonsFallback(); })
+      .finally(function () { delete imagePromises[key]; });
+    return imagePromises[key];
+  }
+  function imageQueryFor(title) {
+    var t = String(title || '').toLowerCase();
+    if (/weld|fabricat|forge|metalwork/.test(t)) return 'welding metal fabrication workshop welder';
+    if (/engine|automotive|gearbox|transmission|vehicle/.test(t)) return 'automotive engine mechanical workshop';
+    if (/fluid|pump|hydraulic|turbine/.test(t)) return 'hydraulic pump fluid machinery engineering';
+    if (/solar|battery|energy|generator|electrical/.test(t)) return 'solar energy electrical engineering installation';
+    if (/artificial intelligence|machine learning|python|computer|robot/.test(t)) return 'robotics computer engineering artificial intelligence laboratory';
+    if (/agri|farm|tractor|irrigation/.test(t)) return 'agricultural machinery irrigation engineering';
+    if (/wood|carpentry|joinery/.test(t)) return 'woodworking carpentry workshop craft';
+    if (/civil|construction|masonry|architecture/.test(t)) return 'civil engineering construction site architecture';
+    if (/ceramic|foundry|casting/.test(t)) return 'metal casting foundry ceramics workshop';
+    return String(title || 'engineering technology') + ' practical workshop';
+  }
   var esc = BW.esc || function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); };
   function safe(value) {
     try { var u = new URL(String(value || ''), location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; }
@@ -24,7 +77,8 @@
   }
   function sourceEmbed(item) {
     var url = safe(item && (item.url || item.link)), embed = safe(item && (item.embed_url || item.embed));
-    var id = ytId(url) || String(item && item.id || '');
+    var source = String(item && (item.source || item.platform) || '').toLowerCase();
+    var id = ytId(url) || (/youtube|youtu\\.be/.test(source) ? String(item && item.id || '') : '');
     if (id && /^[\w-]{11}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
     var target = embed || url;
     if (!target) return '';
@@ -35,6 +89,21 @@
       }
       if (h.indexOf('dailymotion.com') >= 0 && h !== 'geo.dailymotion.com') {
         m = u.pathname.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/); if (m) return 'https://www.dailymotion.com/embed/video/' + m[1] + '?autoplay=1';
+      }
+      if (h.indexOf('tiktok.com') >= 0) {
+        m = u.pathname.match(/\/video\/(\d+)/); if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+      }
+      if (h.indexOf('instagram.com') >= 0) {
+        m = u.pathname.match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/); if (m) return 'https://www.instagram.com/' + (u.pathname.match(/\/(reel|tv)\//) || ['','p'])[1] + '/' + m[1] + '/embed/';
+      }
+      if (h.indexOf('facebook.com') >= 0 || h === 'fb.watch') {
+        return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(target) + '&show_text=0';
+      }
+      if (h.indexOf('rumble.com') >= 0) {
+        m = u.pathname.match(/\/embed\/([A-Za-z0-9]+)/); if (m) return 'https://rumble.com/embed/' + m[1] + '/';
+      }
+      if (/peertube/i.test(h) && /\/w\/([\w-]+)/.test(u.pathname)) {
+        m = u.pathname.match(/\/w\/([\w-]+)/); if (m) return u.origin + '/videos/embed/' + m[1];
       }
       if (h === 'archive.org' || h === 'www.archive.org') {
         m = u.pathname.match(/\/details\/([^/?]+)/); if (m) return 'https://archive.org/embed/' + encodeURIComponent(m[1]);
@@ -59,10 +128,18 @@
     overlay = doc.createElement('section');
     overlay.id = 'wonder-media-experience';
     overlay.className = 'wme-overlay';
-    overlay.innerHTML = '<div class="wme-shell"><header class="wme-head"><div class="wme-brand"><b>WONDER</b><span id="wme-mode">MEDIA PLAYER</span></div><button type="button" class="wme-close" data-wme-close aria-label="Close">×</button></header><div class="wme-title" id="wme-title">Now playing</div><div class="wme-stage" id="wme-stage"></div><div class="wme-actions" id="wme-actions"></div><p class="wme-note" id="wme-note">Playback is provided by the original publisher. Availability and regional restrictions may apply.</p></div>';
+    overlay.innerHTML = '<div class="wme-shell"><header class="wme-head"><div class="wme-brand"><b>WONDER</b><span id="wme-mode">MEDIA PLAYER</span></div><button type="button" class="wme-close" data-wme-close aria-label="Close">×</button></header><div class="wme-title" id="wme-title">Now playing</div><div class="wme-player-layout"><div class="wme-stage" id="wme-stage"></div><aside class="wme-info" id="wme-info"><div class="wme-info-art">◈</div><small>BARANGEL STUDY GUIDE</small><h3>Explore this topic</h3><p>Topic notes and source information will appear here.</p></aside></div><div class="wme-actions" id="wme-actions"></div><p class="wme-note" id="wme-note">Playback is provided by the original publisher. Availability and regional restrictions may apply.</p></div>';
     doc.body.appendChild(overlay);
     overlay.addEventListener('click', function (e) {
       if (e.target.closest('[data-wme-close]')) close();
+      if (e.target.closest('[data-wme-fullscreen]')) {
+        var media = overlay && overlay.querySelector('#wme-stage iframe, #wme-stage video');
+        var target = media || (overlay && overlay.querySelector('#wme-stage'));
+        try {
+          if (target && target.requestFullscreen) { var request = target.requestFullscreen(); if (request && request.catch) request.catch(function () {}); }
+          else if (target && target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+        } catch (_) {}
+      }
       if (e.target.closest('[data-wme-external]')) { var u = e.target.closest('[data-wme-external]').dataset.wmeExternal; if (u) window.open(u, '_blank', 'noopener,noreferrer'); }
       if (e.target.closest('[data-wme-browser]')) BW.browser.open(e.target.closest('[data-wme-browser]').dataset.wmeBrowser, 'Wonder Browser');
     });
@@ -89,7 +166,21 @@
     } else {
       stage.innerHTML = '<div class="wme-unavailable"><b>Trying the publisher inside Wonder Browser</b><p>This source has no recognised player URL. The browser view will attempt to load the original video page.</p><button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button></div>';
     }
-    root.querySelector('#wme-actions').innerHTML = (url ? '<button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button><button type="button" data-wme-external="' + esc(url) + '">Publisher website ↗</button>' : '') + '<button type="button" data-wme-close>Close player</button>';
+    var description = item.snippet || item.description || item.summary || 'Watch the demonstration, then connect the practical process with its engineering principles.';
+    var topic = item.topic || item.category || item.subject || 'Practical learning';
+    var thumb = safe(item.thumb || item.thumbnail || item.image_url || item.poster);
+    var info = root.querySelector('#wme-info');
+    info.innerHTML = (thumb ? '<img class="wme-info-art" src="' + esc(thumb) + '" alt="' + esc(title) + '">' : '<div class="wme-info-art">◈</div>') +
+      '<small>BARANGEL STUDY GUIDE</small><h3>' + esc(title) + '</h3><span class="wme-topic-chip">' + esc(topic) + '</span><p>' + esc(description) + '</p>' +
+      '<div class="wme-info-meta"><span>Source</span><b>' + esc(item.source || item.platform || item.channel_name || 'Independent publisher') + '</b></div>' +
+      (item.license ? '<div class="wme-info-meta"><span>Media rights</span><b>' + esc(item.license) + '</b></div>' : '') +
+      '<p class="wme-info-hint">Study tip: identify the tools, materials, sequence, safety controls and engineering principle shown. Compare the demonstration with other sources.</p>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-fullscreen>⛶ Full screen</button>' + (url ? '<button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button><button type="button" data-wme-external="' + esc(url) + '">Publisher website ↗</button>' : '') + '<button type="button" data-wme-close>Close player</button>';
+    if (!thumb) onlineImage(imageQueryFor(title)).then(function (image) {
+      if (!image || !root.classList.contains('on') || root.querySelector('#wme-title').textContent !== title) return;
+      var art = root.querySelector('.wme-info-art');
+      if (art) { var img = doc.createElement('img'); img.className = 'wme-info-art'; img.src = image.url; img.alt = title; art.replaceWith(img); }
+    });
     root.classList.add('on'); doc.body.classList.add('wme-locked');
   }
   function browserRender(url, title, push) {
@@ -100,18 +191,60 @@
     root.querySelector('#wme-mode').textContent = 'IN-APP BROWSER';
     root.querySelector('#wme-title').textContent = browserState.title;
     stage.innerHTML = '<div class="wme-browser-bar"><button type="button" data-wme-back>‹</button><button type="button" data-wme-forward>›</button><button type="button" data-wme-reload>↻</button><input id="wme-address" type="url" value="' + esc(target) + '" aria-label="Website address"><button type="button" data-wme-go>Go</button></div><iframe id="wme-browser-frame" src="' + esc(target) + '" title="' + esc(browserState.title) + '" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe><p class="wme-note-inline">Some sites block in-app frames or require sign-in. Use “Open externally” if the publisher prevents display here.</p>';
-    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-external="' + esc(target) + '">Open externally ↗</button><button type="button" data-wme-close>Close browser</button>';
+    root.querySelector('#wme-info').innerHTML = '<div class="wme-info-art">⌘</div><small>BARANGEL WEB EXPLORER</small><h3>' + esc(browserState.title) + '</h3><p>Browse learning sources, documentation, project pages and media. Some websites deliberately prevent display inside another app.</p><p class="wme-info-hint">If a site blocks this view, use Open externally to continue at the publisher.</p>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-fullscreen>⛶ Full screen</button><button type="button" data-wme-external="' + esc(target) + '">Open externally ↗</button><button type="button" data-wme-close>Close browser</button>';
     root.querySelector('#wme-note').textContent = 'Wonder Browser keeps browsing inside the app where the website allows embedding. Site security policies remain in force.';
     root.classList.add('on'); doc.body.classList.add('wme-locked');
     var address = root.querySelector('#wme-address');
-    address.addEventListener('keydown', function (e) { if (e.key === 'Enter') browserRender(address.value, address.value, true); });
-    root.querySelector('[data-wme-go]').onclick = function () { var v = address.value.trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v; browserRender(v, v, true); };
+    address.addEventListener('keydown', function (e) { if (e.key === 'Enter') browserNavigate(address.value); });
+    root.querySelector('[data-wme-go]').onclick = function () { browserNavigate(address.value); };
     root.querySelector('[data-wme-reload]').onclick = function () { browserRender(target, browserState.title, false); };
     root.querySelector('[data-wme-back]').onclick = function () { if (browserState.index > 0) { browserState.index--; browserRender(browserState.history[browserState.index], browserState.title, false); } };
     root.querySelector('[data-wme-forward]').onclick = function () { if (browserState.index < browserState.history.length - 1) { browserState.index++; browserRender(browserState.history[browserState.index], browserState.title, false); } };
   }
+  function browserNavigate(value) {
+    var v = String(value || '').trim();
+    if (!v) return;
+    var lower = v.toLowerCase();
+    var hasScheme = lower.indexOf('http://') === 0 || lower.indexOf('https://') === 0;
+    var looksLikeDomain = v.indexOf(' ') < 0 && v.indexOf('.') > 0;
+    if (hasScheme || looksLikeDomain) {
+      if (!hasScheme) v = 'https://' + v;
+      browserRender(v, v, true);
+    } else searchBrowser(v);
+  }
+  function browserHome() {
+    var root = ensureOverlay(), stage = root.querySelector('#wme-stage');
+    root.querySelector('#wme-mode').textContent = 'WONDER BROWSER';
+    root.querySelector('#wme-title').textContent = 'Explore the web';
+    root.querySelector('#wme-info').innerHTML = '<div class="wme-info-art">⌘</div><small>BARANGEL WEB EXPLORER</small><h3>Search · Browse · Learn</h3><p>Search public learning resources and open sites inside Wonder where publishers permit it.</p><p class="wme-info-hint">Some publishers block embedded browsing. Use the external option when required.</p>';
+    stage.innerHTML = '<div class="wme-browser-home"><form id="wme-browser-search" class="wme-browser-search"><input id="wme-home-query" type="search" placeholder="Search the web or enter a website address…" autocomplete="off"><button type="submit">Explore ↗</button></form><div class="wme-browser-shortcuts"><button data-wme-browser="https://www.youtube.com/" title="YouTube">▶<span>Video</span></button><button data-wme-browser="https://commons.wikimedia.org/" title="Wikimedia Commons">▧<span>Images</span></button><button data-wme-browser="https://openstax.org/" title="OpenStax">▤<span>Books</span></button><button data-wme-browser="https://github.com/" title="GitHub">⌘<span>Code</span></button><button data-wme-browser="https://www.nasa.gov/" title="NASA">✧<span>Science</span></button><button data-wme-browser="https://www.wikipedia.org/" title="Wikipedia">◈<span>Reference</span></button></div><div id="wme-browser-results"><div class="wme-browser-welcome"><b>Welcome to Wonder Browser</b><p>Search for a topic, open a website, or use a learning shortcut.</p></div></div></div>';
+    root.querySelector('#wme-actions').innerHTML = '<button type="button" data-wme-close>Close browser</button>';
+    root.querySelector('#wme-note').textContent = 'Wonder Browser searches the public web and opens publisher pages inside the app where permitted.';
+    root.classList.add('on'); doc.body.classList.add('wme-locked');
+    root.querySelector('#wme-browser-search').addEventListener('submit', function (e) { e.preventDefault(); browserNavigate(root.querySelector('#wme-home-query').value); });
+  }
+  async function searchBrowser(query) {
+    var root = ensureOverlay(), results = root.querySelector('#wme-browser-results');
+    if (!results) { browserHome(); results = root.querySelector('#wme-browser-results'); }
+    if (!results) return;
+    root.querySelector('#wme-mode').textContent = 'WEB SEARCH';
+    root.querySelector('#wme-title').textContent = 'Search: ' + query;
+    results.innerHTML = '<div class="wme-browser-welcome">Searching public web and learning sources…</div>';
+    try {
+      var data = await BW.api('/api/search?q=' + encodeURIComponent(query) + '&src=web', { timeout: 35000 });
+      var rows = Object.values(data.results || {}).flat().filter(function (x) { return x && safe(x.url); }).slice(0, 18);
+      results.innerHTML = rows.length ? '<div class="wme-browser-result-grid">' + rows.map(function (x) {
+        return '<article class="wme-browser-result"><small>' + esc(x.source || x.provider || 'WEB') + '</small><h3>' + esc(x.title || 'Web result') + '</h3><p>' + esc(x.snippet || x.description || '') + '</p><button type="button" data-wme-browser="' + esc(x.url) + '">Open in Wonder ↗</button><button type="button" data-wme-external="' + esc(x.url) + '">External ↗</button></article>';
+      }).join('') + '</div>' : '<div class="wme-browser-welcome">No results returned. Try a different phrase or enter a website address.</div>';
+    } catch (_) {
+      results.innerHTML = '<div class="wme-browser-welcome">The search service is unavailable. You can still open a website address or use an external search engine.<p><button type="button" data-wme-external="https://duckduckgo.com/?q=' + encodeURIComponent(query) + '">Search with DuckDuckGo ↗</button></p></div>';
+    }
+  }
   BW.browser = BW.browser || {};
   BW.browser.open = function (url, title) { browserRender(url, title || 'Wonder Browser', true); };
+  BW.browser.launch = browserHome;
+  BW.browser.search = searchBrowser;
   BW.universalPlayer = { open: showPlayer, close: close, embedFor: sourceEmbed };
   function itemFromButton(button) {
     var b = button;
@@ -121,7 +254,7 @@
     if (b.hasAttribute('data-cm-play')) {
       var results = b.closest('.ba-cm-results'); return results && results._cmItems ? results._cmItems[Number(b.dataset.cmPlay)] : null;
     }
-    if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
+    if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, topic: b.dataset.baMediaTopic || 'Video lesson', url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
     if (b.hasAttribute('data-ba-media-play-url')) return { embed_url: b.dataset.baMediaPlayUrl, url: b.dataset.baMediaPlayUrl, title: b.dataset.baMediaTitle };
     if (b.hasAttribute('data-play')) return { embed_url: b.dataset.play, url: b.dataset.play, title: b.dataset.t || 'Study video' };
     return null;
@@ -144,23 +277,42 @@
     if (/water|pump|fluid|hydraulic|agri|agricultur/.test(t)) return 'barangel-lab.jpg';
     return 'tech-ai.jpg';
   }
+  function enrichImage(img, title, category) {
+    if (!img || img.dataset.wmeOnlineLookup) return;
+    img.dataset.wmeOnlineLookup = '1';
+    if (img.complete && img.naturalWidth > 80) return;
+    onlineImage(imageQueryFor(title || category)).then(function (result) {
+      if (!result || !img.isConnected || (img.complete && img.naturalWidth > 80)) return;
+      img.src = result.url; img.alt = title + ' — ' + (category || 'learning') + ' visual';
+      img.dataset.wmeImageSource = result.source || ''; img.dataset.wmeImageLicense = result.license || '';
+      img.title = [result.title, result.license, result.attribution, result.source].filter(Boolean).join(' · ');
+    });
+  }
   function decorate() {
-    doc.querySelectorAll('#v-university .ba-lesson-card, #v-workshops .ba-lesson-card, #v-mediahub .ba-media-card, #v-mediahub .wm-card, #v-university .ba-cm-item, #v-university .bapu-card, #v-mediahub .bapu-card').forEach(function (card) {
+    doc.querySelectorAll('#v-university .ba-lesson-card, #v-workshops .ba-lesson-card, .ba-media-card, .wm-card, .ba-cm-item, .bapu-card').forEach(function (card) {
       var heading = card.querySelector('h2,h3,.mi b,b'); var title = heading ? heading.textContent.trim() : 'Learning resource';
       if (card.classList.contains('ba-lesson-card')) {
         if (!card.querySelector('.wme-course-label')) {
           var image = card.querySelector('.ba-lesson-image');
           if (image) {
             image.classList.add('wme-course-art');
-            var tag = doc.createElement('span'); tag.className = 'wme-course-label'; tag.textContent = (card.closest('#v-workshops') ? 'PRACTICAL WORKSHOP' : 'UNIVERSITY COURSE');
+            onlineImage(imageQueryFor(title)).then(function (result) {
+              if (result && image.isConnected) {
+                image.style.backgroundImage = 'linear-gradient(90deg,rgba(4,8,15,.42),rgba(4,8,15,.08)),url("' + result.url.replace(/"/g, '%22') + '")';
+                image.dataset.wmeImageSource = result.source || ''; image.dataset.wmeImageLicense = result.license || '';
+                image.title = [result.title, result.license, result.attribution, result.source].filter(Boolean).join(' · ');
+              }
+            });
+            var tag = doc.createElement('span'); tag.className = 'wme-course-label'; tag.textContent = (card.closest('#v-workshops') ? '⚒' : '🎓'); tag.title = card.closest('#v-workshops') ? 'Practical workshop' : 'University course'; tag.setAttribute('aria-label', tag.title);
             image.appendChild(tag);
           }
         }
-      } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || card.classList.contains('ba-cm-item'))) {
+      } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]')))) {
         var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = title + ' thumbnail'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
         card.insertBefore(img, card.firstChild);
       }
       card.querySelectorAll('img').forEach(function (img) {
+        enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
         if (img.dataset.wmeFallback) return;
         img.dataset.wmeFallback = '1';
         img.addEventListener('error', function () { if (!img.src.startsWith('data:image/svg+xml')) img.src = poster(title, 'BARANGEL LEARNING'); });
@@ -170,5 +322,5 @@
   var observer = new MutationObserver(function () { decorate(); });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); });
   else { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); }
-  window.WONDER_MEDIA_EXPERIENCE = { version: '1.0.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open };
+  window.WONDER_MEDIA_EXPERIENCE = { version: '1.1.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open, findImage: onlineImage };
 })();

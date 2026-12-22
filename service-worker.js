@@ -1,5 +1,5 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v108';
+const VERSION = 'bw-v109';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './barangel-release-polish.css', './barangel-interface-restoration.css', './wonder-workspace-foundation.css', './header-layout.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './barangel-heavenly-royal.css', './barangel-operational-pages.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
@@ -36,7 +36,26 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const request = event.request, url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
+  // Cache public online artwork after first view. This includes Openverse and
+  // Wikimedia thumbnails, so the installed PWA can reuse viewed course images offline.
+  if (request.destination === 'image' && url.origin !== self.location.origin && url.protocol === 'https:') {
+    event.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const cached = await cache.match(request);
+      try {
+        const response = await fetch(request);
+        if ((response.ok && (response.type === 'cors' || response.type === 'basic')) || response.type === 'opaque') {
+          await cache.put(request, response.clone()).catch(() => {});
+          const keys = await cache.keys();
+          if (keys.length > 120) await cache.delete(keys[0]).catch(() => {});
+        }
+        return response;
+      } catch (_) { return cached || Response.error(); }
+    })());
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
   // Never cache API data, credentials, chat, admin state, or media jobs.
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
   // Research data and user uploads remain network-first.

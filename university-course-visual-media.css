@@ -33,3 +33,10 @@
 .ba-cm-overview button{display:flex;flex-direction:column;gap:7px;text-align:left;padding:14px;border:1px solid rgba(227,193,107,.28);border-radius:12px;background:linear-gradient(145deg,#231a32,#111722);color:#f1d78b;min-height:92px}
 .ba-cm-overview button span{font-size:.7rem;color:#c6cbd3;line-height:1.4}
 @media(max-width:520px){#v-university .ba-lesson-image{height:140px!important}.ba-cm-search{flex-direction:column}.ba-cm-search button{width:100%}.ba-cm-grid{grid-template-columns:1fr}}
+
+.ba-cm-resource{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 10px;align-items:center;min-height:72px}
+.ba-cm-resource-art{grid-row:1/3;display:block;width:88px;aspect-ratio:16/10;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,#111a2b,#50365c)}
+.ba-cm-resource-art img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-cm-resource b{min-width:0;line-height:1.25}
+.ba-cm-resource>span:last-child{font-size:.7rem;color:var(--mut,#b9b4c1)}
+@media(max-width:520px){.ba-cm-resource{grid-template-columns:74px minmax(0,1fr)}.ba-cm-resource-art{width:74px}}

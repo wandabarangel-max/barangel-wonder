@@ -230,8 +230,28 @@
   }catch(err){box.innerHTML='<div class="ba-media-empty">The multi-source video search service is unavailable. Your curated learning resources remain available; try again when connected.</div>'}
  }
  async function searchImages(q,panel,target){
-  const box=target||$('#ba-media-image-results',panel);if(!box||!q)return;box.innerHTML='<div class="ba-media-empty">Searching Wikimedia Commons…</div>';
-  try{const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=720&format=json&origin=*';const res=await fetch(url,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('Image search unavailable');const data=await res.json();const rows=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl).slice(0,18);box.innerHTML=rows.length?rows.map(x=>{const info=x.imageinfo[0],src=info.thumburl,original=info.descriptionurl||info.url;return '<article class="ba-media-card"><img class="ba-media-thumb" loading="lazy" src="'+esc(src)+'" alt="'+esc(x.title)+'"><h3>'+esc(x.title.replace(/^File:/,''))+'</h3><p>Wikimedia Commons · check the original licence and attribution.</p><div class="ba-media-card-actions"><a class="btn gold sm" href="'+esc(original)+'" target="_blank" rel="noopener noreferrer">View source & licence ↗</a><button class="btn sm" data-ba-media-save-url="'+esc(original)+'" data-ba-media-title="'+esc(x.title.replace(/^File:/,''))+'" data-ba-media-topic="Wikimedia Commons image">Save reference</button></div></article>'}).join(''):'<div class="ba-media-empty">No image results found. Try another phrase.</div>'}catch(e){box.innerHTML='<div class="ba-media-empty">Online image search could not connect. You can still browse Wikimedia Commons directly: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">open Commons ↗</a></div>'}
+  const box=target||$('#ba-media-image-results',panel);if(!box||!q)return;
+  box.innerHTML='<div class="ba-media-empty">Searching Openverse and Wikimedia Commons for licensed visual references…</div>';
+  const render=rows=>{
+   box.innerHTML=rows.length?rows.slice(0,18).map(x=>{
+    const thumb=safe(x.thumb||x.thumbnail||x.image_url),original=safe(x.url||x.source_url);
+    if(!thumb)return '';
+    const title=x.title||'Open image reference',license=x.license||x.license_version||'Check source licence',creator=x.attribution||x.creator||'';
+    return '<article class="ba-media-card"><img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="'+esc(title)+'" title="'+esc([license,creator,original].filter(Boolean).join(' · '))+'"><h3>'+esc(title)+'</h3><p>'+esc(x.provider||x.source||'Open image index')+' · '+esc(license)+(creator?' · '+esc(creator):'')+'</p><div class="ba-media-card-actions">'+(original?'<a class="btn gold sm" href="'+esc(original)+'" target="_blank" rel="noopener noreferrer">View source & licence ↗</a>':'')+(original?'<button class="btn sm" data-ba-media-save-url="'+esc(original)+'" data-ba-media-title="'+esc(title)+'" data-ba-media-topic="Image reference">Save reference</button>':'')+'</div></article>';
+   }).join(''):'<div class="ba-media-empty">No image results found. Try another phrase.</div>';
+  };
+  try{
+   const data=await BW.api('/api/content/search?q='+encodeURIComponent(q)+'&src=images',{timeout:35000});
+   const rows=Object.values(data.results||{}).flat().filter(x=>x&&(x.thumb||x.thumbnail||x.image_url));
+   if(rows.length){render(rows);return;}
+  }catch(_){}
+  try{
+   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=720&format=json&origin=*';
+   const res=await fetch(url,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('Image search unavailable');
+   const data=await res.json();
+   const rows=Object.values(data.query?.pages||{}).filter(x=>x.imageinfo?.[0]?.thumburl).map(x=>{const info=x.imageinfo[0],meta=info.extmetadata||{};return{title:x.title.replace(/^File:/,''),thumb:info.thumburl,url:info.descriptionurl||info.url,provider:'Wikimedia Commons',license:meta.LicenseShortName?.value||'Check source licence',attribution:meta.Artist?.value||''}});
+   render(rows);
+  }catch(_){box.innerHTML='<div class="ba-media-empty">Online image search could not connect. You can still browse <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons ↗</a> or <a href="https://openverse.org/" target="_blank" rel="noopener">Openverse ↗</a>.</div>';}
  }
  function onClick(e){
   const tab=e.target.closest('[data-ba-media-tab]');if(tab){showTab(tab.closest('.ba-media-network'),tab.dataset.baMediaTab);return}
