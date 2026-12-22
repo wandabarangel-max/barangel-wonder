@@ -12,7 +12,7 @@ class UniversityInteractionRepairTests(unittest.TestCase):
     def test_pwa_cache_and_changed_asset_versions_are_bumped(self):
         index = self.read("index.html")
         worker = self.read("service-worker.js")
-        self.assertIn("const VERSION = 'bw-v107';", worker)
+        self.assertIn("const VERSION = 'bw-v108';", worker)
         self.assertIn("barangel-interface-restoration.css?v=2", index)
         self.assertIn("university.js?v=5", index)
         self.assertIn("research-workspace.js?v=2", index)
