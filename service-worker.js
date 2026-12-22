@@ -1,5 +1,5 @@
 /* barAngel Wonder AI - resilient PWA shell. API responses are never cached. */
-const VERSION = 'bw-v103';
+const VERSION = 'bw-v104';
 const SHELL = [
   './', './index.html', './manifest.json',
   './style.css', './barangel-release-polish.css', './barangel-interface-restoration.css', './wonder-workspace-foundation.css', './header-layout.css', './barangel-royal-system.css', './barangel-heavenly-architecture.css', './barangel-heavenly-royal.css', './barangel-operational-pages.css', './topbar-scroll.css', './topbar-scroll.js', './wonder-workspace.css', './chat-polish.css', './experience.css', './wonder-experience.css', './barangel-labs.css', './barangel-worlds.css', './barangel-library.css', './barangel-content.css', './contact.css',
@@ -13,7 +13,7 @@ const SHELL = [
   './tech-ai.jpg', './tech-automotive.jpg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './barangel-wonder-logo.svg', './barangel-wonder-icon.svg', './barangel-wonder-maskable.svg',
-  './assets/practical/engine.svg', './assets/practical/gears.svg', './assets/practical/pump.svg', './assets/practical/solar.svg', './assets/practical/forge.svg', './assets/practical/wood.svg', './assets/practical/weld.svg', './assets/practical/ai.svg', './assets/practical/shamayim.svg', './assets/practical/bezalel.svg', './assets/practical/africa.svg', './assets/practical/foundry.svg', './assets/practical/masonry.svg', './assets/practical/textile.svg', './assets/practical/ceramics.svg', './assets/practical/agri.svg', './assets/practical/tools.svg'
+  './assets/practical/engine.svg', './assets/practical/gears.svg', './assets/practical/pump.svg', './assets/practical/solar.svg', './assets/practical/forge.svg', './assets/practical/wood.svg', './assets/practical/weld.svg', './assets/practical/ai.svg', './assets/practical/shamayim.svg', './assets/practical/bezalel.svg', './assets/practical/africa.svg', './assets/practical/foundry.svg', './assets/practical/masonry.svg', './assets/practical/textile.svg', './assets/practical/ceramics.svg', './assets/practical/agri.svg', './assets/practical/tools.svg', './assets/practical/technology.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
