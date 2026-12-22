@@ -401,7 +401,7 @@
     // small admin dot in the top bar (as in the design brief)
     const d = document.createElement('a'); d.href = 'admin.html'; d.title = 'Admin'; d.setAttribute('aria-label', 'Admin');
     d.style.cssText = 'width:9px;height:9px;border-radius:50%;background:#c9a227;opacity:.55;flex:none'; $('#topbar').appendChild(d);
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__BA_NATIVE_APP__) {
       let hadController = !!navigator.serviceWorker.controller, refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (hadController && !refreshing) { refreshing = true; location.reload(); }
