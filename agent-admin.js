@@ -55,6 +55,9 @@
         '<p class="mut">The default model is listed at zero token price, but provider quotas and access can change. The agent searches public metadata and short snippets only. Do not enter personal or confidential information; the selected model provider may retain prompts under its own terms.</p></section>' +
         '<section class="card" style="margin-top:12px"><h3 class="gold">Research Scout</h3>' +
         '<label class="f" for="ba-agent-topic">Research topic</label><input id="ba-agent-topic" maxlength="500" value="Hands-on mechanical engineering projects, practical automotive learning and STEM resources">' +
+        '<label class="f" for="ba-agent-role">Specialist agent</label><select id="ba-agent-role">' +
+        ((state.agents || []).map(a => '<option value="' + esc(a.id) + '">' + esc(a.name) + ' — ' + esc(a.role || '') + '</option>').join('') || '<option value="ba-research-intelligence">Research Intelligence</option>') +
+        '</select>' +
         '<label class="f" for="ba-agent-discipline">Priority discipline</label><select id="ba-agent-discipline"><option>Engineering & STEM</option><option>Mechanical engineering and automotive</option><option>Manufacturing, fabrication and craft</option><option>AI, Python and computing</option><option>Energy, water and agriculture technology</option><option>African innovation and technology heritage</option><option>Mathematics, physics and other sciences</option><option>Bible, craft and historical technology</option></select>' +
         '<div class="btns"><button class="btn gold" id="ba-agent-run" ' + (busy || !state.sdk_available ? 'disabled' : '') + '>Run online research agent</button><button class="btn" id="ba-agent-refresh">Refresh queue</button></div>' +
         '<p class="mut" id="ba-agent-run-state" aria-live="polite"></p><div id="ba-agent-report"></div></section>' +
@@ -80,12 +83,13 @@
       if (busy) return;
       const topic = body.querySelector('#ba-agent-topic').value.trim();
       const discipline = body.querySelector('#ba-agent-discipline').value;
+      const agent_id = body.querySelector('#ba-agent-role')?.value || 'ba-research-intelligence';
       if (topic.length < 3) return BW.toast('Enter a research topic first.');
       busy = true;
       run.disabled = true;
       body.querySelector('#ba-agent-run-state').textContent = 'The online agent is searching sources and preparing a review report…';
       try {
-        const result = await api('/api/admin/agent-control/run', {method:'POST', body:{topic, discipline}, timeout:150000});
+        const result = await api('/api/admin/agent-control/run', {method:'POST', body:{topic, discipline, agent_id}, timeout:150000});
         body.querySelector('#ba-agent-run-state').textContent =
           'Research complete. ' + result.added + ' new candidates staged. Nothing has been published.';
         const reportHtml = '<div class="banner">' + esc(result.report || 'The agent returned source records without a written report.') + '</div>' +
