@@ -210,7 +210,18 @@ def key_of(rec):
     if rec.get("keyless"):
         return "keyless"
     env = rec.get("key_env") or ""
-    return (os.environ.get(env, "") if env else "") or _keys().get(rec["id"], "")
+    aliases = {
+        "GROQ_KEY": ("GROQ_API_KEY",),
+        "OPENROUTER_KEY": ("OPENROUTER_API_KEY",),
+        "BRAVE_SEARCH_KEY": ("BRAVE_SEARCH_API_KEY",),
+    }
+    value = os.environ.get(env, "") if env else ""
+    if not value:
+        for alias in aliases.get(env, ()):
+            value = os.environ.get(alias, "")
+            if value:
+                break
+    return value or _keys().get(rec["id"], "")
 
 
 def resolve_base(rec):
