@@ -149,6 +149,34 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("bw-v81", worker)
         self.assertIn("./wonder-workspace-foundation.css", worker)
 
+    def test_webgl_workshop_is_loaded_and_cached_offline(self):
+        self.assertIn("barangel-3d-workshop.js?v=1", self.html)
+        self.assertIn("barangel-3d-workshop.css?v=1", self.html)
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("bw-v82", worker)
+        self.assertIn("'./barangel-3d-workshop.js'", worker)
+        self.assertIn("'./barangel-3d-workshop.css'", worker)
+
+    def test_webgl_workshop_has_real_webgl_and_kinematic_controls(self):
+        source = (ROOT / "barangel-3d-workshop.js").read_text(encoding="utf-8")
+        for required in (
+            "canvas.getContext('webgl'",
+            "gl.drawArrays(gl.TRIANGLES",
+            "function gear(",
+            "function makeModel(",
+            "requestAnimationFrame",
+            "ba3d-t1",
+            "ba3d-t2",
+            "ba3d-rpm",
+            "ideal external gear-pair rotation",
+            "not a finite-element, CFD",
+        ):
+            with self.subTest(feature=required):
+                self.assertIn(required, source)
+        css = (ROOT / "barangel-3d-workshop.css").read_text(encoding="utf-8")
+        self.assertIn(".ba3d-layout", css)
+        self.assertIn("@media(max-width:720px)", css)
+
 
 if __name__ == "__main__":
     unittest.main()
