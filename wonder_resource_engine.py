@@ -410,10 +410,19 @@ def site_search(q, domain, source, n=6, platform=None):
             item["playback"] = "Open on original platform; embed and sign-in availability are controlled by the publisher."
         out.append(item)
     if not out and platform:
-        search_url = ("https://www.instagram.com/explore/search/keyword/?q=" + quote(q)) if platform == "instagram" else ("https://www.tiktok.com/search?q=" + quote(q))
-        out.append(_result(source, platform.title() + " search page for " + q, search_url,
-            "Open the platform's own search page. Individual posts may require sign-in.",
-            kind="social", platform=platform, playback="Original platform only."))
+        search_urls = {
+            "instagram": "https://www.instagram.com/explore/search/keyword/?q=" + quote(q),
+            "tiktok": "https://www.tiktok.com/search?q=" + quote(q),
+            "vimeo": "https://vimeo.com/search?q=" + quote(q),
+            "dailymotion": "https://www.dailymotion.com/search/" + quote(q, safe="") + "/videos",
+        }
+        search_url = search_urls.get(platform, "")
+        if search_url:
+            social = platform in ("instagram", "tiktok")
+            out.append(_result(source, platform.title() + " search page for " + q, search_url,
+                "Open the platform's own search page. Individual posts may require sign-in or may restrict embedding.",
+                kind="social" if social else "video", platform=platform,
+                playback="Original platform only; publisher controls playback and embedding."))
     return out
 
 
@@ -532,6 +541,11 @@ def peertube(q, n=8):
                 break
         except Exception:
             continue
+    if not out:
+        search_url = "https://peertube.tv/search?search=" + quote(q)
+        out.append(_result("peertube", "PeerTube search for " + q, search_url,
+            "No direct PeerTube instance results were returned. Open the federated network search to browse matching educational videos.",
+            kind="video", platform="peertube", playback="Open on PeerTube; availability depends on the selected instance."))
     return out[:n]
 
 
