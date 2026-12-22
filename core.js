@@ -352,8 +352,6 @@
     if (!root) return;
     const message = error && error.message ? error.message : 'This section could not be loaded.';
     root.innerHTML = '<section class="ba-route-error" role="alert"><span>BARANGEL · WONDER RECOVERY</span><h2>We are restoring this section</h2><p>' + BW.esc(message) + '</p><div class="btns"><button class="btn gold" type="button" data-route-retry="' + BW.esc(name) + '">Try again</button><button class="btn" type="button" data-route-home>Return home</button></div><small>Your other pages and saved learning data are not affected by this page error.</small></section>';
-    root.querySelector('[data-route-retry]')?.addEventListener('click', () => { const page = BW.views[name]; if (page) page._i = 0; route(); });
-    root.querySelector('[data-route-home]')?.addEventListener('click', () => BW.go('home'));
   }
   function route() {
     const h = location.hash.replace(/^#\/?/, '');
