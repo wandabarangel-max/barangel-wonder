@@ -82,7 +82,7 @@ function initWorkshop3D(p){
   if(!canvas||!host)return;
   (async()=>{
     try{
-      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+      const THREE=window.BA_NATIVE?.loadThree ? await window.BA_NATIVE.loadThree() : await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
       const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
       renderer.setSize(host.clientWidth,host.clientHeight,false);
