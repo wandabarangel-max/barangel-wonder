@@ -554,6 +554,27 @@ def vimeo(q, n=6):
 
 
 def dailymotion(q, n=6):
+    """Try Dailymotion's public video catalogue first, then indexed publisher search."""
+    out = []
+    try:
+        data = _get("https://api.dailymotion.com/videos", params={
+            "search": q, "fields": "id,title,description,url,thumbnail_720_url,channel",
+            "limit": min(max(int(n), 1), 10), "sort": "relevance"
+        }, timeout=(4, 10)).json()
+        for item in data.get("list") or data.get("data") or []:
+            video_id = str(item.get("id") or "")
+            url = item.get("url") or ("https://www.dailymotion.com/video/" + video_id if video_id else "")
+            embed = "https://www.dailymotion.com/embed/video/" + video_id if video_id else ""
+            row = _result("dailymotion", item.get("title") or "Dailymotion video", url,
+                item.get("description") or item.get("channel") or "",
+                kind="video", id=video_id, platform="dailymotion", embed_url=embed,
+                thumb=item.get("thumbnail_720_url") or "")
+            if row:
+                out.append(row)
+        if out:
+            return out[:n]
+    except Exception:
+        pass
     return site_search(q, "dailymotion.com/video", "dailymotion", n, platform="dailymotion")
 
 
