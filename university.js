@@ -97,13 +97,17 @@
   }
   function $$tabs(root, t) { root.querySelectorAll('#u-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
-  function lesson(m) {
+  async function lesson(m) {
     if (!m) return;
     const level = m.track || 'Engineer';
     const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
-    if (BW.researchWorkspace) BW.researchWorkspace.openBot(prompt, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
-    else BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true });
+    let loaded = false;
+    try {
+      if (BW.researchWorkspace) loaded = await BW.researchWorkspace.openBot(prompt, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
+      else { await BW.chat.open({ name: 'Lesson: ' + m.title, mode: 'study', prompt, send: true }); loaded = true; }
+    } catch (err) { BW.toast(BW.explain(err)); return; }
+    if (!loaded) { BW.toast('The lesson could not load. Your course progress was not changed. Retry when the study service is available.'); return; }
     P.done = P.done || {}; P.done[m.id] = P.done[m.id] || Date.now(); save();
   }
 
