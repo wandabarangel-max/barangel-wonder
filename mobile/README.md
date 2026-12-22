@@ -32,11 +32,11 @@ The Android build intentionally does not register the website service worker. It
 ## Shared services
 
 - API: the existing Vercel deployment and routes configured in root config.js.
-- Identity and cross-device data: the existing Supabase project, public publishable key, auth and RLS-protected tables.
+- Identity and cross-device data: the existing Supabase project, bundled Supabase JavaScript SDK, public publishable key, auth and RLS-protected tables.
 - Windows/Linux: existing Electron app and desktop installer workflow remain independent and unchanged.
 - Cloudflare is not part of the active Android or website runtime.
 
-No Supabase service-role key or provider secret is shipped in the Android app.
+No Supabase service-role key or provider secret is shipped in the Android app. The Android magic-link callback is com.barangel.wonderai://auth/callback; add this exact value to Supabase Dashboard → Authentication → URL Configuration → Additional Redirect URLs before testing email sign-in. The website continues to use its own HTTPS redirect.
 
 ## Build locally
 
@@ -49,6 +49,7 @@ From the repository root:
     npm run sync:web
     npm run audit:web
     npx cap add android
+    node scripts/configure-android.mjs
     npx cap sync android
     npx cap open android
 
