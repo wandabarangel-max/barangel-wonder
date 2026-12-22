@@ -15,7 +15,7 @@ import json
 import os
 import re
 import sys
-import time
+import threading
 from datetime import datetime, timezone
 from urllib.parse import quote
 
@@ -37,6 +37,7 @@ DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning-free"
 _RUN_STATE = contextvars.ContextVar("wonder_agent_run_state", default=None)
 MAX_SEARCH_CALLS = 3
 MAX_RESULTS_PER_SEARCH = 8
+_GATEWAY_ENV_LOCK = threading.RLock()
 
 
 def _now():
@@ -142,7 +143,7 @@ def _write_candidates(rows):
     return {"ok": True, "persistent": True, "store": STAGING_BRANCH}
 
 
-def _normalise_candidate(item, topic, agent_name):
+def _normalise_candidate(item, topic, agent_name, discipline="Engineering & STEM"):
     url = str(item.get("url") or "").strip()[:1600]
     if not url.startswith("https://"):
         return None
@@ -161,6 +162,7 @@ def _normalise_candidate(item, topic, agent_name):
         "licence": item.get("licence"),
         "evidence_type": str(item.get("evidence_type") or "web_result")[:80],
         "topic": str(topic or "")[:240],
+        "discipline": str(discipline or "Engineering & STEM")[:100],
         "agent": agent_name,
         "status": "pending_review",
         "review_note": "Check the original publisher, current access conditions, accuracy and reuse terms before approval.",
@@ -215,7 +217,7 @@ def _make_search_tool():
     return search_open_learning_resources
 
 
-def _run_sdk_agent(topic, discipline):
+def _run_sdk_agent(topic, discipline, oidc_token=None):
     if ai is None:
         raise RuntimeError(
             "The Vercel AI SDK for Python is not installed in this deployment yet."
@@ -262,7 +264,20 @@ def _run_sdk_agent(topic, discipline):
         return "".join(chunks)
 
     try:
-        report = asyncio.run(run())
+        # Python's Vercel OIDC integration reads VERCEL_OIDC_TOKEN. Vercel
+        # supplies the current token in the incoming request header, so bridge
+        # it for this call only and serialize the short critical section.
+        with _GATEWAY_ENV_LOCK:
+            previous_token = os.environ.get("VERCEL_OIDC_TOKEN")
+            if oidc_token and not os.environ.get("AI_GATEWAY_API_KEY"):
+                os.environ["VERCEL_OIDC_TOKEN"] = oidc_token
+            try:
+                report = asyncio.run(run())
+            finally:
+                if previous_token is None:
+                    os.environ.pop("VERCEL_OIDC_TOKEN", None)
+                else:
+                    os.environ["VERCEL_OIDC_TOKEN"] = previous_token
     finally:
         _RUN_STATE.reset(token)
 
@@ -287,14 +302,15 @@ def _publishable_row(candidate):
     url = candidate.get("url", "")
     source = candidate.get("source") or "Public source"
     publisher = candidate.get("publisher") or source
-    discipline = "Engineering & Craft"
+    discipline = str(candidate.get("discipline") or "Engineering & Craft")
     topic = str(candidate.get("topic") or "").lower()
-    if any(x in topic for x in ("ai", "python", "computer", "robot", "stem")):
-        discipline = "AI & Computing"
-    elif any(x in topic for x in ("bible", "scripture", "craft heritage")):
-        discipline = "Bible & Engineering"
-    elif any(x in topic for x in ("biology", "earth", "water", "space")):
-        discipline = "Life & Earth Sciences"
+    if discipline == "Engineering & STEM":
+        if any(x in topic for x in ("ai", "python", "computer", "robot", "stem")):
+            discipline = "AI & Computing"
+        elif any(x in topic for x in ("bible", "scripture", "craft heritage")):
+            discipline = "Bible & Engineering"
+        elif any(x in topic for x in ("biology", "earth", "water", "space")):
+            discipline = "Life & Earth Sciences"
     return {
         "id": candidate["id"],
         "title": candidate.get("title") or "Learning resource",
@@ -327,7 +343,7 @@ def agent_control_status():
         sdk_version="0.4.1 beta" if ai is not None else None,
         python_version=sys.version.split()[0],
         model=os.environ.get("WONDER_AGENT_MODEL", DEFAULT_MODEL),
-        gateway_auth="Vercel OIDC" if os.environ.get("VERCEL") == "1" else (
+        gateway_auth="Vercel OIDC" if request.headers.get("x-vercel-oidc-token") or os.environ.get("VERCEL_OIDC_TOKEN") else (
             "API key" if os.environ.get("AI_GATEWAY_API_KEY") else "not detected"
         ),
         github_staging=bool(_github_conf()),
@@ -349,14 +365,14 @@ def agent_control_run():
     if len(topic) < 3:
         return jsonify(ok=False, error="Enter a research topic of at least three characters."), 400
     try:
-        result = _run_sdk_agent(topic, discipline)
+        result = _run_sdk_agent(topic, discipline, request.headers.get("x-vercel-oidc-token"))
         existing = _read_candidates()
         by_url = {str(row.get("url", "")).lower(): row for row in existing if row.get("url")}
         added = []
         for item in result["results"]:
             if not isinstance(item, dict):
                 continue
-            candidate = _normalise_candidate(item, topic, "Research Scout")
+            candidate = _normalise_candidate(item, topic, "Research Scout", discipline)
             if not candidate:
                 continue
             prior = by_url.get(candidate["url"].lower())
