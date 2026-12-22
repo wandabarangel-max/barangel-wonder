@@ -17,6 +17,20 @@
     if(window.BA_NATIVE?.isNative)return 'com.barangel.wonderai://auth/callback';
     return window.location.origin + window.location.pathname;
   }
+  let sdkPromise = null;
+  function loadSupabaseSdk(){
+    if(window.supabase?.createClient)return Promise.resolve(true);
+    if(sdkPromise)return sdkPromise;
+    sdkPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      script.async=true;
+      script.onload=()=>window.supabase?.createClient?resolve(true):reject(new Error('Supabase SDK loaded without createClient.'));
+      script.onerror=()=>reject(new Error('Account sign-in is unavailable because the optional Supabase SDK could not load.'));
+      document.head.appendChild(script);
+    });
+    return sdkPromise;
+  }
   function initClient(){
     if (!url || !key || !window.supabase || !window.supabase.createClient) {
       state.error = 'Supabase client library or public project configuration is unavailable.';
@@ -130,7 +144,7 @@
       const btn=inner.querySelector('#ba-cloud-google');
       btn.disabled=true;btn.textContent='Opening Google sign-in…';
       try{
-        if(!initClient())throw new Error(state.error);
+        await loadSupabaseSdk();if(!initClient())throw new Error(state.error);
         const {error}=await client.auth.signInWithOAuth({
           provider:'google',
           options:{
@@ -184,7 +198,7 @@
       if(!email){status.textContent='Enter your email address first.';return;}
       if(token.length!==6||!Array.from(token).every(ch=>ch>='0'&&ch<='9')){status.textContent='Enter the six-digit code from your email.';return;}
       const btn=inner.querySelector('#ba-cloud-verify');btn.disabled=true;btn.textContent='Verifying…';
-      try{if(!initClient())throw new Error(state.error);const {data,error}=await client.auth.verifyOtp({email,token,type:'email'});if(error)throw error;session=data.session||null;state.user=data.user||(session&&session.user)||null;state.error='';renderButton();status.textContent='Email verified. You are signed in. Your Wonder workspace will now sync.';if(state.user)await hydrate();}
+      try{await loadSupabaseSdk();if(!initClient())throw new Error(state.error);const {data,error}=await client.auth.verifyOtp({email,token,type:'email'});if(error)throw error;session=data.session||null;state.user=data.user||(session&&session.user)||null;state.error='';renderButton();status.textContent='Email verified. You are signed in. Your Wonder workspace will now sync.';if(state.user)await hydrate();}
       catch(e){status.textContent=e.message||'That code could not be verified. Check it and try again.';}
       finally{btn.disabled=false;btn.textContent='Verify code and sign in';}
     };
@@ -192,8 +206,8 @@
     inner.querySelector('#ba-cloud-out').onclick=async()=>{if(client)await client.auth.signOut();session=null;state.user=null;refresh();renderButton();};
   }
   function renderButton(){const b=document.getElementById('ba-cloud-account');if(b)b.textContent=state.user?'☁ Synced account':'☁ Account';try{window.dispatchEvent(new CustomEvent('ba:supabase-auth-change',{detail:{user:state.user,ready:state.ready,error:state.error}}));}catch(_){}}
-  BW.supabase={get client(){return client;},get user(){return state.user;},get ready(){return state.ready;},get error(){return state.error;},syncNow,openAccount:openPanel,uploadFile:async(file,path)=>{if(!client||!state.user)throw new Error('Sign in first.');const safe=String(path||file.name).split('/').map(encodeURIComponent).join('/');const keyPath=state.user.id+'/'+safe;const {data,error}=await client.storage.from('wonder-files').upload(keyPath,file,{upsert:true,contentType:file.type||'application/octet-stream'});if(error)throw error;return data;},signedFileUrl:async(path,seconds=3600)=>{if(!client||!state.user)throw new Error('Sign in first.');const {data,error}=await client.storage.from('wonder-files').createSignedUrl(state.user.id+'/'+String(path||'').split('/').map(encodeURIComponent).join('/'),seconds);if(error)throw error;return data.signedUrl;},resources:async()=>{if(!initClient())throw new Error(state.error);const {data,error}=await client.from('resource_catalog').select('*').order('category');if(error)throw error;return data||[];}};
-  function boot(){initClient();mount();renderButton();}
+  BW.supabase={get client(){return client;},get user(){return state.user;},get ready(){return state.ready;},get error(){return state.error;},syncNow,openAccount:openPanel,uploadFile:async(file,path)=>{if(!client||!state.user)throw new Error('Sign in first.');const safe=String(path||file.name).split('/').map(encodeURIComponent).join('/');const keyPath=state.user.id+'/'+safe;const {data,error}=await client.storage.from('wonder-files').upload(keyPath,file,{upsert:true,contentType:file.type||'application/octet-stream'});if(error)throw error;return data;},signedFileUrl:async(path,seconds=3600)=>{if(!client||!state.user)throw new Error('Sign in first.');const {data,error}=await client.storage.from('wonder-files').createSignedUrl(state.user.id+'/'+String(path||'').split('/').map(encodeURIComponent).join('/'),seconds);if(error)throw error;return data.signedUrl;},resources:async()=>{await loadSupabaseSdk();if(!initClient())throw new Error(state.error);const {data,error}=await client.from('resource_catalog').select('*').order('category');if(error)throw error;return data||[];}};
+  function boot(){mount();renderButton();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   setTimeout(mount,500);
 })();
