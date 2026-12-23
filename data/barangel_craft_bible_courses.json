@@ -370,6 +370,87 @@
         "African innovation community appropriate technology documentary",
         "engineering design for social good case study"
       ]
+    },
+    {
+      "id": "craft-furniture-production",
+      "track": "Craft",
+      "title": "Furniture design and workshop production",
+      "level": "Beginner to artisan",
+      "outcome": "Design, plan, assemble and finish durable furniture for local needs.",
+      "modules": [
+        "Furniture forms, ergonomics and African household/workplace needs",
+        "Timber, board products, fasteners, adhesives and material selection",
+        "Sketching, dimensioning, cut lists and workshop drawings",
+        "Jigs, fixtures, repeatability and efficient material layout",
+        "Frame, panel, cabinet and seating construction principles",
+        "Assembly, squareness, strength checks and finishing",
+        "Repair, costing, waste reduction and customer requirements",
+        "Capstone: design and make a small useful furniture product"
+      ],
+      "practical": [
+        "Measure a real space and prepare a furniture brief",
+        "Create a dimensioned drawing and cut list",
+        "Build and inspect a small stool, shelf or storage unit"
+      ],
+      "video_queries": [
+        "African furniture maker workshop documentary",
+        "beginner furniture making cut list assembly tutorial",
+        "cabinet making joinery practical demonstration"
+      ]
+    },
+    {
+      "id": "craft-foundry-casting",
+      "track": "Craft",
+      "title": "Small-scale foundry and casting",
+      "level": "Beginner theory to supervised practice",
+      "outcome": "Understand patterns, moulds, casting materials, defects and foundry safety.",
+      "modules": [
+        "Foundry history and African metal casting traditions",
+        "Casting materials, alloys, patterns, cores and shrinkage concepts",
+        "Mould design, gating and riser principles using diagrams",
+        "Foundry hazards, molten-metal risk and strict professional supervision",
+        "Casting process overview from pattern to finished component",
+        "Common casting defects and inspection methods",
+        "Finishing, machining allowance, recycling and process improvement",
+        "Capstone: design a safe sand-casting pattern and process plan"
+      ],
+      "practical": [
+        "Create a non-molten demonstration mould using safe modelling material",
+        "Draw a labelled casting system",
+        "Inspect sample casting photographs and identify possible defects"
+      ],
+      "video_queries": [
+        "African traditional metal casting foundry documentary",
+        "sand casting pattern mould gating riser animation",
+        "foundry casting defects educational video"
+      ]
+    },
+    {
+      "id": "craft-enterprise-finishing",
+      "track": "Craft",
+      "title": "Craft enterprise and product finishing",
+      "level": "Beginner to small-business owner",
+      "outcome": "Turn practical craft skills into quality products, responsible businesses and local employment.",
+      "modules": [
+        "Identify a real customer need and choose a craft product",
+        "Product design, usability, durability and cultural context",
+        "Material sourcing, costing, time estimates and waste control",
+        "Finishing, quality standards, packaging and presentation",
+        "Photography, visual storytelling and product catalogues",
+        "Pricing, record keeping, customer service and small-business basics",
+        "Repairability, warranties, safety and responsible marketing",
+        "Capstone: make a sample product, calculate cost and present a business plan"
+      ],
+      "practical": [
+        "Interview potential users with permission",
+        "Prepare a bill of materials and cost sheet",
+        "Photograph and present a finished product portfolio"
+      ],
+      "video_queries": [
+        "African artisan craft enterprise documentary",
+        "small workshop product costing and pricing lesson",
+        "craft product finishing packaging photography tutorial"
+      ]
     }
   ]
 }
