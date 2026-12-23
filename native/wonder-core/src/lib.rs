@@ -200,11 +200,10 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCo
     mut env: jni::JNIEnv,
     _class: jni::objects::JClass,
 ) -> jni::sys::jstring {
-    let response = crate::content::course_summaries()
-        .and_then(|courses| serde_json::to_string(&courses).map_err(|error| {
-            serde_json::Error::io(std::io::Error::new(std::io::ErrorKind::Other, error))
-        }))
-        .unwrap_or_else(|_| "[]".to_string());
+    let response = match crate::content::course_summaries() {
+        Ok(courses) => serde_json::to_string(&courses).unwrap_or_else(|_| "[]".to_string()),
+        Err(_) => "[]".to_string(),
+    };
     env.new_string(response)
         .map(|value| value.into_raw())
         .unwrap_or(std::ptr::null_mut())
