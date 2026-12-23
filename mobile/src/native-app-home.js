@@ -56,6 +56,7 @@ export function installNativeAppHome() {
       '<div class="ba-app-actions"><button class="ba-app-btn" data-native-go="wonder">✦ Talk to Wonder AI</button><button class="ba-app-btn secondary" data-native-go="university">Enter the University</button></div></section>' +
       '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Your command centre</h2><small>Explore the platform</small></div><div class="ba-app-grid">' +
       '<button class="ba-app-card featured" data-native-go="wonder"><span class="glyph">✦</span><b>Wonder AI</b><small>Ask, reason, research, study and create with AI.</small></button>' +
+      '<button class="ba-app-card featured" data-native-practical-university><span class="glyph">⚒</span><b>Practical University</b><small>Hands-on automotive, EV, generators, electronics, welding, machining, crafts and more.</small></button>' +
       '<button class="ba-app-card featured" data-native-go="university"><span class="glyph">⌂</span><b>barAngel University</b><small>Courses, lessons, assessments and guided study.</small></button>' +
       '<button class="ba-app-card" data-native-go="technology"><span class="glyph">⚙</span><b>Engineering Centre</b><small>Design, calculate, model and develop inventions.</small></button>' +
       '<button class="ba-app-card" data-native-go="workshops"><span class="glyph">⚒</span><b>Workshops & Labs</b><small>Mechanical, electrical, CAD, Python and practical builds.</small></button>' +
@@ -92,6 +93,7 @@ export function installNativeAppHome() {
   const originalShow = BW.views.home.show.bind(BW.views.home);
   BW.views.home.show = async function () { await originalShow(); render(); };
   document.addEventListener('click', function (event) {
+    if (event.target.closest('[data-native-practical-university]')) { window.BA_PRACTICAL_UNI?.open(); return; }
     const go = event.target.closest('[data-native-go]');
     if (go) {
       event.preventDefault();
