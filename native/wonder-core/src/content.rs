@@ -95,13 +95,13 @@ mod tests {
     fn canonical_learning_libraries_are_embedded() {
         assert_eq!(RESOURCES.len(), 3);
         assert!(resource_by_id("university-curriculum").unwrap().json.contains("Mechanical"));
-        assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("welding"));
+        assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("agricultural"));
         assert!(embedded_bytes() > 10_000);
     }
 
     #[test]
     fn offline_search_finds_course_content() {
-        let results = search_embedded("welding");
+        let results = search_embedded("agricultural");
         assert!(results.iter().any(|resource| resource.id == "practical-courses"));
     }
 }
