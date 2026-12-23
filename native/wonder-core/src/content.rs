@@ -77,7 +77,7 @@ pub fn search_embedded(query: &str) -> Vec<&'static EmbeddedResource> {
 
 
 /// Normalised course row read from the embedded canonical JSON libraries.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct CourseSummary {
     pub id: String,
     pub title: String,
