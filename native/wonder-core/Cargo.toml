@@ -11,6 +11,10 @@ crate-type = ["rlib", "cdylib"]
 
 [features]
 default = []
-android-jni = []
+android-jni = ["dep:jni"]
+
+[dependencies.jni]
+version = "0.21"
+optional = true
 
 [dependencies]
