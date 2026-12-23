@@ -46,8 +46,10 @@
   };
   const practicalCourse = async id => {
     const data = await practicalCatalog();
-    return data?.courses?.find(course => course.track + (TRACKS[course.track]?.indexOf(course.title) + 1) === id) ||
-      data?.courses?.find(course => course.track + (TRACKS[course.track]?.findIndex(title => title === course.title) + 1) === id) || null;
+    return data?.courses?.find(course => {
+      const index = TRACKS[course.track]?.indexOf(course.title) ?? -1;
+      return index >= 0 && course.track + (index + 1) === id;
+    }) || null;
   };
 
   /* ---------- SM-2 flashcards ---------- */
