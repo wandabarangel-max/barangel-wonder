@@ -64,3 +64,22 @@ The native home screen provides direct navigation to these destinations and pres
 - Offline launch must show the native app home without requiring remote images.
 - CI must bundle the native app module and complete Android build before a build is called successful.
 - Physical installation and route-by-route device testing are required before release claims.
+
+## Media and personal gallery
+
+The Android app builds a read-only media index from image and video files already present in the website bundle. `mobile/scripts/sync-web.mjs` generates `native-media-manifest.json` after copying the website resources. The app's native media gallery displays these bundled assets without changing the website source.
+
+The personal gallery accepts image and video files selected by the user through the Android system file picker. Files are stored as Blob records in the app-private IndexedDB database `WonderMediaVault`, not uploaded to a server. The first version limits individual imports to 100 MB, checks available browser storage quota where supported, and lets the user remove imported files. The user remains in control of imports and deletion.
+
+ChatGPT Library and other app-private media cannot be silently read by a separate Android app. To use an image from those sources, the user must first save/share it to the phone or select an exported file through the gallery picker. A future explicit account connector could provide an authorised import flow.
+
+## Language learning notes
+
+- **JavaScript:** behaviour and interactions. A function is a named set of steps; an event listener runs those steps after a tap or file selection.
+- **CSS:** visual appearance. A selector such as `#ba-native-media` targets the gallery panel; `display:none` hides it until opened.
+- **HTML:** interface structure, including buttons, search and media cards.
+- **TypeScript:** typed app configuration and safer contracts between app modules.
+- **Java:** native Android plugin implementation, permissions and system-level integration.
+- **Rust:** portable, memory-safe core logic and resource policies.
+- **Python:** model experiments, AI agents, data processing and research tools.
+- **SQL:** structured relational data and queries.
