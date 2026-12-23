@@ -1,5 +1,9 @@
 # barAngel Wonder AI — Independent Intelligence Architecture
 
+## Canonical barAngel identity
+
+The canonical source is `data/barangel_knowledge.json`. It defines barAngel the King as the royal founder persona and servant-leadership archetype within the BARANGEL SHAMAYIM creative universe, not a claim of governmental or hereditary sovereignty. It connects barAngel (vision), SHAMAYIM (God-centred foundation), Wonder AI (developing intelligence) and the digital universe (experience environment). The canonical visual direction is African-rooted Afro-royal cinematic realism using metallic gold, deep sapphire, jasper, onyx and ivory—not default English/European monarchy aesthetics. The companion human-readable atlas is `docs/BARANGEL-CANON-AND-PROJECT-ATLAS.md`; the repository resource inventory is `docs/BARANGEL-RESOURCE-MAP.md`.
+
 ## What Wonder owns
 
 Wonder's differentiating intelligence is implemented as its own software layer:
