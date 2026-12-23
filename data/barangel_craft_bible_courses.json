@@ -47,7 +47,7 @@
     {
       "id": "craft-carpentry-joinery",
       "track": "Craft",
-      "title": "Carpentry, Joinery and Timber Engineering",
+      "title": "Carpentry, joinery and timber structures",
       "level": "Beginner to artisan",
       "outcome": "Measure, select, prepare, join, finish and repair timber products.",
       "modules": [
@@ -75,7 +75,7 @@
     {
       "id": "craft-metalworking-blacksmithing",
       "track": "Craft",
-      "title": "Traditional and Modern Metalworking & Blacksmithing",
+      "title": "Traditional and modern metalworking",
       "level": "Beginner to artisan",
       "outcome": "Understand metals, hand-forming, toolmaking, joining and safe workshop production.",
       "modules": [
@@ -104,7 +104,7 @@
     {
       "id": "craft-welding-fabrication",
       "track": "Craft",
-      "title": "Welding, Fabrication and Metal Structures",
+      "title": "Welding joints and fabrication practice",
       "level": "Beginner to technician",
       "outcome": "Read drawings, prepare joints, plan fabrication and understand weld quality.",
       "modules": [
@@ -132,7 +132,7 @@
     {
       "id": "craft-masonry-construction",
       "track": "Craft",
-      "title": "Masonry, Stonework and African Building Craft",
+      "title": "Masonry, stonework and building craft",
       "level": "Beginner to artisan",
       "outcome": "Understand materials, setting out, masonry, finishes and climate-aware building craft.",
       "modules": [
@@ -161,7 +161,7 @@
     {
       "id": "craft-textile-leather",
       "track": "Craft",
-      "title": "Textile, Leatherwork and Product Design",
+      "title": "Leatherwork and product construction",
       "level": "Beginner to artisan",
       "outcome": "Create durable textile and leather products using pattern, measurement, stitching and finishing.",
       "modules": [
@@ -189,7 +189,7 @@
     {
       "id": "craft-pottery-ceramics",
       "track": "Craft",
-      "title": "Pottery, Ceramics and Material Forming",
+      "title": "Ceramics, kilns and material forming",
       "level": "Beginner to artisan",
       "outcome": "Prepare clay, shape, dry, fire and finish simple ceramic objects with safe kiln practice.",
       "modules": [
@@ -217,7 +217,7 @@
     {
       "id": "craft-toolmaking-repair",
       "track": "Craft",
-      "title": "Toolmaking, Sharpening, Repair and Maintenance",
+      "title": "Tool making, sharpening and repair",
       "level": "Beginner to technician",
       "outcome": "Select, maintain, repair and make simple non-critical tools and fixtures.",
       "modules": [
@@ -273,7 +273,7 @@
     {
       "id": "bible-bezalel-craftsmanship",
       "track": "BibleStudies",
-      "title": "Bezalel, Oholiab and the Craftsmanship of the Tabernacle",
+      "title": "Tabernacle design, dimensions and craftsmanship",
       "level": "Bible study + craft research",
       "outcome": "Study the biblical account of skilled craftsmanship and translate its themes into disciplined design and making.",
       "scripture": [
@@ -305,7 +305,7 @@
     {
       "id": "bible-ancient-engineering",
       "track": "BibleStudies",
-      "title": "Bible Engineering: Architecture, Water, Ships and Ancient Technology",
+      "title": "Ancient construction materials and methods",
       "level": "Interdisciplinary foundation",
       "outcome": "Explore engineering and craft in biblical settings through Scripture, history, archaeology and technical analysis.",
       "scripture": [
@@ -340,7 +340,7 @@
     {
       "id": "bible-wisdom-invention",
       "track": "BibleStudies",
-      "title": "Wisdom, Stewardship, Design Ethics and Invention",
+      "title": "Wisdom, stewardship and ethical invention",
       "level": "All levels",
       "outcome": "Reflect on how biblical wisdom, diligence, service and stewardship can guide responsible innovation.",
       "scripture": [
