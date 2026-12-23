@@ -64,6 +64,8 @@ export function installNativeAppHome() {
       '<button class="ba-app-card" data-native-go="agents"><span class="glyph">◈</span><b>AI Research Lab</b><small>Specialist agents, AI systems and model experiments.</small></button>' +
       '<button class="ba-app-card" data-native-go="studio"><span class="glyph">▧</span><b>Creation Studio</b><small>Concept art, visual communication and media creation.</small></button>' +
       '<button class="ba-app-card" data-native-go="universe"><span class="glyph">✧</span><b>SHAMAYIM Universe</b><small>Explore the larger story, worlds and experiences.</small></button>' +
+      '<button class="ba-app-card" data-native-go="movie"><span class="glyph">🎬</span><b>barAngel Cinematic Universe</b><small>Stories, films, characters, visual worlds and immersive experiences.</small></button>' +
+      '<button class="ba-app-card" data-native-go="worlds"><span class="glyph">🌐</span><b>barAngel Digital Universe</b><small>Navigate connected worlds, tools, projects, experiences and creative spaces.</small></button>' +
       '<button class="ba-app-card" data-native-go="kingdom"><span class="glyph">♛</span><b>barAngel Kingdom</b><small>Purpose, institutions, service and the long-term vision.</small></button>' +
       '<button class="ba-app-card" data-native-go="mediahub"><span class="glyph">▷</span><b>Learning Media</b><small>Videos, demonstrations and visual explanations.</small></button>' +
       '<button class="ba-app-card" data-native-go="library"><span class="glyph">▤</span><b>Knowledge Library</b><small>Learning resources, references and saved work.</small></button>' +
