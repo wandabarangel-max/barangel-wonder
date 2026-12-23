@@ -148,3 +148,38 @@ mod tests {
         assert!(m.validate().is_ok());
     }
 }
+
+
+/// JNI entry point consumed by the native Kotlin Android shell.
+/// This reports core state only; it does not claim a model is installed or ready.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCoreStatus(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+    connectivity: jni::objects::JString,
+) -> jni::sys::jstring {
+    let connection: String = env
+        .get_string(&connectivity)
+        .map(|value| value.into())
+        .unwrap_or_else(|_| "unknown".to_string());
+    let state = match connection.as_str() {
+        "online" => "online",
+        "offline" => "offline",
+        _ => "unknown",
+    };
+    let runtime = RuntimeStatus::new(match state {
+        "online" => Connectivity::Online,
+        "offline" => Connectivity::Offline,
+        _ => Connectivity::Unknown,
+    });
+    let available_offline = runtime
+        .capability_state(&CAPABILITIES[0]) == CapabilityState::Ready;
+    let response = format!(
+        "{{\"core\":\"wonder-core\",\"version\":\"{}\",\"connectivity\":\"{}\",\"downloaded_knowledge_available\":{}}}",
+        runtime.core_version, state, available_offline
+    );
+    env.new_string(response)
+        .map(|value| value.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
