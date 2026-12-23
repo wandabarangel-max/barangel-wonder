@@ -13,6 +13,24 @@ pub fn is_near_small_model_target(bytes: u64) -> bool {
     bytes.abs_diff(TARGET_SMALL_MODEL_BYTES) <= SMALL_MODEL_SIZE_TOLERANCE_BYTES
 }
 
+/// Pinned first model candidate selected for the ~100 MB Android target.
+/// The 135M parameter model is a starter assistant, not a full frontier model.
+pub fn starter_model_manifest() -> LocalModel {
+    LocalModel {
+        id: "smollm2-135m-instruct-q4km".into(),
+        name: "SmolLM2 135M Instruct Q4_K_M".into(),
+        version: "c6bd4cde2422fa874953b15ac830fabfae34abcf".into(),
+        format: ModelFormat::Gguf,
+        bytes: 105_486_746,
+        minimum_ram_mb: 1536,
+        context_tokens: 2048,
+        license: "Apache-2.0".into(),
+        source_https: "https://huggingface.co/backpack-run/SmolLM2-135M-Instruct-GGUF/resolve/c6bd4cde2422fa874953b15ac830fabfae34abcf/SmolLM2-135M-Instruct-Q4_K_M.gguf".into(),
+        sha256: "dd18a11b8634d1684448986b8c166f75319f52082d759654aaa8fe5bd2f057e3".into(),
+        state: ModelState::Listed,
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModelState { Listed, DownloadQueued, Downloading, Verifying, Installed, Loading, Ready, Paused, Failed, Removed }
 
@@ -72,6 +90,14 @@ mod tests {
     #[test] fn valid_small_model_is_only_a_candidate() {
         let m=model(); let b=DeviceBudget{total_ram_mb:4096,free_storage_mb:5000};
         assert_eq!(m.assess(b),ModelDecision::SuitableCandidate);
+    }
+    #[test] fn starter_model_manifest_is_pinned_and_near_100_mb() {
+        let model = starter_model_manifest();
+        assert!(model.validate().is_ok());
+        assert!(is_near_small_model_target(model.bytes));
+        assert_eq!(model.format, ModelFormat::Gguf);
+        assert_eq!(model.state, ModelState::Listed);
+        assert!(!model.can_infer());
     }
     #[test] fn rejects_missing_checksum() { let mut m=model(); m.sha256.clear(); assert!(m.validate().is_err()); }
     #[test] fn first_model_catalogue_target_is_about_100_mb() {
