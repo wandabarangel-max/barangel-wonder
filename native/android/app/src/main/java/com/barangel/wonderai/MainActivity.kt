@@ -153,6 +153,54 @@ class MainActivity : Activity() {
 
 
 
+
+    /** User-controlled download of a genuine high-resolution offline media pack. */
+    private fun addMediaPackDownload(parent: LinearLayout) {
+        val panelBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(14, 12, 14, 14)
+            background = background(panel)
+        }
+        panelBox.addView(text("AFRICAN ENGINEERING FIELD LIBRARY", 12f, gold, true))
+        panelBox.addView(text(
+            "Four high-resolution photographs: welding instruction in Tanzania, solar installation in Nigeria, solar irrigation, and structural engineering in Uganda. Approx. 54.6 MB.",
+            12f, ivory
+        ).apply { setPadding(0, 7, 0, 10) })
+        val status = text("Not downloaded · network required once", 11f, muted)
+        val button = Button(this).apply {
+            text = "DOWNLOAD 54.6 MB FOR OFFLINE USE"
+            setOnClickListener {
+                isEnabled = false
+                text = "DOWNLOADING MEDIA…"
+                status.text = "Preparing downloads…"
+                MediaPackDownloader.download(
+                    this@MainActivity,
+                    { done, total ->
+                        status.text = String.format(
+                            java.util.Locale.US,
+                            "Saved %.1f MB of %.1f MB",
+                            done / 1_000_000.0,
+                            total / 1_000_000.0
+                        )
+                    },
+                    { outcome ->
+                        isEnabled = true
+                        if (outcome.isSuccess) {
+                            text = "MEDIA PACK READY · DOWNLOAD AGAIN"
+                            status.text = "Available offline in Wonder AI · app-private media library"
+                        } else {
+                            text = "RETRY MEDIA PACK DOWNLOAD"
+                            status.text = "Download paused or failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
+                        }
+                    }
+                )
+            }
+        }
+        panelBox.addView(button)
+        panelBox.addView(status.apply { setPadding(0, 8, 0, 0) })
+        parent.addView(panelBox, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+    }
+
     /**
      * Reads the canonical course list from Rust through JNI and renders it
      * natively. The source of truth remains the repository curriculum JSON.
@@ -283,6 +331,11 @@ class MainActivity : Activity() {
         if (item.id == "technology" || item.id == "workshops") {
             addHeading(body, "ENGINEERING WORKBENCH · LIVE CALCULATORS")
             body.addView(EngineeringWorkbench.build(this, panel, ivory, gold, muted))
+        }
+
+        if (item.id == "workshops" || item.id == "technology") {
+            addHeading(body, "OFFLINE MEDIA PACK · 54.6 MB")
+            addMediaPackDownload(body)
         }
 
         if (item.id in listOf("workshops", "creation", "university", "technology", "library")) {
