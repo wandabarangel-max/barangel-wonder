@@ -4,6 +4,15 @@
 
 use crate::{DeviceBudget, ModelFit, ModelFormat};
 
+/// First on-device model size target: approximately 100 decimal megabytes.
+/// This is a catalogue target, not a promise about peak RAM consumption.
+pub const TARGET_SMALL_MODEL_BYTES: u64 = 100_000_000;
+pub const SMALL_MODEL_SIZE_TOLERANCE_BYTES: u64 = 20_000_000;
+
+pub fn is_near_small_model_target(bytes: u64) -> bool {
+    bytes.abs_diff(TARGET_SMALL_MODEL_BYTES) <= SMALL_MODEL_SIZE_TOLERANCE_BYTES
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModelState { Listed, DownloadQueued, Downloading, Verifying, Installed, Loading, Ready, Paused, Failed, Removed }
 
@@ -55,7 +64,7 @@ mod tests {
     use super::*;
     fn model() -> LocalModel {
         LocalModel { id:"barangel-small-1".into(), name:"barAngel Small".into(), version:"0.1".into(),
-            format:ModelFormat::Gguf, bytes:700_000_000, minimum_ram_mb:3072, context_tokens:2048,
+            format:ModelFormat::Gguf, bytes:TARGET_SMALL_MODEL_BYTES, minimum_ram_mb:3072, context_tokens:2048,
             license:"Apache-2.0".into(), source_https:"https://models.example/model.gguf".into(),
             sha256:"a".repeat(64), state:ModelState::Installed }
     }
@@ -65,4 +74,9 @@ mod tests {
         assert_eq!(m.assess(b),ModelDecision::SuitableCandidate);
     }
     #[test] fn rejects_missing_checksum() { let mut m=model(); m.sha256.clear(); assert!(m.validate().is_err()); }
+    #[test] fn first_model_catalogue_target_is_about_100_mb() {
+        assert!(is_near_small_model_target(100_000_000));
+        assert!(is_near_small_model_target(115_000_000));
+        assert!(!is_near_small_model_target(700_000_000));
+    }
 }
