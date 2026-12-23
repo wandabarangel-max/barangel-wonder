@@ -1,0 +1,16 @@
+[package]
+name = "wonder-core"
+version = "0.1.0"
+edition = "2021"
+description = "Offline-first native core for barAngel Wonder AI"
+license = "Apache-2.0"
+
+[lib]
+name = "wonder_core"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+android-jni = []
+
+[dependencies]
