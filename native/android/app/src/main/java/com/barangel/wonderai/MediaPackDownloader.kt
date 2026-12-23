@@ -69,7 +69,7 @@ object MediaPackDownloader {
                 var completed = 0L
                 for (asset in africanEngineeringPack) {
                     val destination = File(directory, asset.fileName)
-                    if (!destination.isFile || destination.length() < 100_000L) {
+                    if (!destination.isFile || destination.length() < (asset.estimatedBytes * 9L / 10L)) {
                         val url = URL(asset.downloadUrl)
                         require(url.protocol == "https" && url.host in allowedHosts) {
                             "Unapproved media source"
@@ -105,7 +105,7 @@ object MediaPackDownloader {
                                     }
                                 }
                             }
-                            require(temp.length() > 100_000L) { "Downloaded media file is unexpectedly small" }
+                            require(temp.length() >= (asset.estimatedBytes * 9L / 10L)) { "Downloaded media file is incomplete or unexpectedly small" }
                             if (!temp.renameTo(destination)) {
                                 temp.copyTo(destination, overwrite = true)
                                 temp.delete()
