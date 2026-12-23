@@ -2,6 +2,8 @@
 //! and desktop companions. This crate deliberately does not claim root access,
 //! model execution, or device repair; those capabilities require explicit,
 //! separately permissioned adapters.
+
+pub mod content;
 use std::fmt;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
