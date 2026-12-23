@@ -417,6 +417,8 @@ class MainActivity : Activity() {
                 addCard(body, "Provider manager",
                     "Add OpenAI-compatible providers, store API keys with Android Keystore encryption and test HTTPS connections.")
                 body.addView(ProviderSettingsView.build(this, panel, ivory, gold, muted))
+                addHeading(body, "CHAT WITH YOUR CONNECTED AI")
+                body.addView(NativeAiChatView.build(this, panel, ivory, gold, muted))
             }
             "university" -> {
                 addCard(body, "Offline course catalogue",
