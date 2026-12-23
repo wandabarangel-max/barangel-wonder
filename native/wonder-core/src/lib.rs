@@ -81,9 +81,59 @@ impl fmt::Display for ModelManifestError {
 }
 impl std::error::Error for ModelManifestError {}
 
+
+
+/// Hardware budget supplied by the user or measured by the native Android
+/// adapter. Values are estimates until the adapter reads live device state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DeviceBudget {
+    pub total_ram_mb: u32,
+    pub free_storage_mb: u64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ModelFit {
+    GoodCandidate,
+    StorageConstrained,
+    MemoryUnverified,
+    TooLarge,
+}
+
+impl DeviceBudget {
+    /// Conservative first-pass gate, not a performance guarantee. The app
+    /// keeps storage headroom for Android, downloads and user documents.
+    pub fn assess_model(&self, model_bytes: u64) -> ModelFit {
+        const STORAGE_RESERVE_MB: u64 = 2048;
+        const MAX_INITIAL_MODEL_MB: u64 = 1536;
+        if self.total_ram_mb == 0 { return ModelFit::MemoryUnverified; }
+        let model_mb = (model_bytes.saturating_add(1_048_575)) / 1_048_576;
+        if model_mb > MAX_INITIAL_MODEL_MB { return ModelFit::TooLarge; }
+        if self.free_storage_mb < model_mb.saturating_add(STORAGE_RESERVE_MB) {
+            return ModelFit::StorageConstrained;
+        }
+        if self.total_ram_mb < 4096 { return ModelFit::MemoryUnverified; }
+        ModelFit::GoodCandidate
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test] fn four_gb_phone_accepts_only_small_models_with_headroom() {
+        let phone = DeviceBudget { total_ram_mb: 4096, free_storage_mb: 5120 };
+        assert_eq!(phone.assess_model(1_000_000_000), ModelFit::GoodCandidate);
+        assert_eq!(phone.assess_model(2_000_000_000), ModelFit::TooLarge);
+    }
+    #[test] fn storage_reserve_is_protected() {
+        let phone = DeviceBudget { total_ram_mb: 4096, free_storage_mb: 2500 };
+        assert_eq!(phone.assess_model(1_000_000_000), ModelFit::StorageConstrained);
+    }
+    #[test] fn unknown_ram_never_gets_a_positive_fit() {
+        let phone = DeviceBudget { total_ram_mb: 0, free_storage_mb: 9000 };
+        assert_eq!(phone.assess_model(300_000_000), ModelFit::MemoryUnverified);
+    }
+
     #[test] fn offline_knowledge_remains_available() {
         let s = RuntimeStatus::new(Connectivity::Offline);
         assert_eq!(s.capability_state(&CAPABILITIES[0]), CapabilityState::Ready);
