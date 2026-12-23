@@ -106,6 +106,12 @@ Root is not an ordinary app permission. Standard Android apps cannot silently ga
 - Prefer Android Debug Bridge, recovery tools and manufacturer-supported repair paths for device maintenance.
 - Never promise that Wonder can repair every phone or bypass manufacturer restrictions.
 
+## Device Laboratory: diagnostics, repair and optional root
+
+The Android app includes a dedicated Device Laboratory for the owner's own phone or devices they are authorised to service. Standard diagnostics and Wonder-owned data backup work without root. ADB/recovery assistance requires owner-initiated pairing. Root-only features are available only when the device is already legitimately rooted and its root manager grants permission.
+
+The root bridge must be a separate native Kotlin service, not a JavaScript shell. It accepts structured allowlisted operations only; it must never execute arbitrary commands from a webpage, AI response, downloaded resource or agent. Every root task shows the exact command, target, impact, risk and rollback plan, then requires explicit approval. It records command outcome and supports cancellation where safe. Device/build mismatch blocks repair recipes. Start with detection and read-only probes on dedicated test hardware before adding reversible repair actions. No hidden rooting, exploit chains, automatic bootloader changes, silent partition writes or access-control bypasses. Full design and acceptance criteria: docs/WONDER-ANDROID-DEVICE-REPAIR-AND-ROOT-LAB.md.
+
 ## Open-source integration shortlist
 
 These are candidates to evaluate and bind through adapters; they are not automatically installed or endorsed. Confirm current licence, maintenance, Android support, model/data terms and security before shipping.
