@@ -30,9 +30,12 @@ Existing view IDs, routes, content stores, backend integrations and user data ar
 5. Native downloads, exports and sharing should use Android file/share interfaces.
 6. Video resources should open in the embedded player when supported, not merely open a channel information page.
 7. Search should span courses, videos, library resources, research and projects, with clear source and playback/open actions.
-8. A future app command centre should provide a single search and launch surface across all spaces, without duplicating or replacing their existing implementations.
-9. Android back, keyboard, screen size, accessibility and safe-area behaviour must be tested on a physical device.
-10. App-only enhancements must not leak into or regress the website experience.
+8. An app command centre should provide a single search and launch surface across all spaces, without duplicating or replacing their existing implementations.
+9. The AI Engine & Agent Hub must preserve existing website AI modes and media-generation routes, while adding secure provider/API management, local model management, agent creation and controlled tool integrations. See `docs/WONDER-AI-ENGINE-AND-AGENT-HUB.md`.
+10. API keys must never be bundled in the app or website source; use server-managed secrets or Android Keystore-backed storage for user-owned keys.
+11. The barAngel model programme must support licensed data curation, provenance, evaluation, fine-tuning on suitable hardware and tested quantised mobile releases.
+12. Android back, keyboard, screen size, accessibility and safe-area behaviour must be tested on a physical device.
+13. App-only enhancements must not leak into or regress the website experience.
 
 ## Release gates
 
