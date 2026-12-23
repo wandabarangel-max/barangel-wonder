@@ -34,7 +34,7 @@ object LocalModelDownloader {
             try {
                 val directory = File(appContext.filesDir, "models/verified").apply { mkdirs() }
                 val destination = File(directory, model.fileName)
-                if (destination.isFile && destination.length() == model.expectedBytes) {
+                if (destination.isFile && destination.length() >= model.expectedBytes * 95L / 100L) {
                     val existingHash = sha256(destination)
                     require(existingHash.equals(model.sha256, ignoreCase = true)) {
                         "Existing model checksum does not match; refusing to load it"
