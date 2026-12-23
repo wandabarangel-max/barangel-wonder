@@ -404,7 +404,7 @@ class MainActivity : Activity() {
         when (item.id) {
             "ai-lab" -> {
                 addCard(body, "Local Model 001 · target ~100 MB",
-                    "Small quantized on-device model for offline assistance. Download manager and inference runtime are still being implemented.")
+                    "The pinned ~100 MB GGUF model can be downloaded and SHA-256 verified. llama.cpp Android loading and inference are the next integration stage.")
                 addCard(body, "Model lifecycle",
                     "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
                 addCard(body, "Model development",
@@ -419,7 +419,7 @@ class MainActivity : Activity() {
             }
             "university" -> {
                 addCard(body, "Offline course catalogue",
-                    "Canonical barAngel curriculum and practical-course data are embedded in the Rust core. Native lesson browsing and progress tracking are next.")
+                    "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Lesson progress and note persistence are next.")
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
                 addCourseCatalog(body)
@@ -428,10 +428,58 @@ class MainActivity : Activity() {
                 addCard(body, "Invention lifecycle",
                     "Imagine → research → discover → conceptualise → design → calculate → simulate → experiment → prototype → manufacture → test → improve.")
                 addCard(body, "Engineering tools",
-                    "Calculation workspace, CAD integration and simulation interfaces are planned as connected tools.")
+                    "Four live engineering calculators are available below. CAD integration and simulation interfaces are the next connected tools.")
             }
-            else -> addCard(body, "Destination foundation",
-                "This native destination is registered in the shared application architecture. Its functional tools and content screens are being built in stages.")
+            "workshops" -> {
+                addCard(body, "Practical workshop pathway",
+                    "Identify the task → select tools and materials → inspect hazards → prepare the work → practise the process → measure quality → document the result.")
+                addCard(body, "Craft and fabrication",
+                    "Welding, fitting, machining, carpentry, ceramics, textiles, masonry, agricultural machinery and Bezalel-inspired craftsmanship.")
+            }
+            "research" -> {
+                addCard(body, "Research workflow",
+                    "Ask a clear question → collect primary sources → compare evidence → separate observation from interpretation → record uncertainty → publish findings.")
+                addCard(body, "Research notebook",
+                    "A structured notebook for sources, calculations, experiments and discoveries is planned for the persistent workspace.")
+            }
+            "kingdom" -> {
+                addCard(body, "Kingdom stewardship",
+                    "Faith, wisdom, excellence and service guide projects in education, enterprise, infrastructure, technology and community development.")
+                addCard(body, "Project portfolio",
+                    "Connect inventions and university projects to real needs, prototypes, manufacturing plans and measurable service outcomes.")
+            }
+            "cinematic" -> {
+                addCard(body, "Story worlds",
+                    "Develop characters, places, histories, story arcs, visual references, storyboards and production plans for the barAngel Cinematic Universe.")
+                addCard(body, "Creation pipeline",
+                    "Concept → script → storyboard → visual development → sound → edit → review → release.")
+            }
+            "digital" -> {
+                addCard(body, "Connected digital spaces",
+                    "A shared identity, saved projects, learning records, media library and AI assistance connect the Wonder AI experiences.")
+                addCard(body, "Interactive environments",
+                    "Virtual labs, simulations, 3D spaces and games are developed as connected experiences rather than separate applications.")
+            }
+            "creation" -> {
+                addCard(body, "Media and creation studio",
+                    "Organise image references, visual lessons, storyboards, design assets and original media projects.")
+                addCard(body, "Media ownership",
+                    "Import your own images and files into the private library; source and licence details remain attached to external media.")
+            }
+            "library" -> {
+                addCard(body, "Offline knowledge",
+                    "The canonical barAngel knowledge, university curriculum and practical-course catalogue are embedded in the Rust core.")
+                addCard(body, "Media and documents",
+                    "The private media pack and image cache store downloaded resources for offline use. Search indexing and document import are next.")
+            }
+            "shamayim" -> {
+                addCard(body, "SHAMAYIM foundation",
+                    "Faith, wisdom, creative purpose, stewardship and excellence guide the barAngel ecosystem.")
+                addCard(body, "Biblical craftsmanship",
+                    "Study Bezalel, skilled workmanship, materials, design, construction and the relationship between wisdom and making.")
+            }
+            else -> addCard(body, "Wonder AI workspace",
+                "Return to the central intelligence environment to connect research, learning, invention and creative work.")
         }
 
         if (item.id == "technology" || item.id == "workshops") {
