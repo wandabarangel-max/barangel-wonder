@@ -4,6 +4,7 @@ import { Browser } from '@capacitor/browser';
 import { Network } from '@capacitor/network';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { Device } from '@capacitor/device';
 import * as THREE from 'three';
 import { createClient } from '@supabase/supabase-js';
 
@@ -40,6 +41,23 @@ if (Capacitor.isNativePlatform()) {
     isNative: true,
     loadThree: async () => THREE,
     getNetwork: () => ({ connected, connectionType }),
+    getDeviceInfo: async () => {
+      const [info, battery] = await Promise.all([
+        Device.getInfo(),
+        Device.getBatteryInfo().catch(() => ({ batteryLevel: null, isCharging: null }))
+      ]);
+      return {
+        platform: info.platform,
+        model: info.model,
+        manufacturer: info.manufacturer,
+        operatingSystem: info.operatingSystem,
+        osVersion: info.osVersion,
+        isVirtual: info.isVirtual,
+        webViewVersion: info.webViewVersion,
+        batteryLevel: battery.batteryLevel,
+        isCharging: battery.isCharging
+      };
+    },
     openExternal: async url => {
       const parsed = new URL(String(url), location.href);
       if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('Only web links can be opened in the in-app browser.');
