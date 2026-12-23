@@ -451,6 +451,60 @@
         "small workshop product costing and pricing lesson",
         "craft product finishing packaging photography tutorial"
       ]
+    },
+    {
+      "id": "craft-blacksmithing",
+      "track": "Craft",
+      "title": "Blacksmithing and forge practice",
+      "level": "Beginner to artisan",
+      "outcome": "Study forge craft, metal behaviour, hand-tool control and safe supervised demonstrations.",
+      "modules": [
+        "History of African blacksmithing and community toolmaking",
+        "Forge layout, fuel, airflow and professional safety systems",
+        "Iron and steel behaviour under heat: colour, scale and deformation concepts",
+        "Hammer control, anvil surfaces and basic forming vocabulary",
+        "Drawing out, upsetting, bending and twisting shown through demonstrations",
+        "Tool steels, simple tool forms and handle design",
+        "Heat treatment concepts, inspection and maintenance",
+        "Capstone: document a supervised demonstration and design a simple non-critical forged object"
+      ],
+      "practical": [
+        "Create a labelled forge-tool and safety diagram",
+        "Practise hammer-control movements with a cold safe material",
+        "Prepare a process journal from an instructor-led demonstration"
+      ],
+      "video_queries": [
+        "African blacksmithing forge traditional craft documentary",
+        "blacksmith hammer control forging demonstration safety",
+        "blacksmith drawing out upsetting bending explained"
+      ]
+    },
+    {
+      "id": "craft-textile-sewing",
+      "track": "Craft",
+      "title": "Textile craft and machine sewing",
+      "level": "Beginner to artisan",
+      "outcome": "Learn fibre, fabric, pattern, hand stitching and machine sewing from first principles.",
+      "modules": [
+        "African textile traditions, motifs, weaving and cultural meaning",
+        "Fibres, yarns, woven and knitted fabrics: structure and properties",
+        "Needles, thread, scissors, measuring tools and sewing-machine parts",
+        "Hand stitches, seams, hems and edge finishing",
+        "Machine setup, threading, tension and safe operation",
+        "Pattern drafting, body or product measurements and fabric layout",
+        "Garment, bag and utility-product construction",
+        "Repair, finishing, quality checks and small production planning"
+      ],
+      "practical": [
+        "Make a stitch sampler",
+        "Draft a simple pouch pattern",
+        "Sew and inspect a reusable bag or protective cover"
+      ],
+      "video_queries": [
+        "African textile weaving traditions documentary",
+        "sewing machine threading tension beginner demonstration",
+        "beginner sewing seams hems pattern drafting practical"
+      ]
     }
   ]
 }
