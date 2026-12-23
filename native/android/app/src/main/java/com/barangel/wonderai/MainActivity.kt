@@ -104,6 +104,8 @@ class MainActivity : Activity() {
 
     private fun showHome() {
         val body = column()
+        val hero = ImageView(this).apply { setImageResource(R.drawable.hero_tech); scaleType = ImageView.ScaleType.CENTER_CROP; contentDescription = "Wonder AI technology environment" }
+        body.addView(hero, LinearLayout.LayoutParams(-1, 190).apply { bottomMargin = 16 })
         body.addView(text("BARANGEL  ·  SHAMAYIM", 11f, gold, true))
         body.addView(text("Wonder AI", 34f, ivory, true).apply { setPadding(0, 5, 0, 2) })
         body.addView(text("INTELLIGENCE  /  LEARNING  /  INVENTION  /  CREATION", 9f, muted, true))
@@ -241,6 +243,9 @@ class MainActivity : Activity() {
         body.addView(text("BARANGEL  /  ${item.group}", 10f, gold, true))
         body.addView(text(item.title, 27f, ivory, true).apply { setPadding(0, 7, 0, 5) })
         body.addView(text(item.description, 14f, muted))
+        val artworkId = when (item.id) { "ai-lab" -> R.drawable.tech_ai; "technology" -> R.drawable.afro_supercar; "workshops", "university" -> R.drawable.barangel_lab; "cinematic", "digital", "kingdom" -> R.drawable.supercar_metropolis_39883511352cdb34; "wonder" -> R.drawable.wonder_ai; else -> R.drawable.hero_tech }
+        val artwork = ImageView(this).apply { setImageResource(artworkId); scaleType = ImageView.ScaleType.CENTER_CROP; contentDescription = item.title }
+        body.addView(artwork, LinearLayout.LayoutParams(-1, 165).apply { topMargin = 12; bottomMargin = 8 })
         addHeading(body, "WORKSPACE")
 
         when (item.id) {
