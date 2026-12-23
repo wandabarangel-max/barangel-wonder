@@ -1,6 +1,10 @@
 # barAngel Wonder AI — Android
 
-The Android app is a dedicated mobile product built with a native Android shell, an app-specific Wonder AI command-centre home, and native Android services. It reuses the existing website's proven learning, research and creative modules as bundled local resources, but adds an app-only interface and device capabilities. Android-only changes live under `mobile/` and do not modify the production website.
+## Implementation status — important distinction
+
+The current `mobile/` build is an **interim Capacitor application**: its UI runtime is bundled web technology inside Android WebView, with selected Capacitor native plugins. It is not yet the intended fully native Kotlin + Rust application. The native implementation is now being started separately under `native/android/`, with shared Rust core code under `native/wonder-core/`. Do not label an APK from the current Capacitor workflow as the completed Kotlin/Rust app.
+
+The target product is a native Android application whose screens and navigation are implemented in Kotlin and whose shared domain/core logic is implemented in Rust through JNI. The website remains an untouched source of existing feature behaviour, content, media and design reference; its HTML/JavaScript is not the native app UI.
 
 ## Online and offline behaviour
 
