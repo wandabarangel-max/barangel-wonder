@@ -21,7 +21,7 @@ object EngineeringWorkbench {
     private fun field(activity: Activity, hint: String, muted: Int, ivory: Int): EditText =
         EditText(activity).apply {
             this.hint = hint
-            hintTextColors = android.content.res.ColorStateList.valueOf(muted)
+            setHintTextColor(android.content.res.ColorStateList.valueOf(muted))
             setTextColor(ivory)
             textSize = 14f
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or
