@@ -110,6 +110,18 @@ Bible/craft inspiration can inform purpose and creative practice; technical perf
 - **CREATION:** invention, design exploration, original work, prototyping and experimentation.
 - **CINEMATIC:** storytelling, world-building, film and immersive presentation.
 
+## Native Android implementation boundary
+
+The intended Android deliverable is a native Kotlin + Rust application, not a website wrapped in a WebView.
+
+- Kotlin owns Android lifecycle, native UI/navigation, permissions, notifications, media/file access, device integration and platform services.
+- Rust owns portable domain logic, capability policy, data validation, model/resource policy and performance-sensitive shared services.
+- JNI is a narrow boundary between Kotlin and Rust; native libraries are built per Android ABI with the Android NDK.
+- AI provider calls use authenticated backend/provider adapters. Provider secrets must never be embedded in the APK.
+- Local model support is a separate runtime integration with explicit RAM, storage, licence and device compatibility checks.
+- The existing Capacitor package under mobile/ is an interim compatibility/build path, not the finished native Kotlin/Rust app.
+- Native source begins under native/android/ and native/wonder-core/. Do not claim native app completion until Gradle builds the Kotlin app, Rust JNI libraries are packaged for supported ABIs, and the app is tested on emulator and physical Android hardware.
+
 ## 8. Wonder AI and technology architecture
 
 Preserve the existing Wonder AI chat, study and creative modes, AI providers, API Manager, research/browser features, agents, memory, image/video tools, backend and account integrations.
