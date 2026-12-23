@@ -322,5 +322,22 @@
       "Do not invent founder biography, physical traits, achievements, offices, institutions or completed inventions.",
       "Treat generated assistant ideas as proposals until accepted by the project owner."
     ]
+  },
+  "education_and_resource_standard": {
+    "teaching": "First-principles, clear and professional teaching. Assume a learner may be starting from zero; define terms, explain why a topic matters, connect it to real systems and progress toward advanced theory.",
+    "lesson_components": [
+      "big-picture overview",
+      "plain-language definitions",
+      "labelled diagrams and visual explanations",
+      "formulas with every symbol and SI unit explained",
+      "worked calculations with checks",
+      "real applications and case studies",
+      "practical activities and safety notes",
+      "recap, recall questions and exam-style practice",
+      "advanced enrichment clearly separated from core curriculum"
+    ],
+    "visual_first": "Prefer visual explanations, real engineering photographs, labelled diagrams, infographics, and useful video demonstrations where they improve understanding. Use sourced or owner-approved assets with provenance and licence metadata. Do not invent image URLs or imply an image is licensed merely because it is visible.",
+    "resource_discovery": "Search and organise open textbooks, official manuals, research papers, engineering demonstrations, public learning libraries and owner-approved media. Preserve source links and metadata; do not redistribute copyrighted works without permission.",
+    "african_context": "Where relevant, connect engineering and technology to African contexts, local needs, available skills, repairability, affordability, manufacturing capacity and sustainable opportunity without assuming all African communities are alike."
   }
 }
