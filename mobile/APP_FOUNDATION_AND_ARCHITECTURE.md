@@ -1,5 +1,20 @@
 # Wonder AI Android — Parent Vision and Build Contract
 
+## 0. First delivery — Wonder AI by barAngel Android app
+
+**Immediate product priority: finish the Wonder AI Android application itself.** The wider barAngel vision has several connected layers and long-term projects, but they are not separate first-release products competing for attention.
+
+For the first delivery:
+- The product name and installable application are **Wonder AI by barAngel**.
+- Wonder AI chat, intelligence, research, model/API management, agents, memory, creation tools, user settings, saved work, connectivity and reliable navigation are the core product.
+- The SHAMAYIM/barAngel identity and the earlier website-inspired Android design are the app's visual and experience foundation.
+- University, Technology/Inventor's Laboratory, Kingdom, Cinematic and Digital Universe experiences are integrated destinations/modules inside the app. They are not allowed to displace or fragment the Wonder AI core.
+- Build and validate the application shell, chat experience, navigation, existing AI integrations, persistence, media handling, offline behaviour and Android installation before expanding deeply into every connected destination.
+- New modules must plug into the app through clear interfaces and must not duplicate the core, create parallel app identities or break existing working features.
+- Keep the production website untouched during this Android phase.
+
+The overall vision remains intact. This is a sequencing decision: **one finished, dependable Wonder AI application first; progressively deeper connected worlds and systems inside it afterwards.**
+
 Status: working product foundation  
 Authority: owner-provided project canon in `data/barangel_knowledge.json`, `docs/BARANGEL-CANON-AND-PROJECT-ATLAS.md`, existing Wonder AI architecture, and the owner's Android-app instructions.
 
