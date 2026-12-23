@@ -1,0 +1,68 @@
+//! Offline model catalogue, compatibility checks and download lifecycle.
+//! Actual inference backends are adapters; this module never claims a model
+//! is runnable until it has been downloaded, verified and loaded successfully.
+
+use crate::{DeviceBudget, ModelFit, ModelFormat};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ModelState { Listed, DownloadQueued, Downloading, Verifying, Installed, Loading, Ready, Paused, Failed, Removed }
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LocalModel {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub format: ModelFormat,
+    pub bytes: u64,
+    pub minimum_ram_mb: u32,
+    pub context_tokens: u32,
+    pub license: String,
+    pub source_https: String,
+    pub sha256: String,
+    pub state: ModelState,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ModelDecision { SuitableCandidate, StorageInsufficient, RamInsufficient, InvalidManifest }
+
+impl LocalModel {
+    pub fn validate(&self) -> Result<(), &'static str> {
+        if self.id.trim().is_empty() || self.name.trim().is_empty() { return Err("model identity is required"); }
+        if self.bytes == 0 || self.context_tokens == 0 { return Err("model size and context must be known"); }
+        if !self.source_https.starts_with("https://") { return Err("model source must use HTTPS"); }
+        if self.license.trim().is_empty() { return Err("model license is required"); }
+        if self.sha256.len() != 64 || !self.sha256.chars().all(|c| c.is_ascii_hexdigit()) { return Err("a SHA-256 checksum is required"); }
+        Ok(())
+    }
+
+    /// Conservative device check. Candidate status is not a speed guarantee.
+    pub fn assess(&self, budget: DeviceBudget) -> ModelDecision {
+        if self.validate().is_err() { return ModelDecision::InvalidManifest; }
+        match budget.assess_model(self.bytes) {
+            ModelFit::StorageConstrained => ModelDecision::StorageInsufficient,
+            ModelFit::TooLarge => ModelDecision::RamInsufficient,
+            ModelFit::MemoryUnverified => ModelDecision::RamInsufficient,
+            ModelFit::GoodCandidate if budget.total_ram_mb < self.minimum_ram_mb => ModelDecision::RamInsufficient,
+            ModelFit::GoodCandidate => ModelDecision::SuitableCandidate,
+        }
+    }
+
+    pub fn can_infer(&self) -> bool { self.state == ModelState::Ready }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn model() -> LocalModel {
+        LocalModel { id:"barangel-small-1".into(), name:"barAngel Small".into(), version:"0.1".into(),
+            format:ModelFormat::Gguf, bytes:700_000_000, minimum_ram_mb:3072, context_tokens:2048,
+            license:"Apache-2.0".into(), source_https:"https://models.example/model.gguf".into(),
+            sha256:"a".repeat(64), state:ModelState::Installed }
+    }
+    #[test] fn installed_is_not_ready_until_loaded() { assert!(!model().can_infer()); }
+    #[test] fn valid_small_model_is_only_a_candidate() {
+        let m=model(); let b=DeviceBudget{total_ram_mb:4096,free_storage_mb:5000};
+        assert_eq!(m.assess(b),ModelDecision::SuitableCandidate);
+    }
+    #[test] fn rejects_missing_checksum() { let mut m=model(); m.sha256.clear(); assert!(m.validate().is_err()); }
+}
