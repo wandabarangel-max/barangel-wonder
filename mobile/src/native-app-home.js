@@ -66,6 +66,7 @@ export function installNativeAppHome() {
       '<button class="ba-app-card" data-native-go="kingdom"><span class="glyph">♛</span><b>barAngel Kingdom</b><small>Purpose, institutions, service and the long-term vision.</small></button>' +
       '<button class="ba-app-card" data-native-go="mediahub"><span class="glyph">▷</span><b>Learning Media</b><small>Videos, demonstrations and visual explanations.</small></button>' +
       '<button class="ba-app-card" data-native-go="library"><span class="glyph">▤</span><b>Knowledge Library</b><small>Learning resources, references and saved work.</small></button>' +
+      '<button class="ba-app-card featured" data-native-media-open><span class="glyph">▧</span><b>My Media & Gallery</b><small>Browse website visuals and add your own photos and videos.</small></button>' +
       '<button class="ba-app-card" data-native-device-lab><span class="glyph">⌘</span><b>Device Laboratory</b><small>Android health, diagnostics, backups and optional root tools.</small></button>' +
       '</div></section>' +
       '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Engineering comes alive</h2><small>Learn · Design · Build</small></div><div class="ba-app-grid">' +
@@ -97,6 +98,10 @@ export function installNativeAppHome() {
       const route = go.getAttribute('data-native-go');
       if (route && document.getElementById('v-' + route)) BW.go(route);
       else BW.toast && BW.toast('This section is still being prepared.');
+      return;
+    }
+    if (event.target.closest('[data-native-media-open]')) {
+      window.BA_MEDIA?.open();
       return;
     }
     if (event.target.closest('[data-native-device-lab]')) {
