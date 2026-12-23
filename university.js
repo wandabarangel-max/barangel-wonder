@@ -36,6 +36,20 @@
   const modules = () => Object.entries(TRACKS).flatMap(([t, arr]) => arr.map((title, i) => ({ id: t + (i + 1), track: t, title })));
   const ALL = modules();
 
+  // Extended practical course catalogue: detailed African craft and Bible-inspired
+  // pathways are loaded from data, keeping the main University module list lightweight.
+  let practicalCatalogPromise;
+  const practicalCatalog = () => {
+    if (!practicalCatalogPromise) practicalCatalogPromise = fetch('data/barangel_craft_bible_courses.json')
+      .then(response => response.ok ? response.json() : null).catch(() => null);
+    return practicalCatalogPromise;
+  };
+  const practicalCourse = async id => {
+    const data = await practicalCatalog();
+    return data?.courses?.find(course => course.track + (TRACKS[course.track]?.indexOf(course.title) + 1) === id) ||
+      data?.courses?.find(course => course.track + (TRACKS[course.track]?.findIndex(title => title === course.title) + 1) === id) || null;
+  };
+
   /* ---------- SM-2 flashcards ---------- */
   function sm2(card, q) {
     let { ef = 2.5, n = 0, ival = 0 } = card;
@@ -114,7 +128,7 @@
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
         const id = t + (i + 1), d = started[id];
         const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
-        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
+        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button>${['Craft','BibleStudies'].includes(t) ? '<button class="btn sm" data-course-media="' + id + '">Course & videos</button>' : ''}</div></div></article>`;
       }).join('');
       hydrateCourseImages(root, t);
       root.dataset.track = t;
@@ -129,6 +143,17 @@
         const topic = 'Act as the barAngel Virtual University ' + level + ' Engineering Study Tutor. Teach my chosen subject at ' + level + ' level. ' + guidance + ' Ask which subject I want to study, then teach from the big picture with labelled diagrams, worked examples and questions.';
         if (BW.researchWorkspace) return BW.researchWorkspace.openBot(topic, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
         return BW.chat.open({name: level + ' Engineering Tutor',mode:'study',prompt:topic,send:true});
+      }
+      const courseMedia = e.target.closest('[data-course-media]');
+      if (courseMedia) {
+        const course = await practicalCourse(courseMedia.dataset.courseMedia);
+        if (!course) { BW.toast('The detailed practical course is not available offline yet.'); return; }
+        const links = (course.video_queries || []).map(query => '<a class="item" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(query) + '" target="_blank" rel="noopener noreferrer"><b>Find demonstration videos</b><small class="mut">' + esc(query) + '</small></a>').join('');
+        const modules = (course.modules || []).map((item, index) => '<div class="item"><b>' + String(index + 1).padStart(2, '0') + '. ' + esc(item) + '</b></div>').join('');
+        const projects = (course.practical || []).map(item => '<li>' + esc(item) + '</li>').join('');
+        const scriptures = (course.scripture || []).length ? '<p class="mut"><b>Scripture study:</b> ' + esc(course.scripture.join(' · ')) + '</p>' : '';
+        BW.sheet('<span class="badge">PRACTICAL COURSE PATHWAY</span><h3>' + esc(course.title) + '</h3><p class="mut">' + esc(course.outcome || '') + '</p>' + scriptures + '<h4>Learning sequence</h4><div class="list">' + modules + '</div><h4>Hands-on projects</h4><ul>' + projects + '</ul><h4>Video discovery</h4><p class="mut">Searches are specific to this course and open video results—not channel information pages. Check the creator, safety and source before following a demonstration.</p><div class="list">' + links + '</div>');
+        return;
       }
       const l = e.target.closest('[data-lesson]');
       if (l) return lesson(ALL.find(m => m.id === l.dataset.lesson));
