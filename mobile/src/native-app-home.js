@@ -56,9 +56,9 @@ export function installNativeAppHome() {
       '<div class="ba-app-actions"><button class="ba-app-btn" data-native-go="wonder">✦ Talk to Wonder AI</button><button class="ba-app-btn secondary" data-native-go="university">Enter the University</button></div></section>' +
       '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Your command centre</h2><small>Explore the platform</small></div><div class="ba-app-grid">' +
       '<button class="ba-app-card featured" data-native-go="wonder"><span class="glyph">✦</span><b>Wonder AI</b><small>Ask, reason, research, study and create with AI.</small></button>' +
-      '<button class="ba-app-card featured" data-native-practical-university><span class="glyph">⚒</span><b>Practical University</b><small>Hands-on automotive, EV, generators, electronics, welding, machining, crafts and more.</small></button>' +
+      '<button class="ba-app-card featured" data-native-practical-university><span class="glyph">⚒</span><b>Practical University</b><small>Hands-on engineering, sciences, machine design, electronics, energy, fabrication, agriculture, water, crafts, robotics, computing and mobility.</small></button>' +
       '<button class="ba-app-card featured" data-native-go="university"><span class="glyph">⌂</span><b>barAngel University</b><small>Courses, lessons, assessments and guided study.</small></button>' +
-      '<button class="ba-app-card" data-native-go="technology"><span class="glyph">⚙</span><b>Engineering Centre</b><small>Design, calculate, model and develop inventions.</small></button>' +
+      '<button class="ba-app-card" data-native-go="technology"><span class="glyph">⚙</span><b>Engineering Centre</b><small>Explore every engineering discipline; design, calculate, model and develop original inventions.</small></button>' +
       '<button class="ba-app-card" data-native-go="workshops"><span class="glyph">⚒</span><b>Workshops & Labs</b><small>Mechanical, electrical, CAD, Python and practical builds.</small></button>' +
       '<button class="ba-app-card" data-native-go="workspace"><span class="glyph">⌕</span><b>Research Centre</b><small>Investigate ideas, sources, materials and technologies.</small></button>' +
       '<button class="ba-app-card" data-native-go="agents"><span class="glyph">◈</span><b>AI Research Lab</b><small>Specialist agents, AI systems and model experiments.</small></button>' +
@@ -71,7 +71,7 @@ export function installNativeAppHome() {
       '<button class="ba-app-card" data-native-device-lab><span class="glyph">⌘</span><b>Device Laboratory</b><small>Android health, diagnostics, backups and optional root tools.</small></button>' +
       '</div></section>' +
       '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Engineering comes alive</h2><small>Learn · Design · Build</small></div><div class="ba-app-grid">' +
-      '<button class="ba-app-card featured" data-native-go="university"><span class="glyph">01</span><b>Mechanical Engineering</b><small>Mechanics, machines, thermodynamics, fluids, automotive, materials and manufacturing.</small></button>' +
+      '<button class="ba-app-card featured" data-native-go="university"><span class="glyph">01</span><b>Mechanical Engineering</b><small>Mechanics, machine design, thermodynamics, fluids, materials, manufacturing and mobility applications.</small></button>' +
       '<button class="ba-app-card" data-native-go="university"><span class="glyph">02</span><b>Electrical & Electronics</b><small>Circuits, power, motors, generators, controls and embedded systems.</small></button>' +
       '<button class="ba-app-card" data-native-go="university"><span class="glyph">03</span><b>Civil & Built Environment</b><small>Structures, materials, surveying, water and sustainable construction.</small></button>' +
       '<button class="ba-app-card" data-native-go="university"><span class="glyph">04</span><b>Computer Science & AI</b><small>Programming, algorithms, computing systems, AI and intelligent agents.</small></button>' +
