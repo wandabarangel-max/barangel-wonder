@@ -147,7 +147,7 @@ if (Capacitor.isNativePlatform()) {
   function installDeviceLaboratory() {
     if (document.getElementById('ba-device-lab-trigger')) return;
     const style = document.createElement('style');
-    style.textContent = \`
+    style.textContent = `
       #ba-device-lab-trigger{border:1px solid rgba(225,190,105,.5);background:linear-gradient(135deg,#132b48,#0b1728);color:#f5d88d;border-radius:999px;padding:7px 10px;font:700 10px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
       #ba-device-lab{position:fixed;inset:0;z-index:2147483000;background:rgba(3,9,18,.78);backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center;padding:14px}
       #ba-device-lab.open{display:flex}
@@ -162,7 +162,7 @@ if (Capacitor.isNativePlatform()) {
       #ba-device-lab .ba-lab-secondary{width:100%;border:1px solid #ffffff2c;border-radius:12px;padding:11px;background:#ffffff0a;color:#f5f2e9;margin-top:8px}
       #ba-device-lab .ba-lab-status{border-radius:12px;padding:11px;background:#ffffff0a;border:1px solid #ffffff16;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
       @media(min-width:700px){#ba-device-lab{align-items:center}}
-    \`;
+    `;
     document.head.appendChild(style);
     const trigger = document.createElement('button');
     trigger.id = 'ba-device-lab-trigger';
@@ -178,7 +178,7 @@ if (Capacitor.isNativePlatform()) {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Android Device Laboratory');
-    overlay.innerHTML = \`
+    overlay.innerHTML = `
       <section class="ba-lab-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
           <div><div class="ba-lab-label">BARANGEL · ANDROID SYSTEMS</div><h2>Device Laboratory</h2></div>
@@ -197,7 +197,7 @@ if (Capacitor.isNativePlatform()) {
         <button class="ba-lab-action" id="ba-lab-refresh">REFRESH DEVICE DIAGNOSTICS</button>
         <button class="ba-lab-secondary" id="ba-lab-probe">CHECK ROOT PERMISSION (OPTIONAL)</button>
         <p>Root check runs only after you press the button and approve your root manager prompt. It runs a read-only identity check; it does not repair or modify the phone.</p>
-      </section>\`;
+      </section>`;
     document.body.appendChild(overlay);
     const el = id => overlay.querySelector('#' + id);
     const close = () => overlay.classList.remove('open');
