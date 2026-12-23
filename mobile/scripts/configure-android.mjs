@@ -74,7 +74,7 @@ await writeFile(path.join(javaDir, 'WonderRootPlugin.java'), rootPlugin, 'utf8')
 const mainActivityPath = path.join(javaDir, 'MainActivity.java');
 let mainActivity = await readFile(mainActivityPath, 'utf8');
 if (!mainActivity.includes('registerPlugin(WonderRootPlugin.class)')) {
-  mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(WonderRootPlugin.class);');
+  mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\n        registerPlugin(WonderRootPlugin.class);');
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
 // Sign the optimised release variant with the same CI debug keystore used by
