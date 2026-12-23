@@ -150,6 +150,54 @@ class MainActivity : Activity() {
     }
 
 
+
+    /**
+     * Reads the canonical course list from Rust through JNI and renders it
+     * natively. The source of truth remains the repository curriculum JSON.
+     */
+    private fun addCourseCatalog(parent: LinearLayout) {
+        addHeading(parent, "COURSE CATALOGUE · OFFLINE")
+        val courses = runCatching {
+            org.json.JSONArray(WonderCoreBridge.courseCatalogJson())
+        }.getOrNull()
+        if (courses == null || courses.length() == 0) {
+            addCard(parent, "Course catalogue unavailable",
+                "The native Rust library could not return the embedded course catalogue on this build.")
+            return
+        }
+        for (index in 0 until minOf(courses.length(), 30)) {
+            val course = courses.optJSONObject(index) ?: continue
+            val title = course.optString("title", "Untitled course")
+            val level = course.optString("level", "Guided learning")
+            val domain = course.optString("domain", "Multidisciplinary")
+            addCard(parent, title, "$level · $domain · Offline catalogue") {
+                showCourseDetail(title, level, domain)
+            }
+        }
+    }
+
+    private fun showCourseDetail(title: String, level: String, domain: String) {
+        val body = column()
+        body.addView(text("BARANGEL UNIVERSITY  /  COURSE", 10f, gold, true))
+        body.addView(text(title, 27f, ivory, true).apply { setPadding(0, 8, 0, 6) })
+        body.addView(text("$level · $domain", 13f, muted))
+        addHeading(body, "LEARNING SEQUENCE")
+        listOf(
+            "01 · Start from first principles",
+            "02 · Study the illustrated concept",
+            "03 · Work through a solved example",
+            "04 · Practise with tools and materials",
+            "05 · Complete a knowledge check",
+            "06 · Build and document a practical project"
+        ).forEach { step -> addCard(body, step, "Course pathway stage") }
+        addHeading(body, "COURSE WORKSPACE")
+        addCard(body, "My notes and progress", "Persistent lesson notes and progress tracking are part of the next SQLite integration.")
+        addCard(body, "Return to course catalogue", "Browse the embedded offline course library") {
+            showDestination(destinations[1])
+        }
+        shell(body)
+    }
+
     /**
      * Visual media shelf. Images load asynchronously from the attributed media
      * catalogue and remain cached for later viewing when the network is absent.
@@ -215,6 +263,7 @@ class MainActivity : Activity() {
                     "Canonical barAngel curriculum and practical-course data are embedded in the Rust core. Native lesson browsing and progress tracking are next.")
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
+                addCourseCatalog(body)
             }
             "technology" -> {
                 addCard(body, "Invention lifecycle",
