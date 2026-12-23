@@ -190,3 +190,22 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCo
         .map(|value| value.into_raw())
         .unwrap_or(std::ptr::null_mut())
 }
+
+
+/// Return the canonical offline course catalogue to the Android presentation layer.
+/// This is real data parsed from the embedded curriculum JSON, not a hardcoded UI list.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCourseCatalogJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+) -> jni::sys::jstring {
+    let response = crate::content::course_summaries()
+        .and_then(|courses| serde_json::to_string(&courses).map_err(|error| {
+            serde_json::Error::io(std::io::Error::new(std::io::ErrorKind::Other, error))
+        }))
+        .unwrap_or_else(|_| "[]".to_string());
+    env.new_string(response)
+        .map(|value| value.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
