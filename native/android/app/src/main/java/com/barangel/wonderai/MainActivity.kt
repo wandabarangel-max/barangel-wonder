@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import com.barangel.wonderai.core.WonderCoreBridge
@@ -136,6 +137,9 @@ class MainActivity : Activity() {
             showDestination(destinations[3])
         }
 
+        addHeading(body, "AFRICAN ENGINEERING · VISUAL FIELD LIBRARY")
+        addMediaShelf(body)
+
         addHeading(body, "ALL BARANGEL SPACES")
         destinations.drop(4).forEach { item ->
             addCard(body, item.title, item.description) { showDestination(item) }
@@ -143,6 +147,45 @@ class MainActivity : Activity() {
         body.addView(text("IMAGINE  ·  RESEARCH  ·  DESIGN  ·  BUILD  ·  TEST  ·  IMPROVE", 9f, gold, true)
             .apply { setPadding(0, 12, 0, 0) })
         shell(body)
+    }
+
+
+    /**
+     * Visual media shelf. Images load asynchronously from the attributed media
+     * catalogue and remain cached for later viewing when the network is absent.
+     */
+    private fun addMediaShelf(parent: LinearLayout) {
+        val shelf = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        MediaCatalog.featured.forEach { asset ->
+            val tile = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(10, 10, 10, 10)
+                background = background(panel)
+                layoutParams = LinearLayout.LayoutParams(250, -2).apply { rightMargin = 10 }
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { MediaAttribution.openSource(this@MainActivity, asset) }
+            }
+            val image = ImageView(this).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(panelRaised)
+                contentDescription = asset.title
+            }
+            tile.addView(image, LinearLayout.LayoutParams(-1, 142))
+            tile.addView(text(asset.title, 14f, ivory, true).apply { setPadding(0, 9, 0, 2) })
+            tile.addView(text(asset.caption, 11f, muted))
+            tile.addView(text(MediaAttribution.label(asset), 9f, gold).apply { setPadding(0, 7, 0, 0) })
+            shelf.addView(tile)
+            MediaImageLoader.load(this, asset, image)
+        }
+        val horizontal = android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(shelf)
+        }
+        parent.addView(horizontal, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = 4
+            bottomMargin = 12
+        })
     }
 
     private fun showDestination(item: Destination) {
@@ -181,6 +224,11 @@ class MainActivity : Activity() {
             }
             else -> addCard(body, "Destination foundation",
                 "This native destination is registered in the shared application architecture. Its functional tools and content screens are being built in stages.")
+        }
+
+        if (item.id in listOf("workshops", "creation", "university", "technology", "library")) {
+            addHeading(body, "VISUAL FIELD LIBRARY")
+            addMediaShelf(body)
         }
 
         addHeading(body, "CONNECTED SPACES")
