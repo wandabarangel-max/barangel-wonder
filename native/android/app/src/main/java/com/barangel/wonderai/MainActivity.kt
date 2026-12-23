@@ -156,6 +156,64 @@ class MainActivity : Activity() {
 
     /** User-controlled download of a genuine high-resolution offline media pack. */
 
+
+    /** Verified first-model download; loading/inference remains a separate state. */
+    private fun addLocalModelDownload(parent: LinearLayout) {
+        val model = LocalModelCatalog.starter
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(14, 13, 14, 14)
+            background = background(panel)
+        }
+        box.addView(text("LOCAL MODEL 001 · ${model.quantisation}", 11f, gold, true))
+        box.addView(text(model.displayName, 17f, ivory, true).apply { setPadding(0, 6, 0, 4) })
+        box.addView(text(
+            "Download: about 100.6 MiB · License: ${model.license}\n${model.estimatedRam}\nRuntime: ${model.runtime}",
+            11f, muted
+        ).apply { setPadding(0, 0, 0, 10) })
+        val status = text("Not installed · SHA-256 verification required", 11f, muted)
+        val button = Button(this).apply {
+            text = "DOWNLOAD ~100 MB OFFLINE MODEL"
+            setOnClickListener {
+                android.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Download the first Wonder AI model?")
+                    .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The file will be SHA-256 verified before it is accepted. Model inference is not enabled until the Android runtime is integrated.")
+                    .setNegativeButton("Not now", null)
+                    .setPositiveButton("Download model") { _, _ ->
+                        isEnabled = false
+                        text = "DOWNLOADING MODEL…"
+                        status.text = "Connecting to the pinned model source…"
+                        LocalModelDownloader.download(
+                            this@MainActivity,
+                            model,
+                            { done, total ->
+                                status.text = String.format(
+                                    java.util.Locale.US,
+                                    "Downloaded %.1f / %.1f MB",
+                                    done / 1_000_000.0,
+                                    total / 1_000_000.0
+                                )
+                            },
+                            { outcome ->
+                                isEnabled = true
+                                if (outcome.isSuccess) {
+                                    text = "MODEL DOWNLOADED & VERIFIED"
+                                    status.text = "Verified file saved. Runtime loading and inference are the next integration step."
+                                } else {
+                                    text = "RETRY MODEL DOWNLOAD"
+                                    status.text = "Model rejected or download failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
+                                }
+                            }
+                        )
+                    }
+                    .show()
+            }
+        }
+        box.addView(button)
+        box.addView(status.apply { setPadding(0, 8, 0, 0) })
+        parent.addView(box, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+    }
+
     private fun addMediaPackDownload(parent: LinearLayout) {
         val panelBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -316,6 +374,7 @@ class MainActivity : Activity() {
                     "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
                 addCard(body, "Model development",
                     "Dataset preparation, evaluation and fine-tuning workflows are planned. Heavy training will use a capable computer or optional compute.")
+                addLocalModelDownload(body)
             }
             "wonder" -> {
                 addCard(body, "AI workspace",
