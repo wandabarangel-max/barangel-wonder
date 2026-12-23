@@ -28,7 +28,7 @@ def _load_barangel_knowledge():
                     "license": model.get("license"), "hosted_cost_note": model.get("hosted_cost_note")
                 })
         return (
-            "CORE BARANGEL CANON:\n" + json.dumps(data, ensure_ascii=False)[:15500]
+            "CORE BARANGEL CANON:\n" + json.dumps(data, ensure_ascii=False)[:24000]
             + "\n\nSTRUCTURED PROJECT INDEX:\n" + json.dumps(project_index, ensure_ascii=False)[:4200]
             + "\n\nVISUAL REFERENCE CATALOG (search Wikimedia Commons via /api/barangel/visuals):\n"
             + json.dumps(visual_index, ensure_ascii=False)[:1800]
