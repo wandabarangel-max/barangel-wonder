@@ -36,11 +36,12 @@ object LocalModelDownloader {
                 val destination = File(directory, model.fileName)
                 if (destination.isFile && destination.length() >= model.expectedBytes * 95L / 100L) {
                     val existingHash = sha256(destination)
-                    require(existingHash.equals(model.sha256, ignoreCase = true)) {
-                        "Existing model checksum does not match; refusing to load it"
+                    if (existingHash.equals(model.sha256, ignoreCase = true)) {
+                        main.post { onFinished(Result.success(destination)) }
+                        return@execute
+                    } else {
+                        destination.delete()
                     }
-                    main.post { onFinished(Result.success(destination)) }
-                    return@execute
                 }
 
                 val url = URL(model.sourceUrl)
@@ -107,6 +108,6 @@ object LocalModelDownloader {
                 digest.update(buffer, 0, count)
             }
         }
-        return digest.digest().joinToString("") { "%02x".format(it) }
+        return digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
     }
 }
