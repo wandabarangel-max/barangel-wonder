@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { installNativeAppHome } from './native-app-home.js';
 import { installNativeMediaLibrary } from './native-media-library.js';
+import { installPracticalUniversity } from './native-practical-university.js';
 const WonderRoot = registerPlugin('WonderRoot');
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
@@ -248,6 +249,7 @@ if (Capacitor.isNativePlatform()) {
     installConnectivityChip();
     installNativeAppHome();
     installNativeMediaLibrary();
+    installPracticalUniversity();
     installDeviceLaboratory();
     if (window.BW && typeof window.BW.download === 'function') {
       const previousDownload = window.BW.download;
