@@ -14,6 +14,9 @@ class BarAngelKnowledgeTests(unittest.TestCase):
         self.assertIn("Engineer", data["virtual_university"]["three_tiers"])
         self.assertIn("Technologist", data["virtual_university"]["three_tiers"])
         self.assertIn("Technician", data["virtual_university"]["three_tiers"])
+        self.assertEqual(data["barangel_the_king"]["canonical_title"], "barAngel the King")
+        self.assertIn("Afro-rooted", data["barangel_the_king"]["visual_canon"]["direction"])
+        self.assertIn("Wonder AI remains the homepage", data["wonder_ai_project"]["role"])
 
     def test_technology_subjects_have_explanations_and_specialist_routes(self):
         path = Path(__file__).resolve().parents[1] / "data" / "technology.json"
@@ -53,6 +56,7 @@ class BarAngelKnowledgeTests(unittest.TestCase):
         self.assertIn("BARANGEL CONCEPT", prompt)
         self.assertIn("Technologist", prompt)
         self.assertIn("BA-SH-001", prompt)
+        self.assertIn("barAngel the King", prompt)
         self.assertIn("/api/barangel/visuals", prompt)
 
 
