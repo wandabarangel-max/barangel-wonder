@@ -414,8 +414,9 @@ class MainActivity : Activity() {
             "wonder" -> {
                 addCard(body, "AI workspace",
                     "The Rust core currently provides model policy, provider routing and offline content foundations. Chat request execution and conversation UI are next.")
-                addCard(body, "Connect an AI provider",
-                    "Provider settings and secure Android Keystore storage are not yet connected. Never paste an API key into an unsecured note.")
+                addCard(body, "Provider manager",
+                    "Add OpenAI-compatible providers, store API keys with Android Keystore encryption and test HTTPS connections.")
+                body.addView(ProviderSettingsView.build(this, panel, ivory, gold, muted))
             }
             "university" -> {
                 addCard(body, "Offline course catalogue",
