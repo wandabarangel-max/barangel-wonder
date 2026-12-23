@@ -17,6 +17,7 @@ The app's navigation and search must expose these connected spaces as one enviro
 - Media Hub: searchable learning videos, channels, demonstrations, documentaries and embedded playback.
 - Creation Studio: image/video/design tools and project assets.
 - Research Workspace and agent network: source discovery, evidence comparison, project planning and specialist workflows.
+- Device Laboratory: Android health, diagnostics, storage, backups, ADB/recovery guidance and optional permissioned root repair.
 - Account, sync, settings, privacy and device diagnostics.
 
 Existing view IDs, routes, content stores, backend integrations and user data are compatibility surfaces. Do not rename or remove them as part of the app conversion.
@@ -35,7 +36,8 @@ Existing view IDs, routes, content stores, backend integrations and user data ar
 10. API keys must never be bundled in the app or website source; use server-managed secrets or Android Keystore-backed storage for user-owned keys.
 11. The barAngel model programme must support licensed data curation, provenance, evaluation, fine-tuning on suitable hardware and tested quantised mobile releases.
 12. Android back, keyboard, screen size, accessibility and safe-area behaviour must be tested on a physical device.
-13. App-only enhancements must not leak into or regress the website experience.
+13. Device Laboratory root functions are optional and must follow the safeguards in docs/WONDER-ANDROID-DEVICE-REPAIR-AND-ROOT-LAB.md. No hidden rooting, exploit-based privilege escalation or arbitrary web-to-root shell execution.
+14. App-only enhancements must not leak into or regress the website experience.
 
 ## Release gates
 
@@ -46,6 +48,7 @@ Existing view IDs, routes, content stores, backend integrations and user data ar
 - Confirm online resource discovery and cloud services when connected.
 - Confirm no broken links, blank views, missing icons or face/asset glitches.
 - Compare the Android app against the website feature-by-feature; mark each feature as pass, partial, blocked or not yet tested.
+- Confirm standard device diagnostics work without root; test root-only functions only on a dedicated, authorised rooted test device.
 - Never claim full parity or a successful physical install based only on source inspection or CI.
 
 ## Delivery principle
