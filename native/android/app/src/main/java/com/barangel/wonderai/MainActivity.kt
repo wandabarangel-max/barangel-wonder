@@ -280,6 +280,11 @@ class MainActivity : Activity() {
                 "This native destination is registered in the shared application architecture. Its functional tools and content screens are being built in stages.")
         }
 
+        if (item.id == "technology" || item.id == "workshops") {
+            addHeading(body, "ENGINEERING WORKBENCH · LIVE CALCULATORS")
+            body.addView(EngineeringWorkbench.build(this, panel, ivory, gold, muted))
+        }
+
         if (item.id in listOf("workshops", "creation", "university", "technology", "library")) {
             addHeading(body, "VISUAL FIELD LIBRARY")
             addMediaShelf(body)
