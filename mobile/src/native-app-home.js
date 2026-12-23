@@ -52,10 +52,10 @@ export function installNativeAppHome() {
       '<div class="ba-app-shell">' +
       '<section class="ba-app-hero"><div class="ba-app-eyebrow">SHAMAYIM FOUNDATION · BARANGEL VISION</div>' +
       '<h1>Imagine.<br>Understand.<br><span style="color:#e5c477">Engineer the future.</span></h1>' +
-      '<p>Wonder AI is your intelligence centre. barAngel is the vision. The University, laboratories and creative worlds turn knowledge into useful invention and service.</p>' +
+      '<p>Wonder AI by barAngel is the application and intelligence centre. Chat, research, create, manage your AI systems and explore connected barAngel experiences from one place.</p>' +
       '<div class="ba-app-actions"><button class="ba-app-btn" data-native-go="wonder">✦ Talk to Wonder AI</button><button class="ba-app-btn secondary" data-native-go="university">Enter the University</button></div></section>' +
-      '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Your command centre</h2><small>Explore the platform</small></div><div class="ba-app-grid">' +
-      '<button class="ba-app-card featured" data-native-go="wonder"><span class="glyph">✦</span><b>Wonder AI</b><small>Ask, reason, research, study and create with AI.</small></button>' +
+      '<section class="ba-app-section"><div class="ba-app-section-head"><h2>Wonder AI command centre</h2><small>Your AI workspace</small></div><div class="ba-app-grid">' +
+      '<button class="ba-app-card featured" data-native-go="wonder"><span class="glyph">✦</span><b>Wonder AI</b><small>Your central workspace for chat, reasoning, research, models, APIs, agents and creation.</small></button>' +
       '<button class="ba-app-card featured" data-native-practical-university><span class="glyph">⚒</span><b>Practical University</b><small>Hands-on engineering, sciences, machine design, electronics, energy, fabrication, agriculture, water, crafts, robotics, computing and mobility.</small></button>' +
       '<button class="ba-app-card featured" data-native-go="university"><span class="glyph">⌂</span><b>barAngel University</b><small>Courses, lessons, assessments and guided study.</small></button>' +
       '<button class="ba-app-card" data-native-go="technology"><span class="glyph">⚙</span><b>Engineering Centre</b><small>Explore every engineering discipline; design, calculate, model and develop original inventions.</small></button>' +
