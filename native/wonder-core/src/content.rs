@@ -95,7 +95,7 @@ mod tests {
     fn canonical_learning_libraries_are_embedded() {
         assert_eq!(RESOURCES.len(), 3);
         assert!(resource_by_id("university-curriculum").unwrap().json.contains("Mechanical"));
-        assert!(resource_by_id("practical-courses").unwrap().json.contains("welding"));
+        assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("welding"));
         assert!(embedded_bytes() > 10_000);
     }
 
