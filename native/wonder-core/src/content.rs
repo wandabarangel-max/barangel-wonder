@@ -75,6 +75,44 @@ pub fn search_embedded(query: &str) -> Vec<&'static EmbeddedResource> {
         .collect()
 }
 
+
+/// Normalised course row read from the embedded canonical JSON libraries.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CourseSummary {
+    pub id: String,
+    pub title: String,
+    pub level: Option<String>,
+    pub domain: Option<String>,
+    pub source_resource: String,
+}
+
+/// Parse the University object (courses array) and project-course array into
+/// one consistent list for search, browsing and offline catalogue screens.
+pub fn course_summaries() -> Result<Vec<CourseSummary>, serde_json::Error> {
+    let mut output = Vec::new();
+    for resource in RESOURCES.iter().filter(|r| matches!(r.kind, ResourceKind::Curriculum | ResourceKind::PracticalCourses)) {
+        let value: serde_json::Value = serde_json::from_str(resource.json)?;
+        let rows = value.get("courses").and_then(|v| v.as_array())
+            .or_else(|| value.as_array());
+        if let Some(rows) = rows {
+            for (index, row) in rows.iter().enumerate() {
+                let title = row.get("title").and_then(|v| v.as_str()).unwrap_or("Untitled course");
+                let id = row.get("id").and_then(|v| v.as_str())
+                    .map(str::to_owned).unwrap_or_else(|| format!("{}-{index}", resource.id));
+                output.push(CourseSummary {
+                    id,
+                    title: title.to_owned(),
+                    level: row.get("level").and_then(|v| v.as_str()).map(str::to_owned),
+                    domain: row.get("domains").or_else(|| row.get("track"))
+                        .and_then(|v| v.as_str()).map(str::to_owned),
+                    source_resource: resource.id.to_owned(),
+                });
+            }
+        }
+    }
+    Ok(output)
+}
+
 pub fn embedded_bytes() -> usize {
     RESOURCES.iter().map(|resource| resource.json.len()).sum()
 }
