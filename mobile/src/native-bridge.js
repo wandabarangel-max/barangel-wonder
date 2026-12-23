@@ -1,4 +1,5 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { installNativeAppHome } from './native-app-home.js';
 const WonderRoot = registerPlugin('WonderRoot');
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
@@ -244,6 +245,7 @@ if (Capacitor.isNativePlatform()) {
 
   const installUi = () => {
     installConnectivityChip();
+    installNativeAppHome();
     installDeviceLaboratory();
     if (window.BW && typeof window.BW.download === 'function') {
       const previousDownload = window.BW.download;
