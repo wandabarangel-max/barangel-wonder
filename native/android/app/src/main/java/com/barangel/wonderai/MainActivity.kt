@@ -155,6 +155,7 @@ class MainActivity : Activity() {
 
 
     /** User-controlled download of a genuine high-resolution offline media pack. */
+
     private fun addMediaPackDownload(parent: LinearLayout) {
         val panelBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -170,35 +171,46 @@ class MainActivity : Activity() {
         val button = Button(this).apply {
             text = "DOWNLOAD 54.6 MB FOR OFFLINE USE"
             setOnClickListener {
-                isEnabled = false
-                text = "DOWNLOADING MEDIA…"
-                status.text = "Preparing downloads…"
-                MediaPackDownloader.download(
-                    this@MainActivity,
-                    { done, total ->
-                        status.text = String.format(
-                            java.util.Locale.US,
-                            "Saved %.1f MB of %.1f MB",
-                            done / 1_000_000.0,
-                            total / 1_000_000.0
-                        )
-                    },
-                    { outcome ->
-                        isEnabled = true
-                        if (outcome.isSuccess) {
-                            text = "MEDIA PACK READY · DOWNLOAD AGAIN"
-                            status.text = "Available offline in Wonder AI · app-private media library"
-                        } else {
-                            text = "RETRY MEDIA PACK DOWNLOAD"
-                            status.text = "Download paused or failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
-                        }
+                android.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Download offline engineering media?")
+                    .setMessage("This pack uses approximately 54.6 MB of data and phone storage. Wi-Fi is recommended. The photographs will remain inside Wonder AI for offline lessons.")
+                    .setNegativeButton("Not now", null)
+                    .setPositiveButton("Download") { _, _ ->
+                        beginMediaPackDownload(this, status)
                     }
-                )
+                    .show()
             }
         }
         panelBox.addView(button)
         panelBox.addView(status.apply { setPadding(0, 8, 0, 0) })
         parent.addView(panelBox, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+    }
+
+    private fun beginMediaPackDownload(button: Button, status: TextView) {
+        button.isEnabled = false
+        button.text = "DOWNLOADING MEDIA…"
+        status.text = "Preparing downloads…"
+        MediaPackDownloader.download(
+            this,
+            { done, total ->
+                status.text = String.format(
+                    java.util.Locale.US,
+                    "Saved %.1f MB of %.1f MB",
+                    done / 1_000_000.0,
+                    total / 1_000_000.0
+                )
+            },
+            { outcome ->
+                button.isEnabled = true
+                if (outcome.isSuccess) {
+                    button.text = "MEDIA PACK READY · DOWNLOAD AGAIN"
+                    status.text = "Available offline in Wonder AI · app-private media library"
+                } else {
+                    button.text = "RETRY MEDIA PACK DOWNLOAD"
+                    status.text = "Download paused or failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
+                }
+            }
+        )
     }
 
     /**
