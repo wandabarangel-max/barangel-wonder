@@ -8,12 +8,13 @@ For the first delivery:
 - The product name and installable application are **Wonder AI by barAngel**.
 - Wonder AI chat, intelligence, research, model/API management, agents, memory, creation tools, user settings, saved work, connectivity and reliable navigation are the core product.
 - The SHAMAYIM/barAngel identity and the earlier website-inspired Android design are the app's visual and experience foundation.
-- University, Technology/Inventor's Laboratory, Kingdom, Cinematic and Digital Universe experiences are integrated destinations/modules inside the app. They are not allowed to displace or fragment the Wonder AI core.
-- Build and validate the application shell, chat experience, navigation, existing AI integrations, persistence, media handling, offline behaviour and Android installation before expanding deeply into every connected destination.
-- New modules must plug into the app through clear interfaces and must not duplicate the core, create parallel app identities or break existing working features.
-- Keep the production website untouched during this Android phase.
+- The Virtual University, Technology and invention centres, workshops and labs, AI Research Lab, Kingdom, Cinematic Universe, Digital Universe, SHAMAYIM, media, library, creation spaces and all other existing Wonder AI experiences are part of the same application. They are not optional future products or separate apps.
+- The complete experience must be reachable through one coherent navigation system, with the existing website's working capabilities and content preserved in the Android package.
+- Implementation may be staged by dependency and reliability, but staging must never be mistaken for reducing product scope or removing a destination from the app.
+- Wonder AI intelligence, chat and creation systems must work across connected destinations where relevant; shared identity, navigation, saved work, media and account/backend services should not be duplicated per module.
+- Keep the production website untouched during this Android phase. Reuse its existing modules and data as Android app resources, and add app-only improvements under mobile/.
 
-The overall vision remains intact. This is a sequencing decision: **one finished, dependable Wonder AI application first; progressively deeper connected worlds and systems inside it afterwards.**
+**One complete Wonder AI application. All barAngel worlds and working spaces belong inside it.**
 
 Status: working product foundation  
 Authority: owner-provided project canon in `data/barangel_knowledge.json`, `docs/BARANGEL-CANON-AND-PROJECT-ATLAS.md`, existing Wonder AI architecture, and the owner's Android-app instructions.
