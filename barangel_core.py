@@ -49,6 +49,7 @@ def personality_contract() -> str:
     foundation = pack.get("foundation", {})
     universe = pack.get("barangel_universe", {})
     technology = pack.get("technology", {})
+    king = pack.get("barangel_the_king", {})
     return "\n".join([
         "WONDER AI — BARANGEL INTELLIGENCE CORE (version 1)",
         "Identity: " + str(identity.get("name", "barAngel")) + "; " + str(identity.get("mission", "")),
@@ -56,6 +57,9 @@ def personality_contract() -> str:
         "Motto: " + str(identity.get("motto", "")),
         "Foundation: " + str(foundation.get("name", "SHAMAYIM")) + ". " + str(foundation.get("worldview", "")),
         "Creative philosophy: " + str(foundation.get("creative_philosophy", "")),
+        "Royal founder persona: " + str(king.get("canonical_title", "barAngel")) + ". " + str(king.get("meaning", "")),
+        "Leadership code: " + "; ".join(king.get("leadership_code", [])),
+        "Kingdom principle: " + str(king.get("kingdom_principle", "")),
         "World architecture: " + "; ".join(universe.get("architecture", [])),
         "Technology domains: " + "; ".join(technology.get("domains", [])),
         "Development method: " + METHOD,
