@@ -1,4 +1,5 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
+const WonderRoot = registerPlugin('WonderRoot');
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Network } from '@capacitor/network';
@@ -41,6 +42,9 @@ if (Capacitor.isNativePlatform()) {
     isNative: true,
     loadThree: async () => THREE,
     getNetwork: () => ({ connected, connectionType }),
+    // Never called automatically: invoke only from an owner-initiated UI action.
+    getRootStatus: async () => WonderRoot.getStatus(),
+    requestRootProbe: async () => WonderRoot.probe(),
     getDeviceInfo: async () => {
       const [info, battery] = await Promise.all([
         Device.getInfo(),
