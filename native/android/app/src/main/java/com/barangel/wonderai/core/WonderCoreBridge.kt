@@ -9,6 +9,13 @@ object WonderCoreBridge {
 
     @JvmStatic private external fun nativeCoreStatus(connectivity: String): String
 
+    @JvmStatic private external fun nativeCourseCatalogJson(): String
+
+    fun courseCatalogJson(): String {
+        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
+        return nativeCourseCatalogJson()
+    }
+
     fun status(connectivity: String): String {
         check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
         return nativeCoreStatus(connectivity)
