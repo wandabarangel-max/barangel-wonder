@@ -4,6 +4,11 @@
 //! separately permissioned adapters.
 
 pub mod content;
+pub mod models;
+pub mod providers;
+pub mod media;
+pub mod storage;
+pub mod workspace;
 use std::fmt;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
