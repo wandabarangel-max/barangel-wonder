@@ -79,7 +79,7 @@ object LocalModelDownloader {
                     require(total >= model.expectedBytes * 95L / 100L) {
                         "Model download is incomplete: received ${total} bytes"
                     }
-                    val actualHash = digest.digest().joinToString("") { "%02x".format(it) }
+                    val actualHash = digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
                     require(actualHash.equals(model.sha256, ignoreCase = true)) {
                         "SHA-256 verification failed; the model was rejected"
                     }
