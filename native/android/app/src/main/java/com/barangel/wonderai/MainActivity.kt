@@ -93,13 +93,48 @@ class MainActivity : Activity() {
         })
     }
 
+
+    /** Persistent five-destination navigation, with the page body independently scrollable. */
     private fun shell(body: LinearLayout) {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(ink)
+        }
         val scroll = ScrollView(this).apply {
             setBackgroundColor(ink)
             isFillViewport = true
             addView(body)
         }
-        setContentView(scroll)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val navigation = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(5, 5, 5, 5)
+            setBackgroundColor(panel)
+        }
+        val destinationsForNav = listOf(
+            "HOME" to null,
+            "LEARN" to destinations[1],
+            "BUILD" to destinations[2],
+            "AI LAB" to destinations[4],
+            "LIBRARY" to destinations[10]
+        )
+        destinationsForNav.forEach { (label, destination) ->
+            val button = Button(this).apply {
+                text = label
+                textSize = 9f
+                isAllCaps = false
+                setTextColor(gold)
+                setPadding(1, 3, 1, 3)
+                setBackgroundColor(panel)
+                setOnClickListener {
+                    if (destination == null) showHome() else showDestination(destination)
+                }
+            }
+            navigation.addView(button, LinearLayout.LayoutParams(0, 48, 1f))
+        }
+        root.addView(navigation, LinearLayout.LayoutParams(-1, 56))
+        setContentView(root)
     }
 
     private fun showHome() {
