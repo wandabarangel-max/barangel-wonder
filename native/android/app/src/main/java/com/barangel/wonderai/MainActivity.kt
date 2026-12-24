@@ -690,6 +690,8 @@ class MainActivity : Activity() {
                 addCard(body, "Python AI Research Workspace",
                     "Dataset auditing, duplicate and secret screening, JSONL preparation and a LoRA fine-tuning starter are included under ai-lab/python. Training runs on a capable Ubuntu/Linux PC or approved GPU runtime, not this 4 GB phone.")
                 addLocalModelDownload(body)
+                addHeading(body, "PYTHON AI RESEARCH LAB")
+                body.addView(PythonResearchLabView.build(this, panel, ivory, gold, muted))
             }
             "wonder" -> {
                 addCard(body, "AI workspace",
