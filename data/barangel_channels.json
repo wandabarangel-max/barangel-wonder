@@ -784,5 +784,362 @@
       "documentary",
       "archive"
     ]
+  },
+  {
+    "id": "mit-robotics-course",
+    "title": "MIT Introduction to Robotics",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://learn.mit.edu/c/topic/electrical-engineering?resource=3675",
+    "description": "Free course with mechanisms, dynamics, controls, sensors and a robot fabrication project",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "mechanical engineering & robotics"
+    ]
+  },
+  {
+    "id": "mit-eecs-video-course",
+    "title": "MIT 6.01SC Introduction to EECS I",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://learn.mit.edu/c/unit/ocw?resource=12035",
+    "description": "Free lectures and recitations on programming, signals, systems and computer science",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "nptel-robotics-course",
+    "title": "NPTEL Robotics — 40 Lectures",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://nptel.ac.in/courses/112101099",
+    "description": "Free-to-learn robotics lectures on kinematics, actuators, sensors, trajectory planning, dynamics and control",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "mechanical engineering & robotics"
+    ]
+  },
+  {
+    "id": "nptel-ai-robotics",
+    "title": "NPTEL AI for Robotics",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.nptel.ac.in/courses/106107001",
+    "description": "Artificial intelligence applied to robotics; intended for mechanical, electrical and computing learners",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & robotics"
+    ]
+  },
+  {
+    "id": "nptel-manufacturing-processes",
+    "title": "NPTEL Fundamentals of Manufacturing Processes",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://nptel.ac.in/courses/112107219",
+    "description": "Free-to-learn manufacturing processes course from IIT Roorkee",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "manufacturing"
+    ]
+  },
+  {
+    "id": "nptel-manufacturing-automation",
+    "title": "NPTEL Automation in Manufacturing",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://nptel.ac.in/courses/112103293",
+    "description": "Manufacturing automation, CAD/CAM, precision machining and intelligent manufacturing",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "manufacturing & automation"
+    ]
+  },
+  {
+    "id": "nptel-mechatronics-automation",
+    "title": "NPTEL Mechatronics and Manufacturing Automation",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://nptel.ac.in/courses/112103174",
+    "description": "44-lesson mechatronics and manufacturing automation course from IIT Guwahati",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "mechatronics"
+    ]
+  },
+  {
+    "id": "harvard-cs50-ai",
+    "title": "Harvard CS50 AI",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://cs50.harvard.edu/ai/",
+    "description": "Free AI course covering search, knowledge, uncertainty, optimisation, learning and neural networks",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "fastai-course",
+    "title": "fast.ai Practical Deep Learning",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://course.fast.ai/",
+    "description": "Practical deep learning lessons and projects",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "elements-of-ai-course",
+    "title": "Elements of AI",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.elementsofai.com/",
+    "description": "Introductory artificial intelligence course",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "kaggle-learn",
+    "title": "Kaggle Learn",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.kaggle.com/learn",
+    "description": "Short practical lessons in Python, data, machine learning and AI",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "python-official-tutorial",
+    "title": "Python Official Tutorial",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://docs.python.org/3/tutorial/",
+    "description": "Official Python language tutorial and reference",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "programming"
+    ]
+  },
+  {
+    "id": "huggingface-course",
+    "title": "Hugging Face Course",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://huggingface.co/learn",
+    "description": "Open course resources for transformers, NLP and machine learning",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "ai & computing"
+    ]
+  },
+  {
+    "id": "freecodecamp-full-courses",
+    "title": "freeCodeCamp Full Courses",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.youtube.com/@freecodecamp",
+    "description": "Free full-length programming, AI and engineering-related video courses",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "video courses"
+    ]
+  },
+  {
+    "id": "engineering-mindset-channel",
+    "title": "The Engineering Mindset",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.youtube.com/@EngineeringMindset",
+    "description": "Engineering explainers, animations and practical HVAC/electrical/mechanical systems",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "engineering videos"
+    ]
+  },
+  {
+    "id": "mit-ocw-video-channel",
+    "title": "MIT OpenCourseWare Video Channel",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.youtube.com/@mitocw",
+    "description": "University lecture videos across engineering, science and computing",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "video courses"
+    ]
+  },
+  {
+    "id": "practical-action-knowledge",
+    "title": "Practical Action Knowledge Centre",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://practicalaction.org/knowledge-centre/",
+    "description": "Appropriate technology, water, energy, agriculture and practical development projects",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "african & appropriate technology"
+    ]
+  },
+  {
+    "id": "open-source-ecology-projects",
+    "title": "Open Source Ecology",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://www.opensourceecology.org/",
+    "description": "Open-source machine designs and productive infrastructure projects",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "engineering projects"
+    ]
+  },
+  {
+    "id": "openenergymonitor-guides",
+    "title": "OpenEnergyMonitor",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://openenergymonitor.org/",
+    "description": "Open energy monitoring, power measurement and practical energy projects",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "energy systems"
+    ]
+  },
+  {
+    "id": "freecad-wiki",
+    "title": "FreeCAD Documentation and Tutorials",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://wiki.freecad.org/",
+    "description": "Free CAD learning and modelling documentation",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "cad & manufacturing"
+    ]
+  },
+  {
+    "id": "arduino-documentation",
+    "title": "Arduino Documentation",
+    "category": "Education & Open Learning",
+    "platform": "website",
+    "url": "https://docs.arduino.cc/",
+    "description": "Electronics, microcontrollers, sensors and embedded project tutorials",
+    "source_type": "Public open learning resource",
+    "approved": true,
+    "tags": [
+      "education",
+      "open learning",
+      "course",
+      "research",
+      "electronics & robotics"
+    ]
   }
 ]
