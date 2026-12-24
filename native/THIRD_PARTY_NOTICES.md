@@ -45,3 +45,11 @@
 
 ## Release obligations
 Generate and review a complete licence inventory for the exact Cargo.lock, Gradle dependency graph and llama.cpp/ggml revision used by each release. Include required notices for every distributed dependency and inspect enabled features. Do not infer a dependency's licence from Rapier, Filament or llama.cpp.
+
+## SmolLM2 135M Instruct model weights
+- Base model: HuggingFaceTB/SmolLM2-135M-Instruct
+- Licence declared by upstream model card: Apache License 2.0
+- GGUF source: backpack-run/SmolLM2-135M-Instruct-GGUF
+- Pinned revision: c6bd4cde2422fa874953b15ac830fabfae34abcf
+- Full Apache licence and model attribution are bundled in the Android app assets/licenses directory.
+- The model weights are downloaded by the user after consent; they are not embedded in the APK.
