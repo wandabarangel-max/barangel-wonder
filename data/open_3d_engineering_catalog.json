@@ -285,7 +285,7 @@
         "C++",
         "Python API"
       ],
-      "upstream": "https://github.com/live-clones/gmsh",
+      "upstream": "https://gitlab.onelab.info/gmsh/gmsh",
       "docs": "https://gmsh.info/doc/texinfo/",
       "platforms": [
         "Linux",
@@ -293,7 +293,7 @@
         "macOS"
       ],
       "role": "Geometry definition, mesh generation and post-processing for finite-element workflows.",
-      "integration": "Desktop/remote research tool; do not bundle the full meshing environment in the phone app.",
+      "integration": "Desktop/remote research tool; verify the exact release, optional modules and bundled dependencies before redistributing.",
       "status": "external-tool"
     },
     {
