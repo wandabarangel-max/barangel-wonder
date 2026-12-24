@@ -98,6 +98,15 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("Programming: ['Programming Foundations and Computational Thinking'", university)
         self.assertIn("ArtificialIntelligence: [", university)
         self.assertGreaterEqual(len(catalog["courses"]), 22)
+        for course in catalog["courses"]:
+            with self.subTest(course=course["title"]):
+                self.assertGreaterEqual(len(course.get("lessons", [])), 5)
+                for lesson in course["lessons"]:
+                    with self.subTest(lesson=lesson["title"]):
+                        self.assertTrue(lesson.get("teach"))
+                        self.assertTrue(lesson.get("example"))
+                        self.assertTrue(lesson.get("project"))
+                        self.assertTrue(lesson.get("assessment"))
         for title in ("AI from Scratch: Foundations of Artificial Intelligence", "Python for AI and Automation", "Rust Systems Programming", "Kotlin and Android Development"):
             with self.subTest(course=title):
                 course = next((item for item in catalog["courses"] if item["title"] == title), None)
