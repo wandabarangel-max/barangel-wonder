@@ -46,3 +46,8 @@
 #v-university .ba-course-image-credit:focus-visible{outline:2px solid #f2d17b;outline-offset:2px}
 
 .ba-lesson-image{position:relative;overflow:hidden;background-size:cover;background-position:center}.ba-lesson-image .ba-image-credit{position:absolute;right:7px;bottom:7px;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border-radius:6px;background:rgba(4,6,12,.78);color:#f4d98c;font-size:10px;line-height:1.2;text-decoration:none;z-index:2}.ba-lesson-image .ba-image-credit:focus-visible{outline:2px solid #f4d98c;outline-offset:2px}
+
+/* Technical review notes attached to owner-supplied Image Vault visuals. */
+.ba-course-art{position:relative}
+.ba-course-image-review{position:absolute;left:8px;right:8px;bottom:34px;z-index:4;display:block;padding:7px 9px;border:1px solid rgba(231,198,110,.55);border-radius:8px;background:rgba(7,12,22,.94);color:#f6e7bd;font-size:.72rem;line-height:1.35;max-height:5.2em;overflow:auto;box-shadow:0 4px 16px #0009}
+@media(max-width:640px){.ba-course-image-review{font-size:.66rem;max-height:4.6em;left:5px;right:5px;bottom:30px;padding:6px}}

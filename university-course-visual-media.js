@@ -25,8 +25,9 @@
  function generatedCourseArt(title){
   const t=String(title||'').toLowerCase();
   if(/weld|fabricat|forge|metalwork/.test(t))return 'assets/practical/weld.svg';
-  if(/engine|automotive|gearbox|transmission|vehicle/.test(t))return 'assets/practical/engine.svg';
-  if(/gear|power transmission|mechanism/.test(t))return 'assets/practical/gears.svg';
+  if(/gearbox|transmission|gear train|gear ratio|differential|clutch|driveshaft|power transmission/.test(t))return 'assets/practical/gears.svg';
+  if(/engine|automotive|piston|combustion|vehicle/.test(t))return 'assets/practical/engine.svg';
+  if(/gear|mechanism/.test(t))return 'assets/practical/gears.svg';
   if(/fluid|pump|hydraulic|water/.test(t))return 'assets/practical/pump.svg';
   if(/solar|battery|energy|generator|electrical/.test(t))return 'assets/practical/solar.svg';
   if(/artificial intelligence|machine learning|python|computer|robot/.test(t))return 'assets/practical/ai.svg';
@@ -41,7 +42,9 @@
  function imageQuery(title){
   const t=String(title||'').toLowerCase();
   if(/weld|fabricat|forge|metal/.test(t))return 'welding metal fabrication workshop welder';
-  if(/engine|automotive|gearbox|transmission|vehicle/.test(t))return 'automotive engine mechanical workshop';
+  if(/gearbox|transmission|gear train|gear ratio|differential|clutch|driveshaft|power transmission/.test(t))return 'automotive drivetrain gearbox differential cutaway';
+  if(/four.stroke|piston|combustion|engine cycle/.test(t))return 'four stroke engine piston cylinder valve cutaway diagram';
+  if(/engine|automotive|vehicle/.test(t))return 'automotive engine teardown workshop engine components';
   if(/fluid|pump|hydraulic|turbine/.test(t))return 'hydraulic pump fluid machinery';
   if(/solar|battery|energy|generator|electrical/.test(t))return 'solar energy electrical installation';
   if(/ai|artificial intelligence|machine learning|python|computer|robot/.test(t))return 'robotics computer engineering laboratory';
@@ -98,7 +101,7 @@
    const track=root.dataset.track||'Engineer',image=card.querySelector('.ba-lesson-image');
    if(image){
     image.style.backgroundImage='url("'+(generatedCourseArt(title)||cover(title,track))+'")';image.classList.add('ba-course-art');image.setAttribute('role','img');image.setAttribute('aria-label',title+' course visual');
-    if(!image.dataset.baOnlineArt){image.dataset.baOnlineArt='1';visualImage(imageQuery(title)).then(v=>{if(v&&image.isConnected){image.style.backgroundImage='linear-gradient(90deg,rgba(5,8,15,.28),rgba(5,8,15,.06)),url("'+v.url.replace(/"/g,'%22')+'")';image.dataset.imageSource=v.source||'';image.dataset.imageLicense=v.license||'';image.title=[v.creator,v.license,v.provider].filter(Boolean).join(' · ');let credit=image.querySelector('.ba-course-image-credit');if(!credit){credit=document.createElement('a');credit.className='ba-course-image-credit';credit.target='_blank';credit.rel='noopener noreferrer';image.appendChild(credit);}credit.href=v.source||'#';credit.textContent=[v.creator,v.provider,v.license].filter(Boolean).join(' · ')||'Image source · View rights';credit.setAttribute('aria-label','Image credit and licence details for '+title);}});}
+    if(!image.dataset.baOnlineArt){image.dataset.baOnlineArt='1';visualImage(imageQuery(title)).then(v=>{if(v&&image.isConnected){image.style.backgroundImage='linear-gradient(90deg,rgba(5,8,15,.28),rgba(5,8,15,.06)),url("'+v.url.replace(/"/g,'%22')+'")';image.dataset.imageSource=v.source||'';image.dataset.imageLicense=v.license||'';image.title=[v.creator,v.license,v.provider].filter(Boolean).join(' · ');let credit=image.querySelector('.ba-course-image-credit');if(!credit){credit=document.createElement('a');credit.className='ba-course-image-credit';credit.target='_blank';credit.rel='noopener noreferrer';image.appendChild(credit);}credit.href=v.source||'#';credit.textContent=[v.creator,v.provider,v.license].filter(Boolean).join(' · ')||'Image source · View rights';credit.setAttribute('aria-label','Image credit and licence details for '+title);}if(v.review_note){let review=image.querySelector('.ba-course-image-review');if(!review){review=document.createElement('span');review.className='ba-course-image-review';image.appendChild(review);}review.textContent=v.review_note;}});}
    }
   });
  }
