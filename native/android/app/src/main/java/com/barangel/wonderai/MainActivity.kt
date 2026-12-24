@@ -526,6 +526,8 @@ class MainActivity : Activity() {
                     "The canonical barAngel knowledge, university curriculum and practical-course catalogue are embedded in the Rust core.")
                 addCard(body, "Media and documents",
                     "The private media pack and image cache store downloaded resources for offline use. Search indexing and document import are next.")
+                addHeading(body, "OPEN-SOURCE SOFTWARE & LICENCES")
+                body.addView(OpenSourceNoticesView.build(this, panel, ivory, gold, muted))
             }
             "shamayim" -> {
                 addCard(body, "SHAMAYIM foundation",
