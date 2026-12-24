@@ -312,10 +312,10 @@
   // experiences instead of silently overwriting one another.
   const previous = BW.views.mediahub;
   function mediaRoot() { return BW.$ ? BW.$('#v-mediahub') : document.querySelector('#v-mediahub'); }
-  function showArchive() {
+  function showArchive(sub) {
     const root = mediaRoot();
     if (!root || !previous || typeof previous.show !== 'function') return;
-    previous.show();
+    previous.show(sub);
     const tabs = root.querySelector('.ba-media-tabs');
     if (tabs && !tabs.querySelector('[data-ba-open-wonder-tv]')) {
       const button = document.createElement('button');
@@ -340,10 +340,10 @@
   }
   BW.views.mediahub = {
     init() { if (previous && previous.init) previous.init(); },
-    show() {
+    show(sub) {
       const root = mediaRoot();
       if (!root) return;
-      showArchive();
+      showArchive(sub);
       if (!root.__baMediaSwitcherBound) {
         root.__baMediaSwitcherBound = true;
         root.addEventListener('click', event => {
