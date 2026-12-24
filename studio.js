@@ -153,7 +153,7 @@
     try {
       const j=await BW.api('/api/status',{timeout:20000}), rows=(j.providers&&j.providers.image)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No image provider is listed. Configure one in Admin → API Manager.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.capabilities||[]).join(' + ')+' · '(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
     } catch(e) { box.innerHTML='<p class="mut">Backend status is unavailable. Check More → Connect and the backend connection.</p>'; }
   }
   async function refreshImageGallery(root) {
