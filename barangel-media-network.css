@@ -110,3 +110,7 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-book-card:before{content:"";position:absolute;top:12px;left:13px;width:64px;height:74px;border-radius:4px 8px 8px 4px;background:linear-gradient(145deg,#d9b65f,#795525 60%,#24172d);box-shadow:5px 5px 0 rgba(0,0,0,.3),inset 5px 0 rgba(255,255,255,.16)}
 .ba-book-card:after{content:"BARANGEL\A OPEN KNOWLEDGE";white-space:pre;position:absolute;top:29px;left:20px;width:50px;color:#20170a;font-size:7px;line-height:1.5;font-weight:900;text-align:center}
 @media(max-width:600px){.ba-media-first-screen{padding:10px}.ba-media-first-screen .ba-media-card-grid{grid-template-columns:1fr}.ba-media-first-screen-head{align-items:flex-start}}
+
+.ba-media-first-screen-head h3{color:#f1d78d;margin:4px 0}
+#ba-articles-featured .ba-media-card{min-height:180px}
+#ba-books-grid .ba-book-card h3{color:#f1d78d}
