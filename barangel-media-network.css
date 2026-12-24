@@ -91,3 +91,5 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-course-module-list li span{font-size:.85rem;flex:1}
 .ba-course-catalog-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 @media(max-width:520px){.ba-course-module-list li{align-items:flex-start;flex-direction:column}.ba-course-catalog-card>img{height:135px}}
+
+.ba-media-reader{padding:16px;border:1px solid rgba(220,174,61,.3);border-radius:14px;background:#101722;color:#e9edf4;line-height:1.75}.ba-media-reader-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow:auto;font-size:.92rem}.ba-media-reader p{color:#d2d9e3}.ba-media-reader .ba-media-resource-type{padding:0 0 8px}
