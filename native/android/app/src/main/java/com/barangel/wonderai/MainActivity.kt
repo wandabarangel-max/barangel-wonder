@@ -288,44 +288,94 @@ class MainActivity : Activity() {
         box.addView(text("LOCAL MODEL 001 · ${model.quantisation}", 11f, gold, true))
         box.addView(text(model.displayName, 17f, ivory, true).apply { setPadding(0, 6, 0, 4) })
         box.addView(text(
-            "Download: about 100.6 MiB · License: ${model.license}\n${model.estimatedRam}\nRuntime: ${model.runtime}",
+            "Download: about 100.6 MiB · License: ${model.license}\n${model.estimatedRam}\nRuntime: llama.cpp v1.2.0 · CPU inference",
             11f, muted
         ).apply { setPadding(0, 0, 0, 10) })
-        val status = text("Not installed · SHA-256 verification required", 11f, muted)
+        val status = text("Not installed · pinned SHA-256 verification required", 11f, muted)
+        val modelFile = java.io.File(filesDir, "models/verified/${model.fileName}")
         val button = Button(this).apply {
-            text = "DOWNLOAD ~100 MB OFFLINE MODEL"
-            setOnClickListener {
+            text = if (modelFile.isFile) "VERIFY & LOAD OFFLINE MODEL" else "DOWNLOAD ~100 MB OFFLINE MODEL"
+        }
+
+        fun loadVerifiedModel(file: java.io.File) {
+            button.isEnabled = false
+            button.text = "VERIFYING & LOADING MODEL…"
+            status.text = "Checking exact file size and SHA-256 before allocating model memory."
+            Thread {
+                val result = runCatching {
+                    check(LocalModelDownloader.verifyFile(file, model)) {
+                        "The saved model failed its exact size or SHA-256 check. Download it again."
+                    }
+                    val loaded = WonderNativeBridge.loadLocalModel(file.absolutePath, 1024)
+                    check(loaded.optBoolean("ready", false)) {
+                        loaded.optString("error", "llama.cpp could not load the model.")
+                    }
+                    loaded
+                }
+                runOnUiThread {
+                    button.isEnabled = true
+                    if (result.isSuccess) {
+                        val details = result.getOrThrow()
+                        button.text = "OFFLINE MODEL READY · UNLOAD"
+                        status.text = "Loaded in RAM · ${details.optString("model")} · context ${details.optInt("context_tokens")} tokens"
+                        button.setOnClickListener {
+                            button.isEnabled = false
+                            Thread {
+                                val unloaded = WonderNativeBridge.unloadLocalModel()
+                                runOnUiThread {
+                                    button.isEnabled = true
+                                    button.text = "LOAD VERIFIED OFFLINE MODEL"
+                                    status.text = if (unloaded) "Model unloaded · memory released." else "Model unload requested."
+                                }
+                            }.start()
+                        }
+                    } else {
+                        button.text = "VERIFY & LOAD OFFLINE MODEL"
+                        status.text = "Model not loaded: ${result.exceptionOrNull()?.message ?: "unknown error"}"
+                    }
+                }
+            }.start()
+        }
+
+        fun beginDownload() {
+            button.isEnabled = false
+            button.text = "DOWNLOADING MODEL…"
+            status.text = "Connecting to the pinned Hugging Face model revision…"
+            LocalModelDownloader.download(
+                this,
+                model,
+                { done, total ->
+                    status.text = String.format(
+                        java.util.Locale.US,
+                        "Downloaded %.1f / %.1f MB",
+                        done / 1_000_000.0,
+                        total / 1_000_000.0
+                    )
+                },
+                { outcome ->
+                    button.isEnabled = true
+                    if (outcome.isSuccess) {
+                        val file = outcome.getOrThrow()
+                        button.text = "VERIFY & LOAD OFFLINE MODEL"
+                        status.text = "Downloaded and SHA-256 verified. Load it into RAM when ready."
+                        button.setOnClickListener { loadVerifiedModel(file) }
+                    } else {
+                        button.text = "RETRY MODEL DOWNLOAD"
+                        status.text = "Model rejected or download failed: " +
+                            (outcome.exceptionOrNull()?.message ?: "unknown error")
+                        button.setOnClickListener { beginDownload() }
+                    }
+                }
+            )
+        }
+
+        button.setOnClickListener {
+            if (modelFile.isFile) loadVerifiedModel(modelFile) else {
                 android.app.AlertDialog.Builder(this@MainActivity)
                     .setTitle("Download the first Wonder AI model?")
-                    .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The file will be SHA-256 verified before it is accepted. Model inference is not enabled until the Android runtime is integrated.")
+                    .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The exact file size and SHA-256 are checked before loading. CPU inference uses a limited 1024-token context to protect phone memory.")
                     .setNegativeButton("Not now", null)
-                    .setPositiveButton("Download model") { _, _ ->
-                        isEnabled = false
-                        text = "DOWNLOADING MODEL…"
-                        status.text = "Connecting to the pinned model source…"
-                        LocalModelDownloader.download(
-                            this@MainActivity,
-                            model,
-                            { done, total ->
-                                status.text = String.format(
-                                    java.util.Locale.US,
-                                    "Downloaded %.1f / %.1f MB",
-                                    done / 1_000_000.0,
-                                    total / 1_000_000.0
-                                )
-                            },
-                            { outcome ->
-                                isEnabled = true
-                                if (outcome.isSuccess) {
-                                    text = "MODEL DOWNLOADED & VERIFIED"
-                                    status.text = "Verified file saved. Runtime loading and inference are the next integration step."
-                                } else {
-                                    text = "RETRY MODEL DOWNLOAD"
-                                    status.text = "Model rejected or download failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
-                                }
-                            }
-                        )
-                    }
+                    .setPositiveButton("Download model") { _, _ -> beginDownload() }
                     .show()
             }
         }
