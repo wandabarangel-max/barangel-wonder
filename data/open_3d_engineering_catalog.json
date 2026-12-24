@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "catalogue_id": "barangel-open-3d-engineering-stack",
+  "updated": "2026-12-24",
+  "purpose": "A curated source catalogue for the Wonder AI and barAngel engineering environments. It identifies reusable rendering, geometry, physics, CAD and simulation projects, their upstream repositories, license families and realistic integration roles.",
+  "reuse_policy": {
+    "required": "Before copying or compiling upstream code, pin an exact commit or release, read its LICENSE and all bundled third-party notices, preserve copyright and attribution, include required license texts, record local modifications, and re-check the license of every submodule and asset.",
+    "not_allowed": "Do not assume that an open-source project, a model asset, its documentation, sample files and all dependencies share one license. Do not copy source files solely because a repository is public.",
+    "mobile_constraint": "Large desktop CAD/CAE packages are not suitable to bundle wholesale into a 4 GB Android phone. Prefer native rendering and focused simulation libraries, with desktop/server workflows available as linked or optional tools."
+  },
+  "resources": [
+    {
+      "id": "filament",
+      "name": "Filament",
+      "category": "Android 3D rendering",
+      "license": "Apache-2.0",
+      "languages": [
+        "C++",
+        "Java/Kotlin bindings"
+      ],
+      "upstream": "https://github.com/google/filament",
+      "docs": "https://google.github.io/filament/",
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Priority candidate for a native Android 3D viewport with physically based materials, lighting and glTF assets.",
+      "integration": "Evaluate as an Android rendering component behind a Kotlin surface; keep application state and engineering calculations in the Rust core. Rendering only; not an engineering solver.",
+      "status": "candidate"
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier 2D/3D Physics",
+      "category": "Physics and rigid-body simulation",
+      "license": "Apache-2.0",
+      "languages": [
+        "Rust",
+        "JavaScript bindings",
+        "C bindings"
+      ],
+      "upstream": "https://github.com/dimforge/rapier",
+      "docs": "https://rapier.rs/",
+      "platforms": [
+        "Android via Rust native library",
+        "Linux",
+        "Windows",
+        "macOS",
+        "WebAssembly bindings"
+      ],
+      "role": "Priority candidate for rigid bodies, collision detection, joints and mechanism experiments in the Rust core.",
+      "integration": "Add as a pinned Cargo dependency after a small Android ABI and performance spike; use dimensioned SI units and deterministic test cases.",
+      "status": "candidate"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "Web 3D rendering",
+      "license": "MIT",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "upstream": "https://github.com/mrdoob/three.js",
+      "docs": "https://threejs.org/docs/",
+      "platforms": [
+        "Modern browsers",
+        "WebGL/WebGPU capable devices"
+      ],
+      "role": "Lightweight web learning visualisations, glTF viewers and browser-based mechanism demonstrations.",
+      "integration": "Use for web visualisations only; it is not a replacement for the native Android app architecture.",
+      "status": "reference"
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "category": "Web 3D rendering",
+      "license": "Apache-2.0",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "upstream": "https://github.com/BabylonJS/Babylon.js",
+      "docs": "https://doc.babylonjs.com/",
+      "platforms": [
+        "Modern browsers",
+        "WebGL/WebGPU capable devices"
+      ],
+      "role": "A complete browser 3D engine for interactive workshops, scenes, materials and model inspection.",
+      "integration": "Consider for richer web simulations where its larger engine footprint is justified; keep it optional and lazy-loaded.",
+      "status": "reference"
+    },
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "category": "Interactive 3D worlds and simulation UI",
+      "license": "MIT (review third-party notices)",
+      "languages": [
+        "C++",
+        "GDScript",
+        "C#"
+      ],
+      "upstream": "https://github.com/godotengine/godot",
+      "docs": "https://docs.godotengine.org/",
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "macOS",
+        "Web"
+      ],
+      "role": "A complete engine for interactive 3D learning worlds, assembly challenges and educational games.",
+      "integration": "Use as a separately built simulation module or companion project; do not embed the entire editor/runtime in the first Android milestone.",
+      "status": "candidate"
+    },
+    {
+      "id": "jolt",
+      "name": "Jolt Physics",
+      "category": "Physics and rigid-body simulation",
+      "license": "MIT",
+      "languages": [
+        "C++"
+      ],
+      "upstream": "https://github.com/jrouwe/JoltPhysics",
+      "docs": "https://jrouwe.github.io/JoltPhysics/",
+      "platforms": [
+        "Android-capable native builds",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "High-performance rigid-body and collision engine suitable for complex interactive mechanisms and vehicle-like scenes.",
+      "integration": "Compare against Rapier before selecting one primary physics engine; avoid shipping two physics engines until a measured need exists.",
+      "status": "candidate"
+    },
+    {
+      "id": "bullet",
+      "name": "Bullet Physics",
+      "category": "Physics and rigid-body simulation",
+      "license": "Zlib",
+      "languages": [
+        "C++"
+      ],
+      "upstream": "https://github.com/bulletphysics/bullet3",
+      "docs": "https://pybullet.org/wordpress/",
+      "platforms": [
+        "Android",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Rigid-body, collision, soft-body and vehicle-oriented simulation library with long-standing ecosystem support.",
+      "integration": "Alternative to Rapier/Jolt; select only after checking maintenance, Android build size and required features.",
+      "status": "candidate"
+    },
+    {
+      "id": "chrono",
+      "name": "Project Chrono",
+      "category": "Advanced mechanical and vehicle simulation",
+      "license": "BSD-3-Clause (verify modules and dependencies)",
+      "languages": [
+        "C++"
+      ],
+      "upstream": "https://github.com/projectchrono/chrono",
+      "docs": "https://api.projectchrono.org/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Advanced multibody, vehicle, granular and multiphysics simulation research.",
+      "integration": "Best suited initially to desktop or remote simulation jobs; not a realistic full on-device Android bundle.",
+      "status": "research"
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "category": "Robotics and articulated-body simulation",
+      "license": "Apache-2.0",
+      "languages": [
+        "C",
+        "C++",
+        "Python"
+      ],
+      "upstream": "https://github.com/google-deepmind/mujoco",
+      "docs": "https://mujoco.readthedocs.io/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Articulated mechanisms, contact dynamics, robotics and control research.",
+      "integration": "Use for advanced robotics research or a hosted simulation service after platform and build verification.",
+      "status": "research"
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "category": "Parametric CAD and engineering drawings",
+      "license": "LGPL-2.1-or-later for application source; documentation/assets may differ",
+      "languages": [
+        "C++",
+        "Python"
+      ],
+      "upstream": "https://github.com/FreeCAD/FreeCAD",
+      "docs": "https://www.freecad.org/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Full parametric mechanical CAD, assemblies, technical drawings and extensible workbenches.",
+      "integration": "Keep as an external desktop CAD tool initially; import/export neutral model formats into Wonder AI rather than bundling the desktop application into Android.",
+      "status": "external-tool"
+    },
+    {
+      "id": "openscad",
+      "name": "OpenSCAD",
+      "category": "Scripted parametric CAD",
+      "license": "GPL-2.0-or-later (review bundled components)",
+      "languages": [
+        "C++",
+        "OpenSCAD language"
+      ],
+      "upstream": "https://github.com/openscad/openscad",
+      "docs": "https://openscad.org/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "community WebAssembly builds"
+      ],
+      "role": "Text-driven parametric solid modelling and editable engineering concepts.",
+      "integration": "Keep generated .scad source in Wonder workspaces; evaluate a separate WebAssembly build only after reviewing its complete dependency and license manifest.",
+      "status": "external-tool"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "3D modelling, animation and visualisation",
+      "license": "GPL-3.0-or-later for Blender as a whole; individual files may differ",
+      "languages": [
+        "C",
+        "C++",
+        "Python"
+      ],
+      "upstream": "https://github.com/blender/blender",
+      "docs": "https://docs.blender.org/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Create high-quality machine models, exploded assemblies, animation, materials and instructional scenes.",
+      "integration": "Use for authoring source assets on a capable PC; export optimized glTF/GLB assets for the Android viewer. Keep GPL and third-party compliance in mind if distributing Blender-derived code.",
+      "status": "asset-authoring"
+    },
+    {
+      "id": "assimp",
+      "name": "Assimp",
+      "category": "3D asset import",
+      "license": "BSD-3-Clause (check third-party notices)",
+      "languages": [
+        "C++"
+      ],
+      "upstream": "https://github.com/assimp/assimp",
+      "docs": "https://assimp.org/",
+      "platforms": [
+        "Android-capable native builds",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Import and convert common 3D asset formats for a native asset pipeline.",
+      "integration": "Consider only if Android model-format needs exceed a focused glTF loader; avoid unnecessary format support and binary size.",
+      "status": "candidate"
+    },
+    {
+      "id": "gmsh",
+      "name": "Gmsh",
+      "category": "Geometry and mesh generation",
+      "license": "GPL-2.0-or-later (confirm exact release and dependencies)",
+      "languages": [
+        "C++",
+        "Python API"
+      ],
+      "upstream": "https://gitlab.onelab.info/gmsh/gmsh",
+      "docs": "https://gmsh.info/doc/texinfo/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Geometry definition, mesh generation and post-processing for finite-element workflows.",
+      "integration": "Desktop/remote research tool; verify the exact release, optional modules and bundled dependencies before redistributing.",
+      "status": "external-tool"
+    },
+    {
+      "id": "openmodelica",
+      "name": "OpenModelica",
+      "category": "System modelling and simulation",
+      "license": "OSMC Public License family; verify current release terms",
+      "languages": [
+        "Modelica",
+        "C++"
+      ],
+      "upstream": "https://github.com/OpenModelica/OpenModelica",
+      "docs": "https://openmodelica.org/",
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "role": "Dynamic system models for engines, generators, thermal systems and controls.",
+      "integration": "Keep original barAngel Modelica teaching models in the repository and run OpenModelica on desktop/remote compute; verify the exact license for each component before bundling.",
+      "status": "external-tool"
+    }
+  ],
+  "asset_pipeline": {
+    "preferred_exchange": "glTF 2.0 / GLB for runtime scenes and animations; STEP for CAD exchange; STL for printable mesh geometry; OBJ only for simple legacy assets.",
+    "runtime_rules": [
+      "Store source CAD separately from optimized runtime meshes.",
+      "Use LODs and compressed textures for 4 GB Android devices.",
+      "Load large vehicle and workshop packs on demand; keep the app's base install lean.",
+      "Attach units, coordinate system, source, license, revision and checksum to every asset.",
+      "Keep exploded-view parts named and selectable; never flatten assemblies if learners need teardown/reassembly."
+    ],
+    "first_learning_assets": [
+      "single-cylinder four-stroke engine assembly with individually selectable components",
+      "small alternator/generator exploded assembly with rotor, stator, bearings and housing",
+      "gearbox and differential assembly",
+      "centrifugal water pump with impeller, casing, shaft and seals",
+      "lathe, milling machine and welding-joint practice models",
+      "African agricultural processing machine and irrigation pump concepts"
+    ]
+  },
+  "implementation_sequence": [
+    "Keep the existing WebGL gear/shaft/block/bracket workshop working as a lightweight baseline.",
+    "Add a native Android Filament viewport spike with one small GLB and touch orbit/zoom.",
+    "Add Rust-side Rapier experiments for constrained bodies and simple mechanisms; compare numerical output with hand calculations.",
+    "Create a documented GLB/STEP/STL asset import pipeline with per-asset attribution and license metadata.",
+    "Build the engine teardown and generator assembly lessons using selectable parts, exploded views, fault cards and inspection steps.",
+    "Only then evaluate heavier vehicle simulation, OpenModelica, Project Chrono, CFD and FEA integrations."
+  ]
+}
