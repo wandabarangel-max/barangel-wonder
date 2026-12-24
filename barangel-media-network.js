@@ -96,7 +96,8 @@
  function scoreVideo(item,query){
   const title=String(item.title||'').toLowerCase(),desc=String(item.snippet||item.channel_name||'').toLowerCase(),q=String(query||'').toLowerCase();
   const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>2);
-  const relevance=words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0);\n  const practical=/hands?[- ]on|workshop|demonstrat|step[- ]by[- ]step|build|fabricat|repair|teardown|assembly|installation|experiment|project|machining|welding|testing|field work|real world/.test(title+' '+desc);\n  const simulation=/simulation|simulated|3d animation|animated|animation|visualization|virtual lab/.test(title+' '+desc);\n  return relevance+(practical?7:0)+(simulation?3:0)+(item.channel_name?1:0);
+  const relevance=words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0);
+  const practical=/hands?[- ]on|workshop|demonstrat|step[- ]by[- ]step|build|fabricat|repair|teardown|assembly|installation|experiment|project|machining|welding|testing|field work|real world/.test(title+' '+desc);\n  const simulation=/simulation|simulated|3d animation|animated|animation|visualization|virtual lab/.test(title+' '+desc);\n  return relevance+(practical?7:0)+(simulation?3:0)+(item.channel_name?1:0);
  }
 
  function renderVideoRows(rows,box,query,page=1){
