@@ -8,6 +8,8 @@ import android.view.MotionEvent
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import org.json.JSONObject
+import java.util.Locale
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -42,6 +44,13 @@ object NativeWorkshop3DView {
         })
         val angleLabel = TextView(context).apply { text = "CRANK ANGLE · 0°"; textSize = 10f; setTextColor(ivory) }
         root.addView(angleLabel)
+        val kinematics = TextView(context).apply {
+            textSize = 10f
+            setTextColor(ivory)
+            text = "C++ NDK · ideal slider-crank kinematics · 1200 RPM"
+            setPadding(0, 3, 0, 5)
+        }
+        root.addView(kinematics)
         root.addView(SeekBar(context).apply {
             max = 359
             progress = 0
@@ -51,6 +60,16 @@ object NativeWorkshop3DView {
                 override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
                     angleLabel.text = "CRANK ANGLE · $value°"
                     scene.setCrankAngle(value.toFloat())
+                    val state = runCatching { JSONObject(WonderNativeBridge.crankSliderState(value.toDouble())) }.getOrNull()
+                    kinematics.text = if (state == null || state.has("error")) {
+                        "C++ kinematics unavailable · Rust core remains active"
+                    } else String.format(
+                        Locale.US,
+                        "C++ NDK · piston %.1f mm · velocity %.2f m/s · acceleration %.1f m/s² @ 1200 RPM",
+                        state.optDouble("piston_position_m") * 1000.0,
+                        state.optDouble("piston_velocity_m_s"),
+                        state.optDouble("piston_acceleration_m_s2")
+                    )
                 }
                 override fun onStartTrackingTouch(bar: SeekBar?) {}
                 override fun onStopTrackingTouch(bar: SeekBar?) {}
