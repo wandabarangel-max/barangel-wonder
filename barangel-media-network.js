@@ -96,7 +96,10 @@
  function scoreVideo(item,query){
   const title=String(item.title||'').toLowerCase(),desc=String(item.snippet||item.channel_name||'').toLowerCase(),q=String(query||'').toLowerCase();
   const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>2);
-  return words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0)+(item.channel_name?1:0);
+  const relevance=words.reduce((n,w)=>n+(title.includes(w)?4:desc.includes(w)?2:0),0);
+  const practical=/hands?[- ]on|workshop|demonstrat|step[- ]by[- ]step|build|fabricat|repair|teardown|assembly|installation|experiment|project|machining|welding|testing|field work|real world/.test(title+' '+desc);
+  const simulation=/simulation|simulated|3d animation|animated|animation|visualization|virtual lab/.test(title+' '+desc);
+  return relevance+(practical?7:0)+(simulation?3:0)+(item.channel_name?1:0);
  }
 
  function renderVideoRows(rows,box,query,page=1){
@@ -110,7 +113,7 @@
    const kind=String(x.kind||'').toLowerCase();
    if(!id&&!embed&&!isVideoResult(x))return;
    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
-   unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
+   unique.push({...x,id,embed_url:embed,score:scoreVideo(x,query)+(typeof x.score==='number'?Math.min(x.score,10):0)});
   });
   unique.sort((a,b)=>b.score-a.score);
   box._baMediaRows=unique;box._baMediaQuery=query;box._baMediaPage=page;
@@ -122,8 +125,8 @@
     : embed
      ? '<button class="btn gold sm" data-ba-media-play-url="'+esc(embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Play inside Wonder</button>'
      : '<button class="btn gold sm" data-ba-media-open-browser="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open original video</button>';
-   const thumb=x.thumb||(isYT?'https://img.youtube.com/vi/'+x.id+'/mqdefault.jpg':'');
-   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="">':'')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+'<button class="btn sm" data-ba-media-study-url="'+esc(url||embed)+'" data-ba-media-study-title="'+esc(x.title||'Video lesson')+'" data-ba-media-study-topic="'+esc(query||'')+'" data-ba-media-study-source="'+esc(x.source||x.platform||'')+'">Study with Wonder AI</button>'+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
+   const thumb=safe(x.thumb||x.thumbnail||x.image_url)||(isYT?'https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg':'');
+   return '<article class="ba-media-card">'+(thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(thumb)+'" alt="Video thumbnail for '+esc(x.title||'Video lesson')+'">':'<div class="ba-media-thumb ba-media-thumb-missing" role="img" aria-label="Publisher thumbnail unavailable"><span>THUMBNAIL UNAVAILABLE</span><b>'+esc(x.title||'Video lesson')+'</b><small>Open the source to view the actual video</small></div>')+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+(url?'<button class="btn sm" data-ba-media-open-browser="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open in Wonder Browser</button>':'')+'<button class="btn sm" data-ba-media-study-url="'+esc(url||embed)+'" data-ba-media-study-title="'+esc(x.title||'Video lesson')+'" data-ba-media-study-topic="'+esc(query||'')+'" data-ba-media-study-source="'+esc(x.source||x.platform||'')+'">Study with Wonder AI</button>'+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
   }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
   box.insertAdjacentHTML('afterbegin','<p class="ba-media-note">Distinct educational media found in this discovery batch: <b>'+unique.length+'</b> · library target: <b>209+</b>. Results include supported video platforms and social video sources; playback restrictions remain with each publisher.</p>');
   if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
@@ -131,7 +134,7 @@
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v3',ttl=6*60*60*1000;
+  const key='ba_media_discovery_cache_v4',ttl=6*60*60*1000;
   let cached=[];try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
   if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
    renderVideoRows(cached,box,'barAngel study preferences');return;
@@ -144,7 +147,7 @@
    // otherwise multiply into hundreds of outbound provider requests.
    for(let i=0;i<queries.length;i+=3){
     const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
-     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' lecture tutorial course engineering')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' practical hands-on workshop demonstration step-by-step build repair tutorial animation simulation')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
      return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
     }));
     results.push(...batch);

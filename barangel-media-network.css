@@ -61,3 +61,8 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 .ba-book-card .ba-media-card-actions{margin-top:auto}
 #ba-books-grid .ba-media-card{display:flex;flex-direction:column}
 @media(max-width:600px){.ba-gallery-section{padding:10px}.ba-gallery-section .ba-media-pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ba-gallery-section .ba-media-pathway{padding:10px;min-height:72px}}
+
+.ba-media-thumb-missing{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:18px;color:#f1d78d;background:linear-gradient(135deg,#121d2b,#241a31);border-bottom:1px solid #665637}
+.ba-media-thumb-missing span{font-size:.65rem;font-weight:900;letter-spacing:.14em;color:#e7c66e}
+.ba-media-thumb-missing b{font-size:1rem;line-height:1.3;color:#fff1ce}
+.ba-media-thumb-missing small{font-size:.72rem;color:#b9c2d0}

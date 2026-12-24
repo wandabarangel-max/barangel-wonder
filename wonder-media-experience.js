@@ -308,11 +308,12 @@
           }
         }
       } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]')))) {
-        var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = title + ' thumbnail'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
+        var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = 'Illustrative topic artwork for ' + title + '; not an actual video frame'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
         card.insertBefore(img, card.firstChild);
       }
       card.querySelectorAll('img').forEach(function (img) {
-        enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
+        var isVideoArtwork = img.classList.contains('ba-media-thumb') || img.classList.contains('wme-generated-poster') || (card.classList.contains('ba-cm-item') && String(card.querySelector('small')?.textContent || '').toLowerCase().includes('video'));
+        if (!isVideoArtwork) enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
         if (img.dataset.wmeFallback) return;
         img.dataset.wmeFallback = '1';
         img.addEventListener('error', function () { if (!img.src.startsWith('data:image/svg+xml')) img.src = poster(title, 'BARANGEL LEARNING'); });
