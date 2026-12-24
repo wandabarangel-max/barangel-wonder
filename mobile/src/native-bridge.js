@@ -2,6 +2,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { installNativeMediaLibrary } from './native-media-library.js';
 import { installPracticalUniversity } from './native-practical-university.js';
 const WonderRoot = registerPlugin('WonderRoot');
+const WonderLocalAI = registerPlugin('WonderLocalAI');
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Network } from '@capacitor/network';
@@ -242,6 +243,100 @@ if (Capacitor.isNativePlatform()) {
     }
   }
 
+  function installLocalAiPanel() {
+    if (document.getElementById('ba-local-ai-trigger')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      #ba-local-ai-trigger{border:1px solid rgba(225,190,105,.5);background:linear-gradient(135deg,#132b48,#0b1728);color:#f5d88d;border-radius:999px;padding:7px 10px;font:700 10px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+      #ba-local-ai{position:fixed;inset:0;z-index:2147483001;background:rgba(3,9,18,.82);backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center;padding:14px}
+      #ba-local-ai.open{display:flex}
+      #ba-local-ai .ba-local-card{width:min(100%,560px);max-height:90dvh;overflow:auto;border:1px solid rgba(218,184,105,.4);border-radius:22px;background:linear-gradient(155deg,#10243b,#081321 65%);color:#f4f0e5;padding:18px;font-family:Manrope,system-ui,sans-serif}
+      #ba-local-ai h2{margin:0;color:#f4d58a;font-size:20px}#ba-local-ai p{font-size:12px;line-height:1.55;color:#b8c6d5}
+      #ba-local-ai button{font:700 12px Manrope,system-ui,sans-serif;cursor:pointer;border-radius:11px;padding:11px;border:1px solid #d7b765;background:#d7b765;color:#142033}
+      #ba-local-ai button.secondary{background:#ffffff0a;border-color:#ffffff2c;color:#f5f2e9}
+      #ba-local-ai button:disabled{opacity:.5;cursor:wait}
+      #ba-local-ai textarea{width:100%;min-height:90px;resize:vertical;box-sizing:border-box;background:#071321;color:#f5f2e9;border:1px solid #ffffff28;border-radius:12px;padding:12px;font:13px Manrope,system-ui,sans-serif}
+      #ba-local-ai .ba-local-status,#ba-local-ai .ba-local-output{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #ffffff18;border-radius:12px;padding:11px;background:#ffffff09;font-size:12px;line-height:1.55;margin:10px 0}
+      #ba-local-ai .ba-local-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+      @media(min-width:700px){#ba-local-ai{align-items:center}}
+    `;
+    document.head.appendChild(style);
+    const trigger = document.createElement('button');
+    trigger.id = 'ba-local-ai-trigger'; trigger.type = 'button'; trigger.textContent = 'LOCAL AI';
+    window.__BA_LOCAL_AI_TRIGGER__ = trigger;
+    const overlay = document.createElement('div');
+    overlay.id = 'ba-local-ai'; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true');
+    overlay.innerHTML = `
+      <section class="ba-local-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div><div style="font-size:9px;letter-spacing:.12em;color:#d7b765">ON-DEVICE INTELLIGENCE</div><h2>Wonder Local AI</h2></div>
+          <button class="secondary" id="ba-local-close">CLOSE</button>
+        </div>
+        <p>Download the pinned starter model, verify its checksum, load it into the native runtime, then generate without an internet connection. Model download is approximately 100.6 MiB; actual memory use is higher.</p>
+        <div class="ba-local-status" id="ba-local-status" aria-live="polite">Checking native runtime…</div>
+        <div class="ba-local-actions">
+          <button id="ba-local-refresh" class="secondary">REFRESH STATUS</button>
+          <button id="ba-local-download">DOWNLOAD MODEL</button>
+          <button id="ba-local-load">LOAD MODEL</button>
+          <button id="ba-local-unload" class="secondary">UNLOAD MODEL</button>
+        </div>
+        <textarea id="ba-local-prompt" placeholder="Ask a question for the offline model…"></textarea>
+        <button id="ba-local-generate" style="width:100%;margin-top:8px">GENERATE OFFLINE</button>
+        <div class="ba-local-output" id="ba-local-output">Your local model response will appear here.</div>
+      </section>`;
+    document.body.appendChild(overlay);
+    const el = id => overlay.querySelector('#' + id);
+    const close = () => overlay.classList.remove('open');
+    const run = async (button, label, task) => {
+      button.disabled = true; const old = button.textContent; button.textContent = label;
+      try { const value = await task(); return value; }
+      finally { button.disabled = false; button.textContent = old; }
+    };
+    const refresh = async () => {
+      try {
+        const s = await WonderLocalAI.status();
+        el('ba-local-status').textContent =
+          'Runtime: ' + (s.nativeLibraryLoaded ? 'available' : 'not loaded') +
+          '\\n64-bit inference: ' + (s.localInferenceSupported ? 'supported by ABI' : 'not supported') +
+          '\\nModel: ' + s.modelName +
+          '\\nDownloaded + verified: ' + (s.modelDownloadedAndVerified ? 'yes' : 'no') +
+          '\\nLoaded: ' + (s.modelLoaded ? 'yes' : 'no') +
+          '\\nLicence: ' + s.license +
+          '\\nCore: ' + s.coreStatus;
+      } catch (error) { el('ba-local-status').textContent = 'Native local AI is unavailable: ' + (error.message || error); }
+    };
+    trigger.addEventListener('click', () => { overlay.classList.add('open'); refresh(); });
+    el('ba-local-close').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    el('ba-local-refresh').addEventListener('click', refresh);
+    el('ba-local-download').addEventListener('click', async () => {
+      await run(el('ba-local-download'), 'DOWNLOADING…', async () => {
+        el('ba-local-status').textContent = 'Downloading model to private app storage. Keep Wonder AI open until the download finishes.';
+        const r = await WonderLocalAI.downloadModel();
+        el('ba-local-status').textContent = r.verified ? 'Download complete and checksum verified.' : 'Download completed; verification pending.';
+        await refresh();
+      }).catch(error => { el('ba-local-status').textContent = 'Download failed: ' + (error.message || error); });
+    });
+    el('ba-local-load').addEventListener('click', async () => {
+      await run(el('ba-local-load'), 'LOADING…', async () => {
+        const r = await WonderLocalAI.loadModel({ contextTokens: 1024 });
+        el('ba-local-status').textContent = r.ready ? 'Local model loaded and ready.' : 'Model did not load.';
+        await refresh();
+      }).catch(error => { el('ba-local-status').textContent = 'Load failed: ' + (error.message || error); });
+    });
+    el('ba-local-unload').addEventListener('click', async () => {
+      await run(el('ba-local-unload'), 'UNLOADING…', async () => { await WonderLocalAI.unloadModel(); await refresh(); });
+    });
+    el('ba-local-generate').addEventListener('click', async () => {
+      const prompt = el('ba-local-prompt').value.trim();
+      if (!prompt) { el('ba-local-output').textContent = 'Enter a prompt first.'; return; }
+      await run(el('ba-local-generate'), 'GENERATING…', async () => {
+        const r = await WonderLocalAI.generate({ prompt, maxTokens: 160 });
+        el('ba-local-output').textContent = r.text || 'The local model returned no text.';
+      }).catch(error => { el('ba-local-output').textContent = 'Offline generation failed: ' + (error.message || error); });
+    });
+  }
+
   function installNativeToolsInDrawer() {
     const drawer = document.getElementById('ba-nav-drawer');
     const panel = drawer && drawer.querySelector('.ba-nav-panel');
@@ -253,6 +348,8 @@ if (Capacitor.isNativePlatform()) {
     if (chip) tools.appendChild(chip);
     const device = window.__BA_DEVICE_LAB_TRIGGER__;
     if (device) tools.appendChild(device);
+    const localAi = window.__BA_LOCAL_AI_TRIGGER__;
+    if (localAi) tools.appendChild(localAi);
     const gallery = document.createElement('button');
     gallery.type = 'button';
     gallery.textContent = 'MY GALLERY';
@@ -279,6 +376,7 @@ if (Capacitor.isNativePlatform()) {
     installNativeMediaLibrary();
     installPracticalUniversity();
     installDeviceLaboratory();
+    installLocalAiPanel();
     if (window.BW && typeof window.BW.download === 'function') {
       const previousDownload = window.BW.download;
       window.BW.download = (blob, name) => {
