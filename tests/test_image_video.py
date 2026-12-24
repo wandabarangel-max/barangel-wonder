@@ -1,11 +1,14 @@
 """Provider-output validation tests; no external AI provider calls are made."""
 import base64
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import image
 import video
 import apis
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class ImageOutputTests(unittest.TestCase):
