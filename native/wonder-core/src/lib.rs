@@ -247,12 +247,13 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeGe
     input_rpm: jni::sys::jdouble,
     input_torque_nm: jni::sys::jdouble,
 ) -> jni::sys::jstring {
-    let response = match crate::simulation::GearPairInput {
+    let input = crate::simulation::GearPairInput {
         driver_teeth: driver_teeth.max(0) as u32,
         driven_teeth: driven_teeth.max(0) as u32,
         input_rpm,
         input_torque_nm,
-    }.calculate() {
+    };
+    let response = match input.calculate() {
         Ok(value) => serde_json::to_string(&value).unwrap_or_else(|_| "{}".into()),
         Err(error) => serde_json::json!({"error": format!("{:?}", error)}).to_string(),
     };
