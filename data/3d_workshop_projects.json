@@ -211,7 +211,8 @@
         "Fault diagnosis report",
         "Reassembly checklist and verification record"
       ],
-      "simulation_scope": "Future 3D pack: selectable parts, exploded/collapsed assembly, timing animation, oil/coolant flow overlays and diagnostic fault cards. No full CAD model is bundled yet."
+      "simulation_scope": "Future 3D pack: selectable parts, exploded/collapsed assembly, timing animation, oil/coolant flow overlays and diagnostic fault cards. No full CAD model is bundled yet.",
+      "image": "assets/practical/engine.svg"
     },
     {
       "id": "alternator-generator-build",
@@ -352,7 +353,8 @@
         "Inspection and test record",
         "Fault tree and repair plan"
       ],
-      "simulation_scope": "Future 3D pack: rotor/stator cutaway, rotating magnetic-field visualisation, rectifier flow diagram and assembly alignment checks. Electromagnetic field calculations are a separate validated model."
+      "simulation_scope": "Future 3D pack: rotor/stator cutaway, rotating magnetic-field visualisation, rectifier flow diagram and assembly alignment checks. Electromagnetic field calculations are a separate validated model.",
+      "image": "assets/practical/engine.svg"
     },
     {
       "id": "manual-gearbox-differential",
@@ -495,7 +497,8 @@
         "Clearance and wear report",
         "Reassembly verification sheet"
       ],
-      "simulation_scope": "Future 3D pack: selectable gearsets, synchroniser movement, power-flow highlighting, differential wheel-speed animation and fault scenarios."
+      "simulation_scope": "Future 3D pack: selectable gearsets, synchroniser movement, power-flow highlighting, differential wheel-speed animation and fault scenarios.",
+      "image": "assets/practical/gears.svg"
     },
     {
       "id": "centrifugal-water-pump",
@@ -618,7 +621,8 @@
         "Pump system calculation",
         "Fault diagnosis and test record"
       ],
-      "simulation_scope": "Future 3D pack: impeller rotation, flow-path overlay, suction/discharge labels, exploded parts and simplified system-curve comparison."
+      "simulation_scope": "Future 3D pack: impeller rotation, flow-path overlay, suction/discharge labels, exploded parts and simplified system-curve comparison.",
+      "image": "assets/practical/pump.svg"
     },
     {
       "id": "african-grain-mill",
@@ -748,7 +752,8 @@
         "Fabrication and maintenance plan",
         "Throughput and energy-use test sheet"
       ],
-      "simulation_scope": "Future 3D pack: frame assembly, drive train, hopper and milling chamber cutaway, removable screens and maintenance scenarios."
+      "simulation_scope": "Future 3D pack: frame assembly, drive train, hopper and milling chamber cutaway, removable screens and maintenance scenarios.",
+      "image": "assets/practical/agri.svg"
     }
   ]
 }
