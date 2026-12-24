@@ -51,3 +51,26 @@ Training may require substantial RAM, GPU memory and storage. The phone's
 ~100 MB local model is an inference target; fine-tuning happens elsewhere.
 The LoRA adapter must be evaluated and exported/quantised with a compatible
 llama.cpp toolchain before the Android runtime can load it.
+
+## Evaluate a trained adapter
+
+Run evaluation on a held-out JSONL file. Each line contains a `messages` array.
+
+```bash
+python evaluate_lora.py --base-model HuggingFaceTB/SmolLM2-135M-Instruct --adapter ./wonder-lora-output --dataset example_evaluation.jsonl --output evaluation_metrics.json
+```
+
+The report contains evaluation loss and perplexity. Perplexity is a language-model metric, not a complete measure of engineering correctness or safety.
+
+## Export a mobile GGUF
+
+On Ubuntu/Linux, clone and build the pinned llama.cpp release with its conversion and quantization tools enabled:
+
+```bash
+git clone --branch v1.2.0 --depth 1 --recurse-submodules https://github.com/ggml-org/llama.cpp.git
+cmake -S llama.cpp -B llama.cpp/build -DLLAMA_BUILD_TOOLS=ON
+cmake --build llama.cpp/build --target llama-quantize -j2
+python export_mobile_model.py --base-model HuggingFaceTB/SmolLM2-135M-Instruct --adapter ./wonder-lora-output --llama-cpp-dir ./llama.cpp --output-dir ./wonder-mobile-export --quantization Q4_K_M
+```
+
+The script merges the adapter, converts the model to GGUF, quantizes it and writes a manifest containing the exact file size and SHA-256. Review the base model and adapter licences before distributing the result. Importing arbitrary custom models into the Android model catalogue is a separate future feature.
