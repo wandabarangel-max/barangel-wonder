@@ -10,6 +10,7 @@ object WonderCoreBridge {
     @JvmStatic private external fun nativeCoreStatus(connectivity: String): String
     @JvmStatic private external fun nativeCourseCatalogJson(): String
     @JvmStatic private external fun nativeCurriculumJson(): String
+    @JvmStatic private external fun nativePracticalCoursesJson(): String
     @JvmStatic private external fun nativeLoveWorldCatalogJson(): String
     @JvmStatic private external fun nativeMechanicalCraftCatalogJson(): String
     @JvmStatic private external fun nativeGearPairJson(driverTeeth: Int, drivenTeeth: Int, inputRpm: Double, inputTorqueNm: Double): String
@@ -20,6 +21,7 @@ object WonderCoreBridge {
 
     fun courseCatalogJson(): String { ensureLoaded(); return nativeCourseCatalogJson() }
     fun curriculumJson(): String { ensureLoaded(); return nativeCurriculumJson() }
+    fun practicalCoursesJson(): String { ensureLoaded(); return nativePracticalCoursesJson() }
     fun loveWorldCatalogJson(): String { ensureLoaded(); return nativeLoveWorldCatalogJson() }
     fun mechanicalCraftCatalogJson(): String { ensureLoaded(); return nativeMechanicalCraftCatalogJson() }
     fun threeDWorkshopCatalogJson(): String { ensureLoaded(); return nativeThreeDWorkshopCatalogJson() }
