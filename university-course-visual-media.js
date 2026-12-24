@@ -105,7 +105,7 @@
  function renderItems(items,category,slot){
   const selected=(items||[]).filter(x=>{
    const kind=String(x.kind||'').toLowerCase(),src=String(x.source||'').toLowerCase(),url=String(x.url||'').toLowerCase();
-   if(category==='Videos')return kind==='video'||/video|youtube|peertube|vimeo|dailymotion|instagram|tiktok/.test(src)||/youtube|youtu\.be|peertube|vimeo|dailymotion|tiktok|instagram|archive\.org/.test(url);
+   if(category==='Videos')return kind==='video'||kind==='movies'||/video|youtube|peertube|vimeo|dailymotion|instagram|tiktok/.test(src)||/youtube|youtu\.be|peertube|vimeo|dailymotion|tiktok|instagram|archive\.org/.test(url);
    if(category==='Images')return kind==='image'||src==='images';
    if(category==='Study files')return /research|course|resource|web/.test(kind)||/openalex|arxiv|crossref|doaj|openstax|libretexts|mit\.edu|oercommons/.test(url);
    if(category==='Simulations')return /simulation|simulator|interactive/.test((x.title||'')+' '+(x.snippet||''));
@@ -115,7 +115,8 @@
   if(!selected.length){slot.innerHTML='<div class="ba-cm-empty">No indexed '+esc(category.toLowerCase())+' were returned for this query yet. Use the curated study servers below or broaden the search.</div>'+libraryCards(category,slot.dataset.query||'engineering');return;}
   slot.innerHTML='<div class="ba-cm-grid">'+selected.slice(0,30).map((x,i)=>{
    const url=safe(x.url),thumb=safe(x.thumb||x.thumbnail||x.image_url),embed=safe(x.embed_url);
-   const video=String(x.kind||'').toLowerCase()==='video';
+   const mediaKind=String(x.kind||'').toLowerCase();
+   const video=mediaKind==='video'||mediaKind==='movies';
    const canEmbed=!!(BW.universalPlayer&&typeof BW.universalPlayer.embedFor==='function'&&BW.universalPlayer.embedFor(x))||(embed&&(/^https:\/\/(www\.)?(youtube-nocookie\.com|archive\.org|peertube\.tv|tube\.tchncs\.de|diode\.zone)\//.test(embed)||/^https:\/\/player\.vimeo\.com\/video\/\d+/.test(embed)||/^https:\/\/www\.dailymotion\.com\/embed\/video\/[A-Za-z0-9]+/.test(embed)));
    return '<article class="ba-cm-item" '+(video?'data-wme-video-poster="1"':'')+'>'+(video?'':thumb?'<img loading="lazy" src="'+thumb+'" alt="">':'<div class="ba-cm-symbol" data-cm-art="'+esc(x.title||slot.dataset.query||category)+'">'+(category==='Images'?'▧':'✧')+'</div>')+'<div class="ba-cm-item-copy"><small>'+esc(x.source||'Study resource')+(x.owner_approved?' · APPROVED':'')+'</small><b>'+esc(x.title||'Learning resource')+'</b><p>'+esc(x.snippet||'')+'</p><div class="ba-cm-actions">'+(canEmbed?'<button type="button" data-cm-play="'+i+'">Play here</button>':'')+(url?'<button type="button" data-cm-browser="'+esc(url)+'" data-cm-title="'+esc(x.title||'Course video')+'">Open in Wonder Browser</button><a href="'+url+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+'</div>'+(canEmbed?'<div class="ba-cm-play-slot" data-cm-slot="'+i+'"></div>':'')+'</div></article>';
   }).join('')+'</div>';
