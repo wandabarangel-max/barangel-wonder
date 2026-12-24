@@ -95,5 +95,43 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("wonder-media-experience.css", sw)
 
 
+    def test_universal_player_supports_hls_and_federated_peertube_hosts(self):
+        source = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        self.assertIn("loadHlsLibrary()", source)
+        self.assertIn("cdn.jsdelivr.net/npm/hls.js", source)
+        self.assertIn("mountDirectVideo(stage, embed, title)", source)
+        self.assertIn("/videos/watch/", source)
+        self.assertIn("PeerTube is federated", source)
+        self.assertIn("data-wme-external", source)
+        self.assertNotIn("controls playsinline autoplay preload", source)
+
+    def test_video_embed_keeps_original_publisher_url_for_fallback(self):
+        source = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        gallery = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("data-ba-media-source-url", gallery)
+        self.assertIn("b.dataset.baMediaSourceUrl || b.dataset.baMediaPlayUrl", source)
+
+    def test_youtube_channel_handle_is_not_mislabeled_as_a_playable_stream(self):
+        gallery = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("const playable=!!embed", gallery)
+        self.assertIn("Open channel</button>", gallery)
+        self.assertNotIn("const playable=!!embed||!!live", gallery)
+
+    def test_transmission_courses_use_transmission_art_before_engine_art(self):
+        source = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        gear = source.index("if(/gearbox|transmission|gear train")
+        engine = source.index("if(/engine|automotive|piston")
+        self.assertLess(gear, engine)
+        self.assertIn("automotive drivetrain gearbox differential cutaway", source)
+
+    def test_wonder_engine_tutor_preserves_design_status_and_engine_fundamentals(self):
+        source = (ROOT / "prompts.py").read_text(encoding="utf-8")
+        self.assertIn("ENGINEERING AND ENGINE-CONVERSATION RULES", source)
+        self.assertIn("Shamayim Flux Engine = CONCEPT", source)
+        self.assertIn("50 kW design target, not measured output", source)
+        self.assertIn("CI diesel", source)
+        self.assertIn("n_in/n_out = z_out/z_in", source)
+
+
 if __name__ == "__main__":
     unittest.main()
