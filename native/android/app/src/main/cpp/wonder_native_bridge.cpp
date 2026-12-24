@@ -25,7 +25,7 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_com_barangel_wonderai_WonderNativeBridge_nativeBuildInfo(JNIEnv* env, jclass) {
     char json[256];
     std::snprintf(json, sizeof(json),
-        "{\"language\":\"C++17\",\"backend\":\"Android NDK\",\"abi\":\"%s\",\"android_api\":%d,\"role\":\"native kinematics and future inference adapter\"}",
+        "{\"language\":\"C++17\",\"backend\":\"Android NDK\",\"abi\":\"%s\",\"android_api\":%d,\"role\":\"native kinematics and llama.cpp CPU inference\"}",
         abi_name().c_str(), __ANDROID_API__);
     return env->NewStringUTF(json);
 }
