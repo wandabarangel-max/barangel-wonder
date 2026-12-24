@@ -397,42 +397,168 @@ class MainActivity : Activity() {
      */
     private fun addCourseCatalog(parent: LinearLayout) {
         addHeading(parent, "COURSE CATALOGUE · OFFLINE")
-        val courses = runCatching {
-            org.json.JSONArray(WonderCoreBridge.courseCatalogJson())
-        }.getOrNull()
+        val courses = runCatching { org.json.JSONArray(WonderCoreBridge.courseCatalogJson()) }.getOrNull()
         if (courses == null || courses.length() == 0) {
             addCard(parent, "Course catalogue unavailable",
                 "The native Rust library could not return the embedded course catalogue on this build.")
             return
         }
+        val database = WonderLocalDatabase.get(this)
         for (index in 0 until minOf(courses.length(), 30)) {
             val course = courses.optJSONObject(index) ?: continue
+            val id = course.optString("id").ifBlank { "course-$index" }
             val title = course.optString("title", "Untitled course")
             val level = course.optString("level", "Guided learning")
             val domain = course.optString("domain", "Multidisciplinary")
-            addCard(parent, title, "$level · $domain · Offline catalogue") {
-                showCourseDetail(title, level, domain)
+            val progress = database.progress("course:$id")
+            val status = if (progress >= 1.0) "Completed" else if (progress > 0.0) "In progress" else "Not started"
+            addCard(parent, title, "$level · $domain · $status · Offline") {
+                showCourseDetail(id, title, level, domain)
             }
         }
     }
 
-    private fun showCourseDetail(title: String, level: String, domain: String) {
+    private fun showCourseDetail(courseId: String, title: String, level: String, domain: String) {
         val body = column()
         body.addView(text("BARANGEL UNIVERSITY  /  COURSE", 10f, gold, true))
         body.addView(text(title, 27f, ivory, true).apply { setPadding(0, 8, 0, 6) })
         body.addView(text("$level · $domain", 13f, muted))
-        addHeading(body, "LEARNING SEQUENCE")
-        listOf(
-            "01 · Start from first principles",
-            "02 · Study the illustrated concept",
-            "03 · Work through a solved example",
-            "04 · Practise with tools and materials",
-            "05 · Complete a knowledge check",
-            "06 · Build and document a practical project"
-        ).forEach { step -> addCard(body, step, "Course pathway stage") }
+        val database = WonderLocalDatabase.get(this)
+        val curriculum = runCatching { org.json.JSONObject(WonderCoreBridge.curriculumJson()) }.getOrNull()
+        val curriculumRows = curriculum?.optJSONArray("courses")
+        var selectedCourse: org.json.JSONObject? = null
+        if (curriculumRows != null) {
+            for (index in 0 until curriculumRows.length()) {
+                val candidate = curriculumRows.optJSONObject(index) ?: continue
+                val candidateId = candidate.optString("id").ifBlank { "university-curriculum-$index" }
+                if (candidateId == courseId || candidate.optString("title") == title) {
+                    selectedCourse = candidate
+                    break
+                }
+            }
+        }
+
+        if (selectedCourse != null) {
+            val course = selectedCourse!!
+            addHeading(body, "COURSE OUTCOMES")
+            val outcomes = course.optJSONArray("outcomes")
+            if (outcomes != null) for (i in 0 until outcomes.length()) {
+                body.addView(text("• ${outcomes.optString(i)}", 11f, ivory))
+            }
+            val lessons = course.optJSONArray("lessons")
+            if (lessons != null && lessons.length() > 0) {
+                val lessonIds = Array(lessons.length()) { "$courseId:lesson:$it" }
+                val done = BooleanArray(lessons.length()) { database.progress(lessonIds[it]) >= 1.0 }
+                val progressLabel = text("${done.count { it }} / ${lessons.length()} lessons complete · SAVED", 11f, gold, true)
+                val progressBar = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                    max = lessons.length(); progress = done.count { it }
+                    progressTintList = android.content.res.ColorStateList.valueOf(gold)
+                }
+                addHeading(body, "LESSON-BY-LESSON STUDY")
+                body.addView(progressLabel)
+                body.addView(progressBar, LinearLayout.LayoutParams(-1, 12).apply { bottomMargin = 12 })
+                for (index in 0 until lessons.length()) {
+                    val lesson = lessons.optJSONObject(index) ?: continue
+                    val lessonId = lessonIds[index]
+                    val card = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(12, 11, 12, 11)
+                        background = background(panel)
+                    }
+                    card.addView(text("LESSON ${index + 1}", 9f, gold, true))
+                    card.addView(text(lesson.optString("title"), 15f, ivory, true).apply { setPadding(0, 4, 0, 6) })
+                    val teach = lesson.optJSONArray("teach")
+                    if (teach != null) for (i in 0 until teach.length()) {
+                        card.addView(text("• ${teach.optString(i)}", 11f, muted))
+                    }
+                    if (lesson.has("example")) {
+                        card.addView(text("WORKED EXAMPLE", 9f, gold, true).apply { setPadding(0, 7, 0, 2) })
+                        card.addView(text(lesson.optString("example"), 11f, ivory))
+                    }
+                    if (lesson.has("project")) {
+                        card.addView(text("PRACTICAL PROJECT", 9f, gold, true).apply { setPadding(0, 7, 0, 2) })
+                        card.addView(text(lesson.optString("project"), 11f, ivory))
+                    }
+                    val assessment = lesson.optJSONArray("assessment")
+                    if (assessment != null) {
+                        card.addView(text("CHECK YOUR UNDERSTANDING", 9f, gold, true).apply { setPadding(0, 7, 0, 2) })
+                        for (i in 0 until assessment.length()) card.addView(text("• ${assessment.optString(i)}", 10f, muted))
+                    }
+                    val note = EditText(this).apply {
+                        hint = "My notes for this lesson…"
+                        setTextColor(ivory); setHintTextColor(muted); textSize = 11f
+                        minLines = 2; setPadding(8, 6, 8, 6)
+                        database.notes("lesson", lessonId).firstOrNull()?.second?.let { setText(it) }
+                    }
+                    card.addView(note, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 7 })
+                    card.addView(Button(this).apply {
+                        text = "SAVE LESSON NOTE"
+                        setOnClickListener {
+                            database.saveNote("lesson-note-$lessonId", "lesson", lessonId, note.text.toString())
+                        }
+                    })
+                    val complete = Button(this).apply {
+                        text = if (done[index]) "LESSON COMPLETED ✓" else "MARK LESSON COMPLETE"
+                        setOnClickListener {
+                            done[index] = !done[index]
+                            database.saveProgress(lessonId, if (done[index]) 1.0 else 0.0)
+                            text = if (done[index]) "LESSON COMPLETED ✓" else "MARK LESSON COMPLETE"
+                            val count = done.count { it }
+                            progressLabel.text = "$count / ${lessons.length()} lessons complete · SAVED"
+                            progressBar.progress = count
+                            database.saveProgress("course:$courseId", count.toDouble() / lessons.length())
+                        }
+                    }
+                    card.addView(complete)
+                    body.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 9 })
+                }
+                database.saveProgress("course:$courseId", done.count { it }.toDouble() / lessons.length())
+            }
+        } else {
+            val projects = runCatching { org.json.JSONArray(WonderCoreBridge.practicalCoursesJson()) }.getOrNull()
+            var selectedProject: org.json.JSONObject? = null
+            if (projects != null) for (index in 0 until projects.length()) {
+                val candidate = projects.optJSONObject(index) ?: continue
+                if (candidate.optString("id") == courseId) { selectedProject = candidate; break }
+            }
+            if (selectedProject != null) {
+                val stages = selectedProject!!.optJSONArray("stages")
+                addHeading(body, "PRACTICAL PROJECT PATHWAY")
+                if (stages != null) {
+                    val done = BooleanArray(stages.length()) { database.progress("$courseId:stage:$it") >= 1.0 }
+                    val progressLabel = text("${done.count { it }} / ${stages.length()} stages complete · SAVED", 11f, gold, true)
+                    val progressBar = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                        max = stages.length(); progress = done.count { it }
+                        progressTintList = android.content.res.ColorStateList.valueOf(gold)
+                    }
+                    body.addView(progressLabel)
+                    body.addView(progressBar, LinearLayout.LayoutParams(-1, 12))
+                    for (index in 0 until stages.length()) {
+                        val stage = stages.optJSONObject(index) ?: continue
+                        val stageId = "$courseId:stage:$index"
+                        addCard(body, "${index + 1}. ${stage.optString("title")}",
+                            "${stage.optString("outcome")} · ${stage.optString("mode")}")
+                        body.addView(Button(this).apply {
+                            text = if (done[index]) "STAGE COMPLETE ✓" else "MARK STAGE COMPLETE"
+                            setOnClickListener {
+                                done[index] = !done[index]
+                                database.saveProgress(stageId, if (done[index]) 1.0 else 0.0)
+                                text = if (done[index]) "STAGE COMPLETE ✓" else "MARK STAGE COMPLETE"
+                                val count = done.count { it }
+                                progressLabel.text = "$count / ${stages.length()} stages complete · SAVED"
+                                progressBar.progress = count
+                                database.saveProgress("course:$courseId", count.toDouble() / stages.length())
+                            }
+                        })
+                    }
+                }
+            } else {
+                addCard(body, "Guided learning sequence",
+                    "Start from first principles → study the illustrated concept → work through a solved example → practise → assess → document a practical project.")
+            }
+        }
         addHeading(body, "COURSE WORKSPACE")
-        addCard(body, "My notes and progress", "Persistent lesson notes and progress tracking are part of the next SQLite integration.")
-        addCard(body, "Return to course catalogue", "Browse the embedded offline course library") {
+        addCard(body, "Return to course catalogue", "Your lesson progress and notes are saved locally.") {
             showDestination(destinations[1])
         }
         shell(body)
