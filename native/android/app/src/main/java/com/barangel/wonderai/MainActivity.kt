@@ -729,14 +729,14 @@ class MainActivity : Activity() {
                 addCard(body, "Model lifecycle",
                     "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
                 addCard(body, "Python AI Research Workspace",
-                    "Dataset auditing, duplicate and secret screening, JSONL preparation and a LoRA fine-tuning starter are included under ai-lab/python. Training runs on a capable Ubuntu/Linux PC or approved GPU runtime, not this 4 GB phone.")
+                    "Dataset audit, LoRA training, evaluation/perplexity reporting and GGUF mobile export tools are included under ai-lab/python. Training and quantisation run on Ubuntu/Linux or an approved GPU computer; the phone runs inference.")
                 addLocalModelDownload(body)
                 addHeading(body, "PYTHON AI RESEARCH LAB")
                 body.addView(PythonResearchLabView.build(this, panel, ivory, gold, muted))
             }
             "wonder" -> {
                 addCard(body, "AI workspace",
-                    "The Rust core provides model policy, provider routing, offline content and simulation foundations. Kotlin currently provides remote chat and local conversation history; streaming and on-device inference remain in development.")
+                    "Wonder AI combines Rust domain services, encrypted provider profiles, persistent conversations and the C++ llama.cpp local CPU runtime. Load the verified model in AI Research Lab to enable offline chat; token streaming and physical-phone performance verification remain.")
                 addCard(body, "Provider manager",
                     "Add OpenAI-compatible providers, store API keys with Android Keystore encryption and test HTTPS connections.")
                 body.addView(ProviderSettingsView.build(this, panel, ivory, gold, muted))
@@ -808,7 +808,7 @@ class MainActivity : Activity() {
             }
             "university" -> {
                 addCard(body, "Offline course catalogue",
-                    "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Automotive practical progress and research notes now persist locally; full lesson-level progress is being connected.")
+                    "Canonical curriculum and practical-course data are embedded in Rust. Course lessons, completion progress and research notes are saved in local SQLite for offline study.")
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
                 val learningTabs = LinearLayout(this).apply {
@@ -911,17 +911,11 @@ class MainActivity : Activity() {
                 addCard(body, "Offline knowledge",
                     "The canonical barAngel knowledge, university curriculum and practical-course catalogue are embedded in the Rust core.")
                 addCard(body, "Media and documents",
-                    "The private media pack and image cache store downloaded resources for offline use. Search indexing and document import are next.")
+                    "Import and manage your own authorised images, videos, audio, GLB files and documents in private app storage. The full-text search index and document preview pipeline remain in development.")
                 addHeading(body, "MY MEDIA & OFFLINE FILES")
                 body.addView(MediaLibraryView.build(this, panel, ivory, gold, muted))
                 addHeading(body, "OPEN-SOURCE SOFTWARE & LICENCES")
                 body.addView(OpenSourceNoticesView.build(this, panel, ivory, gold, muted))
-            }
-            "shamayim" -> {
-                addCard(body, "SHAMAYIM foundation",
-                    "Faith, wisdom, creative purpose, stewardship and excellence guide the barAngel ecosystem.")
-                addCard(body, "Biblical craftsmanship",
-                    "Study Bezalel, skilled workmanship, materials, design, construction and the relationship between wisdom and making.")
             }
             else -> addCard(body, "Wonder AI workspace",
                 "Return to the central intelligence environment to connect research, learning, invention and creative work.")
