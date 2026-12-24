@@ -217,5 +217,15 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertNotIn("archive\\.org/.test(url)", source)
 
 
+    def test_channels_page_pins_barangel_social_profiles_as_a_separate_group(self):
+        source = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("My barAngel Official Channels", source)
+        self.assertIn("Your YouTube, Instagram and TikTok profile links are kept together here.", source)
+        self.assertIn("source_type==='barAngel first-party'", source)
+        catalogue = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        first_party = [row for row in catalogue if row.get("source_type") == "barAngel first-party" and row.get("approved") is True]
+        self.assertTrue({"barangel-youtube", "barangel-instagram", "barangel-tiktok"}.issubset({row["id"] for row in first_party}))
+
+
 if __name__ == "__main__":
     unittest.main()
