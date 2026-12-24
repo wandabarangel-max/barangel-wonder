@@ -9,6 +9,7 @@ pub mod providers;
 pub mod media;
 pub mod storage;
 pub mod workspace;
+pub mod simulation;
 use std::fmt;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -233,4 +234,42 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCo
     env.new_string(response)
         .map(|value| value.into_raw())
         .unwrap_or(std::ptr::null_mut())
+}
+
+/// JSON result for the native ideal gear-pair calculator.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeGearPairJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+    driver_teeth: jni::sys::jint,
+    driven_teeth: jni::sys::jint,
+    input_rpm: jni::sys::jdouble,
+    input_torque_nm: jni::sys::jdouble,
+) -> jni::sys::jstring {
+    let response = match crate::simulation::GearPairInput {
+        driver_teeth: driver_teeth.max(0) as u32,
+        driven_teeth: driven_teeth.max(0) as u32,
+        input_rpm,
+        input_torque_nm,
+    }.calculate() {
+        Ok(value) => serde_json::to_string(&value).unwrap_or_else(|_| "{}".into()),
+        Err(error) => serde_json::json!({"error": format!("{:?}", error)}).to_string(),
+    };
+    env.new_string(response).map(|value| value.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+/// JSON result from a bounded Rapier 3D rigid-body drop experiment.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeDropTestJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+    height_m: jni::sys::jdouble,
+) -> jni::sys::jstring {
+    let response = match crate::simulation::simulate_rigid_body_drop(height_m as f32, 1200) {
+        Ok(value) => serde_json::to_string(&value).unwrap_or_else(|_| "{}".into()),
+        Err(error) => serde_json::json!({"error": format!("{:?}", error)}).to_string(),
+    };
+    env.new_string(response).map(|value| value.into_raw()).unwrap_or(std::ptr::null_mut())
 }
