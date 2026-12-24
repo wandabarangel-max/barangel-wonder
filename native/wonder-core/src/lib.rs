@@ -205,6 +205,19 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeLo
         .unwrap_or(std::ptr::null_mut())
 }
 
+/// Return the embedded mechanical engineering and craftsmanship curriculum.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeMechanicalCraftCatalogJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+) -> jni::sys::jstring {
+    let response = crate::content::mechanical_craft_catalog_json();
+    env.new_string(response)
+        .map(|value| value.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
 /// Return the canonical offline course catalogue to the Android presentation layer.
 /// This is real data parsed from the embedded curriculum JSON, not a hardcoded UI list.
 #[cfg(feature = "android-jni")]
