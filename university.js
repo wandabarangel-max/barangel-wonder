@@ -352,5 +352,17 @@
     });
   }
 
+  BW.university = {
+    markStartedByTitle(title, track) {
+      const key = String(title || '').trim().toLowerCase();
+      const module = ALL.find(item => item.title.toLowerCase() === key && (!track || item.track === track));
+      if (!module) return false;
+      P.started = P.started || {};
+      P.started[module.id] = P.started[module.id] || Date.now();
+      save();
+      return true;
+    }
+  };
+
   BW.views.university = { show: home };
 })();
