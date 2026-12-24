@@ -223,7 +223,7 @@ def build_glb(model: Model, output: Path):
     total = 12 + 8 + len(json_chunk) + 8 + len(binary)
     glb = struct.pack("<4sII",b"glTF",2,total)
     glb += struct.pack("<I4s",len(json_chunk),b"JSON") + json_chunk
-    glb += struct.pack("<I4s",len(binary),b"BIN\\x00") + binary
+    glb += struct.pack("<I4s",len(binary),b"BIN\x00") + binary
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_bytes(glb)
     written = output.read_bytes()
@@ -237,7 +237,7 @@ def build_glb(model: Model, output: Path):
         raise ValueError(f"GLB mesh/node validation failed for {model.title}")
     bin_header = 20 + json_length
     bin_length, bin_type = struct.unpack_from("<I4s", written, bin_header)
-    if bin_type != b"BIN\\x00" or bin_header + 8 + bin_length != len(written):
+    if bin_type != b"BIN\x00" or bin_header + 8 + bin_length != len(written):
         raise ValueError(f"GLB binary chunk validation failed for {model.title}")
     return len(nodes),len(written)
 
