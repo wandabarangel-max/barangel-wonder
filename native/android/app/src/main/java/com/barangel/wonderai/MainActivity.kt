@@ -684,7 +684,7 @@ class MainActivity : Activity() {
             "ai-lab" -> {
                 addCard(body, "C++ NDK ENGINEERING KERNEL", WonderNativeBridge.buildInfo())
                 addCard(body, "Local Model 001 · target ~100 MB",
-                    "The pinned ~100 MB GGUF model can be downloaded and SHA-256 verified. llama.cpp Android loading and inference are the next integration stage.")
+                    "The pinned ~100 MB GGUF model is downloaded and SHA-256 verified, then loaded by the pinned llama.cpp v1.2.0 CPU runtime. Local generation is available after the model is loaded into RAM.")
                 addCard(body, "Model lifecycle",
                     "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
                 addCard(body, "Python AI Research Workspace",
