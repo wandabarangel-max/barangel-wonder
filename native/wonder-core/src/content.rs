@@ -174,4 +174,7 @@ mod tests {
     }
 }
 
-/// Return the complete mechanical engineering and craftsmanship catalogue.\npub fn mechanical_craft_catalog_json() -> &'static str {\n    resource_by_id("mechanical-craft-school").map(|resource| resource.json).unwrap_or("{}")\n}\n
+/// Return the complete mechanical engineering and craftsmanship catalogue.
+pub fn mechanical_craft_catalog_json() -> &'static str {
+    resource_by_id("mechanical-craft-school").map(|resource| resource.json).unwrap_or("{}")
+}
