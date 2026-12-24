@@ -713,6 +713,67 @@ class MainActivity : Activity() {
                 addHeading(body, "CHAT WITH YOUR CONNECTED AI")
                 body.addView(NativeAiChatView.build(this, panel, ivory, gold, muted))
             }
+            "technology" -> {
+                addHeading(body, "INVENTION & ENGINEERING WORKSPACE")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "technology", "INVENTION PROJECT",
+                    "Move an idea through the complete barAngel invention lifecycle. Save the problem, concept, design notes, calculations, tests and next actions locally.",
+                    listOf("Imagine", "Research", "Discover", "Conceptualise", "Design", "Calculate", "Simulate", "Experiment", "Prototype", "Manufacture", "Test", "Improve"),
+                    panel, ivory, gold, muted
+                ))
+                addHeading(body, "ENGINEERING PRINCIPLES")
+                addCard(body, "Design before manufacture", "Record requirements, assumptions, dimensions, materials, safety constraints and verification steps before building.")
+            }
+            "kingdom" -> {
+                addHeading(body, "KINGDOM STEWARDSHIP & SERVICE")
+                addCard(body, "Bezalel-inspired craftsmanship", "Study skill, wisdom, workmanship and purposeful creation through biblical reflection and practical projects.")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "kingdom", "KINGDOM SERVICE PROJECT",
+                    "Plan a practical service project: identify a need, people served, resources, stewardship, implementation and measurable outcomes.",
+                    listOf("Identify need", "Scripture & reflection", "Research", "Plan service", "Mobilise resources", "Implement", "Measure impact"),
+                    panel, ivory, gold, muted
+                ))
+            }
+            "cinematic" -> {
+                addHeading(body, "BARANGEL CINEMATIC UNIVERSE")
+                addCard(body, "Story world builder", "Develop African-centred worlds, characters, inventions, scenes and production ideas. Keep fictional concepts distinct from historical claims.")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "cinematic", "STORY & PRODUCTION WORKSPACE",
+                    "Build a film, series, animation or educational story from concept through release.",
+                    listOf("Concept", "Logline", "Worldbuilding", "Characters", "Outline", "Storyboard", "Visual development", "Production", "Edit", "Release"),
+                    panel, ivory, gold, muted
+                ))
+            }
+            "digital" -> {
+                addHeading(body, "BARANGEL DIGITAL UNIVERSE")
+                addCard(body, "Software & digital systems", "Plan websites, apps, agents, simulations, digital libraries and connected services.")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "digital", "DIGITAL BUILD WORKSPACE",
+                    "Capture the problem, requirements, architecture, interface, code modules, tests, deployment and maintenance plan.",
+                    listOf("Problem", "Requirements", "Architecture", "Design", "Build", "Test", "Deploy", "Maintain"),
+                    panel, ivory, gold, muted
+                ))
+            }
+            "creation" -> {
+                addHeading(body, "MEDIA & CREATION STUDIO")
+                addCard(body, "Creative production", "Plan visual learning resources, diagrams, videos, presentations, stories and engineering media.")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "creation", "CREATIVE PROJECT WORKSPACE",
+                    "Organise the brief, references, draft, creation process, review and publishing notes.",
+                    listOf("Brief", "References", "Draft", "Create", "Review", "Publish"),
+                    panel, ivory, gold, muted
+                ))
+            }
+            "shamayim" -> {
+                addHeading(body, "SHAMAYIM · FAITH, WISDOM & CREATIVE PURPOSE")
+                addCard(body, "Foundation", "Jesus Christ is Lord. Use Scripture for faith and reflection; distinguish biblical interpretation, historical evidence, engineering evidence and creative imagination.")
+                body.addView(ProjectWorkspaceView.build(
+                    this, "shamayim", "SHAMAYIM STUDY & STEWARDSHIP",
+                    "Keep personal study notes, wisdom reflections, craftsmanship ideas and practical service commitments.",
+                    listOf("Scripture study", "Wisdom & insight", "Craft & design", "Build", "Stewardship", "Service reflection"),
+                    panel, ivory, gold, muted
+                ))
+            }
             "university" -> {
                 addCard(body, "Offline course catalogue",
                     "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Automotive practical progress and research notes now persist locally; full lesson-level progress is being connected.")
