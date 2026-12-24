@@ -1,5 +1,4 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { installNativeAppHome } from './native-app-home.js';
 import { installNativeMediaLibrary } from './native-media-library.js';
 import { installPracticalUniversity } from './native-practical-university.js';
 const WonderRoot = registerPlugin('WonderRoot');
@@ -247,7 +246,6 @@ if (Capacitor.isNativePlatform()) {
 
   const installUi = () => {
     installConnectivityChip();
-    installNativeAppHome();
     installNativeMediaLibrary();
     installPracticalUniversity();
     installDeviceLaboratory();
