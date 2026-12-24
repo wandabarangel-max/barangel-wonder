@@ -189,47 +189,60 @@
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v5',legacyKey='ba_media_discovery_cache_v4',ttl=6*60*60*1000;
-  let cached=[],legacy=[];
-  try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
-  try{legacy=JSON.parse(localStorage.getItem(legacyKey)||'[]')}catch(_){}
-  const fresh=Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl;
-  if(!force&&fresh&&cached.length>=1000){renderVideoRows(cached,box,'barAngel canon video collection');return;}
-  // Preserve and merge the earlier catalogue; never clear the user's previous discovery set.
-  const prior=[...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(cached)?cached:[])];
-  box.innerHTML='<div class="ba-media-empty">barAngel Discovery Agents are expanding the existing video collection toward 1,000+ distinct resources…</div>';
-  const queries=TOPICS,results=prior.slice();
-  try{
-   for(let i=0;i<queries.length;i+=3){
-    const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
-     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' practical hands-on workshop demonstration step-by-step build repair tutorial animation simulation documentary full course')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
-     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
-    }));
-    results.push(...batch);
-    box.innerHTML='<div class="ba-media-empty">Discovery Agents are gathering '+Math.min(i+3,queries.length)+' of '+queries.length+' canon subjects across connected video sources… Previous discoveries are being preserved.</div>';
-   }
+  const keys=['ba_media_discovery_cache_v5','ba_media_discovery_cache_v4','ba_media_discovery_cache_v3'];
+  const prior=[];
+  for(const key of keys){try{const rows=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(rows))prior.push(...rows);}catch(_){}}
+  const compactRows=(rows)=>{
    const unique=[],seen=new Set();
-   results.forEach(x=>{
+   rows.forEach(x=>{
+    if(!x||typeof x!=='object')return;
     const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||'');
     if(!id&&!embed&&!isVideoResult(x))return;
-    const key=id||embed||url;
-    if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic||x.title),_cachedAt:Date.now()});}
+    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
+    unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic||x.title)});
    });
-   const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8:/biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
-   unique.forEach(x=>{x.score=scoreVideo(x,x._topic||'')+priority(x);});
    unique.sort((a,b)=>b.score-a.score);
-   const compact=unique.slice(0,1200).map(x=>({
-    id:x.id||'',title:String(x.title||'').slice(0,240),url:safe(x.url||''),source:x.source||'',kind:x.kind||'video',
-    platform:x.platform||'',embed_url:safe(x.embed_url||''),thumb:safe(x.thumb||x.thumbnail||x.image_url||''),
-    snippet:String(x.snippet||x.description||'').slice(0,420),channel_name:String(x.channel_name||'').slice(0,120),
-    _topic:String(x._topic||'').slice(0,100),score:Number(x.score||0),_cachedAt:Date.now()
-   }));
-   try{localStorage.setItem(key,JSON.stringify(compact));}
-   catch(_){try{localStorage.setItem(key,JSON.stringify(compact.slice(0,900)));}catch(__){try{localStorage.setItem(key,JSON.stringify(compact.slice(0,600)));}catch(___) {}}}
-   renderVideoRows(unique,box,'barAngel canon engineering and technology');
+   return unique;
+  };
+  const existing=compactRows(prior);
+  // First paint from every legacy cache before making a network request.
+  // Never leave the gallery as a text-only loading screen when prior videos exist.
+  if(existing.length)renderVideoRows(existing,box,'barAngel preserved video library');
+  else box.innerHTML='<div class="ba-media-empty">Loading the first playable engineering lessons…</div>';
+  const newest=(()=>{try{return JSON.parse(localStorage.getItem(keys[0])||'[]')}catch(_){return[]}})();
+  const fresh=Array.isArray(newest)&&newest.length&&Date.now()-Number(newest[0]._cachedAt||0)<6*60*60*1000;
+  if(!force&&fresh&&existing.length>=12)return;
+  // Small fast-start batch. The previous implementation waited for every one of
+  // 56+ topic searches before showing the first card, so users saw only words.
+  const quick=[
+   ['Mechanical engineering','mechanical engineering practical workshop machine design mechanism build tutorial'],
+   ['Automotive & engines','automotive engine teardown rebuild cooling lubrication gearbox practical tutorial'],
+   ['Welding & manufacturing','welding fabrication machining CNC manufacturing hands-on workshop tutorial'],
+   ['Fluid mechanics & energy','fluid mechanics pumps turbines thermodynamics energy systems animated lesson'],
+   ['AI, Python & robotics','Python AI robotics mechatronics practical complete course tutorial'],
+   ['African technology & craft','African engineering innovation traditional craft machinery water technology documentary']
+  ];
+  const all=existing.slice();
+  try{
+   for(let i=0;i<quick.length;i+=3){
+    const batch=await Promise.all(quick.slice(i,i+3).map(async t=>{
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1])+'&src=all',{timeout:25000}).catch(()=>({results:{}}));
+     return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
+    }));
+    batch.forEach(rows=>all.push(...rows));
+    const unique=compactRows(all);
+    if(unique.length)renderVideoRows(unique,box,'barAngel engineering and technology media');
+    else if(!existing.length)box.innerHTML='<div class="ba-media-empty">The video index returned no playable records yet. Try a subject search below or open the curated course pathways.</div>';
+    const saved=unique.slice(0,1200).map(x=>({
+     id:x.id||'',title:String(x.title||'').slice(0,240),url:safe(x.url||''),source:x.source||'',kind:x.kind||'video',
+     platform:x.platform||'',embed_url:safe(x.embed_url||''),thumb:safe(x.thumb||x.thumbnail||x.image_url||''),
+     snippet:String(x.snippet||x.description||'').slice(0,420),channel_name:String(x.channel_name||'').slice(0,120),
+     _topic:String(x._topic||'').slice(0,100),score:Number(x.score||0),_cachedAt:Date.now()
+    }));
+    try{localStorage.setItem(keys[0],JSON.stringify(saved));}catch(_){try{localStorage.setItem(keys[0],JSON.stringify(saved.slice(0,500)));}catch(__){}}
+   }
   }catch(_){
-   if(prior.length)renderVideoRows(prior,box,'barAngel preserved video collection');
-   else box.innerHTML='<div class="ba-media-empty">The Discovery Agents could not reach the multi-source video search service. Your existing saved media, course library and previous discovery cache remain available; retry when connected.</div>';
+   if(!existing.length)box.innerHTML='<div class="ba-media-empty">Video discovery is offline. Previously saved videos and publisher course links remain available. Reconnect and refresh to search live sources.</div>';
   }
  }
  function showTab(section,tab){
@@ -265,10 +278,13 @@
    $('#ba-gallery-video-form',panel).onsubmit=e=>{e.preventDefault();searchVideos($('#ba-gallery-video-query',panel).value.trim(),panel.querySelector('#ba-gallery-video-results'));};
    $('#ba-gallery-image-form',panel).onsubmit=e=>{e.preventDefault();searchImages($('#ba-gallery-image-query',panel).value.trim(),panel.querySelector('#ba-gallery-image-results'));};
    const galleryVideoBox=panel.querySelector('#ba-gallery-video-results');
-   let cachedGalleryVideos=[];try{cachedGalleryVideos=JSON.parse(localStorage.getItem('ba_media_discovery_cache_v3')||'[]')}catch(_){}
-   if(cachedGalleryVideos.length)renderVideoRows(cachedGalleryVideos,galleryVideoBox,'barAngel study gallery');
+   let cachedGalleryVideos=[];for(const key of ['ba_media_discovery_cache_v5','ba_media_discovery_cache_v4','ba_media_discovery_cache_v3']){try{const rows=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(rows))cachedGalleryVideos.push(...rows)}catch(_){}}
+   const uniqueGallery=(()=>{const seen=new Set();return cachedGalleryVideos.filter(x=>{const id=ytId(x),url=safe(x.url||''),key=id||safe(x.embed_url||'')||url;if(!key||seen.has(key)||(!id&&!isVideoResult(x)&&!safe(x.embed_url||'')))return false;seen.add(key);return true;})})();
+   if(uniqueGallery.length)renderVideoRows(uniqueGallery,galleryVideoBox,'barAngel study gallery');
    else searchVideos('mechanical engineering practical workshop automotive energy manufacturing craft tutorials',panel,galleryVideoBox);
    searchImages('engineering machines gears turbines automotive engines energy systems African architecture',panel,panel.querySelector('#ba-gallery-image-results'));
+   // Reuse the same federated discovery cache and fast-start path as the Videos tab.
+   discoverRecommendations(section);
    return;
   }
   if(tab==='books'){
