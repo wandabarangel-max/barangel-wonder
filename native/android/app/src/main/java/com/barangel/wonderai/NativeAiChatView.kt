@@ -183,9 +183,9 @@ object NativeAiChatView {
             setPadding(13, 12, 13, 12)
         }
         root.addView(prompt, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 9 })
-        val output = text(context, "Your AI response will appear here.", muted, 12f)
-        output.setPadding(0, 8, 0, 0)
-        val status = text(context, "Ready · remote connection required", muted, 10f)
+        val status = text(context,
+            if (localAvailable) "Offline model ready · no network required" else "Ready · remote connection required",
+            muted, 10f)
         val send = Button(context).apply {
             text = "SEND TO WONDER AI"
             setOnClickListener {
