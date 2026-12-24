@@ -59,8 +59,8 @@ def cylinder_geometry(radius, height, segments=24):
         for point in ring:
             positions.extend(point)
             normals.extend([point[0] / radius, 0.0, point[2] / radius])
-        indices.extend([start,start+1,start+2,start,start+2,start+3])
-    for y, normal_y, reverse in [(-half,-1,True),(half,1,False)]:
+        indices.extend([start,start+2,start+1,start,start+3,start+2])
+    for y, normal_y, reverse in [(-half,-1,False),(half,1,True)]:
         center = len(positions) // 3
         positions.extend([0.0,y,0.0]); normals.extend([0.0,normal_y,0.0])
         for i in range(segments + 1):
