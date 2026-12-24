@@ -39,17 +39,74 @@ std::string json_escape(const std::string & value) {
     return out;
 }
 
+void append_utf8(std::string & out, uint32_t codepoint) {
+    if (codepoint <= 0x7f) {
+        out.push_back(static_cast<char>(codepoint));
+    } else if (codepoint <= 0x7ff) {
+        out.push_back(static_cast<char>(0xc0 | (codepoint >> 6)));
+        out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f)));
+    } else if (codepoint <= 0xffff) {
+        out.push_back(static_cast<char>(0xe0 | (codepoint >> 12)));
+        out.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f)));
+        out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f)));
+    } else {
+        out.push_back(static_cast<char>(0xf0 | (codepoint >> 18)));
+        out.push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3f)));
+        out.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3f)));
+        out.push_back(static_cast<char>(0x80 | (codepoint & 0x3f)));
+    }
+}
+
 std::string from_java(JNIEnv * env, jstring value) {
     if (!value) return {};
-    const char * chars = env->GetStringUTFChars(value, nullptr);
+    const jchar * chars = env->GetStringChars(value, nullptr);
     if (!chars) return {};
-    std::string result(chars);
-    env->ReleaseStringUTFChars(value, chars);
+    const jsize length = env->GetStringLength(value);
+    std::string result;
+    result.reserve(static_cast<size_t>(length) * 3);
+    for (jsize i = 0; i < length; ++i) {
+        uint32_t codepoint = chars[i];
+        if (codepoint >= 0xd800 && codepoint <= 0xdbff && i + 1 < length) {
+            const uint32_t low = chars[i + 1];
+            if (low >= 0xdc00 && low <= 0xdfff) {
+                codepoint = 0x10000 + ((codepoint - 0xd800) << 10) + (low - 0xdc00);
+                ++i;
+            }
+        }
+        append_utf8(result, codepoint);
+    }
+    env->ReleaseStringChars(value, chars);
     return result;
 }
 
 jstring to_java(JNIEnv * env, const std::string & value) {
-    return env->NewStringUTF(value.c_str());
+    std::u16string utf16;
+    utf16.reserve(value.size());
+    for (size_t i = 0; i < value.size();) {
+        const uint8_t first = static_cast<uint8_t>(value[i++]);
+        uint32_t codepoint = first;
+        if ((first & 0xe0) == 0xc0 && i < value.size()) {
+            codepoint = ((first & 0x1f) << 6) | (static_cast<uint8_t>(value[i++]) & 0x3f);
+        } else if ((first & 0xf0) == 0xe0 && i + 1 < value.size()) {
+            codepoint = ((first & 0x0f) << 12)
+                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 6)
+                | (static_cast<uint8_t>(value[i++]) & 0x3f);
+        } else if ((first & 0xf8) == 0xf0 && i + 2 < value.size()) {
+            codepoint = ((first & 0x07) << 18)
+                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 12)
+                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 6)
+                | (static_cast<uint8_t>(value[i++]) & 0x3f);
+        }
+        if (codepoint <= 0xffff) {
+            utf16.push_back(static_cast<char16_t>(codepoint));
+        } else {
+            codepoint -= 0x10000;
+            utf16.push_back(static_cast<char16_t>(0xd800 + (codepoint >> 10)));
+            utf16.push_back(static_cast<char16_t>(0xdc00 + (codepoint & 0x3ff)));
+        }
+    }
+    return env->NewString(reinterpret_cast<const jchar *>(utf16.data()),
+        static_cast<jsize>(utf16.size()));
 }
 
 void unload_locked() {
