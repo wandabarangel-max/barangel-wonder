@@ -80,6 +80,37 @@ object OpenSourceNoticesView {
             }
         })
         root.addView(filamentScroll, LinearLayout.LayoutParams(-1, 260))
+
+        val llamaAndGgml = buildString {
+            append("LLAMA.CPP v1.2.0 · MIT LICENSE\\n\\n")
+            append(runCatching {
+                context.assets.open("licenses/LLAMA-CPP-MIT.txt").bufferedReader().use { it.readText() }
+            }.getOrDefault("llama.cpp MIT licence is unavailable."))
+            append("\\n\\nGGML CPU BACKEND · MIT LICENSE\\n\\n")
+            append(runCatching {
+                context.assets.open("licenses/GGML-MIT.txt").bufferedReader().use { it.readText() }
+            }.getOrDefault("ggml MIT licence is unavailable."))
+        }
+        val llamaLicense = TextView(context).apply {
+            text = llamaAndGgml
+            textSize = 10f; setTextColor(muted); setLineSpacing(1f, 1.0f)
+            setPadding(10, 10, 10, 10); visibility = View.GONE
+            background = GradientDrawable().apply { setColor(panel); cornerRadius = 12f }
+        }
+        val llamaScroll = ScrollView(context).apply {
+            addView(llamaLicense); visibility = View.GONE
+        }
+        root.addView(Button(context).apply {
+            text = "VIEW FULL LLAMA.CPP + GGML MIT LICENCES"
+            isAllCaps = false
+            setOnClickListener {
+                val show = llamaScroll.visibility != View.VISIBLE
+                llamaScroll.visibility = if (show) View.VISIBLE else View.GONE
+                llamaLicense.visibility = if (show) View.VISIBLE else View.GONE
+                text = if (show) "HIDE LLAMA.CPP + GGML LICENCES" else "VIEW FULL LLAMA.CPP + GGML MIT LICENCES"
+            }
+        })
+        root.addView(llamaScroll, LinearLayout.LayoutParams(-1, 260))
         return root
     }
 }
