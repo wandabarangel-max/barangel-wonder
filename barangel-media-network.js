@@ -45,7 +45,7 @@
   ['Textiles, leather & ceramics','textile craft leatherwork pottery ceramics kiln making traditional practical skills'],
   ['African engineering heritage','African indigenous engineering metallurgy water management architecture craft documentary'],
   ['Bible-era materials & craftsmanship','Bible history ancient metallurgy carpentry stone masonry textile craftsmanship construction'],
-  ['Nations & civilizations','world geography African nations country histories civilizations culture infrastructure economy development energy transport trade']
+  ['Nations & civilizations','world geography African nations country histories civilizations culture infrastructure economy development energy transport trade'],
   ['Engine diagnostics & testing','automotive engine diagnostics compression test leak down test scan tool fault finding workshop practical tutorial'],
   ['Fuel injection & engine management','petrol diesel fuel injection common rail ECU sensors ignition timing diagnostics practical course'],
   ['Electric vehicles & hybrid powertrains','electric vehicle motor inverter battery BMS hybrid drivetrain teardown repair course'],
@@ -80,7 +80,7 @@
   ['African technology & craft','African indigenous technology craft engineering traditional making practical documentary'],
   ['Animated explainers','animated engineering science technology explainers mechanisms simulations'],
   ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary'],
-  ['Nations & civilizations','world geography African nations country studies history economy infrastructure energy trade']
+  ['Nations & civilizations','world geography African nations country studies history economy infrastructure energy trade'],
   ['Automotive diagnostics','automotive engine diagnostics fault finding compression test fuel injection practical course'],
   ['Electric vehicles','electric vehicle motors batteries inverters hybrid powertrain practical course'],
   ['Industrial automation','PLC industrial automation sensors actuators robotics manufacturing tutorials'],
