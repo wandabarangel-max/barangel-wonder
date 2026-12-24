@@ -227,5 +227,18 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertTrue({"barangel-youtube", "barangel-instagram", "barangel-tiktok"}.issubset({row["id"] for row in first_party}))
 
 
+    def test_video_cards_receive_forced_title_matched_artwork(self):
+        media = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        visual = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("data-wme-video-poster", visual)
+        self.assertIn("var forceVideoPoster = card.hasAttribute('data-wme-video-poster')", media)
+        self.assertIn("Title-matched engineering artwork", media)
+
+    def test_machine_learning_and_machining_have_distinct_poster_categories(self):
+        media = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        self.assertIn("machine learning|python|computer|software|electronics", media)
+        self.assertIn("machining|machine shop|lathe|milling", media)
+
+
 if __name__ == "__main__":
     unittest.main()
