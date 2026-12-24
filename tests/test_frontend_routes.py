@@ -414,5 +414,15 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("if (followOutput) messageBox.scrollTop = messageBox.scrollHeight", chat)
 
 
+    def test_cloudflare_preview_uses_isolated_d1_and_preview_ai_binding(self):
+        config = (ROOT / "cloudflare/wrangler.toml").read_text(encoding="utf-8")
+        self.assertIn("[previews.vars]", config)
+        self.assertIn('GITHUB_REPO = "wandabarangel-max/barangel-wonder"', config)
+        self.assertIn("[previews.ai]", config)
+        self.assertIn('database_name = "barangel-wonder-preview"', config)
+        self.assertIn('database_id = "9bb50062-2039-4707-941a-36c46e46729e"', config)
+        self.assertNotIn('database_id = "22be4df1-70ab-4335-a839-722426ad9d48"\n\n# Branch-preview', config)
+
+
 if __name__ == "__main__":
     unittest.main()
