@@ -24,7 +24,7 @@ object LocalModelCatalog {
         displayName = "SmolLM2 135M Instruct · Q4_K_M",
         fileName = "SmolLM2-135M-Instruct-Q4_K_M.gguf",
         quantisation = "4-bit Q4_K_M",
-        expectedBytes = 105_486_746L,
+        expectedBytes = 105_453_984L,
         sha256 = "dd18a11b8634d1684448986b8c166f75319f52082d759654aaa8fe5bd2f057e3",
         license = "Apache-2.0",
         sourceUrl = "https://huggingface.co/backpack-run/SmolLM2-135M-Instruct-GGUF/resolve/c6bd4cde2422fa874953b15ac830fabfae34abcf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
