@@ -68,8 +68,11 @@ jobs:
 
       - name: Compile Python AI Lab tools and validate bundled content
         run: |
-          python3 -m py_compile tools/validate_wonder_content.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py
+          python3 -m py_compile tools/validate_wonder_content.py tools/generate_barangel_glb.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py
           python3 tools/validate_wonder_content.py
+
+      - name: Generate original barAngel GLB engineering models
+        run: python3 tools/generate_barangel_glb.py native/android/app/src/main/assets/models
 
       - name: Build Rust JNI libraries for Android ABIs
         working-directory: native/wonder-core
