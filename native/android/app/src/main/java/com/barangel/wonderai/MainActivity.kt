@@ -425,9 +425,37 @@ class MainActivity : Activity() {
                     "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Lesson progress and note persistence are next.")
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
-                addCourseCatalog(body)
-                addHeading(body, "LOVEWORLD · ONE DEDICATED STUDY TAB")
-                body.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
+                val learningTabs = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    setPadding(0, 10, 0, 10)
+                }
+                val coursePanel = column()
+                val loveWorldPanel = column().apply {
+                    visibility = View.GONE
+                }
+                val courseTab = Button(this).apply {
+                    text = "UNIVERSITY COURSES"
+                    isAllCaps = false
+                    setOnClickListener {
+                        coursePanel.visibility = View.VISIBLE
+                        loveWorldPanel.visibility = View.GONE
+                    }
+                }
+                val loveWorldTab = Button(this).apply {
+                    text = "LOVEWORLD"
+                    isAllCaps = false
+                    setOnClickListener {
+                        coursePanel.visibility = View.GONE
+                        loveWorldPanel.visibility = View.VISIBLE
+                    }
+                }
+                learningTabs.addView(courseTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(loveWorldTab, LinearLayout.LayoutParams(0, -2, 1f))
+                body.addView(learningTabs)
+                addCourseCatalog(coursePanel)
+                loveWorldPanel.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
+                body.addView(coursePanel)
+                body.addView(loveWorldPanel)
             }
             "technology" -> {
                 addCard(body, "Invention lifecycle",
