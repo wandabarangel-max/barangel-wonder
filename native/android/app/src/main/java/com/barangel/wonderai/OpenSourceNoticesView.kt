@@ -1,0 +1,61 @@
+package com.barangel.wonderai
+
+import android.content.Context
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+
+/** Displays bundled third-party notices and the complete Rapier Apache-2.0 license. */
+object OpenSourceNoticesView {
+    fun build(context: Context, panel: Int, ivory: Int, gold: Int, muted: Int): View {
+        val root = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 8, 0, 8) }
+        val noticeText = runCatching {
+            context.assets.open("THIRD_PARTY_NOTICES.md").bufferedReader().use { it.readText() }
+        }.getOrDefault("Third-party notices are not available in this build.")
+        val licenseText = runCatching {
+            context.assets.open("licenses/RAPIER-APACHE-2.0.txt").bufferedReader().use { it.readText() }
+        }.getOrDefault("Apache-2.0 license text is not available in this build.")
+        root.addView(TextView(context).apply {
+            text = "OPEN-SOURCE SOFTWARE & LICENCES"
+            textSize = 12f
+            setTextColor(gold)
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        root.addView(TextView(context).apply {
+            text = noticeText
+            textSize = 11f
+            setTextColor(ivory)
+            setLineSpacing(2f, 1.04f)
+            setPadding(0, 8, 0, 8)
+        })
+        val fullLicense = TextView(context).apply {
+            text = licenseText
+            textSize = 10f
+            setTextColor(muted)
+            setLineSpacing(1f, 1.0f)
+            setPadding(10, 10, 10, 10)
+            visibility = View.GONE
+            background = GradientDrawable().apply { setColor(panel); cornerRadius = 12f }
+        }
+        val scroll = ScrollView(context).apply {
+            addView(fullLicense)
+            visibility = View.GONE
+        }
+        root.addView(Button(context).apply {
+            text = "VIEW FULL RAPIER APACHE-2.0 LICENCE"
+            isAllCaps = false
+            setOnClickListener {
+                val show = scroll.visibility != View.VISIBLE
+                scroll.visibility = if (show) View.VISIBLE else View.GONE
+                fullLicense.visibility = if (show) View.VISIBLE else View.GONE
+                text = if (show) "HIDE FULL LICENCE" else "VIEW FULL RAPIER APACHE-2.0 LICENCE"
+            }
+        })
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 260))
+        return root
+    }
+}
