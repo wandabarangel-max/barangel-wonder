@@ -27,7 +27,7 @@ The Android build intentionally does not register the website service worker. It
 
 ## Dedicated Android experience
 
-The Android app has its own mobile command-centre home with direct entry to Wonder AI, barAngel University, Engineering Centre, Workshops & Labs, Research Centre, AI Research Lab, Creation Studio, SHAMAYIM Universe, barAngel Kingdom, Media Library and Device Laboratory. It presents the barAngel story, mission, SHAMAYIM foundation and the engineering invention process. This app-only home is injected by `mobile/src/native-app-home.js`; it does not replace or rewrite the website home page.
+The Android app renders the **original Wonder AI website interface and home page** from the repository's root `index.html`. Android must not inject a separate replacement dashboard or hide website sections. The native bridge adds device capabilities to the existing experience; it does not replace its identity, page layouts, navigation, course content or media. `mobile/src/native-app-home.js` is retained only as a no-op compatibility shim.
 
 The app reuses existing University curricula, practical project guides, engineering lab modules, research resources, media and AI routes as bundled app resources. The website remains unchanged. See `docs/WONDER-ANDROID-APP-DESIGN-v1.md` for the mobile architecture and visual system.
 
