@@ -29,7 +29,7 @@ object LocalModelCatalog {
         license = "Apache-2.0",
         sourceUrl = "https://huggingface.co/backpack-run/SmolLM2-135M-Instruct-GGUF/resolve/c6bd4cde2422fa874953b15ac830fabfae34abcf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
         sourcePage = "https://huggingface.co/backpack-run/SmolLM2-135M-Instruct-GGUF",
-        runtime = "llama.cpp GGUF runtime (Android integration pending)",
+        runtime = "llama.cpp v1.2.0 · Android NDK CPU inference",
         estimatedRam = "About 1.14 GB estimated; actual use depends on context and runtime settings"
     )
 }
