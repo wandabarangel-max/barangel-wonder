@@ -81,6 +81,24 @@
       "title": "Cinematic production and movie scenes",
       "commons_query": "film production studio virtual production LED volume camera stage",
       "generation_prompt": "Professional virtual production stage for an original African science-fiction film, camera rigs, LED environment, lighting grid, production monitors and cinematic atmosphere."
+    },
+    {
+      "id": "automotive-engine",
+      "title": "Automotive engine technology",
+      "commons_query": "automotive engine cutaway piston cylinder head valve train crankshaft engine teardown workshop",
+      "generation_prompt": "A technically accurate educational automotive engine visual reference: realistic four-cylinder engine cutaway with cylinder head, valves, piston, connecting rod, crankshaft, timing drive, intake and exhaust paths. Use precise component geometry and clean labels; distinguish spark-ignition from compression-ignition details and do not invent universal specifications."
+    },
+    {
+      "id": "power-transmission",
+      "title": "Power transmission systems",
+      "commons_query": "automotive drivetrain gearbox clutch propeller shaft differential gears bearing belt pulley power transmission engineering diagram",
+      "generation_prompt": "A technically grounded mechanical power-transmission visual showing prime mover, clutch or coupling, gearbox or reduction stage, shafting, bearings, final drive and driven load. Clearly indicate input/output, rotation and power-flow direction; label gear ratio convention and do not mix rear-wheel-drive and front-wheel-drive layouts."
+    },
+    {
+      "id": "welding-brazing",
+      "title": "Welding and brazing practice",
+      "commons_query": "oxy acetylene welding brazing copper pipe joint welding workshop safety equipment",
+      "generation_prompt": "A realistic mechanical fabrication learning reference for welding and brazing: torch, regulator, filler rod, base-metal joint preparation, heat zone and completed joint. Clearly distinguish welding from brazing and include appropriate safety equipment; do not depict unsafe cylinder handling as an instruction."
     }
   ]
 }
