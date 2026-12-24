@@ -101,36 +101,55 @@ object NativeAiChatView {
         }
     }
 
+    private fun requestLocal(conversation: List<Pair<String, String>>): String {
+        val prompt = buildString {
+            conversation.takeLast(12).forEach { (role, body) ->
+                if (role == "user" || role == "assistant") {
+                    append(if (role == "user") "User: " else "Assistant: ")
+                    append(body)
+                    append("\\n")
+                }
+            }
+            append("Assistant:")
+        }
+        return WonderNativeBridge.generateLocal(prompt, 160)
+    }
+
     fun build(context: Context, panel: Int, ivory: Int, accent: Int, muted: Int): View {
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(14, 14, 14, 14)
             background = GradientDrawable().apply { setColor(panel); cornerRadius = 18f }
         }
-        root.addView(text(context, "WONDER AI · REMOTE CHAT", accent, 11f, true))
+        root.addView(text(context, "WONDER AI · OFFLINE + REMOTE CHAT", accent, 11f, true))
         root.addView(text(context,
-            "Send a prompt through one of your saved providers. Remote requests use that provider's account, model and usage limits.",
+            "Use the loaded on-device model without internet, or select a connected provider. Remote requests use that provider's account and usage limits.",
             ivory
         ).apply { setPadding(0, 6, 0, 10) })
 
         val profiles = ProviderProfiles.all(context)
-        if (profiles.isEmpty()) {
-            root.addView(text(context, "Add an AI provider above to activate remote chat.", muted))
+        val localAvailable = WonderNativeBridge.isLocalModelReady
+        if (profiles.isEmpty() && !localAvailable) {
+            root.addView(text(context, "Load the offline model in AI Research Lab or add an AI provider to activate chat.", muted))
             return root
         }
 
         val selector = Spinner(context)
+        val choices = buildList {
+            if (localAvailable) add("Wonder offline · SmolLM2 135M")
+            addAll(profiles.map { "${it.name} · ${it.model}" })
+        }
         selector.adapter = ArrayAdapter(
             context,
             android.R.layout.simple_spinner_dropdown_item,
-            profiles.map { "${it.name} · ${it.model}" }
+            choices
         )
         root.addView(selector, LinearLayout.LayoutParams(-1, 48))
         val database = WonderLocalDatabase.get(context)
         var conversationId = database.latestConversationId()
         if (conversationId == null) {
             conversationId = UUID.randomUUID().toString()
-            database.createConversation(conversationId!!, "Wonder AI conversation", profiles.first().id)
+            database.createConversation(conversationId!!, "Wonder AI conversation", if (localAvailable) "local-smollm2" else profiles.firstOrNull()?.id)
         }
         val history = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         database.conversationMessages(conversationId!!).forEach { (role, body) ->
@@ -140,7 +159,10 @@ object NativeAiChatView {
             text = "START NEW CONVERSATION"
             setOnClickListener {
                 conversationId = UUID.randomUUID().toString()
-                database.createConversation(conversationId!!, "Wonder AI conversation", profiles.first().id)
+                val selected = selector.selectedItemPosition
+                val providerId = if (localAvailable && selected == 0) "local-smollm2"
+                    else profiles.getOrNull(selected - if (localAvailable) 1 else 0)?.id
+                database.createConversation(conversationId!!, "Wonder AI conversation", providerId)
                 history.removeAllViews()
             }
         })
@@ -172,23 +194,34 @@ object NativeAiChatView {
                     status.text = "Enter a prompt of 1–12,000 characters."
                     return@setOnClickListener
                 }
-                val profile = profiles[selector.selectedItemPosition]
+                val selected = selector.selectedItemPosition
+                val useLocal = localAvailable && selected == 0
+                val profile = if (useLocal) null else profiles.getOrNull(selected - if (localAvailable) 1 else 0)
+                if (!useLocal && profile == null) {
+                    status.text = "Select a valid AI provider."
+                    return@setOnClickListener
+                }
                 isEnabled = false
-                text = "WAITING FOR PROVIDER…"
-                status.text = "Sending securely over HTTPS…"
+                text = if (useLocal) "RUNNING OFFLINE MODEL…" else "WAITING FOR PROVIDER…"
+                status.text = if (useLocal) "Generating locally on this device…" else "Sending securely over HTTPS…"
                 val activeConversationId = conversationId!!
                 history.addView(bubble(context, "user", question, ivory, accent))
                 database.appendMessage(activeConversationId, "user", question)
                 prompt.text.clear()
                 worker.execute {
-                    val result = runCatching { request(profile, database.conversationMessages(activeConversationId), context.applicationContext) }
+                    val result = runCatching {
+                        val messages = database.conversationMessages(activeConversationId)
+                        if (useLocal) requestLocal(messages)
+                        else request(profile!!, messages, context.applicationContext)
+                    }
                     if (result.isSuccess) database.appendMessage(activeConversationId, "assistant", result.getOrThrow())
                     root.post {
                         isEnabled = true
                         text = "SEND TO WONDER AI"
                         if (result.isSuccess) {
                             history.addView(bubble(context, "assistant", result.getOrThrow(), ivory, accent))
-                            status.text = "Response received and saved · ${profile.name} · ${profile.model}"
+                            status.text = if (useLocal) "Offline response generated and saved on this device."
+                                else "Response received and saved · ${profile!!.name} · ${profile.model}"
                             status.setTextColor(Color.rgb(116, 211, 158))
                         } else {
                             status.text = "Request failed: ${result.exceptionOrNull()?.message ?: "unknown error"}"
@@ -200,7 +233,6 @@ object NativeAiChatView {
         }
         root.addView(send)
         root.addView(status.apply { setPadding(0, 8, 0, 0) })
-        root.addView(output)
         return root
     }
 }
