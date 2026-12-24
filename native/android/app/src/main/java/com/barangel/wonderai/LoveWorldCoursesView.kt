@@ -12,6 +12,7 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.barangel.wonderai.core.WonderCoreBridge
 import org.json.JSONObject
 
 /**
