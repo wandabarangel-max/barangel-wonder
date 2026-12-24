@@ -76,7 +76,7 @@ object FilamentWorkshop3DView {
 
             override fun onViewDetachedFromWindow(v: android.view.View) {
                 Choreographer.getInstance().removeFrameCallback(frame)
-                viewer?.destroy()
+                // ModelViewer registers its own detach listener and destroys its engine safely.
                 viewer = null
             }
         })
