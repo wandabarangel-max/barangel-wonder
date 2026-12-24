@@ -80,7 +80,7 @@ object ThreeDWorkshopProjectsView {
         section(context, target, "PROJECT DELIVERABLES", gold)
         appendList(context, target, "Submit", project.optJSONArray("deliverables"), muted)
         target.addView(label(context, project.optString("simulation_scope"), muted, 10f).apply { setPadding(0, 10, 0, 0) })
-        target.addView(label(context, "3D geometry status: structured learning data is embedded offline; selectable 3D mesh assets and exploded animations are still being built.", gold, 10f))
+        target.addView(label(context, "3D status: the native crank-slider schematic is interactive above. Project-specific GLB/CAD meshes, selectable per-part geometry and vehicle-scale exploded animations remain in development.", gold, 10f))
     }
 
     private fun sequence(context: Context, target: LinearLayout, title: String, items: org.json.JSONArray?, ivory: Int, gold: Int) {
