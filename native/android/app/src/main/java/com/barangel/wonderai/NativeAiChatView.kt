@@ -53,11 +53,18 @@ object NativeAiChatView {
         } ?: ""
     }
 
-    private fun request(profile: AiProviderProfile, prompt: String, context: Context): String {
+    private fun request(profile: AiProviderProfile, conversation: List<Pair<String, String>>, context: Context): String {
         val key = ApiKeyVault.read(context, profile.id) ?: error("Provider key is missing. Re-save this provider.")
         val endpoint = URL(profile.baseUrl.trimEnd('/') + "/chat/completions")
         require(endpoint.protocol == "https" && endpoint.host.isNotBlank()) { "Provider endpoint must use HTTPS." }
-        val messages = JSONArray().put(JSONObject().put("role", "user").put("content", prompt))
+        val messages = JSONArray().put(JSONObject()
+            .put("role", "system")
+            .put("content", "You are Wonder AI by barAngel. Be clear, useful and honest. Distinguish measured engineering facts, assumptions, hypotheses, biblical interpretation and creative fiction. Show equations and units for calculations; do not invent sources or claim unverified capabilities."))
+        conversation.takeLast(16).forEach { (role, body) ->
+            if (role == "user" || role == "assistant") {
+                messages.put(JSONObject().put("role", role).put("content", body))
+            }
+        }
         val payload = JSONObject()
             .put("model", profile.model)
             .put("messages", messages)
@@ -173,7 +180,7 @@ object NativeAiChatView {
                 database.appendMessage(conversationId!!, "user", question)
                 prompt.text.clear()
                 worker.execute {
-                    val result = runCatching { request(profile, question, context.applicationContext) }
+                    val result = runCatching { request(profile, database.conversationMessages(conversationId!!), context.applicationContext) }
                     if (result.isSuccess) database.appendMessage(conversationId!!, "assistant", result.getOrThrow())
                     root.post {
                         isEnabled = true
