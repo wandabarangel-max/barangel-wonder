@@ -30,7 +30,7 @@ async function loadProjects(panel){
    const parts=(project.components||[]).map(x=>'<li><b>'+esc(x.name)+'</b> — '+esc(x.function)+'</li>').join('');
    const strip=(items)=>'<ol>'+((items||[]).map(x=>'<li>'+esc(x)+'</li>').join(''))+'</ol>';
    const faults=(project.fault_scenarios||[]).map(x=>'<p><b>'+esc(x.symptom)+'</b><br>'+esc((x.possible_causes||[]).join(' · '))+'</p>').join('');
-   return '<details class="ba3dl-project"><summary>'+esc(project.title)+' <span>'+esc(project.domain)+'</span></summary><p>'+esc(project.objective)+'</p><h5>Component plan ('+(project.components||[]).length+')</h5><ul>'+parts+'</ul><h5>Disassembly sequence</h5>'+strip(project.disassembly_steps)+'<h5>Assembly & verification</h5>'+strip(project.assembly_steps)+'<h5>Fault diagnosis scenarios</h5>'+faults+'<p class="ba3dl-integration">'+esc(project.simulation_scope)+'</p></details>';
+   return '<details class="ba3dl-project"><summary>'+esc(project.title)+' <span>'+esc(project.domain)+'</span></summary><div class="ba3dl-project-visual"><img src="'+esc(project.image||'assets/practical/engine.svg')+'" alt="'+esc(project.title)+' visual reference" loading="lazy"></div><p>'+esc(project.objective)+'</p><h5>Component plan ('+(project.components||[]).length+')</h5><ul>'+parts+'</ul><h5>Disassembly sequence</h5>'+strip(project.disassembly_steps)+'<h5>Assembly & verification</h5>'+strip(project.assembly_steps)+'<h5>Fault diagnosis scenarios</h5>'+faults+'<p class="ba3dl-integration">'+esc(project.simulation_scope)+'</p></details>';
   }).join('');
  }catch(error){target.innerHTML='<p class="ba3dl-empty">Project packs could not load: '+esc(error.message)+'</p>';}
 }
