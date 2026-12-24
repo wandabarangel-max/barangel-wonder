@@ -110,9 +110,22 @@
  function resourceCards(rows){
   return rows.map(x=>'<article class="ba-media-card">'+(x.thumb?'<img class="ba-media-thumb" loading="lazy" src="'+esc(x.thumb)+'" alt="'+esc(x.title)+'">':'')+'<div class="ba-media-resource-type">'+esc(x.category||x.kind||'Learning resource')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'')+'</p><div class="ba-media-resource-meta">'+esc(x.access||'')+' · '+esc(x.provider||'')+'</div><div class="ba-media-card-actions">'+(x.videoId&&/^[\\w-]{11}$/.test(x.videoId)?'<button type="button" class="btn gold sm" data-ba-media-play="'+esc(x.videoId)+'" data-ba-media-title="'+esc(x.title)+'" data-ba-media-topic="'+esc((x.topics||[]).join(' '))+'">Play inside Wonder</button>':'<button class="btn gold sm" data-ba-media-open-site="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'">Open inside Wonder</button>')+'<button class="btn sm" data-ba-media-open-browser="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'">Wonder Browser</button><button class="btn sm" data-ba-media-save-url="'+esc(x.url)+'" data-ba-media-title="'+esc(x.title)+'" data-ba-media-topic="'+esc(x.category||'Learning resource')+'">Save</button></div></article>').join('');
  }
- function openEmbeddedSite(panel,url,title,backTab='learning'){
+ async function openEmbeddedSite(panel,url,title,backTab='learning'){
   const u=safe(url);if(!panel||!u)return;
-  panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">WONDER IN-APP VIEWER</span><h3>'+esc(title||'Learning resource')+'</h3></div><button class="btn sm" data-ba-media-tab="'+esc(backTab)+'">← Back</button></div><iframe class="ba-media-frame ba-media-site-frame" src="'+esc(u)+'" title="'+esc(title||'Learning resource')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="ba-media-embed-fallback"><b>If the publisher permits embedding, its page appears above.</b><p>Some publishers block embedded pages. If the frame is blank or refuses to load, open the same page in Wonder Browser or the original website.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-browser="'+esc(u)+'" data-ba-media-title="'+esc(title||'Learning resource')+'">Open in Wonder Browser</button><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Original website ↗</a></div></div>';
+  // Do not trap readers in a blank cross-origin iframe. Extract readable page
+  // content through the approved backend reader, and always provide a direct source.
+  panel.innerHTML='<div class="ba-media-player-head"><div><span class="ba-media-network-kicker">WONDER READER · '+esc(title||'Learning resource')+'</span><h3>'+esc(title||'Learning resource')+'</h3></div><button class="btn sm" data-ba-media-tab="'+esc(backTab)+'">← Back</button></div><div class="ba-media-empty" id="ba-reader-status">Opening and extracting readable study content…</div><div class="ba-media-card-actions"><a class="btn gold sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Open original publisher ↗</a><button class="btn sm" data-ba-media-open-browser="'+esc(u)+'" data-ba-media-title="'+esc(title||'Learning resource')+'">Open in Wonder Browser</button></div>';
+  const status=$('#ba-reader-status',panel);if(!status)return;
+  try{
+   const data=await BW.api('/api/browse',{method:'POST',body:{url:u},timeout:25000});
+   if(!panel.contains(status))return;
+   const text=String(data.text||'').trim();
+   if(!text){status.textContent='The publisher did not provide readable page text. Use the original publisher link above.';return;}
+   status.outerHTML='<article class="ba-media-reader"><div class="ba-media-resource-type">READABLE PAGE · '+esc(data.title||title||'Study resource')+'</div>'+(data.description?'<p>'+esc(data.description)+'</p>':'')+'<div class="ba-media-reader-text">'+esc(text.slice(0,18000)).replace(/\n{2,}/g,'</p><p>').replace(/\n/g,' ')+'</div>'+(data.truncated?'<p class="ba-media-note">The extracted page was shortened. Open the publisher for the complete material.</p>':'')+'</article>';
+  }catch(error){
+   if(!panel.contains(status))return;
+   status.textContent='This publisher does not allow Wonder to extract this page, or the reader service is unavailable. The original source link above remains available; this is not an embedded page, so it will not keep spinning.';
+  }
  }
  function playInline(id,title,panel,topic){
   if(!panel||!(/^[\w-]{11}$/.test(id||'')))return;
