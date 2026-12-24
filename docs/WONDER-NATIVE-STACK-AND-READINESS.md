@@ -91,7 +91,7 @@ behaviour on the actual target phone.
 
 ## Open-source notices
 
-Rapier 0.22.0 and Filament 1.77.2 are Apache-2.0 dependencies. llama.cpp v1.2.0 and ggml are MIT-licensed. Their full licences are bundled in the app's assets. Generate a complete licence inventory from the exact Cargo and Gradle dependency graph and pinned CMake source before release.
+Rapier 0.22.0 and Filament 1.67.0 are Apache-2.0 dependencies. llama.cpp v1.2.0 and ggml are MIT-licensed. Their full licences are bundled in the app's assets. Generate a complete licence inventory from the exact Cargo and Gradle dependency graph and pinned CMake source before release.
 
 ## Current honest readiness boundary
 
