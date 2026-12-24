@@ -25,8 +25,9 @@
  function generatedCourseArt(title){
   const t=String(title||'').toLowerCase();
   if(/weld|fabricat|forge|metalwork/.test(t))return 'assets/practical/weld.svg';
-  if(/engine|automotive|gearbox|transmission|vehicle/.test(t))return 'assets/practical/engine.svg';
-  if(/gear|power transmission|mechanism/.test(t))return 'assets/practical/gears.svg';
+  if(/gearbox|transmission|gear train|gear ratio|differential|clutch|driveshaft|power transmission/.test(t))return 'assets/practical/gears.svg';
+  if(/engine|automotive|piston|combustion|vehicle/.test(t))return 'assets/practical/engine.svg';
+  if(/gear|mechanism/.test(t))return 'assets/practical/gears.svg';
   if(/fluid|pump|hydraulic|water/.test(t))return 'assets/practical/pump.svg';
   if(/solar|battery|energy|generator|electrical/.test(t))return 'assets/practical/solar.svg';
   if(/artificial intelligence|machine learning|python|computer|robot/.test(t))return 'assets/practical/ai.svg';
@@ -41,7 +42,9 @@
  function imageQuery(title){
   const t=String(title||'').toLowerCase();
   if(/weld|fabricat|forge|metal/.test(t))return 'welding metal fabrication workshop welder';
-  if(/engine|automotive|gearbox|transmission|vehicle/.test(t))return 'automotive engine mechanical workshop';
+  if(/gearbox|transmission|gear train|gear ratio|differential|clutch|driveshaft|power transmission/.test(t))return 'automotive drivetrain gearbox differential cutaway';
+  if(/four.stroke|piston|combustion|engine cycle/.test(t))return 'four stroke engine piston cylinder valve cutaway diagram';
+  if(/engine|automotive|vehicle/.test(t))return 'automotive engine teardown workshop engine components';
   if(/fluid|pump|hydraulic|turbine/.test(t))return 'hydraulic pump fluid machinery';
   if(/solar|battery|energy|generator|electrical/.test(t))return 'solar energy electrical installation';
   if(/ai|artificial intelligence|machine learning|python|computer|robot/.test(t))return 'robotics computer engineering laboratory';
