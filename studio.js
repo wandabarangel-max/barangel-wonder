@@ -103,6 +103,32 @@
     await draw(false);
   }
 
+  /* ---------- coordinated creative agents ---------- */
+  const CREATIVE_AGENTS = {
+    image: {id:'ba-image-creative-director',name:'Image Creative Director',role:'Visual designer and image-prompt architect',mode:'creative',
+      prompt:'You are the Image Creative Director in Wonder AI. Turn the user brief into one precise production-ready image prompt. Preserve the requested subject and intent. Choose the visual approach, camera/viewpoint, composition, materials, lighting, environment and detail level. For engineering visuals prioritise physically plausible geometry, correct component relationships and clear educational layout; never invent technical labels or specifications. For barAngel/Shamayim creative work use cinematic African-rooted design, refined gold and sapphire accents, realistic materials and Afro-futurist architecture when relevant. Return ONLY valid JSON: {"prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"..."}.'},
+    video: {id:'ba-motion-director',name:'Motion Director',role:'Storyboard, camera and motion specialist',mode:'creative',
+      prompt:'You are the Motion Director in Wonder AI. Convert the brief into a coherent short-video production plan. Specify a visually strong first frame, subject action, camera movement, environment motion, pacing, lighting and ending. Keep motion physically plausible and avoid abrupt unrelated scene changes. Preserve identity, object shape, clothing, logos and key geometry from a supplied reference image. For engineering explainers, animate the actual mechanism clearly and do not add impossible moving parts. Use cinematic African-rooted barAngel/Shamayim direction where relevant. Return ONLY valid JSON: {"first_frame_prompt":"...","motion_prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"..."}.'}
+  };
+  async function creativeBrief(kind, raw, style, hasReference) {
+    const direct = String(raw || '').trim();
+    if (!direct) throw new Error('Describe the creation first.');
+    const agent = CREATIVE_AGENTS[kind];
+    const request = agent.prompt + '\n\nProduction style: ' + String(style || 'cinematic realism')
+      + '\nReference image supplied: ' + (hasReference ? 'yes; preserve its defining subject and identity' : 'no')
+      + '\nUser brief: ' + direct;
+    try {
+      const answer = await BW.gen.text(request, {mode:'creative',max:900,agent});
+      const parsed = BW.parseJSON(answer);
+      if (kind === 'image') return {prompt:String(parsed.prompt || direct),visual_intent:String(parsed.visual_intent || ''),continuity_anchor:String(parsed.continuity_anchor || ''),avoid:String(parsed.avoid || '')};
+      return {first_frame_prompt:String(parsed.first_frame_prompt || direct),motion_prompt:String(parsed.motion_prompt || direct),visual_intent:String(parsed.visual_intent || ''),continuity_anchor:String(parsed.continuity_anchor || ''),avoid:String(parsed.avoid || '')};
+    } catch (_) {
+      return kind === 'image' ? {prompt:direct,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''}
+        : {first_frame_prompt:direct,motion_prompt:direct,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''};
+    }
+  }
+  function teamMode(root) { const el=$('#s-team-mode',root); return !el || el.value !== 'direct'; }
+
   /* ---------- image ---------- */
   function imageTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
