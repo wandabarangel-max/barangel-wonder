@@ -111,7 +111,7 @@
    const kind=String(x.kind||'').toLowerCase();
    if(!id&&!embed&&!isVideoResult(x))return;
    const key=id||embed||url;if(!key||seen.has(key))return;seen.add(key);
-   unique.push({...x,id,embed_url:embed,score:(typeof x.score==='number'?x.score:scoreVideo(x,query))});
+   unique.push({...x,id,embed_url:embed,score:scoreVideo(x,query)+(typeof x.score==='number'?Math.min(x.score,10):0)});
   });
   unique.sort((a,b)=>b.score-a.score);
   box._baMediaRows=unique;box._baMediaQuery=query;box._baMediaPage=page;
@@ -132,7 +132,7 @@
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v3',ttl=6*60*60*1000;
+  const key='ba_media_discovery_cache_v4',ttl=6*60*60*1000;
   let cached=[];try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
   if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
    renderVideoRows(cached,box,'barAngel study preferences');return;
