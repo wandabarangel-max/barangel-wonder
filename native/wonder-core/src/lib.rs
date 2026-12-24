@@ -286,6 +286,21 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCo
         .unwrap_or(std::ptr::null_mut())
 }
 
+/// Return full lesson content from the embedded canonical University curriculum.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCurriculumJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+) -> jni::sys::jstring {
+    let response = crate::content::resource_by_id("university-curriculum")
+        .map(|resource| resource.json)
+        .unwrap_or("{\"courses\":[]}");
+    env.new_string(response)
+        .map(|value| value.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
 /// JSON result for the native ideal gear-pair calculator.
 #[cfg(feature = "android-jni")]
 #[no_mangle]
