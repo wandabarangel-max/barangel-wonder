@@ -5,6 +5,33 @@ import { fileURLToPath } from 'node:url';
 const mobileDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const webDir = path.join(mobileDir, 'www');
 const rootHtml = await readFile(path.join(webDir, 'index.html'), 'utf8');
+
+// The Android package must contain the real website experience, not a reduced
+// app-only dashboard. These routes are the product's existing destinations.
+const requiredViews = [
+  'home', 'wonder', 'studio', 'university', 'explore', 'workspace',
+  'workshops', 'mediahub', 'worlds', 'library', 'channels', 'movie',
+  'agents', 'universe', 'technology', 'kingdom', 'connect', 'contact'
+];
+for (const view of requiredViews) {
+  if (!new RegExp('id=["\\']v-' + view + '["\\']').test(rootHtml)) {
+    throw new Error('Original Wonder AI website route missing from Android bundle: v-' + view);
+  }
+}
+
+// The native bridge may enhance the original pages, but must never install a
+// replacement home screen over the website's own home experience.
+const nativeBridgePath = path.join(webDir, 'native-bridge.js');
+try {
+  const nativeBridge = await readFile(nativeBridgePath, 'utf8');
+  if (/ba-app-shell|ba-native-home-style|installNativeAppHome/.test(nativeBridge)) {
+    throw new Error('Android bundle contains a replacement home-screen implementation. Preserve the original website home.');
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  // The bridge is generated later in sync:web; audit:web runs after that step.
+  throw new Error('Android native bridge missing from prepared website bundle.');
+}
 const missing = new Set();
 
 const localPath = value => {
