@@ -46,6 +46,13 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
                 result = subprocess.run([node, "--check", str(ROOT / path)], text=True, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_primary_navigation_restores_explore_and_keeps_more_drawer(self):
+        nav_html = self.html.split('<nav id="nav"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('data-v="explore"', nav_html)
+        self.assertNotIn('data-v="more"', nav_html)
+        self.assertIn('id="ba-menu-button"', self.html)
+        self.assertIn('id="v-worlds"', self.html)
+
     def test_all_navigation_destinations_have_pages(self):
         nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
         destinations = set(re.findall(r"\['([a-z0-9_-]+)'", nav))
@@ -399,7 +406,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=12", index)
-        self.assertIn("bw-v122", worker)
+        self.assertIn("bw-v123", worker)
 
 
     def test_wonder_chat_fullscreen_mode_is_route_driven_and_keeps_navigation(self):
