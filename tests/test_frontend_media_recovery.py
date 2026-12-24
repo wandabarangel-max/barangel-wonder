@@ -133,5 +133,21 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("n_in/n_out = z_out/z_in", source)
 
 
+    def test_image_vault_ranks_engine_visuals_and_displays_technical_corrections(self):
+        vault = (ROOT / "barangel-library.js").read_text(encoding="utf-8")
+        course = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        style = (ROOT / "university-course-visual-media.css").read_text(encoding="utf-8")
+        self.assertIn("review_note", vault)
+        self.assertIn("n_in/n_out = z_out/z_in", vault)
+        self.assertIn("oxy-fuel welding", vault)
+        self.assertIn("ba-course-image-review", course)
+        self.assertIn(".ba-course-image-review", style)
+
+    def test_visual_library_has_specific_engine_transmission_and_welding_categories(self):
+        rows = json.loads((ROOT / "data/visual_library.json").read_text(encoding="utf-8"))
+        ids = {row["id"] for row in rows["categories"]}
+        self.assertTrue({"automotive-engine", "power-transmission", "welding-brazing"}.issubset(ids))
+
+
 if __name__ == "__main__":
     unittest.main()
