@@ -54,9 +54,11 @@ API secrets are encrypted separately with Android Keystore AES-GCM.
   the latest 16 messages.
 - The first offline GGUF candidate is approximately 105 MB and has a pinned revision
   and SHA-256. Download and verification are implemented separately from inference.
-- llama.cpp is not yet integrated into the Android runtime. The next native AI
-  milestone is a pinned C++ llama.cpp build, memory-aware model loading, cancellation,
-  token streaming, context limits and inference tests on the actual target handset.
+- llama.cpp v1.2.0 is now pinned in CMake and linked into the C++ Android NDK library.
+  The JNI layer loads GGUF, allocates a bounded 1024-token CPU context and generates
+  text with a bounded sampling loop. Kotlin exposes verify → load → offline chat → unload.
+  CI compilation and real-device inference/memory tests are still required before this
+  can be called stable on the target handset.
 - Python LoRA training is a workstation/GPU workflow. It does not execute on the
   4 GB Android phone and does not automatically upload training data.
 - Agent orchestration, tools and memory must use explicit permissions and auditable
