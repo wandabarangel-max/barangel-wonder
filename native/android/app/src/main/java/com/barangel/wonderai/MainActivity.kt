@@ -488,6 +488,8 @@ class MainActivity : Activity() {
                 body.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
                 addHeading(body, "RUST 3D PHYSICS & MECHANISM SIMULATION")
                 body.addView(SimulationView.build(this, panel, ivory, gold, muted))
+                addHeading(body, "PART-BY-PART TEARDOWN & REBUILD LIBRARY")
+                body.addView(ThreeDWorkshopProjectsView.build(this, panel, ivory, gold, muted))
             }
             "research" -> {
                 addCard(body, "Research workflow",
