@@ -249,13 +249,37 @@ def active(rtype):
     return [r for r in registry() if r["type"] == rtype and ready(r)]
 
 
+def capabilities(rec):
+    adapter = rec.get("adapter", "")
+    kind = rec.get("type", "")
+    if kind == "image":
+        return ["text-to-image"] + (["image-to-image"] if adapter in I2I_ADAPTERS else [])
+    if kind == "video":
+        return ["text-to-video"] + (["image-to-video"] if adapter in I2V_ADAPTERS else [])
+    return [kind] if kind else []
+
+
+def rank_candidates(records):
+    """Keep configured order until evidence exists; then prefer providers with better observed reliability."""
+    indexed = list(enumerate(records))
+    def score(pair):
+        index, rec = pair
+        usage = USAGE.get(rec.get("id"), {})
+        ok, failed = int(usage.get("ok", 0)), int(usage.get("fail", 0))
+        total = ok + failed
+        # Smoothed reliability prevents one lucky call from overwhelming a mature provider.
+        reliability = (ok + 2.0) / (total + 4.0)
+        return (reliability, -failed, -index)
+    return [rec for _, rec in sorted(indexed, key=score, reverse=True)]
+
+
 def public_view(rec):
     k = key_of(rec) if not rec.get("keyless") else ""
     d = {x: rec.get(x) for x in ("id", "name", "type", "adapter", "base_url", "model", "vision_model",
                                  "key_env", "enabled", "note", "keyless", "extra")}
     d["has_key"] = bool(k) or bool(rec.get("keyless"))
     d["key_hint"] = ("••••" + k[-4:]) if k else ""
-    d["ready"] = ready(rec)
+    d["ready"] = ready(rec)\n    d["capabilities"] = capabilities(rec)
     d["why_not"] = why_not(rec)
     d["usage"] = USAGE.get(rec["id"], {"ok": 0, "fail": 0, "last_error": ""})
     return d
