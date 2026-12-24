@@ -3,7 +3,7 @@
 //! their current contents into the Rust library at compile time.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses, LoveWorld }
+pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses, LoveWorld, AutomotiveWorkshop }
 
 #[derive(Clone, Copy, Debug)]
 pub struct EmbeddedResource {
@@ -42,6 +42,13 @@ pub const RESOURCES: &[EmbeddedResource] = &[
         kind: ResourceKind::LoveWorld,
         media_policy: "Official links and guided study metadata embedded for offline browsing; streamed teachings require network access.",
         json: include_str!("../../../data/loveworld_courses.json"),
+    },
+    EmbeddedResource {
+        id: "automotive-virtual-workshop",
+        title: "Automotive Systems Virtual Workshop",
+        kind: ResourceKind::AutomotiveWorkshop,
+        media_policy: "Vehicle systems, guided disassembly, fault scenarios and generator design data embedded for offline study; external video/image references require internet.",
+        json: include_str!("../../../data/automotive_virtual_workshop.json"),
     },
 ];
 
@@ -142,10 +149,12 @@ mod tests {
 
     #[test]
     fn canonical_learning_libraries_are_embedded() {
-        assert_eq!(RESOURCES.len(), 4);
+        assert_eq!(RESOURCES.len(), 5);
         assert!(resource_by_id("university-curriculum").unwrap().json.contains("Mechanical"));
         assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("agricultural"));
         assert!(resource_by_id("loveworld-courses").unwrap().json.contains("Truth, Science & Philosophy"));
+        assert!(resource_by_id("automotive-virtual-workshop").unwrap().json.contains("generator-from-scratch"));
+        assert!(resource_by_id("automotive-virtual-workshop").unwrap().json.contains("Engine overheating"));
         assert!(embedded_bytes() > 10_000);
     }
 
