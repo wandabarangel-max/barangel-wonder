@@ -42,7 +42,7 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: "11076708"
-          packages: "platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018"
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018 cmake;3.22.1"
 
       - name: Configure Android NDK
         run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
@@ -57,6 +57,9 @@ jobs:
 
       - name: Test portable Rust core
         run: cargo test --manifest-path native/wonder-core/Cargo.toml
+
+      - name: Validate bundled learning and engineering data with Python
+        run: python3 tools/validate_wonder_content.py
 
       - name: Build Rust JNI libraries for Android ABIs
         working-directory: native/wonder-core
