@@ -95,5 +95,18 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("wonder-media-experience.css", sw)
 
 
+    def test_archive_movies_are_treated_as_video_cards_with_generated_posters(self):
+        course = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("kind==='movies'", course)
+        self.assertIn("mediaKind==='movies'", course)
+        self.assertIn("data-wme-video-poster", course)
+
+    def test_machine_learning_titles_use_computing_art_not_machining_art(self):
+        media = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        self.assertIn("machine learning|python|computer|software|electronics", media)
+        self.assertIn("machining|machine shop|lathe|milling", media)
+        self.assertNotIn("foundry|machin|lathe|milling", media)
+
+
 if __name__ == "__main__":
     unittest.main()
