@@ -203,12 +203,23 @@
   async function videoGo(root) {
     const prompt = $('#s-p', root).value.trim(); if (!prompt && !S.ref) return BW.toast('Describe the video or add an image');
     S.prompt = prompt; const out = $('#s-out', root);
-    out.innerHTML = `<div class="card"><div class="prog"><i id="s-bar" style="width:8%"></i></div><p id="s-st" class="mut" style="margin-top:8px"><span class="spin"></span> Starting…</p></div>`;
+    out.innerHTML = '<div class="card"><div class="prog"><i id="s-bar" style="width:8%"></i></div><p id="s-st" class="mut" style="margin-top:8px"><span class="spin"></span> Starting the creative team…</p></div>';
     try {
-      const r = await BW.gen.video({ prompt, image: S.ref ? S.ref.data : null, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML=`<span class="spin"></span> ${esc(j.status||'working')} · ${esc(j.provider||'Selecting provider')}${j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':''}`;const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
-      out.innerHTML = `<div class="card">${resultHTML('video', null, r.provider)}</div>`;
-      await showResult(out.querySelector('.card'), r.blob, 'video', prompt, r.provider);
-    } catch (e) { out.innerHTML = `<div class="banner bad"><b>Video generation did not complete.</b><p>${esc(BW.explain(e))}</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>`;const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
+      const coordinated=teamMode(root);
+      const brief=coordinated?await creativeBrief('video',prompt,'cinematic motion',!!S.ref):{first_frame_prompt:prompt,motion_prompt:prompt,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
+      let reference=S.ref?S.ref.data:null;
+      if(coordinated&&!reference){
+        const st=$('#s-st',out);if(st)st.textContent='Motion Director → generating a first-frame key image…';
+        const keyframe=await BW.gen.image({prompt:brief.first_frame_prompt+' Cinematic video opening frame, coherent composition, clear subject silhouette, 16:9 film still.',aspect:'16:9'});
+        reference=await BW.blobToDataURL(await BW.shrink(keyframe.blob,1024));
+        await BW.gen.saveGallery({blob:keyframe.blob,kind:'image',prompt:brief.first_frame_prompt,provider:keyframe.provider+' · Motion Director keyframe'});
+      }
+      const finalPrompt=brief.motion_prompt+(brief.continuity_anchor?' Continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'');
+      const st=$('#s-st',out);if(st)st.textContent='Video generation model is animating the approved keyframe…';
+      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
+      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      await showResult(out.querySelector('.card'), r.blob, 'video', finalPrompt, r.provider);
+    } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
 
   /* ---------- movie hub ---------- */
