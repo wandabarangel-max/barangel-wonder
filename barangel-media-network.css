@@ -96,3 +96,17 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 
 /* Compact, scrollable media navigation: keep the actual content larger than its controls. */
 .ba-media-tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 9px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.ba-media-tabs button{flex:0 0 auto;white-space:nowrap;min-height:34px;padding:7px 11px;font-size:.78rem;line-height:1.1;scroll-snap-align:start}.ba-media-tabs button:focus-visible{outline:2px solid #e8c66d;outline-offset:2px}
+
+/* Media first screen: put actual playable media before discovery controls. */
+.ba-media-first-screen{margin:12px 0 18px;padding:14px;border:1px solid rgba(220,174,61,.34);border-radius:16px;background:linear-gradient(145deg,rgba(20,29,43,.98),rgba(12,13,20,.98))}
+.ba-media-first-screen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ba-media-first-screen-head h3{margin:4px 0;color:#f1d78d}
+.ba-media-first-screen .ba-media-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.ba-media-first-screen .ba-media-card{background:#111a28}
+.ba-media-first-screen-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.ba-media-first-screen-links button{border:1px solid rgba(220,174,61,.42);border-radius:999px;background:#172132;color:#f1d78d;padding:8px 12px;font-size:.78rem}
+.ba-media-first-screen-links button:active{background:#e6c46c;color:#17120b}
+.ba-book-card{position:relative;min-height:210px;padding-top:92px;background:linear-gradient(145deg,#1c2432,#10131c)!important}
+.ba-book-card:before{content:"";position:absolute;top:12px;left:13px;width:64px;height:74px;border-radius:4px 8px 8px 4px;background:linear-gradient(145deg,#d9b65f,#795525 60%,#24172d);box-shadow:5px 5px 0 rgba(0,0,0,.3),inset 5px 0 rgba(255,255,255,.16)}
+.ba-book-card:after{content:"BARANGEL\A OPEN KNOWLEDGE";white-space:pre;position:absolute;top:29px;left:20px;width:50px;color:#20170a;font-size:7px;line-height:1.5;font-weight:900;text-align:center}
+@media(max-width:600px){.ba-media-first-screen{padding:10px}.ba-media-first-screen .ba-media-card-grid{grid-template-columns:1fr}.ba-media-first-screen-head{align-items:flex-start}}
