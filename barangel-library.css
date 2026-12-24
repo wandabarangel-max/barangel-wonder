@@ -29,3 +29,8 @@
 .ba-image-vault-card b{font-size:.85rem;color:#f2d88e;overflow-wrap:anywhere}
 .ba-image-vault-card small,.ba-image-vault-card span{font-size:.68rem;color:var(--mut);line-height:1.4}
 @media(max-width:520px){.ba-image-vault-form{grid-template-columns:1fr}.ba-image-vault-form label:nth-child(3),.ba-image-vault-form small{grid-column:auto}}
+
+/* Wonder Browser specialist agents */
+.ba-browser-agentbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:12px;border:1px solid #d9b85b55;border-radius:13px;background:linear-gradient(110deg,#191326,#0d1421)}
+.ba-browser-agentbar>b{color:#e9d28d;margin-right:5px}
+.ba-browser-agentbar button{white-space:normal}
