@@ -4,6 +4,8 @@ import android.app.Activity
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -13,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import com.barangel.wonderai.core.WonderCoreBridge
 
 /**
@@ -27,6 +30,7 @@ class MainActivity : Activity() {
     private val gold = Color.rgb(229, 190, 105)
     private val ivory = Color.rgb(246, 241, 229)
     private val muted = Color.rgb(181, 194, 205)
+    companion object { private const val REQUEST_WORKSHOP_GLB = 4102 }
 
     private data class Destination(val id: String, val title: String, val description: String, val group: String)
     private val destinations = listOf(
@@ -49,6 +53,33 @@ class MainActivity : Activity() {
         window.statusBarColor = ink
         window.navigationBarColor = ink
         showHome()
+    }
+
+    /** Open Android's document picker for user-owned glTF binary models. */
+    fun pickWorkshopGlb() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf(
+                "model/gltf-binary", "application/octet-stream", "application/gltf-buffer"
+            ))
+        }
+        startActivityForResult(intent, REQUEST_WORKSHOP_GLB)
+    }
+
+    @Deprecated("Android document-picker callback retained for minSdk compatibility")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_WORKSHOP_GLB || resultCode != RESULT_OK) return
+        val uri: Uri = data?.data ?: return
+        runCatching { FilamentModelStore.importGlb(this, uri) }
+            .onSuccess {
+                Toast.makeText(this, "GLB imported into your private engineering library.", Toast.LENGTH_LONG).show()
+                showDestination(destinations[3])
+            }
+            .onFailure {
+                Toast.makeText(this, "Model import failed: ${it.message}", Toast.LENGTH_LONG).show()
+            }
     }
 
     private fun background(color: Int, radius: Float = 18f) = GradientDrawable().apply {
