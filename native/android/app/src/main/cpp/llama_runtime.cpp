@@ -14,6 +14,7 @@ std::mutex g_llama_mutex;
 llama_model * g_model = nullptr;
 llama_context * g_context = nullptr;
 llama_sampler * g_sampler = nullptr;
+uint32_t g_context_limit = 0;
 bool g_backend_ready = false;
 
 std::string json_escape(const std::string & value) {
@@ -113,6 +114,7 @@ void unload_locked() {
     if (g_sampler) { llama_sampler_free(g_sampler); g_sampler = nullptr; }
     if (g_context) { llama_free(g_context); g_context = nullptr; }
     if (g_model) { llama_model_free(g_model); g_model = nullptr; }
+    g_context_limit = 0;
 }
 
 std::string error_json(const std::string & message) {
@@ -183,6 +185,7 @@ Java_com_barangel_wonderai_WonderNativeBridge_nativeLoadModel(
     const uint32_t chosen = static_cast<uint32_t>(std::max(256, std::min(
         static_cast<int>(safe_limit), static_cast<int>(requested_context))));
     context_params.n_ctx = chosen;
+    g_context_limit = chosen;
     context_params.n_batch = chosen;
     context_params.n_ubatch = std::min<uint32_t>(128, chosen);
     context_params.n_threads = 2;
@@ -227,7 +230,7 @@ Java_com_barangel_wonderai_WonderNativeBridge_nativeGenerate(
     if (!tokenize_prompt(vocab, prompt, tokens)) {
         return to_java(env, error_json("Could not tokenize the prompt for this model."));
     }
-    const uint32_t context_limit = llama_n_ctx(g_context);
+    const uint32_t context_limit = g_context_limit;
     if (tokens.size() + 8 >= context_limit) {
         return to_java(env, error_json("Prompt is too long for the current local context. Shorten the conversation."));
     }
