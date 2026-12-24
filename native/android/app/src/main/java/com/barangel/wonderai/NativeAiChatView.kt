@@ -15,6 +15,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import java.util.UUID
 
 /**
  * First working remote-chat surface for saved OpenAI-compatible providers.
@@ -23,6 +24,12 @@ import java.util.concurrent.Executors
  */
 object NativeAiChatView {
     private val worker = Executors.newSingleThreadExecutor()
+
+    private fun bubble(context: Context, role: String, body: String, ivory: Int, accent: Int): TextView =
+        text(context, (if (role == "user") "YOU" else "WONDER AI") + "\\n" + body, if (role == "user") accent else ivory, 13f).apply {
+            setPadding(10, 9, 10, 9)
+            background = GradientDrawable().apply { setColor(Color.rgb(8, 24, 40)); cornerRadius = 12f }
+        }
 
     private fun text(context: Context, value: String, color: Int, size: Float = 12f, bold: Boolean = false) =
         TextView(context).apply {
@@ -112,6 +119,11 @@ object NativeAiChatView {
             profiles.map { "${it.name} · ${it.model}" }
         )
         root.addView(selector, LinearLayout.LayoutParams(-1, 48))
+        val database = WonderLocalDatabase.get(context)
+        val conversationId = UUID.randomUUID().toString()
+        database.createConversation(conversationId, "Wonder AI conversation", profiles.first().id)
+        val history = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        root.addView(history, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 8 })
         val prompt = EditText(context).apply {
             hint = "Ask Wonder AI…"
             setTextColor(ivory)
@@ -128,8 +140,8 @@ object NativeAiChatView {
             setPadding(13, 12, 13, 12)
         }
         root.addView(prompt, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 9 })
-        val output = text(context, "Your AI response will appear here.", ivory, 14f)
-        output.setPadding(0, 12, 0, 0)
+        val output = text(context, "Your AI response will appear here.", muted, 12f)
+        output.setPadding(0, 8, 0, 0)
         val status = text(context, "Ready · remote connection required", muted, 10f)
         val send = Button(context).apply {
             text = "SEND TO WONDER AI"
@@ -143,14 +155,18 @@ object NativeAiChatView {
                 isEnabled = false
                 text = "WAITING FOR PROVIDER…"
                 status.text = "Sending securely over HTTPS…"
+                history.addView(bubble(context, "user", question, ivory, accent))
+                database.appendMessage(conversationId, "user", question)
+                prompt.text.clear()
                 worker.execute {
                     val result = runCatching { request(profile, question, context.applicationContext) }
+                    if (result.isSuccess) database.appendMessage(conversationId, "assistant", result.getOrThrow())
                     root.post {
                         isEnabled = true
                         text = "SEND TO WONDER AI"
                         if (result.isSuccess) {
-                            output.text = result.getOrThrow()
-                            status.text = "Response received · ${profile.name} · ${profile.model}"
+                            history.addView(bubble(context, "assistant", result.getOrThrow(), ivory, accent))
+                            status.text = "Response received and saved · ${profile.name} · ${profile.model}"
                             status.setTextColor(Color.rgb(116, 211, 158))
                         } else {
                             status.text = "Request failed: ${result.exceptionOrNull()?.message ?: "unknown error"}"
