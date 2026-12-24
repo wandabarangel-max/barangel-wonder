@@ -203,8 +203,11 @@
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
   const keys=['ba_media_discovery_cache_v5','ba_media_discovery_cache_v4','ba_media_discovery_cache_v3'];
-  const prior=[];
-  for(const key of keys){try{const rows=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(rows))prior.push(...rows);}catch(_){}}
+  let cached=[],legacy=[];
+  try{cached=JSON.parse(localStorage.getItem(keys[0])||'[]')}catch(_){}
+  try{legacy=JSON.parse(localStorage.getItem(keys[1])||'[]')}catch(_){}
+  try{const older=JSON.parse(localStorage.getItem(keys[2])||'[]');if(Array.isArray(older))cached=[...(Array.isArray(cached)?cached:[]),...older];}catch(_){}
+  const prior=[...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(cached)?cached:[])];
   const compactRows=(rows)=>{
    const unique=[],seen=new Set();
    rows.forEach(x=>{
