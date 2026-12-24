@@ -432,10 +432,12 @@ class MainActivity : Activity() {
                 val coursePanel = column()
                 val loveWorldPanel = column().apply { visibility = View.GONE }
                 val engineeringPanel = column().apply { visibility = View.GONE }
+                val mechanicalPanel = column().apply { visibility = View.GONE }
                 fun showUniversityTab(selected: String) {
                     coursePanel.visibility = if (selected == "courses") View.VISIBLE else View.GONE
                     loveWorldPanel.visibility = if (selected == "loveworld") View.VISIBLE else View.GONE
                     engineeringPanel.visibility = if (selected == "engineering") View.VISIBLE else View.GONE
+                    mechanicalPanel.visibility = if (selected == "mechanical") View.VISIBLE else View.GONE
                 }
                 val courseTab = Button(this).apply {
                     text = "COURSES"
@@ -452,16 +454,24 @@ class MainActivity : Activity() {
                     isAllCaps = false
                     setOnClickListener { showUniversityTab("engineering") }
                 }
+                val mechanicalTab = Button(this).apply {
+                    text = "MECH & CRAFT"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("mechanical") }
+                }
                 learningTabs.addView(courseTab, LinearLayout.LayoutParams(0, -2, 1f))
                 learningTabs.addView(loveWorldTab, LinearLayout.LayoutParams(0, -2, 1f))
                 learningTabs.addView(engineeringTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(mechanicalTab, LinearLayout.LayoutParams(0, -2, 1f))
                 body.addView(learningTabs)
                 addCourseCatalog(coursePanel)
                 loveWorldPanel.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
                 engineeringPanel.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
+                mechanicalPanel.addView(MechanicalCraftSchoolView.build(this, panel, ivory, gold, muted))
                 body.addView(coursePanel)
                 body.addView(loveWorldPanel)
                 body.addView(engineeringPanel)
+                body.addView(mechanicalPanel)
             }
             "technology" -> {
                 addCard(body, "Invention lifecycle",
