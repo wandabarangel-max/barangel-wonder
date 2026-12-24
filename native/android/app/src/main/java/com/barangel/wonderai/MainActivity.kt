@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ImageView
 import android.widget.ScrollView
@@ -191,6 +192,59 @@ class MainActivity : Activity() {
 
     /** User-controlled download of a genuine high-resolution offline media pack. */
 
+
+    /** Persistent research notebook backed by the local SQLite workspace. */
+    private fun addResearchNotebook(parent: LinearLayout) {
+        val database = WonderLocalDatabase.get(this)
+        val title = EditText(this).apply {
+            hint = "Research note title"
+            setTextColor(ivory); setHintTextColor(muted); textSize = 14f
+        }
+        val body = EditText(this).apply {
+            hint = "Record observations, sources, calculations, assumptions and open questions…"
+            setTextColor(ivory); setHintTextColor(muted); textSize = 13f
+            minLines = 4; gravity = Gravity.TOP
+        }
+        parent.addView(title, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 7 })
+        parent.addView(body, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 7 })
+        val status = text("Notes are stored locally on this device.", 10f, muted)
+        parent.addView(Button(this).apply {
+            text = "SAVE RESEARCH NOTE"
+            setOnClickListener {
+                val noteTitle = title.text.toString().trim()
+                val noteBody = body.text.toString().trim()
+                if (noteTitle.isBlank() || noteBody.isBlank()) {
+                    status.text = "Enter a title and note before saving."
+                } else {
+                    database.saveNote(java.util.UUID.randomUUID().toString(), "research", "main",
+                        "# $noteTitle\\n\\n$noteBody")
+                    title.text.clear(); body.text.clear()
+                    status.text = "Saved locally · ${database.notes("research", "main").size} research notes"
+                    renderResearchNotes(parent, database)
+                }
+            }
+        })
+        parent.addView(status)
+        renderResearchNotes(parent, database)
+    }
+
+    private fun renderResearchNotes(parent: LinearLayout, database: WonderLocalDatabase) {
+        parent.findViewWithTag<LinearLayout>("research-note-list")?.let { parent.removeView(it) }
+        val list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            tag = "research-note-list"
+        }
+        database.notes("research", "main").forEach { (_, note) ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(12, 10, 12, 10)
+                background = background(panel)
+            }
+            card.addView(text(note, 11f, ivory))
+            list.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 6 })
+        }
+        parent.addView(list)
+    }
 
     /** Verified first-model download; loading/inference remains a separate state. */
     private fun addLocalModelDownload(parent: LinearLayout) {
@@ -403,6 +457,7 @@ class MainActivity : Activity() {
 
         when (item.id) {
             "ai-lab" -> {
+                addCard(body, "C++ NDK ENGINEERING KERNEL", WonderNativeBridge.buildInfo())
                 addCard(body, "Local Model 001 · target ~100 MB",
                     "The pinned ~100 MB GGUF model can be downloaded and SHA-256 verified. llama.cpp Android loading and inference are the next integration stage.")
                 addCard(body, "Model lifecycle",
@@ -494,8 +549,8 @@ class MainActivity : Activity() {
             "research" -> {
                 addCard(body, "Research workflow",
                     "Ask a clear question → collect primary sources → compare evidence → separate observation from interpretation → record uncertainty → publish findings.")
-                addCard(body, "Research notebook",
-                    "A structured notebook for sources, calculations, experiments and discoveries is planned for the persistent workspace.")
+                addHeading(body, "PERSONAL RESEARCH NOTEBOOK")
+                addResearchNotebook(body)
             }
             "kingdom" -> {
                 addCard(body, "Kingdom stewardship",
