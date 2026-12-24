@@ -10,6 +10,22 @@ import android.database.sqlite.SQLiteOpenHelper
  * Stores user progress, notes, projects, conversations and media metadata locally.
  * Large media/model bytes remain in app-private files, not SQLite rows.
  */
+data class SavedWonderProject(
+    val id: String,
+    val title: String,
+    val stage: String,
+    val updatedAt: Long
+)
+
+data class SavedWonderMedia(
+    val id: String,
+    val title: String,
+    val kind: String,
+    val localPath: String,
+    val source: String,
+    val license: String
+)
+
 class WonderLocalDatabase private constructor(context: Context) :
     SQLiteOpenHelper(context.applicationContext, "wonder_ai.db", null, 2) {
 
@@ -79,6 +95,68 @@ class WonderLocalDatabase private constructor(context: Context) :
             arrayOf(parentType, parentId)
         ).use { cursor -> while (cursor.moveToNext()) result += cursor.getString(0) to cursor.getString(1) }
         return result
+    }
+
+
+    fun projects(domain: String): List<SavedWonderProject> {
+        val result = mutableListOf<SavedWonderProject>()
+        readableDatabase.rawQuery(
+            "SELECT id, title, stage, updated_at FROM projects WHERE domain=? ORDER BY updated_at DESC",
+            arrayOf(domain)
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                result += SavedWonderProject(
+                    cursor.getString(0), cursor.getString(1),
+                    cursor.getString(2), cursor.getLong(3)
+                )
+            }
+        }
+        return result
+    }
+
+    fun projectJson(id: String): String? =
+        readableDatabase.rawQuery(
+            "SELECT project_json FROM projects WHERE id=? LIMIT 1",
+            arrayOf(id)
+        ).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+
+    fun deleteProject(id: String) {
+        writableDatabase.delete("projects", "id=?", arrayOf(id))
+    }
+
+    fun saveMediaItem(item: SavedWonderMedia) {
+        val values = ContentValues().apply {
+            put("id", item.id)
+            putNull("pack_id")
+            put("title", item.title)
+            put("media_kind", item.kind)
+            put("local_path", item.localPath)
+            put("source", item.source)
+            put("license", item.license)
+        }
+        writableDatabase.insertWithOnConflict(
+            "media_items", null, values, SQLiteDatabase.CONFLICT_REPLACE
+        )
+    }
+
+    fun mediaItems(): List<SavedWonderMedia> {
+        val result = mutableListOf<SavedWonderMedia>()
+        readableDatabase.rawQuery(
+            "SELECT id, title, media_kind, local_path, source, license FROM media_items ORDER BY rowid DESC",
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                result += SavedWonderMedia(
+                    cursor.getString(0), cursor.getString(1), cursor.getString(2),
+                    cursor.getString(3), cursor.getString(4), cursor.getString(5)
+                )
+            }
+        }
+        return result
+    }
+
+    fun deleteMediaItem(id: String) {
+        writableDatabase.delete("media_items", "id=?", arrayOf(id))
     }
 
     fun saveProject(id: String, title: String, domain: String, stage: String, json: String) {
