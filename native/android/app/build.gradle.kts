@@ -30,5 +30,5 @@ kotlin { jvmToolchain(17) }
 
 dependencies {
     // Filament's glTF loader and utilities are used for imported GLB machine assemblies.
-    implementation("com.google.android.filament:filament-utils-android:1.82.0")
+    implementation("com.google.android.filament:filament-utils-android:1.77.2")
 }
