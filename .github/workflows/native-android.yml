@@ -68,9 +68,10 @@ jobs:
 
       - name: Compile Python AI Lab tools and validate bundled content
         run: |
-          python3 -m py_compile tools/validate_wonder_content.py tools/generate_barangel_glb.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py
+          python3 -m py_compile tools/validate_wonder_content.py tools/generate_barangel_glb.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py ai-lab/python/evaluate_lora.py ai-lab/python/export_mobile_model.py
           python3 tools/validate_wonder_content.py
           python3 ai-lab/python/dataset_audit.py ai-lab/python/example_training.jsonl
+          python3 ai-lab/python/dataset_audit.py ai-lab/python/example_evaluation.jsonl
 
       - name: Generate original barAngel GLB engineering models
         run: python3 tools/generate_barangel_glb.py native/android/app/src/main/assets/models
@@ -78,7 +79,7 @@ jobs:
       - name: Bundle offline Python AI Lab source and example dataset
         run: |
           mkdir -p native/android/app/src/main/assets/ai-lab/python
-          cp ai-lab/python/*.py ai-lab/python/README.md ai-lab/python/requirements.txt ai-lab/python/example_training.jsonl native/android/app/src/main/assets/ai-lab/python/
+          cp ai-lab/python/*.py ai-lab/python/README.md ai-lab/python/requirements.txt ai-lab/python/example_training.jsonl ai-lab/python/example_evaluation.jsonl native/android/app/src/main/assets/ai-lab/python/
 
       - name: Build Rust JNI libraries for Android ABIs
         working-directory: native/wonder-core
