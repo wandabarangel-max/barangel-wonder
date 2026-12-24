@@ -103,11 +103,37 @@
     await draw(false);
   }
 
+  /* ---------- coordinated creative agents ---------- */
+  const CREATIVE_AGENTS = {
+    image: {id:'ba-image-creative-director',name:'Image Creative Director',role:'Visual designer and image-prompt architect',mode:'creative',
+      prompt:'You are the Image Creative Director in Wonder AI. Turn the user brief into one precise production-ready image prompt. Preserve the requested subject and intent. Choose the visual approach, camera/viewpoint, composition, materials, lighting, environment and detail level. For engineering visuals prioritise physically plausible geometry, correct component relationships and clear educational layout; never invent technical labels or specifications. For barAngel/Shamayim creative work use cinematic African-rooted design, refined gold and sapphire accents, realistic materials and Afro-futurist architecture when relevant. Return ONLY valid JSON: {"prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"..."}.'},
+    video: {id:'ba-motion-director',name:'Motion Director',role:'Storyboard, camera and motion specialist',mode:'creative',
+      prompt:'You are the Motion Director in Wonder AI. Convert the brief into a coherent short-video production plan. Specify a visually strong first frame, subject action, camera movement, environment motion, pacing, lighting and ending. Keep motion physically plausible and avoid abrupt unrelated scene changes. Preserve identity, object shape, clothing, logos and key geometry from a supplied reference image. For engineering explainers, animate the actual mechanism clearly and do not add impossible moving parts. Use cinematic African-rooted barAngel/Shamayim direction where relevant. Return ONLY valid JSON: {"first_frame_prompt":"...","motion_prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"..."}.'}
+  };
+  async function creativeBrief(kind, raw, style, hasReference) {
+    const direct = String(raw || '').trim();
+    if (!direct) throw new Error('Describe the creation first.');
+    const agent = CREATIVE_AGENTS[kind];
+    const request = agent.prompt + '\n\nProduction style: ' + String(style || 'cinematic realism')
+      + '\nReference image supplied: ' + (hasReference ? 'yes; preserve its defining subject and identity' : 'no')
+      + '\nUser brief: ' + direct;
+    try {
+      const answer = await BW.gen.text(request, {mode:'creative',max:900,agent});
+      const parsed = BW.parseJSON(answer);
+      if (kind === 'image') return {prompt:String(parsed.prompt || direct),visual_intent:String(parsed.visual_intent || ''),continuity_anchor:String(parsed.continuity_anchor || ''),avoid:String(parsed.avoid || '')};
+      return {first_frame_prompt:String(parsed.first_frame_prompt || direct),motion_prompt:String(parsed.motion_prompt || direct),visual_intent:String(parsed.visual_intent || ''),continuity_anchor:String(parsed.continuity_anchor || ''),avoid:String(parsed.avoid || '')};
+    } catch (_) {
+      return kind === 'image' ? {prompt:direct,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''}
+        : {first_frame_prompt:direct,motion_prompt:direct,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''};
+    }
+  }
+  function teamMode(root) { const el=$('#s-team-mode',root); return !el || el.value !== 'direct'; }
+
   /* ---------- image ---------- */
   function imageTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
       <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.prompt || '')}</textarea>
-      <label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
+      <label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
       ${refBox('s-img')}<label class="f">Image proportions</label>${ratio()}
       <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.ref ? 'Create variation' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
       <p class="mut iw-hint">Generation uses image providers configured on the Wonder AI backend. This status checks configuration only; a provider is confirmed working only after a generation request succeeds.</p></section>
@@ -127,7 +153,7 @@
     try {
       const j=await BW.api('/api/status',{timeout:20000}), rows=(j.providers&&j.providers.image)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No image provider is listed. Configure one in Admin → API Manager.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Configured':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
     } catch(e) { box.innerHTML='<p class="mut">Backend status is unavailable. Check More → Connect and the backend connection.</p>'; }
   }
   async function refreshImageGallery(root) {
@@ -145,21 +171,23 @@
     const raw = $('#s-p', root).value.trim(); if (!raw) return BW.toast('Describe the image first');
     S.prompt = raw; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
     const stylePrompts={cinematic:'Cinematic realism, controlled dramatic lighting, detailed composition.',photoreal:'Photorealistic, physically plausible materials, natural lighting, high detail.',technical:'Accurate technical illustration, clear component separation, legible educational composition.',blueprint:'Engineering blueprint style, precise drafting lines, orthographic clarity, technical annotations.',product:'Professional industrial product render, realistic materials, studio lighting, clean background.',afrofuturist:'African futurist visual language, refined African design references, advanced technology, cinematic realism.',concept:'High-quality concept art, coherent visual design, rich environmental detail.'};
-    const prompt=(stylePrompts[S.imageStyle]||'')+' '+raw;
     const out = $('#s-out', root);
-    out.innerHTML = `<div class="card"><span class="spin"></span> Preparing image request…</div>`;
+    out.innerHTML = '<div class="card"><span class="spin"></span> ' + (teamMode(root) ? 'Image Creative Director is preparing the brief…' : 'Preparing direct image request…') + '</div>';
     try {
+      const brief = teamMode(root) ? await creativeBrief('image', raw, S.imageStyle, !!S.ref) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
+      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.avoid?' Avoid: '+brief.avoid:'');
+      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Image model is rendering the approved brief…';
       const r = await BW.gen.image({ prompt, aspect: S.aspect, image: S.ref ? S.ref.data : null });
-      out.innerHTML = `<div class="card">${resultHTML('image', null, r.provider)}</div>`;
+      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(teamMode(root)?'Image Creative Director → image generation model':'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
       refreshImageGallery(root);
-    } catch (e) { out.innerHTML = `<div class="banner bad">${esc(BW.explain(e))}</div>`; }
+    } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>'; }
   }
 
   /* ---------- video ---------- */
   function videoTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Video Studio</h3><p>Create motion from a text description or a reference image.</p></div><span class="iw-engine-mark">VIDEO</span></div>
-      <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea>
+      <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea><label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to video model</option></select><p class="mut iw-hint">Coordinated team: Motion Director plans the opening frame and movement. Without a reference image, Wonder creates a keyframe first, then passes it to a compatible image-to-video model.</p>
       ${refBox('s-vid')}<div class="btns"><button class="btn gold" id="s-go">${BW.icon('film', 18)} ${S.ref ? 'Image to video' : 'Text to video'}</button><button class="btn sm" id="s-video-refresh">Check video engines</button></div>
       <p class="mut" style="font-size:.8rem;margin-top:8px">Video generation depends on a configured provider and can take several minutes. Keep this screen open while the job runs.</p><div id="s-video-engine" class="mut">Checking available video providers…</div></section><div id="s-out"></div>`;
     refreshVideoEngine(root);$('#s-video-refresh',root).onclick=()=>refreshVideoEngine(root);
@@ -169,18 +197,29 @@
     try{
       const j=await BW.api('/api/status',{timeout:25000}),rows=(j.providers&&j.providers.video)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No video provider is listed by the backend. Check the backend connection and deployment.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Configured':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p>';
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
     }catch(e){box.innerHTML='<p class="mut">Cannot reach video status. '+esc(BW.explain(e))+'</p>';}
   }
   async function videoGo(root) {
     const prompt = $('#s-p', root).value.trim(); if (!prompt && !S.ref) return BW.toast('Describe the video or add an image');
     S.prompt = prompt; const out = $('#s-out', root);
-    out.innerHTML = `<div class="card"><div class="prog"><i id="s-bar" style="width:8%"></i></div><p id="s-st" class="mut" style="margin-top:8px"><span class="spin"></span> Starting…</p></div>`;
+    out.innerHTML = '<div class="card"><div class="prog"><i id="s-bar" style="width:8%"></i></div><p id="s-st" class="mut" style="margin-top:8px"><span class="spin"></span> Starting the creative team…</p></div>';
     try {
-      const r = await BW.gen.video({ prompt, image: S.ref ? S.ref.data : null, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML=`<span class="spin"></span> ${esc(j.status||'working')} · ${esc(j.provider||'Selecting provider')}${j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':''}`;const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
-      out.innerHTML = `<div class="card">${resultHTML('video', null, r.provider)}</div>`;
-      await showResult(out.querySelector('.card'), r.blob, 'video', prompt, r.provider);
-    } catch (e) { out.innerHTML = `<div class="banner bad"><b>Video generation did not complete.</b><p>${esc(BW.explain(e))}</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>`;const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
+      const coordinated=teamMode(root);
+      const brief=coordinated?await creativeBrief('video',prompt,'cinematic motion',!!S.ref):{first_frame_prompt:prompt,motion_prompt:prompt,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
+      let reference=S.ref?S.ref.data:null;
+      if(coordinated&&!reference){
+        const st=$('#s-st',out);if(st)st.textContent='Motion Director → generating a first-frame key image…';
+        const keyframe=await BW.gen.image({prompt:brief.first_frame_prompt+' Cinematic video opening frame, coherent composition, clear subject silhouette, 16:9 film still.',aspect:'16:9'});
+        reference=await BW.blobToDataURL(await BW.shrink(keyframe.blob,1024));
+        await BW.gen.saveGallery({blob:keyframe.blob,kind:'image',prompt:brief.first_frame_prompt,provider:keyframe.provider+' · Motion Director keyframe'});
+      }
+      const finalPrompt=brief.motion_prompt+(brief.continuity_anchor?' Continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'');
+      const st=$('#s-st',out);if(st)st.textContent='Video generation model is animating the approved keyframe…';
+      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
+      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      await showResult(out.querySelector('.card'), r.blob, 'video', finalPrompt, r.provider);
+    } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
 
   /* ---------- movie hub ---------- */

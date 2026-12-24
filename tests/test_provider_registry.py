@@ -47,5 +47,28 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
         self.assertEqual(matches[0]["extra"], {"custom": True})
 
 
+    def test_media_capabilities_distinguish_text_and_reference_generation(self):
+        image_text = {"type": "image", "adapter": "modelscope_image"}
+        image_edit = {"type": "image", "adapter": "fal_image"}
+        video_text = {"type": "video", "adapter": "agnes_video"}
+        video_ref = {"type": "video", "adapter": "zai_video"}
+        self.assertEqual(apis.capabilities(image_text), ["text-to-image"])
+        self.assertEqual(apis.capabilities(image_edit), ["text-to-image", "image-to-image"])
+        self.assertEqual(apis.capabilities(video_text), ["text-to-video"])
+        self.assertEqual(apis.capabilities(video_ref), ["text-to-video", "image-to-video"])
+
+    def test_media_provider_ranking_uses_success_history_and_keeps_stable_ties(self):
+        records = [{"id": "first"}, {"id": "second"}, {"id": "third"}]
+        with patch.dict(apis.USAGE, {
+            "first": {"ok": 1, "fail": 5, "last_error": "timeout"},
+            "second": {"ok": 8, "fail": 1, "last_error": ""},
+            "third": {"ok": 0, "fail": 0, "last_error": ""}
+        }, clear=True):
+            self.assertEqual([r["id"] for r in apis.rank_candidates(records)],
+                             ["second", "third", "first"])
+        with patch.dict(apis.USAGE, {}, clear=True):
+            self.assertEqual(apis.rank_candidates(records), records)
+
+
 if __name__ == "__main__":
     unittest.main()

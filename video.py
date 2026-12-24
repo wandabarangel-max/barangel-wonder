@@ -210,7 +210,7 @@ def _run(jid, prompt, image, public_base):
     job = JOBS[jid]
     job["public_base"] = public_base.rstrip("/")
     job["status"] = "running"
-    cands = [r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS]
+    cands = apis.rank_candidates([r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS])
     if not cands:
         job.update(status="failed", error="No video provider is ready"
                    + (" for image->video (needs Z.AI, fal.ai or Replicate)" if image else "")
