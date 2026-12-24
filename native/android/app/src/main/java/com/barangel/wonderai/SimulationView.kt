@@ -54,10 +54,10 @@ object SimulationView {
                 })
             })
         }
-        slider("Driver teeth", 92, driver) { driver = it + 8 }
-        slider("Driven teeth", 292, driven) { driven = it + 8 }
-        slider("Input speed (rpm)", 2999, rpm) { rpm = it + 1 }
-        slider("Input torque (N·m)", 199, torque) { torque = it + 1 }
+        slider("Driver teeth", 192, driver - 8) { driver = it + 8 }
+        slider("Driven teeth", 292, driven - 8) { driven = it + 8 }
+        slider("Input speed (rpm)", 2999, rpm - 1) { rpm = it + 1 }
+        slider("Input torque (N·m)", 199, torque - 1) { torque = it + 1 }
         card.addView(result.apply { setPadding(0, 10, 0, 0) })
         refresh()
         root.addView(card)
@@ -71,13 +71,14 @@ object SimulationView {
         dropCard.addView(label(context, "A 0.25 m radius test sphere falls under gravity onto a fixed ground collider. The Rust physics engine calculates the motion and collision response.", muted, 11f))
         val dropResult = label(context, "Choose a height and run the experiment.", ivory, 13f, true)
         var height = 3.0
-        dropCard.addView(label(context, "Drop height: 3.0 m", ivory, 11f, true))
+        val heightLabel = label(context, "Drop height: 3.0 m", ivory, 11f, true)
+        dropCard.addView(heightLabel)
         dropCard.addView(SeekBar(context).apply {
             max = 195; progress = 25
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
                     height = 0.5 + value * 0.1
-                    (parent as? LinearLayout)?.let { }
+                    heightLabel.text = "Drop height: %.1f m".format(height)
                 }
                 override fun onStartTrackingTouch(bar: SeekBar?) {}
                 override fun onStopTrackingTouch(bar: SeekBar?) {}
