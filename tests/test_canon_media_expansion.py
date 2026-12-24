@@ -26,6 +26,10 @@ class CanonMediaExpansionTests(unittest.TestCase):
         self.assertIn("const prior=[...(Array.isArray(legacy)?legacy:[])", media)
         self.assertIn("slice(0,1200)", media)
         self.assertIn("1,000+", media)
+        self.assertIn("ba_media_discovery_cache_v3", media)
+        self.assertIn("First paint from every legacy cache", media)
+        self.assertIn("data-ba-media-tab=\"articles\"", media)
+        self.assertIn("WONDER READER", media)
 
     def test_video_library_has_format_filters_and_course_tab(self):
         media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
@@ -51,8 +55,8 @@ class CanonMediaExpansionTests(unittest.TestCase):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("'./data/barangel_course_catalog.json'", sw)
-        self.assertIn("bw-v120", sw)
-        self.assertIn("barangel-media-network.js?v=22", index)
+        self.assertIn("bw-v121", sw)
+        self.assertIn("barangel-media-network.js?v=23", index)
         self.assertIn("barangel-library.js?v=7", index)
         self.assertIn("app.js?v=12", index)
 
