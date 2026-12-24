@@ -14,7 +14,7 @@ const requiredViews = [
   'agents', 'universe', 'technology', 'kingdom', 'connect', 'contact'
 ];
 for (const view of requiredViews) {
-  if (!new RegExp('id=["\\']v-' + view + '["\\']').test(rootHtml)) {
+  if (!new RegExp(`id=["']v-${view}["']`).test(rootHtml)) {
     throw new Error('Original Wonder AI website route missing from Android bundle: v-' + view);
   }
 }
