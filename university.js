@@ -1,4 +1,4 @@
-/* barAngel Virtual University - 34 modules, AI faculty, lessons run in Wonder AI chat, SM-2 flashcards */
+/* barAngel Virtual University - multidisciplinary tracks, AI faculty, guided lessons and SM-2 flashcards */
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const TRACKS = {
@@ -150,7 +150,7 @@
   async function lesson(m) {
     if (!m) return;
     const level = m.track || 'Engineer';
-    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
+    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : level === 'Craft' ? 'Focus on material behaviour, tool selection, marking out, hand skills, joinery, fitting, shaping, forming, joining, finishing, workmanship, inspection and repair.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. For every mechanical or craft process, teach the real-world sequence step by step: tools, materials, setup, operation, inspection, common defects, repair, testing and safe shutdown. Where useful, include a visual storyboard, animation plan, 3D/CAD assembly breakdown, simulation experiment, sourced image/video search terms and an offline practical exercise. Give separate Engineer, Technologist, Technician and Craftsman perspectives where relevant. Never invent manufacturer torque values, service limits or safety specifications; identify the exact source needed. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
     let loaded = false;
     try {
