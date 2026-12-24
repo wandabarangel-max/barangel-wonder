@@ -165,7 +165,7 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("BW.gen.text(request", source)
         self.assertIn("BW.gen.image({prompt:brief.first_frame_prompt", source)
         self.assertIn("BW.gen.video({ prompt:finalPrompt, image:reference", source)
-        self.assertIn("Direct prompt to media model", source)
+        self.assertIn("Direct prompt → image generation model", source)
 
     def test_studio_keeps_direct_mode_as_a_fallback_if_agent_planning_fails(self):
         source = (ROOT / "studio.js").read_text(encoding="utf-8")
