@@ -1,0 +1,754 @@
+{
+  "schema_version": "1.0",
+  "catalogue_id": "barangel-interactive-3d-workshop-projects",
+  "title": "barAngel 3D Mechanical Workshop Project Packs",
+  "purpose": "Structured part-by-part learning packs for future interactive 3D assemblies, teardown, inspection, diagnosis, reassembly and testing. The content is available now; detailed optimized 3D geometry is a separate asset-production milestone.",
+  "safety": "Use these as educational study sequences. Real disassembly, electrical testing, lifting, fuel-system work, rotating machinery and fabrication require the correct service manual, isolation, suitable tools, competent supervision and workshop safety procedures. Never work on energized mains or a running exposed machine.",
+  "asset_standard": {
+    "runtime": "glTF 2.0 / GLB",
+    "engineering_exchange": "STEP",
+    "mesh_printing": "STL",
+    "metadata_required": [
+      "part_id",
+      "part_name",
+      "function",
+      "units",
+      "source",
+      "license",
+      "revision",
+      "checksum",
+      "inspection_points"
+    ]
+  },
+  "projects": [
+    {
+      "id": "four-stroke-engine-teardown",
+      "title": "Four-stroke petrol engine — complete teardown and rebuild",
+      "domain": "Automotive engineering",
+      "level": "Technician → Technologist → Engineer",
+      "objective": "Understand how the cylinder, crank mechanism, valve train, lubrication, cooling and timing systems work together. Practise a documented disassembly and inspection sequence.",
+      "components": [
+        {
+          "id": "engine-block",
+          "name": "Cylinder block",
+          "function": "Main structure containing cylinders, oil galleries and mounting interfaces.",
+          "inspection": [
+            "Cracks and corrosion",
+            "Cylinder bore wear, taper and out-of-round",
+            "Deck flatness and thread condition"
+          ]
+        },
+        {
+          "id": "cylinder-head",
+          "name": "Cylinder head",
+          "function": "Closes the cylinders and carries valves, ports and combustion chambers.",
+          "inspection": [
+            "Flatness and cracks",
+            "Valve-seat condition",
+            "Coolant and oil passage integrity"
+          ]
+        },
+        {
+          "id": "piston-assembly",
+          "name": "Piston, rings and pin",
+          "function": "Transfers gas force to the connecting rod while sealing the cylinder.",
+          "inspection": [
+            "Ring groove wear",
+            "Piston skirt scuffing",
+            "Ring end gap and piston-to-bore clearance"
+          ]
+        },
+        {
+          "id": "connecting-rod",
+          "name": "Connecting rod and bearings",
+          "function": "Connects piston motion to the crankshaft.",
+          "inspection": [
+            "Bearing shell scoring",
+            "Big-end and small-end condition",
+            "Rod bend and twist per service procedure"
+          ]
+        },
+        {
+          "id": "crankshaft",
+          "name": "Crankshaft",
+          "function": "Converts reciprocating piston motion into rotation.",
+          "inspection": [
+            "Journal scoring and diameter",
+            "Run-out",
+            "Oil-hole condition and fillet damage"
+          ]
+        },
+        {
+          "id": "camshaft",
+          "name": "Camshaft and followers",
+          "function": "Controls valve opening and closing events.",
+          "inspection": [
+            "Lobe wear",
+            "Journal condition",
+            "Follower and lubrication condition"
+          ]
+        },
+        {
+          "id": "valve-train",
+          "name": "Valves, springs and retainers",
+          "function": "Controls intake and exhaust gas exchange.",
+          "inspection": [
+            "Valve-stem wear",
+            "Seat contact",
+            "Spring condition and installed height"
+          ]
+        },
+        {
+          "id": "timing-drive",
+          "name": "Timing belt/chain and sprockets",
+          "function": "Maintains crankshaft-to-camshaft timing relationship.",
+          "inspection": [
+            "Chain/belt wear",
+            "Tensioner condition",
+            "Sprocket teeth and timing marks"
+          ]
+        },
+        {
+          "id": "oil-pump",
+          "name": "Oil pump and pickup",
+          "function": "Circulates lubricating oil through bearings and galleries.",
+          "inspection": [
+            "Pickup blockage",
+            "Pump wear",
+            "Relief valve movement"
+          ]
+        },
+        {
+          "id": "cooling-system",
+          "name": "Water pump, thermostat and passages",
+          "function": "Moves coolant and regulates engine temperature.",
+          "inspection": [
+            "Leakage",
+            "Impeller damage",
+            "Thermostat operation"
+          ]
+        },
+        {
+          "id": "flywheel",
+          "name": "Flywheel and starter ring gear",
+          "function": "Stores rotational energy and provides starter engagement.",
+          "inspection": [
+            "Cracks and heat spots",
+            "Ring-gear tooth wear",
+            "Mounting-face run-out"
+          ]
+        }
+      ],
+      "disassembly_steps": [
+        "Record engine identity and obtain the correct service data.",
+        "Isolate the battery and make the engine safe; allow it to cool completely.",
+        "Drain fluids into approved containers and document their condition.",
+        "Remove external accessories and label electrical, fuel, coolant and vacuum connections.",
+        "Set and record timing references before disturbing the timing drive.",
+        "Remove covers and the cylinder head using the specified sequence.",
+        "Remove sump, oil pump and pickup; inspect for debris.",
+        "Remove pistons and connecting rods using the correct orientation marks.",
+        "Remove crankshaft, camshaft and valve-train components in a documented order.",
+        "Clean, identify and measure components; record every result against service limits."
+      ],
+      "assembly_steps": [
+        "Confirm all measurements, replacement decisions and service clearances from the correct manual.",
+        "Clean oil galleries, mating faces and components using approved methods.",
+        "Install bearings and crankshaft; verify specified clearances and end float.",
+        "Install piston rings and pistons with correct orientation and measured clearances.",
+        "Install camshaft and valve train; verify lubrication and free movement.",
+        "Fit the cylinder head with the specified gasket and tightening sequence.",
+        "Set crank/cam timing using the manufacturer's procedure.",
+        "Install oil pump, pickup, sump and external systems.",
+        "Prime lubrication and follow the manufacturer's first-start procedure in a safe workshop.",
+        "Record compression/leak-down, oil pressure, temperature and leak checks where applicable."
+      ],
+      "fault_scenarios": [
+        {
+          "symptom": "Low oil pressure warning",
+          "possible_causes": [
+            "Low oil level or incorrect oil",
+            "Blocked pickup or filter",
+            "Worn pump or excessive bearing clearance",
+            "Faulty pressure sensor or wiring"
+          ],
+          "tests": [
+            "Check level and correct specification",
+            "Inspect filter and pickup",
+            "Measure pressure with an approved gauge using the service procedure",
+            "Inspect pump and clearances if indicated"
+          ],
+          "verification": "Confirm pressure is within the manufacturer's specified range and check for leaks."
+        },
+        {
+          "symptom": "Engine overheating",
+          "possible_causes": [
+            "Low coolant or trapped air",
+            "Thermostat fault",
+            "Water-pump or belt fault",
+            "Radiator restriction or fan-control fault"
+          ],
+          "tests": [
+            "Inspect cold coolant level and leaks",
+            "Check thermostat and fan operation using safe procedures",
+            "Inspect belt, pump and radiator condition",
+            "Measure temperature at specified points"
+          ],
+          "verification": "Confirm stable operating temperature and correct coolant circulation."
+        }
+      ],
+      "required_tools": [
+        "Service manual and torque data",
+        "Labelled trays and component tags",
+        "Torque wrench and suitable sockets",
+        "Micrometers, bore gauge and dial indicator",
+        "Ring compressor and approved lifting equipment"
+      ],
+      "deliverables": [
+        "Exploded component map",
+        "Disassembly log and labelled photographs",
+        "Measurement and inspection sheet",
+        "Fault diagnosis report",
+        "Reassembly checklist and verification record"
+      ],
+      "simulation_scope": "Future 3D pack: selectable parts, exploded/collapsed assembly, timing animation, oil/coolant flow overlays and diagnostic fault cards. No full CAD model is bundled yet."
+    },
+    {
+      "id": "alternator-generator-build",
+      "title": "Alternator / generator — component study and assembly",
+      "domain": "Electrical machines and power systems",
+      "level": "Technician → Technologist → Engineer",
+      "objective": "Identify the electromagnetic and mechanical subsystems of an alternator, understand how rotation produces AC, and plan safe low-voltage inspection and testing.",
+      "components": [
+        {
+          "id": "stator-core",
+          "name": "Stator core and windings",
+          "function": "Stationary magnetic/electrical assembly where generated voltage is induced.",
+          "inspection": [
+            "Core damage and contamination",
+            "Winding insulation condition",
+            "Connection integrity"
+          ]
+        },
+        {
+          "id": "rotor",
+          "name": "Rotor and field winding",
+          "function": "Rotating magnetic field assembly.",
+          "inspection": [
+            "Pole damage",
+            "Winding continuity and insulation",
+            "Mechanical balance"
+          ]
+        },
+        {
+          "id": "shaft",
+          "name": "Rotor shaft",
+          "function": "Transfers mechanical input torque to the rotor.",
+          "inspection": [
+            "Journal wear",
+            "Run-out",
+            "Keyway and coupling condition"
+          ]
+        },
+        {
+          "id": "bearings",
+          "name": "Front and rear bearings",
+          "function": "Support the rotating shaft with controlled friction and alignment.",
+          "inspection": [
+            "Roughness and noise",
+            "Clearance and fit",
+            "Lubrication and contamination"
+          ]
+        },
+        {
+          "id": "rectifier",
+          "name": "Diode rectifier assembly",
+          "function": "Converts generated AC to DC in an alternator charging system.",
+          "inspection": [
+            "Diode test results",
+            "Heat damage",
+            "Insulation and connections"
+          ]
+        },
+        {
+          "id": "regulator",
+          "name": "Voltage regulator",
+          "function": "Controls field excitation to regulate output voltage.",
+          "inspection": [
+            "Connector condition",
+            "Control response",
+            "Specified output behaviour"
+          ]
+        },
+        {
+          "id": "cooling-fan",
+          "name": "Cooling fan and air passages",
+          "function": "Moves air to manage winding and rectifier temperature.",
+          "inspection": [
+            "Blade damage",
+            "Airflow obstruction",
+            "Fastener security"
+          ]
+        },
+        {
+          "id": "housing",
+          "name": "End frames and housing",
+          "function": "Locates bearings and protects internal components.",
+          "inspection": [
+            "Cracks",
+            "Bearing seats",
+            "Mounting alignment"
+          ]
+        }
+      ],
+      "disassembly_steps": [
+        "Identify machine rating, wiring diagram and manufacturer instructions.",
+        "Disconnect all sources and verify electrical isolation before opening the enclosure.",
+        "Mark terminals and photograph connections before removal.",
+        "Remove guards, covers and fan components.",
+        "Remove the rotor using the approved extraction and lifting method.",
+        "Inspect stator, rotor, bearings, rectifier and regulator separately.",
+        "Record winding resistance and insulation tests only with suitable rated equipment and approved procedures."
+      ],
+      "assembly_steps": [
+        "Confirm all electrical and mechanical inspection results.",
+        "Fit bearings and rotor using specified fits and assembly tools.",
+        "Install stator and end frames without damaging windings.",
+        "Set rotor clearance and verify free rotation.",
+        "Reconnect rectifier, regulator and terminals according to the wiring diagram.",
+        "Fit fan, guards and covers; verify mechanical security.",
+        "Conduct approved low-voltage bench checks before any rated operation.",
+        "Record output voltage, frequency, temperature and vibration against machine specifications."
+      ],
+      "fault_scenarios": [
+        {
+          "symptom": "Low or no output voltage",
+          "possible_causes": [
+            "Loss of excitation",
+            "Open or shorted winding",
+            "Rectifier diode fault",
+            "Regulator or wiring fault",
+            "Insufficient shaft speed"
+          ],
+          "tests": [
+            "Verify drive speed and mechanical condition",
+            "Inspect connections and excitation circuit",
+            "Perform approved continuity and diode tests",
+            "Use specified insulation testing procedures"
+          ],
+          "verification": "Confirm rated output only on a correctly protected test bench with qualified supervision."
+        }
+      ],
+      "required_tools": [
+        "Machine nameplate and wiring diagram",
+        "Insulated hand tools",
+        "Multimeter and suitable diode test",
+        "Approved insulation tester",
+        "Dial indicator and bearing tools"
+      ],
+      "deliverables": [
+        "Exploded assembly diagram",
+        "Winding/terminal identification sheet",
+        "Inspection and test record",
+        "Fault tree and repair plan"
+      ],
+      "simulation_scope": "Future 3D pack: rotor/stator cutaway, rotating magnetic-field visualisation, rectifier flow diagram and assembly alignment checks. Electromagnetic field calculations are a separate validated model."
+    },
+    {
+      "id": "manual-gearbox-differential",
+      "title": "Manual gearbox and differential — teardown and fault diagnosis",
+      "domain": "Automotive power transmission",
+      "level": "Technician → Technologist → Engineer",
+      "objective": "Trace torque from input shaft through gear pairs, synchronisers, output shaft and differential; diagnose wear and engagement faults.",
+      "components": [
+        {
+          "id": "gearbox-case",
+          "name": "Gearbox casing",
+          "function": "Supports shafts, bearings and lubrication system.",
+          "inspection": [
+            "Cracks and sealing faces",
+            "Bearing bores",
+            "Thread and mounting condition"
+          ]
+        },
+        {
+          "id": "input-shaft",
+          "name": "Input shaft",
+          "function": "Receives engine/clutch torque.",
+          "inspection": [
+            "Spline wear",
+            "Journal wear",
+            "Run-out"
+          ]
+        },
+        {
+          "id": "mainshaft",
+          "name": "Main/output shaft",
+          "function": "Carries selected gears and transfers torque to final drive.",
+          "inspection": [
+            "Spline and bearing surfaces",
+            "Gear seating",
+            "Run-out"
+          ]
+        },
+        {
+          "id": "gear-pairs",
+          "name": "Gear pairs",
+          "function": "Provide selectable speed and torque ratios.",
+          "inspection": [
+            "Tooth pitting",
+            "Scuffing and chipping",
+            "Backlash and contact pattern"
+          ]
+        },
+        {
+          "id": "synchronisers",
+          "name": "Synchroniser hubs, sleeves and rings",
+          "function": "Match shaft and gear speeds before engagement.",
+          "inspection": [
+            "Friction surface wear",
+            "Dog teeth damage",
+            "Sleeve movement"
+          ]
+        },
+        {
+          "id": "selector",
+          "name": "Selector forks and rails",
+          "function": "Move synchroniser sleeves into selected positions.",
+          "inspection": [
+            "Fork wear",
+            "Rail movement",
+            "Detent condition"
+          ]
+        },
+        {
+          "id": "differential",
+          "name": "Differential assembly",
+          "function": "Splits torque while allowing different wheel speeds in a turn.",
+          "inspection": [
+            "Gear tooth condition",
+            "Bearing preload",
+            "Backlash and contact pattern"
+          ]
+        },
+        {
+          "id": "bearings-seals",
+          "name": "Bearings and oil seals",
+          "function": "Support shafts and retain lubricant.",
+          "inspection": [
+            "Noise and roughness",
+            "Clearance",
+            "Leakage and seal lip condition"
+          ]
+        }
+      ],
+      "disassembly_steps": [
+        "Confirm gearbox code, lubricant specification and service manual.",
+        "Secure and support the assembly on a suitable workbench.",
+        "Drain lubricant and inspect for metallic debris.",
+        "Mark casing halves and bearing locations.",
+        "Remove external selector, clutch and speed sensor components.",
+        "Open casing using approved procedures without damaging mating faces.",
+        "Remove shafts and gear assemblies in order; retain shims and spacers by location.",
+        "Inspect teeth, synchronisers, bearings, shafts and differential.",
+        "Measure specified clearances, backlash and end float."
+      ],
+      "assembly_steps": [
+        "Replace components outside service limits using correct parts.",
+        "Install bearings, shims and shafts in the specified sequence.",
+        "Set preload, end float and backlash to manufacturer specifications.",
+        "Install synchronisers and selector mechanisms in correct orientation.",
+        "Close casing with specified sealant/gaskets and tightening sequence.",
+        "Fill the correct lubricant quantity and grade.",
+        "Perform controlled bench selection and rotation checks before vehicle installation.",
+        "Verify operation and leakage after installation using approved procedures."
+      ],
+      "fault_scenarios": [
+        {
+          "symptom": "Gear jumps out under load",
+          "possible_causes": [
+            "Worn engagement teeth",
+            "Damaged synchroniser sleeve",
+            "Selector fork wear or incorrect adjustment",
+            "Shaft end float outside specification"
+          ],
+          "tests": [
+            "Inspect engagement teeth and sleeve",
+            "Measure fork and rail wear",
+            "Check end float and bearing condition",
+            "Review correct adjustment procedure"
+          ],
+          "verification": "Confirm positive engagement and specified clearances; road testing only after safe reassembly."
+        }
+      ],
+      "required_tools": [
+        "Transmission service manual",
+        "Bearing pullers and press",
+        "Torque tools",
+        "Dial indicator and measuring tools",
+        "Clean labelled trays for shims and spacers"
+      ],
+      "deliverables": [
+        "Torque-flow diagram",
+        "Exploded parts map",
+        "Gear-ratio table",
+        "Clearance and wear report",
+        "Reassembly verification sheet"
+      ],
+      "simulation_scope": "Future 3D pack: selectable gearsets, synchroniser movement, power-flow highlighting, differential wheel-speed animation and fault scenarios."
+    },
+    {
+      "id": "centrifugal-water-pump",
+      "title": "Centrifugal water pump — inspect, rebuild and test",
+      "domain": "Fluid machinery and water technology",
+      "level": "Technician → Technologist → Engineer",
+      "objective": "Understand how an impeller transfers energy to water and how casing, seals, bearings and pipework affect pump performance.",
+      "components": [
+        {
+          "id": "pump-casing",
+          "name": "Volute casing",
+          "function": "Collects flow from the impeller and converts velocity to pressure.",
+          "inspection": [
+            "Erosion and corrosion",
+            "Cracks and joint faces",
+            "Blockage and deposits"
+          ]
+        },
+        {
+          "id": "impeller",
+          "name": "Impeller",
+          "function": "Transfers rotational energy to the fluid.",
+          "inspection": [
+            "Blade erosion",
+            "Cracks and imbalance",
+            "Wear-ring clearance"
+          ]
+        },
+        {
+          "id": "shaft",
+          "name": "Pump shaft",
+          "function": "Transfers torque from the motor or prime mover.",
+          "inspection": [
+            "Straightness and wear",
+            "Keyway condition",
+            "Corrosion"
+          ]
+        },
+        {
+          "id": "mechanical-seal",
+          "name": "Mechanical seal or packing",
+          "function": "Limits leakage along the shaft.",
+          "inspection": [
+            "Seal faces",
+            "Elastomers",
+            "Leakage path and installation condition"
+          ]
+        },
+        {
+          "id": "bearings",
+          "name": "Bearings and bearing housing",
+          "function": "Support shaft radial and axial loads.",
+          "inspection": [
+            "Noise and roughness",
+            "Lubrication",
+            "Fit and alignment"
+          ]
+        },
+        {
+          "id": "suction-discharge",
+          "name": "Suction and discharge ports",
+          "function": "Connect the pump to the piping system.",
+          "inspection": [
+            "Flange faces",
+            "Air leaks on suction side",
+            "Obstruction and pipe support"
+          ]
+        }
+      ],
+      "disassembly_steps": [
+        "Record pump model, duty point and installation layout.",
+        "Isolate and lock out the driver; verify zero energy and depressurise the system.",
+        "Drain the pump and make the work area safe.",
+        "Mark casing orientation and coupling alignment.",
+        "Remove coupling guard and disconnect the driver using approved procedures.",
+        "Open casing and remove impeller with the correct method.",
+        "Inspect shaft, seal, bearings, wear rings and casing.",
+        "Record measured clearances and compare with the manufacturer's limits."
+      ],
+      "assembly_steps": [
+        "Replace worn parts and confirm correct material compatibility.",
+        "Install bearings and seals with clean tools and correct fits.",
+        "Fit impeller and set specified clearances.",
+        "Reassemble casing with correct gasket and bolt sequence.",
+        "Align pump and driver and verify coupling guard installation.",
+        "Prime the pump and vent trapped air before start-up.",
+        "Run only after guarding, electrical protection and safe operating checks are complete.",
+        "Record flow, head, power, vibration, temperature and leakage."
+      ],
+      "fault_scenarios": [
+        {
+          "symptom": "Pump delivers little or no water",
+          "possible_causes": [
+            "Pump not primed",
+            "Air leak or blocked suction line",
+            "Incorrect rotation",
+            "Worn impeller or excessive clearances",
+            "System head beyond pump capability"
+          ],
+          "tests": [
+            "Check priming and venting",
+            "Inspect suction strainer and joints",
+            "Verify rotation safely",
+            "Measure suction/discharge pressure and flow",
+            "Compare duty point with pump curve"
+          ],
+          "verification": "Confirm stable flow and head at the intended operating point without abnormal noise, vibration or leakage."
+        }
+      ],
+      "required_tools": [
+        "Pump manual and pump curve",
+        "Lockout/tagout equipment",
+        "Alignment tools",
+        "Pressure gauges and flow measurement",
+        "Bearing/seal tools"
+      ],
+      "deliverables": [
+        "Pump cross-section and flow path",
+        "Inspection report",
+        "Pump system calculation",
+        "Fault diagnosis and test record"
+      ],
+      "simulation_scope": "Future 3D pack: impeller rotation, flow-path overlay, suction/discharge labels, exploded parts and simplified system-curve comparison."
+    },
+    {
+      "id": "african-grain-mill",
+      "title": "African small-scale grain mill — design and maintenance",
+      "domain": "African agricultural technology and manufacturing",
+      "level": "Craft → Technician → Technologist → Engineer",
+      "objective": "Study a repairable grain-processing machine, its drive train, milling elements, guards, frame and maintenance needs. Compare local fabrication options and energy requirements.",
+      "components": [
+        {
+          "id": "frame",
+          "name": "Frame and mounting base",
+          "function": "Supports the machine and controls vibration and alignment.",
+          "inspection": [
+            "Weld condition",
+            "Fastener security",
+            "Level and alignment"
+          ]
+        },
+        {
+          "id": "hopper",
+          "name": "Feed hopper and throat",
+          "function": "Guides grain into the milling chamber at a controlled rate.",
+          "inspection": [
+            "Cracks and contamination",
+            "Flow obstruction",
+            "Guarding of access points"
+          ]
+        },
+        {
+          "id": "milling-elements",
+          "name": "Hammers, plates or burrs",
+          "function": "Breaks or shears grain depending on mill design.",
+          "inspection": [
+            "Wear and damage",
+            "Balance",
+            "Correct clearance and fastening"
+          ]
+        },
+        {
+          "id": "shaft-bearings",
+          "name": "Drive shaft and bearings",
+          "function": "Transfers power and supports rotating milling elements.",
+          "inspection": [
+            "Shaft run-out",
+            "Bearing temperature and noise",
+            "Lubrication"
+          ]
+        },
+        {
+          "id": "drive",
+          "name": "Motor, belt and pulleys",
+          "function": "Provides and transmits mechanical power.",
+          "inspection": [
+            "Belt tension and alignment",
+            "Pulley security",
+            "Motor ventilation and protection"
+          ]
+        },
+        {
+          "id": "screen",
+          "name": "Screen and discharge chute",
+          "function": "Controls particle size and directs product flow.",
+          "inspection": [
+            "Screen damage",
+            "Blockage",
+            "Safe product collection"
+          ]
+        },
+        {
+          "id": "guards",
+          "name": "Guards and emergency stop",
+          "function": "Protects operators from rotating and moving parts.",
+          "inspection": [
+            "Guard coverage",
+            "Fastener condition",
+            "Stop function and access"
+          ]
+        }
+      ],
+      "disassembly_steps": [
+        "Define the mill type, rated capacity, grain type and safe operating envelope.",
+        "Disconnect and isolate all electrical or mechanical energy sources.",
+        "Remove product residue and clean the work area.",
+        "Document the drive arrangement, belt routing and pulley sizes.",
+        "Remove guards only while isolated and retain all fasteners.",
+        "Inspect hopper, milling elements, shaft, bearings, screen and frame.",
+        "Measure wear, clearances and alignment; record locally available replacement materials."
+      ],
+      "assembly_steps": [
+        "Confirm milling elements and screens suit the intended grain and product.",
+        "Fit bearings and shaft and verify free rotation.",
+        "Install milling elements with correct balance and secure fasteners.",
+        "Fit drive pulleys and belt; set alignment and tension to specifications.",
+        "Install all guards, covers and emergency stop components.",
+        "Conduct a no-load inspection from a safe position.",
+        "Run a controlled test with a small sample and measure throughput, particle size, power and temperature.",
+        "Document maintenance intervals and locally serviceable spare parts."
+      ],
+      "fault_scenarios": [
+        {
+          "symptom": "Excessive vibration",
+          "possible_causes": [
+            "Unbalanced or damaged milling elements",
+            "Loose mounting",
+            "Shaft misalignment",
+            "Bearing wear"
+          ],
+          "tests": [
+            "Inspect fasteners and frame",
+            "Check milling-element condition and balance",
+            "Measure shaft run-out and alignment",
+            "Inspect bearings"
+          ],
+          "verification": "Confirm stable vibration and temperature under a controlled, guarded test."
+        }
+      ],
+      "required_tools": [
+        "Machine drawings and safe-work procedure",
+        "Wrenches and alignment tools",
+        "Calipers and dial indicator",
+        "Electrical isolation equipment",
+        "Guarding and personal protective equipment"
+      ],
+      "deliverables": [
+        "Machine layout and power-flow diagram",
+        "Locally sourced bill of materials",
+        "Fabrication and maintenance plan",
+        "Throughput and energy-use test sheet"
+      ],
+      "simulation_scope": "Future 3D pack: frame assembly, drive train, hopper and milling chamber cutaway, removable screens and maintenance scenarios."
+    }
+  ]
+}
