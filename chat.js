@@ -253,10 +253,11 @@
               if (!streamEl) {
                 t.remove();
                 streamEl = document.createElement('div');
-                streamEl.className = 'msg ai';
+                streamEl.className = 'msg ai is-streaming';
                 streamEl.dataset.id = temp.id;
                 mdEl = document.createElement('div');
                 mdEl.className = 'md';
+                mdEl.setAttribute('aria-live', 'polite');
                 streamEl.appendChild(mdEl);
                 $('#msgs').appendChild(streamEl);
               }
@@ -264,8 +265,10 @@
                 renderQueued = true;
                 requestAnimationFrame(() => {
                   renderQueued = false;
+                  const messageBox = $('#msgs');
+                  const followOutput = messageBox.scrollHeight - messageBox.scrollTop - messageBox.clientHeight < 150;
                   if (mdEl) mdEl.innerHTML = BW.md(streamed);
-                  $('#msgs').scrollTop = $('#msgs').scrollHeight;
+                  if (followOutput) messageBox.scrollTop = messageBox.scrollHeight;
                 });
               }
             } else if (event.type === 'done') {
@@ -453,6 +456,7 @@
       $('#b-go').addEventListener('click', () => { if (S.rec) return stopRec(true); if (inp.value.trim() || S.tray.length) send(); else startRec(); });
       $('#rec-x').addEventListener('click', () => stopRec(false));
       $('#b-attach').addEventListener('click', attachSheet);
+      $('#ba-chat-close').addEventListener('click', () => BW.go('home'));
       $('#ch-mode').addEventListener('click', modeSheet);
       $('#ch-display').addEventListener('click', displaySheet);
       $('#ch-threads').addEventListener('click', threadSheet);
