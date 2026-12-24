@@ -388,11 +388,12 @@
  // if another script had already created it; no script did, leaving the page blank.
  BW.views.mediahub = {
   init() {},
-  show() {
+  show(sub) {
    const root = $('#v-mediahub');
    if (!root) return;
    root.innerHTML = '<header class="ba-media-page-head"><span class="ba-media-network-kicker">BARANGEL · SHAMAYIM MEDIA</span><h1>Media & Live Channels</h1><p>Watch learning videos, explore visual references, and open official LoveWorld and barAngel channels. External broadcasters may restrict in-app playback, so every channel keeps its official source link.</p></header>';
    build(root);
+   if(sub==='courses')showTab($('#ba-media-network',root),'courses');
   }
  };
 
