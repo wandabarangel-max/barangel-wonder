@@ -100,7 +100,7 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("loadHlsLibrary()", source)
         self.assertIn("cdn.jsdelivr.net/npm/hls.js", source)
         self.assertIn("mountDirectVideo(stage, embed, title)", source)
-        self.assertIn("/videos/watch/", source)
+        self.assertIn("videos\\\\/watch", source)
         self.assertIn("PeerTube is federated", source)
         self.assertIn("data-wme-external", source)
         self.assertNotIn("controls playsinline autoplay preload", source)
