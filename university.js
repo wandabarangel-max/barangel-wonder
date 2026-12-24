@@ -186,6 +186,13 @@
     draw();
   }
 
+  function videoSearchUrl(query) {
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(String(query || '').trim() + ' English tutorial practical demonstration');
+  }
+  function videoResourceLinks(title, topics) {
+    const q = [title, ...(topics || []).slice(0, 4)].join(' ');
+    return [['Video lessons', q], ['Practical demonstrations', q + ' workshop practical demonstration'], ['Full course / playlist', q + ' complete course playlist']].map(x => '<a class="btn sm" href="' + videoSearchUrl(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] + '</a>').join('');
+  }
   async function mechanicalSchool() {
     let catalogue;
     try {
@@ -207,7 +214,7 @@
       if (!button) return;
       const domain = (catalogue.domains || []).find(d => d.id === button.dataset.mechDomain);
       if (!domain) return;
-      const detail = BW.sheet(`<h3 class="gold">${esc(domain.title)}</h3><p>${esc(domain.practice || '')}</p><h4>Topics to master</h4><ul>${(domain.topics || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mut">Use the Engineer, Technologist, Technician or Craftsman tutor to turn this domain into a complete visual lesson and practical task.</p><button class="btn gold" id="mech-study">Start guided lesson</button>`);
+      const detail = BW.sheet(`<h3 class="gold">${esc(domain.title)}</h3><p>${esc(domain.practice || '')}</p><h4>Topics to master</h4><ul>${(domain.topics || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><h4>Video learning resources</h4><p class="mut">Open topic-specific English video searches for demonstrations, full courses and workshop sessions. Check instructor quality, accuracy and safety before following procedures.</p><div class="btns">${videoResourceLinks(domain.title, domain.topics)}</div><p class="mut">Use the Engineer, Technologist, Technician or Craftsman tutor to turn this domain into a complete visual lesson and practical task.</p><button class="btn gold" id="mech-study">Start guided lesson</button>`);
       detail.querySelector('#mech-study').onclick = () => {
         detail.close();
         BW.ask('Teach the complete mechanical engineering and craftsmanship domain: ' + domain.title + '. Include all these topics: ' + (domain.topics || []).join('; ') + '. Explain from first principles, then show the real process, tools, materials, measurements, defects, repairs, tests, labelled diagrams, 3D/CAD ideas, simulations, video/image search terms and a safe practical project. Give Engineer, Technologist, Technician and Craftsman perspectives.', { mode: 'study' });
@@ -244,7 +251,7 @@
       ['Open Yale Courses','Free open university courses and lectures','https://oyc.yale.edu/'],
       ['Hugging Face Datasets','Open datasets for AI and research','https://huggingface.co/datasets']
     ];
-    const sheet=BW.sheet(`<h3>barAngel University · Open Knowledge Network</h3><p class="mut">A curated starting directory for courses, textbooks, datasets, research and educational media. Availability and reuse rights vary; check each source's terms.</p><div class="list">${items.map(x=>`<a class="item" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b><small class="mut">${esc(x[1])}</small></a>`).join('')}</div><div class="btns"><button class="btn gold" id="u-resource-plan">Build a study plan from these libraries</button><button class="btn" id="u-resource-search">Research a topic</button></div>`);
+    const sheet=BW.sheet(`<h3>barAngel University · Open Knowledge Network</h3><p class="mut">A curated starting directory for courses, textbooks, datasets, research and educational media. Availability and reuse rights vary; check each source's terms.</p><h4>Topic-specific video discovery</h4><div class="grid">${[['Welding and metal fabrication','welding fabrication MIG TIG SMAW metalwork practical tutorial'],['Machining and CNC','lathe milling CNC machining setup operation tutorial'],['Automotive technician and mechanics','automotive engine diagnostics repair technician training'],['Mechatronics and robotics','mechatronics PLC hydraulics pneumatics robotics tutorial'],['Manufacturing and industrial engineering','manufacturing processes casting forging machining quality control'],['AutoCAD','Autodesk AutoCAD 2D 3D drafting official beginner tutorial'],['SOLIDWORKS','SOLIDWORKS part assembly drawing simulation tutorial'],['Fusion CAD CAM CAE','Autodesk Fusion CAD CAM manufacturing simulation tutorial'],['FreeCAD','FreeCAD parametric CAD assembly FEM tutorial'],['Blender 3D','Blender hard surface modelling product visualization tutorial'],['CATIA NX Creo Inventor Onshape','CATIA Siemens NX PTC Creo Autodesk Inventor Onshape CAD tutorial'],['CAE FEA CFD','finite element analysis FEA CFD thermal simulation engineering tutorial']].map(x=>'<article class="card"><b>'+esc(x[0])+'</b><p class="mut">English video lessons and practical demonstrations</p><a class="btn sm gold" href="'+videoSearchUrl(x[1])+'" target="_blank" rel="noopener noreferrer">Find videos</a></article>').join('')}</div><div class="list">${items.map(x=>`<a class="item" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b><small class="mut">${esc(x[1])}</small></a>`).join('')}</div><div class="btns"><button class="btn gold" id="u-resource-plan">Build a study plan from these libraries</button><button class="btn" id="u-resource-search">Research a topic</button></div>`);
     sheet.addEventListener('click',e=>{if(e.target.closest('#u-resource-plan')){sheet.close();BW.ask('Build a barAngel University study plan using free, openly available courses, textbooks, datasets and educational videos. Prioritise mechanical engineering, AI, robotics, energy, manufacturing and African innovation. Include direct source links, prerequisites, practical projects and licensing cautions.',{mode:'study'});}if(e.target.closest('#u-resource-search')){sheet.close();BW.go('workspace');}});
   }
 
