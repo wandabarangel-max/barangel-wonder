@@ -1,9 +1,14 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
+import { installNativeAppHome } from './native-app-home.js';
+import { installNativeMediaLibrary } from './native-media-library.js';
+import { installPracticalUniversity } from './native-practical-university.js';
+const WonderRoot = registerPlugin('WonderRoot');
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Network } from '@capacitor/network';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { Device } from '@capacitor/device';
 import * as THREE from 'three';
 import { createClient } from '@supabase/supabase-js';
 
@@ -40,6 +45,26 @@ if (Capacitor.isNativePlatform()) {
     isNative: true,
     loadThree: async () => THREE,
     getNetwork: () => ({ connected, connectionType }),
+    // Never called automatically: invoke only from an owner-initiated UI action.
+    getRootStatus: async () => WonderRoot.getStatus(),
+    requestRootProbe: async () => WonderRoot.probe(),
+    getDeviceInfo: async () => {
+      const [info, battery] = await Promise.all([
+        Device.getInfo(),
+        Device.getBatteryInfo().catch(() => ({ batteryLevel: null, isCharging: null }))
+      ]);
+      return {
+        platform: info.platform,
+        model: info.model,
+        manufacturer: info.manufacturer,
+        operatingSystem: info.operatingSystem,
+        osVersion: info.osVersion,
+        isVirtual: info.isVirtual,
+        webViewVersion: info.webViewVersion,
+        batteryLevel: battery.batteryLevel,
+        isCharging: battery.isCharging
+      };
+    },
     openExternal: async url => {
       const parsed = new URL(String(url), location.href);
       if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('Only web links can be opened in the in-app browser.');
@@ -121,8 +146,111 @@ if (Capacitor.isNativePlatform()) {
   window.addEventListener('online', () => setNetwork({ connected: true, connectionType: 'unknown' }));
   window.addEventListener('offline', () => setNetwork({ connected: false, connectionType: 'none' }));
 
+  function installDeviceLaboratory() {
+    if (document.getElementById('ba-device-lab-trigger')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      #ba-device-lab-trigger{border:1px solid rgba(225,190,105,.5);background:linear-gradient(135deg,#132b48,#0b1728);color:#f5d88d;border-radius:999px;padding:7px 10px;font:700 10px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+      #ba-device-lab{position:fixed;inset:0;z-index:2147483000;background:rgba(3,9,18,.78);backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center;padding:14px}
+      #ba-device-lab.open{display:flex}
+      #ba-device-lab .ba-lab-card{width:min(100%,520px);max-height:min(88dvh,760px);overflow:auto;border:1px solid rgba(218,184,105,.36);border-radius:22px;background:linear-gradient(155deg,#10243b,#081321 65%);color:#f4f0e5;box-shadow:0 24px 80px #0009;padding:18px;font-family:Manrope,system-ui,sans-serif}
+      #ba-device-lab h2{font-size:20px;margin:0;color:#f4d58a}#ba-device-lab p{font-size:12px;line-height:1.55;color:#b8c6d5}
+      #ba-device-lab .ba-lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+      #ba-device-lab .ba-lab-tile{background:#ffffff0a;border:1px solid #ffffff16;border-radius:13px;padding:11px;min-width:0}
+      #ba-device-lab .ba-lab-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9eb0c3}
+      #ba-device-lab .ba-lab-value{font-size:13px;font-weight:700;margin-top:5px;overflow-wrap:anywhere;color:#f5f2e9}
+      #ba-device-lab button{font:700 12px Manrope,system-ui,sans-serif;cursor:pointer}
+      #ba-device-lab .ba-lab-action{width:100%;border:1px solid #d7b765;border-radius:12px;padding:12px;background:#d7b765;color:#142033;margin-top:9px}
+      #ba-device-lab .ba-lab-secondary{width:100%;border:1px solid #ffffff2c;border-radius:12px;padding:11px;background:#ffffff0a;color:#f5f2e9;margin-top:8px}
+      #ba-device-lab .ba-lab-status{border-radius:12px;padding:11px;background:#ffffff0a;border:1px solid #ffffff16;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+      @media(min-width:700px){#ba-device-lab{align-items:center}}
+    `;
+    document.head.appendChild(style);
+    const trigger = document.createElement('button');
+    trigger.id = 'ba-device-lab-trigger';
+    trigger.type = 'button';
+    trigger.textContent = 'DEVICE LAB';
+    trigger.setAttribute('aria-label', 'Open Android Device Laboratory');
+    const topbar = document.getElementById('topbar');
+    if (topbar) topbar.insertBefore(trigger, topbar.querySelector('#ba-menu-button') || null);
+    else document.body.appendChild(trigger);
+
+    const overlay = document.createElement('div');
+    overlay.id = 'ba-device-lab';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Android Device Laboratory');
+    overlay.innerHTML = `
+      <section class="ba-lab-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div><div class="ba-lab-label">BARANGEL · ANDROID SYSTEMS</div><h2>Device Laboratory</h2></div>
+          <button class="ba-lab-secondary" id="ba-lab-close" style="width:auto;margin:0">CLOSE</button>
+        </div>
+        <p>Device health, safe diagnostics and optional rooted-device tools. Standard features work without root.</p>
+        <div class="ba-lab-grid">
+          <div class="ba-lab-tile"><div class="ba-lab-label">Device</div><div class="ba-lab-value" id="ba-lab-device">Reading…</div></div>
+          <div class="ba-lab-tile"><div class="ba-lab-label">Android</div><div class="ba-lab-value" id="ba-lab-os">Reading…</div></div>
+          <div class="ba-lab-tile"><div class="ba-lab-label">Battery</div><div class="ba-lab-value" id="ba-lab-battery">Reading…</div></div>
+          <div class="ba-lab-tile"><div class="ba-lab-label">Network</div><div class="ba-lab-value" id="ba-lab-network">Reading…</div></div>
+          <div class="ba-lab-tile"><div class="ba-lab-label">App storage estimate</div><div class="ba-lab-value" id="ba-lab-storage">Checking…</div></div>
+          <div class="ba-lab-tile"><div class="ba-lab-label">Root status</div><div class="ba-lab-value" id="ba-lab-root">Not checked</div></div>
+        </div>
+        <div class="ba-lab-status" id="ba-lab-message" aria-live="polite">Diagnostics are read-only. Root access is never requested automatically.</div>
+        <button class="ba-lab-action" id="ba-lab-refresh">REFRESH DEVICE DIAGNOSTICS</button>
+        <button class="ba-lab-secondary" id="ba-lab-probe">CHECK ROOT PERMISSION (OPTIONAL)</button>
+        <p>Root check runs only after you press the button and approve your root manager prompt. It runs a read-only identity check; it does not repair or modify the phone.</p>
+      </section>`;
+    document.body.appendChild(overlay);
+    const el = id => overlay.querySelector('#' + id);
+    const close = () => overlay.classList.remove('open');
+    trigger.addEventListener('click', () => { overlay.classList.add('open'); refresh(); });
+    el('ba-lab-close').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    el('ba-lab-refresh').addEventListener('click', refresh);
+    el('ba-lab-probe').addEventListener('click', async () => {
+      const button = el('ba-lab-probe');
+      button.disabled = true;
+      button.textContent = 'WAITING FOR ROOT MANAGER…';
+      el('ba-lab-message').textContent = 'If this device has a root manager, review its permission prompt. No system files will be changed.';
+      try {
+        const result = await window.BA_NATIVE.requestRootProbe();
+        el('ba-lab-root').textContent = result.rootGranted ? 'Permission granted' : (result.state || 'Not granted');
+        el('ba-lab-message').textContent = result.message || result.output || 'Root probe finished.';
+      } catch (error) {
+        el('ba-lab-root').textContent = 'Unavailable';
+        el('ba-lab-message').textContent = error.message || 'Root probe unavailable on this device.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'CHECK ROOT PERMISSION (OPTIONAL)';
+      }
+    });
+    async function refresh() {
+      try {
+        const [device, root, storage] = await Promise.all([
+          window.BA_NATIVE.getDeviceInfo(),
+          window.BA_NATIVE.getRootStatus(),
+          navigator.storage?.estimate ? navigator.storage.estimate().catch(() => null) : Promise.resolve(null)
+        ]);
+        el('ba-lab-device').textContent = [device.manufacturer, device.model].filter(Boolean).join(' ') || 'Unavailable';
+        el('ba-lab-os').textContent = [device.operatingSystem, device.osVersion].filter(Boolean).join(' ') || 'Unavailable';
+        el('ba-lab-battery').textContent = device.batteryLevel == null ? 'Unavailable' : Math.round(device.batteryLevel * 100) + '% · ' + (device.isCharging ? 'Charging' : 'Not charging');
+        const network = window.BA_NATIVE.getNetwork();
+        el('ba-lab-network').textContent = network.connected ? network.connectionType : 'Offline';
+        el('ba-lab-storage').textContent = storage?.quota ? Math.round(storage.usage / 1048576) + ' MB used · ' + Math.round(storage.quota / 1048576) + ' MB quota' : 'Unavailable';
+        el('ba-lab-root').textContent = root.state === 'possible' ? 'Possible · permission probe needed' : root.state.replaceAll('_', ' ');
+        el('ba-lab-message').textContent = 'Read-only device information loaded. Storage is the WebView origin quota estimate, not total phone storage.';
+      } catch (error) {
+        el('ba-lab-message').textContent = 'Could not read all device diagnostics: ' + (error.message || 'unknown error');
+      }
+    }
+  }
+
   const installUi = () => {
     installConnectivityChip();
+    installNativeAppHome();
+    installNativeMediaLibrary();
+    installPracticalUniversity();
+    installDeviceLaboratory();
     if (window.BW && typeof window.BW.download === 'function') {
       const previousDownload = window.BW.download;
       window.BW.download = (blob, name) => {

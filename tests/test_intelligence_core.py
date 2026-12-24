@@ -17,6 +17,8 @@ class BarAngelCoreTests(unittest.TestCase):
         self.assertIn("barAngel", text)
         self.assertIn("SHAMAYIM", text)
         self.assertIn("Development method", text)
+        self.assertIn("barAngel the King", text)
+        self.assertIn("Stewardship", text)
 
     def test_project_index_has_truth_status(self):
         index = barangel_core.project_status_index()
@@ -29,6 +31,7 @@ class BarAngelCoreTests(unittest.TestCase):
         self.assertIn("ba-chief-architect", ids)
         self.assertIn("ba-model-lab", ids)
         self.assertIn("ba-quality-reviewer", ids)
+        self.assertIn("ba-kingdom-architect", ids)
 
     @patch.object(resource_engine, "web_search", return_value=[])
     def test_video_platform_fallbacks_use_their_own_search_urls(self, _search):

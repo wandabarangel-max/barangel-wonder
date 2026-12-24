@@ -46,6 +46,23 @@ for (const file of cssFiles) {
   } catch (_) {}
 }
 
+
+const mediaManifestPath = path.join(webDir, 'native-media-manifest.json');
+try {
+  const manifest = JSON.parse(await readFile(mediaManifestPath, 'utf8'));
+  if (!Array.isArray(manifest)) throw new Error('Media manifest must be an array.');
+  for (const item of manifest) {
+    if (!item || typeof item.path !== 'string' || !item.path || item.path.includes('..')) {
+      missing.add('native-media-manifest.json (invalid entry)');
+      continue;
+    }
+    await check(item.path);
+  }
+  console.log('Android media audit: ' + manifest.length + ' bundled image/video assets indexed.');
+} catch (error) {
+  missing.add('native-media-manifest.json (' + (error.message || 'unreadable') + ')');
+}
+
 if (missing.size) {
   console.error('Android asset audit found missing local files:');
   for (const file of [...missing].sort()) console.error(' - ' + file);

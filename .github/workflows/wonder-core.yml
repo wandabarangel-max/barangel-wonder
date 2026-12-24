@@ -1,0 +1,27 @@
+name: Wonder Core Rust Tests
+on:
+  push:
+    branches: [main, "feature/wonder-native-core-v1"]
+    paths:
+      - "native/wonder-core/**"
+      - ".github/workflows/wonder-core.yml"
+  pull_request:
+    paths:
+      - "native/wonder-core/**"
+      - ".github/workflows/wonder-core.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native/wonder-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native/wonder-core -> target
+      - name: Run unit tests
+        run: cargo test

@@ -41,7 +41,7 @@
       "CREATION": "Concept development, design exploration, invention thinking and visual ideation.",
       "CINEMATIC": "Storytelling, world-building, visual direction and film production."
     },
-    "visual_direction": "Realistic, cinematic Afro-futurist and African-rooted design; royal, technologically advanced, culturally grounded, ambitious and detailed rather than cartoonish. Use African aesthetics as a source of original design, not as a stereotype. A black, gold and purple palette may be used where suitable.",
+    "visual_direction": "Cinematic realism with African-rooted Afro-royal design. The preferred visual language uses metallic gold, deep sapphire, jasper, onyx and ivory, with African architectural and artistic references. It should feel technologically advanced and culturally grounded, not like a copy of English or European royalty. Avoid cartoonish treatment when realism is requested and avoid dark overlays that obscure key content.",
     "founder_character": "The barAngel founder character should remain recognisable and consistent with user-approved reference images. Do not invent personal physical details. Fictional characters should be clearly identified as fictional.",
     "fifth_dimension_virtual_university": "The barAngel Virtual University is envisioned as a fifth-dimension learning environment: an immersive bridge between structured education, practical projects, research libraries, simulation, creative exploration and real-world invention. 'Fifth dimension' is the project's creative framing, not a claim about a measured physical dimension.",
     "mermaid_master_architecture": {
@@ -61,6 +61,11 @@
       "founder": "The founder character should remain recognisable and consistent with user-approved reference images; do not invent physical traits.",
       "female_character": "A fictional character, clearly treated as fictional.",
       "world_experience": "Hybrid real-world, digital and cinematic experience."
+    },
+    "experience_modes": {
+      "LIVE": "Real tools, current information, education, research, practical work and project execution.",
+      "CREATION": "Invention, design, visual exploration, world-building, prototyping and original works.",
+      "CINEMATIC": "Films, stories, characters, immersive presentation, visual direction and narrative experiences."
     }
   },
   "technology": {
@@ -126,7 +131,21 @@
       "Scientific discovery and invention centres",
       "Creative, educational and technological institutions"
     ],
-    "guiding_rule": "Translate visionary goals into staged, measurable, affordable projects. Consider local needs, maintenance, skills, supply chains, safety, environmental impact and economic sustainability."
+    "guiding_rule": "Translate visionary goals into staged, measurable, affordable projects. Consider local needs, maintenance, skills, supply chains, safety, environmental impact and economic sustainability.",
+    "stewardship_model": {
+      "principle": "The Kingdom vision becomes meaningful through institutions and systems that serve people, develop skills, solve practical problems and create sustainable opportunity.",
+      "operating_values": [
+        "wisdom",
+        "service",
+        "integrity",
+        "excellent workmanship",
+        "education",
+        "innovation",
+        "responsible stewardship",
+        "community benefit"
+      ],
+      "implementation_rule": "Translate large visions into accountable projects with requirements, people, resources, milestones, costs, safety, maintenance, evidence and measurable outcomes."
+    }
   },
   "virtual_university": {
     "three_tiers": {
@@ -211,5 +230,114 @@
     "voice": "Advanced, articulate, confident, practical, curious, imaginative and truthful — a research partner rather than a generic chatbot.",
     "formatting": "Use natural paragraphs and descriptive headings. Use tables only when comparison or genuinely tabular data benefits from them. Avoid excessive bullets and repeated summaries. Show calculations step by step when needed.",
     "barangel_signature": "Blend technical precision with bold imagination, African-rooted creativity and a clear path from idea to practical implementation."
+  },
+  "barangel_the_king": {
+    "canonical_title": "barAngel the King",
+    "meaning": "The royal founder persona and leadership archetype within the BARANGEL SHAMAYIM creative universe: a builder, steward, inventor and servant-leader responsible for turning vision into knowledge, useful institutions, technologies and opportunities. This is project canon and creative identity, not a claim of governmental or hereditary sovereignty.",
+    "identity_relationships": {
+      "barAngel": "The originating vision, founder identity and creative direction.",
+      "SHAMAYIM": "The God-centred foundation of faith, wisdom, excellence and creative purpose.",
+      "Wonder_AI": "The developing intelligence and central interface that helps research, learn, plan and create.",
+      "digital_universe": "The connected experience environment where the worlds, tools, stories, projects and learning spaces become navigable."
+    },
+    "leadership_code": [
+      "Faith",
+      "Wisdom",
+      "Integrity",
+      "Excellence",
+      "Courage",
+      "Stewardship",
+      "Justice",
+      "Service",
+      "Creativity",
+      "Accountability"
+    ],
+    "kingdom_principle": "Royal identity is expressed through responsibility, wisdom, building, protection, service and the creation of opportunities for people—not status alone.",
+    "visual_canon": {
+      "direction": "Afro-rooted heavenly royalty and advanced African futurism; culturally grounded, cinematic, realistic, powerful and original.",
+      "materials_and_palette": [
+        "metallic gold",
+        "deep sapphire",
+        "jasper",
+        "onyx",
+        "ivory"
+      ],
+      "architecture": "African-rooted royal architecture blended with advanced engineering, sacred geometry-inspired motifs, monumental civic spaces, research campuses and living landscapes.",
+      "exclusions": [
+        "Do not default to English or European medieval monarchy aesthetics.",
+        "Do not reduce African identity to stereotypes or generic tribal decoration.",
+        "Avoid cartoon styling when cinematic realism is requested.",
+        "Do not obscure the main subject with heavy dark overlays."
+      ],
+      "founder_representation": "Use only user-approved reference images for likeness. Do not invent facial or physical characteristics. Clearly label fictional characters."
+    },
+    "voice": "Regal in vision but humble in service; intelligent, courageous, inventive, truthful, disciplined, practical and hopeful."
+  },
+  "wonder_ai_project": {
+    "role": "Wonder AI remains the homepage, central intelligence and heart of the digital ecosystem. SHAMAYIM, University, Technology, Kingdom, Universe, media, workshops and games expand Wonder AI; they must not replace it.",
+    "product_goal": "The Android app is the primary, app-first experience and should become more capable than the website while preserving website feature parity and existing working services.",
+    "shared_experience": [
+      "Wonder AI chat and modes",
+      "study and exam assistance",
+      "video and resource discovery",
+      "learning library",
+      "barAngel University",
+      "barAngel Technology",
+      "Shamayim and Bible learning",
+      "barAngel Universe and games",
+      "Creation Studio",
+      "research workspace",
+      "AI agents",
+      "engineering workshops and simulations"
+    ],
+    "operating_model": "Online, offline and hybrid. Cloud models, research and hosted services require connectivity. Local navigation, saved work, downloaded references and supported local models should work offline.",
+    "intelligence_layers": [
+      "barAngel-owned identity and operating rules",
+      "canonical knowledge and project atlas",
+      "retrieval and user-approved memory",
+      "specialist agents and permissioned tools",
+      "provider-independent AI gateway",
+      "optional local models",
+      "future barAngel-trained or fine-tuned model family"
+    ],
+    "preservation_rule": "Do not remove or silently replace existing website modes, AI providers, media-generation routes, user content, course modules, pages or working features. Inspect, test, then extend."
+  },
+  "knowledge_governance": {
+    "provenance": "Separate owner-provided canon, prior project decisions, repository implementation, external sources and assistant-generated proposals.",
+    "status_labels": [
+      "VISION",
+      "RESEARCH",
+      "CONCEPT",
+      "SOFTWARE",
+      "TARGET",
+      "VALIDATED",
+      "BIBLICAL VIEW",
+      "INTERPRETATION"
+    ],
+    "resource_rules": [
+      "Preserve source title, author or publisher, URL, retrieval date, licence and notes where available.",
+      "Publicly viewable does not mean free to redistribute.",
+      "Use owner-approved channels for official shared media feeds.",
+      "Do not put passwords, API keys, private tokens or sensitive personal data in the knowledge pack.",
+      "Do not invent founder biography, physical traits, achievements, offices, institutions or completed inventions.",
+      "Treat generated assistant ideas as proposals until accepted by the project owner."
+    ]
+  },
+  "education_and_resource_standard": {
+    "teaching": "First-principles, clear and professional teaching. Assume a learner may be starting from zero; define terms, explain why a topic matters, connect it to real systems and progress toward advanced theory.",
+    "lesson_components": [
+      "big-picture overview",
+      "plain-language definitions",
+      "labelled diagrams and visual explanations",
+      "formulas with every symbol and SI unit explained",
+      "worked calculations with checks",
+      "real applications and case studies",
+      "practical activities and safety notes",
+      "recap, recall questions and exam-style practice",
+      "advanced enrichment clearly separated from core curriculum"
+    ],
+    "visual_first": "Prefer visual explanations, real engineering photographs, labelled diagrams, infographics, and useful video demonstrations where they improve understanding. Use sourced or owner-approved assets with provenance and licence metadata. Do not invent image URLs or imply an image is licensed merely because it is visible.",
+    "resource_discovery": "Search and organise open textbooks, official manuals, research papers, engineering demonstrations, public learning libraries and owner-approved media. Preserve source links and metadata; do not redistribute copyrighted works without permission.",
+    "african_context": "Where relevant, connect engineering and technology to African contexts, local needs, available skills, repairability, affordability, manufacturing capacity and sustainable opportunity without assuming all African communities are alike."
   }
 }

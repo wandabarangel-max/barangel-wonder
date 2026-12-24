@@ -1,6 +1,10 @@
 # barAngel Wonder AI — Android
 
-The Android app packages the current website frontend as local app assets inside a Capacitor shell. This keeps the same feature set and shared backend rather than maintaining a separate, reduced mobile website.
+## Implementation status — important distinction
+
+The current `mobile/` build is an **interim Capacitor application**: its UI runtime is bundled web technology inside Android WebView, with selected Capacitor native plugins. It is not yet the intended fully native Kotlin + Rust application. The native implementation is now being started separately under `native/android/`, with shared Rust core code under `native/wonder-core/`. Do not label an APK from the current Capacitor workflow as the completed Kotlin/Rust app.
+
+The target product is a native Android application whose screens and navigation are implemented in Kotlin and whose shared domain/core logic is implemented in Rust through JNI. The website remains an untouched source of existing feature behaviour, content, media and design reference; its HTML/JavaScript is not the native app UI.
 
 ## Online and offline behaviour
 
@@ -20,6 +24,12 @@ Requires internet:
 Offline changes remain on the device. When connectivity returns, the existing Supabase client retries synchronisation. The client merges cloud-only and device-only records and prefers the newer timestamp when the same IndexedDB record exists on both. Do not clear app storage if you want to preserve offline work.
 
 The Android build intentionally does not register the website service worker. Its app shell is bundled locally by Capacitor; this avoids depending on a service-worker cache to start the native app. The PWA service worker remains enabled for the website and browser-installed PWA.
+
+## Dedicated Android experience
+
+The Android app has its own mobile command-centre home with direct entry to Wonder AI, barAngel University, Engineering Centre, Workshops & Labs, Research Centre, AI Research Lab, Creation Studio, SHAMAYIM Universe, barAngel Kingdom, Media Library and Device Laboratory. It presents the barAngel story, mission, SHAMAYIM foundation and the engineering invention process. This app-only home is injected by `mobile/src/native-app-home.js`; it does not replace or rewrite the website home page.
+
+The app reuses existing University curricula, practical project guides, engineering lab modules, research resources, media and AI routes as bundled app resources. The website remains unchanged. See `docs/WONDER-ANDROID-APP-DESIGN-v1.md` for the mobile architecture and visual system.
 
 ## Native integration
 

@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0",
+  "title": "barAngel African Craft, Bible-Inspired Engineering and Practical Skills Library",
+  "purpose": "A visual, hands-on curriculum from absolute beginner to independent project work. Biblical inspiration, historical evidence and modern engineering are clearly distinguished.",
+  "learning_model": [
+    "See it: image, diagram, short video or live demonstration",
+    "Understand it: plain-language explanation and first principles",
+    "Practise it: supervised workshop task using safe tools and materials",
+    "Make it: build or repair a useful artefact",
+    "Prove it: measure, inspect, test and document",
+    "Share it: explain the craft, tell its story and consider enterprise"
+  ],
+  "video_policy": {
+    "format": [
+      "60–180 second visual hook or craft story",
+      "5–12 minute step-by-step demonstration",
+      "10–25 minute deep lesson or documentary segment",
+      "slow-motion close-up of key hand movements",
+      "learner-made project showcase and critique"
+    ],
+    "playback": "Prefer playable individual videos and demonstrations, not channel-information pages. Show title, thumbnail, duration, creator and direct video playback when a provider supplies a valid video URL.",
+    "discovery": "Use course-specific search phrases against reputable open educational, museum, artisan and creator sources. Review safety, accuracy, attribution and reuse permissions before featuring media.",
+    "offline": "Allow approved video links to be saved to a learning queue; only cache/download media where the source and licence permit it."
+  },
+  "course_template": {
+    "lesson_sequence": [
+      "Origins, purpose and local context",
+      "Tools, materials and workshop safety",
+      "Basic hand skills and measurement",
+      "Core process demonstrated slowly",
+      "Guided beginner exercise",
+      "Design, drawing and planning",
+      "Build a useful project",
+      "Inspection, testing and finishing",
+      "Repair, maintenance and troubleshooting",
+      "Enterprise, costing and portfolio"
+    ],
+    "assessment": [
+      "skill demonstration",
+      "finished artefact or prototype",
+      "process journal with photos",
+      "measurement and quality checklist",
+      "short oral/video explanation"
+    ]
+  },
+  "courses": [
+    {
+      "id": "craft-carpentry-joinery",
+      "track": "Craft",
+      "title": "Carpentry, joinery and timber structures",
+      "level": "Beginner to artisan",
+      "outcome": "Measure, select, prepare, join, finish and repair timber products.",
+      "modules": [
+        "Wood, trees and African timber knowledge: species, grain, moisture and responsible sourcing",
+        "Workshop orientation: hand tools, measuring, marking, clamping and safe work habits",
+        "Sawing, planing, chiselling, drilling and sharpening fundamentals",
+        "Joints from simple to advanced: butt, lap, housing, mortise-and-tenon and dovetail",
+        "Frames, doors, stools, shelves and furniture: drawings, cut lists and assembly",
+        "Timber structures: load paths, bracing, roof members and connection principles",
+        "Surface preparation, natural finishes, repair and maintenance",
+        "Capstone: design and make a useful locally relevant furniture or storage product"
+      ],
+      "practical": [
+        "Make a marking gauge and practice board",
+        "Build a small stool or shelf",
+        "Repair a loose joint and document the method"
+      ],
+      "video_queries": [
+        "African carpentry artisan traditional woodworking demonstration",
+        "beginner hand tool woodworking joints close up",
+        "mortise tenon dovetail joinery step by step",
+        "timber roof truss construction engineering explanation"
+      ]
+    },
+    {
+      "id": "craft-metalworking-blacksmithing",
+      "track": "Craft",
+      "title": "Traditional and modern metalworking",
+      "level": "Beginner to artisan",
+      "outcome": "Understand metals, hand-forming, toolmaking, joining and safe workshop production.",
+      "modules": [
+        "African metalworking heritage: documented regional traditions, tools and products",
+        "Metals from ore to useful material: iron, steel, copper, aluminium and their properties",
+        "Workshop safety, heat hazards, eye protection, ventilation and supervised hot-work rules",
+        "Cold metalwork: measuring, marking, cutting, filing, drilling and deburring",
+        "Hot forming principles: heating, deformation, upsetting, drawing and bending (in supervised facilities)",
+        "Basic toolmaking, handles, hooks and simple non-critical objects",
+        "Joining methods: mechanical fasteners, brazing concepts and welding process overview",
+        "Heat treatment, corrosion protection, inspection and maintenance",
+        "Capstone: design a useful low-risk household or agricultural tool with a documented process plan"
+      ],
+      "practical": [
+        "Identify and compare metal samples",
+        "Make a cold-formed sheet-metal item",
+        "Create a supervised demonstration portfolio of forming and joining"
+      ],
+      "video_queries": [
+        "African blacksmith traditional forge documentary",
+        "blacksmithing beginner forging demonstration safety",
+        "sheet metal marking cutting folding workshop tutorial",
+        "metallurgy heat treatment steel animation"
+      ]
+    },
+    {
+      "id": "craft-welding-fabrication",
+      "track": "Craft",
+      "title": "Welding joints and fabrication practice",
+      "level": "Beginner to technician",
+      "outcome": "Read drawings, prepare joints, plan fabrication and understand weld quality.",
+      "modules": [
+        "Fabrication shop orientation, hazards, PPE and risk assessment",
+        "Engineering measurements, marking-out, datums, allowances and cutting lists",
+        "Metal preparation, fit-up, clamping, squareness and tack planning",
+        "Welding processes: SMAW, MIG/MAG, TIG, gas and resistance—principles and selection",
+        "Joint types, weld symbols, positions and drawing interpretation",
+        "Distortion, heat input, defects and visual inspection concepts",
+        "Fabrication of a small non-pressure frame under qualified supervision",
+        "Quality records, finishing, corrosion protection and maintenance"
+      ],
+      "practical": [
+        "Prepare a cut list and fabrication drawing",
+        "Make a square practice frame under supervision",
+        "Inspect a sample weld and write a quality report"
+      ],
+      "video_queries": [
+        "African welding fabrication workshop demonstration",
+        "welding joint types and symbols animation",
+        "MIG TIG stick welding process comparison educational",
+        "weld inspection defects visual demonstration"
+      ]
+    },
+    {
+      "id": "craft-masonry-construction",
+      "track": "Craft",
+      "title": "Masonry, stonework and building craft",
+      "level": "Beginner to artisan",
+      "outcome": "Understand materials, setting out, masonry, finishes and climate-aware building craft.",
+      "modules": [
+        "African building traditions, local climate, settlement patterns and material choices",
+        "Soils, aggregates, stone, earth blocks, fired bricks, lime and cement: properties and limits",
+        "Tools, PPE, site organisation and safe material handling",
+        "Measurement, setting out, levels, plumb, square and simple geometry",
+        "Mortar, bonds, joints, walling and workmanship checks",
+        "Foundations, drainage, moisture control and load-path concepts",
+        "Roofing, openings, rendering, floors and surface finishes",
+        "Climate-responsive design, maintenance and repair",
+        "Capstone: build a scale wall or small non-structural demonstration model"
+      ],
+      "practical": [
+        "Make and compare sample earth blocks where suitable",
+        "Set out a small practice wall",
+        "Measure plumb, level and bond quality"
+      ],
+      "video_queries": [
+        "African traditional architecture building techniques",
+        "earth block construction demonstration Africa",
+        "masonry brick bonds beginner tutorial",
+        "passive cooling African architecture design"
+      ]
+    },
+    {
+      "id": "craft-textile-leather",
+      "track": "Craft",
+      "title": "Leatherwork and product construction",
+      "level": "Beginner to artisan",
+      "outcome": "Create durable textile and leather products using pattern, measurement, stitching and finishing.",
+      "modules": [
+        "African textile histories, fibres, hides, patterns and cultural context",
+        "Material identification, grain, weave, thickness and responsible sourcing",
+        "Hand tools, sewing machine orientation, cutting safety and workspace setup",
+        "Measurement, pattern drafting, allowances and layout to reduce waste",
+        "Hand stitching, seams, hems, edge finishing and reinforcement",
+        "Leather cutting, punching, stitching, riveting and simple product assembly",
+        "Repair, cleaning, finishing and quality inspection",
+        "Capstone: design and make a bag, protective cover, garment or useful accessory"
+      ],
+      "practical": [
+        "Create a paper pattern",
+        "Make a stitched sample book",
+        "Produce a small useful product and costing sheet"
+      ],
+      "video_queries": [
+        "African textile weaving craft demonstration",
+        "African leather artisan bag making tutorial",
+        "beginner sewing machine operation practical lesson",
+        "leather hand stitching saddle stitch close up"
+      ]
+    },
+    {
+      "id": "craft-pottery-ceramics",
+      "track": "Craft",
+      "title": "Ceramics, kilns and material forming",
+      "level": "Beginner to artisan",
+      "outcome": "Prepare clay, shape, dry, fire and finish simple ceramic objects with safe kiln practice.",
+      "modules": [
+        "African pottery traditions, uses, forms and documented regional styles",
+        "Clay, temper, particle size, plasticity, shrinkage and material testing",
+        "Preparing clay, wedging, hand building, coiling and slab construction",
+        "Pinch pots, vessels, lids and controlled wall thickness",
+        "Wheel throwing principles and guided practice where equipment is available",
+        "Drying, cracking, kiln principles, firing schedules and heat safety",
+        "Surface decoration, slips, glazes and food-contact considerations",
+        "Capstone: produce and evaluate a small vessel or ceramic component"
+      ],
+      "practical": [
+        "Test local clay samples for workability",
+        "Make a coil-built vessel",
+        "Record drying shrinkage and inspect defects"
+      ],
+      "video_queries": [
+        "African traditional pottery making documentary",
+        "hand building pottery coil slab beginner demonstration",
+        "ceramic clay preparation firing kiln educational",
+        "pottery wheel throwing close up tutorial"
+      ]
+    },
+    {
+      "id": "craft-toolmaking-repair",
+      "track": "Craft",
+      "title": "Tool making, sharpening and repair",
+      "level": "Beginner to technician",
+      "outcome": "Select, maintain, repair and make simple non-critical tools and fixtures.",
+      "modules": [
+        "Tool families, geometry, materials and correct application",
+        "Workshop organisation, safe handling, storage and inspection",
+        "Measuring, marking, filing, drilling and deburring",
+        "Sharpening principles, edge angles, honing and safe storage",
+        "Handles, grips, ergonomics and simple tool restoration",
+        "Fasteners, threads, adhesives and mechanical repairs",
+        "Diagnosing wear, corrosion, looseness and failure",
+        "Capstone: restore a hand tool and make a simple jig or fixture"
+      ],
+      "practical": [
+        "Identify and inspect a tool set",
+        "Sharpen a suitable hand tool under instruction",
+        "Build a drill guide or assembly jig"
+      ],
+      "video_queries": [
+        "African artisan tool repair workshop",
+        "hand tool sharpening angle demonstration",
+        "basic metal filing drilling measuring workshop",
+        "wooden jig fixture making tutorial"
+      ]
+    },
+    {
+      "id": "craft-food-agro-processing",
+      "track": "Craft",
+      "title": "Food Craft, Preservation and Small-Scale Agro-Processing",
+      "level": "Beginner to technologist",
+      "outcome": "Understand hygienic processing, preservation, packaging and small-scale equipment.",
+      "modules": [
+        "African food-processing heritage and local value chains",
+        "Food hygiene, contamination, cleaning and safe workspace practice",
+        "Drying, milling, fermentation, smoking and other preservation principles",
+        "Grain, fruit, root crop and oilseed processing pathways",
+        "Simple machine elements: mills, presses, dryers, sieves and conveyors",
+        "Packaging, storage, labelling and quality checks",
+        "Energy, water, waste reduction and process efficiency",
+        "Capstone: map and improve a small local processing workflow"
+      ],
+      "practical": [
+        "Create a hygienic process-flow diagram",
+        "Compare drying methods using safe sample data",
+        "Design a small processing equipment concept"
+      ],
+      "video_queries": [
+        "African traditional food preservation documentary",
+        "small scale grain milling machine demonstration",
+        "solar food dryer build educational",
+        "African agro processing value addition workshop"
+      ]
+    },
+    {
+      "id": "bible-bezalel-craftsmanship",
+      "track": "BibleStudies",
+      "title": "Tabernacle design, dimensions and craftsmanship",
+      "level": "Bible study + craft research",
+      "outcome": "Study the biblical account of skilled craftsmanship and translate its themes into disciplined design and making.",
+      "scripture": [
+        "Exodus 31:1–11",
+        "Exodus 35:30–35",
+        "Exodus 36–39"
+      ],
+      "modules": [
+        "Read the passages in context: calling, wisdom, understanding, knowledge and workmanship",
+        "Who were Bezalel and Oholiab? Roles, collaboration and the work described in Scripture",
+        "Materials and crafts named in the text: metals, wood, textiles, stone and ornament",
+        "Design brief and specification: dimensions, functions, materials and coordinated work",
+        "Craft excellence: planning, skill development, teamwork, stewardship and accountability",
+        "Build a labelled digital reconstruction of one tabernacle furnishing using textual dimensions where stated",
+        "Compare biblical text, historical context and modern reconstructions without confusing interpretation with evidence",
+        "Capstone: a craft portfolio inspired by excellence, service and careful workmanship"
+      ],
+      "practical": [
+        "Create a scripture-to-design evidence map",
+        "Draw a dimension-labelled reconstruction and mark uncertain details",
+        "Make a small non-functional scale craft model"
+      ],
+      "video_queries": [
+        "Bezalel Oholiab tabernacle craftsmanship Bible teaching",
+        "Exodus tabernacle furniture visual reconstruction educational",
+        "ancient Israelite textile metal woodworking craft archaeology"
+      ]
+    },
+    {
+      "id": "bible-ancient-engineering",
+      "track": "BibleStudies",
+      "title": "Ancient construction materials and methods",
+      "level": "Interdisciplinary foundation",
+      "outcome": "Explore engineering and craft in biblical settings through Scripture, history, archaeology and technical analysis.",
+      "scripture": [
+        "Genesis 6–8",
+        "Exodus 25–27",
+        "1 Kings 6–7",
+        "1 Kings 10:22",
+        "Acts 27"
+      ],
+      "modules": [
+        "How to study a technical claim in Scripture: text, translation, context and interpretation",
+        "Noah's Ark: textual dimensions, proportions, structural questions and limits of reconstruction",
+        "Tabernacle and Temple: layout, materials, construction and craftsmanship",
+        "Water systems, wells, cisterns, irrigation and stewardship",
+        "Ships, navigation, ports and maritime craft in the ancient world",
+        "Metals, tools, textiles, agriculture and transport technologies",
+        "Historical evidence: archaeology, artefacts, inscriptions and competing interpretations",
+        "Capstone: create a sourced engineering case study with diagrams and transparent assumptions"
+      ],
+      "practical": [
+        "Scale a stated biblical dimension drawing",
+        "Map an ancient water system",
+        "Produce a source-annotated model of a historical structure"
+      ],
+      "video_queries": [
+        "ancient biblical world engineering archaeology documentary",
+        "Solomon temple architecture reconstruction educational",
+        "ancient cistern water engineering archaeology",
+        "ancient shipbuilding Mediterranean documentary"
+      ]
+    },
+    {
+      "id": "bible-wisdom-invention",
+      "track": "BibleStudies",
+      "title": "Wisdom, stewardship and ethical invention",
+      "level": "All levels",
+      "outcome": "Reflect on how biblical wisdom, diligence, service and stewardship can guide responsible innovation.",
+      "scripture": [
+        "Proverbs 8",
+        "Proverbs 22:29",
+        "Exodus 35:30–35",
+        "Colossians 3:23",
+        "Luke 14:28"
+      ],
+      "modules": [
+        "Wisdom and the created world: observation, wonder and humility",
+        "Diligence, skill and excellence: developing craft through practice",
+        "Count the cost: planning, resources, constraints and project responsibility",
+        "Stewardship: materials, energy, water, waste and community benefit",
+        "Invention for service: identify a real need before choosing a technology",
+        "Truthfulness in research: distinguish evidence, interpretation, hypothesis and testimony",
+        "Teamwork, teaching and passing on practical knowledge",
+        "Capstone: propose a useful community technology with an ethical and technical review"
+      ],
+      "practical": [
+        "Keep a craft-learning journal",
+        "Interview a local craftsperson with permission",
+        "Design a low-cost community improvement concept"
+      ],
+      "video_queries": [
+        "biblical wisdom craftsmanship excellence teaching",
+        "African innovation community appropriate technology documentary",
+        "engineering design for social good case study"
+      ]
+    },
+    {
+      "id": "craft-furniture-production",
+      "track": "Craft",
+      "title": "Furniture design and workshop production",
+      "level": "Beginner to artisan",
+      "outcome": "Design, plan, assemble and finish durable furniture for local needs.",
+      "modules": [
+        "Furniture forms, ergonomics and African household/workplace needs",
+        "Timber, board products, fasteners, adhesives and material selection",
+        "Sketching, dimensioning, cut lists and workshop drawings",
+        "Jigs, fixtures, repeatability and efficient material layout",
+        "Frame, panel, cabinet and seating construction principles",
+        "Assembly, squareness, strength checks and finishing",
+        "Repair, costing, waste reduction and customer requirements",
+        "Capstone: design and make a small useful furniture product"
+      ],
+      "practical": [
+        "Measure a real space and prepare a furniture brief",
+        "Create a dimensioned drawing and cut list",
+        "Build and inspect a small stool, shelf or storage unit"
+      ],
+      "video_queries": [
+        "African furniture maker workshop documentary",
+        "beginner furniture making cut list assembly tutorial",
+        "cabinet making joinery practical demonstration"
+      ]
+    },
+    {
+      "id": "craft-foundry-casting",
+      "track": "Craft",
+      "title": "Small-scale foundry and casting",
+      "level": "Beginner theory to supervised practice",
+      "outcome": "Understand patterns, moulds, casting materials, defects and foundry safety.",
+      "modules": [
+        "Foundry history and African metal casting traditions",
+        "Casting materials, alloys, patterns, cores and shrinkage concepts",
+        "Mould design, gating and riser principles using diagrams",
+        "Foundry hazards, molten-metal risk and strict professional supervision",
+        "Casting process overview from pattern to finished component",
+        "Common casting defects and inspection methods",
+        "Finishing, machining allowance, recycling and process improvement",
+        "Capstone: design a safe sand-casting pattern and process plan"
+      ],
+      "practical": [
+        "Create a non-molten demonstration mould using safe modelling material",
+        "Draw a labelled casting system",
+        "Inspect sample casting photographs and identify possible defects"
+      ],
+      "video_queries": [
+        "African traditional metal casting foundry documentary",
+        "sand casting pattern mould gating riser animation",
+        "foundry casting defects educational video"
+      ]
+    },
+    {
+      "id": "craft-enterprise-finishing",
+      "track": "Craft",
+      "title": "Craft enterprise and product finishing",
+      "level": "Beginner to small-business owner",
+      "outcome": "Turn practical craft skills into quality products, responsible businesses and local employment.",
+      "modules": [
+        "Identify a real customer need and choose a craft product",
+        "Product design, usability, durability and cultural context",
+        "Material sourcing, costing, time estimates and waste control",
+        "Finishing, quality standards, packaging and presentation",
+        "Photography, visual storytelling and product catalogues",
+        "Pricing, record keeping, customer service and small-business basics",
+        "Repairability, warranties, safety and responsible marketing",
+        "Capstone: make a sample product, calculate cost and present a business plan"
+      ],
+      "practical": [
+        "Interview potential users with permission",
+        "Prepare a bill of materials and cost sheet",
+        "Photograph and present a finished product portfolio"
+      ],
+      "video_queries": [
+        "African artisan craft enterprise documentary",
+        "small workshop product costing and pricing lesson",
+        "craft product finishing packaging photography tutorial"
+      ]
+    },
+    {
+      "id": "craft-blacksmithing",
+      "track": "Craft",
+      "title": "Blacksmithing and forge practice",
+      "level": "Beginner to artisan",
+      "outcome": "Study forge craft, metal behaviour, hand-tool control and safe supervised demonstrations.",
+      "modules": [
+        "History of African blacksmithing and community toolmaking",
+        "Forge layout, fuel, airflow and professional safety systems",
+        "Iron and steel behaviour under heat: colour, scale and deformation concepts",
+        "Hammer control, anvil surfaces and basic forming vocabulary",
+        "Drawing out, upsetting, bending and twisting shown through demonstrations",
+        "Tool steels, simple tool forms and handle design",
+        "Heat treatment concepts, inspection and maintenance",
+        "Capstone: document a supervised demonstration and design a simple non-critical forged object"
+      ],
+      "practical": [
+        "Create a labelled forge-tool and safety diagram",
+        "Practise hammer-control movements with a cold safe material",
+        "Prepare a process journal from an instructor-led demonstration"
+      ],
+      "video_queries": [
+        "African blacksmithing forge traditional craft documentary",
+        "blacksmith hammer control forging demonstration safety",
+        "blacksmith drawing out upsetting bending explained"
+      ]
+    },
+    {
+      "id": "craft-textile-sewing",
+      "track": "Craft",
+      "title": "Textile craft and machine sewing",
+      "level": "Beginner to artisan",
+      "outcome": "Learn fibre, fabric, pattern, hand stitching and machine sewing from first principles.",
+      "modules": [
+        "African textile traditions, motifs, weaving and cultural meaning",
+        "Fibres, yarns, woven and knitted fabrics: structure and properties",
+        "Needles, thread, scissors, measuring tools and sewing-machine parts",
+        "Hand stitches, seams, hems and edge finishing",
+        "Machine setup, threading, tension and safe operation",
+        "Pattern drafting, body or product measurements and fabric layout",
+        "Garment, bag and utility-product construction",
+        "Repair, finishing, quality checks and small production planning"
+      ],
+      "practical": [
+        "Make a stitch sampler",
+        "Draft a simple pouch pattern",
+        "Sew and inspect a reusable bag or protective cover"
+      ],
+      "video_queries": [
+        "African textile weaving traditions documentary",
+        "sewing machine threading tension beginner demonstration",
+        "beginner sewing seams hems pattern drafting practical"
+      ]
+    }
+  ]
+}

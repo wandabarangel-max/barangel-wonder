@@ -1,0 +1,558 @@
+package com.barangel.wonderai
+
+import android.app.Activity
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ImageView
+import android.widget.ScrollView
+import android.widget.TextView
+import com.barangel.wonderai.core.WonderCoreBridge
+
+/**
+ * Native Android dashboard. No WebView is used here.
+ * Kotlin owns Android view/lifecycle integration; product rules and data belong
+ * in the Rust core behind WonderCoreBridge.
+ */
+class MainActivity : Activity() {
+    private val ink = Color.rgb(7, 19, 34)
+    private val panel = Color.rgb(17, 39, 61)
+    private val panelRaised = Color.rgb(24, 53, 78)
+    private val gold = Color.rgb(229, 190, 105)
+    private val ivory = Color.rgb(246, 241, 229)
+    private val muted = Color.rgb(181, 194, 205)
+
+    private data class Destination(val id: String, val title: String, val description: String, val group: String)
+    private val destinations = listOf(
+        Destination("wonder", "Wonder AI", "Chat, models, APIs, memory, agents and AI tools", "INTELLIGENCE"),
+        Destination("university", "barAngel Virtual University", "Courses, lessons, assessments and guided study", "LEARNING"),
+        Destination("technology", "Technology & Invention", "Research, design, calculations, prototypes and manufacturing", "CREATION"),
+        Destination("workshops", "Workshops & Laboratories", "Practical skills, experiments, CAD, code and simulations", "CREATION"),
+        Destination("ai-lab", "AI Research Laboratory", "Models, datasets, agents and AI experiments", "INTELLIGENCE"),
+        Destination("research", "Research Centre", "Sources, investigations, notebooks and discoveries", "KNOWLEDGE"),
+        Destination("kingdom", "barAngel Kingdom", "Institutions, service, infrastructure and mission", "WORLDS"),
+        Destination("cinematic", "Cinematic Universe", "Stories, films, characters and visual worlds", "WORLDS"),
+        Destination("digital", "Digital Universe", "Connected worlds, tools, projects and experiences", "WORLDS"),
+        Destination("creation", "Media & Creation Studio", "Images, videos, visual learning and original creations", "CREATION"),
+        Destination("library", "Knowledge Library", "Saved references, documents and personal knowledge", "KNOWLEDGE"),
+        Destination("shamayim", "SHAMAYIM", "Faith, biblical wisdom, craftsmanship and creative purpose", "FOUNDATION")
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = ink
+        window.navigationBarColor = ink
+        showHome()
+    }
+
+    private fun background(color: Int, radius: Float = 18f) = GradientDrawable().apply {
+        setColor(color)
+        cornerRadius = radius
+    }
+
+    private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
+        TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+            setLineSpacing(2f, 1.04f)
+        }
+
+    private fun column(pad: Int = 20) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(pad, 20, pad, 28)
+        setBackgroundColor(ink)
+    }
+
+    private fun addCard(parent: LinearLayout, title: String, description: String, action: (() -> Unit)? = null) {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(16, 15, 16, 15)
+            background = background(panel)
+            if (action != null) {
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+            }
+        }
+        card.addView(text(title, 16f, ivory, true))
+        card.addView(text(description, 12f, muted).apply { setPadding(0, 5, 0, 0) })
+        parent.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 10 })
+    }
+
+    private fun addHeading(parent: LinearLayout, value: String) {
+        parent.addView(text(value, 11f, gold, true).apply {
+            letterSpacing = 0.12f
+            setPadding(0, 20, 0, 9)
+        })
+    }
+
+
+    /** Persistent five-destination navigation, with the page body independently scrollable. */
+    private fun shell(body: LinearLayout) {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(ink)
+        }
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(ink)
+            isFillViewport = true
+            addView(body)
+        }
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val navigation = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(5, 5, 5, 5)
+            setBackgroundColor(panel)
+        }
+        val destinationsForNav = listOf(
+            "HOME" to null,
+            "LEARN" to destinations[1],
+            "BUILD" to destinations[2],
+            "AI LAB" to destinations[4],
+            "LIBRARY" to destinations[10]
+        )
+        destinationsForNav.forEach { (label, destination) ->
+            val button = Button(this).apply {
+                text = label
+                textSize = 9f
+                isAllCaps = false
+                setTextColor(gold)
+                setPadding(1, 3, 1, 3)
+                setBackgroundColor(panel)
+                setOnClickListener {
+                    if (destination == null) showHome() else showDestination(destination)
+                }
+            }
+            navigation.addView(button, LinearLayout.LayoutParams(0, 48, 1f))
+        }
+        root.addView(navigation, LinearLayout.LayoutParams(-1, 56))
+        setContentView(root)
+    }
+
+    private fun showHome() {
+        val body = column()
+        val hero = ImageView(this).apply { setImageResource(R.drawable.hero_tech); scaleType = ImageView.ScaleType.CENTER_CROP; contentDescription = "Wonder AI technology environment" }
+        body.addView(hero, LinearLayout.LayoutParams(-1, 190).apply { bottomMargin = 16 })
+        body.addView(text("BARANGEL  ·  SHAMAYIM", 11f, gold, true))
+        body.addView(text("Wonder AI", 34f, ivory, true).apply { setPadding(0, 5, 0, 2) })
+        body.addView(text("INTELLIGENCE  /  LEARNING  /  INVENTION  /  CREATION", 9f, muted, true))
+        body.addView(text(
+            "One connected environment for building knowledge, developing technology and creating new possibilities.",
+            14f, ivory
+        ).apply { setPadding(0, 13, 0, 15) })
+
+        val coreStatus = runCatching { WonderCoreBridge.status("unknown") }
+            .getOrElse { "Core connection unavailable: ${it.javaClass.simpleName}" }
+        val statusCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(16, 14, 16, 14)
+            background = background(panelRaised)
+        }
+        statusCard.addView(text("WONDER CORE", 10f, gold, true))
+        statusCard.addView(text(coreStatus, 12f, ivory).apply { setPadding(0, 5, 0, 0) })
+        body.addView(statusCard)
+
+        addHeading(body, "YOUR WORKSPACE")
+        addCard(body, "Continue with Wonder AI", "AI workspace · model manager · provider connections") {
+            showDestination(destinations.first())
+        }
+        addCard(body, "Learn & master a skill", "Virtual University · engineering · African craft · practical courses") {
+            showDestination(destinations[1])
+        }
+        addCard(body, "Imagine and build", "Technology · invention lifecycle · design · calculations · prototypes") {
+            showDestination(destinations[2])
+        }
+        addCard(body, "Enter the laboratories", "Workshop practice · CAD · simulations · AI experiments") {
+            showDestination(destinations[3])
+        }
+
+        addHeading(body, "AFRICAN ENGINEERING · VISUAL FIELD LIBRARY")
+        addMediaShelf(body)
+
+        addHeading(body, "ALL BARANGEL SPACES")
+        destinations.drop(4).forEach { item ->
+            addCard(body, item.title, item.description) { showDestination(item) }
+        }
+        body.addView(text("IMAGINE  ·  RESEARCH  ·  DESIGN  ·  BUILD  ·  TEST  ·  IMPROVE", 9f, gold, true)
+            .apply { setPadding(0, 12, 0, 0) })
+        shell(body)
+    }
+
+
+
+
+    /** User-controlled download of a genuine high-resolution offline media pack. */
+
+
+    /** Verified first-model download; loading/inference remains a separate state. */
+    private fun addLocalModelDownload(parent: LinearLayout) {
+        val model = LocalModelCatalog.starter
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(14, 13, 14, 14)
+            background = background(panel)
+        }
+        box.addView(text("LOCAL MODEL 001 · ${model.quantisation}", 11f, gold, true))
+        box.addView(text(model.displayName, 17f, ivory, true).apply { setPadding(0, 6, 0, 4) })
+        box.addView(text(
+            "Download: about 100.6 MiB · License: ${model.license}\n${model.estimatedRam}\nRuntime: ${model.runtime}",
+            11f, muted
+        ).apply { setPadding(0, 0, 0, 10) })
+        val status = text("Not installed · SHA-256 verification required", 11f, muted)
+        val button = Button(this).apply {
+            text = "DOWNLOAD ~100 MB OFFLINE MODEL"
+            setOnClickListener {
+                android.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Download the first Wonder AI model?")
+                    .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The file will be SHA-256 verified before it is accepted. Model inference is not enabled until the Android runtime is integrated.")
+                    .setNegativeButton("Not now", null)
+                    .setPositiveButton("Download model") { _, _ ->
+                        isEnabled = false
+                        text = "DOWNLOADING MODEL…"
+                        status.text = "Connecting to the pinned model source…"
+                        LocalModelDownloader.download(
+                            this@MainActivity,
+                            model,
+                            { done, total ->
+                                status.text = String.format(
+                                    java.util.Locale.US,
+                                    "Downloaded %.1f / %.1f MB",
+                                    done / 1_000_000.0,
+                                    total / 1_000_000.0
+                                )
+                            },
+                            { outcome ->
+                                isEnabled = true
+                                if (outcome.isSuccess) {
+                                    text = "MODEL DOWNLOADED & VERIFIED"
+                                    status.text = "Verified file saved. Runtime loading and inference are the next integration step."
+                                } else {
+                                    text = "RETRY MODEL DOWNLOAD"
+                                    status.text = "Model rejected or download failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
+                                }
+                            }
+                        )
+                    }
+                    .show()
+            }
+        }
+        box.addView(button)
+        box.addView(status.apply { setPadding(0, 8, 0, 0) })
+        parent.addView(box, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+    }
+
+    private fun addMediaPackDownload(parent: LinearLayout) {
+        val panelBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(14, 12, 14, 14)
+            background = background(panel)
+        }
+        panelBox.addView(text("AFRICAN ENGINEERING FIELD LIBRARY", 12f, gold, true))
+        panelBox.addView(text(
+            "Four high-resolution photographs: welding instruction in Tanzania, solar installation in Nigeria, solar irrigation, and structural engineering in Uganda. Approx. 54.6 MB.",
+            12f, ivory
+        ).apply { setPadding(0, 7, 0, 10) })
+        val status = text("Not downloaded · network required once", 11f, muted)
+        val button = Button(this).apply {
+            text = "DOWNLOAD 54.6 MB FOR OFFLINE USE"
+            setOnClickListener {
+                android.app.AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Download offline engineering media?")
+                    .setMessage("This pack uses approximately 54.6 MB of data and phone storage. Wi-Fi is recommended. The photographs will remain inside Wonder AI for offline lessons.")
+                    .setNegativeButton("Not now", null)
+                    .setPositiveButton("Download") { _, _ ->
+                        beginMediaPackDownload(this, status)
+                    }
+                    .show()
+            }
+        }
+        panelBox.addView(button)
+        panelBox.addView(status.apply { setPadding(0, 8, 0, 0) })
+        parent.addView(panelBox, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+    }
+
+    private fun beginMediaPackDownload(button: Button, status: TextView) {
+        button.isEnabled = false
+        button.text = "DOWNLOADING MEDIA…"
+        status.text = "Preparing downloads…"
+        MediaPackDownloader.download(
+            this,
+            { done, total ->
+                status.text = String.format(
+                    java.util.Locale.US,
+                    "Saved %.1f MB of %.1f MB",
+                    done / 1_000_000.0,
+                    total / 1_000_000.0
+                )
+            },
+            { outcome ->
+                button.isEnabled = true
+                if (outcome.isSuccess) {
+                    button.text = "MEDIA PACK READY · DOWNLOAD AGAIN"
+                    status.text = "Available offline in Wonder AI · app-private media library"
+                } else {
+                    button.text = "RETRY MEDIA PACK DOWNLOAD"
+                    status.text = "Download paused or failed: " + (outcome.exceptionOrNull()?.message ?: "unknown error")
+                }
+            }
+        )
+    }
+
+    /**
+     * Reads the canonical course list from Rust through JNI and renders it
+     * natively. The source of truth remains the repository curriculum JSON.
+     */
+    private fun addCourseCatalog(parent: LinearLayout) {
+        addHeading(parent, "COURSE CATALOGUE · OFFLINE")
+        val courses = runCatching {
+            org.json.JSONArray(WonderCoreBridge.courseCatalogJson())
+        }.getOrNull()
+        if (courses == null || courses.length() == 0) {
+            addCard(parent, "Course catalogue unavailable",
+                "The native Rust library could not return the embedded course catalogue on this build.")
+            return
+        }
+        for (index in 0 until minOf(courses.length(), 30)) {
+            val course = courses.optJSONObject(index) ?: continue
+            val title = course.optString("title", "Untitled course")
+            val level = course.optString("level", "Guided learning")
+            val domain = course.optString("domain", "Multidisciplinary")
+            addCard(parent, title, "$level · $domain · Offline catalogue") {
+                showCourseDetail(title, level, domain)
+            }
+        }
+    }
+
+    private fun showCourseDetail(title: String, level: String, domain: String) {
+        val body = column()
+        body.addView(text("BARANGEL UNIVERSITY  /  COURSE", 10f, gold, true))
+        body.addView(text(title, 27f, ivory, true).apply { setPadding(0, 8, 0, 6) })
+        body.addView(text("$level · $domain", 13f, muted))
+        addHeading(body, "LEARNING SEQUENCE")
+        listOf(
+            "01 · Start from first principles",
+            "02 · Study the illustrated concept",
+            "03 · Work through a solved example",
+            "04 · Practise with tools and materials",
+            "05 · Complete a knowledge check",
+            "06 · Build and document a practical project"
+        ).forEach { step -> addCard(body, step, "Course pathway stage") }
+        addHeading(body, "COURSE WORKSPACE")
+        addCard(body, "My notes and progress", "Persistent lesson notes and progress tracking are part of the next SQLite integration.")
+        addCard(body, "Return to course catalogue", "Browse the embedded offline course library") {
+            showDestination(destinations[1])
+        }
+        shell(body)
+    }
+
+    /**
+     * Visual media shelf. Images load asynchronously from the attributed media
+     * catalogue and remain cached for later viewing when the network is absent.
+     */
+    private fun addMediaShelf(parent: LinearLayout) {
+        val shelf = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        MediaCatalog.featured.forEach { asset ->
+            val tile = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(10, 10, 10, 10)
+                background = background(panel)
+                layoutParams = LinearLayout.LayoutParams(250, -2).apply { rightMargin = 10 }
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { MediaAttribution.openSource(this@MainActivity, asset) }
+            }
+            val image = ImageView(this).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(panelRaised)
+                contentDescription = asset.title
+            }
+            tile.addView(image, LinearLayout.LayoutParams(-1, 142))
+            tile.addView(text(asset.title, 14f, ivory, true).apply { setPadding(0, 9, 0, 2) })
+            tile.addView(text(asset.caption, 11f, muted))
+            tile.addView(text(MediaAttribution.label(asset), 9f, gold).apply { setPadding(0, 7, 0, 0) })
+            shelf.addView(tile)
+            MediaImageLoader.load(this, asset, image)
+        }
+        val horizontal = android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(shelf)
+        }
+        parent.addView(horizontal, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = 4
+            bottomMargin = 12
+        })
+    }
+
+    private fun showDestination(item: Destination) {
+        val body = column()
+        body.addView(text("BARANGEL  /  ${item.group}", 10f, gold, true))
+        body.addView(text(item.title, 27f, ivory, true).apply { setPadding(0, 7, 0, 5) })
+        body.addView(text(item.description, 14f, muted))
+        val artworkId = when (item.id) { "ai-lab" -> R.drawable.tech_ai; "technology" -> R.drawable.afro_supercar; "workshops", "university" -> R.drawable.barangel_lab; "cinematic", "digital", "kingdom" -> R.drawable.supercar_metropolis_39883511352cdb34; "wonder" -> R.drawable.wonder_ai; else -> R.drawable.hero_tech }
+        val artwork = ImageView(this).apply { setImageResource(artworkId); scaleType = ImageView.ScaleType.CENTER_CROP; contentDescription = item.title }
+        body.addView(artwork, LinearLayout.LayoutParams(-1, 165).apply { topMargin = 12; bottomMargin = 8 })
+        addHeading(body, "WORKSPACE")
+
+        when (item.id) {
+            "ai-lab" -> {
+                addCard(body, "Local Model 001 · target ~100 MB",
+                    "The pinned ~100 MB GGUF model can be downloaded and SHA-256 verified. llama.cpp Android loading and inference are the next integration stage.")
+                addCard(body, "Model lifecycle",
+                    "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
+                addCard(body, "Model development",
+                    "Dataset preparation, evaluation and fine-tuning workflows are planned. Heavy training will use a capable computer or optional compute.")
+                addLocalModelDownload(body)
+            }
+            "wonder" -> {
+                addCard(body, "AI workspace",
+                    "The Rust core currently provides model policy, provider routing and offline content foundations. Chat request execution and conversation UI are next.")
+                addCard(body, "Provider manager",
+                    "Add OpenAI-compatible providers, store API keys with Android Keystore encryption and test HTTPS connections.")
+                body.addView(ProviderSettingsView.build(this, panel, ivory, gold, muted))
+                addHeading(body, "CHAT WITH YOUR CONNECTED AI")
+                body.addView(NativeAiChatView.build(this, panel, ivory, gold, muted))
+            }
+            "university" -> {
+                addCard(body, "Offline course catalogue",
+                    "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Lesson progress and note persistence are next.")
+                addCard(body, "Learning pathway",
+                    "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
+                val learningTabs = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    setPadding(0, 10, 0, 10)
+                }
+                val coursePanel = column()
+                val loveWorldPanel = column().apply { visibility = View.GONE }
+                val engineeringPanel = column().apply { visibility = View.GONE }
+                val mechanicalPanel = column().apply { visibility = View.GONE }
+                fun showUniversityTab(selected: String) {
+                    coursePanel.visibility = if (selected == "courses") View.VISIBLE else View.GONE
+                    loveWorldPanel.visibility = if (selected == "loveworld") View.VISIBLE else View.GONE
+                    engineeringPanel.visibility = if (selected == "engineering") View.VISIBLE else View.GONE
+                    mechanicalPanel.visibility = if (selected == "mechanical") View.VISIBLE else View.GONE
+                }
+                val courseTab = Button(this).apply {
+                    text = "COURSES"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("courses") }
+                }
+                val loveWorldTab = Button(this).apply {
+                    text = "LOVEWORLD"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("loveworld") }
+                }
+                val engineeringTab = Button(this).apply {
+                    text = "VIRTUAL LABS"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("engineering") }
+                }
+                val mechanicalTab = Button(this).apply {
+                    text = "MECH & CRAFT"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("mechanical") }
+                }
+                learningTabs.addView(courseTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(loveWorldTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(engineeringTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(mechanicalTab, LinearLayout.LayoutParams(0, -2, 1f))
+                body.addView(learningTabs)
+                addCourseCatalog(coursePanel)
+                loveWorldPanel.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
+                engineeringPanel.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
+                mechanicalPanel.addView(MechanicalCraftSchoolView.build(this, panel, ivory, gold, muted))
+                body.addView(coursePanel)
+                body.addView(loveWorldPanel)
+                body.addView(engineeringPanel)
+                body.addView(mechanicalPanel)
+            }
+            "technology" -> {
+                addCard(body, "Invention lifecycle",
+                    "Imagine → research → discover → conceptualise → design → calculate → simulate → experiment → prototype → manufacture → test → improve.")
+                addCard(body, "Engineering tools",
+                    "Four live engineering calculators are available below. CAD integration and simulation interfaces are the next connected tools.")
+            }
+            "workshops" -> {
+                addCard(body, "Practical workshop pathway",
+                    "Identify the task → select tools and materials → inspect hazards → prepare the work → practise the process → measure quality → document the result.")
+                addCard(body, "Craft and fabrication",
+                    "Welding, fitting, machining, carpentry, ceramics, textiles, masonry, agricultural machinery and Bezalel-inspired craftsmanship.")
+                addHeading(body, "AUTOMOTIVE & GENERATOR VIRTUAL WORKSHOP")
+                body.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
+            }
+            "research" -> {
+                addCard(body, "Research workflow",
+                    "Ask a clear question → collect primary sources → compare evidence → separate observation from interpretation → record uncertainty → publish findings.")
+                addCard(body, "Research notebook",
+                    "A structured notebook for sources, calculations, experiments and discoveries is planned for the persistent workspace.")
+            }
+            "kingdom" -> {
+                addCard(body, "Kingdom stewardship",
+                    "Faith, wisdom, excellence and service guide projects in education, enterprise, infrastructure, technology and community development.")
+                addCard(body, "Project portfolio",
+                    "Connect inventions and university projects to real needs, prototypes, manufacturing plans and measurable service outcomes.")
+            }
+            "cinematic" -> {
+                addCard(body, "Story worlds",
+                    "Develop characters, places, histories, story arcs, visual references, storyboards and production plans for the barAngel Cinematic Universe.")
+                addCard(body, "Creation pipeline",
+                    "Concept → script → storyboard → visual development → sound → edit → review → release.")
+            }
+            "digital" -> {
+                addCard(body, "Connected digital spaces",
+                    "A shared identity, saved projects, learning records, media library and AI assistance connect the Wonder AI experiences.")
+                addCard(body, "Interactive environments",
+                    "Virtual labs, simulations, 3D spaces and games are developed as connected experiences rather than separate applications.")
+            }
+            "creation" -> {
+                addCard(body, "Media and creation studio",
+                    "Organise image references, visual lessons, storyboards, design assets and original media projects.")
+                addCard(body, "Media ownership",
+                    "Import your own images and files into the private library; source and licence details remain attached to external media.")
+            }
+            "library" -> {
+                addCard(body, "Offline knowledge",
+                    "The canonical barAngel knowledge, university curriculum and practical-course catalogue are embedded in the Rust core.")
+                addCard(body, "Media and documents",
+                    "The private media pack and image cache store downloaded resources for offline use. Search indexing and document import are next.")
+            }
+            "shamayim" -> {
+                addCard(body, "SHAMAYIM foundation",
+                    "Faith, wisdom, creative purpose, stewardship and excellence guide the barAngel ecosystem.")
+                addCard(body, "Biblical craftsmanship",
+                    "Study Bezalel, skilled workmanship, materials, design, construction and the relationship between wisdom and making.")
+            }
+            else -> addCard(body, "Wonder AI workspace",
+                "Return to the central intelligence environment to connect research, learning, invention and creative work.")
+        }
+
+        if (item.id == "technology" || item.id == "workshops") {
+            addHeading(body, "ENGINEERING WORKBENCH · LIVE CALCULATORS")
+            body.addView(EngineeringWorkbench.build(this, panel, ivory, gold, muted))
+        }
+
+        if (item.id == "workshops" || item.id == "technology") {
+            addHeading(body, "OFFLINE MEDIA PACK · 54.6 MB")
+            addMediaPackDownload(body)
+        }
+
+        if (item.id in listOf("workshops", "creation", "university", "technology", "library")) {
+            addHeading(body, "VISUAL FIELD LIBRARY")
+            addMediaShelf(body)
+        }
+
+        addHeading(body, "CONNECTED SPACES")
+        addCard(body, "Return to Wonder AI", "Back to the central application dashboard") { showHome() }
+        destinations.filter { it.id != item.id }.take(4).forEach { next ->
+            addCard(body, next.title, next.description) { showDestination(next) }
+        }
+        shell(body)
+    }
+}
