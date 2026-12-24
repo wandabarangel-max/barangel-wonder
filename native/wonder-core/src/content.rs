@@ -3,7 +3,7 @@
 //! their current contents into the Rust library at compile time.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses, LoveWorld, AutomotiveWorkshop }
+pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses, LoveWorld, AutomotiveWorkshop, MechanicalCraftSchool }
 
 #[derive(Clone, Copy, Debug)]
 pub struct EmbeddedResource {
@@ -49,6 +49,13 @@ pub const RESOURCES: &[EmbeddedResource] = &[
         kind: ResourceKind::AutomotiveWorkshop,
         media_policy: "Vehicle systems, guided disassembly, fault scenarios and generator design data embedded for offline study; external video/image references require internet.",
         json: include_str!("../../../data/automotive_virtual_workshop.json"),
+    },
+    EmbeddedResource {
+        id: "mechanical-craft-school",
+        title: "Mechanical Engineering and Master Craftsmanship",
+        kind: ResourceKind::MechanicalCraftSchool,
+        media_policy: "Mechanical engineering, technologist, technician and craft pathways embedded for offline study; external media and optional CAD/simulation tools require their own downloads.",
+        json: include_str!("../../../data/mechanical_engineering_craft_school.json"),
     },
 ];
 
@@ -149,12 +156,14 @@ mod tests {
 
     #[test]
     fn canonical_learning_libraries_are_embedded() {
-        assert_eq!(RESOURCES.len(), 5);
+        assert_eq!(RESOURCES.len(), 6);
         assert!(resource_by_id("university-curriculum").unwrap().json.contains("Mechanical"));
         assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("agricultural"));
         assert!(resource_by_id("loveworld-courses").unwrap().json.contains("Truth, Science & Philosophy"));
         assert!(resource_by_id("automotive-virtual-workshop").unwrap().json.contains("generator-from-scratch"));
         assert!(resource_by_id("automotive-virtual-workshop").unwrap().json.contains("Engine overheating"));
+        assert!(resource_by_id("mechanical-craft-school").unwrap().json.contains("Master Craftsmanship"));
+        assert!(resource_by_id("mechanical-craft-school").unwrap().json.contains("Agricultural machinery"));
         assert!(embedded_bytes() > 10_000);
     }
 
@@ -164,3 +173,5 @@ mod tests {
         assert!(results.iter().any(|resource| resource.id == "practical-courses"));
     }
 }
+
+/// Return the complete mechanical engineering and craftsmanship catalogue.\npub fn mechanical_craft_catalog_json() -> &'static str {\n    resource_by_id("mechanical-craft-school").map(|resource| resource.json).unwrap_or("{}")\n}\n
