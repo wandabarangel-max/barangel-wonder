@@ -13,12 +13,14 @@ object WonderCoreBridge {
     @JvmStatic private external fun nativeMechanicalCraftCatalogJson(): String
     @JvmStatic private external fun nativeGearPairJson(driverTeeth: Int, drivenTeeth: Int, inputRpm: Double, inputTorqueNm: Double): String
     @JvmStatic private external fun nativeDropTestJson(heightM: Double): String
+    @JvmStatic private external fun nativeThreeDWorkshopCatalogJson(): String
 
     private fun ensureLoaded() { check(loaded) { "libwonder_core.so is not packaged for this device ABI" } }
 
     fun courseCatalogJson(): String { ensureLoaded(); return nativeCourseCatalogJson() }
     fun loveWorldCatalogJson(): String { ensureLoaded(); return nativeLoveWorldCatalogJson() }
     fun mechanicalCraftCatalogJson(): String { ensureLoaded(); return nativeMechanicalCraftCatalogJson() }
+    fun threeDWorkshopCatalogJson(): String { ensureLoaded(); return nativeThreeDWorkshopCatalogJson() }
     fun gearPairJson(driverTeeth: Int, drivenTeeth: Int, inputRpm: Double, inputTorqueNm: Double): String {
         ensureLoaded(); return nativeGearPairJson(driverTeeth, drivenTeeth, inputRpm, inputTorqueNm)
     }
