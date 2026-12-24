@@ -308,7 +308,7 @@
           }
         }
       } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]')))) {
-        var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = title + ' thumbnail'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
+        var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = 'Illustrative topic artwork for ' + title + '; not an actual video frame'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
         card.insertBefore(img, card.firstChild);
       }
       card.querySelectorAll('img').forEach(function (img) {
