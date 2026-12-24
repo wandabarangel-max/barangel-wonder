@@ -210,5 +210,12 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertNotIn("['TikTok account tools', 'Planned'", source)
 
 
+    def test_archive_movies_are_in_video_results_but_non_video_archive_urls_are_not_assumed_to_be_video(self):
+        source = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("kind==='movies'", source)
+        self.assertIn("mediaKind==='movies'", source)
+        self.assertNotIn("archive\\.org/.test(url)", source)
+
+
 if __name__ == "__main__":
     unittest.main()
