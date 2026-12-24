@@ -70,7 +70,21 @@ jobs:
           packages: ''
 
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Configure Android NDK
+        run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - name: Set up Rust toolchain for Android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Test portable Wonder Core
+        run: cargo test --manifest-path native/wonder-core/Cargo.toml
 
       - name: Install Capacitor dependencies and icon renderer
         working-directory: mobile
@@ -91,6 +105,16 @@ jobs:
       - name: Configure Android account sign-in and branded launcher icon
         working-directory: mobile
         run: node scripts/configure-android.mjs
+
+      - name: Build Wonder Core JNI libraries for Android ABIs
+        working-directory: native/wonder-core
+        run: |
+          cargo ndk \
+            -t arm64-v8a \
+            -t armeabi-v7a \
+            -t x86_64 \
+            -o ../../mobile/android/app/src/main/jniLibs \
+            build --release --features android-jni
 
       - name: Sync Capacitor Android platform
         working-directory: mobile
