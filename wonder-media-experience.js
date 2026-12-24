@@ -78,39 +78,62 @@
   function sourceEmbed(item) {
     var url = safe(item && (item.url || item.link)), embed = safe(item && (item.embed_url || item.embed));
     var source = String(item && (item.source || item.platform) || '').toLowerCase();
-    var id = ytId(url) || (/youtube|youtu\\.be/.test(source) ? String(item && item.id || '') : '');
-    if (id && /^[\w-]{11}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
     var target = embed || url;
     if (!target) return '';
     try {
       var u = new URL(target), h = u.hostname.toLowerCase(), m;
-      if (h.indexOf('vimeo.com') >= 0 && h !== 'player.vimeo.com') {
-        m = u.pathname.match(/\/(\d+)(?:$|\/)/); if (m) return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1';
-      }
-      if (h.indexOf('dailymotion.com') >= 0 && h !== 'geo.dailymotion.com') {
-        m = u.pathname.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/); if (m) return 'https://www.dailymotion.com/embed/video/' + m[1] + '?autoplay=1';
-      }
-      if (h.indexOf('tiktok.com') >= 0) {
-        m = u.pathname.match(/\/video\/(\d+)/); if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
-      }
-      if (h.indexOf('instagram.com') >= 0) {
-        m = u.pathname.match(/\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/); if (m) return 'https://www.instagram.com/' + (u.pathname.match(/\/(reel|tv)\//) || ['','p'])[1] + '/' + m[1] + '/embed/';
-      }
-      if (h.indexOf('facebook.com') >= 0 || h === 'fb.watch') {
-        return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(target) + '&show_text=0';
-      }
-      if (h.indexOf('rumble.com') >= 0) {
-        m = u.pathname.match(/\/embed\/([A-Za-z0-9]+)/); if (m) return 'https://rumble.com/embed/' + m[1] + '/';
-      }
-      if (/peertube/i.test(h) && /\/w\/([\w-]+)/.test(u.pathname)) {
-        m = u.pathname.match(/\/w\/([\w-]+)/); if (m) return u.origin + '/videos/embed/' + m[1];
-      }
-      if (h === 'archive.org' || h === 'www.archive.org') {
-        m = u.pathname.match(/\/details\/([^/?]+)/); if (m) return 'https://archive.org/embed/' + encodeURIComponent(m[1]);
+      var youtubeHost = h === 'youtu.be' || h === 'youtube.com' || h.endsWith('.youtube.com') ||
+        h === 'youtube-nocookie.com' || h.endsWith('.youtube-nocookie.com');
+      if (youtubeHost) {
+        var id = ytId(url) || ytId(embed) || (/youtube|youtu\.be/.test(source) && /^[\w-]{11}$/.test(String(item && item.id || '')) ? String(item.id) : '');
+        if (id) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+        var list = u.searchParams.get('list');
+        if (list) return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(list);
         if (/\/embed\//.test(u.pathname)) return target;
       }
-      if (/\/videos\/watch\//.test(u.pathname)) return u.origin + u.pathname.replace('/videos/watch/', '/videos/embed/');
+      if (h === 'vimeo.com' || h.endsWith('.vimeo.com')) {
+        if (h === 'player.vimeo.com' && /\/video\//.test(u.pathname)) return target;
+        m = u.pathname.match(/\/(\d+)(?:$|\/)/);
+        if (m) return 'https://player.vimeo.com/video/' + m[1];
+      }
+      if (h === 'dailymotion.com' || h.endsWith('.dailymotion.com')) {
+        if (h === 'geo.dailymotion.com' || /\/embed\//.test(u.pathname)) return target;
+        m = u.pathname.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/);
+        if (m) return 'https://www.dailymotion.com/embed/video/' + m[1];
+      }
+      if (h === 'tiktok.com' || h.endsWith('.tiktok.com')) {
+        if (/\/embed\//.test(u.pathname)) return target;
+        m = u.pathname.match(/\/video\/(\d+)/);
+        if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+      }
+      if (h === 'instagram.com' || h.endsWith('.instagram.com')) {
+        if (/\/embed\/$/.test(u.pathname)) return target;
+        m = u.pathname.match(/\/(p|reel|tv)\/([A-Za-z0-9_-]+)/);
+        if (m) return 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed/';
+      }
+      if (h === 'facebook.com' || h.endsWith('.facebook.com') || h === 'fb.watch') {
+        if (h === 'facebook.com' && /plugins\/video\.php/.test(u.pathname)) return target;
+        return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url || target) + '&show_text=0';
+      }
+      if (h === 'rumble.com' || h.endsWith('.rumble.com')) {
+        m = u.pathname.match(/\/embed\/([A-Za-z0-9]+)/);
+        if (m) return 'https://rumble.com/embed/' + m[1] + '/';
+        m = u.pathname.match(/\/v([A-Za-z0-9]+)(?:-|\.)/i);
+        if (m) return 'https://rumble.com/embed/' + m[1] + '/';
+      }
+      // PeerTube is federated: instances use arbitrary hostnames.
       if (/\/videos\/embed\//.test(u.pathname)) return target;
+      m = u.pathname.match(/\/videos\/watch\/([A-Za-z0-9-]+)/);
+      if (m) return u.origin + '/videos/embed/' + m[1];
+      m = u.pathname.match(/\/w\/([A-Za-z0-9-]+)/);
+      if (m && (item && (item.platform === 'peertube' || item.source === 'peertube') || /peertube/i.test(h))) {
+        return u.origin + '/videos/embed/' + m[1];
+      }
+      if (h === 'archive.org' || h === 'www.archive.org') {
+        m = u.pathname.match(/\/details\/([^/?]+)/);
+        if (m) return 'https://archive.org/embed/' + encodeURIComponent(m[1]);
+        if (/\/embed\//.test(u.pathname)) return target;
+      }
       if (/\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(u.href)) return target;
       if (/\.m3u8(?:$|[?#])/i.test(u.href)) return target;
       if (embed) return embed;
@@ -147,8 +170,52 @@
   }
   function close() {
     if (!overlay) return;
-    var stage = overlay.querySelector('#wme-stage'); if (stage) stage.innerHTML = '';
+    var stage = overlay.querySelector('#wme-stage'); if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; } if (stage) stage.innerHTML = '';
     overlay.classList.remove('on'); doc.body.classList.remove('wme-locked');
+  }
+  var hlsLoader = null, activeHls = null;
+  function streamFallback(stage, url, title, reason) {
+    if (!stage || !url) return;
+    stage.innerHTML = '<div class="wme-unavailable"><b>Playback could not start inside Wonder</b><p>' + esc(reason || 'The stream may require a different player or publisher permission.') + '</p><div class="wme-actions"><button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button><button type="button" data-wme-external="' + esc(url) + '">Open publisher externally</button></div></div>';
+  }
+  function loadHlsLibrary() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsLoader) return hlsLoader;
+    hlsLoader = new Promise(function (resolve, reject) {
+      var script = doc.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+      script.async = true;
+      script.onload = function () { window.Hls ? resolve(window.Hls) : reject(new Error('HLS player did not initialise')); };
+      script.onerror = function () { reject(new Error('HLS playback library could not load')); };
+      doc.head.appendChild(script);
+    });
+    return hlsLoader;
+  }
+  function mountDirectVideo(stage, url, title) {
+    if (activeHls) { try { activeHls.destroy(); } catch (_) {} activeHls = null; }
+    stage.innerHTML = '<video controls playsinline preload="metadata" aria-label="' + esc(title) + '"></video><p class="wme-note-inline">Tap play to start. If this publisher stream is blocked, use one of the source options below.</p>';
+    var video = stage.querySelector('video');
+    var hls = /\.m3u8(?:$|[?#])/i.test(url);
+    video.addEventListener('error', function () {
+      if (stage.querySelector('video') === video) streamFallback(stage, url, title, 'The browser could not decode this media file or the publisher rejected the stream.');
+    });
+    if (!hls) { video.src = url; return; }
+    if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = url; return; }
+    loadHlsLibrary().then(function (Hls) {
+      if (stage.querySelector('video') !== video) return;
+      if (!Hls.isSupported()) throw new Error('This browser does not support HLS playback.');
+      activeHls = new Hls({ enableWorker: true, lowLatencyMode: false });
+      activeHls.loadSource(url);
+      activeHls.attachMedia(video);
+      activeHls.on(Hls.Events.ERROR, function (_, data) {
+        if (data && data.fatal && stage.querySelector('video') === video) {
+          try { activeHls.destroy(); } catch (_) {} activeHls = null;
+          streamFallback(stage, url, title, 'The HLS stream returned a fatal playback error.');
+        }
+      });
+    }).catch(function (err) {
+      if (stage.querySelector('video') === video) streamFallback(stage, url, title, err.message);
+    });
   }
   function showPlayer(item) {
     item = item || {};
@@ -157,14 +224,12 @@
     root.querySelector('#wme-mode').textContent = 'MEDIA PLAYER';
     root.querySelector('#wme-title').textContent = title;
     root.querySelector('#wme-note').textContent = 'Wonder uses the publisher’s official embed or direct media stream. Some publishers restrict embedding, sign-in, regional access or playback in webviews.';
-    if (embed && /\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(embed)) {
-      stage.innerHTML = '<video controls playsinline autoplay preload="metadata" src="' + esc(embed) + '"></video>';
-    } else if (embed && /\.m3u8(?:$|[?#])/i.test(embed)) {
-      stage.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(embed) + '"></video><p class="wme-note-inline">If this stream format is not supported by your browser, open the publisher source.</p>';
+    if (embed && /\.(mp4|webm|ogg|m4v|m3u8)(?:$|[?#])/i.test(embed)) {
+      mountDirectVideo(stage, embed, title);
     } else if (embed) {
-      stage.innerHTML = '<iframe src="' + esc(embed) + '" title="' + esc(title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      stage.innerHTML = '<iframe src="' + esc(embed) + '" title="' + esc(title) + '" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="wme-note-inline">If the publisher blocks embedding, use Wonder Browser or the publisher link below.</p>';
     } else {
-      stage.innerHTML = '<div class="wme-unavailable"><b>Trying the publisher inside Wonder Browser</b><p>This source has no recognised player URL. The browser view will attempt to load the original video page.</p><button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button></div>';
+      stage.innerHTML = '<div class="wme-unavailable"><b>This source has no recognised embed player</b><p>Wonder will try the original page in its in-app browser. Some publishers block embedded browsing.</p>' + (url ? '<button type="button" data-wme-browser="' + esc(url) + '">Open in Wonder Browser</button>' : '') + '</div>';
     }
     var description = item.snippet || item.description || item.summary || 'Watch the demonstration, then connect the practical process with its engineering principles.';
     var topic = item.topic || item.category || item.subject || 'Practical learning';
@@ -255,7 +320,7 @@
       var results = b.closest('.ba-cm-results'); return results && results._cmItems ? results._cmItems[Number(b.dataset.cmPlay)] : null;
     }
     if (b.hasAttribute('data-ba-media-play')) return { id: b.dataset.baMediaPlay, source: 'youtube', title: b.dataset.baMediaTitle, topic: b.dataset.baMediaTopic || 'Video lesson', url: 'https://www.youtube.com/watch?v=' + b.dataset.baMediaPlay };
-    if (b.hasAttribute('data-ba-media-play-url')) return { embed_url: b.dataset.baMediaPlayUrl, url: b.dataset.baMediaPlayUrl, title: b.dataset.baMediaTitle };
+    if (b.hasAttribute('data-ba-media-play-url')) return { embed_url: b.dataset.baMediaPlayUrl, url: b.dataset.baMediaSourceUrl || b.dataset.baMediaPlayUrl, source: b.dataset.baMediaSource || '', title: b.dataset.baMediaTitle };
     if (b.hasAttribute('data-play')) return { embed_url: b.dataset.play, url: b.dataset.play, title: b.dataset.t || 'Study video' };
     return null;
   }
