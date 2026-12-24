@@ -148,7 +148,7 @@ object AutomotiveVirtualLabView {
                     text = if (completed[index]) "DONE ✓" else "START"
                     database.saveProgress("automotive-engine-rebuild-stage-$index", if (completed[index]) 1.0 else 0.0)
                     val count = completed.count { it }
-                    progress.text = "$count / ${stages.size} stages complete · SAVED ON THIS DEVICE"
+                    progressLabel.text = "$count / ${stages.size} stages complete · SAVED ON THIS DEVICE"
                     progressBar.progress = count
                 }
             }
