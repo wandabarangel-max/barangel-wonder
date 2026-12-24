@@ -111,8 +111,8 @@ object MechanicalCraftSchoolView {
             "Project Chrono · Vehicle and multibody physics" to "https://projectchrono.org/",
             "OpenFOAM · Computational fluid dynamics" to "https://www.openfoam.com/",
             "OpenMechanical · Mechanical component library" to "https://github.com/pu2smj/OpenMechanical",
-            "barAngel · Crank-slider Modelica source" to "https://raw.githubusercontent.com/wandabarangel-max/barangel-wonder/feature/wonder-native-core-v1/simulation/modelica/CrankSliderKinematics.mo",
-            "barAngel · Generator Modelica source" to "https://raw.githubusercontent.com/wandabarangel-max/barangel-wonder/feature/wonder-native-core-v1/simulation/modelica/GeneratorSynchronousFrequency.mo",
+            "barAngel · Crank-slider Modelica source" to "https://raw.githubusercontent.com/wandabarangel-max/barangel-wonder/feature/wonder-native-core-v1/simulation/modelica/BarAngel/Mechanics/CrankSliderKinematics.mo",
+            "barAngel · Generator Modelica source" to "https://raw.githubusercontent.com/wandabarangel-max/barangel-wonder/feature/wonder-native-core-v1/simulation/modelica/BarAngel/ElectricalMachines/GeneratorSynchronousFrequency.mo",
             "PlanarMechanics · Mechanism models" to "https://github.com/dzimmer/PlanarMechanics"
         ).forEach { (label, url) ->
             val button = Button(context).apply {
