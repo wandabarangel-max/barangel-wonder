@@ -18,15 +18,15 @@ import java.util.concurrent.Executors
 import java.util.UUID
 
 /**
- * First working remote-chat surface for saved OpenAI-compatible providers.
+ * Native Wonder AI chat across the loaded offline model and saved OpenAI-compatible providers.
  * The API key is read only at request time from the encrypted Keystore vault.
- * This initial transport is non-streaming; conversation persistence follows.
+ * Conversation history is persisted locally; token streaming remains a later transport improvement.
  */
 object NativeAiChatView {
     private val worker = Executors.newSingleThreadExecutor()
 
     private fun bubble(context: Context, role: String, body: String, ivory: Int, accent: Int): TextView =
-        text(context, (if (role == "user") "YOU" else "WONDER AI") + "\\n" + body, if (role == "user") accent else ivory, 13f).apply {
+        text(context, (if (role == "user") "YOU" else "WONDER AI") + "\n" + body, if (role == "user") accent else ivory, 13f).apply {
             setPadding(10, 9, 10, 9)
             background = GradientDrawable().apply { setColor(Color.rgb(8, 24, 40)); cornerRadius = 12f }
         }
@@ -107,7 +107,7 @@ object NativeAiChatView {
                 if (role == "user" || role == "assistant") {
                     append(if (role == "user") "User: " else "Assistant: ")
                     append(body)
-                    append("\\n")
+                    append("\n")
                 }
             }
             append("Assistant:")
