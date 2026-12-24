@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.SeekBar
 import org.json.JSONObject
 
 /**
@@ -72,6 +73,12 @@ object MechanicalCraftSchoolView {
             })
         }
 
+        root.addView(text(context, "WORKSHOP CALCULATORS", gold, 11f, true).apply {
+            setPadding(0, 18, 0, 8)
+        })
+        addMachiningCalculator(context, root, panel, ivory, gold, muted)
+        addTorqueCalculator(context, root, panel, ivory, gold, muted)
+
         root.addView(text(context, "PROJECT LADDER · LEARN BY MAKING", gold, 11f, true).apply {
             setPadding(0, 18, 0, 8)
         })
@@ -111,6 +118,127 @@ object MechanicalCraftSchoolView {
         })
         root.addView(text(context, catalogue.optString("source_policy"), muted, 10f))
         return root
+    }
+
+    private fun addMachiningCalculator(
+        context: Context, root: LinearLayout, panel: Int, ivory: Int, gold: Int, muted: Int
+    ) {
+        val card = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(13, 12, 13, 12)
+            background = GradientDrawable().apply {
+                setColor(panel)
+                cornerRadius = 16f
+                setStroke(1, Color.argb(90, 206, 170, 91))
+            }
+        }
+        card.addView(text(context, "LATHE CUTTING-SPEED EXPLORER", gold, 12f, true))
+        card.addView(text(context, "Spindle speed estimate from cutting speed and work diameter.", muted, 10f).apply {
+            setPadding(0, 4, 0, 8)
+        })
+        var cuttingSpeed = 30
+        var diameter = 40
+        val speedLabel = text(context, "Cutting speed: $cuttingSpeed m/min", ivory, 11f, true)
+        val diameterLabel = text(context, "Work diameter: $diameter mm", ivory, 11f, true)
+        val result = text(context, "", gold, 20f, true)
+        fun update() {
+            speedLabel.text = "Cutting speed: $cuttingSpeed m/min"
+            diameterLabel.text = "Work diameter: $diameter mm"
+            val rpm = (1000.0 * cuttingSpeed / (Math.PI * diameter)).toInt()
+            result.text = "Estimated spindle speed: $rpm RPM"
+        }
+        card.addView(speedLabel)
+        card.addView(SeekBar(context).apply {
+            max = 110
+            progress = cuttingSpeed - 10
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                    cuttingSpeed = value + 10
+                    update()
+                }
+                override fun onStartTrackingTouch(bar: SeekBar?) {}
+                override fun onStopTrackingTouch(bar: SeekBar?) {}
+            })
+        })
+        card.addView(diameterLabel.apply { setPadding(0, 7, 0, 0) })
+        card.addView(SeekBar(context).apply {
+            max = 190
+            progress = diameter - 10
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                    diameter = value + 10
+                    update()
+                }
+                override fun onStartTrackingTouch(bar: SeekBar?) {}
+                override fun onStopTrackingTouch(bar: SeekBar?) {}
+            })
+        })
+        card.addView(result.apply { setPadding(0, 8, 0, 4) })
+        card.addView(text(context, "n = 1000 × V / (π × D)\nV = cutting speed (m/min); D = diameter (mm); n = RPM.", muted, 10f))
+        card.addView(text(context, "Educational estimate only. Select real cutting data from the toolmaker, work material, machine limits and approved workshop procedure.", muted, 10f).apply {
+            setPadding(0, 8, 0, 0)
+        })
+        update()
+        root.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 8 })
+    }
+
+    private fun addTorqueCalculator(
+        context: Context, root: LinearLayout, panel: Int, ivory: Int, gold: Int, muted: Int
+    ) {
+        val card = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(13, 12, 13, 12)
+            background = GradientDrawable().apply {
+                setColor(panel)
+                cornerRadius = 16f
+                setStroke(1, Color.argb(90, 206, 170, 91))
+            }
+        }
+        card.addView(text(context, "MOTOR POWER & SHAFT TORQUE", gold, 12f, true))
+        var powerTenths = 150
+        var speed = 1500
+        val powerLabel = text(context, "Mechanical power: 15.0 kW", ivory, 11f, true)
+        val speedLabel = text(context, "Shaft speed: 1500 RPM", ivory, 11f, true)
+        val result = text(context, "", gold, 20f, true)
+        fun update() {
+            powerLabel.text = "Mechanical power: ${powerTenths / 10.0} kW"
+            speedLabel.text = "Shaft speed: $speed RPM"
+            val torque = 9550.0 * (powerTenths / 10.0) / speed
+            result.text = "Ideal shaft torque: ${"%.2f".format(java.util.Locale.US, torque)} N·m"
+        }
+        card.addView(powerLabel)
+        card.addView(SeekBar(context).apply {
+            max = 499
+            progress = powerTenths - 1
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                    powerTenths = value + 1
+                    update()
+                }
+                override fun onStartTrackingTouch(bar: SeekBar?) {}
+                override fun onStopTrackingTouch(bar: SeekBar?) {}
+            })
+        })
+        card.addView(speedLabel.apply { setPadding(0, 7, 0, 0) })
+        card.addView(SeekBar(context).apply {
+            max = 2700
+            progress = speed - 300
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                    speed = value + 300
+                    update()
+                }
+                override fun onStartTrackingTouch(bar: SeekBar?) {}
+                override fun onStopTrackingTouch(bar: SeekBar?) {}
+            })
+        })
+        card.addView(result.apply { setPadding(0, 8, 0, 4) })
+        card.addView(text(context, "T = 9550 × P / n\nP = mechanical power (kW); n = RPM; T = torque (N·m).", muted, 10f))
+        card.addView(text(context, "Ideal steady-state relation. Real motor output depends on efficiency, load, duty, drive and operating limits.", muted, 10f).apply {
+            setPadding(0, 8, 0, 0)
+        })
+        update()
+        root.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 8 })
     }
 
     private fun renderDomain(
