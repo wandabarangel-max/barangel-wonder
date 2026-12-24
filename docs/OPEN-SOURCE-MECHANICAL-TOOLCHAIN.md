@@ -16,7 +16,7 @@ Do not claim a 2D teaching animation is a physical solver. Every activity identi
 
 | Project | Main role | Licence / reuse notes | Wonder integration |
 |---|---|---|---|
-| OpenMechanical | Parametric standard mechanical components for FreeCAD | MIT; retain copyright and licence notices | Study data-driven component definitions and provide compatible component packs / STEP exports |
+| OpenMechanical | Parametric standard mechanical components for FreeCAD | Project description/search metadata says MIT, but a root LICENSE file was not found during this review; verify the upstream licence before copying or redistributing code | Study data-driven component definitions and provide compatible component packs / STEP exports |
 | OpenModelica | Equation-based multi-domain system modelling | AGPLv3 and OSMC Public License; assess distribution obligations before bundling | Model engines, thermal loops, pumps, generator dynamics and control systems; use FMI/SSP interfaces where appropriate |
 | PlanarMechanics | Planar multibody models, joints, force elements, wheels and gearboxes | BSD-3-Clause | Use as reference for mechanism and vehicle subsystem lessons and validated sample models |
 | Project Chrono | Vehicle dynamics, multibody and contact simulation | BSD-3-Clause | Optional desktop/remote simulation adapter for suspension, tyres, driveline and vehicle dynamics |
@@ -26,7 +26,7 @@ Do not claim a 2D teaching animation is a physical solver. Every activity identi
 ## Source and licence checks
 
 Before copying, vendoring, compiling or redistributing any code:
-- Inspect the exact repository LICENSE file and third-party dependency licences.
+- Inspect the exact repository LICENSE file and third-party dependency licences. If a repository has no accessible licence file, treat its code as not cleared for reuse until the owner confirms terms.
 - Pin the upstream repository URL, commit hash, release and checksum.
 - Preserve notices, attribution, copyright and required source-offer obligations.
 - Keep GPL/AGPL components as separate optional integrations unless distribution obligations have been reviewed.
