@@ -3,6 +3,7 @@ import re
 import shutil
 import subprocess
 import unittest
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -415,13 +416,13 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
 
 
     def test_cloudflare_preview_uses_isolated_d1_and_preview_ai_binding(self):
-        config = (ROOT / "cloudflare/wrangler.toml").read_text(encoding="utf-8")
-        self.assertIn("[previews.vars]", config)
-        self.assertIn('GITHUB_REPO = "wandabarangel-max/barangel-wonder"', config)
-        self.assertIn("[previews.ai]", config)
-        self.assertIn('database_name = "barangel-wonder-preview"', config)
-        self.assertIn('database_id = "9bb50062-2039-4707-941a-36c46e46729e"', config)
-        self.assertNotIn('database_id = "22be4df1-70ab-4335-a839-722426ad9d48"\n\n# Branch-preview', config)
+        config = tomllib.loads((ROOT / "cloudflare/wrangler.toml").read_text(encoding="utf-8"))
+        self.assertEqual(config["previews"]["vars"]["GITHUB_REPO"], "wandabarangel-max/barangel-wonder")
+        self.assertEqual(config["previews"]["ai"]["binding"], "AI")
+        self.assertEqual(config["d1_databases"][0]["database_id"], "22be4df1-70ab-4335-a839-722426ad9d48")
+        self.assertEqual(config["previews"]["d1_databases"][0]["database_name"], "barangel-wonder-preview")
+        self.assertEqual(config["previews"]["d1_databases"][0]["database_id"], "9bb50062-2039-4707-941a-36c46e46729e")
+        self.assertNotEqual(config["d1_databases"][0]["database_id"], config["previews"]["d1_databases"][0]["database_id"])
 
 
 if __name__ == "__main__":
