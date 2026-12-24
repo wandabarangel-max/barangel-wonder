@@ -22,3 +22,26 @@ binding = "AI"
 binding = "DB"
 database_name = "barangel-wonder"
 database_id = "22be4df1-70ab-4335-a839-722426ad9d48"
+
+# Branch-preview settings are deliberately isolated from production D1 data.
+[previews.vars]
+DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
+ALLOWED_MODELS = "@cf/meta/llama-3.1-8b-instruct-fp8-fast,@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+PROVIDER_ORDER = "workers-ai"
+GROQ_MODEL = "openai/gpt-oss-120b"
+OPENROUTER_MODEL = "openrouter/free"
+APP_ORIGIN = "https://wandabarangel-max.github.io"
+CORS_ORIGINS = "https://wandabarangel-max.github.io,https://barangel-wonder.vercel.app"
+SUPABASE_BUCKET = "wonder-files"
+SUPABASE_URL = "https://rtmunrftfusleufjitqs.supabase.co"
+CHAT_RATE_LIMIT_PER_MINUTE = "20"
+GITHUB_BRANCH = "main"
+GITHUB_REPO = "wandabarangel-max/barangel-wonder"
+
+[previews.ai]
+binding = "AI"
+
+[[previews.d1_databases]]
+binding = "DB"
+database_name = "barangel-wonder-preview"
+database_id = "9bb50062-2039-4707-941a-36c46e46729e"
