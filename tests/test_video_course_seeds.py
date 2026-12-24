@@ -35,12 +35,13 @@ class VideoCourseSeedTests(unittest.TestCase):
         self.assertIn("x.videoId&&", media)
         self.assertIn("Play inside Wonder", media)
         self.assertIn("ba-media-curated-videos", media)
+        self.assertIn("Playable engineering & technology lessons", media)
 
     def test_pwa_assets_are_refreshed_for_seeded_video_cards(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("barangel-media-network.js?v=23", index)
-        self.assertIn("bw-v122", worker)
+        self.assertIn("barangel-media-network.js?v=24", index)
+        self.assertIn("bw-v123", worker)
 
 
 if __name__ == "__main__":
