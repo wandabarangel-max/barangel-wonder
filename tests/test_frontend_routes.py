@@ -267,7 +267,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("ba_media_discovery_cache_v3", media)
         topics = media.split("const TOPICS=[", 1)[1].split(" ];", 1)[0]
         self.assertGreaterEqual(topics.count("["), 40)
-        self.assertIn("library target: <b>209+</b>", media)
+        self.assertIn("barAngel collection goal: <b>1,000+</b>", media)
         self.assertIn(".catch(()=>({results:{}}))", media)
         tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
         self.assertIn("data/barangel_channels.json?tv=", tv)
