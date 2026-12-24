@@ -55,10 +55,12 @@ def main() -> None:
             return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         prompt = str(example.get("prompt", ""))
         response = str(example.get("response", ""))
-        return f"User: {prompt}\\nAssistant: {response}{tokenizer.eos_token}"
+        return f"User: {prompt}\nAssistant: {response}{tokenizer.eos_token}"
 
     def tokenize(batch):
-        texts = [render(item) for item in batch]
+        count = len(next(iter(batch.values())))
+        rows = [{key: values[index] for key, values in batch.items()} for index in range(count)]
+        texts = [render(item) for item in rows]
         return tokenizer(texts, truncation=True, max_length=args.max_length)
 
     tokenized = dataset.map(tokenize, batched=True, remove_columns=dataset.column_names)
@@ -66,6 +68,7 @@ def main() -> None:
         args.base_model,
         torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
     )
+    model.config.use_cache = False
     targets = [part.strip() for part in args.target_modules.split(",") if part.strip()]
     model = get_peft_model(model, LoraConfig(
         r=8, lora_alpha=16, lora_dropout=0.05, bias="none",
