@@ -30,9 +30,10 @@ class MainActivity : Activity() {
     private val gold = Color.rgb(229, 190, 105)
     private val ivory = Color.rgb(246, 241, 229)
     private val muted = Color.rgb(181, 194, 205)
-    companion object { private const val REQUEST_WORKSHOP_GLB = 4102 }
+    companion object { private const val REQUEST_WORKSHOP_GLB = 4102; private const val REQUEST_MEDIA_LIBRARY = 4103 }
 
     private data class Destination(val id: String, val title: String, val description: String, val group: String)
+    private var activeDestinationId: String = "wonder"
     private val destinations = listOf(
         Destination("wonder", "Wonder AI", "Chat, models, APIs, memory, agents and AI tools", "INTELLIGENCE"),
         Destination("university", "barAngel Virtual University", "Courses, lessons, assessments and guided study", "LEARNING"),
@@ -67,19 +68,47 @@ class MainActivity : Activity() {
         startActivityForResult(intent, REQUEST_WORKSHOP_GLB)
     }
 
+    fun pickMediaFile() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Import media into Wonder AI?")
+            .setMessage("Only import files you own or have permission to use. Files are copied into this app's private storage and remain on this device. The limit is 100 MB per file.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Choose file") { _, _ ->
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf(
+                        "image/*", "video/*", "audio/*", "application/pdf",
+                        "text/plain", "model/gltf-binary"
+                    ))
+                }
+                startActivityForResult(intent, REQUEST_MEDIA_LIBRARY)
+            }.show()
+    }
+
     @Deprecated("Android document-picker callback retained for minSdk compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQUEST_WORKSHOP_GLB || resultCode != RESULT_OK) return
+        if (resultCode != RESULT_OK) return
         val uri: Uri = data?.data ?: return
-        runCatching { FilamentModelStore.importGlb(this, uri) }
-            .onSuccess {
-                Toast.makeText(this, "GLB imported into your private engineering library.", Toast.LENGTH_LONG).show()
-                showDestination(destinations[3])
-            }
-            .onFailure {
-                Toast.makeText(this, "Model import failed: ${it.message}", Toast.LENGTH_LONG).show()
-            }
+        when (requestCode) {
+            REQUEST_WORKSHOP_GLB -> runCatching { FilamentModelStore.importGlb(this, uri) }
+                .onSuccess {
+                    Toast.makeText(this, "GLB imported into your private engineering library.", Toast.LENGTH_LONG).show()
+                    showDestination(destinations.first { it.id == "workshops" })
+                }
+                .onFailure {
+                    Toast.makeText(this, "Model import failed: ${it.message}", Toast.LENGTH_LONG).show()
+                }
+            REQUEST_MEDIA_LIBRARY -> runCatching { WonderMediaStore.importUri(this, uri) }
+                .onSuccess { item ->
+                    Toast.makeText(this, "Added ${item.title} to your private media library.", Toast.LENGTH_LONG).show()
+                    destinations.firstOrNull { it.id == activeDestinationId }?.let { showDestination(it) }
+                }
+                .onFailure {
+                    Toast.makeText(this, "Media import failed: ${it.message}", Toast.LENGTH_LONG).show()
+                }
+        }
     }
 
     private fun background(color: Int, radius: Float = 18f) = GradientDrawable().apply {
@@ -682,6 +711,7 @@ class MainActivity : Activity() {
     }
 
     private fun showDestination(item: Destination) {
+        activeDestinationId = item.id
         val body = column()
         body.addView(text("BARANGEL  /  ${item.group}", 10f, gold, true))
         body.addView(text(item.title, 27f, ivory, true).apply { setPadding(0, 7, 0, 5) })
@@ -763,6 +793,8 @@ class MainActivity : Activity() {
                     listOf("Brief", "References", "Draft", "Create", "Review", "Publish"),
                     panel, ivory, gold, muted
                 ))
+                addHeading(body, "MY MEDIA")
+                body.addView(MediaLibraryView.build(this, panel, ivory, gold, muted))
             }
             "shamayim" -> {
                 addHeading(body, "SHAMAYIM · FAITH, WISDOM & CREATIVE PURPOSE")
@@ -880,6 +912,8 @@ class MainActivity : Activity() {
                     "The canonical barAngel knowledge, university curriculum and practical-course catalogue are embedded in the Rust core.")
                 addCard(body, "Media and documents",
                     "The private media pack and image cache store downloaded resources for offline use. Search indexing and document import are next.")
+                addHeading(body, "MY MEDIA & OFFLINE FILES")
+                body.addView(MediaLibraryView.build(this, panel, ivory, gold, muted))
                 addHeading(body, "OPEN-SOURCE SOFTWARE & LICENCES")
                 body.addView(OpenSourceNoticesView.build(this, panel, ivory, gold, muted))
             }
