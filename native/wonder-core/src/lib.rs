@@ -274,3 +274,14 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeDr
     };
     env.new_string(response).map(|value| value.into_raw()).unwrap_or(std::ptr::null_mut())
 }
+
+/// Return the offline 3D workshop project packs to the native Android learning screen.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeThreeDWorkshopCatalogJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+) -> jni::sys::jstring {
+    let response = crate::content::three_d_workshop_catalog_json();
+    env.new_string(response).map(|value| value.into_raw()).unwrap_or(std::ptr::null_mut())
+}
