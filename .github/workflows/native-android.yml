@@ -58,8 +58,10 @@ jobs:
       - name: Test portable Rust core
         run: cargo test --manifest-path native/wonder-core/Cargo.toml
 
-      - name: Validate bundled learning and engineering data with Python
-        run: python3 tools/validate_wonder_content.py
+      - name: Compile Python AI Lab tools and validate bundled content
+        run: |
+          python3 -m py_compile tools/validate_wonder_content.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py
+          python3 tools/validate_wonder_content.py
 
       - name: Build Rust JNI libraries for Android ABIs
         working-directory: native/wonder-core
