@@ -397,7 +397,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("window.BAUniversityVisualMedia", app)
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
-        self.assertIn("app.js?v=10", index)
+        self.assertIn("app.js?v=11", index)
         self.assertIn("bw-v113", worker)
 
 
