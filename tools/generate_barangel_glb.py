@@ -226,7 +226,20 @@ def build_glb(model: Model, output: Path):
     glb += struct.pack("<I4s",len(binary),b"BIN\\x00") + binary
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_bytes(glb)
-    return len(nodes),len(glb)
+    written = output.read_bytes()
+    magic, version, declared_length = struct.unpack_from("<4sII", written, 0)
+    json_length, json_type = struct.unpack_from("<I4s", written, 12)
+    require_valid = magic == b"glTF" and version == 2 and declared_length == len(written)
+    if not require_valid or json_type != b"JSON":
+        raise ValueError(f"Invalid GLB container generated for {model.title}")
+    parsed = json.loads(written[20:20 + json_length].decode("utf-8"))
+    if len(parsed.get("nodes", [])) != len(nodes) or not parsed.get("meshes"):
+        raise ValueError(f"GLB mesh/node validation failed for {model.title}")
+    bin_header = 20 + json_length
+    bin_length, bin_type = struct.unpack_from("<I4s", written, bin_header)
+    if bin_type != b"BIN\\x00" or bin_header + 8 + bin_length != len(written):
+        raise ValueError(f"GLB binary chunk validation failed for {model.title}")
+    return len(nodes),len(written)
 
 
 def main():
