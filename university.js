@@ -104,7 +104,7 @@
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
         <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
       </div></section>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn" id="u-ai-directory">AI directory</button></div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
@@ -143,6 +143,7 @@
     $('#u-fac').onclick = faculty;
     $('#u-resources').onclick = resources;
     $('#u-ai-directory').onclick = aiDirectory;
+    $('#u-mechanical').onclick = mechanicalSchool;
   }
   function $$tabs(root, t) { root.querySelectorAll('#u-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 
@@ -181,6 +182,35 @@
       await BW.db.put('flash', upd); i++; draw();
     });
     draw();
+  }
+
+  async function mechanicalSchool() {
+    let catalogue;
+    try {
+      const response = await fetch('/data/mechanical_engineering_craft_school.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      catalogue = await response.json();
+    } catch (error) {
+      BW.toast('Mechanical course library could not load. Check your connection and retry.');
+      return;
+    }
+    const tracks = (catalogue.tracks || []).map(t => `<article class="card"><b>${esc(t.title)}</b><p class="mut">${esc(t.focus)}</p></article>`).join('');
+    const domains = (catalogue.domains || []).map((d, i) => `<article class="mod ba-lesson-card"><div class="ba-lesson-image" role="img" aria-label="${esc(d.title)} course visual"><span>MECHANICAL · ${String(i + 1).padStart(2, '0')}</span></div><div class="ba-lesson-copy"><div class="mi"><b>${esc(d.title)}</b><small class="mut">${esc(d.practice || 'Applied engineering study')}</small></div><button class="btn sm gold" data-mech-domain="${esc(d.id)}">Explore topics</button></div></article>`).join('');
+    const skills = (catalogue.craft_skills || []).map(s => `<span class="badge">${esc(s)}</span>`).join(' ');
+    const projects = (catalogue.project_ladder || []).map(p => `<article class="card"><b>${esc(p.title)}</b><small class="mut">${esc(p.level)}</small><ul>${(p.deliverables || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+    const sheet = BW.sheet(`<section class="ba-curriculum"><span class="badge">BARANGEL · PRACTICAL ENGINEERING</span><h2 class="gold">${esc(catalogue.title)}</h2><p class="mut">${esc(catalogue.philosophy)}</p><h3>Four learning pathways</h3><div class="grid">${tracks}</div><h3>Mechanical engineering domains</h3><div class="grid">${domains}</div><h3>Craftsmanship skills</h3><div class="list">${skills}</div><h3>Project ladder</h3><div class="grid">${projects}</div><p class="mut">${esc(catalogue.safety_policy)}</p></section>`);
+    hydrateCourseImages(sheet, 'Mechanical Engineering Technology');
+    sheet.addEventListener('click', e => {
+      const button = e.target.closest('[data-mech-domain]');
+      if (!button) return;
+      const domain = (catalogue.domains || []).find(d => d.id === button.dataset.mechDomain);
+      if (!domain) return;
+      const detail = BW.sheet(`<h3 class="gold">${esc(domain.title)}</h3><p>${esc(domain.practice || '')}</p><h4>Topics to master</h4><ul>${(domain.topics || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="mut">Use the Engineer, Technologist, Technician or Craftsman tutor to turn this domain into a complete visual lesson and practical task.</p><button class="btn gold" id="mech-study">Start guided lesson</button>`);
+      detail.querySelector('#mech-study').onclick = () => {
+        detail.close();
+        BW.ask('Teach the complete mechanical engineering and craftsmanship domain: ' + domain.title + '. Include all these topics: ' + (domain.topics || []).join('; ') + '. Explain from first principles, then show the real process, tools, materials, measurements, defects, repairs, tests, labelled diagrams, 3D/CAD ideas, simulations, video/image search terms and a safe practical project. Give Engineer, Technologist, Technician and Craftsman perspectives.', { mode: 'study' });
+      };
+    });
   }
 
   function resources() {
