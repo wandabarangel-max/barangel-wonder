@@ -41,18 +41,18 @@ object ProjectWorkspaceView {
             textSize = 11f; setTextColor(muted); setPadding(0, 6, 0, 12)
         })
 
-        fun field(hintText: String, minLines: Int, singleLine: Boolean = false) =
+        fun field(hintText: String, minimumLines: Int, singleLine: Boolean = false) =
             EditText(context).apply {
                 hint = hintText
                 setHintTextColor(muted)
                 setTextColor(ivory)
                 textSize = 13f
                 setPadding(12, 10, 12, 10)
-                minHeight = if (singleLine) 48 else minLines * 42
+                minHeight = if (singleLine) 48 else minimumLines * 42
                 setSingleLine(singleLine)
                 if (!singleLine) {
-                    minLines = minLines
-                    maxLines = minLines + 2
+                    this.minLines = minimumLines
+                    maxLines = minimumLines + 2
                     gravity = Gravity.TOP or Gravity.START
                     inputType = android.text.InputType.TYPE_CLASS_TEXT or
                         android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
