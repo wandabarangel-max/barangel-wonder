@@ -306,6 +306,13 @@ class MainActivity : Activity() {
                     check(LocalModelDownloader.verifyFile(file, model)) {
                         "The saved model failed its exact size or SHA-256 check. Download it again."
                     }
+                    val activityManager = getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+                    val memoryInfo = android.app.ActivityManager.MemoryInfo()
+                    activityManager.getMemoryInfo(memoryInfo)
+                    val availableMiB = memoryInfo.availMem / (1024L * 1024L)
+                    check(availableMiB >= 750L) {
+                        "Only $availableMiB MiB RAM is currently available. Close other apps and retry; the offline model needs at least 750 MiB free."
+                    }
                     val loaded = WonderNativeBridge.loadLocalModel(file.absolutePath, 1024)
                     check(loaded.optBoolean("ready", false)) {
                         loaded.optString("error", "llama.cpp could not load the model.")
@@ -370,7 +377,11 @@ class MainActivity : Activity() {
             )
         }
 
-        if (WonderNativeBridge.isLocalModelReady) {
+        if (!WonderNativeBridge.localInferenceSupported) {
+            button.isEnabled = false
+            button.text = "64-BIT DEVICE REQUIRED"
+            status.text = "Local GGUF inference requires arm64-v8a or x86_64. Remote AI chat remains available."
+        } else if (WonderNativeBridge.isLocalModelReady) {
             button.text = "OFFLINE MODEL READY · UNLOAD"
             status.text = "Loaded in RAM · available for offline chat."
             button.setOnClickListener {
