@@ -8,30 +8,20 @@ object WonderCoreBridge {
     }.getOrDefault(false)
 
     @JvmStatic private external fun nativeCoreStatus(connectivity: String): String
-
     @JvmStatic private external fun nativeCourseCatalogJson(): String
-
     @JvmStatic private external fun nativeLoveWorldCatalogJson(): String
-
     @JvmStatic private external fun nativeMechanicalCraftCatalogJson(): String
+    @JvmStatic private external fun nativeGearPairJson(driverTeeth: Int, drivenTeeth: Int, inputRpm: Double, inputTorqueNm: Double): String
+    @JvmStatic private external fun nativeDropTestJson(heightM: Double): String
 
-    fun courseCatalogJson(): String {
-        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
-        return nativeCourseCatalogJson()
-    }
+    private fun ensureLoaded() { check(loaded) { "libwonder_core.so is not packaged for this device ABI" } }
 
-    fun loveWorldCatalogJson(): String {
-        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
-        return nativeLoveWorldCatalogJson()
+    fun courseCatalogJson(): String { ensureLoaded(); return nativeCourseCatalogJson() }
+    fun loveWorldCatalogJson(): String { ensureLoaded(); return nativeLoveWorldCatalogJson() }
+    fun mechanicalCraftCatalogJson(): String { ensureLoaded(); return nativeMechanicalCraftCatalogJson() }
+    fun gearPairJson(driverTeeth: Int, drivenTeeth: Int, inputRpm: Double, inputTorqueNm: Double): String {
+        ensureLoaded(); return nativeGearPairJson(driverTeeth, drivenTeeth, inputRpm, inputTorqueNm)
     }
-
-    fun mechanicalCraftCatalogJson(): String {
-        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
-        return nativeMechanicalCraftCatalogJson()
-    }
-
-    fun status(connectivity: String): String {
-        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
-        return nativeCoreStatus(connectivity)
-    }
+    fun dropTestJson(heightM: Double): String { ensureLoaded(); return nativeDropTestJson(heightM) }
+    fun status(connectivity: String): String { ensureLoaded(); return nativeCoreStatus(connectivity) }
 }
