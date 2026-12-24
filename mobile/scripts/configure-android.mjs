@@ -127,4 +127,4 @@ if (!gradle.includes("src/main/cpp/CMakeLists.txt")) {
   gradle += "\n" + nativeGradle;
   await writeFile(gradlePath, gradle, 'utf8');
 }
-\nconsole.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
+console.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
