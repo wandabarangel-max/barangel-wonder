@@ -3,7 +3,7 @@
 //! their current contents into the Rust library at compile time.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses }
+pub enum ResourceKind { Knowledge, Curriculum, PracticalCourses, LoveWorld }
 
 #[derive(Clone, Copy, Debug)]
 pub struct EmbeddedResource {
@@ -35,6 +35,13 @@ pub const RESOURCES: &[EmbeddedResource] = &[
         kind: ResourceKind::PracticalCourses,
         media_policy: "Practical course sequences embedded; downloadable video and image packs remain licence-aware.",
         json: include_str!("../../../data/barangel_project_courses.json"),
+    },
+    EmbeddedResource {
+        id: "loveworld-courses",
+        title: "LoveWorld Teaching and Truth Studies",
+        kind: ResourceKind::LoveWorld,
+        media_policy: "Official links and guided study metadata embedded for offline browsing; streamed teachings require network access.",
+        json: include_str!("../../../data/loveworld_courses.json"),
     },
 ];
 
@@ -113,6 +120,10 @@ pub fn course_summaries() -> Result<Vec<CourseSummary>, serde_json::Error> {
     Ok(output)
 }
 
+pub fn love_world_catalog_json() -> &'static str {
+    resource_by_id("loveworld-courses").map(|resource| resource.json).unwrap_or("{\"courses\":[]}")
+}
+
 pub fn embedded_bytes() -> usize {
     RESOURCES.iter().map(|resource| resource.json.len()).sum()
 }
@@ -131,9 +142,10 @@ mod tests {
 
     #[test]
     fn canonical_learning_libraries_are_embedded() {
-        assert_eq!(RESOURCES.len(), 3);
+        assert_eq!(RESOURCES.len(), 4);
         assert!(resource_by_id("university-curriculum").unwrap().json.contains("Mechanical"));
         assert!(resource_by_id("practical-courses").unwrap().json.to_lowercase().contains("agricultural"));
+        assert!(resource_by_id("loveworld-courses").unwrap().json.contains("Truth, Science & Philosophy"));
         assert!(embedded_bytes() > 10_000);
     }
 
