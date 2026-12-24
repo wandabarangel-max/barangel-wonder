@@ -45,7 +45,22 @@
   ['Textiles, leather & ceramics','textile craft leatherwork pottery ceramics kiln making traditional practical skills'],
   ['African engineering heritage','African indigenous engineering metallurgy water management architecture craft documentary'],
   ['Bible-era materials & craftsmanship','Bible history ancient metallurgy carpentry stone masonry textile craftsmanship construction'],
-  ['Nations & civilizations','world geography African nations country histories civilizations culture infrastructure economy development energy transport trade']
+  ['Nations & civilizations','world geography African nations country histories civilizations culture infrastructure economy development energy transport trade'],
+  ['Engine diagnostics & testing','automotive engine diagnostics compression test leak down test scan tool fault finding workshop practical tutorial'],
+  ['Fuel injection & engine management','petrol diesel fuel injection common rail ECU sensors ignition timing diagnostics practical course'],
+  ['Electric vehicles & hybrid powertrains','electric vehicle motor inverter battery BMS hybrid drivetrain teardown repair course'],
+  ['Industrial automation & PLC','PLC programming ladder logic industrial sensors actuators control panels automation workshop'],
+  ['Electronics & embedded systems','electronics circuit design soldering Arduino microcontrollers embedded systems practical projects'],
+  ['3D printing & additive manufacturing','3D printing FDM resin slicing CAD additive manufacturing workshop tutorial'],
+  ['Metallurgy & heat treatment','metallurgy steel microstructure heat treatment quenching tempering hardness testing practical course'],
+  ['Machine design & mechanisms','machine design gears linkages bearings shafts couplings mechanisms design calculation tutorial'],
+  ['CAD CAM CAE & simulation','FreeCAD CAD CAM CAE finite element analysis simulation engineering practical course'],
+  ['Energy experiments & measurement','energy harvesting measurement experiments generators batteries solar power independent replication'],
+  ['Water treatment & sanitation','water treatment filtration sanitation water quality testing practical engineering course'],
+  ['Food processing machinery','food processing equipment milling drying pressing packaging machinery fabrication project'],
+  ['Construction materials & testing','concrete materials testing aggregates bricks soil compaction construction practical course'],
+  ['Technical self-tutor lessons','engineering self study tutorial lesson worked examples step by step practice questions'],
+  ['Machine animation & cutaways','animated mechanical systems engine gearbox pump turbine cutaway working principle explainer']
  ];
 
  const SUBJECT_PATHS=[
@@ -65,7 +80,18 @@
   ['African technology & craft','African indigenous technology craft engineering traditional making practical documentary'],
   ['Animated explainers','animated engineering science technology explainers mechanisms simulations'],
   ['Complete build projects','engineering project from design to prototype CAD fabrication testing documentary'],
-  ['Nations & civilizations','world geography African nations country studies history economy infrastructure energy trade']
+  ['Nations & civilizations','world geography African nations country studies history economy infrastructure energy trade'],
+  ['Automotive diagnostics','automotive engine diagnostics fault finding compression test fuel injection practical course'],
+  ['Electric vehicles','electric vehicle motors batteries inverters hybrid powertrain practical course'],
+  ['Industrial automation','PLC industrial automation sensors actuators robotics manufacturing tutorials'],
+  ['Electronics & embedded','electronics circuits Arduino microcontrollers embedded systems projects'],
+  ['Machining & CNC','lathe milling CNC programming CAM workshop practical course'],
+  ['Materials & metallurgy','materials science metallurgy heat treatment testing failure analysis course'],
+  ['Water & agricultural systems','water pumps irrigation agricultural machinery practical projects'],
+  ['3D printing','3D printing additive manufacturing CAD slicing workshop tutorials'],
+  ['Engineering project studio','engineering invention design prototype fabrication testing complete projects'],
+  ['Documentary & history','engineering technology documentary industrial history African invention'],
+  ['Self-tutor and revision','engineering self tutor lessons worked examples quizzes revision course']
  ];
 
  const saved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(_){return[]}};
@@ -78,7 +104,7 @@
  function build(root){
   if(!root||root.querySelector('#ba-media-network'))return;
   const section=document.createElement('section');section.id='ba-media-network';section.className='ba-media-network';
-  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL ENGINEERING & LEARNING MEDIA</span><h2>Watch, explore and build</h2><p>Discover practical engineering lessons, full course lectures, hands-on builds, animated explainers, manufacturing demonstrations and technology documentaries. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
+  section.innerHTML='<div class="ba-media-network-head"><div><span class="ba-media-network-kicker">BARANGEL ENGINEERING & LEARNING MEDIA</span><h2>Watch, explore and build</h2><p>Discover practical engineering lessons, full course lectures, hands-on builds, animated explainers, manufacturing demonstrations and technology documentaries. Open and play supported videos here, or continue at the original publisher.</p></div><span class="badge">CONNECTED MEDIA</span></div><div class="ba-media-tabs" role="tablist"><button type="button" class="on" data-ba-media-tab="videos">Videos</button><button type="button" data-ba-media-tab="courses">Courses</button><button type="button" data-ba-media-tab="gallery">Gallery</button><button type="button" data-ba-media-tab="books">Books</button><button type="button" data-ba-media-tab="learning">Learning library</button><button type="button" data-ba-media-tab="images">Visuals</button><button type="button" data-ba-media-tab="projects">Guided projects</button><button type="button" data-ba-media-tab="channels">Sources</button><button type="button" data-ba-media-tab="saved">Saved media</button></div><div id="ba-media-panel"></div>';
   root.appendChild(section);section.addEventListener('click',onClick);showTab(section,'videos');
  }
  function resourceCards(rows){
@@ -157,47 +183,79 @@
    return '<article class="ba-media-card"><img class="ba-media-thumb'+(thumb?'':' ba-media-thumb-generated')+'" loading="lazy" src="'+esc(art)+'" data-ba-generated-title="'+esc(x.title||'Video lesson')+'" data-ba-generated-description="'+esc(x.snippet||'')+'" data-ba-generated-topic="'+esc(query||'')+'" alt="Custom engineering thumbnail for '+esc(x.title||'Video lesson')+'">'+'<div class="ba-media-resource-type">'+esc(String(x.source||'video').replace(/_/g,' '))+'</div><h3>'+esc(x.title||'Video lesson')+'</h3><p>'+esc(x.snippet||x.channel_name||query||'Educational video resource')+'</p><div class="ba-media-card-actions">'+play+(url?'<button class="btn sm" data-ba-media-open-browser="'+esc(url)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'">Open in Wonder Browser</button>':'')+'<button class="btn sm" data-ba-media-study-url="'+esc(url||embed)+'" data-ba-media-study-title="'+esc(x.title||'Video lesson')+'" data-ba-media-study-topic="'+esc(query||'')+'" data-ba-media-study-source="'+esc(x.source||x.platform||'')+'">Study with Wonder AI</button>'+(url?'<a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Publisher source ↗</a>':'')+(isYT?'<button class="btn sm" data-ba-media-save-video="'+esc(x.id)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save lesson</button>':'<button class="btn sm" data-ba-media-save-url="'+esc(url||embed)+'" data-ba-media-title="'+esc(x.title||'Video lesson')+'" data-ba-media-topic="'+esc(query||'')+'">Save</button>')+'</div>'+(x.rights_note?'<p class="ba-media-note">'+esc(x.rights_note)+'</p>':'')+'</article>';
   }).join(''):'<div class="ba-media-empty">No matching educational videos were returned by the connected sources. Try another topic or refresh the discovery catalogue.</div>';
   bindGeneratedThumbnailFallbacks(box);
-  box.insertAdjacentHTML('afterbegin','<p class="ba-media-note">Distinct educational media found in this discovery batch: <b>'+unique.length+'</b> · library target: <b>209+</b>. Results include supported video platforms and social video sources; playback restrictions remain with each publisher.</p>');
+  box.insertAdjacentHTML('afterbegin','<p class="ba-media-note">Distinct video records in this discovery set: <b>'+unique.length+'</b> · barAngel collection goal: <b>1,000+</b>. This is a live discovery target, not a claim that 1,000 videos have already been verified. Existing videos remain in the previous cache and are merged into the expanded collection.</p>');
   if(visible.length<unique.length)box.insertAdjacentHTML('beforeend','<div class="ba-media-load-more"><button type="button" class="btn gold" data-ba-media-more>Load more videos ('+visible.length+' of '+unique.length+')</button></div>');
   else if(unique.length)box.insertAdjacentHTML('beforeend','<p class="ba-media-note">Showing all '+unique.length+' matching video resources from the current discovery results.</p>');
  }
  async function discoverRecommendations(section,force=false){
   const box=$('#ba-media-recommendations',section);if(!box)return;
-  const key='ba_media_discovery_cache_v4',ttl=6*60*60*1000;
-  let cached=[];try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
-  if(!force&&Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl){
-   renderVideoRows(cached,box,'barAngel study preferences');return;
-  }
-  box.innerHTML='<div class="ba-media-empty">barAngel Discovery Agent is checking connected educational video sources…</div>';
-  const queries=TOPICS;
+  const key='ba_media_discovery_cache_v5',legacyKey='ba_media_discovery_cache_v4',ttl=6*60*60*1000;
+  let cached=[],legacy=[];
+  try{cached=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
+  try{legacy=JSON.parse(localStorage.getItem(legacyKey)||'[]')}catch(_){}
+  const fresh=Array.isArray(cached)&&cached.length&&Date.now()-Number(cached[0]._cachedAt||0)<ttl;
+  if(!force&&fresh&&cached.length>=1000){renderVideoRows(cached,box,'barAngel canon video collection');return;}
+  // Preserve and merge the earlier catalogue; never clear the user's previous discovery set.
+  const prior=[...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(cached)?cached:[])];
+  box.innerHTML='<div class="ba-media-empty">barAngel Discovery Agents are expanding the existing video collection toward 1,000+ distinct resources…</div>';
+  const queries=TOPICS,results=prior.slice();
   try{
-   const results=[];
-   // Keep the federated search load controlled: several concurrent queries can
-   // otherwise multiply into hundreds of outbound provider requests.
    for(let i=0;i<queries.length;i+=3){
     const batch=await Promise.all(queries.slice(i,i+3).map(async t=>{
-     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' practical hands-on workshop demonstration step-by-step build repair tutorial animation simulation')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
+     const data=await BW.api('/api/content/search?q='+encodeURIComponent(t[1]+' practical hands-on workshop demonstration step-by-step build repair tutorial animation simulation documentary full course')+'&src=all',{timeout:60000}).catch(()=>({results:{}}));
      return Object.values(data.results||{}).flat().map(x=>({...x,_topic:t[0]}));
     }));
     results.push(...batch);
-    box.innerHTML='<div class="ba-media-empty">Discovery Agent is gathering subject groups '+Math.min(i+3,queries.length)+' of '+queries.length+' across the connected video sources…</div>';
+    box.innerHTML='<div class="ba-media-empty">Discovery Agents are gathering '+Math.min(i+3,queries.length)+' of '+queries.length+' canon subjects across connected video sources… Previous discoveries are being preserved.</div>';
    }
-   const merged=results.flat(),unique=[],seen=new Set();
-   merged.forEach(x=>{const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||''),kind=String(x.kind||'').toLowerCase();if(!id&&!embed&&!isVideoResult(x))return;const key=id||embed||url;if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic),_cachedAt:Date.now()});}});
-   const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8: /biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
-   unique.forEach(x=>{x.score=scoreVideo(x,x._topic)+priority(x);});
+   const unique=[],seen=new Set();
+   results.forEach(x=>{
+    const id=ytId(x),embed=safe(x.embed_url||''),url=safe(x.url||'');
+    if(!id&&!embed&&!isVideoResult(x))return;
+    const key=id||embed||url;
+    if(key&&!seen.has(key)){seen.add(key);unique.push({...x,id,embed_url:embed,score:scoreVideo(x,x._topic||x.title),_cachedAt:Date.now()});}
+   });
+   const priority=x=>/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|python|manufacturing/i.test(String(x._topic||'')+' '+String(x.title||''))?8:/biology|earth|water|space|craft|african|bible|history|documentary/i.test(String(x._topic||''))?3:0;
+   unique.forEach(x=>{x.score=scoreVideo(x,x._topic||'')+priority(x);});
    unique.sort((a,b)=>b.score-a.score);
-   try{localStorage.setItem(key,JSON.stringify(unique.slice(0,240)))}catch(_){}
-   renderVideoRows(unique,box,'barAngel engineering learning');
+   const compact=unique.slice(0,1200).map(x=>({
+    id:x.id||'',title:String(x.title||'').slice(0,240),url:safe(x.url||''),source:x.source||'',kind:x.kind||'video',
+    platform:x.platform||'',embed_url:safe(x.embed_url||''),thumb:safe(x.thumb||x.thumbnail||x.image_url||''),
+    snippet:String(x.snippet||x.description||'').slice(0,420),channel_name:String(x.channel_name||'').slice(0,120),
+    _topic:String(x._topic||'').slice(0,100),score:Number(x.score||0),_cachedAt:Date.now()
+   }));
+   try{localStorage.setItem(key,JSON.stringify(compact));}
+   catch(_){try{localStorage.setItem(key,JSON.stringify(compact.slice(0,900)));}catch(__){try{localStorage.setItem(key,JSON.stringify(compact.slice(0,600)));}catch(___) {}}}
+   renderVideoRows(unique,box,'barAngel canon engineering and technology');
   }catch(_){
-   box.innerHTML='<div class="ba-media-empty">The Discovery Agent could not reach the multi-source video search service. Your saved resources and course library remain available; use Refresh when connected.</div>';
+   if(prior.length)renderVideoRows(prior,box,'barAngel preserved video collection');
+   else box.innerHTML='<div class="ba-media-empty">The Discovery Agents could not reach the multi-source video search service. Your existing saved media, course library and previous discovery cache remain available; retry when connected.</div>';
   }
  }
  function showTab(section,tab){
   const panel=$('#ba-media-panel',section);if(!panel)return;
   section.querySelectorAll('[data-ba-media-tab]').forEach(b=>b.classList.toggle('on',b.dataset.baMediaTab===tab));
+  if(tab==='courses'){
+   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL VIRTUAL UNIVERSITY · CANON</span><h3>Ordered courses, books, lectures and practical pathways</h3><p>Twenty structured pathways, 120 ordered modules and free learning sources. Each module launches a focused video search; the course tutor builds a complete self-study lesson.</p></div><span class="badge">20 PATHWAYS</span></div><div class="ba-course-catalog-tools"><input id="ba-course-catalog-search" type="search" placeholder="Find a course, skill or project…"><div id="ba-course-catalog-filters" class="ba-media-format-row"></div></div><div id="ba-course-catalog-grid" class="ba-course-catalog-grid"><div class="ba-media-empty">Loading the barAngel course atlas…</div></div>';
+   fetch('data/barangel_course_catalog.json?catalog=1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Course catalogue unavailable');return r.json();}).then(data=>{
+    const grid=$('#ba-course-catalog-grid',panel),filters=$('#ba-course-catalog-filters',panel),search=$('#ba-course-catalog-search',panel);
+    if(!grid)return;
+    const rows=Array.isArray(data.courses)?data.courses:[];let active='All';
+    const cats=['All',...new Set(rows.map(x=>x.category).filter(Boolean))];
+    filters.innerHTML=cats.map((x,i)=>'<button type="button" class="ba-media-format-chip '+(i===0?'on':'')+'" data-ba-course-filter="'+esc(x)+'">'+esc(x)+'</button>').join('');
+    const draw=()=>{
+     const q=(search.value||'').toLowerCase().trim();
+     const shown=rows.filter(c=>(active==='All'||c.category===active)&&(!q||[c.title,c.category,c.level,c.description,...(c.modules||[]).map(m=>m.title)].join(' ').toLowerCase().includes(q)));
+     grid.innerHTML=shown.length?shown.map(c=>'<article class="ba-course-catalog-card" data-course-category="'+esc(c.category)+'"><img src="'+esc(c.thumbnail||'assets/practical/technology.svg')+'" loading="lazy" alt="'+esc(c.title)+' course thumbnail"><div class="ba-course-catalog-body"><div class="ba-media-resource-type">'+esc(c.category)+' · '+esc(c.level)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><details><summary>Ordered modules ('+(c.modules||[]).length+')</summary><ol class="ba-course-module-list">'+(c.modules||[]).map(m=>'<li><span>'+esc(m.title)+'</span><button type="button" class="btn sm" data-ba-course-video="'+esc(m.videoQuery||c.videoQuery)+'">Find videos</button></li>').join('')+'</ol></details><div class="ba-course-catalog-actions"><button type="button" class="btn gold sm" data-ba-course-videos="'+esc(c.videoQuery)+'">Course video series</button><button type="button" class="btn sm" data-ba-course-tutor="'+esc(c.id)+'">Self-tutor</button><button type="button" class="btn sm" data-ba-course-source="'+esc(c.resources?.[0]?.url||'')+'" data-ba-course-source-title="'+esc(c.resources?.[0]?.title||'Free course source')+'">Free course / book</button></div></div></article>').join(''):'<div class="ba-media-empty">No courses match this filter. Try another category or search term.</div>';
+    };
+    draw();search.oninput=draw;
+    filters.onclick=e=>{const b=e.target.closest('[data-ba-course-filter]');if(!b)return;active=b.dataset.baCourseFilter;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();};
+    panel._baCourseRows=rows;
+   }).catch(()=>{$('#ba-course-catalog-grid',panel).innerHTML='<div class="ba-media-empty">The course atlas could not load. Your original University curriculum remains available.</div>';});
+   return;
+  }
   if(tab==='videos'){
-   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL STUDY-FIRST MEDIA</span><h3>Ready-to-play lessons by subject, course and skill</h3><p>Choose a subject or practical skill to load matching video lessons, animated explainers, complete courses and project demonstrations from connected learning sources. Results open in the built-in player when the publisher permits embedding.</p></div><button class="btn gold sm" data-ba-media-refresh>Refresh recommendations</button></div><div class="ba-media-pathway-grid">'+SUBJECT_PATHS.map(x=>'<button type="button" class="ba-media-pathway" data-ba-media-topic="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Find lessons, animations & practical videos</small></button>').join('')+'</div><div class="ba-media-card-grid ba-media-study-sources"><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · UNIVERSITY LECTURES</div><h3>MIT OpenCourseWare</h3><p>University lecture videos, notes, assignments and exams. A strong first choice for focused study without a social-video feed.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://ocw.mit.edu/" data-ba-media-title="MIT OpenCourseWare">Open courses</button><a class="btn sm" href="https://www.youtube.com/@mitocw" target="_blank" rel="noopener noreferrer">Video channel ↗</a></div></article><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · ENGINEERING COURSES</div><h3>NPTEL / IIT courses</h3><p>Structured engineering courses with lectures and learning materials. Use the course site as the first stop.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://nptel.ac.in/courses" data-ba-media-title="NPTEL Courses">Open courses</button></div></article><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · OPEN UNIVERSITY</div><h3>OpenLearn</h3><p>Free Open University learning materials across engineering, science, mathematics and technology.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://www.open.edu/openlearn/science-maths-technology" data-ba-media-title="OpenLearn Science Maths and Technology">Open courses</button></div></article></div><div class="ba-media-card-grid" id="ba-media-recommendations"><div class="ba-media-empty">Preparing approved video recommendations…</div></div><form class="ba-media-search" id="ba-media-video-form"><input id="ba-media-video-query" type="search" placeholder="Search: fluid mechanics, engine cooling, CAD, Python…" required><button class="btn gold">Find video lessons</button></form><div class="ba-media-card-grid" id="ba-media-video-results"></div><p class="ba-media-note">Ad limitation: Wonder adds no ads to these cards or its own player interface. YouTube and other external publishers control adverts inside their players; Wonder cannot reliably remove or block those. Use the university course links above when you want to avoid ad-supported video platforms.</p>';
+   panel.innerHTML='<div class="ba-media-feed-head"><div><span class="ba-media-network-kicker">BARANGEL STUDY-FIRST MEDIA</span><h3>Ready-to-play lessons by subject, course and skill</h3><p>Choose a subject or practical skill to load matching video lessons, animated explainers, complete courses and project demonstrations from connected learning sources. Results open in the built-in player when the publisher permits embedding.</p></div><button class="btn gold sm" data-ba-media-refresh>Refresh recommendations</button></div><div class="ba-media-pathway-grid">'+SUBJECT_PATHS.map(x=>'<button type="button" class="ba-media-pathway" data-ba-media-topic="'+esc(x[1])+'"><b>'+esc(x[0])+'</b><small>Find lessons, animations & practical videos</small></button>').join('')+'</div><div class="ba-media-format-section"><b>Choose video learning format</b><div class="ba-media-format-row"><button type="button" class="ba-media-format-chip" data-ba-media-format="full course lecture series university lessons syllabus">Full course lectures</button><button type="button" class="ba-media-format-chip" data-ba-media-format="hands-on workshop practical demonstration tools setup safety">Practical workshop</button><button type="button" class="ba-media-format-chip" data-ba-media-format="step by step tutorial how to repair assemble machine">Step-by-step tutorials</button><button type="button" class="ba-media-format-chip" data-ba-media-format="engineering technology documentary factory history invention">Documentaries</button><button type="button" class="ba-media-format-chip" data-ba-media-format="animated explainer 3D cutaway simulation visual lesson">Animated courses</button><button type="button" class="ba-media-format-chip" data-ba-media-format="self tutor guided lesson worked examples quiz revision">Self-tutor lessons</button><button type="button" class="ba-media-format-chip" data-ba-media-format="complete engineering build project design prototype fabricate test">Build projects</button></div></div><div class="ba-media-card-grid ba-media-study-sources"><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · UNIVERSITY LECTURES</div><h3>MIT OpenCourseWare</h3><p>University lecture videos, notes, assignments and exams. A strong first choice for focused study without a social-video feed.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://ocw.mit.edu/" data-ba-media-title="MIT OpenCourseWare">Open courses</button><a class="btn sm" href="https://www.youtube.com/@mitocw" target="_blank" rel="noopener noreferrer">Video channel ↗</a></div></article><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · ENGINEERING COURSES</div><h3>NPTEL / IIT courses</h3><p>Structured engineering courses with lectures and learning materials. Use the course site as the first stop.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://nptel.ac.in/courses" data-ba-media-title="NPTEL Courses">Open courses</button></div></article><article class="ba-media-card"><div class="ba-media-resource-type">PRIORITY · OPEN UNIVERSITY</div><h3>OpenLearn</h3><p>Free Open University learning materials across engineering, science, mathematics and technology.</p><div class="ba-media-card-actions"><button class="btn gold sm" data-ba-media-open-site="https://www.open.edu/openlearn/science-maths-technology" data-ba-media-title="OpenLearn Science Maths and Technology">Open courses</button></div></article></div><div class="ba-media-card-grid" id="ba-media-recommendations"><div class="ba-media-empty">Preparing approved video recommendations…</div></div><form class="ba-media-search" id="ba-media-video-form"><input id="ba-media-video-query" type="search" placeholder="Search: fluid mechanics, engine cooling, CAD, Python…" required><button class="btn gold">Find video lessons</button></form><div class="ba-media-card-grid" id="ba-media-video-results"></div><p class="ba-media-note">Ad limitation: Wonder adds no ads to these cards or its own player interface. YouTube and other external publishers control adverts inside their players; Wonder cannot reliably remove or block those. Use the university course links above when you want to avoid ad-supported video platforms.</p>';
    $('#ba-media-video-form',panel).onsubmit=e=>{e.preventDefault();searchVideos($('#ba-media-video-query',panel).value.trim(),panel)};
    discoverRecommendations(section);return;
   }
@@ -292,6 +350,13 @@
  function onClick(e){
   const tab=e.target.closest('[data-ba-media-tab]');if(tab){showTab(tab.closest('.ba-media-network'),tab.dataset.baMediaTab);return}
   const topic=e.target.closest('[data-ba-media-topic]');if(topic){const panel=topic.closest('#ba-media-panel');const input=$('#ba-media-video-query',panel);if(input)input.value=topic.dataset.baMediaTopic;searchVideos(topic.dataset.baMediaTopic,panel);$('#ba-media-video-results',panel)?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const format=e.target.closest('[data-ba-media-format]');if(format){const panel=format.closest('#ba-media-panel'),input=$('#ba-media-video-query',panel);const base=(input&&input.value.trim())||'engineering technology course';if(input)input.value=base+' '+format.dataset.baMediaFormat;searchVideos(base+' '+format.dataset.baMediaFormat,panel);return}
+  const courseVideo=e.target.closest('[data-ba-course-video],[data-ba-course-videos]');
+  if(courseVideo){const q=courseVideo.dataset.baCourseVideo||courseVideo.dataset.baCourseVideos;const section=courseVideo.closest('.ba-media-network');showTab(section,'videos');const p=$('#ba-media-panel',section),input=$('#ba-media-video-query',p);if(input)input.value=q;searchVideos(q,p);return}
+  const courseTutor=e.target.closest('[data-ba-course-tutor]');
+  if(courseTutor){const rows=courseTutor.closest('#ba-media-panel')._baCourseRows||[];const c=rows.find(x=>x.id===courseTutor.dataset.baCourseTutor);if(c)BW.ask('You are the barAngel Virtual University course self-tutor. Teach the course in order, from first principles, with definitions, diagrams, formulas and SI units, worked examples, workshop tasks, project checkpoints, quizzes and a final assessment. Distinguish verified source material from your explanations; do not claim to have watched a video or read a book unless its content is available. Course: '+c.title+'\\nCategory: '+c.category+'\\nModules: '+c.modules.map(x=>x.title).join(' → ')+'\\nFree source links: '+c.resources.map(x=>x.title+' '+x.url).join(' | '),{mode:'study',agent:{id:'barangel-course-self-tutor',name:'barAngel Course Self-Tutor'}});return}
+  const courseSource=e.target.closest('[data-ba-course-source]');
+  if(courseSource){if(BW.browser)BW.browser.open(courseSource.dataset.baCourseSource,courseSource.dataset.baCourseSourceTitle);else window.open(courseSource.dataset.baCourseSource,'_blank','noopener');return}
   const galleryVideo=e.target.closest('[data-ba-gallery-video]');if(galleryVideo){const panel=galleryVideo.closest('#ba-media-panel'),box=panel.querySelector('#ba-gallery-video-results');panel.querySelector('#ba-gallery-video-query').value=galleryVideo.dataset.baGalleryVideo;searchVideos(galleryVideo.dataset.baGalleryVideo,box);return}
   const galleryImage=e.target.closest('[data-ba-gallery-image]');if(galleryImage){const panel=galleryImage.closest('#ba-media-panel'),box=panel.querySelector('#ba-gallery-image-results');panel.querySelector('#ba-gallery-image-query').value=galleryImage.dataset.baGalleryImage;searchImages(galleryImage.dataset.baGalleryImage,box);return}
   const projectSearch=e.target.closest('[data-ba-media-project-search]');if(projectSearch){openTopic(projectSearch.dataset.baMediaProjectSearch);return}
@@ -323,11 +388,12 @@
  // if another script had already created it; no script did, leaving the page blank.
  BW.views.mediahub = {
   init() {},
-  show() {
+  show(sub) {
    const root = $('#v-mediahub');
    if (!root) return;
    root.innerHTML = '<header class="ba-media-page-head"><span class="ba-media-network-kicker">BARANGEL · SHAMAYIM MEDIA</span><h1>Media & Live Channels</h1><p>Watch learning videos, explore visual references, and open official LoveWorld and barAngel channels. External broadcasters may restrict in-app playback, so every channel keeps its official source link.</p></header>';
    build(root);
+   if(sub==='courses')showTab($('#ba-media-network',root),'courses');
   }
  };
 

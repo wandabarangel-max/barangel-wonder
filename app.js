@@ -72,7 +72,7 @@
           <h2 class="gold" style="margin:6px 0">Find a course or video</h2>
           <p class="mut">Go straight to structured lessons, the AI Academy or practical videos organised by engineering subject and workshop skill.</p>
           <div class="btns" style="flex-wrap:wrap">
-            <button class="btn gold" data-go="university">All courses</button>
+            <button class="btn gold" data-go="university">All courses</button><button class="btn" data-go="mediahub/courses">Course pathways</button>
             <button class="btn" data-go="university/ArtificialIntelligence">AI & Computing Academy</button>
             <button class="btn" data-go="mediahub">Video library</button>
           </div>
