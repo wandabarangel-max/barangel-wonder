@@ -98,6 +98,10 @@ object LocalModelDownloader {
         }
     }
 
+    fun verifyFile(file: File, model: LocalModelAsset = LocalModelCatalog.starter): Boolean =
+        file.isFile && file.length() == model.expectedBytes &&
+            sha256(file).equals(model.sha256, ignoreCase = true)
+
     private fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
         file.inputStream().use { input ->
