@@ -89,14 +89,19 @@ jstring to_java(JNIEnv * env, const std::string & value) {
         if ((first & 0xe0) == 0xc0 && i < value.size()) {
             codepoint = ((first & 0x1f) << 6) | (static_cast<uint8_t>(value[i++]) & 0x3f);
         } else if ((first & 0xf0) == 0xe0 && i + 1 < value.size()) {
+            const uint8_t second = static_cast<uint8_t>(value[i++]);
+            const uint8_t third = static_cast<uint8_t>(value[i++]);
             codepoint = ((first & 0x0f) << 12)
-                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 6)
-                | (static_cast<uint8_t>(value[i++]) & 0x3f);
+                | ((second & 0x3f) << 6)
+                | (third & 0x3f);
         } else if ((first & 0xf8) == 0xf0 && i + 2 < value.size()) {
+            const uint8_t second = static_cast<uint8_t>(value[i++]);
+            const uint8_t third = static_cast<uint8_t>(value[i++]);
+            const uint8_t fourth = static_cast<uint8_t>(value[i++]);
             codepoint = ((first & 0x07) << 18)
-                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 12)
-                | ((static_cast<uint8_t>(value[i++]) & 0x3f) << 6)
-                | (static_cast<uint8_t>(value[i++]) & 0x3f);
+                | ((second & 0x3f) << 12)
+                | ((third & 0x3f) << 6)
+                | (fourth & 0x3f);
         }
         if (codepoint <= 0xffff) {
             utf16.push_back(static_cast<char16_t>(codepoint));
