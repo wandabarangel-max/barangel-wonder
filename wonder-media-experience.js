@@ -142,9 +142,26 @@
     return '';
   }
   function poster(title, category) {
-    var t = String(title || 'Wonder Learning').slice(0, 58), c = String(category || 'BARANGEL MEDIA').toUpperCase().slice(0, 28);
-    var lower = (t + ' ' + c).toLowerCase(), glyph = /engine|automotive|gear|vehicle/.test(lower) ? '⚙' : /solar|energy|battery|electric/.test(lower) ? 'ϟ' : /water|fluid|pump|hydraulic/.test(lower) ? '◉' : /ai|python|computer|robot/.test(lower) ? '⌘' : /weld|fabric|metal|forge/.test(lower) ? '⚒' : /biology|life|earth|space/.test(lower) ? '✧' : '◈';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#101a2b"/><stop offset="1" stop-color="#39244f"/></linearGradient><radialGradient id="r"><stop stop-color="#d6ae55" stop-opacity=".48"/><stop offset="1" stop-color="#d6ae55" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="490" cy="165" r="190" fill="url(#r)"/><g fill="none" stroke="#d8b45f" opacity=".55"><circle cx="490" cy="165" r="108" stroke-width="2"/><circle cx="490" cy="165" r="82" stroke-dasharray="7 10"/><path d="M490 35V295M360 165H620M398 73L582 257M582 73L398 257"/></g><text x="490" y="202" text-anchor="middle" font-size="112" fill="#f1d58e">' + glyph + '</text><text x="30" y="46" fill="#e6c46e" font-size="15" letter-spacing="4">BARANGEL • ' + esc(c) + '</text><foreignObject x="30" y="95" width="370" height="145"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 30px Arial,sans-serif;color:#fff4d8;line-height:1.15">' + esc(t) + '</div></foreignObject><text x="30" y="316" fill="#d9c99f" font-size="13" letter-spacing="3">LEARN · BUILD · TEST · CREATE</text></svg>';
+    var t = String(title || 'Wonder Learning').slice(0, 76), c = String(category || 'BARANGEL MEDIA').toUpperCase().slice(0, 28);
+    var lower = (t + ' ' + c).toLowerCase(), glyph = '◈', scene = '';
+    if (/engine|automotive|gearbox|transmission|piston|vehicle|brake/.test(lower)) {
+      glyph='⚙'; scene='<g transform="translate(410 175)" stroke="#e8c56e" stroke-width="5" fill="none"><rect x="-80" y="-62" width="150" height="124" rx="15" fill="#263b50"/><path d="M-45 -62v-32h72v32M-45 62v25h72V62M-80 -28h-25v56h25M70 -28h25v56H70" /><circle r="42" fill="#17283b"/><circle r="15" fill="#e8c56e"/><path d="M0 -42v-18M0 42v18M-42 0h-18M42 0h18" /><path d="M-128 105h240M-95 120h174" stroke="#6ba6bd" stroke-width="3"/></g>';
+    } else if (/weld|fabricat|forge|metal|foundry|machining|machine shop|lathe|milling/.test(lower)) {
+      glyph='⚒'; scene='<g transform="translate(420 175)" fill="none" stroke-linecap="round"><path d="M-112 72L-20 -25 10 -8 -82 90Z" fill="#496276" stroke="#e8c56e" stroke-width="5"/><path d="M-5 -18L64 -92 92 -66 24 8Z" fill="#263b50" stroke="#e8c56e" stroke-width="5"/><path d="M-20 8L-5 40 25 24 10 -8" fill="#e8c56e"/><path d="M25 28l-4 24m24-28l14 20m-44 0l-20 19m68-63l24-12" stroke="#ffb45f" stroke-width="6"/><path d="M-130 100h250" stroke="#6ba6bd" stroke-width="5"/></g>';
+    } else if (/solar|energy|battery|generator|electrical|motor|circuit/.test(lower)) {
+      glyph='ϟ'; scene='<g transform="translate(420 170)" stroke="#e8c56e" stroke-width="4"><rect x="-110" y="-62" width="100" height="130" rx="12" fill="#263b50"/><rect x="-78" y="-78" width="36" height="16" rx="4" fill="#e8c56e"/><path d="M-60 -28l-24 42h23l-10 34 42-53h-24l13-23Z" fill="#e8c56e" stroke="none"/><path d="M20 -55h120v100H20z" fill="#19354a"/><path d="M20 -20h120M20 12h120M60 -55v100M100 -55v100" fill="none"/><path d="M-5 0h25m120 0h25" fill="none" stroke="#78c6d4" stroke-width="6"/></g>';
+    } else if (/fluid|pump|hydraulic|turbine|pipe|pneumatic/.test(lower)) {
+      glyph='◉'; scene='<g transform="translate(420 170)" stroke="#e8c56e" stroke-width="5" fill="none"><circle r="66" fill="#20384e"/><circle r="23" fill="#e8c56e"/><path d="M0 -23C-8 -78 55 -65 40 -25 30 -5 12 -3 0 0M23 0C78 -8 65 55 25 40 5 30 3 12 0 0M0 23C8 78 -55 65 -40 25 -30 5 -12 3 0 0M-23 0C-78 8 -65 -55 -25 -40 -5 -30 -3 -12 0 0"/><path d="M-130 -72h55v45h-55zM66 45h68v42H66zM-120 100h240" stroke="#78c6d4" stroke-width="4"/></g>';
+    } else if (/robot|artificial intelligence|machine learning|python|computer|software|electronics/.test(lower)) {
+      glyph='⌘'; scene='<g transform="translate(420 170)" stroke="#e8c56e" stroke-width="5" fill="none"><rect x="-92" y="-76" width="184" height="145" rx="18" fill="#20384e"/><rect x="-65" y="-50" width="130" height="88" rx="10" fill="#101e31"/><path d="M-38 -5l25 22 50-52" stroke="#78d1d0" stroke-width="8"/><path d="M-45 70v25m90-25v25M-70 96h140" /><circle cx="-118" cy="-72" r="10" fill="#e8c56e"/><circle cx="118" cy="72" r="10" fill="#e8c56e"/></g>';
+    } else if (/agri|farm|tractor|irrigation|harvest/.test(lower)) {
+      glyph='✥'; scene='<g transform="translate(420 175)" stroke="#e8c56e" stroke-width="5" fill="none"><path d="M-120 50h240M-100 50l18-58h70l32 58" fill="#294b45"/><circle cx="-58" cy="57" r="30" fill="#17283b"/><circle cx="65" cy="57" r="42" fill="#17283b"/><circle cx="-58" cy="57" r="12"/><circle cx="65" cy="57" r="16"/><path d="M-30 -8v-55h62l25 55M-18 -63h38" /><path d="M-130 -82q30 -28 60 0t60 0 60 0 60 0" stroke="#78c6d4" stroke-width="4"/></g>';
+    } else if (/wood|carpentry|joinery|furniture/.test(lower)) {
+      glyph='⌁'; scene='<g transform="translate(420 175)" stroke="#e8c56e" stroke-width="5" fill="none"><path d="M-110 -55h210v42h-210zM-90 -13v110m170-110v110M-90 35h170" fill="#4b3a2b"/><path d="M-65 -35l45 0m-45 12h85M-45 50h90" stroke="#d8a45f"/><path d="M-135 105h270" stroke="#78c6d4"/></g>';
+    } else {
+      scene='<g transform="translate(420 175)" fill="none" stroke="#e8c56e" stroke-width="4"><circle r="78"/><circle r="52" stroke-dasharray="6 9"/><path d="M-115 0h230M0 -110v220M-80 -80L80 80M80 -80L-80 80"/><path d="M-32 18l22-42 22 42z" fill="#263b50"/><circle cy="-24" r="8" fill="#78c6d4"/></g>';
+    }
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#091525"/><stop offset=".55" stop-color="#172c42"/><stop offset="1" stop-color="#39244f"/></linearGradient><radialGradient id="r"><stop stop-color="#d6ae55" stop-opacity=".42"/><stop offset="1" stop-color="#d6ae55" stop-opacity="0"/></radialGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6a8aa0" stroke-opacity=".18" stroke-width="1"/></pattern></defs><rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#grid)"/><circle cx="420" cy="170" r="185" fill="url(#r)"/>'+scene+'<path d="M25 70H615" stroke="#d8b45f" stroke-opacity=".45"/><text x="28" y="42" fill="#e6c46e" font-size="15" font-weight="700" letter-spacing="3">BARANGEL • '+esc(c)+'</text><foreignObject x="28" y="92" width="315" height="172"><div xmlns="http://www.w3.org/1999/xhtml" style="font:800 27px Arial,sans-serif;color:#fff4d8;line-height:1.14;text-shadow:0 2px 8px #000">'+esc(t)+'</div></foreignObject><text x="28" y="322" fill="#d9c99f" font-size="12" font-weight="700" letter-spacing="2">PRACTICAL • ENGINEERING • CREATE</text><path d="M28 284H325" stroke="#e8c56e" stroke-width="3"/></svg>';
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
   function ensureOverlay() {
@@ -373,9 +390,15 @@
             image.appendChild(tag);
           }
         }
-      } else if (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]')))) {
-        var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = 'Illustrative topic artwork for ' + title + '; not an actual video frame'; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
-        card.insertBefore(img, card.firstChild);
+      } else {
+        var forceVideoPoster = card.hasAttribute('data-wme-video-poster');
+        if (forceVideoPoster) {
+          card.querySelectorAll('img.ba-media-thumb, img.wme-generated-poster').forEach(function (old) { if (!old.classList.contains('wme-generated-poster')) old.remove(); });
+        }
+        if ((forceVideoPoster || (!card.querySelector('img') && !card.querySelector('.wme-generated-poster') && (card.classList.contains('ba-media-card') || card.classList.contains('wm-card') || (card.classList.contains('ba-cm-item') && !card.querySelector('[data-cm-art]'))))) && !card.querySelector('.wme-generated-poster')) {
+          var img = doc.createElement('img'); img.className = 'wme-generated-poster'; img.loading = 'lazy'; img.alt = 'Title-matched engineering artwork for ' + title; img.src = poster(title, card.querySelector('small')?.textContent || 'BARANGEL MEDIA');
+          card.insertBefore(img, card.firstChild);
+        }
       }
       card.querySelectorAll('img').forEach(function (img) {
         var isVideoArtwork = img.classList.contains('ba-media-thumb') || img.classList.contains('wme-generated-poster') || (card.classList.contains('ba-cm-item') && String(card.querySelector('small')?.textContent || '').toLowerCase().includes('video'));
