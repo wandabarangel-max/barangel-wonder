@@ -312,7 +312,8 @@
         card.insertBefore(img, card.firstChild);
       }
       card.querySelectorAll('img').forEach(function (img) {
-        enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
+        var isVideoArtwork = img.classList.contains('ba-media-thumb') || img.classList.contains('wme-generated-poster') || (card.classList.contains('ba-cm-item') && String(card.querySelector('small')?.textContent || '').toLowerCase().includes('video'));
+        if (!isVideoArtwork) enrichImage(img, title, card.querySelector('small')?.textContent || 'Engineering learning media');
         if (img.dataset.wmeFallback) return;
         img.dataset.wmeFallback = '1';
         img.addEventListener('error', function () { if (!img.src.startsWith('data:image/svg+xml')) img.src = poster(title, 'BARANGEL LEARNING'); });
