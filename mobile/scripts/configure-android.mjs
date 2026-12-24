@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -71,10 +71,24 @@ const javaDir = path.join(androidDir, 'app', 'src', 'main', 'java', 'com', 'bara
 await mkdir(javaDir, { recursive: true });
 const rootPlugin = "package com.barangel.wonderai;\n\nimport com.getcapacitor.JSObject;\nimport com.getcapacitor.JSArray;\nimport com.getcapacitor.Plugin;\nimport com.getcapacitor.PluginCall;\nimport com.getcapacitor.PluginMethod;\nimport com.getcapacitor.annotation.CapacitorPlugin;\nimport android.os.Build;\nimport java.io.BufferedReader;\nimport java.io.File;\nimport java.io.InputStreamReader;\nimport java.util.concurrent.TimeUnit;\n\n@CapacitorPlugin(name = \"WonderRoot\")\npublic class WonderRootPlugin extends Plugin {\n    @PluginMethod\n    public void getStatus(PluginCall call) {\n        String[] candidates = {\n            \"/system/bin/su\", \"/system/xbin/su\", \"/sbin/su\",\n            \"/su/bin/su\", \"/system_ext/bin/su\", \"/vendor/bin/su\"\n        };\n        JSObject result = new JSObject();\n        JSArray found = new JSArray();\n        for (String candidate : candidates) {\n            if (new File(candidate).exists()) found.put(candidate);\n        }\n        boolean testKeys = Build.TAGS != null && Build.TAGS.contains(\"test-keys\");\n        result.put(\"state\", found.length() > 0 || testKeys ? \"possible\" : \"not_detected\");\n        result.put(\"suPaths\", found);\n        result.put(\"testKeysHint\", testKeys);\n        result.put(\"probeRequired\", true);\n        result.put(\"message\", \"File and build tags are only hints. Root access is not confirmed until you explicitly run the read-only permission probe.\");\n        call.resolve(result);\n    }\n\n    @PluginMethod\n    public void probe(PluginCall call) {\n        new Thread(() -> {\n            Process process = null;\n            try {\n                process = new ProcessBuilder(\"su\", \"-c\", \"id\").redirectErrorStream(true).start();\n                boolean finished = process.waitFor(8, TimeUnit.SECONDS);\n                if (!finished) {\n                    process.destroyForcibly();\n                    JSObject timeout = new JSObject();\n                    timeout.put(\"state\", \"timeout\");\n                    timeout.put(\"rootGranted\", false);\n                    timeout.put(\"message\", \"The root permission request did not finish within the time limit.\");\n                    call.resolve(timeout);\n                    return;\n                }\n                StringBuilder output = new StringBuilder();\n                try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {\n                    String line;\n                    while ((line = reader.readLine()) != null && output.length() < 4096) output.append(line).append('\\n');\n                }\n                int exitCode = process.exitValue();\n                boolean granted = exitCode == 0 && output.toString().contains(\"uid=0\");\n                JSObject result = new JSObject();\n                result.put(\"state\", granted ? \"root_granted\" : \"not_granted\");\n                result.put(\"rootGranted\", granted);\n                result.put(\"exitCode\", exitCode);\n                result.put(\"output\", output.toString());\n                result.put(\"message\", granted ? \"The root manager authorised this read-only identity check.\" : \"Root was not granted or the device is not rooted. No system files were changed.\");\n                call.resolve(result);\n            } catch (Exception error) {\n                JSObject result = new JSObject();\n                result.put(\"state\", \"unavailable\");\n                result.put(\"rootGranted\", false);\n                result.put(\"message\", error.getClass().getSimpleName() + \": \" + String.valueOf(error.getMessage()));\n                call.resolve(result);\n            } finally {\n                if (process != null) process.destroy();\n            }\n        }, \"wonder-root-readonly-probe\").start();\n    }\n}";
 await writeFile(path.join(javaDir, 'WonderRootPlugin.java'), rootPlugin, 'utf8');
+
+// Bring the real native runtime into Capacitor's generated Android project.
+// The Capacitor MainActivity remains the app entry point; these classes only
+// provide additional device/model capabilities to the original website UI.
+const nativeSource = path.join(mobileDir, 'native-src');
+const nativeCpp = path.join(androidDir, 'app', 'src', 'main', 'cpp');
+await mkdir(nativeCpp, { recursive: true });
+await cp(path.join(nativeSource, 'cpp'), nativeCpp, { recursive: true });
+await cp(path.join(nativeSource, 'java', 'com'), path.join(javaDir, '..', '..', '..'), { recursive: true });
+
 const mainActivityPath = path.join(javaDir, 'MainActivity.java');
 let mainActivity = await readFile(mainActivityPath, 'utf8');
 if (!mainActivity.includes('registerPlugin(WonderRootPlugin.class)')) {
   mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\n        registerPlugin(WonderRootPlugin.class);');
+  await writeFile(mainActivityPath, mainActivity, 'utf8');
+}
+if (!mainActivity.includes('registerPlugin(WonderLocalAIPlugin.class)')) {
+  mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(WonderLocalAIPlugin.class);');
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
 // Sign the optimised release variant with the same CI debug keystore used by
@@ -92,4 +106,25 @@ if (!gradle.includes('signingConfig signingConfigs.debug')) {
   await writeFile(gradlePath, gradle, 'utf8');
 }
 
-console.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
+// Enable the native C++ inference library and packaged Rust JNI libraries.
+const nativeGradle = `
+android {
+    defaultConfig {
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+    sourceSets {
+        main { jniLibs.srcDirs += 'src/main/jniLibs' }
+    }
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+}
+`;
+if (!gradle.includes("src/main/cpp/CMakeLists.txt")) {
+  gradle += "\\n" + nativeGradle;
+  await writeFile(gradlePath, gradle, 'utf8');
+}
+\nconsole.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
