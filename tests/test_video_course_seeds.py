@@ -38,8 +38,8 @@ class VideoCourseSeedTests(unittest.TestCase):
     def test_pwa_assets_are_refreshed_for_seeded_video_cards(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("barangel-media-network.js?v=21", index)
-        self.assertIn("bw-v117", worker)
+        self.assertIn("barangel-media-network.js?v=22", index)
+        self.assertIn("bw-v120", worker)
 
 
 if __name__ == "__main__":
