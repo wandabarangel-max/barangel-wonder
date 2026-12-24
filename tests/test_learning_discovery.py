@@ -51,7 +51,7 @@ class LearningDiscoveryTests(unittest.TestCase):
 
     def test_pwa_cache_version_is_bumped_for_updated_assets(self):
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertRegex(worker, r"const VERSION = 'bw-v117';")
+        self.assertRegex(worker, r"const VERSION = 'bw-v120';")
 
 
 if __name__ == "__main__":
