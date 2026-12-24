@@ -31,16 +31,17 @@ Checked on 24 December 2026 against `main` (commit c53f080) and the live Vercel 
 
 If something fails, paste the exact error and say: "Find the cause first and explain it before changing code."
 
-## Step 1: fix the keys (you, in Vercel, no code)
+## Step 1: configure backend keys safely (you, in Vercel)
+
 Vercel > barangel-wonder > Settings > Environment Variables.
 
-- Add `HF_TOKEN` with your Hugging Face token. Then delete `HUNGGING_FACE`.
-- Add `UNOROUTER_KEY` with your UnoRouter key. Then delete `UNROUTER_KEY`.
-- Tick **Preview** as well as Production for the provider keys. Leave `GITHUB_TOKEN` and the admin values on Production only.
-- Saved secret values cannot be read back, so copy them again from each provider's site.
-- Redeploy, then open `/api/diagnostics`. Hugging Face and UnoRouter should show ready.
+- Correct the provider variable names in the backend environment: use `HF_TOKEN` (not `HUNGGING_FACE`) and `UNOROUTER_KEY` (not `UNROUTER_KEY`) if those providers are intended to be enabled.
+- Set a stable random `VIDEO_JOB_SECRET` for signed serverless video tickets. Keep it consistent across Production and any trusted Preview deployment that is used for video tests. `SECRET_KEY` is also accepted as a fallback.
+- Keep real production provider credentials restricted to Production. If a Preview needs live provider testing, use separate, low-quota, revocable test keys only on trusted previews; do not expose production keys to unreviewed pull-request previews.
+- Redeploy after changing environment variables, then check `/api/diagnostics` and `/api/health`.
+- Video generation consumes provider credits where applicable. Test with short, low-cost jobs first.
 
-Preview testing uses your real free quotas, so test sparingly.
+Saved secret values cannot be read back, so copy them from each provider's dashboard when configuring them. Never paste secret values into source files, commits, pull-request comments or chat.
 
 ## Step 2: make video work on Vercel
 The code for this step is in the pull request from `fix/video-vercel`. After you merge it, skip the prompt and do only "Your check".
