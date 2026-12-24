@@ -93,6 +93,9 @@ object AutomotiveVirtualLabView {
 
     private fun buildCarLab(context: Context, target: LinearLayout, panel: Int, ivory: Int, gold: Int, muted: Int) {
         target.addView(label(context, "01  /  VEHICLE DISASSEMBLY & REBUILD", gold, 11f, true))
+        target.addView(FourStrokeEngineAnimationView(context), LinearLayout.LayoutParams(-1, 260).apply {
+            bottomMargin = 10
+        })
         target.addView(label(context,
             "Training sequence for a generic front-engine vehicle. Real procedures, torque values, fluids and safety steps must come from the exact vehicle service manual.",
             muted, 12f).apply { setPadding(0, 6, 0, 10) })
