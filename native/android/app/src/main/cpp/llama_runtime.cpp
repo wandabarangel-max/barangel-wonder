@@ -126,7 +126,7 @@ Java_com_barangel_wonderai_WonderNativeBridge_nativeLoadModel(
     const uint32_t chosen = static_cast<uint32_t>(std::max(256, std::min(
         static_cast<int>(safe_limit), static_cast<int>(requested_context))));
     context_params.n_ctx = chosen;
-    context_params.n_batch = std::min<uint32_t>(128, chosen);
+    context_params.n_batch = chosen;
     context_params.n_ubatch = std::min<uint32_t>(128, chosen);
     context_params.n_threads = 2;
     context_params.n_threads_batch = 2;
@@ -190,7 +190,8 @@ Java_com_barangel_wonderai_WonderNativeBridge_nativeGenerate(
         if (llama_vocab_is_eog(vocab, token)) break;
         output += token_piece(vocab, token);
         llama_sampler_accept(g_sampler, token);
-        batch = llama_batch_get_one(const_cast<llama_token *>(&token), 1);
+        llama_token next_token = token;
+        batch = llama_batch_get_one(&next_token, 1);
         if (llama_decode(g_context, batch) != 0) break;
     }
 
