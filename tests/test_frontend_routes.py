@@ -398,7 +398,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=10", index)
-        self.assertIn("bw-v113", worker)
+        self.assertIn("bw-v114", worker)
 
 
 if __name__ == "__main__":
