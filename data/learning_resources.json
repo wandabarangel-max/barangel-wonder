@@ -1299,5 +1299,117 @@
     "provider": "Arduino",
     "embed": "website",
     "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "fcc-python-engineering-video",
+    "title": "Python for Engineers & Robotics — Full Course",
+    "category": "Video Courses & Lectures",
+    "kind": "Full course video",
+    "discipline": "AI & Computing",
+    "url": "https://www.youtube.com/watch?v=eDqVqVyCo6k",
+    "videoId": "eDqVqVyCo6k",
+    "thumb": "https://i.ytimg.com/vi/eDqVqVyCo6k/hqdefault.jpg",
+    "description": "A freeCodeCamp full course on Python for mechanical engineering and robotics, including Python foundations, NumPy, Pandas and engineering analysis.",
+    "topics": [
+      "Python",
+      "engineering",
+      "robotics",
+      "NumPy",
+      "Pandas",
+      "AI"
+    ],
+    "access": "Free to watch on YouTube; publisher controls playback and adverts",
+    "provider": "freeCodeCamp.org"
+  },
+  {
+    "id": "fcc-ml-python-video",
+    "title": "Machine Learning with Python and Scikit-Learn — Full Course",
+    "category": "Video Courses & Lectures",
+    "kind": "Full course video",
+    "discipline": "AI & Computing",
+    "url": "https://www.youtube.com/watch?v=hDKCxebp88A",
+    "videoId": "hDKCxebp88A",
+    "thumb": "https://i.ytimg.com/vi/hDKCxebp88A/hqdefault.jpg",
+    "description": "A practical full course covering regression, classification, decision trees, random forests, gradient boosting, unsupervised learning and deployment.",
+    "topics": [
+      "Python",
+      "machine learning",
+      "Scikit-Learn",
+      "AI",
+      "projects"
+    ],
+    "access": "Free to watch on YouTube; publisher controls playback and adverts",
+    "provider": "freeCodeCamp.org"
+  },
+  {
+    "id": "mit-robotics-video-course",
+    "title": "MIT Introduction to Robotics — Open Course",
+    "category": "Video Courses & Lectures",
+    "kind": "Free video course series",
+    "discipline": "Engineering & Craft",
+    "url": "https://learn.mit.edu/c/topic/electrical-engineering?resource=3675",
+    "description": "MIT OpenCourseWare course covering robot mechanisms, kinematics, dynamics, motion planning, sensors, actuators, controls and a robot design/fabrication project.",
+    "topics": [
+      "robotics",
+      "mechanisms",
+      "kinematics",
+      "control",
+      "mechatronics"
+    ],
+    "access": "Free course materials",
+    "provider": "MIT OpenCourseWare"
+  },
+  {
+    "id": "nptel-robotics-video-series",
+    "title": "NPTEL Robotics — 40 Video Lessons",
+    "category": "Video Courses & Lectures",
+    "kind": "Free video course series",
+    "discipline": "Engineering & Craft",
+    "url": "https://nptel.ac.in/courses/112101099?tab=lessons",
+    "description": "A 40-lesson IIT Bombay robotics series covering robot technologies, industrial manipulators, actuators, sensors, trajectory planning, kinematics, dynamics and control.",
+    "topics": [
+      "robotics",
+      "mechatronics",
+      "actuators",
+      "sensors",
+      "control"
+    ],
+    "access": "Free to learn and audit; certificate exam optional",
+    "provider": "NPTEL / IIT Bombay"
+  },
+  {
+    "id": "nptel-mechatronics-video-series",
+    "title": "NPTEL Mechatronics and Manufacturing Automation — 44 Lessons",
+    "category": "Video Courses & Lectures",
+    "kind": "Free video course series",
+    "discipline": "Engineering & Craft",
+    "url": "https://nptel.ac.in/courses/112103174",
+    "description": "A 44-lesson IIT Guwahati course on mechatronics and manufacturing automation.",
+    "topics": [
+      "mechatronics",
+      "manufacturing",
+      "automation",
+      "robotics"
+    ],
+    "access": "Free to learn; certificate exam optional",
+    "provider": "NPTEL / IIT Guwahati"
+  },
+  {
+    "id": "nptel-manufacturing-video-series",
+    "title": "NPTEL Automation in Manufacturing — Course",
+    "category": "Video Courses & Lectures",
+    "kind": "Free video course series",
+    "discipline": "Engineering & Craft",
+    "url": "https://nptel.ac.in/courses/112103293",
+    "description": "University course on manufacturing automation, precision machining, CAD/CAM, mechatronics and intelligent manufacturing.",
+    "topics": [
+      "manufacturing",
+      "automation",
+      "CAD",
+      "CAM",
+      "machining"
+    ],
+    "access": "Free to learn; certificate exam optional",
+    "provider": "NPTEL / IIT Guwahati"
   }
 ]
