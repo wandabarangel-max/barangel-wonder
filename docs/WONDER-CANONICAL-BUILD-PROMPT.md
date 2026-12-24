@@ -99,6 +99,8 @@ Clearly distinguish a 2D/3D visual demonstrator from a validated engineering sol
 
 - Prefer real, useful images and generated visual assets already approved by the owner. Reuse existing project assets and user-supplied images where appropriate.
 - The owner particularly values a previously generated image; do not replace it with a newly generated image without a clear request. Search available project assets and prior context first when that image is needed.
+- Preserve the earlier approved website-inspired design artifact: “barAngel Wonder AI Android Command Centre”. Its reference implementation is mobile/src/native-app-home.js and its design record is docs/WONDER-ANDROID-APP-DESIGN-v1.md on the native feature branch. Preserve its sapphire-and-gold visual hierarchy, SHAMAYIM/barAngel hero, Wonder AI central entry, image-led command-centre destinations, invention journey and persistent bottom navigation. Treat it as a visual reference; do not reintroduce the old Capacitor/WebView architecture into the native Rust/Kotlin app.
+- The exact separate generated image the owner praised has not yet been uniquely identified. Do not guess which image it was or replace it; preserve existing approved assets until the exact reference can be recovered.
 - Keep imagery African-rooted, realistic, royal and technologically advanced—not generic stock imagery that erases African people, design or knowledge.
 - Maintain consistent founder identity only from owner-approved references. Do not invent physical attributes.
 
