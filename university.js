@@ -9,6 +9,7 @@
     Electrical: ['Circuit theory and network analysis', 'Electrical machines and transformers', 'Power generation and distribution', 'Power electronics and converters', 'Electrical measurements and instrumentation', 'Electrical installation design', 'Protection systems and switchgear', 'Renewable power systems', 'Electric drives and motor control', 'Embedded systems fundamentals', 'Digital electronics and logic design', 'Electrical safety and standards'],
     Chemical: ['Chemical process principles', 'Material and energy balances', 'Fluid flow in process systems', 'Heat and mass transfer', 'Reaction engineering fundamentals', 'Separation processes', 'Process control and instrumentation', 'Industrial chemistry and materials', 'Process safety and environmental management', 'Biochemical engineering introduction'],
     Computer: ['Computer systems and architecture', 'Programming with Python', 'Algorithms and data structures', 'Web development fundamentals', 'Databases and SQL', 'Computer networks and internet systems', 'Operating systems and Linux', 'Cybersecurity fundamentals', 'Software engineering and testing', 'Cloud computing concepts', 'Artificial intelligence and machine learning', 'Data science and visualisation', 'Computer vision and image processing', 'Internet of Things and edge computing'],
+    ArtificialIntelligence: ['Artificial intelligence foundations and intelligent systems', 'Python programming for AI and automation', 'Data handling, NumPy and visualisation', 'Mathematics for machine learning', 'Classical machine learning and model selection', 'Neural networks and deep learning', 'Computer vision and image understanding', 'Natural language processing and language models', 'Large language models, retrieval and fine-tuning', 'AI agents, tools and multi-step workflows', 'Model evaluation, reliability, safety and bias', 'Deploying efficient AI on cloud and low-resource devices', 'AI for robotics, manufacturing and African problem-solving', 'Independent AI research, experiments and reproducibility'],
     Mechatronics: ['Sensors and transducers', 'Actuators and electric drives', 'Microcontrollers and embedded C', 'PLC programming and automation', 'Feedback and control systems', 'Robotics kinematics fundamentals', 'Robot perception and machine vision', 'Industrial automation systems', 'Digital twins and simulation', 'System integration and prototyping'],
     Science: ['General physics and measurement', 'Classical mechanics', 'Electricity and magnetism', 'Waves, optics and modern physics', 'General chemistry and atomic structure', 'Organic chemistry fundamentals', 'Inorganic chemistry and materials', 'Biology and cell systems', 'Human physiology and biomedical science', 'Earth science and geology', 'Climate and environmental science', 'Scientific method and laboratory practice'],
     Mathematics: ['Algebra and functions', 'Trigonometry and geometry', 'Calculus I: limits and differentiation', 'Calculus II: integration', 'Differential equations', 'Linear algebra and matrices', 'Probability and statistics', 'Numerical methods and computation', 'Discrete mathematics and logic', 'Operations research and optimisation'],
@@ -92,7 +93,7 @@
     } else cards.slice(0, 6).forEach(load);
   }
 
-  function home() {
+  function home(sub) {
     const root = $('#v-university');
     const started = P.started || {};
     const startedN = Object.keys(started).length;
@@ -104,8 +105,8 @@
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
         <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
       </div></section>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
-      <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn gold" id="u-ai-academy">AI Academy</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
+      <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t === 'ArtificialIntelligence' ? 'Artificial Intelligence' : t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
     const show = t => {
@@ -119,7 +120,7 @@
       hydrateCourseImages(root, t);
       root.dataset.track = t;
     };
-    show('Engineer');
+    show(TRACKS[sub] ? sub : 'Engineer');
     root.onclick = async e => {
       const tb = e.target.closest('#u-tabs [data-t]'); if (tb) return show(tb.dataset.t);
       const tier = e.target.closest('[data-tier-bot]');
@@ -142,6 +143,7 @@
     $('#u-cards').onclick = flashcards;
     $('#u-fac').onclick = faculty;
     $('#u-resources').onclick = resources;
+    $('#u-ai-academy').onclick = () => show('ArtificialIntelligence');
     $('#u-ai-directory').onclick = aiDirectory;
     $('#u-mechanical').onclick = mechanicalSchool;
   }
@@ -150,7 +152,7 @@
   async function lesson(m) {
     if (!m) return;
     const level = m.track || 'Engineer';
-    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : level === 'Craft' ? 'Focus on material behaviour, tool selection, marking out, hand skills, joinery, fitting, shaping, forming, joining, finishing, workmanship, inspection and repair.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
+    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : level === 'ArtificialIntelligence' ? 'Focus on Python, data preparation, algorithms, model architectures, training, evaluation, deployment, inference efficiency, reproducibility, privacy, security and real-world engineering applications. Explain compute and dataset limits clearly.' : level === 'Craft' ? 'Focus on material behaviour, tool selection, marking out, hand skills, joinery, fitting, shaping, forming, joining, finishing, workmanship, inspection and repair.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. For every mechanical or craft process, teach the real-world sequence step by step: tools, materials, setup, operation, inspection, common defects, repair, testing and safe shutdown. Where useful, include a visual storyboard, animation plan, 3D/CAD assembly breakdown, simulation experiment, sourced image/video search terms and an offline practical exercise. Give separate Engineer, Technologist, Technician and Craftsman perspectives where relevant. Never invent manufacturer torque values, service limits or safety specifications; identify the exact source needed. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
     let loaded = false;
     try {

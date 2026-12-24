@@ -1,0 +1,58 @@
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class LearningDiscoveryTests(unittest.TestCase):
+    def test_media_hub_is_a_primary_bottom_navigation_destination(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-v="mediahub"', index)
+        self.assertIn('>Media</button>', index)
+
+    def test_home_has_direct_course_ai_and_video_entry_points(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('data-go="university"', app)
+        self.assertIn('data-go="university/ArtificialIntelligence"', app)
+        self.assertIn('data-go="mediahub"', app)
+        for category in (
+            "mechanical engineering machine design",
+            "automotive engine cooling",
+            "machining lathe milling CNC",
+            "welding fabrication metalworking",
+            "mechatronics robotics sensors",
+            "Python programming artificial intelligence",
+        ):
+            with self.subTest(category=category):
+                self.assertIn(category, app)
+
+    def test_ai_academy_has_a_dedicated_structured_track(self):
+        university = (ROOT / "university.js").read_text(encoding="utf-8")
+        self.assertIn("ArtificialIntelligence: [", university)
+        for topic in (
+            "Python programming for AI and automation",
+            "Mathematics for machine learning",
+            "Neural networks and deep learning",
+            "Computer vision and image understanding",
+            "Natural language processing and language models",
+            "AI agents, tools and multi-step workflows",
+            "Deploying efficient AI on cloud and low-resource devices",
+        ):
+            with self.subTest(topic=topic):
+                self.assertIn(topic, university)
+        self.assertIn("function home(sub)", university)
+        self.assertIn("show(TRACKS[sub] ? sub : 'Engineer')", university)
+        self.assertIn("id=\"u-ai-academy\"", university)
+
+    def test_ai_course_track_has_its_own_visual_palette(self):
+        visual = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("ArtificialIntelligence:['#b9a4ff','#29204e']", visual)
+
+    def test_pwa_cache_version_is_bumped_for_updated_assets(self):
+        worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertRegex(worker, r"const VERSION = 'bw-v114';")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -67,6 +67,26 @@
             </div>
           </div>
         </div>
+        <section class="card" style="margin:14px 0;padding:16px">
+          <span class="badge">LEARNING QUICK ACCESS</span>
+          <h2 class="gold" style="margin:6px 0">Find a course or video</h2>
+          <p class="mut">Go straight to structured lessons, the AI Academy or practical videos organised by engineering subject and workshop skill.</p>
+          <div class="btns" style="flex-wrap:wrap">
+            <button class="btn gold" data-go="university">All courses</button>
+            <button class="btn" data-go="university/ArtificialIntelligence">AI & Computing Academy</button>
+            <button class="btn" data-go="mediahub">Video library</button>
+          </div>
+          <div class="chipbar" style="flex-wrap:wrap;overflow:visible;margin-top:10px">
+            <button class="chip" data-ba-video-search="mechanical engineering machine design workshop practical lessons">Mechanical engineering videos</button>
+            <button class="chip" data-ba-video-search="automotive engine cooling power transmission gearbox repair">Automotive & engines</button>
+            <button class="chip" data-ba-video-search="machining lathe milling CNC manufacturing demonstrations">Machining & CNC</button>
+            <button class="chip" data-ba-video-search="welding fabrication metalworking workshop demonstrations">Welding & fabrication</button>
+            <button class="chip" data-ba-video-search="mechatronics robotics sensors actuators practical projects">Mechatronics & robotics</button>
+            <button class="chip" data-ba-video-search="Python programming artificial intelligence machine learning full course">Python & AI videos</button>
+            <button class="chip" data-ba-video-search="industrial manufacturing production processes factory demonstrations">Manufacturing</button>
+            <button class="chip" data-ba-video-search="thermodynamics fluid mechanics pumps turbines heat transfer lessons">Thermodynamics & fluids</button>
+          </div>
+        </section>
         <div class="motto">${esc(site.motto)}</div>
         <h2>Explore barAngel Learning & Technology</h2>
         <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
