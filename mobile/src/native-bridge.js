@@ -93,14 +93,13 @@ if (Capacitor.isNativePlatform()) {
   };
 
   function installConnectivityChip() {
-    const topbar = document.getElementById('topbar');
-    if (!topbar || document.getElementById('ba-native-connectivity')) return;
+    if (window.__BA_CONNECTIVITY_CHIP__) return;
     const chip = document.createElement('span');
     chip.id = 'ba-native-connectivity';
     chip.setAttribute('role', 'status');
     chip.setAttribute('aria-live', 'polite');
-    chip.style.cssText = 'font:700 10px Manrope,sans-serif;letter-spacing:.08em;color:#e8d39a;border:1px solid rgba(220,190,120,.35);border-radius:999px;padding:5px 8px;white-space:nowrap;flex:none';
-    topbar.insertBefore(chip, topbar.querySelector('#ba-menu-button') || null);
+    chip.style.cssText = 'font:700 10px Manrope,sans-serif;letter-spacing:.08em;color:#e8d39a;border:1px solid rgba(220,190,120,.35);border-radius:999px;padding:7px 9px;white-space:nowrap;flex:none';
+    window.__BA_CONNECTIVITY_CHIP__ = chip;
     setNetwork({ connected, connectionType });
   }
 
@@ -170,9 +169,8 @@ if (Capacitor.isNativePlatform()) {
     trigger.type = 'button';
     trigger.textContent = 'DEVICE LAB';
     trigger.setAttribute('aria-label', 'Open Android Device Laboratory');
-    const topbar = document.getElementById('topbar');
-    if (topbar) topbar.insertBefore(trigger, topbar.querySelector('#ba-menu-button') || null);
-    else document.body.appendChild(trigger);
+    // Keep the website header untouched; this control is mounted in the More drawer.
+    window.__BA_DEVICE_LAB_TRIGGER__ = trigger;
 
     const overlay = document.createElement('div');
     overlay.id = 'ba-device-lab';
@@ -243,6 +241,38 @@ if (Capacitor.isNativePlatform()) {
       }
     }
   }
+
+  function installNativeToolsInDrawer() {
+    const drawer = document.getElementById('ba-nav-drawer');
+    const panel = drawer && drawer.querySelector('.ba-nav-panel');
+    if (!panel || panel.querySelector('#ba-native-tools')) return;
+    const tools = document.createElement('section');
+    tools.id = 'ba-native-tools';
+    tools.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid rgba(229,196,119,.18)';
+    const chip = window.__BA_CONNECTIVITY_CHIP__;
+    if (chip) tools.appendChild(chip);
+    const device = window.__BA_DEVICE_LAB_TRIGGER__;
+    if (device) tools.appendChild(device);
+    const gallery = document.createElement('button');
+    gallery.type = 'button';
+    gallery.textContent = 'MY GALLERY';
+    gallery.setAttribute('data-ba-native-gallery', 'true');
+    gallery.style.cssText = 'border:1px solid rgba(225,190,105,.5);background:linear-gradient(135deg,#132b48,#0b1728);color:#f5d88d;border-radius:999px;padding:7px 10px;font:700 10px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap';
+    tools.appendChild(gallery);
+    const foot = panel.querySelector('.ba-nav-foot');
+    if (foot) panel.insertBefore(tools, foot); else panel.appendChild(tools);
+    setNetwork({ connected, connectionType });
+  }
+
+  document.addEventListener('click', event => {
+    if (event.target && event.target.closest && event.target.closest('#ba-menu-button, #nav [data-v="more"]')) {
+      setTimeout(installNativeToolsInDrawer, 0);
+    }
+    if (event.target && event.target.closest && event.target.closest('[data-ba-native-gallery]')) {
+      event.preventDefault();
+      window.BA_MEDIA?.open();
+    }
+  }, true);
 
   const installUi = () => {
     installConnectivityChip();
