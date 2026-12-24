@@ -150,5 +150,12 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertTrue({"automotive-engine", "power-transmission", "welding-brazing"}.issubset(ids))
 
 
+    def test_youtube_playlist_url_is_not_mistaken_for_a_video_id(self):
+        source = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        self.assertIn("var queryId = p.searchParams.get('v')", source)
+        self.assertIn("videoseries?list=", source)
+        self.assertIn("if (list) return", source)
+
+
 if __name__ == "__main__":
     unittest.main()
