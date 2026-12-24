@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.SeekBar
 import org.json.JSONObject
@@ -31,6 +32,14 @@ object MechanicalCraftSchoolView {
             return root
         }
 
+        val hero = ImageView(context).apply {
+            setImageResource(R.drawable.barangel_lab)
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = GradientDrawable().apply { cornerRadius = 20f }
+            clipToOutline = true
+            contentDescription = "barAngel engineering and craftsmanship workshop"
+        }
+        root.addView(hero, LinearLayout.LayoutParams(-1, 190).apply { bottomMargin = 12 })
         root.addView(text(context, "BARANGEL MECHANICAL & CRAFT SCHOOL", gold, 11f, true))
         root.addView(text(context, catalogue.optString("philosophy"), ivory, 14f, true).apply {
             setPadding(0, 8, 0, 12)
