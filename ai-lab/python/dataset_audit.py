@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 import re
 import statistics
 from pathlib import Path
 
 SECRET_PATTERNS = [
-    re.compile(r"(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\"]?[^\\s'\"]{8,}"),
+    re.compile(r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"]?[^\s'\"]{8,}"),
     re.compile(r"(?i)sk-[A-Za-z0-9_-]{16,}"),
     re.compile(r"(?i)gh[pousr]_[A-Za-z0-9]{20,}"),
 ]
@@ -30,10 +31,10 @@ def text_of(row: dict) -> str:
                 role = str(message.get("role", "user"))
                 content = str(message.get("content", ""))
                 parts.append(f"{role}: {content}")
-        return "\\n".join(parts)
+        return "\n".join(parts)
     prompt = str(row.get("prompt", ""))
     response = str(row.get("response", ""))
-    return f"user: {prompt}\\nassistant: {response}"
+    return f"user: {prompt}\nassistant: {response}"
 
 
 def audit(path: Path) -> int:
@@ -60,7 +61,7 @@ def audit(path: Path) -> int:
             missing += 1
             print(f"Line {line_number}: missing text/messages or prompt-response")
             continue
-        fingerprint = str(hash(content))
+        fingerprint = hashlib.sha256(content.encode('utf-8')).hexdigest()
         if fingerprint in seen:
             duplicates += 1
         seen.add(fingerprint)
@@ -68,7 +69,7 @@ def audit(path: Path) -> int:
         if any(pattern.search(content) for pattern in SECRET_PATTERNS):
             suspicious += 1
             print(f"Line {line_number}: possible credential or secret; remove before training")
-    print("\\nWonder AI dataset audit")
+    print("\nWonder AI dataset audit")
     print(f"Rows: {total} · malformed: {malformed} · empty: {missing}")
     print(f"Duplicates: {duplicates} · possible secrets: {suspicious}")
     if lengths:
