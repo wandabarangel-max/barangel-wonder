@@ -398,14 +398,14 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=12", index)
-        self.assertIn("bw-v117", worker)
+        self.assertIn("bw-v119", worker)
 
 
     def test_wonder_chat_fullscreen_mode_is_route_driven_and_keeps_navigation(self):
-        core = self.read("core.js")
-        index = self.read("index.html")
-        css = self.read("wonder-chat-immersive-r2.css")
-        chat = self.read("chat.js")
+        core = (ROOT / "core.js").read_text(encoding="utf-8")
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "wonder-chat-immersive-r2.css").read_text(encoding="utf-8")
+        chat = (ROOT / "chat.js").read_text(encoding="utf-8")
         self.assertIn("classList.toggle('wonder-expanded', name === 'wonder')", core)
         self.assertIn("id=\"ba-chat-close\"", index)
         self.assertIn("wonder-chat-immersive-r2.css", index)
