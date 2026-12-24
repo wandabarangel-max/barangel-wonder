@@ -38,6 +38,10 @@ object FilamentWorkshop3DView {
         val selector = Spinner(context)
         selector.adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, names)
         root.addView(selector, LinearLayout.LayoutParams(-1, 48))
+        val status = TextView(context).apply {
+            text = "Select an engineering model to load."
+            textSize = 10f; setTextColor(muted); setPadding(0, 5, 0, 7)
+        }
         root.addView(Button(context).apply {
             text = "IMPORT MY GLB 2.0 MODEL"
             setOnClickListener {
@@ -45,10 +49,6 @@ object FilamentWorkshop3DView {
                     ?: run { status.text = "Open this page from the main Wonder AI activity to import a model." }
             }
         })
-        val status = TextView(context).apply {
-            text = "Select an engineering model to load."
-            textSize = 10f; setTextColor(muted); setPadding(0, 5, 0, 7)
-        }
         root.addView(status)
         val surface = SurfaceView(context).apply {
             setBackgroundColor(Color.rgb(8, 20, 34))
