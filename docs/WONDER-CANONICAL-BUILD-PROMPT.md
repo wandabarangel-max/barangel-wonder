@@ -127,8 +127,26 @@ Clearly distinguish a 2D/3D visual demonstrator from a validated engineering sol
 
 ## 12. Current technical direction (2026-12-24)
 
-- Website main branch has an additive searchable open 3D engineering software library and structured teardown/rebuild project data.
-- Native Android branch feature/wonder-native-core-v1 remains under PR #168 and unmerged.
-- A native APK build succeeded at commit 7ecc9166c5b797bfe3cb2bc617324fe3e8fa72e9; it is an early debug build, not the finished product.
-- The next native layer adds Rapier-based 3D rigid-body simulation, native gear/crank calculations and offline machine teardown/rebuild project packs. These additions require a fresh successful CI build before they can be described as compiled and ready.
-- The full native 3D renderer, optimized model assets, interactive vehicle assembly, local-model inference and complete AI training workflows remain future implementation milestones.
+### Website
+- Main branch contains the additive searchable open 3D engineering software library, five structured teardown/rebuild project packs, the mechanical engineering & craft school, and course-image fallbacks.
+- The literal escaped newline in the 3D stylesheet links has been corrected in main.
+- GitHub Pages and Vercel remain independently deployable. Vercel's free daily deployment API quota has returned HTTP 402; do not claim the latest main commit is live on Vercel until a deployment is verified.
+- Preserve the working website. Continue with additive fixes and verify the production asset paths after each deployment.
+
+### Native Android application
+- Native branch: feature/wonder-native-core-v1, PR #168 remains open and unmerged.
+- Kotlin owns Android UI and OS adapters; Rust owns domain rules, offline catalogues, calculations, Rapier simulation and the storage contract; C++17/NDK owns JNI engineering kernels and the pinned llama.cpp runtime; Python owns dataset validation and PC/GPU training tools.
+- Native OpenGL ES 2.0 provides a schematic crank-slider scene with touch rotation, crank-angle and exploded-view controls. C++ returns ideal slider-crank position, velocity and acceleration for the displayed angle.
+- Filament 1.77.2 is linked for interactive glTF/GLB 2.0 viewing. Android CI generates five original schematic machine GLBs (crank-slider, gearbox, synchronous generator, centrifugal pump and African grain mill). Users can also import their own GLB files up to 50 MB. These are teaching models, not manufacturing CAD.
+- SQLite version 2 stores University lesson progress and notes, workshop progress, research notes and conversations locally. API keys remain encrypted with Android Keystore.
+- Remote OpenAI-compatible chat uses saved provider profiles and the encrypted key vault. A local chat path is connected to llama.cpp v1.2.0 CPU inference.
+- The first offline model is SmolLM2 135M Instruct Q4_K_M, 105,453,984 bytes, pinned to a fixed Hugging Face revision and SHA-256 dd18a11b8634d1684448986b8c166f75319f52082d759654aaa8fe5bd2f057e3. Download, exact size/hash verification, load, local generation and unload controls are implemented in source.
+- Python tools include content validation, JSONL dataset auditing, an example engineering dataset and a LoRA fine-tuning starter. Training runs on a capable Ubuntu/Linux or GPU host, not the 4 GB Android phone. The Python sources and example data are bundled into the Android build for offline reference.
+- The latest integrated Android build must pass CI before these source additions are described as compiled. Even after CI passes, physical installation, local inference speed/RAM, GLB rendering, persistence and Android 12 lifecycle must be tested on the owner's Infinix phone.
+- The application is not yet release-ready. Token streaming, advanced agent workflows, full vehicle CAD assemblies, validated machine physics, complete media packs, cloud synchronisation, release signing and physical-device acceptance tests remain.
+
+### Delivery rules
+- Never pad APK size. Include useful runtime libraries, source assets, course data and licensed model assets; report the actual APK size.
+- Distinguish source-implemented, CI-built, installed, and physically tested functionality.
+- Keep PR #168 unmerged until conflicts, review findings and current CI are resolved. Obtain approval before merging.
+- Keep all website and native changes additive where possible, preserve previous accepted work, and report the exact commit, build, artifact checksum, deployment and limitations.
