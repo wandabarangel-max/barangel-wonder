@@ -52,8 +52,7 @@ API secrets are encrypted separately with Android Keystore AES-GCM.
 - Remote OpenAI-compatible chat is implemented through saved provider profiles and
   encrypted keys. Conversation context is loaded from local SQLite and bounded to
   the latest 16 messages.
-- The first offline GGUF candidate is approximately 105 MB and has a pinned revision
-  and SHA-256. Download and verification are implemented separately from inference.
+- The first offline GGUF candidate is 105,453,984 bytes (about 100.6 MiB), pinned to a fixed Hugging Face revision and verified against SHA-256 dd18a11b8634d1684448986b8c166f75319f52082d759654aaa8fe5bd2f057e3. Download, checksum verification and C++ inference loading are connected.
 - llama.cpp v1.2.0 is now pinned in CMake and linked into the C++ Android NDK library.
   The JNI layer loads GGUF, allocates a bounded 1024-token CPU context and generates
   text with a bounded sampling loop. Kotlin exposes verify → load → offline chat → unload.
@@ -92,16 +91,14 @@ behaviour on the actual target phone.
 
 ## Open-source notices
 
-Rapier 0.22.0 and Filament 1.77.2 are Apache-2.0 dependencies. Their full licences
-are bundled in the app's assets. Generate a complete licence inventory from the
-exact Cargo and Gradle dependency graph before release. llama.cpp is a future
-candidate only; it is not currently included.
+Rapier 0.22.0 and Filament 1.77.2 are Apache-2.0 dependencies. llama.cpp v1.2.0 and ggml are MIT-licensed. Their full licences are bundled in the app's assets. Generate a complete licence inventory from the exact Cargo and Gradle dependency graph and pinned CMake source before release.
 
 ## Current honest readiness boundary
 
-The app has a native Android shell, Rust/JNI core, C++ NDK kernel, OpenGL ES
-schematic 3D scene, Filament GLB import/viewer, SQLite persistence, remote provider
-chat, offline curriculum and Python AI research tools. The complete product is
-not ready until local inference, streaming, all course media packs, full machine
-GLB assets, agent workflows, robust synchronization, release signing and physical
-device acceptance tests are completed.
+The app now has a native Android shell, Rust/JNI core, C++ NDK kinematics and pinned
+llama.cpp runtime, OpenGL ES schematic 3D scene, Filament GLB import/viewer, SQLite
+persistence, remote and local chat paths, offline curriculum and Python AI research
+tools. The complete product is not ready until the current Android build passes,
+local inference is verified on the actual handset, streaming, full machine GLB assets,
+agent workflows, robust synchronization, release signing and physical-device
+acceptance tests are completed.
