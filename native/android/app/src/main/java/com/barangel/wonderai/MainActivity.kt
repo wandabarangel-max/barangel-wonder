@@ -486,6 +486,8 @@ class MainActivity : Activity() {
                     "Welding, fitting, machining, carpentry, ceramics, textiles, masonry, agricultural machinery and Bezalel-inspired craftsmanship.")
                 addHeading(body, "AUTOMOTIVE & GENERATOR VIRTUAL WORKSHOP")
                 body.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
+                addHeading(body, "RUST 3D PHYSICS & MECHANISM SIMULATION")
+                body.addView(SimulationView.build(this, panel, ivory, gold, muted))
             }
             "research" -> {
                 addCard(body, "Research workflow",
