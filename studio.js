@@ -171,15 +171,17 @@
     const raw = $('#s-p', root).value.trim(); if (!raw) return BW.toast('Describe the image first');
     S.prompt = raw; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
     const stylePrompts={cinematic:'Cinematic realism, controlled dramatic lighting, detailed composition.',photoreal:'Photorealistic, physically plausible materials, natural lighting, high detail.',technical:'Accurate technical illustration, clear component separation, legible educational composition.',blueprint:'Engineering blueprint style, precise drafting lines, orthographic clarity, technical annotations.',product:'Professional industrial product render, realistic materials, studio lighting, clean background.',afrofuturist:'African futurist visual language, refined African design references, advanced technology, cinematic realism.',concept:'High-quality concept art, coherent visual design, rich environmental detail.'};
-    const prompt=(stylePrompts[S.imageStyle]||'')+' '+raw;
     const out = $('#s-out', root);
-    out.innerHTML = `<div class="card"><span class="spin"></span> Preparing image request…</div>`;
+    out.innerHTML = '<div class="card"><span class="spin"></span> ' + (teamMode(root) ? 'Image Creative Director is preparing the brief…' : 'Preparing direct image request…') + '</div>';
     try {
+      const brief = teamMode(root) ? await creativeBrief('image', raw, S.imageStyle, !!S.ref) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
+      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.avoid?' Avoid: '+brief.avoid:'');
+      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Image model is rendering the approved brief…';
       const r = await BW.gen.image({ prompt, aspect: S.aspect, image: S.ref ? S.ref.data : null });
-      out.innerHTML = `<div class="card">${resultHTML('image', null, r.provider)}</div>`;
+      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(teamMode(root)?'Image Creative Director → image generation model':'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
       refreshImageGallery(root);
-    } catch (e) { out.innerHTML = `<div class="banner bad">${esc(BW.explain(e))}</div>`; }
+    } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>'; }
   }
 
   /* ---------- video ---------- */
