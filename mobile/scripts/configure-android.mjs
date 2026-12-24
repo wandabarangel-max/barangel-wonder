@@ -88,7 +88,7 @@ if (!mainActivity.includes('registerPlugin(WonderRootPlugin.class)')) {
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
 if (!mainActivity.includes('registerPlugin(WonderLocalAIPlugin.class)')) {
-  mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(WonderLocalAIPlugin.class);');
+  mainActivity = mainActivity.replace('    protected void onCreate(Bundle savedInstanceState) {', '    protected void onCreate(Bundle savedInstanceState) {\n        registerPlugin(WonderLocalAIPlugin.class);');
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
 // Sign the optimised release variant with the same CI debug keystore used by
@@ -124,7 +124,7 @@ android {
 }
 `;
 if (!gradle.includes("src/main/cpp/CMakeLists.txt")) {
-  gradle += "\\n" + nativeGradle;
+  gradle += "\n" + nativeGradle;
   await writeFile(gradlePath, gradle, 'utf8');
 }
 \nconsole.log('Configured Android auth callback, official barAngel icon and installable signed release APK.');
