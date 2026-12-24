@@ -2,7 +2,7 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const ASPECTS = ['1:1', '16:9', '9:16', '4:3'];
-  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
+  const S = { tab: 'image', aspect: '1:1', ref: null, refs: [], busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
 
   function refBox(id) {
     return `<label class="f">Reference image (optional)</label>
@@ -17,6 +17,43 @@
     const f = $('#' + id + '-file', root); if (!f) return;
     f.addEventListener('change', async e => { if (e.target.files[0]) { await setRef(e.target.files[0]); rerender(); } });
     const c = $('#' + id + '-clear', root); if (c) c.onclick = () => { S.ref = null; rerender(); };
+  }
+  function multiRefBox() {
+    return `<label class="f">Reference images (up to 4)</label>
+      <label class="drop" id="s-multi-drop"><span>＋ Add multiple photos · people, objects, clothing, products or scenes</span><input type="file" accept="image/*" multiple hidden id="s-multi-file"></label>
+      <div id="s-multi-preview" class="iw-gallery">${S.refs.map((r,i)=>'<div class="iw-gallery-item"><img src="'+r.url+'" alt="Reference '+(i+1)+'"><small>Reference '+(i+1)+'</small><button type="button" class="btn sm" data-ref-remove="'+i+'">Remove</button></div>').join('')}</div>
+      <p class="mut">Wonder will analyse the uploaded references together and build one combined visual brief. Example: combine two people from separate photos into one scene.</p>`;
+  }
+  async function addRefs(files) {
+    const chosen=Array.from(files||[]).filter(f=>f.type&&f.type.startsWith('image/')).slice(0,Math.max(0,4-S.refs.length));
+    for(const file of chosen){const blob=await BW.shrink(file,900,.82);S.refs.push({url:await BW.blobToDataURL(blob),name:file.name});}
+  }
+  async function makeReferenceSheet() {
+    if(!S.refs.length)return null;
+    const tile=512,cols=2,rows=Math.ceil(S.refs.length/2),canvas=document.createElement('canvas');
+    canvas.width=tile*cols;canvas.height=tile*rows;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#101018';ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<S.refs.length;i++){
+      const img=await createImageBitmap(await (await fetch(S.refs[i].url)).blob());
+      const x=(i%cols)*tile,y=Math.floor(i/cols)*tile,scale=Math.min((tile-28)/img.width,(tile-54)/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      ctx.fillStyle='#171522';ctx.fillRect(x+8,y+8,tile-16,tile-16);
+      ctx.drawImage(img,x+(tile-w)/2,y+30+(tile-54-h)/2,w,h);
+      ctx.fillStyle='#ffd700';ctx.font='bold 20px sans-serif';ctx.fillText('REFERENCE '+(i+1),x+18,y+27);
+      img.close();
+    }
+    return canvas.toDataURL('image/jpeg',.88);
+  }
+  async function visualBlueprint(raw, style, sheet) {
+    const fallback={prompt:raw,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''};
+    if(!sheet)return fallback;
+    const agent={id:'ba-visual-blueprint-architect',name:'Visual Blueprint Architect',role:'Multimodal reference analyst and scene-structure designer'};
+    const instruction='Inspect the attached numbered reference contact sheet as one set of source images. Identify each visible person/object by reference number, describe stable visible traits without guessing identity, then create a single production-ready scene that follows the user request. If asked to combine people, preserve each person separately and do not blend faces or swap clothing; state where each person belongs in the composition. Build a structured visual blueprint with subjects, placement, pose, wardrobe, environment, camera, lighting, depth, colour palette, material details, and continuity constraints. Return ONLY JSON: {"prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"...","blueprint":{"subjects":[],"composition":"","camera":"","lighting":"","environment":"","palette":[],"continuity":[]}}. User request: '+raw+'\\nStyle: '+style;
+    try{
+      const j=await BW.api('/api/chat',{body:{messages:[{role:'user',content:instruction}],images:[sheet],mode:'creative',agent,max_tokens:1500},timeout:90000});
+      const parsed=BW.parseJSON(j.reply||'');
+      return {prompt:String(parsed.prompt||raw),visual_intent:String(parsed.visual_intent||''),continuity_anchor:String(parsed.continuity_anchor||''),avoid:String(parsed.avoid||''),blueprint:parsed.blueprint||null};
+    }catch(_){return fallback;}
   }
   function ratio() { return `<div class="chipbar">${ASPECTS.map(a => `<button class="chip ${a === S.aspect ? 'on' : ''}" data-ar="${a}">${a}</button>`).join('')}</div>`; }
 
@@ -134,8 +171,8 @@
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
       <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.prompt || '')}</textarea>
       <label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
-      ${refBox('s-img')}<label class="f">Image proportions</label>${ratio()}
-      <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.ref ? 'Create variation' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
+      ${multiRefBox()}<label class="f">Image proportions</label>${ratio()}
+      <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.refs.length ? 'Combine references & generate' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
       <p class="mut iw-hint">Generation uses image providers configured on the Wonder AI backend. This status checks configuration only; a provider is confirmed working only after a generation request succeeds.</p></section>
       <aside class="iw-side"><section class="iw-panel"><div class="iw-side-head"><h4>Image engine</h4><button class="btn sm" id="s-engine-refresh">Refresh</button></div><div id="s-engine-state" class="mut">Checking configured providers…</div><div class="btns"><a class="btn sm" href="admin.html">Admin · API Manager</a></div></section>
       <section class="iw-panel"><h4>Creation guide</h4><p class="mut">A strong prompt describes the subject, purpose, environment, camera or viewpoint, materials, lighting and desired level of detail.</p><div class="iw-presets"><button data-preset="technical">Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.</button><button data-preset="blueprint">Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.</button><button data-preset="product">Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.</button><button data-preset="afrofuturist">African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.</button></div></section></aside></div>
@@ -170,15 +207,17 @@
   async function imageGo(root) {
     const raw = $('#s-p', root).value.trim(); if (!raw) return BW.toast('Describe the image first');
     S.prompt = raw; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
+    const referenceSheet=await makeReferenceSheet();
     const stylePrompts={cinematic:'Cinematic realism, controlled dramatic lighting, detailed composition.',photoreal:'Photorealistic, physically plausible materials, natural lighting, high detail.',technical:'Accurate technical illustration, clear component separation, legible educational composition.',blueprint:'Engineering blueprint style, precise drafting lines, orthographic clarity, technical annotations.',product:'Professional industrial product render, realistic materials, studio lighting, clean background.',afrofuturist:'African futurist visual language, refined African design references, advanced technology, cinematic realism.',concept:'High-quality concept art, coherent visual design, rich environmental detail.'};
     const out = $('#s-out', root);
     out.innerHTML = '<div class="card"><span class="spin"></span> ' + (teamMode(root) ? 'Image Creative Director is preparing the brief…' : 'Preparing direct image request…') + '</div>';
     try {
-      const brief = teamMode(root) ? await creativeBrief('image', raw, S.imageStyle, !!S.ref) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
-      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.avoid?' Avoid: '+brief.avoid:'');
-      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Image model is rendering the approved brief…';
-      const r = await BW.gen.image({ prompt, aspect: S.aspect, image: S.ref ? S.ref.data : null });
-      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(teamMode(root)?'Image Creative Director → image generation model':'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      const brief = teamMode(root) ? (referenceSheet ? await visualBlueprint(raw,S.imageStyle,referenceSheet) : await creativeBrief('image',raw,S.imageStyle,false)) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
+      const blueprintPrompt=brief.blueprint?'\\nVisual blueprint: '+JSON.stringify(brief.blueprint):'';
+      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.continuity_anchor?' Preserve continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'')+blueprintPrompt;
+      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Visual Blueprint Architect → image model is constructing the combined scene…';
+      const r = await BW.gen.image({ prompt, aspect: S.aspect, image: referenceSheet });
+      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(teamMode(root)?(referenceSheet?'Visual Blueprint Architect → reference-aware image model':'Image Creative Director → image generation model'):'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
       refreshImageGallery(root);
     } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>'; }
@@ -463,7 +502,7 @@
     const tabs = [['image', 'Image'], ['video', 'Video'], ['movie', 'Movie Hub'], ['assets', 'Asset Library'], ['audio', 'Sound']];
     root.innerHTML = `<h2 class="gold" style="margin-top:0">Studio</h2><div class="tabs">${tabs.map(t => `<button data-t="${t[0]}" class="${S.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="st-body"></div>`;
     const body = $('#st-body', root);
-    if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); bindRef(body, 's-img', render); }
+    if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); const multi=$('#s-multi-file',body); multi.onchange=async e=>{await addRefs(e.target.files);render();}; $('#s-multi-preview',body).onclick=e=>{const b=e.target.closest('[data-ref-remove]');if(b){S.refs.splice(Number(b.dataset.refRemove),1);render();}}; }
     if (S.tab === 'video') { videoTab(body); $('#s-go', body).onclick = () => videoGo(body); bindRef(body, 's-vid', render); }
     if (S.tab === 'movie') { movieTab(body); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
     if (S.tab === 'assets') assetTab(body);
