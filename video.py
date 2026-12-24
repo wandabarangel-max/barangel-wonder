@@ -248,7 +248,7 @@ def _run(jid, prompt, image, public_base):
 
 def start(prompt, image, public_base):
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image)
+        return video_serverless.start(prompt, image, public_base)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
