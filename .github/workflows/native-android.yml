@@ -70,6 +70,7 @@ jobs:
         run: |
           python3 -m py_compile tools/validate_wonder_content.py tools/generate_barangel_glb.py ai-lab/python/dataset_audit.py ai-lab/python/train_lora.py
           python3 tools/validate_wonder_content.py
+          python3 ai-lab/python/dataset_audit.py ai-lab/python/example_training.jsonl
 
       - name: Generate original barAngel GLB engineering models
         run: python3 tools/generate_barangel_glb.py native/android/app/src/main/assets/models
