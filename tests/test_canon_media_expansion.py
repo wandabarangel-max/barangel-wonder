@@ -30,6 +30,9 @@ class CanonMediaExpansionTests(unittest.TestCase):
         self.assertIn("First paint from every legacy cache", media)
         self.assertIn("data-ba-media-tab=\"articles\"", media)
         self.assertIn("WONDER READER", media)
+        self.assertIn("Playable engineering & technology lessons", media)
+        self.assertIn('data-ba-media-go="workshops"', media)
+        self.assertIn('data-ba-media-go="worlds"', media)
         self.assertIn("flex-wrap:nowrap", (ROOT / "barangel-media-network.css").read_text(encoding="utf-8"))
 
     def test_video_library_has_format_filters_and_course_tab(self):
@@ -56,8 +59,8 @@ class CanonMediaExpansionTests(unittest.TestCase):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("'./data/barangel_course_catalog.json'", sw)
-        self.assertIn("bw-v122", sw)
-        self.assertIn("barangel-media-network.js?v=23", index)
+        self.assertIn("bw-v123", sw)
+        self.assertIn("barangel-media-network.js?v=24", index)
         self.assertIn("barangel-library.js?v=7", index)
         self.assertIn("app.js?v=12", index)
 
