@@ -387,7 +387,7 @@
     if (name === 'admin') { location.replace('admin.html'); return; }
     if (!BW.$('#v-' + name)) name = 'home';
     document.body.classList.toggle('wonder-expanded', name === 'wonder');
-    BW.$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+    BW.$$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     const v = BW.views[name];
     try {
       if (!v) throw new Error('This page has no registered content module yet.');
