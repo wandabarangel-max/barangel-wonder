@@ -10,7 +10,23 @@
  function persistImages(){try{localStorage.setItem(IMAGE_KEY,JSON.stringify(imageItems));}catch(_){BW.toast('Image index is full. Remove unused image entries or export the index.');}}
  window.BAImageVault={
   all:()=>imageItems.slice(),
-  find:async(query)=>{const q=String(query||'').toLowerCase();const hit=imageItems.find(x=>(x.title+' '+(x.tags||'')+' '+(x.category||'')).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2).some(w=>q.includes(w)));if(!hit||!BW.supabase||typeof BW.supabase.signedFileUrl!=='function')return null;try{return{url:await BW.supabase.signedFileUrl(hit.path,86400),source:'Your barAngel Image Vault',license:'User supplied',provider:'Your Library',creator:'barAngel Library'};}catch(_){return null;}}
+  find:async(query)=>{
+   const tokens=String(query||'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['the','and','for','with','from','image','photo','visual','diagram','study'].includes(w));
+   if(!tokens.length||!imageItems.length||!BW.supabase||typeof BW.supabase.signedFileUrl!=='function')return null;
+   const ranked=imageItems.map(item=>{
+    const title=String(item.title||'').toLowerCase(),tags=String(item.tags||'').toLowerCase(),category=String(item.category||'').toLowerCase();
+    let score=0;
+    tokens.forEach(word=>{if(title.includes(word))score+=6;if(tags.includes(word))score+=3;if(category.includes(word))score+=2;});
+    const phrase=tokens.join(' ');if(title.includes(phrase))score+=12;
+    if(/transmission|gearbox|differential|clutch|driveshaft/.test(phrase)&&/transmission|gearbox|differential|drivetrain/.test(title+' '+tags))score+=8;
+    if(/engine|piston|combustion|automotive/.test(phrase)&&/engine|piston|automotive|motor/.test(title+' '+tags))score+=8;
+    if(/weld|braz|fabricat/.test(phrase)&&/weld|braz|fabricat/.test(title+' '+tags))score+=8;
+    return {item,score};
+   }).sort((a,b)=>b.score-a.score);
+   const hit=ranked[0]&&ranked[0].score>=6?ranked[0].item:null;
+   if(!hit)return null;
+   try{return{url:await BW.supabase.signedFileUrl(hit.path,86400),source:'Your barAngel Image Vault',license:'User supplied',provider:'Your Library',creator:'barAngel Library',title:hit.title};}catch(_){return null;}
+  }
  };
  function cleanUrl(raw){try{const u=new URL(String(raw||''));return /^https?:$/.test(u.protocol)?u.href:'';}catch(_){return'';}}
  function label(k){return(TYPES.find(x=>x[0]===k)||TYPES[8])[1];}
