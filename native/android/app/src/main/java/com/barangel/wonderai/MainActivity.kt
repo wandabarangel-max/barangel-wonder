@@ -493,13 +493,13 @@ class MainActivity : Activity() {
                     "The pinned ~100 MB GGUF model can be downloaded and SHA-256 verified. llama.cpp Android loading and inference are the next integration stage.")
                 addCard(body, "Model lifecycle",
                     "Catalogue → compatibility check → download → checksum verification → load → inference. An installed file is not treated as ready until loading succeeds.")
-                addCard(body, "Model development",
-                    "Dataset preparation, evaluation and fine-tuning workflows are planned. Heavy training will use a capable computer or optional compute.")
+                addCard(body, "Python AI Research Workspace",
+                    "Dataset auditing, duplicate and secret screening, JSONL preparation and a LoRA fine-tuning starter are included under ai-lab/python. Training runs on a capable Ubuntu/Linux PC or approved GPU runtime, not this 4 GB phone.")
                 addLocalModelDownload(body)
             }
             "wonder" -> {
                 addCard(body, "AI workspace",
-                    "The Rust core currently provides model policy, provider routing and offline content foundations. Chat request execution and conversation UI are next.")
+                    "The Rust core provides model policy, provider routing, offline content and simulation foundations. Kotlin currently provides remote chat and local conversation history; streaming and on-device inference remain in development.")
                 addCard(body, "Provider manager",
                     "Add OpenAI-compatible providers, store API keys with Android Keystore encryption and test HTTPS connections.")
                 body.addView(ProviderSettingsView.build(this, panel, ivory, gold, muted))
@@ -508,7 +508,7 @@ class MainActivity : Activity() {
             }
             "university" -> {
                 addCard(body, "Offline course catalogue",
-                    "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Lesson progress and note persistence are next.")
+                    "Canonical curriculum and practical-course data are embedded in Rust and rendered as native offline course cards. Automotive practical progress and research notes now persist locally; full lesson-level progress is being connected.")
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
                 val learningTabs = LinearLayout(this).apply {
