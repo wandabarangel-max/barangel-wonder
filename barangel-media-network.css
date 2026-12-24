@@ -69,3 +69,25 @@ body.ba-topbar-hidden #topbar{transform:translate3d(0,-110%,0)!important;visibil
 
 .ba-media-thumb-generated{object-fit:cover;background:#0b1726;filter:saturate(1.08)}
 .ba-media-card .ba-media-thumb{border-bottom:1px solid rgba(220,174,97,.28)}
+
+/* Ordered course atlas and format filters */
+.ba-media-format-section{margin:16px 0;padding:14px;border:1px solid rgba(220,174,61,.24);border-radius:14px;background:rgba(9,12,22,.52)}
+.ba-media-format-section>b{display:block;margin-bottom:10px;color:#f0d77b}
+.ba-media-format-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.ba-media-format-chip{border:1px solid rgba(220,174,61,.34);border-radius:999px;padding:8px 12px;background:#111827;color:#e8e4d8;font:inherit;font-size:.82rem;cursor:pointer}
+.ba-media-format-chip.on,.ba-media-format-chip:focus-visible{background:#72531b;color:#fff2c1;border-color:#e5c35e;outline:2px solid #e5c35e55}
+.ba-course-catalog-tools{display:grid;gap:8px;margin:16px 0}
+.ba-course-catalog-tools input{width:100%;min-width:0;border:1px solid #b99b4c66;border-radius:12px;background:#0b101b;color:#fff;padding:12px;font:inherit}
+.ba-course-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ba-course-catalog-card{overflow:hidden;border:1px solid rgba(220,174,61,.32);border-radius:16px;background:linear-gradient(145deg,#151b2a,#0a0d15);box-shadow:0 8px 26px #0005}
+.ba-course-catalog-card>img{display:block;width:100%;height:155px;object-fit:cover;background:#111827;border-bottom:1px solid #d9b85b33}
+.ba-course-catalog-body{padding:14px}
+.ba-course-catalog-body h3{margin:6px 0;color:#f2d47b}
+.ba-course-catalog-body p{color:#c7c9d0;font-size:.9rem;line-height:1.5}
+.ba-course-catalog-body details{margin:12px 0;padding:10px;border-radius:10px;background:#080c14}
+.ba-course-catalog-body summary{cursor:pointer;color:#e9d28d;font-weight:700}
+.ba-course-module-list{padding-left:22px}
+.ba-course-module-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff12}
+.ba-course-module-list li span{font-size:.85rem;flex:1}
+.ba-course-catalog-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+@media(max-width:520px){.ba-course-module-list li{align-items:flex-start;flex-direction:column}.ba-course-catalog-card>img{height:135px}}
