@@ -176,12 +176,13 @@ object NativeAiChatView {
                 isEnabled = false
                 text = "WAITING FOR PROVIDER…"
                 status.text = "Sending securely over HTTPS…"
+                val activeConversationId = conversationId!!
                 history.addView(bubble(context, "user", question, ivory, accent))
-                database.appendMessage(conversationId!!, "user", question)
+                database.appendMessage(activeConversationId, "user", question)
                 prompt.text.clear()
                 worker.execute {
-                    val result = runCatching { request(profile, database.conversationMessages(conversationId!!), context.applicationContext) }
-                    if (result.isSuccess) database.appendMessage(conversationId!!, "assistant", result.getOrThrow())
+                    val result = runCatching { request(profile, database.conversationMessages(activeConversationId), context.applicationContext) }
+                    if (result.isSuccess) database.appendMessage(activeConversationId, "assistant", result.getOrThrow())
                     root.post {
                         isEnabled = true
                         text = "SEND TO WONDER AI"
