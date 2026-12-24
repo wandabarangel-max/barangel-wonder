@@ -93,6 +93,35 @@ class WonderLocalDatabase private constructor(context: Context) :
         if (it.moveToFirst()) it.getInt(0) else 0
     }
 
+    fun createConversation(id: String, title: String, providerId: String?) {
+        val now = System.currentTimeMillis()
+        val values = ContentValues().apply {
+            put("id", id); put("title", title); put("provider_id", providerId)
+            put("created_at", now); put("updated_at", now)
+        }
+        writableDatabase.insertWithOnConflict("conversations", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun appendMessage(conversationId: String, role: String, body: String) {
+        require(role in setOf("system", "user", "assistant", "tool"))
+        val values = ContentValues().apply {
+            put("id", java.util.UUID.randomUUID().toString())
+            put("conversation_id", conversationId); put("role", role)
+            put("body", body); put("created_at", System.currentTimeMillis())
+        }
+        writableDatabase.insertOrThrow("conversation_messages", null, values)
+        writableDatabase.execSQL("UPDATE conversations SET updated_at=? WHERE id=?", arrayOf(System.currentTimeMillis(), conversationId))
+    }
+
+    fun conversationMessages(conversationId: String): List<Pair<String, String>> {
+        val result = mutableListOf<Pair<String, String>>()
+        readableDatabase.rawQuery(
+            "SELECT role,body FROM conversation_messages WHERE conversation_id=? ORDER BY created_at ASC",
+            arrayOf(conversationId)
+        ).use { cursor -> while (cursor.moveToNext()) result += cursor.getString(0) to cursor.getString(1) }
+        return result
+    }
+
     companion object {
         @Volatile private var instance: WonderLocalDatabase? = null
         fun get(context: Context): WonderLocalDatabase =
