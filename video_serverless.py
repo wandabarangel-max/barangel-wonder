@@ -225,8 +225,9 @@ def _check(rec, task):
     else:  # Agnes
         poll = (rec.get("extra") or {}).get("poll_url")
         host = urlparse(poll or "").hostname
-        if not host or not str(poll).startswith("https://"):
-            raise ProviderError("Agnes polling endpoint is not configured.")
+        expected_host = urlparse(resolve_base(rec)).hostname
+        if not host or host != expected_host or urlparse(poll).scheme != "https":
+            raise ProviderError("Agnes polling endpoint must use the configured Agnes API host.")
         r = _json_response("GET", poll, headers=bearer(rec), params={"video_id": task["id"]},
                            timeout=POLL_TIMEOUT)
         url = _result_url(r)
