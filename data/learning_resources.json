@@ -938,5 +938,366 @@
     "access": "Open documentation and projects",
     "provider": "OpenEnergyMonitor",
     "embed": "website"
+  },
+  {
+    "id": "mit-robotics-course",
+    "title": "MIT Introduction to Robotics",
+    "category": "Mechanical Engineering & Robotics",
+    "kind": "Free course / learning resource",
+    "url": "https://learn.mit.edu/c/topic/electrical-engineering?resource=3675",
+    "description": "Free course with mechanisms, dynamics, controls, sensors and a robot fabrication project",
+    "topics": [
+      "mechanical engineering & robotics",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "MIT",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "mit-eecs-video-course",
+    "title": "MIT 6.01SC Introduction to EECS I",
+    "category": "AI & Computing",
+    "kind": "Free course / learning resource",
+    "url": "https://learn.mit.edu/c/unit/ocw?resource=12035",
+    "description": "Free lectures and recitations on programming, signals, systems and computer science",
+    "topics": [
+      "ai & computing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "MIT",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nptel-robotics-course",
+    "title": "NPTEL Robotics — 40 Lectures",
+    "category": "Mechanical Engineering & Robotics",
+    "kind": "Free course / learning resource",
+    "url": "https://nptel.ac.in/courses/112101099",
+    "description": "Free-to-learn robotics lectures on kinematics, actuators, sensors, trajectory planning, dynamics and control",
+    "topics": [
+      "mechanical engineering & robotics",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "NPTEL",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nptel-ai-robotics",
+    "title": "NPTEL AI for Robotics",
+    "category": "AI & Robotics",
+    "kind": "Free course / learning resource",
+    "url": "https://www.nptel.ac.in/courses/106107001",
+    "description": "Artificial intelligence applied to robotics; intended for mechanical, electrical and computing learners",
+    "topics": [
+      "ai & robotics",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "NPTEL",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "nptel-manufacturing-processes",
+    "title": "NPTEL Fundamentals of Manufacturing Processes",
+    "category": "Manufacturing",
+    "kind": "Free course / learning resource",
+    "url": "https://nptel.ac.in/courses/112107219",
+    "description": "Free-to-learn manufacturing processes course from IIT Roorkee",
+    "topics": [
+      "manufacturing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "NPTEL",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nptel-manufacturing-automation",
+    "title": "NPTEL Automation in Manufacturing",
+    "category": "Manufacturing & Automation",
+    "kind": "Free course / learning resource",
+    "url": "https://nptel.ac.in/courses/112103293",
+    "description": "Manufacturing automation, CAD/CAM, precision machining and intelligent manufacturing",
+    "topics": [
+      "manufacturing & automation",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "NPTEL",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nptel-mechatronics-automation",
+    "title": "NPTEL Mechatronics and Manufacturing Automation",
+    "category": "Mechatronics",
+    "kind": "Free course / learning resource",
+    "url": "https://nptel.ac.in/courses/112103174",
+    "description": "44-lesson mechatronics and manufacturing automation course from IIT Guwahati",
+    "topics": [
+      "mechatronics",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "NPTEL",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "harvard-cs50-ai",
+    "title": "Harvard CS50 AI",
+    "category": "AI & Computing",
+    "kind": "Free course / learning resource",
+    "url": "https://cs50.harvard.edu/ai/",
+    "description": "Free AI course covering search, knowledge, uncertainty, optimisation, learning and neural networks",
+    "topics": [
+      "ai & computing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Harvard",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "fastai-course",
+    "title": "fast.ai Practical Deep Learning",
+    "category": "AI & Computing",
+    "kind": "Free course / learning resource",
+    "url": "https://course.fast.ai/",
+    "description": "Practical deep learning lessons and projects",
+    "topics": [
+      "ai & computing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "fast.ai",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "elements-of-ai-course",
+    "title": "Elements of AI",
+    "category": "AI & Computing",
+    "kind": "Free course / learning resource",
+    "url": "https://www.elementsofai.com/",
+    "description": "Introductory artificial intelligence course",
+    "topics": [
+      "ai & computing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Elements",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "python-official-tutorial",
+    "title": "Python Official Tutorial",
+    "category": "Programming",
+    "kind": "Free course / learning resource",
+    "url": "https://docs.python.org/3/tutorial/",
+    "description": "Official Python language tutorial and reference",
+    "topics": [
+      "programming",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Python",
+    "embed": "website",
+    "discipline": "AI & Computing"
+  },
+  {
+    "id": "freecodecamp-full-courses",
+    "title": "freeCodeCamp Full Courses",
+    "category": "Video Courses",
+    "kind": "Free course / learning resource",
+    "url": "https://www.youtube.com/@freecodecamp",
+    "description": "Free full-length programming, AI and engineering-related video courses",
+    "topics": [
+      "video courses",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "freeCodeCamp",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "engineering-mindset-channel",
+    "title": "The Engineering Mindset",
+    "category": "Engineering Videos",
+    "kind": "Free course / learning resource",
+    "url": "https://www.youtube.com/@EngineeringMindset",
+    "description": "Engineering explainers, animations and practical HVAC/electrical/mechanical systems",
+    "topics": [
+      "engineering videos",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "The",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "mit-ocw-video-channel",
+    "title": "MIT OpenCourseWare Video Channel",
+    "category": "Video Courses",
+    "kind": "Educational video channel",
+    "url": "https://www.youtube.com/@mitocw",
+    "description": "University lecture videos across engineering, science and computing",
+    "topics": [
+      "video courses",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "MIT",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "practical-action-knowledge",
+    "title": "Practical Action Knowledge Centre",
+    "category": "African & Appropriate Technology",
+    "kind": "Free course / learning resource",
+    "url": "https://practicalaction.org/knowledge-centre/",
+    "description": "Appropriate technology, water, energy, agriculture and practical development projects",
+    "topics": [
+      "african & appropriate technology",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Practical",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "open-source-ecology-projects",
+    "title": "Open Source Ecology",
+    "category": "Engineering Projects",
+    "kind": "Free course / learning resource",
+    "url": "https://www.opensourceecology.org/",
+    "description": "Open-source machine designs and productive infrastructure projects",
+    "topics": [
+      "engineering projects",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Open",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "openenergymonitor-guides",
+    "title": "OpenEnergyMonitor",
+    "category": "Energy Systems",
+    "kind": "Free course / learning resource",
+    "url": "https://openenergymonitor.org/",
+    "description": "Open energy monitoring, power measurement and practical energy projects",
+    "topics": [
+      "energy systems",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "OpenEnergyMonitor",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "freecad-wiki",
+    "title": "FreeCAD Documentation and Tutorials",
+    "category": "CAD & Manufacturing",
+    "kind": "Free course / learning resource",
+    "url": "https://wiki.freecad.org/",
+    "description": "Free CAD learning and modelling documentation",
+    "topics": [
+      "cad & manufacturing",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "FreeCAD",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "arduino-documentation",
+    "title": "Arduino Documentation",
+    "category": "Electronics & Robotics",
+    "kind": "Free course / learning resource",
+    "url": "https://docs.arduino.cc/",
+    "description": "Electronics, microcontrollers, sensors and embedded project tutorials",
+    "topics": [
+      "electronics & robotics",
+      "engineering",
+      "self study",
+      "tutorials",
+      "projects"
+    ],
+    "access": "Free learning access; check each publisher's terms",
+    "provider": "Arduino",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
   }
 ]
