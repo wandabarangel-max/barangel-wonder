@@ -91,5 +91,27 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("save();", university)
 
 
+    def test_ai_and_programming_schools_have_structured_course_data(self):
+        university = self.read("university.js")
+        catalog = json.loads((ROOT / "data/university_curriculum.json").read_text(encoding="utf-8"))
+        self.assertIn("Programming: ['Programming Foundations and Computational Thinking'", university)
+        self.assertIn("ArtificialIntelligence: [", university)
+        self.assertGreaterEqual(len(catalog["courses"]), 22)
+        for title in ("AI from Scratch: Foundations of Artificial Intelligence", "Python for AI and Automation", "Rust Systems Programming", "Kotlin and Android Development"):
+            with self.subTest(course=title):
+                course = next((item for item in catalog["courses"] if item["title"] == title), None)
+                self.assertIsNotNone(course)
+                self.assertGreaterEqual(len(course.get("lessons", [])), 5)
+
+    def test_university_course_cards_and_video_learning_studio_are_interactive(self):
+        source = self.read("university.js")
+        self.assertIn("function videoLearningLibrary(initialQuery = '')", source)
+        self.assertIn("data-video-studio=", source)
+        self.assertIn("u-video-studio", source)
+        self.assertIn("ba-video-search", source)
+        self.assertIn("ba-video-practical", source)
+        self.assertIn("ba-video-course", source)
+
+
 if __name__ == "__main__":
     unittest.main()
