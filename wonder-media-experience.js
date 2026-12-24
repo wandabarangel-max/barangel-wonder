@@ -67,10 +67,11 @@
     var u = safe(value); if (!u) return '';
     try {
       var p = new URL(u), h = p.hostname.toLowerCase();
-      if (h === 'youtu.be') return p.pathname.split('/').filter(Boolean)[0] || '';
+      if (h === 'youtu.be') { var shortId = p.pathname.split('/').filter(Boolean)[0] || ''; return /^[\w-]{11}$/.test(shortId) ? shortId : ''; }
       if (h.indexOf('youtube.com') >= 0 || h.indexOf('youtube-nocookie.com') >= 0) {
-        if (p.searchParams.get('v')) return p.searchParams.get('v');
-        var m = p.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/); return m ? m[1] : '';
+        var queryId = p.searchParams.get('v');
+        if (queryId && /^[\w-]{11}$/.test(queryId)) return queryId;
+        var m = p.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/); return m && /^[\w-]{11}$/.test(m[1]) ? m[1] : '';
       }
     } catch (_) {}
     return '';
