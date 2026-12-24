@@ -430,32 +430,38 @@ class MainActivity : Activity() {
                     setPadding(0, 10, 0, 10)
                 }
                 val coursePanel = column()
-                val loveWorldPanel = column().apply {
-                    visibility = View.GONE
+                val loveWorldPanel = column().apply { visibility = View.GONE }
+                val engineeringPanel = column().apply { visibility = View.GONE }
+                fun showUniversityTab(selected: String) {
+                    coursePanel.visibility = if (selected == "courses") View.VISIBLE else View.GONE
+                    loveWorldPanel.visibility = if (selected == "loveworld") View.VISIBLE else View.GONE
+                    engineeringPanel.visibility = if (selected == "engineering") View.VISIBLE else View.GONE
                 }
                 val courseTab = Button(this).apply {
-                    text = "UNIVERSITY COURSES"
+                    text = "COURSES"
                     isAllCaps = false
-                    setOnClickListener {
-                        coursePanel.visibility = View.VISIBLE
-                        loveWorldPanel.visibility = View.GONE
-                    }
+                    setOnClickListener { showUniversityTab("courses") }
                 }
                 val loveWorldTab = Button(this).apply {
                     text = "LOVEWORLD"
                     isAllCaps = false
-                    setOnClickListener {
-                        coursePanel.visibility = View.GONE
-                        loveWorldPanel.visibility = View.VISIBLE
-                    }
+                    setOnClickListener { showUniversityTab("loveworld") }
+                }
+                val engineeringTab = Button(this).apply {
+                    text = "VIRTUAL LABS"
+                    isAllCaps = false
+                    setOnClickListener { showUniversityTab("engineering") }
                 }
                 learningTabs.addView(courseTab, LinearLayout.LayoutParams(0, -2, 1f))
                 learningTabs.addView(loveWorldTab, LinearLayout.LayoutParams(0, -2, 1f))
+                learningTabs.addView(engineeringTab, LinearLayout.LayoutParams(0, -2, 1f))
                 body.addView(learningTabs)
                 addCourseCatalog(coursePanel)
                 loveWorldPanel.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
+                engineeringPanel.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
                 body.addView(coursePanel)
                 body.addView(loveWorldPanel)
+                body.addView(engineeringPanel)
             }
             "technology" -> {
                 addCard(body, "Invention lifecycle",
@@ -468,6 +474,8 @@ class MainActivity : Activity() {
                     "Identify the task → select tools and materials → inspect hazards → prepare the work → practise the process → measure quality → document the result.")
                 addCard(body, "Craft and fabrication",
                     "Welding, fitting, machining, carpentry, ceramics, textiles, masonry, agricultural machinery and Bezalel-inspired craftsmanship.")
+                addHeading(body, "AUTOMOTIVE & GENERATOR VIRTUAL WORKSHOP")
+                body.addView(AutomotiveVirtualLabView.build(this, panel, ivory, gold, muted))
             }
             "research" -> {
                 addCard(body, "Research workflow",
