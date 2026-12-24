@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "title": "barAngel University Core Engineering Curriculum",
-  "description": "A structured, expandable first-principles curriculum. Every lesson includes teaching points, a worked example, a practical project and an assessment prompt. AI enrichment must distinguish established engineering facts from conceptual research.",
+  "title": "barAngel University Core Engineering, AI and Programming Curriculum",
+  "description": "A structured, expandable first-principles curriculum across engineering, artificial intelligence and software development. Every seeded lesson includes teaching points, a worked example, a practical project and assessment prompts. AI enrichment must distinguish established engineering facts from conceptual research.",
   "courses": [
     {
       "title": "Mathematics for Engineers",
@@ -631,6 +631,1363 @@
           "project": "Develop a documented plan for a small non-pressure support frame for supervised manufacture.",
           "assessment": [
             "List the information required before fabrication begins"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AI from Scratch: Foundations of Artificial Intelligence",
+      "track": "AI",
+      "level": "Beginner to advanced foundation",
+      "outcomes": [
+        "Explain AI, machine learning and deep learning without treating them as synonyms",
+        "Represent a learning problem as data, model, objective and evaluation",
+        "Build and test a tiny rule-based and learning-based program",
+        "Explain neural-network training at a conceptual and mathematical level"
+      ],
+      "lessons": [
+        {
+          "title": "What is intelligence and what is AI?",
+          "teach": [
+            "Define intelligence as task-dependent capabilities rather than a single magic property",
+            "Distinguish automation, rule-based systems, machine learning and generative AI",
+            "Study examples: search, classification, prediction, planning and perception"
+          ],
+          "example": "A thermostat follows fixed rules; a spam classifier learns patterns from labelled examples. Both are automated systems, but only the latter learns parameters from data.",
+          "project": "Create a table of ten everyday technologies and classify each as rules, learned model, or hybrid.",
+          "assessment": [
+            "Explain the difference between automation and machine learning.",
+            "Give one example of AI that does not use a neural network."
+          ]
+        },
+        {
+          "title": "The AI problem-solving cycle",
+          "teach": [
+            "Define a problem, users, inputs, outputs and measurable success criteria",
+            "Separate training, validation and test data",
+            "Understand baselines, error analysis and iteration"
+          ],
+          "example": "For a fruit classifier, define input as an image, output as fruit category, and evaluation as accuracy on images not used for training.",
+          "project": "Write a one-page problem brief for an AI tool that helps a local workshop catalogue spare parts.",
+          "assessment": [
+            "Why must test data be kept separate?",
+            "Name two useful success metrics beyond accuracy."
+          ]
+        },
+        {
+          "title": "Data, features and representations",
+          "teach": [
+            "Understand rows, columns, labels and data provenance",
+            "Explore numerical, categorical, text, image and time-series data",
+            "Recognise missing values, imbalance, leakage and bias"
+          ],
+          "example": "A dataset with 900 examples of class A and 100 of class B can achieve 90% accuracy by always predicting A, while failing to detect B.",
+          "project": "Create a small labelled dataset and document its source, limitations and intended use.",
+          "assessment": [
+            "What is a feature?",
+            "Why can class imbalance make accuracy misleading?"
+          ]
+        },
+        {
+          "title": "Rules, search and symbolic reasoning",
+          "teach": [
+            "Represent knowledge with facts, rules and logical conditions",
+            "Explore state spaces, search trees and heuristic ideas",
+            "Compare symbolic approaches with statistical learning"
+          ],
+          "example": "A route planner can search a graph of roads; a heuristic estimates which next road may lead closer to the destination.",
+          "project": "Build a simple rule-based troubleshooting assistant for a fictional water pump.",
+          "assessment": [
+            "What is a state in a search problem?",
+            "Give one strength and one limitation of rule-based AI."
+          ]
+        },
+        {
+          "title": "How machine learning learns",
+          "teach": [
+            "Define model parameters, loss functions and optimisation",
+            "Distinguish supervised, unsupervised and reinforcement learning",
+            "Understand generalisation and overfitting"
+          ],
+          "example": "A linear model predicts y = wx + b; training adjusts w and b to reduce prediction error on examples.",
+          "project": "Use a spreadsheet or Python to fit a simple line to sample data and plot residual errors.",
+          "assessment": [
+            "What does a loss function measure?",
+            "Explain overfitting in your own words."
+          ]
+        },
+        {
+          "title": "Neural networks from first principles",
+          "teach": [
+            "Understand neurons, weights, bias and activation functions",
+            "Trace data through layers in a forward pass",
+            "Explain gradients and backpropagation conceptually"
+          ],
+          "example": "A single artificial neuron computes an activation of the weighted sum: a = f(w1x1 + w2x2 + b).",
+          "project": "Draw and annotate a small network that classifies two simple input features.",
+          "assessment": [
+            "What do weights represent?",
+            "Why does a neural network need an activation function?"
+          ]
+        },
+        {
+          "title": "First tiny learning system in Python",
+          "teach": [
+            "Load a small dataset and inspect its shape",
+            "Train a simple baseline model using a beginner-friendly library",
+            "Measure performance on held-out data"
+          ],
+          "example": "A model that predicts house price from floor area should be compared with a baseline such as always predicting the training-set mean.",
+          "project": "Create a small reproducible notebook with data, baseline, model, evaluation and notes.",
+          "assessment": [
+            "What is a baseline model?",
+            "Why should the same test set not be repeatedly tuned against?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Python for AI and Automation",
+      "track": "Programming",
+      "level": "Beginner to applied AI",
+      "outcomes": [
+        "Write readable Python programs using core language features",
+        "Manipulate data and call libraries and APIs",
+        "Build small automation and AI experiments"
+      ],
+      "lessons": [
+        {
+          "title": "Python setup and first program",
+          "teach": [
+            "Use the interpreter, scripts and notebooks",
+            "Understand print, comments, variables and basic types",
+            "Run code and read error messages"
+          ],
+          "example": "temperature_c = 25; print(temperature_c) stores a number and displays it.",
+          "project": "Write a workshop unit converter for Celsius, Fahrenheit and Kelvin.",
+          "assessment": [
+            "What is a variable?",
+            "How do you run a Python script?"
+          ]
+        },
+        {
+          "title": "Conditions, loops and functions",
+          "teach": [
+            "Use if/elif/else and boolean logic",
+            "Repeat work with for and while loops",
+            "Create functions with parameters and return values"
+          ],
+          "example": "A function convert_kw_to_w(power_kw) can return power_kw * 1000 and be reused throughout a program.",
+          "project": "Build a menu-driven calculator for power, energy and efficiency.",
+          "assessment": [
+            "When should you use a function?",
+            "What is the difference between for and while?"
+          ]
+        },
+        {
+          "title": "Collections and data structures",
+          "teach": [
+            "Use lists, tuples, dictionaries and sets",
+            "Choose structures based on access and update needs",
+            "Iterate safely and handle nested data"
+          ],
+          "example": "A dictionary can map a part number to its name, stock quantity and unit price.",
+          "project": "Create a small spare-parts inventory program with search and stock updates.",
+          "assessment": [
+            "When is a dictionary useful?",
+            "How do lists differ from tuples?"
+          ]
+        },
+        {
+          "title": "Files, errors and modules",
+          "teach": [
+            "Read and write text, CSV and JSON files",
+            "Use try/except and validate user input",
+            "Organise reusable code into modules"
+          ],
+          "example": "JSON stores structured data such as {part_number: quantity}; validate fields before using them.",
+          "project": "Save and reload the spare-parts inventory as JSON, with graceful error handling.",
+          "assessment": [
+            "Why should input be validated?",
+            "What is the purpose of a module?"
+          ]
+        },
+        {
+          "title": "Data analysis with NumPy and pandas",
+          "teach": [
+            "Understand arrays, tables and data frames",
+            "Clean missing and inconsistent values",
+            "Summarise, filter and visualise datasets"
+          ],
+          "example": "A dataframe can group machine readings by machine ID and calculate each machine's average temperature.",
+          "project": "Analyse a sample CSV of motor temperature and vibration readings.",
+          "assessment": [
+            "What is a dataframe?",
+            "Name two ways missing data can affect results."
+          ]
+        },
+        {
+          "title": "Python APIs and automation",
+          "teach": [
+            "Send HTTP requests and parse JSON responses",
+            "Use environment variables for secrets",
+            "Add timeouts, retries and useful logs"
+          ],
+          "example": "An API response containing JSON can be parsed into Python dictionaries and lists for downstream processing.",
+          "project": "Build a read-only weather or public-data client; keep API keys out of source code.",
+          "assessment": [
+            "Why should secrets not be committed to Git?",
+            "Why are timeouts important?"
+          ]
+        },
+        {
+          "title": "Python mini-project: a practical AI assistant",
+          "teach": [
+            "Combine functions, data, file storage and API calls",
+            "Separate interface, logic and provider adapters",
+            "Document tests, limitations and user data handling"
+          ],
+          "example": "A parts assistant can search a local catalogue first and ask an AI model only when a description needs interpretation.",
+          "project": "Build a small parts-catalogue assistant with a local fallback and clear source labels.",
+          "assessment": [
+            "Which work should remain deterministic?",
+            "How would you test the assistant without an API key?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mathematics for Artificial Intelligence",
+      "track": "AI",
+      "level": "Foundation to degree",
+      "outcomes": [
+        "Use vectors and matrices to represent data",
+        "Understand derivatives, gradients and optimisation",
+        "Interpret probability, statistics and model evaluation"
+      ],
+      "lessons": [
+        {
+          "title": "Algebra, functions and graphs",
+          "teach": [
+            "Manipulate equations and functions",
+            "Interpret slope, intercept and nonlinear relationships",
+            "Use logarithms and exponentials in model contexts"
+          ],
+          "example": "For y = 2x + 3, increasing x by one increases y by two; the slope is 2.",
+          "project": "Plot linear and exponential functions and explain their different growth.",
+          "assessment": [
+            "What does slope mean?",
+            "Solve 3x + 5 = 20."
+          ]
+        },
+        {
+          "title": "Vectors and matrices",
+          "teach": [
+            "Represent data as vectors and matrices",
+            "Perform addition, scaling and matrix multiplication",
+            "Interpret dot products as weighted combinations"
+          ],
+          "example": "The dot product [2,3]·[4,5] = 2×4 + 3×5 = 23.",
+          "project": "Represent three two-feature examples as a matrix and calculate a weighted score.",
+          "assessment": [
+            "What shape is a matrix with 5 rows and 3 columns?",
+            "Calculate [1,2]·[3,4]."
+          ]
+        },
+        {
+          "title": "Probability and distributions",
+          "teach": [
+            "Understand events, conditional probability and Bayes' rule",
+            "Explore common distributions and random variables",
+            "Distinguish probability from confidence in a model"
+          ],
+          "example": "If 1% of parts are defective, a test with imperfect sensitivity and specificity needs Bayes' rule to interpret a positive result.",
+          "project": "Build a simple defect-screening example and calculate posterior probability.",
+          "assessment": [
+            "What is conditional probability?",
+            "Why can a rare event produce many false positives?"
+          ]
+        },
+        {
+          "title": "Statistics and uncertainty",
+          "teach": [
+            "Calculate mean, median, variance and standard deviation",
+            "Understand sampling and confidence intervals",
+            "Recognise correlation, confounding and data leakage"
+          ],
+          "example": "Two sensors can have the same mean but different variability; standard deviation helps describe spread.",
+          "project": "Analyse repeated measurements from a simulated workshop sensor.",
+          "assessment": [
+            "Does correlation prove causation?",
+            "What does standard deviation describe?"
+          ]
+        },
+        {
+          "title": "Calculus and gradients",
+          "teach": [
+            "Interpret derivatives as rates of change",
+            "Use partial derivatives for multivariable functions",
+            "Understand gradient direction and chain rule"
+          ],
+          "example": "For f(w) = (w-3)^2, derivative is 2(w-3); the gradient indicates how the loss changes with w.",
+          "project": "Plot a simple loss curve and mark the gradient at several points.",
+          "assessment": [
+            "What does a derivative represent?",
+            "In which direction does gradient descent update parameters?"
+          ]
+        },
+        {
+          "title": "Optimisation and numerical methods",
+          "teach": [
+            "Understand gradient descent and learning rate",
+            "Compare batch and stochastic updates",
+            "Recognise convergence, instability and local minima"
+          ],
+          "example": "For w_new = w_old - η∇L, a learning rate that is too large may overshoot the minimum.",
+          "project": "Implement gradient descent for a one-variable quadratic and plot the iterations.",
+          "assessment": [
+            "What happens when learning rate is too high?",
+            "Why do we scale numerical features?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Machine Learning and Deep Learning",
+      "track": "AI",
+      "level": "Beginner to advanced",
+      "outcomes": [
+        "Prepare data and train supervised models",
+        "Compare classification, regression and clustering",
+        "Build neural-network experiments and evaluate generalisation"
+      ],
+      "lessons": [
+        {
+          "title": "Machine learning workflow",
+          "teach": [
+            "Define task and target variable",
+            "Split data and establish a baseline",
+            "Build a repeatable preprocessing and evaluation pipeline"
+          ],
+          "example": "A model's performance must be measured on examples held out from training.",
+          "project": "Create a notebook that records dataset version, split, baseline and metrics.",
+          "assessment": [
+            "What is data leakage?",
+            "Why record dataset versions?"
+          ]
+        },
+        {
+          "title": "Regression and classification",
+          "teach": [
+            "Fit linear and logistic regression models",
+            "Interpret predictions and decision thresholds",
+            "Use MAE, RMSE, precision, recall and F1 appropriately"
+          ],
+          "example": "For imbalanced fault detection, recall may matter because missed faults are costly, but precision also matters to limit unnecessary inspections.",
+          "project": "Compare two classifiers on a labelled machine-fault dataset.",
+          "assessment": [
+            "When is recall important?",
+            "What does a confusion matrix show?"
+          ]
+        },
+        {
+          "title": "Trees, ensembles and clustering",
+          "teach": [
+            "Understand decision trees and feature splits",
+            "Explore random forests and gradient boosting",
+            "Use clustering for exploratory grouping"
+          ],
+          "example": "A decision tree can split on vibration level and temperature to classify likely operating states.",
+          "project": "Compare a decision tree and random forest on a small tabular dataset.",
+          "assessment": [
+            "What is an ensemble?",
+            "Does a cluster automatically represent a meaningful real-world category?"
+          ]
+        },
+        {
+          "title": "Neural networks and backpropagation",
+          "teach": [
+            "Implement a small multilayer perceptron",
+            "Understand forward pass, loss and gradient updates",
+            "Monitor training and validation curves"
+          ],
+          "example": "Backpropagation applies the chain rule to calculate how each parameter contributes to the loss.",
+          "project": "Train a small network on a simple public or synthetic dataset and plot learning curves.",
+          "assessment": [
+            "Why monitor validation loss?",
+            "What is an epoch?"
+          ]
+        },
+        {
+          "title": "Convolutional and sequence models",
+          "teach": [
+            "Understand convolution, filters and pooling",
+            "Explore recurrent models and sequence representations",
+            "Compare model architecture to data structure"
+          ],
+          "example": "A convolutional filter detects local patterns in an image; its learned weights are reused across image positions.",
+          "project": "Build a small image classifier or time-series baseline and document its limitations.",
+          "assessment": [
+            "Why are convolutions useful for images?",
+            "What makes time-series data ordered?"
+          ]
+        },
+        {
+          "title": "Model evaluation and responsible deployment",
+          "teach": [
+            "Select metrics based on real user costs",
+            "Inspect errors by subgroup and operating condition",
+            "Document model cards, limitations and monitoring needs"
+          ],
+          "example": "A high average score can hide poor performance for a particular lighting condition or user group.",
+          "project": "Prepare an evaluation report with confusion matrix, subgroup checks and failure examples.",
+          "assessment": [
+            "Why is average accuracy insufficient?",
+            "What should be monitored after deployment?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Large Language Models and Generative AI",
+      "track": "AI",
+      "level": "Foundation to advanced",
+      "outcomes": [
+        "Explain tokens, embeddings, attention and transformer blocks",
+        "Build applications with model APIs and structured outputs",
+        "Evaluate hallucinations, retrieval and generative outputs"
+      ],
+      "lessons": [
+        {
+          "title": "Tokens, embeddings and language modelling",
+          "teach": [
+            "Understand tokenisation and vocabulary",
+            "Represent tokens as learned vectors",
+            "Explain next-token prediction"
+          ],
+          "example": "A language model estimates a distribution over the next token given the preceding context; it does not simply look up a complete answer.",
+          "project": "Inspect tokenisation examples and build a tiny next-character predictor.",
+          "assessment": [
+            "What is a token?",
+            "What does an embedding represent?"
+          ]
+        },
+        {
+          "title": "Transformer architecture and attention",
+          "teach": [
+            "Understand queries, keys and values conceptually",
+            "Explain self-attention and positional information",
+            "Trace data through transformer blocks"
+          ],
+          "example": "Attention weights combine value vectors according to query-key similarity, allowing context-dependent representations.",
+          "project": "Draw a labelled transformer block and annotate the data flow.",
+          "assessment": [
+            "What problem does attention help solve?",
+            "Why does sequence position matter?"
+          ]
+        },
+        {
+          "title": "Prompting and structured generation",
+          "teach": [
+            "Write clear instructions and context",
+            "Request JSON or schema-constrained outputs",
+            "Use tool calls and validate model responses"
+          ],
+          "example": "A generated JSON object must still be parsed and validated because a model can return missing or incorrect fields.",
+          "project": "Build a structured assistant that converts a maintenance report into validated fields.",
+          "assessment": [
+            "Why validate model output?",
+            "What belongs in system instructions versus user input?"
+          ]
+        },
+        {
+          "title": "Retrieval-augmented generation",
+          "teach": [
+            "Chunk and index documents",
+            "Understand embeddings, vector search and retrieval ranking",
+            "Ground answers in retrieved passages and cite sources"
+          ],
+          "example": "RAG retrieves relevant passages at answer time; it does not automatically retrain the language model.",
+          "project": "Build a small document question-answering prototype with source snippets.",
+          "assessment": [
+            "How does RAG differ from fine-tuning?",
+            "Why should retrieved text be treated as untrusted data?"
+          ]
+        },
+        {
+          "title": "Fine-tuning and adaptation",
+          "teach": [
+            "Distinguish prompting, RAG, fine-tuning and continued pretraining",
+            "Prepare high-quality instruction examples",
+            "Understand adapters, LoRA and evaluation splits"
+          ],
+          "example": "LoRA learns a smaller set of low-rank adapter parameters while keeping most base-model weights frozen.",
+          "project": "Prepare a tiny synthetic instruction dataset and write a fine-tuning experiment plan.",
+          "assessment": [
+            "When is fine-tuning useful?",
+            "Why must evaluation examples be held out?"
+          ]
+        },
+        {
+          "title": "Multimodal generation and evaluation",
+          "teach": [
+            "Explore text-image, image-text, audio and video model interfaces",
+            "Understand conditioning, latent representations and diffusion at a high level",
+            "Evaluate outputs for fidelity, consistency, safety and provenance"
+          ],
+          "example": "An image-generation system maps conditioning information through a learned generative process; prompt adherence and identity consistency are separate evaluation dimensions.",
+          "project": "Create an evaluation rubric for a multi-reference image-generation workflow.",
+          "assessment": [
+            "What does multimodal mean?",
+            "Name three dimensions for evaluating generated media."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AI Engineering and Deployment",
+      "track": "AI",
+      "level": "Applied engineering to production",
+      "outcomes": [
+        "Design reliable AI application architecture",
+        "Connect models, tools, storage and user interfaces",
+        "Evaluate, monitor and operate AI systems responsibly"
+      ],
+      "lessons": [
+        {
+          "title": "AI system architecture",
+          "teach": [
+            "Separate user interface, orchestration, model provider and data layers",
+            "Design provider adapters and capability routing",
+            "Define latency, cost, privacy and reliability requirements"
+          ],
+          "example": "A provider adapter hides vendor-specific request formats behind one internal interface.",
+          "project": "Draw an architecture for a small AI assistant with two interchangeable model providers.",
+          "assessment": [
+            "Why use provider adapters?",
+            "Which requirements should be decided before choosing a model?"
+          ]
+        },
+        {
+          "title": "Model APIs, streaming and tool use",
+          "teach": [
+            "Call model APIs securely from a backend",
+            "Stream responses and handle timeouts and rate limits",
+            "Validate tool arguments and restrict permissions"
+          ],
+          "example": "The backend should hold provider secrets; the browser receives only the result and never the private key.",
+          "project": "Build a small server endpoint that streams a model response and exposes one read-only tool.",
+          "assessment": [
+            "Where should API keys be stored?",
+            "Why validate tool arguments?"
+          ]
+        },
+        {
+          "title": "Data pipelines and vector retrieval",
+          "teach": [
+            "Ingest, clean and version data",
+            "Create embeddings and searchable indexes",
+            "Track source provenance and deletion requirements"
+          ],
+          "example": "A retrieval index should be rebuildable from source documents and a documented embedding model.",
+          "project": "Create a small searchable knowledge base with source metadata.",
+          "assessment": [
+            "What is an embedding index?",
+            "Why keep source metadata?"
+          ]
+        },
+        {
+          "title": "Testing and evaluation",
+          "teach": [
+            "Write unit, integration and regression tests for AI workflows",
+            "Create fixed evaluation sets and human review rubrics",
+            "Measure quality, latency, cost and failure rates"
+          ],
+          "example": "A deterministic mock provider can test orchestration without consuming paid API credits.",
+          "project": "Create a test suite for an assistant that checks schema validity, refusal handling and source citations.",
+          "assessment": [
+            "What should a regression test protect?",
+            "Why are mock providers useful?"
+          ]
+        },
+        {
+          "title": "Deployment, observability and security",
+          "teach": [
+            "Deploy backend services and manage configuration",
+            "Log useful metadata without leaking private prompts or secrets",
+            "Monitor availability, latency, spend and abuse"
+          ],
+          "example": "A production service should expose health and readiness checks while keeping credentials out of logs.",
+          "project": "Prepare a deployment checklist and dashboard specification for an AI service.",
+          "assessment": [
+            "What is the difference between health and readiness?",
+            "Name two kinds of sensitive data that should not be logged."
+          ]
+        },
+        {
+          "title": "Capstone: build a small AI product",
+          "teach": [
+            "Combine UI, backend, model routing and retrieval",
+            "Add evaluation, privacy controls and graceful fallback",
+            "Document architecture, limitations and maintenance"
+          ],
+          "example": "A useful capstone is a workshop assistant that searches manuals, explains faults and cites the exact source passage.",
+          "project": "Build and demonstrate a small AI product using a mock provider first, then an optional configured live provider.",
+          "assessment": [
+            "What evidence shows the product works?",
+            "What fallback should exist when the model provider is unavailable?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Computer Vision and Multimodal AI",
+      "track": "AI",
+      "level": "Applied to advanced",
+      "outcomes": [
+        "Explain image tensors and convolutional feature extraction",
+        "Build image classification and object-detection experiments",
+        "Design multimodal workflows with evaluation"
+      ],
+      "lessons": [
+        {
+          "title": "Images as data",
+          "teach": [
+            "Understand pixels, channels, resolution and image tensors",
+            "Explore resizing, normalisation and augmentation",
+            "Recognise dataset leakage and duplicate images"
+          ],
+          "example": "A 224×224 RGB image is represented by three colour channels at each pixel location.",
+          "project": "Load and inspect a small labelled image dataset; document preprocessing.",
+          "assessment": [
+            "What do image channels represent?",
+            "Why avoid near-duplicate images across train and test sets?"
+          ]
+        },
+        {
+          "title": "Image classification and transfer learning",
+          "teach": [
+            "Train a simple image classifier",
+            "Understand pretrained feature extractors",
+            "Compare fine-tuning and frozen backbones"
+          ],
+          "example": "Transfer learning reuses features learned on a larger dataset and adapts them to a narrower task.",
+          "project": "Build a small classifier for a non-sensitive object category.",
+          "assessment": [
+            "What is transfer learning?",
+            "Why inspect per-class results?"
+          ]
+        },
+        {
+          "title": "Object detection and segmentation",
+          "teach": [
+            "Distinguish classification, detection and segmentation",
+            "Understand bounding boxes, masks and IoU",
+            "Interpret precision-recall trade-offs"
+          ],
+          "example": "Intersection over Union compares overlap between predicted and reference bounding boxes.",
+          "project": "Annotate a small object dataset and evaluate predictions using IoU.",
+          "assessment": [
+            "How does detection differ from classification?",
+            "What does IoU measure?"
+          ]
+        },
+        {
+          "title": "Vision-language models",
+          "teach": [
+            "Understand image-text embeddings and cross-modal alignment",
+            "Explore image question answering and captioning",
+            "Check grounding and hallucinated visual details"
+          ],
+          "example": "A vision-language model may describe an image, but its claims should be checked against visible evidence.",
+          "project": "Build an image description workflow with a human correction step.",
+          "assessment": [
+            "What is cross-modal alignment?",
+            "Why can a visual answer be wrong?"
+          ]
+        },
+        {
+          "title": "Generative vision and image editing",
+          "teach": [
+            "Explore diffusion and image-to-image conditioning",
+            "Use reference images and masks responsibly",
+            "Evaluate identity, composition and edit locality"
+          ],
+          "example": "An edit mask can restrict intended changes, but model outputs may still alter nearby pixels.",
+          "project": "Design a multi-reference composition brief and score the result against a rubric.",
+          "assessment": [
+            "What is image conditioning?",
+            "How would you measure whether an edit preserved the subject?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AI Agents and Multi-Agent Systems",
+      "track": "AI",
+      "level": "Applied to advanced",
+      "outcomes": [
+        "Design agents with bounded goals and tools",
+        "Coordinate specialist agents with explicit handoffs",
+        "Evaluate reliability, safety and cost"
+      ],
+      "lessons": [
+        {
+          "title": "Agent foundations and control loops",
+          "teach": [
+            "Distinguish a chat completion from an agent loop",
+            "Define goals, state, tools, observations and stopping conditions",
+            "Use bounded iteration and timeouts"
+          ],
+          "example": "An agent loop observes a result, chooses an allowed action, executes it and checks whether its goal is met.",
+          "project": "Build a toy agent that organises a local list using only approved functions.",
+          "assessment": [
+            "What makes a system agentic?",
+            "Why must an agent have a stopping condition?"
+          ]
+        },
+        {
+          "title": "Tools, permissions and schemas",
+          "teach": [
+            "Define typed tool inputs and outputs",
+            "Apply least-privilege permissions",
+            "Validate arguments and handle tool failures"
+          ],
+          "example": "A read-only search tool should not be able to delete files or publish content.",
+          "project": "Design a tool manifest with read-only and write actions clearly separated.",
+          "assessment": [
+            "What is least privilege?",
+            "Why should tool outputs be validated?"
+          ]
+        },
+        {
+          "title": "Planning, memory and retrieval",
+          "teach": [
+            "Break goals into verifiable steps",
+            "Distinguish working state from persistent memory",
+            "Retrieve relevant information and respect user control"
+          ],
+          "example": "A plan should record completed steps and evidence rather than assume an action succeeded.",
+          "project": "Build a study-planning agent that stores only explicit user-approved preferences.",
+          "assessment": [
+            "What belongs in working memory?",
+            "Why should an agent verify completion?"
+          ]
+        },
+        {
+          "title": "Multi-agent collaboration",
+          "teach": [
+            "Assign specialist roles and clear interfaces",
+            "Pass structured artefacts between agents",
+            "Resolve disagreement and avoid duplicated work"
+          ],
+          "example": "A research agent can provide sourced findings to a critic agent, which checks claims before a writer produces a report.",
+          "project": "Prototype a planner, researcher and reviewer pipeline using mock agents.",
+          "assessment": [
+            "Why define agent boundaries?",
+            "How should conflicting agent outputs be handled?"
+          ]
+        },
+        {
+          "title": "Evaluation, monitoring and safety",
+          "teach": [
+            "Test tool selection and task completion",
+            "Measure unnecessary calls, cost and latency",
+            "Use human approval for consequential actions"
+          ],
+          "example": "A high task-completion rate is not enough if the agent sometimes takes unauthorised actions.",
+          "project": "Create a test matrix for tool misuse, prompt injection and recovery from failure.",
+          "assessment": [
+            "What is prompt injection?",
+            "Which actions should require explicit user approval?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Programming Foundations and Computational Thinking",
+      "track": "Programming",
+      "level": "Beginner",
+      "outcomes": [
+        "Break problems into algorithms and data structures",
+        "Write readable, testable programs",
+        "Use version control and debugging"
+      ],
+      "lessons": [
+        {
+          "title": "How computers execute instructions",
+          "teach": [
+            "Understand source code, compilation, interpretation and runtime",
+            "Represent information as bits and data types",
+            "Trace a simple program step by step"
+          ],
+          "example": "A program that adds two numbers follows a sequence of instructions; the CPU executes machine-level operations derived from source code.",
+          "project": "Draw a flowchart for a workshop measurement converter.",
+          "assessment": [
+            "What is the difference between source code and machine code?",
+            "What is an algorithm?"
+          ]
+        },
+        {
+          "title": "Variables, types and expressions",
+          "teach": [
+            "Use integers, decimals, strings and booleans",
+            "Understand assignment and expressions",
+            "Convert between representations carefully"
+          ],
+          "example": "A variable stores a value under a name; a type determines which operations are valid.",
+          "project": "Write pseudocode and then a program to calculate material cost from quantity and unit price.",
+          "assessment": [
+            "What is a data type?",
+            "What is the difference between assignment and equality?"
+          ]
+        },
+        {
+          "title": "Control flow and decomposition",
+          "teach": [
+            "Use selection and repetition",
+            "Break large tasks into functions",
+            "Trace loops and identify off-by-one errors"
+          ],
+          "example": "A loop can process each measurement in a list and calculate the maximum value.",
+          "project": "Build a menu-based measurement statistics program.",
+          "assessment": [
+            "When is a loop appropriate?",
+            "What is an off-by-one error?"
+          ]
+        },
+        {
+          "title": "Algorithms and data structures",
+          "teach": [
+            "Understand arrays, lists, stacks, queues and maps",
+            "Compare linear search and binary search",
+            "Introduce time and space complexity"
+          ],
+          "example": "Linear search checks items one by one; binary search can halve a sorted search range each step.",
+          "project": "Implement and compare linear search and binary search on sorted data.",
+          "assessment": [
+            "What condition does binary search require?",
+            "What does O(n) describe?"
+          ]
+        },
+        {
+          "title": "Debugging and software testing",
+          "teach": [
+            "Read stack traces and reproduce bugs",
+            "Write unit tests and boundary tests",
+            "Use assertions and meaningful error messages"
+          ],
+          "example": "A boundary test checks values at limits, such as zero quantity or maximum permitted input.",
+          "project": "Add tests to the material-cost calculator, including invalid inputs.",
+          "assessment": [
+            "Why reproduce a bug before changing code?",
+            "What is a boundary test?"
+          ]
+        },
+        {
+          "title": "Git, documentation and project workflow",
+          "teach": [
+            "Track changes with commits and branches",
+            "Write useful README files and issue reports",
+            "Review changes before merging"
+          ],
+          "example": "A branch allows an isolated change to be tested before it is integrated into the main code line.",
+          "project": "Create a small Git repository for the calculator and document setup and tests.",
+          "assessment": [
+            "What is a commit?",
+            "Why review a change before merging?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C and C++ Systems Programming",
+      "track": "Programming",
+      "level": "Beginner to advanced",
+      "outcomes": [
+        "Understand compiled programming and memory",
+        "Write safe basic C and modern C++ programs",
+        "Use build tools, tests and profiling"
+      ],
+      "lessons": [
+        {
+          "title": "C syntax and compiled programs",
+          "teach": [
+            "Understand headers, main, compilation and linking",
+            "Use primitive types and operators",
+            "Read compiler diagnostics"
+          ],
+          "example": "A C program is compiled into an executable for a target platform; compiler warnings help catch mistakes.",
+          "project": "Write a unit converter in C and compile it with warnings enabled.",
+          "assessment": [
+            "What is the role of main?",
+            "What is the difference between compilation and linking?"
+          ]
+        },
+        {
+          "title": "Pointers, arrays and memory",
+          "teach": [
+            "Understand addresses, pointers and dereferencing",
+            "Relate arrays to contiguous memory",
+            "Recognise bounds errors and lifetime issues"
+          ],
+          "example": "A pointer stores an address; dereferencing it accesses the object at that address when valid.",
+          "project": "Trace a small array and pointer example with a memory diagram.",
+          "assessment": [
+            "What is a null pointer?",
+            "Why are out-of-bounds accesses dangerous?"
+          ]
+        },
+        {
+          "title": "Structs, files and modular C",
+          "teach": [
+            "Group data with structs",
+            "Read and write files",
+            "Separate declarations and implementations"
+          ],
+          "example": "A struct can represent a machine reading with timestamp, temperature and vibration fields.",
+          "project": "Build a command-line machine-log reader in C.",
+          "assessment": [
+            "Why use a struct?",
+            "Why check file-opening errors?"
+          ]
+        },
+        {
+          "title": "Modern C++ and resource management",
+          "teach": [
+            "Understand classes, constructors and RAII",
+            "Use standard containers and algorithms",
+            "Prefer ownership-aware abstractions"
+          ],
+          "example": "RAII ties resource lifetime to object lifetime, helping ensure files and memory are released reliably.",
+          "project": "Build a small parts catalogue using std::vector and std::string.",
+          "assessment": [
+            "What problem does RAII address?",
+            "When might a vector be preferable to a raw array?"
+          ]
+        },
+        {
+          "title": "Build systems, testing and performance",
+          "teach": [
+            "Compile multiple source files",
+            "Use CMake at a basic level",
+            "Profile before optimising"
+          ],
+          "example": "A benchmark should measure representative workloads and compare equivalent builds.",
+          "project": "Create a small CMake project with unit tests and a repeatable benchmark.",
+          "assessment": [
+            "Why profile before optimising?",
+            "What does a build system automate?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rust Systems Programming",
+      "track": "Programming",
+      "level": "Beginner to systems engineering",
+      "outcomes": [
+        "Understand ownership and borrowing",
+        "Build reliable command-line and service components",
+        "Use tests, crates and error handling"
+      ],
+      "lessons": [
+        {
+          "title": "Rust toolchain and first program",
+          "teach": [
+            "Install or use rustc and Cargo",
+            "Understand crates, modules and cargo run",
+            "Read compiler messages as guidance"
+          ],
+          "example": "Cargo manages a Rust package, dependencies, builds and tests.",
+          "project": "Create a command-line unit converter and run cargo test.",
+          "assessment": [
+            "What is a crate?",
+            "What does cargo test do?"
+          ]
+        },
+        {
+          "title": "Ownership, borrowing and lifetimes",
+          "teach": [
+            "Understand ownership and moves",
+            "Use references and mutable borrowing",
+            "Recognise why Rust checks aliasing and lifetimes"
+          ],
+          "example": "A value has one owner; borrowing permits temporary access without transferring ownership.",
+          "project": "Annotate a small program to show ownership moves and references.",
+          "assessment": [
+            "What is a move?",
+            "Why can mutable and immutable borrows conflict?"
+          ]
+        },
+        {
+          "title": "Structs, enums and pattern matching",
+          "teach": [
+            "Model data with structs and enums",
+            "Use match and if let",
+            "Represent optional and fallible values"
+          ],
+          "example": "Option<T> represents a value that may be present or absent without a null pointer convention.",
+          "project": "Model sensor readings with valid, missing and fault states.",
+          "assessment": [
+            "What does Result<T,E> represent?",
+            "Why use an enum for distinct states?"
+          ]
+        },
+        {
+          "title": "Collections, modules and error handling",
+          "teach": [
+            "Use Vec, HashMap and iterators",
+            "Organise modules and visibility",
+            "Propagate errors with Result and ?"
+          ],
+          "example": "A HashMap can index machine records by unique machine identifier.",
+          "project": "Build a local machine-record index from JSON or CSV input.",
+          "assessment": [
+            "When is a HashMap useful?",
+            "Why propagate errors instead of silently ignoring them?"
+          ]
+        },
+        {
+          "title": "Async services, testing and deployment",
+          "teach": [
+            "Understand async tasks and network services",
+            "Write unit and integration tests",
+            "Build release binaries for a target platform"
+          ],
+          "example": "Async I/O helps a service handle waiting network operations without blocking every task.",
+          "project": "Create a small read-only HTTP service with tests and clear configuration.",
+          "assessment": [
+            "What does async help with?",
+            "Why test error paths?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JavaScript and Web Engineering",
+      "track": "Programming",
+      "level": "Beginner to full-stack",
+      "outcomes": [
+        "Build responsive browser interfaces",
+        "Understand asynchronous JavaScript and APIs",
+        "Connect a frontend to a secure backend"
+      ],
+      "lessons": [
+        {
+          "title": "HTML, CSS and the browser",
+          "teach": [
+            "Structure semantic pages with HTML",
+            "Style responsive layouts with CSS",
+            "Understand DOM and browser rendering"
+          ],
+          "example": "HTML describes structure while CSS controls presentation; JavaScript adds behaviour.",
+          "project": "Create a responsive course landing page with accessible navigation.",
+          "assessment": [
+            "What is semantic HTML?",
+            "How do media queries help responsive design?"
+          ]
+        },
+        {
+          "title": "JavaScript fundamentals",
+          "teach": [
+            "Use variables, functions, arrays and objects",
+            "Understand scope and modules",
+            "Handle events and update the DOM"
+          ],
+          "example": "An event listener responds to a button click without requiring a page reload.",
+          "project": "Build a small interactive quiz with score tracking.",
+          "assessment": [
+            "What is an object?",
+            "What is an event listener?"
+          ]
+        },
+        {
+          "title": "Async JavaScript and APIs",
+          "teach": [
+            "Understand promises and async/await",
+            "Fetch JSON from an API",
+            "Handle errors, loading and cancellation"
+          ],
+          "example": "fetch returns a promise; await pauses the async function until the response is available.",
+          "project": "Build a dashboard using a public API with loading and error states.",
+          "assessment": [
+            "Why check response.ok?",
+            "What is a promise?"
+          ]
+        },
+        {
+          "title": "Backend services and security",
+          "teach": [
+            "Understand routes, request validation and responses",
+            "Keep secrets on the server",
+            "Apply authentication, rate limits and safe error handling"
+          ],
+          "example": "A browser should call a backend endpoint rather than contain a private provider API key.",
+          "project": "Build a small API with input validation and tests.",
+          "assessment": [
+            "Why should a secret never be placed in frontend code?",
+            "What does rate limiting protect?"
+          ]
+        },
+        {
+          "title": "TypeScript, testing and deployment",
+          "teach": [
+            "Add static types to application data",
+            "Test UI and API behaviour",
+            "Build and deploy a small web application"
+          ],
+          "example": "A TypeScript interface documents the expected shape of a course object, while runtime validation is still needed for external JSON.",
+          "project": "Convert the quiz project to TypeScript, add tests and prepare a deployment checklist.",
+          "assessment": [
+            "What does TypeScript catch?",
+            "Why validate API data at runtime?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kotlin and Android Development",
+      "track": "Programming",
+      "level": "Beginner to app engineering",
+      "outcomes": [
+        "Build Android interfaces and application logic",
+        "Work with lifecycle, storage and permissions",
+        "Connect apps to local and remote AI services"
+      ],
+      "lessons": [
+        {
+          "title": "Kotlin language foundations",
+          "teach": [
+            "Use val, var, functions and classes",
+            "Understand null safety and data classes",
+            "Use collections and control flow"
+          ],
+          "example": "A nullable String? explicitly allows null, while a non-null String requires a value.",
+          "project": "Write a Kotlin parts-cost calculator with input validation.",
+          "assessment": [
+            "What does the question mark mean in String?",
+            "When should val be preferred?"
+          ]
+        },
+        {
+          "title": "Android app structure and lifecycle",
+          "teach": [
+            "Understand activities, components and resources",
+            "Explore lifecycle callbacks and state",
+            "Separate UI from application logic"
+          ],
+          "example": "Android can recreate an activity, so important state should not live only in a temporary view object.",
+          "project": "Sketch an app lifecycle and build a simple multi-screen prototype.",
+          "assessment": [
+            "Why can an activity be recreated?",
+            "What belongs outside the UI layer?"
+          ]
+        },
+        {
+          "title": "UI, navigation and accessibility",
+          "teach": [
+            "Build layouts and reusable UI components",
+            "Navigate between screens",
+            "Support different screen sizes and accessibility"
+          ],
+          "example": "A responsive layout adapts to available width rather than assuming one fixed phone size.",
+          "project": "Build a course browser with accessible controls and responsive layouts.",
+          "assessment": [
+            "Why provide content descriptions?",
+            "What is a reusable component?"
+          ]
+        },
+        {
+          "title": "Storage, networking and permissions",
+          "teach": [
+            "Use app storage and database concepts",
+            "Call remote APIs safely",
+            "Request only necessary runtime permissions"
+          ],
+          "example": "A network request should run off the main thread and handle offline or timeout conditions.",
+          "project": "Build a notes app with local persistence and optional sync.",
+          "assessment": [
+            "Why request permissions just in time?",
+            "What should happen when the network is unavailable?"
+          ]
+        },
+        {
+          "title": "On-device AI and release engineering",
+          "teach": [
+            "Understand model formats and device constraints",
+            "Manage model download, verification and inference lifecycle",
+            "Test APKs and document release requirements"
+          ],
+          "example": "A model file should be checksum-verified before loading; model size, RAM and thermal limits affect device usability.",
+          "project": "Prototype an Android screen for downloading and verifying a small model, using a mock inference adapter if no model is configured.",
+          "assessment": [
+            "Why verify a model checksum?",
+            "Name two constraints for on-device inference."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Databases, APIs and Backend Engineering",
+      "track": "Programming",
+      "level": "Foundation to production",
+      "outcomes": [
+        "Design relational data models",
+        "Build and secure API endpoints",
+        "Understand migrations, backups and observability"
+      ],
+      "lessons": [
+        {
+          "title": "Relational database foundations",
+          "teach": [
+            "Understand tables, rows, keys and relationships",
+            "Write basic SQL queries",
+            "Use constraints to protect data integrity"
+          ],
+          "example": "A foreign key links a child row to a valid parent row and prevents orphaned references.",
+          "project": "Design a small course-and-lessons schema with primary and foreign keys.",
+          "assessment": [
+            "What is a primary key?",
+            "Why use a foreign key?"
+          ]
+        },
+        {
+          "title": "SQL queries and transactions",
+          "teach": [
+            "Use SELECT, JOIN, GROUP BY and indexes",
+            "Understand transactions and isolation conceptually",
+            "Avoid unsafe string-built queries"
+          ],
+          "example": "A transaction groups related updates so they commit together or roll back together.",
+          "project": "Write queries for learner progress and lesson completion.",
+          "assessment": [
+            "What does ACID describe?",
+            "Why use parameterised queries?"
+          ]
+        },
+        {
+          "title": "REST APIs and data contracts",
+          "teach": [
+            "Design resources and HTTP methods",
+            "Validate request and response schemas",
+            "Use pagination and versioning"
+          ],
+          "example": "A POST request creates a resource while GET retrieves it; status codes communicate outcomes.",
+          "project": "Design a REST API for courses, lessons and learner progress.",
+          "assessment": [
+            "What does HTTP 404 mean?",
+            "Why version an API?"
+          ]
+        },
+        {
+          "title": "Authentication and application security",
+          "teach": [
+            "Understand sessions, tokens and password hashing",
+            "Apply authorisation checks on every protected resource",
+            "Protect secrets and personal data"
+          ],
+          "example": "Authentication establishes identity; authorisation determines what that identity may do.",
+          "project": "Threat-model a student progress API and list its access-control checks.",
+          "assessment": [
+            "How do authentication and authorisation differ?",
+            "Why hash passwords with a password-hashing algorithm?"
+          ]
+        },
+        {
+          "title": "Migrations, backups and operations",
+          "teach": [
+            "Manage schema changes with migrations",
+            "Plan backup and restore tests",
+            "Monitor logs, latency and errors"
+          ],
+          "example": "A backup is not proven useful until a restore has been tested.",
+          "project": "Create a migration plan and a restore drill for a sample course database.",
+          "assessment": [
+            "Why test restores?",
+            "What information should not appear in logs?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Linux, Git and Open-Source Development",
+      "track": "Programming",
+      "level": "Beginner to professional workflow",
+      "outcomes": [
+        "Operate a Linux command line confidently",
+        "Use Git branches and collaborative workflows",
+        "Package, document and troubleshoot software"
+      ],
+      "lessons": [
+        {
+          "title": "Linux filesystem and shell",
+          "teach": [
+            "Navigate directories and inspect files",
+            "Use pipes, redirection and command help",
+            "Understand permissions and processes"
+          ],
+          "example": "A pipe sends one command's output to another command as input.",
+          "project": "Create a shell workflow that organises project files and reports disk usage.",
+          "assessment": [
+            "What does chmod change?",
+            "What does a pipe do?"
+          ]
+        },
+        {
+          "title": "Processes, packages and services",
+          "teach": [
+            "Inspect processes and resource use",
+            "Install packages using a distribution package manager",
+            "Understand service logs and environment configuration"
+          ],
+          "example": "A service manager controls background processes and can show their status and logs.",
+          "project": "Write a troubleshooting checklist for a local web service.",
+          "assessment": [
+            "How do you inspect a running process?",
+            "Why inspect logs before restarting repeatedly?"
+          ]
+        },
+        {
+          "title": "Git foundations",
+          "teach": [
+            "Create repositories and commits",
+            "Inspect diffs and restore changes safely",
+            "Use branches for isolated work"
+          ],
+          "example": "A commit records a snapshot and message; a branch is a movable reference to a line of development.",
+          "project": "Create a repository with a feature branch and a reviewed merge.",
+          "assessment": [
+            "What does git diff show?",
+            "Why commit small logical changes?"
+          ]
+        },
+        {
+          "title": "Collaboration and code review",
+          "teach": [
+            "Open issues and pull requests",
+            "Review changes for correctness and maintainability",
+            "Resolve conflicts carefully"
+          ],
+          "example": "A pull request allows discussion and automated checks before integration.",
+          "project": "Prepare a pull request with a clear summary, tests and known limitations.",
+          "assessment": [
+            "What should a good pull request description include?",
+            "What is a merge conflict?"
+          ]
+        },
+        {
+          "title": "Open-source contribution and reproducibility",
+          "teach": [
+            "Read project documentation and contribution rules",
+            "Reproduce a bug before proposing a fix",
+            "Record versions, commands and test results"
+          ],
+          "example": "A reproducible bug report includes environment, steps, expected behaviour and actual behaviour.",
+          "project": "Choose a small documentation or test improvement in a public project and prepare a contribution plan.",
+          "assessment": [
+            "Why record software versions?",
+            "What makes a bug report reproducible?"
           ]
         }
       ]
