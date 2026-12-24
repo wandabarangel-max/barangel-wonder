@@ -326,6 +326,7 @@ class MainActivity : Activity() {
                                     button.isEnabled = true
                                     button.text = "LOAD VERIFIED OFFLINE MODEL"
                                     status.text = if (unloaded) "Model unloaded · memory released." else "Model unload requested."
+                                    button.setOnClickListener { loadVerifiedModel(file) }
                                 }
                             }.start()
                         }
@@ -369,14 +370,31 @@ class MainActivity : Activity() {
             )
         }
 
-        button.setOnClickListener {
-            if (modelFile.isFile) loadVerifiedModel(modelFile) else {
-                android.app.AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Download the first Wonder AI model?")
-                    .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The exact file size and SHA-256 are checked before loading. CPU inference uses a limited 1024-token context to protect phone memory.")
-                    .setNegativeButton("Not now", null)
-                    .setPositiveButton("Download model") { _, _ -> beginDownload() }
-                    .show()
+        if (WonderNativeBridge.isLocalModelReady) {
+            button.text = "OFFLINE MODEL READY · UNLOAD"
+            status.text = "Loaded in RAM · available for offline chat."
+            button.setOnClickListener {
+                button.isEnabled = false
+                Thread {
+                    val unloaded = WonderNativeBridge.unloadLocalModel()
+                    runOnUiThread {
+                        button.isEnabled = true
+                        button.text = "LOAD VERIFIED OFFLINE MODEL"
+                        status.text = if (unloaded) "Model unloaded · memory released." else "Model unload requested."
+                        button.setOnClickListener { loadVerifiedModel(modelFile) }
+                    }
+                }.start()
+            }
+        } else {
+            button.setOnClickListener {
+                if (modelFile.isFile) loadVerifiedModel(modelFile) else {
+                    android.app.AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Download the first Wonder AI model?")
+                        .setMessage("This downloads approximately 100.6 MiB and uses additional storage. Wi-Fi is recommended. The exact file size and SHA-256 are checked before loading. CPU inference uses a limited 1024-token context to protect phone memory.")
+                        .setNegativeButton("Not now", null)
+                        .setPositiveButton("Download model") { _, _ -> beginDownload() }
+                        .show()
+                }
             }
         }
         box.addView(button)
