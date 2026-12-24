@@ -157,5 +157,22 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("if (list) return", source)
 
 
+    def test_studio_uses_coordinated_image_and_motion_agents(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("Image Creative Director", source)
+        self.assertIn("Motion Director", source)
+        self.assertIn("Coordinated AI team (recommended)", source)
+        self.assertIn("BW.gen.text(request", source)
+        self.assertIn("BW.gen.image({prompt:brief.first_frame_prompt", source)
+        self.assertIn("BW.gen.video({ prompt:finalPrompt, image:reference", source)
+        self.assertIn("Direct prompt to media model", source)
+
+    def test_studio_keeps_direct_mode_as_a_fallback_if_agent_planning_fails(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("visual_intent:'Direct prompt fallback'", source)
+        self.assertIn("prompt:direct", source)
+        self.assertIn("first_frame_prompt:direct,motion_prompt:direct", source)
+
+
 if __name__ == "__main__":
     unittest.main()
