@@ -45,7 +45,7 @@ class CanonMediaExpansionTests(unittest.TestCase):
         for agent in ("resource-scout", "course-tutor", "video-scout"):
             self.assertIn('data-browser-agent="' + agent + '"', library)
         self.assertIn("WONDER_MEDIA_TV.runAgent('resource-scout'", library)
-        self.assertIn("barAngel Course Self-Tutor", library)
+        self.assertIn("Wonder Browser Course Self-Tutor", library)
 
     def test_pwa_caches_the_new_course_atlas_and_refreshes_assets(self):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
