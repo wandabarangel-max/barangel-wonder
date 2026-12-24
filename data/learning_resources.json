@@ -1411,5 +1411,100 @@
     ],
     "access": "Free to learn; certificate exam optional",
     "provider": "NPTEL / IIT Guwahati"
+  },
+  {
+    "id": "nptel-fluid-pump-characteristics",
+    "title": "Fluid Mechanics: Centrifugal Pump Characteristics",
+    "category": "Fluid Mechanics & Fluid Machinery",
+    "kind": "Full course video",
+    "url": "https://www.youtube.com/watch?v=hz39dU38TAk",
+    "videoId": "hz39dU38TAk",
+    "thumb": "https://i.ytimg.com/vi/hz39dU38TAk/hqdefault.jpg",
+    "description": "Cal Poly Pomona mechanical engineering lecture on pump head, performance curves, NPSH and pump selection.",
+    "topics": [
+      "fluid mechanics",
+      "centrifugal pumps",
+      "pump performance",
+      "NPSH"
+    ],
+    "provider": "CPPMechEngTutorials",
+    "access": "Free video lesson",
+    "embed": "youtube"
+  },
+  {
+    "id": "nptel-machine-elements-design-lecture35",
+    "title": "Design of Machine Elements I — Lecture 35",
+    "category": "Mechanical Engineering & Machine Design",
+    "kind": "Full course video",
+    "url": "https://www.youtube.com/watch?v=q4E9yaulqyc",
+    "videoId": "q4E9yaulqyc",
+    "thumb": "https://i.ytimg.com/vi/q4E9yaulqyc/hqdefault.jpg",
+    "description": "NPTEL lecture series by Prof. B. Maiti, Department of Mechanical Engineering, IIT Kharagpur.",
+    "topics": [
+      "machine design",
+      "mechanical engineering",
+      "machine elements"
+    ],
+    "provider": "NPTEL / IIT Kharagpur",
+    "access": "Free video lesson",
+    "embed": "youtube"
+  },
+  {
+    "id": "nptel-welding-processes-introduction",
+    "title": "Introduction to Welding Processes",
+    "category": "Welding & Fabrication",
+    "kind": "Full course video",
+    "url": "https://www.youtube.com/watch?v=mmKy5PbndQI",
+    "videoId": "mmKy5PbndQI",
+    "thumb": "https://i.ytimg.com/vi/mmKy5PbndQI/hqdefault.jpg",
+    "description": "NPTEL-NOC IIT Madras introduction to welding physics, heat and pressure generation, arc, gas, resistance, laser and solid-state welding.",
+    "topics": [
+      "welding",
+      "fabrication",
+      "GTAW",
+      "GMAW",
+      "welding processes"
+    ],
+    "provider": "NPTEL-NOC IIT Madras",
+    "access": "Free video lesson",
+    "embed": "youtube"
+  },
+  {
+    "id": "nptel-automotive-systems-ice-overview",
+    "title": "Fundamentals of Automotive Systems — Engine Classification",
+    "category": "Automotive Engineering",
+    "kind": "Full course video",
+    "url": "https://www.youtube.com/watch?v=H_RgFXjg-5s",
+    "videoId": "H_RgFXjg-5s",
+    "thumb": "https://i.ytimg.com/vi/H_RgFXjg-5s/hqdefault.jpg",
+    "description": "NPTEL-NOC IIT Madras course introduction covering internal-combustion engine classification and major vehicle systems.",
+    "topics": [
+      "automotive",
+      "internal combustion engines",
+      "powertrain",
+      "vehicle systems"
+    ],
+    "provider": "NPTEL-NOC IIT Madras",
+    "access": "Free video lesson",
+    "embed": "youtube"
+  },
+  {
+    "id": "nptel-manufacturing-machining-fundamentals",
+    "title": "Manufacturing Processes — Machining Fundamentals",
+    "category": "Machining & Manufacturing",
+    "kind": "Full course video",
+    "url": "https://www.youtube.com/watch?v=nqHbj8Xsuas",
+    "videoId": "nqHbj8Xsuas",
+    "thumb": "https://i.ytimg.com/vi/nqHbj8Xsuas/hqdefault.jpg",
+    "description": "NPTEL lecture by Prof. Inderdeep Singh, IIT Roorkee, introducing machining fundamentals.",
+    "topics": [
+      "machining",
+      "manufacturing processes",
+      "machine tools",
+      "metal cutting"
+    ],
+    "provider": "NPTEL / IIT Roorkee",
+    "access": "Free video lesson",
+    "embed": "youtube"
   }
 ]
