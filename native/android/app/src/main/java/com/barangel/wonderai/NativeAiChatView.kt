@@ -135,7 +135,6 @@ object NativeAiChatView {
                 conversationId = UUID.randomUUID().toString()
                 database.createConversation(conversationId!!, "Wonder AI conversation", profiles.first().id)
                 history.removeAllViews()
-                status.text = "New conversation · saved locally"
             }
         })
         root.addView(history, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 8 })
