@@ -51,7 +51,7 @@ class CanonMediaExpansionTests(unittest.TestCase):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("'./data/barangel_course_catalog.json'", sw)
-        self.assertIn("bw-v115", sw)
+        self.assertIn("bw-v116", sw)
         self.assertIn("barangel-media-network.js?v=20", index)
         self.assertIn("barangel-library.js?v=7", index)
         self.assertIn("app.js?v=12", index)
