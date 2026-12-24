@@ -119,13 +119,13 @@ object AutomotiveVirtualLabView {
         val completed = BooleanArray(stages.size) { index ->
             database.progress("automotive-engine-rebuild-stage-$index") >= 1.0
         }
-        val progress = label(context, "${completed.count { it }} / ${stages.size} stages complete · SAVED ON THIS DEVICE", ivory, 12f, true)
+        val progressLabel = label(context, "${completed.count { it }} / ${stages.size} stages complete · SAVED ON THIS DEVICE", ivory, 12f, true)
         val progressBar = android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = stages.size
             progress = completed.count { it }
             progressTintList = android.content.res.ColorStateList.valueOf(gold)
         }
-        target.addView(progress)
+        target.addView(progressLabel)
         target.addView(progressBar, LinearLayout.LayoutParams(-1, 12).apply { bottomMargin = 10 })
         stages.forEachIndexed { index, stage ->
             val row = LinearLayout(context).apply {
