@@ -90,6 +90,14 @@ object OpenSourceNoticesView {
             append(runCatching {
                 context.assets.open("licenses/GGML-MIT.txt").bufferedReader().use { it.readText() }
             }.getOrDefault("ggml MIT licence is unavailable."))
+            append("\\n\\nSMOLLM2 135M INSTRUCT · APACHE-2.0 LICENSE\\n\\n")
+            append(runCatching {
+                context.assets.open("licenses/SMOLLM2-APACHE-2.0.txt").bufferedReader().use { it.readText() }
+            }.getOrDefault("SmolLM2 Apache-2.0 licence is unavailable."))
+            append("\\n\\nMODEL ATTRIBUTION\\n")
+            append(runCatching {
+                context.assets.open("licenses/SMOLLM2-MODEL-NOTICE.md").bufferedReader().use { it.readText() }
+            }.getOrDefault("SmolLM2 model attribution is unavailable."))
         }
         val llamaLicense = TextView(context).apply {
             text = llamaAndGgml
@@ -101,13 +109,13 @@ object OpenSourceNoticesView {
             addView(llamaLicense); visibility = View.GONE
         }
         root.addView(Button(context).apply {
-            text = "VIEW FULL LLAMA.CPP + GGML MIT LICENCES"
+            text = "VIEW FULL LLAMA.CPP, GGML + SMOLLM2 LICENCES"
             isAllCaps = false
             setOnClickListener {
                 val show = llamaScroll.visibility != View.VISIBLE
                 llamaScroll.visibility = if (show) View.VISIBLE else View.GONE
                 llamaLicense.visibility = if (show) View.VISIBLE else View.GONE
-                text = if (show) "HIDE LLAMA.CPP + GGML LICENCES" else "VIEW FULL LLAMA.CPP + GGML MIT LICENCES"
+                text = if (show) "HIDE LLAMA.CPP + GGML LICENCES" else "VIEW FULL LLAMA.CPP, GGML + SMOLLM2 LICENCES"
             }
         })
         root.addView(llamaScroll, LinearLayout.LayoutParams(-1, 260))
