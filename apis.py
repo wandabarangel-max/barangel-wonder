@@ -279,7 +279,8 @@ def public_view(rec):
                                  "key_env", "enabled", "note", "keyless", "extra")}
     d["has_key"] = bool(k) or bool(rec.get("keyless"))
     d["key_hint"] = ("••••" + k[-4:]) if k else ""
-    d["ready"] = ready(rec)\n    d["capabilities"] = capabilities(rec)
+    d["ready"] = ready(rec)
+    d["capabilities"] = capabilities(rec)
     d["why_not"] = why_not(rec)
     d["usage"] = USAGE.get(rec["id"], {"ok": 0, "fail": 0, "last_error": ""})
     return d
