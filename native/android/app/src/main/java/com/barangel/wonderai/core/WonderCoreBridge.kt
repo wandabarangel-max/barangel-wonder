@@ -13,6 +13,8 @@ object WonderCoreBridge {
 
     @JvmStatic private external fun nativeLoveWorldCatalogJson(): String
 
+    @JvmStatic private external fun nativeMechanicalCraftCatalogJson(): String
+
     fun courseCatalogJson(): String {
         check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
         return nativeCourseCatalogJson()
@@ -21,6 +23,11 @@ object WonderCoreBridge {
     fun loveWorldCatalogJson(): String {
         check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
         return nativeLoveWorldCatalogJson()
+    }
+
+    fun mechanicalCraftCatalogJson(): String {
+        check(loaded) { "libwonder_core.so is not packaged for this device ABI" }
+        return nativeMechanicalCraftCatalogJson()
     }
 
     fun status(connectivity: String): String {
