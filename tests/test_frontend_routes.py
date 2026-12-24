@@ -401,5 +401,18 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("bw-v117", worker)
 
 
+    def test_wonder_chat_fullscreen_mode_is_route_driven_and_keeps_navigation(self):
+        core = self.read("core.js")
+        index = self.read("index.html")
+        css = self.read("wonder-chat-immersive-r2.css")
+        chat = self.read("chat.js")
+        self.assertIn("classList.toggle('wonder-expanded', name === 'wonder')", core)
+        self.assertIn("id=\"ba-chat-close\"", index)
+        self.assertIn("wonder-chat-immersive-r2.css", index)
+        self.assertIn("#nav{z-index:160", css)
+        self.assertIn("$('#ba-chat-close').addEventListener('click', () => BW.go('home'))", chat)
+        self.assertIn("if (followOutput) messageBox.scrollTop = messageBox.scrollHeight", chat)
+
+
 if __name__ == "__main__":
     unittest.main()
