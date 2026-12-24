@@ -22,6 +22,7 @@ object ThreeDWorkshopProjectsView {
         }
         root.addView(label(context, "BARANGEL · INTERACTIVE 3D WORKSHOP PROJECTS", gold, 11f, true))
         root.addView(label(context, catalogue.optString("purpose"), ivory, 13f))
+        root.addView(NativeWorkshop3DView.build(context, panel, ivory, gold, muted), LinearLayout.LayoutParams(-1, -2).apply { topMargin = 10; bottomMargin = 10 })
         root.addView(label(context, "SELECT A MACHINE TO STUDY", gold, 11f, true).apply { setPadding(0, 12, 0, 8) })
         val detail = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         val projects = catalogue.optJSONArray("projects")
