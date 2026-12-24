@@ -115,10 +115,14 @@ object AutomotiveVirtualLabView {
             "13 · Refill, prime and complete pre-start checks",
             "14 · Run simulated start-up and monitor test data"
         )
-        val completed = BooleanArray(stages.size)
-        val progress = label(context, "0 / ${stages.size} stages complete", ivory, 12f, true)
+        val database = WonderLocalDatabase.get(context)
+        val completed = BooleanArray(stages.size) { index ->
+            database.progress("automotive-engine-rebuild-stage-$index") >= 1.0
+        }
+        val progress = label(context, "${completed.count { it }} / ${stages.size} stages complete · SAVED ON THIS DEVICE", ivory, 12f, true)
         val progressBar = android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = stages.size
+            progress = completed.count { it }
             progressTintList = android.content.res.ColorStateList.valueOf(gold)
         }
         target.addView(progress)
@@ -142,8 +146,9 @@ object AutomotiveVirtualLabView {
                 setOnClickListener {
                     completed[index] = !completed[index]
                     text = if (completed[index]) "DONE ✓" else "START"
+                    database.saveProgress("automotive-engine-rebuild-stage-$index", if (completed[index]) 1.0 else 0.0)
                     val count = completed.count { it }
-                    progress.text = "$count / ${stages.size} stages complete"
+                    progress.text = "$count / ${stages.size} stages complete · SAVED ON THIS DEVICE"
                     progressBar.progress = count
                 }
             }
