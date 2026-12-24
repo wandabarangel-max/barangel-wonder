@@ -59,13 +59,56 @@
 
   function resultHTML(kind, mediaId, provider) {
     return `<div class="out" data-r="${kind}"><small class="mut">${esc(provider || '')}</small><div data-m></div>
-      <div class="btns"><button class="btn sm" data-dl>Download</button>${kind === "image" ? '<button class="btn sm gold" data-edit>✎ Add writing / Publish</button>' : ""}<button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
+      <div class="btns"><button class="btn sm" data-dl>Download</button>${kind === "image" ? '<button class="btn sm gold" data-improve>✦ Correct & improve</button><button class="btn sm" data-edit>✎ Add writing / Publish</button>' : ""}<button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
+  }
+  async function openImageImprover(box, sourceBlob, originalPrompt, provider) {
+    const sourceUrl=await BW.blobToDataURL(sourceBlob);
+    const sheet=BW.sheet(`<div class="iw-publish-editor">
+      <span class="iw-kicker">barAngel IMAGE IMPROVEMENT LAB</span><h3 class="gold">Correct and improve this image</h3>
+      <p class="mut">This tool runs only when you open it. Describe what is wrong and what the corrected image should look like.</p>
+      <img src="${sourceUrl}" alt="Image to improve" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px">
+      <label class="f" for="iw-correction">Your correction</label>
+      <textarea id="iw-correction" rows="4" placeholder="Example: The two people look merged. Keep each face distinct, put the woman on the left and the man on the right, and correct the hand positions."></textarea>
+      <div class="btns"><button class="btn gold" id="iw-correct-run">Calculate errors & improve image</button></div>
+      <div id="iw-correct-status" class="mut">No automatic changes are made until you press the button.</div>
+      <div id="iw-correct-result"></div>
+    </div>`,{full:true});
+    const run=$('#iw-correct-run',sheet),status=$('#iw-correct-status',sheet),result=$('#iw-correct-result',sheet);
+    run.onclick=async()=>{
+      const correction=$('#iw-correction',sheet).value.trim();
+      if(!correction)return BW.toast('Describe at least one correction first.');
+      run.disabled=true;status.innerHTML='<span class="spin"></span> Comparing your correction with the current image…';
+      try{
+        const analysisPrompt='You are the Visual Error Analyst. Compare this generated image with the original production prompt and the user correction. Identify concrete visual mismatches, prioritise them, and create a precise image-edit instruction that preserves all correct regions and changes only what is necessary. Estimate a discrepancy score from 0 (no visible mismatch) to 100 (major mismatch); this is a model estimate, not an objective measurement. Return ONLY JSON: {"discrepancy_score":0,"errors":[{"issue":"","severity":"low|medium|high","fix":""}],"edit_prompt":"","preserve":[]}\\nOriginal prompt: '+originalPrompt+'\\nUser correction: '+correction;
+        let analysis={discrepancy_score:null,errors:[],edit_prompt:correction,preserve:[]};
+        try{
+          const a=await BW.api('/api/chat',{body:{messages:[{role:'user',content:analysisPrompt}],images:[sourceUrl],mode:'creative',agent:{id:'ba-visual-error-analyst',name:'Visual Error Analyst',role:'Compare image with user correction and calculate visual discrepancies'},max_tokens:1200},timeout:90000});
+          const parsed=BW.parseJSON(a.reply||'');analysis={...analysis,...parsed};
+        }catch(_){}
+        status.textContent='Estimated visual discrepancy: '+(Number.isFinite(Number(analysis.discrepancy_score))?analysis.discrepancy_score+'/100':'not available')+'. Applying targeted corrections…';
+        const editPrompt='Edit the supplied image. Preserve all correct content, composition and subject identity. Apply only these corrections: '+String(analysis.edit_prompt||correction)+'\\nPreserve: '+(Array.isArray(analysis.preserve)?analysis.preserve.join('; '):'all correct details')+'\\nOriginal creative intent: '+originalPrompt;
+        const improved=await BW.gen.image({prompt:editPrompt,aspect:S.aspect,image:sourceUrl});
+        const previous=box.querySelector('[data-m]');
+        const nextUrl=URL.createObjectURL(improved.blob);
+        if(previous)previous.innerHTML='<img src="'+nextUrl+'" alt="Improved image">';
+        const download=box.querySelector('[data-dl]');if(download)download.onclick=()=>BW.download(improved.blob,'barangel-improved-'+Date.now()+'.'+BW.ext(improved.blob));
+        const feedback={at:Date.now(),correction,score:Number.isFinite(Number(analysis.discrepancy_score))?Number(analysis.discrepancy_score):null,issues:Array.isArray(analysis.errors)?analysis.errors:[],prompt:originalPrompt,provider:improved.provider||provider};
+        try{const history=JSON.parse(localStorage.getItem('bw_visual_corrections_v1')||'[]');history.push(feedback);localStorage.setItem('bw_visual_corrections_v1',JSON.stringify(history.slice(-30)));}catch(_){}
+        await BW.gen.saveGallery({blob:improved.blob,kind:'image',prompt:editPrompt,provider:(improved.provider||provider)+' · User-corrected'});
+        result.innerHTML='<div class="banner"><b>Improved image created</b><p class="mut">Estimated discrepancy: '+(feedback.score===null?'not available':feedback.score+'/100')+'. Your correction has been saved locally as feedback for future improvement suggestions; it does not retrain the external model.</p><ul>'+feedback.issues.map(x=>'<li>'+esc(x.issue||x.fix||'Visual issue')+'</li>').join('')+'</ul><img src="'+nextUrl+'" alt="Improved result" style="width:100%;max-height:320px;object-fit:contain"></div>';
+        status.textContent='Correction applied. Review the new image and open this tool again if another adjustment is needed.';
+        BW.toast('Improved image saved to your gallery.');
+      }catch(e){status.textContent='Could not complete the improvement: '+BW.explain(e);}
+      finally{run.disabled=false;}
+    };
   }
   async function showResult(box, blob, kind, prompt, provider) {
     const url = URL.createObjectURL(blob);
     const m = box.querySelector('[data-m]');
     m.innerHTML = kind === 'image' ? `<img src="${url}" alt="">` : `<video src="${url}" controls playsinline autoplay loop></video>`;
     box.querySelector('[data-dl]').onclick = () => BW.download(blob, 'barangel-' + Date.now() + '.' + BW.ext(blob));
+    const improve=box.querySelector('[data-improve]');
+    if(improve)improve.onclick=()=>openImageImprover(box,blob,prompt,provider);
     const edit = box.querySelector('[data-edit]');
     if (edit) edit.onclick = () => imagePublisher(blob, prompt, provider);
     box.querySelector('[data-ask]').onclick = () => BW.ask(`Help me improve this ${kind} prompt and suggest a next step: ${prompt}`);
