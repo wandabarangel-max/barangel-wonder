@@ -36,7 +36,7 @@ class WonderLocalAIPlugin : Plugin() {
             outcome.onSuccess { file ->
                 call.resolve(JSObject().put("ok", true).put("path", file.absolutePath).put("verified", true))
             }.onFailure { error ->
-                call.reject(error.message ?: "Local model download failed.", error)
+                call.reject(error.message ?: "Local model download failed.")
             }
         })
     }
@@ -75,7 +75,7 @@ class WonderLocalAIPlugin : Plugin() {
         Thread {
             runCatching { WonderNativeBridge.generateLocal(prompt, maxTokens) }
                 .onSuccess { call.resolve(JSObject().put("ok", true).put("text", it).put("offline", true)) }
-                .onFailure { call.reject(it.message ?: "Offline generation failed.", it) }
+                .onFailure { call.reject(it.message ?: "Offline generation failed.") }
         }.start()
     }
 
@@ -92,6 +92,6 @@ class WonderLocalAIPlugin : Plugin() {
         val torque = call.getDouble("inputTorqueNm") ?: 0.0
         runCatching { WonderCoreBridge.gearPairJson(driver, driven, rpm, torque) }
             .onSuccess { call.resolve(JSObject().put("result", it)) }
-            .onFailure { call.reject(it.message ?: "Engineering calculation failed.", it) }
+            .onFailure { call.reject(it.message ?: "Engineering calculation failed.") }
     }
 }
