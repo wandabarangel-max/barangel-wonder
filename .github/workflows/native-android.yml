@@ -75,6 +75,11 @@ jobs:
       - name: Generate original barAngel GLB engineering models
         run: python3 tools/generate_barangel_glb.py native/android/app/src/main/assets/models
 
+      - name: Bundle offline Python AI Lab source and example dataset
+        run: |
+          mkdir -p native/android/app/src/main/assets/ai-lab/python
+          cp ai-lab/python/*.py ai-lab/python/README.md ai-lab/python/requirements.txt ai-lab/python/example_training.jsonl native/android/app/src/main/assets/ai-lab/python/
+
       - name: Build Rust JNI libraries for Android ABIs
         working-directory: native/wonder-core
         run: |
