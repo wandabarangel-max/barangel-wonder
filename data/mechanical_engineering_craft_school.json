@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "id": "barangel-mechanical-craft-school",
+  "title": "Mechanical Engineering, Technology, Technician & Master Craftsmanship",
+  "philosophy": "Understand the principle, design the solution, select materials, make the part, assemble the system, diagnose faults, repair, test and improve.",
+  "tracks": [
+    {
+      "id": "mechanical-engineer",
+      "title": "Mechanical Engineering",
+      "focus": "Mathematical modelling, analysis, design, validation and systems integration."
+    },
+    {
+      "id": "engineering-technologist",
+      "title": "Mechanical Engineering Technology",
+      "focus": "Applied design, process planning, manufacturing, testing, quality and industrial implementation."
+    },
+    {
+      "id": "mechanical-technician",
+      "title": "Mechanical Technician",
+      "focus": "Installation, inspection, measurement, maintenance, troubleshooting, repair and commissioning."
+    },
+    {
+      "id": "master-craftsman",
+      "title": "Master Craftsmanship & Fabrication",
+      "focus": "Precision hand skills, material judgement, tooling, joining, fitting, finishing and making."
+    }
+  ],
+  "domains": [
+    {
+      "id": "engineering-foundations",
+      "title": "Engineering foundations & technical drawing",
+      "topics": [
+        "Engineering units and dimensions",
+        "Technical drawing, projection and section views",
+        "Geometric dimensioning and tolerancing",
+        "Engineering mathematics and applied physics",
+        "Statics, dynamics and free-body diagrams",
+        "Engineering communication and technical reports"
+      ],
+      "practice": "Read a component drawing, identify datums, tolerances and fits, then produce a workshop-ready drawing."
+    },
+    {
+      "id": "materials",
+      "title": "Engineering materials, metallurgy & heat treatment",
+      "topics": [
+        "Ferrous and non-ferrous metals",
+        "Polymers, ceramics and composites",
+        "Crystal structure and material properties",
+        "Stress-strain curves and failure modes",
+        "Hardness, toughness, fatigue and creep",
+        "Casting, forging, rolling and extrusion",
+        "Heat treatment, welding metallurgy and corrosion"
+      ],
+      "practice": "Select a material for a shaft, bracket and pressure-containing part; justify strength, wear, corrosion, cost and manufacturability."
+    },
+    {
+      "id": "workshop-tools",
+      "title": "Workshop practice, hand tools & metrology",
+      "topics": [
+        "Marking out, hacksawing, filing and deburring",
+        "Drilling, tapping, reaming and countersinking",
+        "Vernier calipers and micrometers",
+        "Dial indicators, bore gauges and surface plates",
+        "Limits, fits, tolerances and interchangeability",
+        "Jigs, fixtures and workholding",
+        "Inspection plans and calibration"
+      ],
+      "practice": "Make and inspect a small fitted assembly; record dimensions, tolerances and measurement uncertainty."
+    },
+    {
+      "id": "fitting-machining",
+      "title": "Fitting, machining & precision manufacturing",
+      "topics": [
+        "Lathe operations and cutting geometry",
+        "Milling, shaping, grinding and CNC concepts",
+        "Cutting speed, feed and depth of cut",
+        "Tool wear, cutting fluids and surface finish",
+        "Shafts, keys, splines, threads and tapers",
+        "CNC programming and tool paths",
+        "Production planning and process capability"
+      ],
+      "practice": "Plan the machining route for a stepped shaft and produce a process sheet with tooling and inspection stages."
+    },
+    {
+      "id": "welding-fabrication",
+      "title": "Welding, fabrication & joining",
+      "topics": [
+        "SMAW, MIG/MAG, TIG and oxy-fuel processes",
+        "Joint preparation and welding symbols",
+        "Weld positions, sequence and distortion control",
+        "Heat-affected zone and weld defects",
+        "Brazing, soldering, riveting and adhesive joining",
+        "Weld inspection and non-destructive testing",
+        "Sheet-metal development, bending and rolling"
+      ],
+      "practice": "Design a welded frame, prepare a cut list, select a joint and process, create a weld sequence and inspection checklist."
+    },
+    {
+      "id": "mechanics-machines",
+      "title": "Engineering mechanics, machine elements & mechanisms",
+      "topics": [
+        "Force systems, moments and equilibrium",
+        "Friction, work, energy and power",
+        "Kinematics and kinetics of mechanisms",
+        "Gears, belts, chains and couplings",
+        "Bearings, seals, springs and fasteners",
+        "Shaft design, torsion, bending and fatigue",
+        "Vibration, balancing and alignment"
+      ],
+      "practice": "Design a speed-reduction drive and calculate ratio, torque, shaft loading, bearing reactions and guarding."
+    },
+    {
+      "id": "thermo-fluid",
+      "title": "Thermodynamics, heat transfer & fluid mechanics",
+      "topics": [
+        "Properties of pure substances and gas laws",
+        "First and second laws of thermodynamics",
+        "Cycles, engines, turbines and refrigeration",
+        "Conduction, convection and radiation",
+        "Fluid statics, pressure and buoyancy",
+        "Continuity, Bernoulli and momentum equations",
+        "Pumps, compressors, fans and pipe networks"
+      ],
+      "practice": "Size a water-pumping system and compare pump curves, pipe losses, power demand and operating point."
+    },
+    {
+      "id": "automotive",
+      "title": "Automotive engineering & vehicle technology",
+      "topics": [
+        "Vehicle architecture and powertrain",
+        "Four-stroke and two-stroke engine principles",
+        "Cylinder head, block, piston, crankshaft and valve train",
+        "Fuel, air, ignition and engine management",
+        "Cooling, lubrication and exhaust",
+        "Clutch, gearbox, differential and driveline",
+        "Brakes, steering, suspension and tyres",
+        "EV motors, batteries, inverters and thermal management",
+        "OBD diagnostics, sensors and vehicle networks"
+      ],
+      "practice": "Use the automotive virtual workshop to disassemble, inspect, diagnose, rebuild and verify a selected vehicle system."
+    },
+    {
+      "id": "power-machines",
+      "title": "Generators, motors, turbines & power transmission",
+      "topics": [
+        "Electromagnetic induction and generator architecture",
+        "Rotor, stator, poles, windings and excitation",
+        "Alternators, DC machines and induction motors",
+        "Torque-speed curves and efficiency",
+        "Turbines, prime movers and governors",
+        "Couplings, gearboxes and belt drives",
+        "Rectification, regulation, protection and grounding"
+      ],
+      "practice": "Design a low-power generator concept, calculate speed and frequency, estimate winding and thermal constraints, then plan safe tests."
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance, reliability & fault diagnosis",
+      "topics": [
+        "Preventive, predictive and corrective maintenance",
+        "Failure mode and effects analysis",
+        "Root-cause analysis and fault trees",
+        "Lubrication, wear and contamination control",
+        "Vibration, temperature and condition monitoring",
+        "Alignment, balancing and commissioning",
+        "Maintenance planning, spares and technical records"
+      ],
+      "practice": "Diagnose a simulated machine fault using symptoms, measurements, competing hypotheses and a verification test."
+    },
+    {
+      "id": "automation",
+      "title": "Mechatronics, hydraulics, pneumatics & control",
+      "topics": [
+        "Sensors, actuators and signal conditioning",
+        "Hydraulic pumps, valves and cylinders",
+        "Pneumatic circuits and air preparation",
+        "PLC logic and industrial control",
+        "Feedback, PID and system response",
+        "Robotics, mechanisms and end effectors",
+        "Machine safety and interlocks"
+      ],
+      "practice": "Design a hydraulic lifting circuit and an automated sequence with sensors, valves and safety interlocks."
+    },
+    {
+      "id": "design-cad",
+      "title": "CAD, CAE, CAM & product development",
+      "topics": [
+        "Parametric 3D modelling and assemblies",
+        "Engineering drawings and bills of materials",
+        "Finite element analysis and mesh quality",
+        "CFD and thermal simulation",
+        "Tolerance stack-up and design for assembly",
+        "Design for manufacture and cost",
+        "Prototyping, testing and design iteration"
+      ],
+      "practice": "Create a parametric machine assembly, drawing pack, bill of materials and a documented simulation plan."
+    },
+    {
+      "id": "manufacturing",
+      "title": "Manufacturing systems & industrial engineering",
+      "topics": [
+        "Casting, moulding, forging and powder metallurgy",
+        "Lean manufacturing and 5S",
+        "Work study, process planning and routing",
+        "Quality assurance and statistical process control",
+        "Factory layout, material handling and safety",
+        "Supply chain, costing and production scheduling",
+        "Sustainable manufacturing and repairability"
+      ],
+      "practice": "Plan a small workshop production cell from raw material through finished inspected product."
+    },
+    {
+      "id": "agricultural",
+      "title": "Agricultural machinery & appropriate technology",
+      "topics": [
+        "Soil preparation and traction systems",
+        "Planters, harvesters and threshers",
+        "Grain milling and crop processing",
+        "Irrigation pumps and water lifting",
+        "Drying, storage and post-harvest systems",
+        "Repairable rural machinery and local fabrication",
+        "Human-centred design for small enterprises"
+      ],
+      "practice": "Design a locally serviceable crop-processing machine with drawings, power calculations, guards and maintenance plan."
+    },
+    {
+      "id": "craft-heritage",
+      "title": "African craft, Bezalel studies & materials culture",
+      "topics": [
+        "Exodus 31 and 35: Bezalel and Oholiab",
+        "Woodworking, joinery and furniture construction",
+        "Metal shaping, casting, smithing and finishing",
+        "Stonework, masonry and architectural craft",
+        "Textile structures, fibres, dyeing and weaving",
+        "Ceramics, kilns, glass and surface treatment",
+        "African material knowledge and craft traditions",
+        "Design ethics, stewardship and excellence"
+      ],
+      "practice": "Document a craft process, identify tools and material behaviour, make a prototype and explain its engineering principles."
+    }
+  ],
+  "craft_skills": [
+    "Marking out and precision measurement",
+    "Filing, sawing, scraping and hand fitting",
+    "Drilling, tapping, threading and reaming",
+    "Lathe and milling machine operation",
+    "Welding, brazing and soldering",
+    "Sheet-metal cutting, bending and forming",
+    "Woodworking, joinery and finishing",
+    "Casting, mould making and pattern work",
+    "Pipe fitting and plumbing fabrication",
+    "Hydraulic and pneumatic assembly",
+    "Electrical wiring and motor connection",
+    "Machine installation, alignment and balancing",
+    "Surface preparation, painting and corrosion protection",
+    "Inspection, repair, restoration and safe commissioning"
+  ],
+  "project_ladder": [
+    {
+      "title": "Precision fit and measurement kit",
+      "level": "Technician / craftsman",
+      "deliverables": [
+        "Drawing with dimensions and tolerances",
+        "Machined or hand-fitted sample",
+        "Inspection record"
+      ]
+    },
+    {
+      "title": "Belt and gear speed reducer",
+      "level": "Technologist",
+      "deliverables": [
+        "Ratio and torque calculations",
+        "Shaft and bearing selection",
+        "CAD assembly and guarded prototype plan"
+      ]
+    },
+    {
+      "title": "Small water pump",
+      "level": "Technologist / engineer",
+      "deliverables": [
+        "Pump duty and head calculations",
+        "Impeller and casing design",
+        "Flow test and efficiency report"
+      ]
+    },
+    {
+      "title": "Electrical generator from scratch",
+      "level": "Engineer / technologist",
+      "deliverables": [
+        "Rotor-stator concept",
+        "Frequency and winding calculations",
+        "Thermal and mechanical checks",
+        "Protection and test plan"
+      ]
+    },
+    {
+      "title": "Automotive engine rebuild",
+      "level": "Technician / engineer",
+      "deliverables": [
+        "Disassembly record",
+        "Inspection and measurement sheet",
+        "Failure diagnosis",
+        "Rebuild and verification plan"
+      ]
+    },
+    {
+      "title": "Agricultural crop-processing machine",
+      "level": "All tracks",
+      "deliverables": [
+        "User needs and process flow",
+        "Mechanical design and fabrication",
+        "Guarding and risk assessment",
+        "Throughput and quality test"
+      ]
+    }
+  ],
+  "learning_method": [
+    "See the real process through sourced images and video",
+    "Understand the principle using animated diagrams",
+    "Explore the assembly in interactive 3D",
+    "Calculate and predict behaviour",
+    "Practise in a guided virtual workshop",
+    "Make or prototype a physical artefact",
+    "Measure, inspect, test and diagnose",
+    "Reflect, document and improve"
+  ],
+  "safety_policy": "Training simulations are educational. Real machine work requires competent supervision, guards, isolation/lockout, PPE, risk assessment and the exact manufacturer's service documentation. Never use simulated torque, pressure, speed or electrical values as real service specifications.",
+  "source_policy": "Every external model, image, video, standard and software dependency must retain source, author, version, licence and attribution. Reuse only under compatible terms; do not copy repositories wholesale or strip notices."
+}
