@@ -105,7 +105,7 @@
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
         <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
       </div></section>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn gold" id="u-ai-academy">AI Academy</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t === 'ArtificialIntelligence' ? 'Artificial Intelligence' : t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
@@ -143,6 +143,7 @@
     $('#u-cards').onclick = flashcards;
     $('#u-fac').onclick = faculty;
     $('#u-resources').onclick = resources;
+    $('#u-ai-academy').onclick = () => show('ArtificialIntelligence');
     $('#u-ai-directory').onclick = aiDirectory;
     $('#u-mechanical').onclick = mechanicalSchool;
   }
