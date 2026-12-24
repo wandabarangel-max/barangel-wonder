@@ -56,6 +56,30 @@ object OpenSourceNoticesView {
             }
         })
         root.addView(scroll, LinearLayout.LayoutParams(-1, 260))
+
+        val filamentText = runCatching {
+            context.assets.open("licenses/FILAMENT-APACHE-2.0.txt").bufferedReader().use { it.readText() }
+        }.getOrDefault("Filament Apache-2.0 license text is not available in this build.")
+        val filamentLicense = TextView(context).apply {
+            text = filamentText
+            textSize = 10f; setTextColor(muted); setLineSpacing(1f, 1.0f)
+            setPadding(10, 10, 10, 10); visibility = View.GONE
+            background = GradientDrawable().apply { setColor(panel); cornerRadius = 12f }
+        }
+        val filamentScroll = ScrollView(context).apply {
+            addView(filamentLicense); visibility = View.GONE
+        }
+        root.addView(Button(context).apply {
+            text = "VIEW FULL FILAMENT APACHE-2.0 LICENCE"
+            isAllCaps = false
+            setOnClickListener {
+                val show = filamentScroll.visibility != View.VISIBLE
+                filamentScroll.visibility = if (show) View.VISIBLE else View.GONE
+                filamentLicense.visibility = if (show) View.VISIBLE else View.GONE
+                text = if (show) "HIDE FILAMENT LICENCE" else "VIEW FULL FILAMENT APACHE-2.0 LICENCE"
+            }
+        })
+        root.addView(filamentScroll, LinearLayout.LayoutParams(-1, 260))
         return root
     }
 }
