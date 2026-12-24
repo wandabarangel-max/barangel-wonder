@@ -265,9 +265,9 @@
                 renderQueued = true;
                 requestAnimationFrame(() => {
                   renderQueued = false;
-                  if (mdEl) mdEl.innerHTML = BW.md(streamed);
                   const messageBox = $('#msgs');
                   const followOutput = messageBox.scrollHeight - messageBox.scrollTop - messageBox.clientHeight < 150;
+                  if (mdEl) mdEl.innerHTML = BW.md(streamed);
                   if (followOutput) messageBox.scrollTop = messageBox.scrollHeight;
                 });
               }
