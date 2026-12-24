@@ -426,6 +426,8 @@ class MainActivity : Activity() {
                 addCard(body, "Learning pathway",
                     "First principles → illustrated lesson → worked example → practical activity → assessment → project.")
                 addCourseCatalog(body)
+                addHeading(body, "LOVEWORLD · ONE DEDICATED STUDY TAB")
+                body.addView(LoveWorldCoursesView.build(this, panel, ivory, gold, muted))
             }
             "technology" -> {
                 addCard(body, "Invention lifecycle",
