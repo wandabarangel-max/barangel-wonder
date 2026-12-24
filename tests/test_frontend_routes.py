@@ -261,7 +261,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("searchImages('engineering machines gears turbines automotive engines energy systems African architecture'", media)
         self.assertIn("barAngel Study Tutor", media)
         self.assertIn("data-ba-media-more", media)
-        self.assertIn("unique.slice(0,240)", media)
+        self.assertIn("unique.slice(0,1200)", media)
         self.assertIn("const isVideoResult", media)
         self.assertIn("source_search", (ROOT / "wonder_resource_engine.py").read_text(encoding="utf-8"))
         self.assertIn("ba_media_discovery_cache_v3", media)
@@ -398,7 +398,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=12", index)
-        self.assertIn("bw-v114", worker)
+        self.assertIn("bw-v115", worker)
 
 
 if __name__ == "__main__":
