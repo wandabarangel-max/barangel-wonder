@@ -25,7 +25,11 @@
    }).sort((a,b)=>b.score-a.score);
    const hit=ranked[0]&&ranked[0].score>=6?ranked[0].item:null;
    if(!hit)return null;
-   try{return{url:await BW.supabase.signedFileUrl(hit.path,86400),source:'Your barAngel Image Vault',license:'User supplied',provider:'Your Library',creator:'barAngel Library',title:hit.title};}catch(_){return null;}
+   let review_note='';
+   if(/automotive engine technology study guide/i.test(hit.title||''))review_note='Technical note: this guide presents a general SI four-stroke intake. A CI diesel normally inducts air only and injects fuel near the end of compression; use the separate SI/CI comparison for that distinction. Verify timing, oil pressure and service intervals against the exact engine manual.';
+   else if(/automotive power transmission study guide|power transmission systems infographic|power transmission atlas/i.test(hit.title||''))review_note='Formula check: for the common reduction-ratio convention, i = n_in/n_out = z_out/z_in. n_out/n_in is the inverse speed ratio. State the convention before substituting values.';
+   else if(/welding and brazing study guide/i.test(hit.title||''))review_note='Terminology and safety check: use “oxy-fuel welding” rather than “oxygen welding”. Cylinder-fire response must follow local emergency procedures and trained supervision; do not treat this poster as an emergency-response instruction. Confirm whether a condenser repair is approved for the actual refrigerant system and pressure rating.';
+   try{return{url:await BW.supabase.signedFileUrl(hit.path,86400),source:'Your barAngel Image Vault',license:'User supplied',provider:'Your Library',creator:'barAngel Library',title:hit.title,review_note};}catch(_){return null;}
   }
  };
  function cleanUrl(raw){try{const u=new URL(String(raw||''));return /^https?:$/.test(u.protocol)?u.href:'';}catch(_){return'';}}
