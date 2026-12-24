@@ -16,7 +16,10 @@ object PythonResearchLabView {
         "README.md",
         "dataset_audit.py",
         "train_lora.py",
+        "evaluate_lora.py",
+        "export_mobile_model.py",
         "example_training.jsonl",
+        "example_evaluation.jsonl",
         "requirements.txt"
     )
 
