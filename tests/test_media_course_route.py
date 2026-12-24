@@ -1,0 +1,29 @@
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MediaCourseRouteTests(unittest.TestCase):
+    def test_wonder_tv_wrapper_forwards_media_course_deep_link(self):
+        tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("function showArchive(sub)", tv)
+        self.assertIn("previous.show(sub)", tv)
+        self.assertIn("show(sub)", tv)
+        self.assertIn("showArchive(sub)", tv)
+
+    def test_home_course_pathways_shortcut_targets_course_route(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('data-go="mediahub/courses"', app)
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("if(sub==='courses')showTab", media)
+
+    def test_media_tv_asset_and_pwa_cache_refresh(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("wonder-media-tv.js?v=6", index)
+        self.assertIn("bw-v117", sw)
+
+
+if __name__ == "__main__":
+    unittest.main()
