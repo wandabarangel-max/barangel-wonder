@@ -192,6 +192,19 @@ pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeCo
 }
 
 
+/// Return the embedded LoveWorld study catalogue to the native Android tab.
+#[cfg(feature = "android-jni")]
+#[no_mangle]
+pub extern "system" fn Java_com_barangel_wonderai_core_WonderCoreBridge_nativeLoveWorldCatalogJson(
+    mut env: jni::JNIEnv,
+    _class: jni::objects::JClass,
+) -> jni::sys::jstring {
+    let response = crate::content::love_world_catalog_json();
+    env.new_string(response)
+        .map(|value| value.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
 /// Return the canonical offline course catalogue to the Android presentation layer.
 /// This is real data parsed from the embedded curriculum JSON, not a hardcoded UI list.
 #[cfg(feature = "android-jni")]
