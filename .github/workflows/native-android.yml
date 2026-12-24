@@ -8,6 +8,10 @@ on:
     paths:
       - "native/android/**"
       - "native/wonder-core/**"
+      - "data/**"
+      - "tools/**"
+      - "ai-lab/python/**"
+      - "native/THIRD_PARTY_NOTICES.md"
       - ".github/workflows/native-android.yml"
   push:
     branches:
@@ -15,6 +19,10 @@ on:
     paths:
       - "native/android/**"
       - "native/wonder-core/**"
+      - "data/**"
+      - "tools/**"
+      - "ai-lab/python/**"
+      - "native/THIRD_PARTY_NOTICES.md"
       - ".github/workflows/native-android.yml"
 
 concurrency:
