@@ -182,7 +182,7 @@ ADAPTERS = {"cf_image": cf_image, "modelscope_image": modelscope_image, "openai_
 
 
 def route_image(prompt, aspect="1:1", image=None, public_base=None):
-    cands = [r for r in active("image") if not image or r["adapter"] in I2I_ADAPTERS]
+    cands = apis.rank_candidates([r for r in active("image") if not image or r["adapter"] in I2I_ADAPTERS])
     errors = []
     for rec in cands:
         try:
