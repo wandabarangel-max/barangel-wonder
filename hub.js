@@ -14,8 +14,11 @@
     ['Internet Archive', 'Working', 'Public books, films and audio with direct downloads.'],
     ['Wikipedia · OpenAlex · DuckDuckGo', 'Working', 'Free public knowledge sources.'],
     ['WhatsApp, Telegram, Facebook', 'Planned', 'Needs each platform\'s official business API and approval.'],
-    ['Gmail', 'Planned', 'Needs Google OAuth and a verified app.'],
-    ['TikTok account tools', 'Planned', 'Needs TikTok developer approval.'],
+    ['barAngel YouTube, Instagram & TikTok profiles', 'Catalogue active', 'The official barAngel profiles are preserved in Channels & Content: YouTube @barangel, Instagram @bar_angel_fire and TikTok @barangel.7. Open the Channels page to view them.'],
+    ['Metricool · Instagram & TikTok publishing / analytics', 'Backend integration available', 'Owner-only integration endpoints support profile checks, Instagram post/reel/story analytics, TikTok video analytics and scheduled posts. Live use requires the encrypted Metricool credentials to be configured in Admin → Integrations.'],
+    ['YouTube channel analytics', 'Backend integration available', 'The backend supports barAngel channel video analytics when YOUTUBE_KEY is configured. Public channel viewing remains available in Channels & Content.'],
+    ['Gmail', 'Backend integration available', 'The backend includes Google OAuth, Gmail profile and message search. Live use requires owner-configured OAuth credentials and a connected account.'],
+    ['Direct TikTok developer API', 'Not configured', 'Direct TikTok developer API access is separate from the existing official profile catalogue and Metricool integration.'],
     ['Brokers and wallets', 'Planned', 'Live trading is not offered. Read-only price data only.'],
     ['Online GPU / AI cloud', 'Planned', 'Needs a paid or sponsored account.']
   ];

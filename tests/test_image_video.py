@@ -1,11 +1,14 @@
 """Provider-output validation tests; no external AI provider calls are made."""
 import base64
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import image
 import video
 import apis
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class ImageOutputTests(unittest.TestCase):
@@ -57,6 +60,23 @@ class VideoOutputTests(unittest.TestCase):
              patch.object(video, "key_of", return_value="test-key"):
             with self.assertRaisesRegex(apis.ProviderError, "fal task failed"):
                 video.fal_video(rec, "test prompt", None, {})
+
+
+    def test_image_reference_rerender_preserves_prompt_and_workflow_selection(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("imagePrompt: '', imageWorkflow: 'team'", source)
+        self.assertIn("prompt.oninput=()=>{S.imagePrompt=prompt.value;}", source)
+        self.assertIn("workflow.onchange=()=>{S.imageWorkflow=workflow.value;}", source)
+        self.assertIn("S.imagePrompt=$('#s-p',body)?.value||S.imagePrompt", source)
+        self.assertIn("S.imageWorkflow=$('#s-team-mode',body)?.value||S.imageWorkflow", source)
+
+    def test_reference_sheet_errors_are_handled_and_blueprint_fallback_is_reported(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("let referenceSheet=null;", source)
+        self.assertIn("A reference image could not be read.", source)
+        self.assertIn("analysisSucceeded:false", source)
+        self.assertIn("Reference analysis was unavailable", source)
+        self.assertIn("Direct prompt fallback · reference analysis unavailable", source)
 
 
 if __name__ == "__main__":

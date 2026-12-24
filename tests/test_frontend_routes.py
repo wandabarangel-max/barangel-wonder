@@ -3,6 +3,7 @@ import re
 import shutil
 import subprocess
 import unittest
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,13 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
             with self.subTest(script=path):
                 result = subprocess.run([node, "--check", str(ROOT / path)], text=True, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_primary_navigation_restores_explore_and_keeps_more_drawer(self):
+        nav_html = self.html.split('<nav id="nav"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('data-v="explore"', nav_html)
+        self.assertNotIn('data-v="more"', nav_html)
+        self.assertIn('id="ba-menu-button"', self.html)
+        self.assertIn('id="v-worlds"', self.html)
 
     def test_all_navigation_destinations_have_pages(self):
         nav = (ROOT / "barangel-royal-navigation.js").read_text(encoding="utf-8")
@@ -398,7 +406,30 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=12", index)
-        self.assertIn("bw-v117", worker)
+        self.assertIn("bw-v124", worker)
+
+
+    def test_wonder_chat_fullscreen_mode_is_route_driven_and_keeps_navigation(self):
+        core = (ROOT / "core.js").read_text(encoding="utf-8")
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "wonder-chat-immersive-r2.css").read_text(encoding="utf-8")
+        chat = (ROOT / "chat.js").read_text(encoding="utf-8")
+        self.assertIn("classList.toggle('wonder-expanded', name === 'wonder')", core)
+        self.assertIn("id=\"ba-chat-close\"", index)
+        self.assertIn("wonder-chat-immersive-r2.css", index)
+        self.assertIn("#nav{z-index:160", css)
+        self.assertIn("$('#ba-chat-close').addEventListener('click', () => BW.go('home'))", chat)
+        self.assertIn("if (followOutput) messageBox.scrollTop = messageBox.scrollHeight", chat)
+
+
+    def test_cloudflare_preview_uses_isolated_d1_and_preview_ai_binding(self):
+        config = tomllib.loads((ROOT / "cloudflare/wrangler.toml").read_text(encoding="utf-8"))
+        self.assertEqual(config["previews"]["vars"]["GITHUB_REPO"], "wandabarangel-max/barangel-wonder")
+        self.assertEqual(config["previews"]["ai"]["binding"], "AI")
+        self.assertEqual(config["d1_databases"][0]["database_id"], "22be4df1-70ab-4335-a839-722426ad9d48")
+        self.assertEqual(config["previews"]["d1_databases"][0]["database_name"], "barangel-wonder-preview")
+        self.assertEqual(config["previews"]["d1_databases"][0]["database_id"], "9bb50062-2039-4707-941a-36c46e46729e")
+        self.assertNotEqual(config["d1_databases"][0]["database_id"], config["previews"]["d1_databases"][0]["database_id"])
 
 
 if __name__ == "__main__":

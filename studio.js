@@ -2,7 +2,7 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const ASPECTS = ['1:1', '16:9', '9:16', '4:3'];
-  const S = { tab: 'image', aspect: '1:1', ref: null, busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
+  const S = { tab: 'image', aspect: '1:1', ref: null, refs: [], imagePrompt: '', imageWorkflow: 'team', busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
 
   function refBox(id) {
     return `<label class="f">Reference image (optional)</label>
@@ -18,17 +18,108 @@
     f.addEventListener('change', async e => { if (e.target.files[0]) { await setRef(e.target.files[0]); rerender(); } });
     const c = $('#' + id + '-clear', root); if (c) c.onclick = () => { S.ref = null; rerender(); };
   }
+  function multiRefBox() {
+    return `<label class="f">Reference images (up to 4)</label>
+      <label class="drop" id="s-multi-drop"><span>＋ Add multiple photos · people, objects, clothing, products or scenes</span><input type="file" accept="image/*" multiple hidden id="s-multi-file"></label>
+      <div id="s-multi-preview" class="iw-gallery">${S.refs.map((r,i)=>'<div class="iw-gallery-item"><img src="'+r.url+'" alt="Reference '+(i+1)+'"><small>Reference '+(i+1)+'</small><button type="button" class="btn sm" data-ref-remove="'+i+'">Remove</button></div>').join('')}</div>
+      <p class="mut">Wonder will analyse the uploaded references together and build one combined visual brief. Example: combine two people from separate photos into one scene.</p>`;
+  }
+  async function addRefs(files) {
+    const chosen=Array.from(files||[]).filter(f=>f.type&&f.type.startsWith('image/')).slice(0,Math.max(0,4-S.refs.length));
+    for(const file of chosen){const blob=await BW.shrink(file,900,.82);S.refs.push({url:await BW.blobToDataURL(blob),name:file.name});}
+  }
+  async function makeReferenceSheet() {
+    if(!S.refs.length)return null;
+    const tile=512,cols=2,rows=Math.ceil(S.refs.length/2),canvas=document.createElement('canvas');
+    canvas.width=tile*cols;canvas.height=tile*rows;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#101018';ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<S.refs.length;i++){
+      const img=await createImageBitmap(await (await fetch(S.refs[i].url)).blob());
+      const x=(i%cols)*tile,y=Math.floor(i/cols)*tile,scale=Math.min((tile-28)/img.width,(tile-54)/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      ctx.fillStyle='#171522';ctx.fillRect(x+8,y+8,tile-16,tile-16);
+      ctx.drawImage(img,x+(tile-w)/2,y+30+(tile-54-h)/2,w,h);
+      ctx.fillStyle='#ffd700';ctx.font='bold 20px sans-serif';ctx.fillText('REFERENCE '+(i+1),x+18,y+27);
+      img.close();
+    }
+    return canvas.toDataURL('image/jpeg',.88);
+  }
+  async function visualBlueprint(raw, style, sheet) {
+    const fallback={prompt:raw,visual_intent:'Direct prompt fallback',continuity_anchor:'',avoid:''};
+    if(!sheet)return fallback;
+    const agent={id:'ba-visual-blueprint-architect',name:'Visual Blueprint Architect',role:'Multimodal reference analyst and scene-structure designer'};
+    const instruction='Inspect the attached numbered reference contact sheet as one set of source images. Identify each visible person/object by reference number, describe stable visible traits without guessing identity, then create a single production-ready scene that follows the user request. If asked to combine people, preserve each person separately and do not blend faces or swap clothing; state where each person belongs in the composition. Build a structured visual blueprint with subjects, placement, pose, wardrobe, environment, camera, lighting, depth, colour palette, material details, and continuity constraints. Return ONLY JSON: {"prompt":"...","visual_intent":"...","continuity_anchor":"...","avoid":"...","blueprint":{"subjects":[],"composition":"","camera":"","lighting":"","environment":"","palette":[],"continuity":[]}}. User request: '+raw+'\\nStyle: '+style;
+    try{
+      const j=await BW.api('/api/chat',{body:{messages:[{role:'user',content:instruction}],images:[sheet],mode:'creative',agent,max_tokens:1500},timeout:90000});
+      const parsed=BW.parseJSON(j.reply||'');
+      return {prompt:String(parsed.prompt||raw),visual_intent:String(parsed.visual_intent||''),continuity_anchor:String(parsed.continuity_anchor||''),avoid:String(parsed.avoid||''),blueprint:parsed.blueprint||null,analysisSucceeded:true};
+    }catch(error){return {...fallback,analysisSucceeded:false,fallbackReason:'Reference analysis was unavailable. The image will be generated from your prompt and supplied references without claiming a verified blueprint.'};}
+  }
   function ratio() { return `<div class="chipbar">${ASPECTS.map(a => `<button class="chip ${a === S.aspect ? 'on' : ''}" data-ar="${a}">${a}</button>`).join('')}</div>`; }
 
   function resultHTML(kind, mediaId, provider) {
     return `<div class="out" data-r="${kind}"><small class="mut">${esc(provider || '')}</small><div data-m></div>
-      <div class="btns"><button class="btn sm" data-dl>Download</button>${kind === "image" ? '<button class="btn sm gold" data-edit>✎ Add writing / Publish</button>' : ""}<button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
+      <div class="btns"><button class="btn sm" data-dl>Download</button>${kind === "image" ? '<button class="btn sm gold" data-improve>✦ Correct & improve</button><button class="btn sm" data-edit>✎ Add writing / Publish</button>' : ""}<button class="btn sm" data-anim>Animate</button><button class="btn sm pur" data-ask>Ask Wonder</button></div></div>`;
   }
+  async function openImageImprover(box, sourceBlob, originalPrompt, provider) {
+    const sourceUrl=await BW.blobToDataURL(sourceBlob);
+    const sheet=BW.sheet(`<div class="iw-publish-editor">
+      <span class="iw-kicker">barAngel IMAGE IMPROVEMENT LAB</span><h3 class="gold">Correct and improve this image</h3>
+      <p class="mut">This tool runs only when you open it. Describe what is wrong and what the corrected image should look like.</p>
+      <img src="${sourceUrl}" alt="Image to improve" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px">
+      <label class="f" for="iw-correction">Your correction</label>
+      <textarea id="iw-correction" rows="4" placeholder="Example: The two people look merged. Keep each face distinct, put the woman on the left and the man on the right, and correct the hand positions."></textarea>
+      <div class="btns"><button class="btn gold" id="iw-correct-run">Calculate errors & improve image</button></div>
+      <div id="iw-correct-status" class="mut">No automatic changes are made until you press the button.</div>
+      <div id="iw-correct-result"></div>
+    </div>`,{full:true});
+    const run=$('#iw-correct-run',sheet),status=$('#iw-correct-status',sheet),result=$('#iw-correct-result',sheet);
+    run.onclick=async()=>{
+      const correction=$('#iw-correction',sheet).value.trim();
+      if(!correction)return BW.toast('Describe at least one correction first.');
+      run.disabled=true;status.innerHTML='<span class="spin"></span> Comparing your correction with the current image…';
+      try{
+        const analysisPrompt='You are the Visual Error Analyst. Compare this generated image with the original production prompt and the user correction. Identify concrete visual mismatches, prioritise them, and create a precise image-edit instruction that preserves all correct regions and changes only what is necessary. Estimate a discrepancy score from 0 (no visible mismatch) to 100 (major mismatch); this is a model estimate, not an objective measurement. Return ONLY JSON: {"discrepancy_score":0,"errors":[{"issue":"","severity":"low|medium|high","fix":""}],"edit_prompt":"","preserve":[]}\\nOriginal prompt: '+originalPrompt+'\\nUser correction: '+correction;
+        let analysis={discrepancy_score:null,errors:[],edit_prompt:correction,preserve:[]};
+        try{
+          const a=await BW.api('/api/chat',{body:{messages:[{role:'user',content:analysisPrompt}],images:[sourceUrl],mode:'creative',agent:{id:'ba-visual-error-analyst',name:'Visual Error Analyst',role:'Compare image with user correction and calculate visual discrepancies'},max_tokens:1200},timeout:90000});
+          const parsed=BW.parseJSON(a.reply||'');analysis={...analysis,...parsed};
+        }catch(_){}
+        status.textContent='Estimated visual discrepancy: '+(Number.isFinite(Number(analysis.discrepancy_score))?analysis.discrepancy_score+'/100':'not available')+'. Applying targeted corrections…';
+        const editPrompt='Edit the supplied image. Preserve all correct content, composition and subject identity. Apply only these corrections: '+String(analysis.edit_prompt||correction)+'\\nPreserve: '+(Array.isArray(analysis.preserve)?analysis.preserve.join('; '):'all correct details')+'\\nOriginal creative intent: '+originalPrompt;
+        const improved=await BW.gen.image({prompt:editPrompt,aspect:S.aspect,image:sourceUrl});
+        const previous=box.querySelector('[data-m]');
+        const nextUrl=URL.createObjectURL(improved.blob);
+        if(previous)previous.innerHTML='<img src="'+nextUrl+'" alt="Improved image">';
+        const download=box.querySelector('[data-dl]');if(download)download.onclick=()=>BW.download(improved.blob,'barangel-improved-'+Date.now()+'.'+BW.ext(improved.blob));
+        const feedback={at:Date.now(),correction,score:Number.isFinite(Number(analysis.discrepancy_score))?Number(analysis.discrepancy_score):null,issues:Array.isArray(analysis.errors)?analysis.errors:[],prompt:originalPrompt,provider:improved.provider||provider};
+        try{const history=JSON.parse(localStorage.getItem('bw_visual_corrections_v1')||'[]');history.push(feedback);localStorage.setItem('bw_visual_corrections_v1',JSON.stringify(history.slice(-30)));}catch(_){}
+        await BW.gen.saveGallery({blob:improved.blob,kind:'image',prompt:editPrompt,provider:(improved.provider||provider)+' · User-corrected'});
+        result.innerHTML='<div class="banner"><b>Improved image created</b><p class="mut">Estimated discrepancy: '+(feedback.score===null?'not available':feedback.score+'/100')+'. Your correction has been saved locally as feedback for future improvement suggestions; it does not retrain the external model.</p><ul>'+feedback.issues.map(x=>'<li>'+esc(x.issue||x.fix||'Visual issue')+'</li>').join('')+'</ul><img src="'+nextUrl+'" alt="Improved result" style="width:100%;max-height:320px;object-fit:contain"></div>';
+        status.textContent='Correction applied. Review the new image and open this tool again if another adjustment is needed.';
+        BW.toast('Improved image saved to your gallery.');
+      }catch(e){status.textContent='Could not complete the improvement: '+BW.explain(e);}
+      finally{run.disabled=false;}
+    };
+  }
+  function openVisualLearningLab() {
+    let history=[];try{history=JSON.parse(localStorage.getItem('bw_visual_corrections_v1')||'[]');if(!Array.isArray(history))history=[];}catch(_){}
+    const scores=history.map(x=>Number(x.score)).filter(Number.isFinite);
+    const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;
+    const categories={};history.forEach(x=>(x.issues||[]).forEach(e=>{const k=String(e.issue||e.fix||'Other visual issue').trim().slice(0,90);if(k)categories[k]=(categories[k]||0)+1;}));
+    const recurring=Object.entries(categories).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const rows=history.slice().reverse().map((x,i)=>'<article class="iw-panel"><div class="iw-side-head"><b>Correction '+(history.length-i)+'</b><span class="mut">'+new Date(x.at||Date.now()).toLocaleString()+'</span></div><p>'+esc(x.correction||'No correction text')+'</p><p class="mut">Estimated discrepancy: '+(Number.isFinite(Number(x.score))?esc(x.score+'/100'):'not recorded')+' · '+esc(x.provider||'Provider not recorded')+'</p>'+(x.issues||[]).map(e=>'<small class="mut">• '+esc(e.issue||e.fix||'Visual issue')+'</small>').join('<br>')+'</article>').join('');
+    const sheet=BW.sheet(`<div class="iw-publish-editor"><span class="iw-kicker">barAngel VISUAL LEARNING LAB</span><h3 class="gold">Correction history & quality insights</h3><p class="mut">This dedicated workspace opens only when selected. It reviews your saved correction feedback; it does not run during ordinary image generation.</p><div class="iw-grid"><div class="iw-panel"><b>${history.length}</b><p class="mut">Corrections saved</p></div><div class="iw-panel"><b>${avg===null?'—':avg.toFixed(1)+'/100'}</b><p class="mut">Average estimated discrepancy</p></div><div class="iw-panel"><b>${scores.length}</b><p class="mut">Scored corrections</p></div></div><section class="iw-panel"><h4>Recurring issues</h4>${recurring.length?'<ol>'+recurring.map(([k,n])=>'<li>'+esc(k)+' <span class="mut">· '+n+' times</span></li>').join('')+'</ol>':'<p class="mut">No issue patterns recorded yet. Use Correct & Improve on an image to start building your feedback history.</p>'}</section><section class="iw-panel"><div class="iw-side-head"><h4>Correction log</h4><button class="btn sm" id="iw-clear-learning">Clear history</button></div>${rows||'<p class="mut">Your correction history will appear here.</p>'}</section><p class="mut">Scores are AI estimates, not objective image-quality measurements. History is stored locally in this browser on this device and is not shared with model providers unless you submit it as part of a future request.</p></div>`,{full:true});
+    const clear=sheet.querySelector('#iw-clear-learning');if(clear)clear.onclick=()=>{if(!confirm('Clear all locally saved visual correction history?'))return;localStorage.removeItem('bw_visual_corrections_v1');BW.toast('Visual correction history cleared.');openVisualLearningLab();};
+  }
+
   async function showResult(box, blob, kind, prompt, provider) {
     const url = URL.createObjectURL(blob);
     const m = box.querySelector('[data-m]');
     m.innerHTML = kind === 'image' ? `<img src="${url}" alt="">` : `<video src="${url}" controls playsinline autoplay loop></video>`;
     box.querySelector('[data-dl]').onclick = () => BW.download(blob, 'barangel-' + Date.now() + '.' + BW.ext(blob));
+    const improve=box.querySelector('[data-improve]');
+    if(improve)improve.onclick=()=>openImageImprover(box,blob,prompt,provider);
     const edit = box.querySelector('[data-edit]');
     if (edit) edit.onclick = () => imagePublisher(blob, prompt, provider);
     box.querySelector('[data-ask]').onclick = () => BW.ask(`Help me improve this ${kind} prompt and suggest a next step: ${prompt}`);
@@ -132,18 +223,22 @@
   /* ---------- image ---------- */
   function imageTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
-      <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.prompt || '')}</textarea>
-      <label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
-      ${refBox('s-img')}<label class="f">Image proportions</label>${ratio()}
-      <div class="btns"><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.ref ? 'Create variation' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
+      <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.imagePrompt || '')}</textarea>
+      <label class="f">Creative workflow</label><select id="s-team-mode"><option value="team" ${S.imageWorkflow !== 'direct' ? 'selected' : ''}>Coordinated AI team (recommended)</option><option value="direct" ${S.imageWorkflow === 'direct' ? 'selected' : ''}>Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
+      ${multiRefBox()}<label class="f">Image proportions</label>${ratio()}
+      <div class="btns"><button class="btn sm pur" id="s-visual-lab">✦ Visual Learning Lab</button><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.refs.length ? 'Combine references & generate' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
       <p class="mut iw-hint">Generation uses image providers configured on the Wonder AI backend. This status checks configuration only; a provider is confirmed working only after a generation request succeeds.</p></section>
       <aside class="iw-side"><section class="iw-panel"><div class="iw-side-head"><h4>Image engine</h4><button class="btn sm" id="s-engine-refresh">Refresh</button></div><div id="s-engine-state" class="mut">Checking configured providers…</div><div class="btns"><a class="btn sm" href="admin.html">Admin · API Manager</a></div></section>
       <section class="iw-panel"><h4>Creation guide</h4><p class="mut">A strong prompt describes the subject, purpose, environment, camera or viewpoint, materials, lighting and desired level of detail.</p><div class="iw-presets"><button data-preset="technical">Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.</button><button data-preset="blueprint">Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.</button><button data-preset="product">Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.</button><button data-preset="afrofuturist">African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.</button></div></section></aside></div>
       <section class="iw-panel iw-result-panel"><div class="iw-side-head"><h4>Creation output</h4><span class="mut">Your current generation appears here</span></div><div id="s-out"><p class="mut">Your image will appear here after generation.</p></div></section>
       <section class="iw-panel"><div class="iw-side-head"><h4>Recent image creations</h4><button class="btn sm" id="s-gallery-refresh">Refresh</button></div><div id="s-gallery" class="iw-gallery"><p class="mut">Loading local gallery…</p></div></section>`;
-    const style=$('#s-style',root); style.onchange=()=>{S.imageStyle=style.value;localStorage.setItem('bw_image_style',S.imageStyle);};
-    root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{$('#s-p',root).value=b.dataset.preset==='technical'?'Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.':b.dataset.preset==='blueprint'?'Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.':b.dataset.preset==='product'?'Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.':'African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.';});
+    const prompt=$('#s-p',root),workflow=$('#s-team-mode',root),style=$('#s-style',root);
+    prompt.oninput=()=>{S.imagePrompt=prompt.value;};
+    workflow.value=S.imageWorkflow||'team';workflow.onchange=()=>{S.imageWorkflow=workflow.value;};
+    style.onchange=()=>{S.imageStyle=style.value;localStorage.setItem('bw_image_style',S.imageStyle);};
+    root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{prompt.value=b.dataset.preset==='technical'?'Mechanical assembly cutaway, clean technical illustration, labelled components, white studio background.':b.dataset.preset==='blueprint'?'Precision engineering blueprint, orthographic views, dimension lines, dark drafting surface.':b.dataset.preset==='product'?'Premium product visualisation, realistic materials, controlled studio lighting, three-quarter view.':'African futurist design language, refined traditional geometric patterns, advanced technology, cinematic realism.';S.imagePrompt=prompt.value;});
     $('#s-prompt-help',root).onclick=()=>{const p=$('#s-p',root).value.trim();if(!p)return BW.toast('Write a short image idea first');BW.ask('Improve this image-generation prompt. Preserve the intended subject and concept, then make it more specific about composition, viewpoint, materials, lighting and visual quality. Return only the improved prompt.\\n\\n'+p,{mode:'creative'});};
+    $('#s-visual-lab',root).onclick=openVisualLearningLab;
     $('#s-engine-refresh',root).onclick=()=>refreshImageEngine(root);
     $('#s-gallery-refresh',root).onclick=()=>refreshImageGallery(root);
     refreshImageEngine(root); refreshImageGallery(root);
@@ -169,16 +264,21 @@
   }
   async function imageGo(root) {
     const raw = $('#s-p', root).value.trim(); if (!raw) return BW.toast('Describe the image first');
-    S.prompt = raw; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
+    S.prompt = raw; S.imagePrompt=raw; S.imageWorkflow=$('#s-team-mode',root).value||'team'; S.imageStyle=$('#s-style',root).value; localStorage.setItem('bw_image_style',S.imageStyle);
+    const useTeam=S.imageWorkflow!=='direct';
     const stylePrompts={cinematic:'Cinematic realism, controlled dramatic lighting, detailed composition.',photoreal:'Photorealistic, physically plausible materials, natural lighting, high detail.',technical:'Accurate technical illustration, clear component separation, legible educational composition.',blueprint:'Engineering blueprint style, precise drafting lines, orthographic clarity, technical annotations.',product:'Professional industrial product render, realistic materials, studio lighting, clean background.',afrofuturist:'African futurist visual language, refined African design references, advanced technology, cinematic realism.',concept:'High-quality concept art, coherent visual design, rich environmental detail.'};
     const out = $('#s-out', root);
-    out.innerHTML = '<div class="card"><span class="spin"></span> ' + (teamMode(root) ? 'Image Creative Director is preparing the brief…' : 'Preparing direct image request…') + '</div>';
+    out.innerHTML = '<div class="card"><span class="spin"></span> ' + (useTeam ? 'Image Creative Director is preparing the brief…' : 'Preparing direct image request…') + '</div>';
     try {
-      const brief = teamMode(root) ? await creativeBrief('image', raw, S.imageStyle, !!S.ref) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:''};
-      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.avoid?' Avoid: '+brief.avoid:'');
-      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Image model is rendering the approved brief…';
-      const r = await BW.gen.image({ prompt, aspect: S.aspect, image: S.ref ? S.ref.data : null });
-      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(teamMode(root)?'Image Creative Director → image generation model':'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      let referenceSheet=null;
+      try { referenceSheet=await makeReferenceSheet(); }
+      catch(error){throw new Error('A reference image could not be read. Remove that image and upload it again. '+(error&&error.message?error.message:''));}
+      const brief = useTeam ? (referenceSheet ? await visualBlueprint(raw,S.imageStyle,referenceSheet) : await creativeBrief('image',raw,S.imageStyle,false)) : {prompt:raw,visual_intent:'Direct generation',continuity_anchor:'',avoid:'',analysisSucceeded:true};
+      const blueprintPrompt=brief.blueprint?'\\nVisual blueprint: '+JSON.stringify(brief.blueprint):'';
+      const prompt=(stylePrompts[S.imageStyle]||'')+' '+brief.prompt+(brief.continuity_anchor?' Preserve continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'')+blueprintPrompt;
+      const state=out.querySelector('.card'); if(state)state.innerHTML='<span class="spin"></span> Visual Blueprint Architect → image model is constructing the combined scene…';
+      const r = await BW.gen.image({ prompt, aspect: S.aspect, image: referenceSheet });
+      out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(useTeam?(referenceSheet?(brief.analysisSucceeded===false?'Direct prompt fallback · reference analysis unavailable':'Visual Blueprint Architect → reference-aware image model'):'Image Creative Director → image generation model'):'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>'+(brief.analysisSucceeded===false?'<p class="banner">'+esc(brief.fallbackReason||'Reference analysis was unavailable; the original prompt was used.')+'</p>':'');
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
       refreshImageGallery(root);
     } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>'; }
@@ -463,7 +563,7 @@
     const tabs = [['image', 'Image'], ['video', 'Video'], ['movie', 'Movie Hub'], ['assets', 'Asset Library'], ['audio', 'Sound']];
     root.innerHTML = `<h2 class="gold" style="margin-top:0">Studio</h2><div class="tabs">${tabs.map(t => `<button data-t="${t[0]}" class="${S.tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="st-body"></div>`;
     const body = $('#st-body', root);
-    if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); bindRef(body, 's-img', render); }
+    if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); const multi=$('#s-multi-file',body); multi.onchange=async e=>{try{await addRefs(e.target.files);render();}catch(error){BW.toast('Could not add that reference image: '+(error.message||error));}}; $('#s-multi-preview',body).onclick=e=>{const b=e.target.closest('[data-ref-remove]');if(b){S.imagePrompt=$('#s-p',body)?.value||S.imagePrompt;S.imageWorkflow=$('#s-team-mode',body)?.value||S.imageWorkflow;S.refs.splice(Number(b.dataset.refRemove),1);render();}}; }
     if (S.tab === 'video') { videoTab(body); $('#s-go', body).onclick = () => videoGo(body); bindRef(body, 's-vid', render); }
     if (S.tab === 'movie') { movieTab(body); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
     if (S.tab === 'assets') assetTab(body);

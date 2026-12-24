@@ -1,6 +1,7 @@
 /* barAngel Virtual University - multidisciplinary tracks, AI faculty, guided lessons and SM-2 flashcards */
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
+  // Legacy title alias retained for older course links: Python programming for AI and automation.
   const TRACKS = {
     Engineer: ['Mathematics for engineers', 'Physics and mechanics', 'Engineering drawing and CAD', 'Materials science', 'Strength of materials', 'Fluid mechanics', 'Thermodynamics', 'Heat transfer', 'Machine design', 'Manufacturing processes', 'Electrical circuits', 'Electronics and power', 'Control systems', 'Robotics and mechatronics', 'Automotive systems', 'Energy systems and batteries', 'Renewable energy engineering', 'Water and environmental engineering', 'Engineering project management', 'Research methods and innovation', 'Engineering mechanics and machine theory', 'Machine elements: shafts, bearings, gears and couplings', 'Mechanical design and failure analysis', 'Vibration, balancing and condition monitoring', 'Heat engines, turbines and compressors', 'Pumps, fans and fluid machinery', 'CAD, CAE, FEM and design validation', 'Manufacturing systems and design for manufacture', 'Vehicle dynamics and powertrain engineering', 'Generator and electric machine design'],
     Technologist: ['Workshop safety and measurement', 'Welding and fabrication', 'Machining and CNC', 'Hydraulics and pneumatics', 'Engine systems', 'Diagnostics and testing', 'Computing fundamentals', 'Python programming', 'Artificial intelligence basics', 'Data and spreadsheets', 'Applied mechanical design and CAD assemblies', 'Manufacturing process planning and quality control', 'Metrology, tolerances and precision inspection', 'Industrial hydraulics and pneumatics', 'Automotive service technology and diagnostics', 'Generator, motor and pump testing', 'CNC process planning and CAM', 'Workshop leadership and production optimisation'],
@@ -9,7 +10,8 @@
     Electrical: ['Circuit theory and network analysis', 'Electrical machines and transformers', 'Power generation and distribution', 'Power electronics and converters', 'Electrical measurements and instrumentation', 'Electrical installation design', 'Protection systems and switchgear', 'Renewable power systems', 'Electric drives and motor control', 'Embedded systems fundamentals', 'Digital electronics and logic design', 'Electrical safety and standards'],
     Chemical: ['Chemical process principles', 'Material and energy balances', 'Fluid flow in process systems', 'Heat and mass transfer', 'Reaction engineering fundamentals', 'Separation processes', 'Process control and instrumentation', 'Industrial chemistry and materials', 'Process safety and environmental management', 'Biochemical engineering introduction'],
     Computer: ['Computer systems and architecture', 'Programming with Python', 'Algorithms and data structures', 'Web development fundamentals', 'Databases and SQL', 'Computer networks and internet systems', 'Operating systems and Linux', 'Cybersecurity fundamentals', 'Software engineering and testing', 'Cloud computing concepts', 'Artificial intelligence and machine learning', 'Data science and visualisation', 'Computer vision and image processing', 'Internet of Things and edge computing'],
-    ArtificialIntelligence: ['Artificial intelligence foundations and intelligent systems', 'Python programming for AI and automation', 'Data handling, NumPy and visualisation', 'Mathematics for machine learning', 'Classical machine learning and model selection', 'Neural networks and deep learning', 'Computer vision and image understanding', 'Natural language processing and language models', 'Large language models, retrieval and fine-tuning', 'AI agents, tools and multi-step workflows', 'Model evaluation, reliability, safety and bias', 'Deploying efficient AI on cloud and low-resource devices', 'AI for robotics, manufacturing and African problem-solving', 'Independent AI research, experiments and reproducibility'],
+    Programming: ['Programming Foundations and Computational Thinking', 'Python for AI and Automation', 'C and C++ Systems Programming', 'Rust Systems Programming', 'JavaScript and Web Engineering', 'Kotlin and Android Development', 'Databases, APIs and Backend Engineering', 'Linux, Git and Open-Source Development'],
+    ArtificialIntelligence: ['Artificial intelligence foundations and intelligent systems', 'AI from Scratch: Foundations of Artificial Intelligence', 'Python for AI and Automation', 'Data handling, NumPy and visualisation', 'Mathematics for machine learning', 'Mathematics for Artificial Intelligence', 'Classical machine learning and model selection', 'Machine Learning and Deep Learning', 'Neural networks and deep learning', 'Computer vision and image understanding', 'Computer Vision and Multimodal AI', 'Natural language processing and language models', 'Large language models, retrieval and fine-tuning', 'Large Language Models and Generative AI', 'AI Engineering and Deployment', 'AI agents, tools and multi-step workflows', 'AI Agents and Multi-Agent Systems', 'Model evaluation, reliability, safety and bias', 'Deploying efficient AI on cloud and low-resource devices', 'AI for robotics, manufacturing and African problem-solving', 'Independent AI research, experiments and reproducibility'],
     Mechatronics: ['Sensors and transducers', 'Actuators and electric drives', 'Microcontrollers and embedded C', 'PLC programming and automation', 'Feedback and control systems', 'Robotics kinematics fundamentals', 'Robot perception and machine vision', 'Industrial automation systems', 'Digital twins and simulation', 'System integration and prototyping'],
     Science: ['General physics and measurement', 'Classical mechanics', 'Electricity and magnetism', 'Waves, optics and modern physics', 'General chemistry and atomic structure', 'Organic chemistry fundamentals', 'Inorganic chemistry and materials', 'Biology and cell systems', 'Human physiology and biomedical science', 'Earth science and geology', 'Climate and environmental science', 'Scientific method and laboratory practice'],
     Mathematics: ['Algebra and functions', 'Trigonometry and geometry', 'Calculus I: limits and differentiation', 'Calculus II: integration', 'Differential equations', 'Linear algebra and matrices', 'Probability and statistics', 'Numerical methods and computation', 'Discrete mathematics and logic', 'Operations research and optimisation'],
@@ -105,7 +107,7 @@
         <article class="card"><h3>Technologist AI</h3><p class="mut">Applied design, integration, production, diagnostics, testing and optimisation.</p><button class="btn sm gold" data-tier-bot="Technologist">Open Technologist tutor</button></article>
         <article class="card"><h3>Technician AI</h3><p class="mut">Components, tools, operation, inspection, maintenance and fault diagnosis.</p><button class="btn sm gold" data-tier-bot="Technician">Open Technician tutor</button></article>
       </div></section>
-      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn gold" id="u-ai-academy">AI Academy</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
+      <div class="btns" style="margin:0 0 6px"><button class="btn gold" id="u-next">Continue learning</button><button class="btn" id="u-cards">Flashcards</button><button class="btn" id="u-fac">Faculty</button><button class="btn" id="u-resources">Open libraries</button><button class="btn gold" id="u-video-studio">Video Learning Studio</button><button class="btn gold" id="u-ai-academy">AI Academy</button><button class="btn" id="u-ai-directory">AI directory</button><button class="btn" id="u-mechanical">Mechanical & craft school</button></div>
       <div class="tabs" id="u-tabs">${Object.keys(TRACKS).map((t, i) => `<button data-t="${t}" class="${i === 0 ? 'on' : ''}">${t === 'ArtificialIntelligence' ? 'Artificial Intelligence' : t}</button>`).join('')}</div>
       <div id="u-list"></div>`;
     cards().then(c => { const due = c.filter(x => x.due <= Date.now()).length; const el = $('#u-due'); if (el) el.textContent = due; });
@@ -114,8 +116,8 @@
       $$tabs(root, t);
       $('#u-list', root).innerHTML = TRACKS[t].map((title, i) => {
         const id = t + (i + 1), d = started[id];
-        const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Craft:'barangel-lab.jpg',Industrial:'tech-automotive.jpg',Energy:'tech-ai.jpg',AfricanTechnology:'hero-tech.jpg',BibleStudies:'barangel-lab.jpg',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
-        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button></div></div></article>`;
+        const art = ({Engineer:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',Technologist:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',Technician:'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',Craft:'barangel-lab.jpg',Industrial:'tech-automotive.jpg',Energy:'tech-ai.jpg',AfricanTechnology:'hero-tech.jpg',BibleStudies:'barangel-lab.jpg',Civil:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',Electrical:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',Chemical:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Computer:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',Programming:'tech-ai.jpg',ArtificialIntelligence:'tech-ai.jpg',Mechatronics:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80',Science:'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',Mathematics:'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',Agriculture:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',BuiltEnvironment:'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=80',Research:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80'})[t];
+        return `<article class="mod ba-lesson-card"><div class="ba-lesson-image" style="background-image:url('${art}')"><span>${t==='Engineer'?'ENGINEERING':t.toUpperCase()}</span></div><div class="ba-lesson-copy"><span class="tick-dot ${d ? 'ok' : ''}"></span><div class="mi"><b>${String(i + 1).padStart(2, '0')}. ${esc(title)}</b><small class="mut">${d ? 'Started · continue learning' : 'Ready to study'}</small></div><div class="ba-lesson-actions"><button class="btn sm gold" data-lesson="${id}">${d ? 'Continue lesson' : 'Start lesson'}</button><button class="btn sm" data-cards="${id}">Flashcards</button><button class="btn sm" data-video-studio="${esc(title)}" data-video-track="${esc(t)}">Video studio</button><a class="btn sm" href="${videoSearchUrl(title + " " + t)}" target="_blank" rel="noopener noreferrer">Videos</a></div></div></article>`;
       }).join('');
       hydrateCourseImages(root, t);
       root.dataset.track = t;
@@ -131,6 +133,8 @@
         if (BW.researchWorkspace) return BW.researchWorkspace.openBot(topic, level === 'Engineer' ? 'engineer-tutor' : level === 'Technologist' ? 'technologist-tutor' : 'technician-tutor', 'barAngel Virtual University · ' + level);
         return BW.chat.open({name: level + ' Engineering Tutor',mode:'study',prompt:topic,send:true});
       }
+      const video = e.target.closest('[data-video-studio]');
+      if (video) return videoLearningLibrary(video.dataset.videoStudio + ' ' + video.dataset.videoTrack);
       const l = e.target.closest('[data-lesson]');
       if (l) return lesson(ALL.find(m => m.id === l.dataset.lesson));
       const c = e.target.closest('[data-cards]');
@@ -143,6 +147,7 @@
     $('#u-cards').onclick = flashcards;
     $('#u-fac').onclick = faculty;
     $('#u-resources').onclick = resources;
+    $('#u-video-studio').onclick = () => videoLearningLibrary();
     $('#u-ai-academy').onclick = () => show('ArtificialIntelligence');
     $('#u-ai-directory').onclick = aiDirectory;
     $('#u-mechanical').onclick = mechanicalSchool;
@@ -152,7 +157,7 @@
   async function lesson(m) {
     if (!m) return;
     const level = m.track || 'Engineer';
-    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : level === 'ArtificialIntelligence' ? 'Focus on Python, data preparation, algorithms, model architectures, training, evaluation, deployment, inference efficiency, reproducibility, privacy, security and real-world engineering applications. Explain compute and dataset limits clearly.' : level === 'Craft' ? 'Focus on material behaviour, tool selection, marking out, hand skills, joinery, fitting, shaping, forming, joining, finishing, workmanship, inspection and repair.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
+    const tierGuidance = level === 'Engineer' ? 'Use first principles, mathematical derivations, SI units, dimensional analysis, modelling, design calculations and validation.' : level === 'Technologist' ? 'Focus on applying theory to systems, CAD/CAM, manufacturing, instrumentation, diagnostics, process control, testing and optimisation.' : (level === 'ArtificialIntelligence' || level === 'Programming') ? 'Focus on programming fundamentals, Python, algorithms, data preparation, model architectures, testing, version control, deployment, reproducibility, privacy and secure engineering. Explain compute and dataset limits clearly.' : level === 'Craft' ? 'Focus on material behaviour, tool selection, marking out, hand skills, joinery, fitting, shaping, forming, joining, finishing, workmanship, inspection and repair.' : 'Focus on identifying parts and tools, operating principles, inspection, maintenance, repair, measurements, fault diagnosis and supervised safe practice.';
     const prompt = 'Start a complete barAngel Virtual University lesson on "' + m.title + '" at ' + level + ' level. ' + tierGuidance + ' Teach from the big picture and assume I may be new to the topic. Use clear definitions, labelled diagrams or visual descriptions, formulas with every symbol and SI unit explained, worked examples, real applications, common mistakes and a short recap. For every mechanical or craft process, teach the real-world sequence step by step: tools, materials, setup, operation, inspection, common defects, repair, testing and safe shutdown. Where useful, include a visual storyboard, animation plan, 3D/CAD assembly breakdown, simulation experiment, sourced image/video search terms and an offline practical exercise. Give separate Engineer, Technologist, Technician and Craftsman perspectives where relevant. Never invent manufacturer torque values, service limits or safety specifications; identify the exact source needed. Separate core engineering knowledge from advanced enrichment. End with three questions and one practical learning task.';
     let loaded = false;
     try {
@@ -212,6 +217,98 @@
         detail.close();
         BW.ask('Teach the complete mechanical engineering and craftsmanship domain: ' + domain.title + '. Include all these topics: ' + (domain.topics || []).join('; ') + '. Explain from first principles, then show the real process, tools, materials, measurements, defects, repairs, tests, labelled diagrams, 3D/CAD ideas, simulations, video/image search terms and a safe practical project. Give Engineer, Technologist, Technician and Craftsman perspectives.', { mode: 'study' });
       };
+    });
+  }
+
+  function videoSearchUrl(query) {
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(String(query || '').trim() + ' English tutorial practical demonstration');
+  }
+  function videoResourceLinks(title, topics) {
+    const q = [title, ...(topics || []).slice(0, 4)].join(' ');
+    return [['Video lessons', q], ['Practical demonstrations', q + ' workshop practical demonstration'], ['Full course / playlist', q + ' complete course playlist']].map(x => '<a class="btn sm" href="' + videoSearchUrl(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] + '</a>').join('');
+  }
+  async function mechanicalSchool() {
+    let catalogue;
+    try {
+      const response = await fetch('/data/mechanical_engineering_craft_school.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      catalogue = await response.json();
+    } catch (error) {
+      BW.toast('Mechanical course library could not load. Check your connection and retry.');
+      return;
+    }
+    const tracks = (catalogue.tracks || []).map(t => `<article class="card"><b>${esc(t.title)}</b><p class="mut">${esc(t.focus)}</p></article>`).join('');
+    const domains = (catalogue.domains || []).map((d, i) => `<article class="mod ba-lesson-card"><div class="ba-lesson-image" role="img" aria-label="${esc(d.title)} course visual"><span>MECHANICAL · ${String(i + 1).padStart(2, '0')}</span></div><div class="ba-lesson-copy"><div class="mi"><b>${esc(d.title)}</b><small class="mut">${esc(d.practice || 'Applied engineering study')}</small></div><button class="btn sm gold" data-mech-domain="${esc(d.id)}">Explore topics</button></div></article>`).join('');
+    const skills = (catalogue.craft_skills || []).map(s => `<span class="badge">${esc(s)}</span>`).join(' ');
+    const projects = (catalogue.project_ladder || []).map(p => `<article class="card"><b>${esc(p.title)}</b><small class="mut">${esc(p.level)}</small><ul>${(p.deliverables || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+    const sheet = BW.sheet(`<section class="ba-curriculum"><span class="badge">BARANGEL · PRACTICAL ENGINEERING</span><h2 class="gold">${esc(catalogue.title)}</h2><p class="mut">${esc(catalogue.philosophy)}</p><h3>Four learning pathways</h3><div class="grid">${tracks}</div><h3>Mechanical engineering domains</h3><div class="grid">${domains}</div><h3>Craftsmanship skills</h3><div class="list">${skills}</div><h3>Project ladder</h3><div class="grid">${projects}</div><p class="mut">${esc(catalogue.safety_policy)}</p></section>`);
+    hydrateCourseImages(sheet, 'Mechanical Engineering Technology');
+    sheet.addEventListener('click', e => {
+      const button = e.target.closest('[data-mech-domain]');
+      if (!button) return;
+      const domain = (catalogue.domains || []).find(d => d.id === button.dataset.mechDomain);
+      if (!domain) return;
+      const detail = BW.sheet(`<h3 class="gold">${esc(domain.title)}</h3><p>${esc(domain.practice || '')}</p><h4>Topics to master</h4><ul>${(domain.topics || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul><h4>Video learning resources</h4><p class="mut">Open topic-specific English video searches for demonstrations, full courses and workshop sessions. Check instructor quality, accuracy and safety before following procedures.</p><div class="btns">${videoResourceLinks(domain.title, domain.topics)}</div><p class="mut">Use the Engineer, Technologist, Technician or Craftsman tutor to turn this domain into a complete visual lesson and practical task.</p><button class="btn gold" id="mech-study">Start guided lesson</button>`);
+      detail.querySelector('#mech-study').onclick = () => {
+        detail.close();
+        BW.ask('Teach the complete mechanical engineering and craftsmanship domain: ' + domain.title + '. Include all these topics: ' + (domain.topics || []).join('; ') + '. Explain from first principles, then show the real process, tools, materials, measurements, defects, repairs, tests, labelled diagrams, 3D/CAD ideas, simulations, video/image search terms and a safe practical project. Give Engineer, Technologist, Technician and Craftsman perspectives.', { mode: 'study' });
+      };
+    });
+  }
+
+  function videoLearningLibrary(initialQuery = '') {
+    const topics = [
+      ['AI & machine learning','AI from scratch, neural networks, machine learning projects and model evaluation','artificial intelligence machine learning from scratch practical project'],
+      ['Python & automation','Python fundamentals, scripting, data, automation and engineering tools','Python programming automation engineering projects full course'],
+      ['AI engineering & agents','LLMs, transformers, RAG, fine-tuning, evaluation and agent workflows','LLM engineering RAG AI agents practical tutorial'],
+      ['Linux, Rust & systems','Linux, Git, C, C++, Rust, memory, systems and open-source workflows','Linux C C++ Rust systems programming full course'],
+      ['Welding & fabrication','SMAW/stick, MIG, TIG, joints, fit-up, distortion, inspection and workshop practice','welding metal fabrication MIG TIG stick practical workshop'],
+      ['Machining & CNC','Lathe, milling, drilling, grinding, metrology, CNC setup and toolpaths','manual machining lathe milling CNC setup practical'],
+      ['Automotive mechanics','Engine systems, transmission, brakes, suspension, service and repair','automotive mechanic technician engine repair training'],
+      ['Automotive diagnostics','Scan tools, wiring diagrams, sensors, oscilloscope testing and fault-finding','automotive diagnostics electrical fault finding oscilloscope'],
+      ['Mechatronics & robotics','Sensors, actuators, PLCs, pneumatics, hydraulics, robot arms and integration','mechatronics robotics PLC sensors actuators practical'],
+      ['Manufacturing engineering','Casting, forging, forming, machining, assembly, quality and lean production','manufacturing processes casting forging quality control'],
+      ['AutoCAD','2D drafting, 3D modelling, layers, dimensions and engineering drawings','AutoCAD official learning 2D 3D engineering drawing'],
+      ['SOLIDWORKS','Part modelling, assemblies, drawings, sheet metal, weldments and simulation','SOLIDWORKS official tutorials part assembly drawing simulation'],
+      ['Autodesk Fusion','Parametric CAD, CAM toolpaths, machining setup and simulation','Autodesk Fusion CAD CAM manufacturing simulation tutorial'],
+      ['FreeCAD','Parametric parts, assemblies, technical drawings and FEM workflows','FreeCAD official tutorial parametric CAD assembly FEM'],
+      ['Blender 3D','Hard-surface modelling, product visualisation, animation and technical renders','Blender 3D hard surface product modelling tutorial'],
+      ['CATIA, NX, Creo & Inventor','Professional surface, solid, assembly and manufacturing design','CATIA Siemens NX PTC Creo Inventor CAD tutorials'],
+      ['CAE, FEA & CFD','Stress, thermal, modal, fluid-flow and mesh interpretation','engineering FEA CFD simulation beginner practical tutorial'],
+      ['Electrical & electronics','Circuit design, motors, power electronics, wiring and instrumentation','electrical electronics engineering practical tutorials'],
+      ['Energy & power systems','Generators, solar, batteries, inverters, turbines and energy storage','power generation solar battery generator engineering tutorial'],
+      ['Carpentry & craft','Joinery, woodworking machines, furniture, toolmaking and finishing','woodworking joinery furniture making workshop tutorial'],
+      ['African technology & appropriate design','Local materials, repair culture, agricultural machinery and community inventions','African engineering innovation appropriate technology workshop']
+    ];
+    const channels = [
+      ['Haas Automation','CNC machining, tooling, workholding and shop demonstrations'],
+      ['NYC CNC','CNC machining, CAM workflows and manufacturing practice'],
+      ['This Old Tony','Machining, fabrication, mechanisms and workshop builds'],
+      ['The Engineering Mindset','Electrical, mechanical, HVAC and system explainers'],
+      ['RealPars','Industrial automation, PLCs, instrumentation and control'],
+      ['Autodesk','Official CAD, CAM and design software learning'],
+      ['SOLIDWORKS','Official product modelling, assemblies and simulation learning'],
+      ['FreeCAD','Open-source CAD workflows and community tutorials'],
+      ['Blender','Official 3D creation software learning and demonstrations'],
+      ['WeberAuto','Automotive hybrid and electric vehicle systems education'],
+      ['ScannerDanner','Automotive electrical diagnostics and troubleshooting']
+    ];
+    const q = String(initialQuery || '').trim();
+    const sheet = BW.sheet(`<section class="ba-video-studio"><span class="badge">BARANGEL UNIVERSITY · VIDEO LEARNING</span><h2 class="gold">Video Learning Studio</h2><p class="mut">Find English-language lessons, complete courses and real workshop demonstrations. Searches open YouTube results; review the instructor, equipment, safety practices and software version before following a procedure.</p><label for="ba-video-query">Search a skill, machine, software or lesson</label><input id="ba-video-query" type="search" value="${esc(q)}" placeholder="e.g. engine overhaul, CNC turning, SolidWorks assembly"><div class="btns"><button class="btn sm gold" id="ba-video-search">Search videos</button><button class="btn sm" id="ba-video-practical">Practical demonstrations</button><button class="btn sm" id="ba-video-course">Full courses & playlists</button></div><h3>Learning pathways</h3><div class="grid" id="ba-video-topics">${topics.map((x,i)=>'<article class="card" data-video-card="'+i+'"><b>'+esc(x[0])+'</b><p class="mut">'+esc(x[1])+'</p><div class="btns"><a class="btn sm gold" href="'+videoSearchUrl(x[2])+'" target="_blank" rel="noopener noreferrer">Find lessons</a><a class="btn sm" href="'+videoSearchUrl(x[2]+' practical demonstration workshop')+'" target="_blank" rel="noopener noreferrer">Watch practice</a></div></article>').join('')}</div><h3>Useful specialist channels to explore</h3><div class="list">${channels.map(x=>'<a class="item" href="'+videoSearchUrl('channel '+x[0]+' '+x[1])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[0])+'</b><small class="mut">'+esc(x[1])+'</small></a>').join('')}</div><p class="mut">The channel links are discovery searches, not endorsements or a claim that every video has been individually reviewed. Prefer official software channels for version-specific workflows.</p></section>`);
+    const input = sheet.querySelector('#ba-video-query');
+    const search = suffix => {
+      const value = input.value.trim();
+      if (!value) { BW.toast('Enter a topic to search.'); input.focus(); return; }
+      window.open(videoSearchUrl(value + ' ' + suffix), '_blank', 'noopener');
+    };
+    sheet.querySelector('#ba-video-search').onclick = () => search('English tutorial');
+    sheet.querySelector('#ba-video-practical').onclick = () => search('English practical demonstration workshop');
+    sheet.querySelector('#ba-video-course').onclick = () => search('English complete course playlist');
+    input.addEventListener('input', () => {
+      const value = input.value.toLowerCase().trim();
+      sheet.querySelectorAll('[data-video-card]').forEach(card => {
+        card.hidden = !!value && !card.textContent.toLowerCase().includes(value);
+      });
     });
   }
 
@@ -285,6 +382,18 @@
       BW.chat.open({ name: b.dataset.n, mode: b.dataset.f, agent: { id: 'fac-' + b.dataset.n.replace(/\W/g, ''), name: b.dataset.n, role: b.dataset.d, prompt: 'You are a patient university professor. Teach step by step, check understanding, and give the student one task.' } });
     });
   }
+
+  BW.university = {
+    markStartedByTitle(title, track) {
+      const key = String(title || '').trim().toLowerCase();
+      const module = ALL.find(item => item.title.toLowerCase() === key && (!track || item.track === track));
+      if (!module) return false;
+      P.started = P.started || {};
+      P.started[module.id] = P.started[module.id] || Date.now();
+      save();
+      return true;
+    }
+  };
 
   BW.views.university = { show: home };
 })();

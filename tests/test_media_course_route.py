@@ -22,7 +22,7 @@ class MediaCourseRouteTests(unittest.TestCase):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("wonder-media-tv.js?v=6", index)
-        self.assertIn("bw-v117", sw)
+        self.assertIn("bw-v124", sw)
 
 
 if __name__ == "__main__":

@@ -174,5 +174,71 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("first_frame_prompt:direct,motion_prompt:direct", source)
 
 
+    def test_barangel_social_profiles_are_preserved_in_the_approved_channel_catalogue(self):
+        rows = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        by_id = {row["id"]: row for row in rows}
+        expected = {
+            "barangel-youtube": ("youtube", "https://www.youtube.com/channel/UCw4Z3WORwen6IkGXq_Xv8aw"),
+            "barangel-instagram": ("instagram", "https://www.instagram.com/bar_angel_fire/"),
+            "barangel-tiktok": ("tiktok", "https://www.tiktok.com/@barangel.7"),
+        }
+        for key, (platform, url) in expected.items():
+            with self.subTest(channel=key):
+                self.assertIn(key, by_id)
+                self.assertTrue(by_id[key].get("approved"))
+                self.assertEqual(by_id[key].get("platform"), platform)
+                self.assertEqual(by_id[key].get("url"), url)
+
+    def test_metricool_and_gmail_integrations_are_real_backend_routes(self):
+        source = (ROOT / "integrations.py").read_text(encoding="utf-8")
+        for route in (
+            '@bp.get("/api/integrations/metricool/test")',
+            '@bp.get("/api/integrations/metricool/insights")',
+            '@bp.get("/api/integrations/metricool/schedule")',
+            '@bp.get("/api/integrations/gmail/start")',
+            '@bp.get("/api/integrations/gmail/profile")',
+            '@bp.get("/api/integrations/gmail/search")',
+        ):
+            with self.subTest(route=route):
+                self.assertIn(route, source)
+
+    def test_connect_dashboard_does_not_mislabel_existing_social_and_oauth_support_as_planned(self):
+        source = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("barAngel YouTube, Instagram & TikTok profiles", source)
+        self.assertIn("Metricool · Instagram & TikTok publishing / analytics", source)
+        self.assertIn("Gmail', 'Backend integration available", source)
+        self.assertNotIn("['TikTok account tools', 'Planned'", source)
+
+
+    def test_archive_movies_are_in_video_results_but_non_video_archive_urls_are_not_assumed_to_be_video(self):
+        source = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("kind==='movies'", source)
+        self.assertIn("mediaKind==='movies'", source)
+        self.assertNotIn("archive\\.org/.test(url)", source)
+
+
+    def test_channels_page_pins_barangel_social_profiles_as_a_separate_group(self):
+        source = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("My barAngel Official Channels", source)
+        self.assertIn("Your YouTube, Instagram and TikTok profile links are kept together here.", source)
+        self.assertIn("source_type==='barAngel first-party'", source)
+        catalogue = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        first_party = [row for row in catalogue if row.get("source_type") == "barAngel first-party" and row.get("approved") is True]
+        self.assertTrue({"barangel-youtube", "barangel-instagram", "barangel-tiktok"}.issubset({row["id"] for row in first_party}))
+
+
+    def test_video_cards_receive_forced_title_matched_artwork(self):
+        media = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        visual = (ROOT / "university-course-visual-media.js").read_text(encoding="utf-8")
+        self.assertIn("data-wme-video-poster", visual)
+        self.assertIn("var forceVideoPoster = card.hasAttribute('data-wme-video-poster')", media)
+        self.assertIn("Title-matched engineering artwork", media)
+
+    def test_machine_learning_and_machining_have_distinct_poster_categories(self):
+        media = (ROOT / "wonder-media-experience.js").read_text(encoding="utf-8")
+        self.assertIn("machine learning|python|computer|software|electronics", media)
+        self.assertIn("machining|machine shop|lathe|milling", media)
+
+
 if __name__ == "__main__":
     unittest.main()

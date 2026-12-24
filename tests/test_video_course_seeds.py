@@ -23,7 +23,7 @@ class VideoCourseSeedTests(unittest.TestCase):
     def test_direct_youtube_course_seeds_have_valid_ids_and_thumbnails(self):
         rows = json.loads((ROOT / "data/learning_resources.json").read_text(encoding="utf-8"))
         videos = [x for x in rows if x.get("videoId")]
-        self.assertGreaterEqual(len(videos), 2)
+        self.assertGreaterEqual(len(videos), 7)
         for item in videos:
             self.assertRegex(item["videoId"], r"^[A-Za-z0-9_-]{11}$")
             self.assertIn(item["videoId"], item["url"])
@@ -34,12 +34,14 @@ class VideoCourseSeedTests(unittest.TestCase):
         self.assertIn("data-ba-media-play=", media)
         self.assertIn("x.videoId&&", media)
         self.assertIn("Play inside Wonder", media)
+        self.assertIn("ba-media-curated-videos", media)
+        self.assertIn("Playable engineering & technology lessons", media)
 
     def test_pwa_assets_are_refreshed_for_seeded_video_cards(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("barangel-media-network.js?v=21", index)
-        self.assertIn("bw-v117", worker)
+        self.assertIn("barangel-media-network.js?v=25", index)
+        self.assertIn("bw-v124", worker)
 
 
 if __name__ == "__main__":
