@@ -11,7 +11,7 @@ import android.database.sqlite.SQLiteOpenHelper
  * Large media/model bytes remain in app-private files, not SQLite rows.
  */
 class WonderLocalDatabase private constructor(context: Context) :
-    SQLiteOpenHelper(context.applicationContext, "wonder_ai.db", null, 1) {
+    SQLiteOpenHelper(context.applicationContext, "wonder_ai.db", null, 2) {
 
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
@@ -92,6 +92,11 @@ class WonderLocalDatabase private constructor(context: Context) :
     fun projectCount(): Int = readableDatabase.rawQuery("SELECT COUNT(*) FROM projects", null).use {
         if (it.moveToFirst()) it.getInt(0) else 0
     }
+
+    fun latestConversationId(): String? =
+        readableDatabase.rawQuery("SELECT id FROM conversations ORDER BY updated_at DESC LIMIT 1", null).use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
 
     fun createConversation(id: String, title: String, providerId: String?) {
         val now = System.currentTimeMillis()
