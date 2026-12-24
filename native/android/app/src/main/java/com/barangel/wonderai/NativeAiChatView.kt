@@ -120,9 +120,24 @@ object NativeAiChatView {
         )
         root.addView(selector, LinearLayout.LayoutParams(-1, 48))
         val database = WonderLocalDatabase.get(context)
-        val conversationId = UUID.randomUUID().toString()
-        database.createConversation(conversationId, "Wonder AI conversation", profiles.first().id)
+        var conversationId = database.latestConversationId()
+        if (conversationId == null) {
+            conversationId = UUID.randomUUID().toString()
+            database.createConversation(conversationId!!, "Wonder AI conversation", profiles.first().id)
+        }
         val history = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        database.conversationMessages(conversationId!!).forEach { (role, body) ->
+            history.addView(bubble(context, role, body, ivory, accent))
+        }
+        root.addView(Button(context).apply {
+            text = "START NEW CONVERSATION"
+            setOnClickListener {
+                conversationId = UUID.randomUUID().toString()
+                database.createConversation(conversationId!!, "Wonder AI conversation", profiles.first().id)
+                history.removeAllViews()
+                status.text = "New conversation · saved locally"
+            }
+        })
         root.addView(history, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 8 })
         val prompt = EditText(context).apply {
             hint = "Ask Wonder AI…"
@@ -156,11 +171,11 @@ object NativeAiChatView {
                 text = "WAITING FOR PROVIDER…"
                 status.text = "Sending securely over HTTPS…"
                 history.addView(bubble(context, "user", question, ivory, accent))
-                database.appendMessage(conversationId, "user", question)
+                database.appendMessage(conversationId!!, "user", question)
                 prompt.text.clear()
                 worker.execute {
                     val result = runCatching { request(profile, question, context.applicationContext) }
-                    if (result.isSuccess) database.appendMessage(conversationId, "assistant", result.getOrThrow())
+                    if (result.isSuccess) database.appendMessage(conversationId!!, "assistant", result.getOrThrow())
                     root.post {
                         isEnabled = true
                         text = "SEND TO WONDER AI"
