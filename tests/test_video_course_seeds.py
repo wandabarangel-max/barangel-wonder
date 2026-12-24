@@ -39,7 +39,7 @@ class VideoCourseSeedTests(unittest.TestCase):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("barangel-media-network.js?v=23", index)
-        self.assertIn("bw-v121", worker)
+        self.assertIn("bw-v122", worker)
 
 
 if __name__ == "__main__":
