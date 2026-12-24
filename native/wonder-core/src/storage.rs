@@ -3,7 +3,7 @@
 //! binary media as files; SQLite stores metadata and user-generated records.
 
 pub const DATABASE_NAME: &str = "wonder_ai.db";
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 
 pub const MIGRATION_1: &str = r#"
 PRAGMA foreign_keys = ON;
@@ -82,8 +82,28 @@ CREATE TABLE IF NOT EXISTS local_models (
 CREATE VIRTUAL TABLE IF NOT EXISTS local_search USING fts5(resource_id, title, body);
 "#;
 
+pub const MIGRATION_2: &str = r#"
+CREATE TABLE IF NOT EXISTS conversations (
+  id TEXT PRIMARY KEY NOT NULL,
+  title TEXT NOT NULL,
+  provider_id TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS conversation_messages (
+  id TEXT PRIMARY KEY NOT NULL,
+  conversation_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_messages_conversation
+  ON conversation_messages(conversation_id, created_at);
+"#;
+
 pub fn migration_for(version: u32) -> Option<&'static str> {
-    match version { 1 => Some(MIGRATION_1), _ => None }
+    match version { 1 => Some(MIGRATION_1), 2 => Some(MIGRATION_2), _ => None }
 }
 
 #[cfg(test)]
@@ -95,4 +115,8 @@ mod tests {
         }
     }
     #[test] fn schema_version_has_a_migration() { assert!(migration_for(SCHEMA_VERSION).is_some()); }
+    #[test] fn conversation_history_is_in_additive_migration() {
+        assert!(MIGRATION_2.contains("conversation_messages"));
+        assert!(MIGRATION_2.contains("ON DELETE CASCADE"));
+    }
 }
