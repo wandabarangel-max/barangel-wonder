@@ -9,6 +9,10 @@ on:
     paths:
       - "native/wonder-core/**"
       - ".github/workflows/wonder-core.yml"
+concurrency:
+  group: wonder-core-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 jobs:
