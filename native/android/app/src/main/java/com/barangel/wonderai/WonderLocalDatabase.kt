@@ -1,0 +1,103 @@
+package com.barangel.wonderai
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+
+/**
+ * Android SQLite adapter for the Rust Wonder Core storage contract.
+ * Stores user progress, notes, projects, conversations and media metadata locally.
+ * Large media/model bytes remain in app-private files, not SQLite rows.
+ */
+class WonderLocalDatabase private constructor(context: Context) :
+    SQLiteOpenHelper(context.applicationContext, "wonder_ai.db", null, 1) {
+
+    override fun onConfigure(db: SQLiteDatabase) {
+        super.onConfigure(db)
+        db.setForeignKeyConstraintsEnabled(true)
+    }
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE app_spaces(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,sort_order INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE resources(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,resource_kind TEXT NOT NULL,source_version TEXT NOT NULL DEFAULT '1')")
+        db.execSQL("CREATE TABLE lessons(id TEXT PRIMARY KEY NOT NULL,course_id TEXT NOT NULL,title TEXT NOT NULL,content_json TEXT NOT NULL,media_pack_id TEXT)")
+        db.execSQL("CREATE TABLE learning_progress(lesson_id TEXT PRIMARY KEY NOT NULL,status TEXT NOT NULL DEFAULT 'not_started',progress REAL NOT NULL DEFAULT 0,updated_at INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE notes(id TEXT PRIMARY KEY NOT NULL,parent_type TEXT NOT NULL,parent_id TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE projects(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,domain TEXT NOT NULL,stage TEXT NOT NULL,project_json TEXT NOT NULL,updated_at INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE media_packs(id TEXT PRIMARY KEY NOT NULL,version INTEGER NOT NULL,state TEXT NOT NULL,installed_bytes INTEGER NOT NULL DEFAULT 0)")
+        db.execSQL("CREATE TABLE media_items(id TEXT PRIMARY KEY NOT NULL,pack_id TEXT,title TEXT NOT NULL,media_kind TEXT NOT NULL,local_path TEXT,source TEXT NOT NULL,license TEXT NOT NULL,FOREIGN KEY(pack_id) REFERENCES media_packs(id))")
+        db.execSQL("CREATE TABLE ai_providers(id TEXT PRIMARY KEY NOT NULL,display_name TEXT NOT NULL,endpoint TEXT NOT NULL,model_id TEXT NOT NULL,secret_reference TEXT,enabled INTEGER NOT NULL DEFAULT 0)")
+        db.execSQL("CREATE TABLE local_models(id TEXT PRIMARY KEY NOT NULL,version TEXT NOT NULL,format TEXT NOT NULL,local_path TEXT,state TEXT NOT NULL,sha256 TEXT NOT NULL)")
+        db.execSQL("CREATE TABLE conversations(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,provider_id TEXT,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE conversation_messages(id TEXT PRIMARY KEY NOT NULL,conversation_id TEXT NOT NULL,role TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE)")
+        db.execSQL("CREATE INDEX idx_progress_status ON learning_progress(status)")
+        db.execSQL("CREATE INDEX idx_notes_parent ON notes(parent_type,parent_id)")
+        db.execSQL("CREATE INDEX idx_messages_conversation ON conversation_messages(conversation_id,created_at)")
+        runCatching { db.execSQL("CREATE VIRTUAL TABLE local_search USING fts5(resource_id, title, body)") }
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // Migrations are additive. Never drop a user's notes, progress or projects.
+        if (oldVersion < 2 && newVersion >= 2) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL,provider_id TEXT,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)")
+            db.execSQL("CREATE TABLE IF NOT EXISTS conversation_messages(id TEXT PRIMARY KEY NOT NULL,conversation_id TEXT NOT NULL,role TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,FOREIGN KEY(conversation_id) REFERENCES conversations(id) ON DELETE CASCADE)")
+        }
+    }
+
+    fun saveProgress(lessonId: String, value: Double) {
+        val progress = value.coerceIn(0.0, 1.0)
+        val now = System.currentTimeMillis()
+        val values = ContentValues().apply {
+            put("lesson_id", lessonId)
+            put("status", if (progress >= 1.0) "completed" else if (progress > 0.0) "in_progress" else "not_started")
+            put("progress", progress)
+            put("updated_at", now)
+        }
+        writableDatabase.insertWithOnConflict("learning_progress", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun progress(lessonId: String): Double {
+        readableDatabase.rawQuery("SELECT progress FROM learning_progress WHERE lesson_id=?", arrayOf(lessonId)).use { cursor ->
+            return if (cursor.moveToFirst()) cursor.getDouble(0).coerceIn(0.0, 1.0) else 0.0
+        }
+    }
+
+    fun saveNote(id: String, parentType: String, parentId: String, body: String) {
+        val now = System.currentTimeMillis()
+        val values = ContentValues().apply {
+            put("id", id); put("parent_type", parentType); put("parent_id", parentId)
+            put("body", body); put("created_at", now); put("updated_at", now)
+        }
+        writableDatabase.insertWithOnConflict("notes", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun notes(parentType: String, parentId: String): List<Pair<String, String>> {
+        val result = mutableListOf<Pair<String, String>>()
+        readableDatabase.rawQuery(
+            "SELECT id,body FROM notes WHERE parent_type=? AND parent_id=? ORDER BY updated_at DESC",
+            arrayOf(parentType, parentId)
+        ).use { cursor -> while (cursor.moveToNext()) result += cursor.getString(0) to cursor.getString(1) }
+        return result
+    }
+
+    fun saveProject(id: String, title: String, domain: String, stage: String, json: String) {
+        val values = ContentValues().apply {
+            put("id", id); put("title", title); put("domain", domain)
+            put("stage", stage); put("project_json", json); put("updated_at", System.currentTimeMillis())
+        }
+        writableDatabase.insertWithOnConflict("projects", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun projectCount(): Int = readableDatabase.rawQuery("SELECT COUNT(*) FROM projects", null).use {
+        if (it.moveToFirst()) it.getInt(0) else 0
+    }
+
+    companion object {
+        @Volatile private var instance: WonderLocalDatabase? = null
+        fun get(context: Context): WonderLocalDatabase =
+            instance ?: synchronized(this) {
+                instance ?: WonderLocalDatabase(context).also { instance = it }
+            }
+    }
+}
