@@ -81,5 +81,21 @@ class UniversityInteractionRepairTests(unittest.TestCase):
         self.assertIn("position:fixed!important", source)
 
 
+    def test_seeded_course_interceptor_strips_number_prefix_and_maps_python_alias(self):
+        source = self.read("university-curriculum.js")
+        self.assertIn("replace(/^\\d+\\.\\s*/,'')", source)
+        self.assertIn("python programming: beginner to advanced", source)
+        self.assertIn("python for ai and automation", source)
+        self.assertIn("aliases[key]||key", source)
+
+    def test_curriculum_open_marks_existing_university_module_started(self):
+        curriculum = self.read("university-curriculum.js")
+        university = self.read("university.js")
+        self.assertIn("BW.university.markStartedByTitle(name,track)", curriculum)
+        self.assertIn("markStartedByTitle(title, track)", university)
+        self.assertIn("P.started[module.id] = P.started[module.id] || Date.now()", university)
+        self.assertIn("save();", university)
+
+
 if __name__ == "__main__":
     unittest.main()
