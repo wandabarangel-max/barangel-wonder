@@ -1,4 +1,5 @@
 /* barAngel Media Network: dependable video/image discovery, saved references and course-to-media triggers. */
+/* Release candidate: media-first playable lessons, populated reading shelves, and direct lab/game routes. */
 (function(){
  'use strict';
  const BW=window.BW,$=BW&&BW.$,esc=BW&&BW.esc;
