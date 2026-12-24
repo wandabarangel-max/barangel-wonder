@@ -174,5 +174,41 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("first_frame_prompt:direct,motion_prompt:direct", source)
 
 
+    def test_barangel_social_profiles_are_preserved_in_the_approved_channel_catalogue(self):
+        rows = json.loads((ROOT / "data/barangel_channels.json").read_text(encoding="utf-8"))
+        by_id = {row["id"]: row for row in rows}
+        expected = {
+            "barangel-youtube": ("youtube", "https://www.youtube.com/channel/UCw4Z3WORwen6IkGXq_Xv8aw"),
+            "barangel-instagram": ("instagram", "https://www.instagram.com/bar_angel_fire/"),
+            "barangel-tiktok": ("tiktok", "https://www.tiktok.com/@barangel.7"),
+        }
+        for key, (platform, url) in expected.items():
+            with self.subTest(channel=key):
+                self.assertIn(key, by_id)
+                self.assertTrue(by_id[key].get("approved"))
+                self.assertEqual(by_id[key].get("platform"), platform)
+                self.assertEqual(by_id[key].get("url"), url)
+
+    def test_metricool_and_gmail_integrations_are_real_backend_routes(self):
+        source = (ROOT / "integrations.py").read_text(encoding="utf-8")
+        for route in (
+            '@bp.get("/api/integrations/metricool/test")',
+            '@bp.get("/api/integrations/metricool/insights")',
+            '@bp.get("/api/integrations/metricool/schedule")',
+            '@bp.get("/api/integrations/gmail/start")',
+            '@bp.get("/api/integrations/gmail/profile")',
+            '@bp.get("/api/integrations/gmail/search")',
+        ):
+            with self.subTest(route=route):
+                self.assertIn(route, source)
+
+    def test_connect_dashboard_does_not_mislabel_existing_social_and_oauth_support_as_planned(self):
+        source = (ROOT / "hub.js").read_text(encoding="utf-8")
+        self.assertIn("barAngel YouTube, Instagram & TikTok profiles", source)
+        self.assertIn("Metricool · Instagram & TikTok publishing / analytics", source)
+        self.assertIn("Gmail', 'Backend integration available", source)
+        self.assertNotIn("['TikTok account tools', 'Planned'", source)
+
+
 if __name__ == "__main__":
     unittest.main()
