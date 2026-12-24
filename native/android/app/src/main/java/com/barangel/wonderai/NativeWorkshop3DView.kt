@@ -95,6 +95,8 @@ object NativeWorkshop3DView {
             text = "PARTS: CYLINDER BLOCK · PISTON · CONNECTING ROD · CRANK PIN · CRANK WEB · BASE"
             textSize = 9f; setTextColor(muted); setPadding(0, 7, 0, 0)
         })
+        root.addView(FilamentWorkshop3DView.build(context, panel, ivory, gold, muted),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = 14 })
         return root
     }
 }
