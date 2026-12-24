@@ -1,0 +1,1430 @@
+{
+  "schema_version": 1,
+  "title": "barAngel Canon Course & Media Atlas",
+  "description": "A non-destructive, expandable course map. Each pathway has ordered modules and live video discovery queries. External source material remains at its publisher; videos are discovered, not copied.",
+  "video_target": 1000,
+  "video_target_note": "1000+ distinct video resources is the collection goal, not a claim that all 1000 have already been fetched or verified. The discovery agents progressively retrieve publisher-linked results.",
+  "formats": [
+    "Full course lectures",
+    "Practical workshop",
+    "Step-by-step tutorial",
+    "Documentary",
+    "Animated course",
+    "Self-tutor lesson",
+    "Build project"
+  ],
+  "courses": [
+    {
+      "id": "mechanical-foundations",
+      "title": "Mechanical Engineering Foundations",
+      "category": "Mechanical Engineering",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/gears.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "mechanical engineering complete course mechanics machine design workshop practical build",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Engineering units, measurement and drawing",
+          "videoQuery": "Engineering units, measurement and drawing Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Statics, forces and equilibrium",
+          "videoQuery": "Statics, forces and equilibrium Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Motion, work, energy and power",
+          "videoQuery": "Motion, work, energy and power Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Materials, stress and machine elements",
+          "videoQuery": "Materials, stress and machine elements Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Thermodynamics and fluid systems",
+          "videoQuery": "Thermodynamics and fluid systems Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design, manufacture and test a working mechanism",
+          "videoQuery": "Design, manufacture and test a working mechanism Mechanical Engineering Foundations full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "automotive-engine",
+      "title": "Automotive Engine Technology",
+      "category": "Mechanical Engineering",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/engine.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "automotive engine technology four stroke SI CI diesel petrol cooling lubrication fuel injection teardown rebuild practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Engine architecture and operating principles",
+          "videoQuery": "Engine architecture and operating principles Automotive Engine Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Four-stroke cycles: SI and CI engines",
+          "videoQuery": "Four-stroke cycles: SI and CI engines Automotive Engine Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Fuel, ignition, injection and combustion",
+          "videoQuery": "Fuel, ignition, injection and combustion Automotive Engine Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Cooling, lubrication and air intake systems",
+          "videoQuery": "Cooling, lubrication and air intake systems Automotive Engine Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Testing, performance and fault diagnosis",
+          "videoQuery": "Testing, performance and fault diagnosis Automotive Engine Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Engine teardown, inspection and rebuild project",
+          "videoQuery": "Engine teardown, inspection and rebuild project Automotive Engine Technology full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "NPTEL / IIT Courses",
+          "url": "https://nptel.ac.in/courses",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "power-transmission",
+      "title": "Automotive Power Transmission",
+      "category": "Mechanical Engineering",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/gears.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "automotive power transmission clutch gearbox gear train differential shafts bearings teardown repair practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Torque, speed, power and ratio fundamentals",
+          "videoQuery": "Torque, speed, power and ratio fundamentals Automotive Power Transmission full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Clutches, flywheels and coupling systems",
+          "videoQuery": "Clutches, flywheels and coupling systems Automotive Power Transmission full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Gear trains and manual transmissions",
+          "videoQuery": "Gear trains and manual transmissions Automotive Power Transmission full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Differentials, final drives and axles",
+          "videoQuery": "Differentials, final drives and axles Automotive Power Transmission full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Shafts, bearings, lubrication and failure",
+          "videoQuery": "Shafts, bearings, lubrication and failure Automotive Power Transmission full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Transmission teardown, inspection and assembly project",
+          "videoQuery": "Transmission teardown, inspection and assembly project Automotive Power Transmission full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "NPTEL / IIT Courses",
+          "url": "https://nptel.ac.in/courses",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "fluid-mechanics",
+      "title": "Fluid Mechanics and Fluid Machinery",
+      "category": "Mechanical Engineering",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/pump.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "fluid mechanics complete course hydrostatics fluid flow pumps turbines pipe systems practical demonstrations animation",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Fluid properties, pressure and measurement",
+          "videoQuery": "Fluid properties, pressure and measurement Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Hydrostatics, buoyancy and manometry",
+          "videoQuery": "Hydrostatics, buoyancy and manometry Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Continuity, Bernoulli and energy equations",
+          "videoQuery": "Continuity, Bernoulli and energy equations Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Pipe flow, losses and system curves",
+          "videoQuery": "Pipe flow, losses and system curves Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Pumps, turbines and hydraulic machines",
+          "videoQuery": "Pumps, turbines and hydraulic machines Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Build and test a small water-pumping system",
+          "videoQuery": "Build and test a small water-pumping system Fluid Mechanics and Fluid Machinery full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "title": "Engineering Thermodynamics",
+      "category": "Mechanical Engineering",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/engine.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "engineering thermodynamics full course laws cycles heat engines refrigeration heat transfer animated explainers practical",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Systems, properties, units and state",
+          "videoQuery": "Systems, properties, units and state Engineering Thermodynamics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "First law: energy, work and heat",
+          "videoQuery": "First law: energy, work and heat Engineering Thermodynamics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Second law, entropy and irreversibility",
+          "videoQuery": "Second law, entropy and irreversibility Engineering Thermodynamics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Gas power cycles and internal combustion",
+          "videoQuery": "Gas power cycles and internal combustion Engineering Thermodynamics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Steam cycles, refrigeration and heat pumps",
+          "videoQuery": "Steam cycles, refrigeration and heat pumps Engineering Thermodynamics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Heat-engine or refrigerator performance project",
+          "videoQuery": "Heat-engine or refrigerator performance project Engineering Thermodynamics full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "welding-fabrication",
+      "title": "Welding and Fabrication Technology",
+      "category": "Craft & Manufacturing",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/weld.svg",
+      "description": "An ordered barAngel Craft & Manufacturing pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "welding fabrication SMAW stick MIG TIG joints metalworking workshop practical demonstrations fabrication project",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Workshop safety, PPE and process selection",
+          "videoQuery": "Workshop safety, PPE and process selection Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Materials, preparation and joint design",
+          "videoQuery": "Materials, preparation and joint design Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "SMAW, MIG/MAG and TIG process fundamentals",
+          "videoQuery": "SMAW, MIG/MAG and TIG process fundamentals Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Weld positions, defects and inspection",
+          "videoQuery": "Weld positions, defects and inspection Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Distortion control, cutting and fabrication",
+          "videoQuery": "Distortion control, cutting and fabrication Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design and fabricate a tested steel assembly",
+          "videoQuery": "Design and fabricate a tested steel assembly Welding and Fabrication Technology full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "SkillsCommons",
+          "url": "https://www.skillscommons.org/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "machining-cnc",
+      "title": "Machining, Lathe, Milling and CNC",
+      "category": "Craft & Manufacturing",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/tools.svg",
+      "description": "An ordered barAngel Craft & Manufacturing pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "lathe turning milling CNC machining workshop setup cutting tools measurement practical tutorial full course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Machine-shop safety, tools and metrology",
+          "videoQuery": "Machine-shop safety, tools and metrology Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Centre lathe operations and workholding",
+          "videoQuery": "Centre lathe operations and workholding Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Milling operations, cutters and setups",
+          "videoQuery": "Milling operations, cutters and setups Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Cutting speed, feed, depth and tool wear",
+          "videoQuery": "Cutting speed, feed, depth and tool wear Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "CNC coordinates, G-code and CAM workflow",
+          "videoQuery": "CNC coordinates, G-code and CAM workflow Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Machine and inspect a precision component",
+          "videoQuery": "Machine and inspect a precision component Machining, Lathe, Milling and CNC full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "NPTEL / IIT Courses",
+          "url": "https://nptel.ac.in/courses",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "engineering-cad",
+      "title": "Engineering Drawing and CAD",
+      "category": "Mechanical Engineering",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/gears.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "engineering drawing orthographic isometric CAD FreeCAD AutoCAD assembly modelling tutorial full course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Drawing standards, scales and line conventions",
+          "videoQuery": "Drawing standards, scales and line conventions Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Orthographic, isometric and section views",
+          "videoQuery": "Orthographic, isometric and section views Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Dimensioning, fits and tolerances",
+          "videoQuery": "Dimensioning, fits and tolerances Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Parametric sketches and solid features",
+          "videoQuery": "Parametric sketches and solid features Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Assemblies, drawings and design revisions",
+          "videoQuery": "Assemblies, drawings and design revisions Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Model and document a manufacturable machine part",
+          "videoQuery": "Model and document a manufacturable machine part Engineering Drawing and CAD full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "FreeCAD Documentation",
+          "url": "https://wiki.freecad.org/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "materials-science",
+      "title": "Materials Science and Workshop Testing",
+      "category": "Mechanical Engineering",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/foundry.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "materials science metallurgy tensile hardness impact testing heat treatment corrosion manufacturing course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Material families, bonding and structure",
+          "videoQuery": "Material families, bonding and structure Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Crystal defects, grains and phase diagrams",
+          "videoQuery": "Crystal defects, grains and phase diagrams Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Mechanical testing: tensile, hardness and impact",
+          "videoQuery": "Mechanical testing: tensile, hardness and impact Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Heat treatment, welding metallurgy and casting",
+          "videoQuery": "Heat treatment, welding metallurgy and casting Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Corrosion, wear, fatigue and material failure",
+          "videoQuery": "Corrosion, wear, fatigue and material failure Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Select, test and justify materials for a component",
+          "videoQuery": "Select, test and justify materials for a component Materials Science and Workshop Testing full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Engineering LibreTexts",
+          "url": "https://eng.libretexts.org/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "strength-materials",
+      "title": "Strength of Materials",
+      "category": "Mechanical Engineering",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/gears.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "strength of materials mechanics stress strain torsion bending shear beams deflection worked examples course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Loads, stress, strain and elastic behaviour",
+          "videoQuery": "Loads, stress, strain and elastic behaviour Strength of Materials full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Axial members, thermal stress and joints",
+          "videoQuery": "Axial members, thermal stress and joints Strength of Materials full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Shear force and bending moment diagrams",
+          "videoQuery": "Shear force and bending moment diagrams Strength of Materials full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Bending stress, shear stress and torsion",
+          "videoQuery": "Bending stress, shear stress and torsion Strength of Materials full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Deflection, buckling and failure theories",
+          "videoQuery": "Deflection, buckling and failure theories Strength of Materials full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design and test a loaded beam or shaft",
+          "videoQuery": "Design and test a loaded beam or shaft Strength of Materials full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "electrical-machines",
+      "title": "Electrical Circuits, Motors and Generators",
+      "category": "Electrical & Electronics",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/solar.svg",
+      "description": "An ordered barAngel Electrical & Electronics pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "electrical engineering circuits motors generators transformers wiring practical laboratory course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Electrical quantities, units and safe measurement",
+          "videoQuery": "Electrical quantities, units and safe measurement Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "DC circuits, Ohm's law and network analysis",
+          "videoQuery": "DC circuits, Ohm's law and network analysis Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Magnetism, induction and transformers",
+          "videoQuery": "Magnetism, induction and transformers Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "DC and AC motors: construction and operation",
+          "videoQuery": "DC and AC motors: construction and operation Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Generators, alternators and motor control",
+          "videoQuery": "Generators, alternators and motor control Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Test a small motor-generator system",
+          "videoQuery": "Test a small motor-generator system Electrical Circuits, Motors and Generators full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "solar-storage",
+      "title": "Solar Energy, Batteries and Power Electronics",
+      "category": "Energy Systems",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/solar.svg",
+      "description": "An ordered barAngel Energy Systems pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "solar PV system design installation batteries charge controller inverter power electronics practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Solar resource, PV cells and module ratings",
+          "videoQuery": "Solar resource, PV cells and module ratings Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "System sizing, loads and energy budgeting",
+          "videoQuery": "System sizing, loads and energy budgeting Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Charge controllers, wiring and protection",
+          "videoQuery": "Charge controllers, wiring and protection Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Battery chemistry, capacity and safe testing",
+          "videoQuery": "Battery chemistry, capacity and safe testing Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Inverters, converters and system integration",
+          "videoQuery": "Inverters, converters and system integration Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design and commission a small solar power system",
+          "videoQuery": "Design and commission a small solar power system Solar Energy, Batteries and Power Electronics full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "OpenEnergyMonitor",
+          "url": "https://openenergymonitor.org/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "mechatronics",
+      "title": "Mechatronics, Robotics and Automation",
+      "category": "Mechatronics & Robotics",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/ai.svg",
+      "description": "An ordered barAngel Mechatronics & Robotics pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "mechatronics robotics sensors actuators PLC Arduino control systems practical projects course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Mechatronic system architecture and requirements",
+          "videoQuery": "Mechatronic system architecture and requirements Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Sensors, signal conditioning and measurement",
+          "videoQuery": "Sensors, signal conditioning and measurement Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Actuators, motors, pneumatics and drives",
+          "videoQuery": "Actuators, motors, pneumatics and drives Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Microcontrollers, PLCs and embedded programming",
+          "videoQuery": "Microcontrollers, PLCs and embedded programming Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Kinematics, feedback and robot control",
+          "videoQuery": "Kinematics, feedback and robot control Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Build, program and test a small robotic system",
+          "videoQuery": "Build, program and test a small robotic system Mechatronics, Robotics and Automation full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MIT Introduction to Robotics",
+          "url": "https://learn.mit.edu/c/topic/electrical-engineering?resource=3675",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "python-engineering",
+      "title": "Python for Engineering and Automation",
+      "category": "AI & Computing",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/ai.svg",
+      "description": "An ordered barAngel AI & Computing pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "Python programming for mechanical engineering robotics NumPy Pandas Matplotlib automation full course practical",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Python setup, variables and engineering data",
+          "videoQuery": "Python setup, variables and engineering data Python for Engineering and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Conditions, loops, functions and modules",
+          "videoQuery": "Conditions, loops, functions and modules Python for Engineering and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "NumPy arrays, vectors and numerical methods",
+          "videoQuery": "NumPy arrays, vectors and numerical methods Python for Engineering and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Pandas data tables and measurement records",
+          "videoQuery": "Pandas data tables and measurement records Python for Engineering and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Matplotlib plots, fitting and engineering analysis",
+          "videoQuery": "Matplotlib plots, fitting and engineering analysis Python for Engineering and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Automate an engineering calculation or test report",
+          "videoQuery": "Automate an engineering calculation or test report Python for Engineering and Automation full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "freeCodeCamp",
+          "url": "https://www.freecodecamp.org/learn/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "artificial-intelligence",
+      "title": "Artificial Intelligence and Machine Learning",
+      "category": "AI & Computing",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/ai.svg",
+      "description": "An ordered barAngel AI & Computing pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "artificial intelligence machine learning Python neural networks deep learning computer vision LLM agents practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "AI foundations, data and problem framing",
+          "videoQuery": "AI foundations, data and problem framing Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Python, datasets and data preparation",
+          "videoQuery": "Python, datasets and data preparation Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Classical machine learning and evaluation",
+          "videoQuery": "Classical machine learning and evaluation Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Neural networks, deep learning and vision",
+          "videoQuery": "Neural networks, deep learning and vision Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Language models, retrieval and AI agents",
+          "videoQuery": "Language models, retrieval and AI agents Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Build, evaluate and deploy a low-resource AI project",
+          "videoQuery": "Build, evaluate and deploy a low-resource AI project Artificial Intelligence and Machine Learning full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "fast.ai Practical Deep Learning",
+          "url": "https://course.fast.ai/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "manufacturing-automation",
+      "title": "Manufacturing Processes and Automation",
+      "category": "Manufacturing",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/tools.svg",
+      "description": "An ordered barAngel Manufacturing pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "manufacturing processes production automation CNC industrial engineering quality control factory documentary course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Manufacturing systems and process selection",
+          "videoQuery": "Manufacturing systems and process selection Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Casting, forming, machining and joining",
+          "videoQuery": "Casting, forming, machining and joining Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Production planning, tooling and workflow",
+          "videoQuery": "Production planning, tooling and workflow Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Automation, robotics and programmable control",
+          "videoQuery": "Automation, robotics and programmable control Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Quality, metrology, lean and process capability",
+          "videoQuery": "Quality, metrology, lean and process capability Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design an efficient small production cell",
+          "videoQuery": "Design an efficient small production cell Manufacturing Processes and Automation full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "NPTEL Automation in Manufacturing",
+          "url": "https://nptel.ac.in/courses/112103293",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "agricultural-machinery",
+      "title": "Agricultural Machinery and Processing",
+      "category": "Agricultural Engineering",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/agri.svg",
+      "description": "An ordered barAngel Agricultural Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "agricultural machinery mechanization tractor implements milling crop processing irrigation repair practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Agricultural power sources and machine safety",
+          "videoQuery": "Agricultural power sources and machine safety Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Soil preparation, planting and crop implements",
+          "videoQuery": "Soil preparation, planting and crop implements Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Tractors, transmissions and field machinery",
+          "videoQuery": "Tractors, transmissions and field machinery Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Pumps, irrigation and water management",
+          "videoQuery": "Pumps, irrigation and water management Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Harvesting, milling and post-harvest processing",
+          "videoQuery": "Harvesting, milling and post-harvest processing Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Adapt or fabricate a locally useful farm machine",
+          "videoQuery": "Adapt or fabricate a locally useful farm machine Agricultural Machinery and Processing full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Practical Action",
+          "url": "https://practicalaction.org/knowledge-centre/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "refrigeration-hvac",
+      "title": "Refrigeration and Air Conditioning",
+      "category": "Mechanical Engineering",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/pump.svg",
+      "description": "An ordered barAngel Mechanical Engineering pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "refrigeration air conditioning HVAC vapour compression cycle compressor condenser evaporator servicing practical course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Heat transfer and refrigeration fundamentals",
+          "videoQuery": "Heat transfer and refrigeration fundamentals Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Vapour-compression cycle and refrigerants",
+          "videoQuery": "Vapour-compression cycle and refrigerants Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Compressors, condensers and evaporators",
+          "videoQuery": "Compressors, condensers and evaporators Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Expansion devices, controls and system layout",
+          "videoQuery": "Expansion devices, controls and system layout Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Performance testing and fault diagnosis",
+          "videoQuery": "Performance testing and fault diagnosis Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Model and assess a small refrigeration system",
+          "videoQuery": "Model and assess a small refrigeration system Refrigeration and Air Conditioning full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "NPTEL / IIT Courses",
+          "url": "https://nptel.ac.in/courses",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "water-systems",
+      "title": "Water Pumps, Hydraulics and Irrigation",
+      "category": "Water & Infrastructure",
+      "level": "Technologist",
+      "thumbnail": "assets/practical/pump.svg",
+      "description": "An ordered barAngel Water & Infrastructure pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "water pumps hydraulic ram pump solar pumping irrigation pipe networks water treatment practical build course",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Water sources, demand and system requirements",
+          "videoQuery": "Water sources, demand and system requirements Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Pump types, head, flow and efficiency",
+          "videoQuery": "Pump types, head, flow and efficiency Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Pipe networks, valves and hydraulic losses",
+          "videoQuery": "Pipe networks, valves and hydraulic losses Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Solar pumping, storage and irrigation layouts",
+          "videoQuery": "Solar pumping, storage and irrigation layouts Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Water treatment, monitoring and maintenance",
+          "videoQuery": "Water treatment, monitoring and maintenance Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Design and test a community-scale water system",
+          "videoQuery": "Design and test a community-scale water system Water Pumps, Hydraulics and Irrigation full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Practical Action",
+          "url": "https://practicalaction.org/knowledge-centre/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    },
+    {
+      "id": "engineering-projects",
+      "title": "Engineering Design, Invention and Prototyping",
+      "category": "Research & Innovation",
+      "level": "Engineer",
+      "thumbnail": "assets/practical/shamayim.svg",
+      "description": "An ordered barAngel Research & Innovation pathway with foundations, theory, calculations, practical work, project and assessment.",
+      "videoQuery": "engineering design process invention prototyping CAD fabrication testing project documentary self tutor",
+      "modules": [
+        {
+          "order": 1,
+          "title": "Identify a real need and define requirements",
+          "videoQuery": "Identify a real need and define requirements Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 2,
+          "title": "Research, concepts and first-principles modelling",
+          "videoQuery": "Research, concepts and first-principles modelling Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 3,
+          "title": "Sketches, CAD, calculations and material selection",
+          "videoQuery": "Sketches, CAD, calculations and material selection Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 4,
+          "title": "Prototype planning, fabrication and assembly",
+          "videoQuery": "Prototype planning, fabrication and assembly Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 5,
+          "title": "Testing, measurement, failure analysis and iteration",
+          "videoQuery": "Testing, measurement, failure analysis and iteration Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        },
+        {
+          "order": 6,
+          "title": "Document and demonstrate a complete working prototype",
+          "videoQuery": "Document and demonstrate a complete working prototype Engineering Design, Invention and Prototyping full lesson practical tutorial demonstration"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Open Source Ecology",
+          "url": "https://opensourceecology.org/",
+          "kind": "Primary free learning source"
+        },
+        {
+          "title": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/",
+          "kind": "Free university course materials"
+        },
+        {
+          "title": "OpenStax",
+          "url": "https://openstax.org/subjects",
+          "kind": "Open textbooks"
+        }
+      ],
+      "formats": [
+        "Full course lectures",
+        "Practical workshop",
+        "Step-by-step tutorial",
+        "Animated explanation",
+        "Documentary",
+        "Self-tutor lesson",
+        "Build project"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mit-ocw",
+      "title": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/",
+      "kind": "Free university course materials",
+      "license": "Open course materials; check item-specific licence"
+    },
+    {
+      "id": "nptel",
+      "title": "NPTEL / IIT Courses",
+      "url": "https://nptel.ac.in/courses",
+      "kind": "Free-to-learn university lectures",
+      "license": "Learning is free; certificates/exams may be paid"
+    },
+    {
+      "id": "openstax",
+      "title": "OpenStax",
+      "url": "https://openstax.org/subjects",
+      "kind": "Open textbooks",
+      "license": "Open licences vary by book"
+    },
+    {
+      "id": "libretexts",
+      "title": "Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/",
+      "kind": "Open engineering textbooks",
+      "license": "Check the licence on each book"
+    },
+    {
+      "id": "openlearn",
+      "title": "OpenLearn",
+      "url": "https://www.open.edu/openlearn/science-maths-technology",
+      "kind": "Free self-paced courses",
+      "license": "Free learning; reuse rights vary"
+    },
+    {
+      "id": "freecodecamp",
+      "title": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/learn/",
+      "kind": "Free programming curriculum",
+      "license": "Check content and project licences"
+    },
+    {
+      "id": "fastai",
+      "title": "fast.ai",
+      "url": "https://course.fast.ai/",
+      "kind": "Practical deep-learning course",
+      "license": "Free learning resource"
+    },
+    {
+      "id": "practical-action",
+      "title": "Practical Action Knowledge Centre",
+      "url": "https://practicalaction.org/knowledge-centre/",
+      "kind": "Appropriate technology and practical projects",
+      "license": "Check item-specific reuse rights"
+    },
+    {
+      "id": "open-source-ecology",
+      "title": "Open Source Ecology",
+      "url": "https://www.opensourceecology.org/",
+      "kind": "Open machine and productive infrastructure projects",
+      "license": "Check project-specific licences"
+    },
+    {
+      "id": "nasa-ntrs",
+      "title": "NASA Technical Reports Server",
+      "url": "https://ntrs.nasa.gov/",
+      "kind": "Technical reports and research",
+      "license": "Check each report's rights"
+    }
+  ]
+}
