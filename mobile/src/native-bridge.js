@@ -297,12 +297,12 @@ if (Capacitor.isNativePlatform()) {
         const s = await WonderLocalAI.status();
         el('ba-local-status').textContent =
           'Runtime: ' + (s.nativeLibraryLoaded ? 'available' : 'not loaded') +
-          '\\n64-bit inference: ' + (s.localInferenceSupported ? 'supported by ABI' : 'not supported') +
-          '\\nModel: ' + s.modelName +
-          '\\nDownloaded + verified: ' + (s.modelDownloadedAndVerified ? 'yes' : 'no') +
-          '\\nLoaded: ' + (s.modelLoaded ? 'yes' : 'no') +
-          '\\nLicence: ' + s.license +
-          '\\nCore: ' + s.coreStatus;
+          '\n64-bit inference: ' + (s.localInferenceSupported ? 'supported by ABI' : 'not supported') +
+          '\nModel: ' + s.modelName +
+          '\nDownloaded + verified: ' + (s.modelDownloadedAndVerified ? 'yes' : 'no') +
+          '\nLoaded: ' + (s.modelLoaded ? 'yes' : 'no') +
+          '\nLicence: ' + s.license +
+          '\nCore: ' + s.coreStatus;
       } catch (error) { el('ba-local-status').textContent = 'Native local AI is unavailable: ' + (error.message || error); }
     };
     trigger.addEventListener('click', () => { overlay.classList.add('open'); refresh(); });
