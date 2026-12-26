@@ -182,6 +182,7 @@ let cine=null,reelTimer=null;
 async function movies(sub){
   cine=cine||await BW.data('cinema',{rows:[],reel:[]});
   clearInterval(reelTimer);
+  cinemaFilter='all';
   const found=/^watch:([\w.\-]+)$/.exec(sub||'');
   const posterFor=(m,category)=>{
     const words=String(m.title||'BARANGEL CINEMA').split(/\s+/),lines=['',''];
@@ -199,7 +200,7 @@ async function movies(sub){
     return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
-  '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA</span><h1>Watch. Learn. Imagine.</h1><p>Documentaries, African futures and adventures, inside Wonder.</p><button type="button" class="hb-btn" data-hb-trailer>▶ barAngel trailer</button></div></header>'+
+  '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA & KNOWLEDGE</span><h1>Watch. Learn. Imagine.</h1><p>African stories, civilizations, engineering, crafts, philosophy and original barAngel worlds — curated in one playable library.</p></div></header>'+
   '<div class="cn-toolbar"><label class="cn-search-label" for="cn-search">Search the library</label><input id="cn-search" type="search" placeholder="Films, kingdoms, engines, craft, philosophy…" autocomplete="off"><div class="cn-filterbar" aria-label="Filter the library"><button type="button" data-cn-filter="all" aria-pressed="true">Everything</button><button type="button" data-cn-filter="african" aria-pressed="false">African cinema</button><button type="button" data-cn-filter="animation" aria-pressed="false">Animation</button><button type="button" data-cn-filter="documentary" aria-pressed="false">Documentaries</button><button type="button" data-cn-filter="history" aria-pressed="false">Civilizations & history</button><button type="button" data-cn-filter="engineering" aria-pressed="false">Engineering & motors</button><button type="button" data-cn-filter="crafts" aria-pressed="false">African crafts</button><button type="button" data-cn-filter="philosophy" aria-pressed="false">Philosophy</button><button type="button" data-cn-filter="originals" aria-pressed="false">barAngel originals</button></div></div>'+
   '<div id="hb-player" class="cn-player" aria-live="polite"></div>'+
   '<nav class="hb-chips cn-quick-links" aria-label="More cinema resources"><button type="button" data-hb-jump="cn-civilizations">Civilization atlas</button><button type="button" data-hb-jump="cn-discover">Film libraries</button><button type="button" data-hb-jump="cn-classes">Filmmaking classes</button><button type="button" data-hb-jump="cn-library">Archive library</button></nav>'+
