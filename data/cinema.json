@@ -1289,6 +1289,45 @@
           "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
           "kind": "video",
           "availability": "Free NASA+ video"
+        },
+        {
+          "yt": "nuAoQsrYJqI",
+          "title": "Behind the Curve",
+          "year": 2018,
+          "genre": "Flat-earth movement documentary",
+          "note": "96 min · Daniel J. Clark · official trailer; full documentary through licensed streaming/rental",
+          "poster": "https://i.ytimg.com/vi/nuAoQsrYJqI/maxresdefault.jpg",
+          "source": "https://www.deltavproductions.com/behindthecurve",
+          "url": "https://www.tubitv.com/movies/100000939/behind-the-curve",
+          "kind": "feature_documentary",
+          "availability": "Free with ads on Tubi where available; other rental/subscription options vary",
+          "synopsis": "A documentary following flat-earth proponents and their experiments while also including scientific voices. It documents a movement and its arguments; the experiments should be evaluated on their actual results."
+        },
+        {
+          "yt": "SoRpSrF9XHE",
+          "title": "The Final Experiment Documentary · Glerfs on Ice",
+          "year": 2024,
+          "genre": "Flat-earth proponent documentary",
+          "note": "Full documentary from the Final Experiment participants' viewpoint; Blu-ray also offered by the filmmakers",
+          "poster": "https://i.ytimg.com/vi/SoRpSrF9XHE/maxresdefault.jpg",
+          "source": "https://journalofgeocentriccosmology.org/the-final-experiment-documentary/",
+          "url": "https://www.youtube.com/watch?v=SoRpSrF9XHE",
+          "kind": "full_documentary",
+          "availability": "Free YouTube upload; Blu-ray purchase option",
+          "synopsis": "A documentary following flat-earth and globe-earth participants in an Antarctica observation project. Presented as the proponents' own account; compare the observations, methods and interpretations with independent records."
+        },
+        {
+          "yt": "cIFTYw1USKY",
+          "title": "Flat Earth 101 · Flat Earth International Conference 2019",
+          "year": 2019,
+          "genre": "Primary-source conference presentation",
+          "note": "Recorded conference presentation by a flat-earth proponent; included to represent the movement's own arguments",
+          "poster": "https://i.ytimg.com/vi/cIFTYw1USKY/maxresdefault.jpg",
+          "source": "https://flatearthconference.com/",
+          "url": "https://www.youtube.com/watch?v=cIFTYw1USKY",
+          "kind": "lecture",
+          "availability": "Free conference recording",
+          "synopsis": "A first-person presentation of the flat-earth movement's case. Treat it as a primary source for the viewpoint, then compare each claim against repeatable measurements and competing predictions."
         }
       ]
     }
