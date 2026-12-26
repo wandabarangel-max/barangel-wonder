@@ -26,4 +26,5 @@
 .hb-videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .hb-videos small{display:block}
 .hb-poster{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#1b1830}
+.hb-art{display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;font-size:1.6rem;color:#ffe7a3;background:radial-gradient(circle at 50% 0,rgba(255,214,102,.45),transparent 60%),linear-gradient(160deg,#3b1670,#0d1440)}
 .hb-banner{display:flex;flex-direction:column;width:calc(100% - 28px);margin:18px 14px;padding:14px;text-align:left;border-radius:14px;border:1px solid rgba(216,179,90,.4);background:rgba(216,179,90,.1);color:inherit;cursor:pointer}

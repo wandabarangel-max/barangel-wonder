@@ -8,7 +8,7 @@ const sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
 const ext=(u,inner,cls)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>';
 const links=a=>'<div class="hb-grid">'+a.map(x=>ext(x.url,'<strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small>','hb-card')).join('')+'</div>';
 let data=null;
-const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[],movie_sites:[]}));
+const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[],movie_sites:[],picks:[],themes:[]}));
 const toast=m=>BW.toast&&BW.toast(m);
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){return false}}
 const imageUrl=(p,w,h,seed)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(p.slice(0,900))+'?width='+w+'&height='+h+'&seed='+seed;
@@ -98,7 +98,7 @@ const SHELVES=[['Classics','collection:(feature_films) AND licenseurl:(*publicdo
 let shelf=0,movieToken=0;
 function movies(sub){
   const found=/^watch:([\w.\-]+)$/.exec(sub||'');
-  $('v-movies').innerHTML='<div class="hb">'+hubNav('movies')+'<header class="hb-head"><span>FREE MOVIES</span><h1>Search and watch</h1><p>Plays films from the Internet Archive. Check an item\'s rights before reusing it.</p></header><div id="hb-player"></div><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title, actor or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div><section><h2>More free movie sites</h2>'+links(data.movie_sites||[])+'</section></div>';
+  $('v-movies').innerHTML='<div class="hb">'+hubNav('movies')+'<header class="hb-head"><span>FREE MOVIES</span><h1>Search and watch</h1><p>Plays films from the Internet Archive. Check an item\'s rights before reusing it.</p></header><div id="hb-player"></div><section><h2>barAngel picks</h2><p class="hb-note">Openly licensed Blender films chosen for courage, craft and wonder.</p><div class="hb-grid">'+(data.picks||[]).map((m,i)=>'<button type="button" class="hb-card hb-pick" data-hb-pick="'+i+'"><span class="hb-art" aria-hidden="true">▶</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.tag)+'</small></button>').join('')+'</div></section><section><h2>barAngel originals</h2><p class="hb-note">African Wonder: The Liberation Saga and more from barAngel. Videos from the barAngel channel.</p><div class="hb-videos"><figure><iframe loading="lazy" title="barAngel channel videos" src="https://www.youtube.com/embed/videoseries?list=UUw4Z3WORwen6IkGXq_Xv8aw" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure></div></section><h2>Search the film library</h2><div class="hb-chips">'+(data.themes||[]).map(t=>'<button type="button" data-hb-theme="'+esc(t[1])+'">'+esc(t[0])+'</button>').join('')+'</div><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title, actor or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div><section><h2>More free movie sites</h2>'+links(data.movie_sites||[])+'</section></div>';
   if(found)watch(found[1]);
   films('');
 }
@@ -159,6 +159,8 @@ document.addEventListener('click',async e=>{
     const w=window.open(q&&x.q?x.q+encodeURIComponent(q.slice(0,1500)):x.url,'_blank');if(w)w.opener=null;
     if(q){sset('ba_prompt',q);if(await copy(q))toast('Question copied')}
   }else if((b=at('[data-hb-watch]')))watch(b.dataset.hbWatch);
+  else if((b=at('[data-hb-pick]'))){const m=data.picks[Number(b.dataset.hbPick)],u='https://video.blender.org/';$('hb-player').innerHTML='<div class="hb-videos"><figure><iframe title="'+esc(m.title)+'" src="'+u+'videos/embed/'+m.id+'" allow="fullscreen" allowfullscreen></iframe><figcaption>'+esc(m.title)+' · Blender Studio<br>'+ext(u+'w/'+m.id,'Watch page and licence ↗','hb-btn')+'</figcaption></figure></div>';$('hb-player').scrollIntoView({behavior:'smooth'})}
+  else if((b=at('[data-hb-theme]'))){$('hb-mq').value=b.dataset.hbTheme;films(b.dataset.hbTheme);$('hb-films').scrollIntoView({behavior:'smooth'})}
   else if((b=at('[data-hb-shelf]'))){shelf=Number(b.dataset.hbShelf);films($('hb-mq').value)}
   else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask('Tell me about the film with Internet Archive identifier "'+b.dataset.hbAbout+'". Say if you are not sure which film it is.')}
   else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
@@ -177,10 +179,10 @@ BW.views.freecourses=view(freeCourses);
 BW.views.faith=view(faith);
 BW.views.movies=view(movies);
 /* Doorways from the existing media pages. */
-['mediahub','movie'].forEach(name=>{const v=BW.views[name];if(!v)return;const show=v.show;v.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-'+name);if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch public-domain films and cartoons</span></button>')};setTimeout(add,60);if(r&&r.then)r.then(add);return r}});
+['mediahub'].forEach(name=>{const v=BW.views[name];if(!v)return;const show=v.show;v.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-'+name);if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch public-domain films and cartoons</span></button>')};setTimeout(add,60);if(r&&r.then)r.then(add);return r}});
 
 /* A small doorway on the University page; its courses are left as they are. */
 const uni=BW.views.university;
 if(uni){const show=uni.show;uni.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-university');if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="freecourses"><b>More free courses ↗</b><span>MIT OpenCourseWare, NPTEL, Saylor and others</span></button>')};setTimeout(add,60);return r}}
-if(/^#(aispace|freecourses|faith|university|movies|movie)/.test(location.hash))BW.route();
+if(/^#(aispace|freecourses|faith|university|movies)/.test(location.hash))BW.route();
 })();

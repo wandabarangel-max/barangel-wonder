@@ -1,0 +1,21 @@
+/* barAngel Afro-royal, heavenly theme. Visual layer only; loaded last. */
+:root{--ar-gold:#f6c95a;--ar-gold2:#fff0bd;--ar-royal:#3a1a78;--ar-night:#090620;
+--ar-kente:repeating-linear-gradient(90deg,#f6c95a 0 18px,#14803c 18px 26px,#b3261e 26px 34px,#f6c95a 34px 38px,#3a1a78 38px 56px,#0b0b0b 56px 60px)}
+html body{background:radial-gradient(1100px 520px at 50% -120px,rgba(255,221,140,.28),transparent 62%),radial-gradient(700px 500px at 100% 30%,rgba(122,60,214,.22),transparent 65%),radial-gradient(600px 500px at 0 80%,rgba(36,80,190,.2),transparent 65%),linear-gradient(180deg,#140b36,var(--ar-night) 45%,#05030f) fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 15%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 85% 65%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 80%,#cdbbff 50%,transparent 51%);background-size:230px 260px}
+html body>header{border-bottom:3px solid transparent;border-image:var(--ar-kente) 3}
+html body #nav{border-top:3px solid transparent;border-image:var(--ar-kente) 3}
+html body #nav button.on{color:var(--ar-gold2);text-shadow:0 0 12px var(--ar-gold)}
+html body .view h1,html body .view h2{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+html body .view :is(.tile,.hb-card,.ac-course,.ucard,.ac-book){border:1px solid rgba(246,201,90,.34);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,240,189,.16),0 8px 22px rgba(0,0,0,.34);transition:transform .18s,box-shadow .18s,border-color .18s}
+html body .view :is(.tile,.hb-card){background:linear-gradient(160deg,rgba(78,39,150,.46),rgba(14,10,40,.88))}
+html body .view :is(.tile,.hb-card,.ac-course,.ucard,.ac-book):is(:hover,:focus-visible){transform:translateY(-3px);border-color:var(--ar-gold);box-shadow:0 0 0 1px rgba(246,201,90,.35),0 12px 30px rgba(246,201,90,.2)}
+html body .view .tile svg{color:var(--ar-gold);filter:drop-shadow(0 0 8px rgba(246,201,90,.55))}
+html body .view :is(.btn.gold,.hb-btn){background:linear-gradient(135deg,var(--ar-gold2),var(--ar-gold) 45%,#b98a1c);color:#1b0d00;box-shadow:0 4px 18px rgba(246,201,90,.3)}
+html body .hb-head{padding:18px;border-radius:22px;border:1px solid rgba(246,201,90,.4);background:radial-gradient(circle at 50% -30%,rgba(255,224,140,.34),transparent 60%),linear-gradient(150deg,rgba(58,26,120,.75),rgba(9,6,32,.9));position:relative;overflow:hidden}
+html body .hb-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--ar-kente)}
+html body .hb-chips button{background:rgba(58,26,120,.45)}
+html body .hb-chips [aria-current]{background:linear-gradient(135deg,var(--ar-gold2),var(--ar-gold));color:#1b0d00}
+#ba-nav-drawer .ar-find{box-sizing:border-box;width:calc(100% - 28px);margin:8px 14px;padding:11px 14px;border-radius:12px;border:1px solid rgba(246,201,90,.5);background:#120b30;color:#fff;font:inherit}
+html body :focus-visible{outline:2px solid var(--ar-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html body .view *{transition:none!important}}

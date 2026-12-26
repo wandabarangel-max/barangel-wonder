@@ -27,6 +27,9 @@
       d=document.createElement('div');d.id='ba-nav-drawer';d.setAttribute('aria-hidden','false');
       d.innerHTML='<button class="ba-nav-scrim" data-ba-close aria-label="Close navigation"></button><aside class="ba-nav-panel" role="dialog" aria-modal="true" aria-label="barAngel navigation"><div class="ba-nav-brand"><div><span>barAngel</span><small>WONDER AI · SHAMAYIM</small></div><button class="ba-nav-close" data-ba-close aria-label="Close">×</button></div><div class="ba-nav-groups">'+groups.map(g=>'<section><h3>'+g.name+'</h3><div>'+g.items.map(i=>'<button class="ba-nav-link" data-ba-go="'+i[0]+'"><span class="ba-nav-mark"></span><span><b>'+i[1]+'</b><small>'+i[2]+'</small></span><i>›</i></button>').join('')+'</div></section>').join('')+'</div><div class="ba-nav-foot">FROM IMAGINATION TO INNOVATION</div></aside>';
       document.body.appendChild(d);
+      const find=document.createElement('input');find.type='search';find.className='ar-find';find.placeholder='Find a section…';find.setAttribute('aria-label','Find a section');
+      d.querySelector('.ba-nav-groups').before(find);
+      find.addEventListener('input',()=>{const q=find.value.trim().toLowerCase();d.querySelectorAll('.ba-nav-groups section').forEach(s=>{let any=false;s.querySelectorAll('.ba-nav-link').forEach(l=>{const ok=!q||l.textContent.toLowerCase().includes(q);l.style.display=ok?'':'none';any=any||ok});s.style.display=any?'':'none'})});
       d.addEventListener('click',e=>{
         if(e.target.closest('[data-ba-close]')){close();return;}
         const link=e.target.closest('.ba-nav-link[data-ba-go]');

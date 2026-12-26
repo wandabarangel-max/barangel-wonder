@@ -565,7 +565,7 @@
     const body = $('#st-body', root);
     if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); const multi=$('#s-multi-file',body); multi.onchange=async e=>{try{await addRefs(e.target.files);render();}catch(error){BW.toast('Could not add that reference image: '+(error.message||error));}}; $('#s-multi-preview',body).onclick=e=>{const b=e.target.closest('[data-ref-remove]');if(b){S.imagePrompt=$('#s-p',body)?.value||S.imagePrompt;S.imageWorkflow=$('#s-team-mode',body)?.value||S.imageWorkflow;S.refs.splice(Number(b.dataset.refRemove),1);render();}}; }
     if (S.tab === 'video') { videoTab(body); $('#s-go', body).onclick = () => videoGo(body); bindRef(body, 's-vid', render); }
-    if (S.tab === 'movie') { movieTab(body); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
+    if (S.tab === 'movie') { movieTab(body); body.insertAdjacentHTML('afterbegin', '<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch films, or play barAngel originals</span></button>'); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
     if (S.tab === 'assets') assetTab(body);
     if (S.tab === 'audio') audioTab(body);
     $$t(root);
@@ -582,7 +582,7 @@
     }
   };
   BW.views.studio = { show() { render(); } };
-  BW.views.movie = { show() { S.tab = 'movie'; BW.go('studio'); } };
+  BW.views.movie = { show() { S.tab = 'movie'; setTimeout(() => BW.go('studio'), 0); } };
   // movie hub also reachable from More: route 'movie' -> studio tab
   const origRoute = BW.route;
   // the router shows #v-movie; redirect there to studio instead
