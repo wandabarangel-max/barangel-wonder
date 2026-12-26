@@ -298,5 +298,29 @@
     "name": "Flat Earth International Conference archive",
     "url": "https://flatearthconference.com/",
     "description": "Conference archive and recorded talks representing the flat-earth movement's own arguments and presenters."
+  },
+  {
+    "group": "Animation · open movies and production learning",
+    "name": "Blender Studio · Open Movies",
+    "url": "https://studio.blender.org/films/",
+    "description": "Official collection of Blender open movies, posters, production files, assets and making-of material."
+  },
+  {
+    "group": "Animation · African cinema and Afrofuturism",
+    "name": "Disney+ · Kizazi Moto: Generation Fire",
+    "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+    "description": "Ten African science-fiction and fantasy animation shorts, including Uganda's Herderboy and Nigeria's Moremi."
+  },
+  {
+    "group": "Animation · African cinema and Afrofuturism",
+    "name": "YouNeek Studios · Malika: Warrior Queen",
+    "url": "https://youneekstudios.com/film-tv/",
+    "description": "Official filmmaker page for the Nigerian animated historical fantasy short and other African animation projects."
+  },
+  {
+    "group": "Animation · open movies and production learning",
+    "name": "Blender Foundation · Spring Open Movie licence",
+    "url": "https://studio.blender.org/projects/spring/pages/about/",
+    "description": "Official project page, film details and CC BY 4.0 licensing information for Spring."
   }
 ]
