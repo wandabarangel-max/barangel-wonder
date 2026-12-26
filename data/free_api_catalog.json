@@ -117,5 +117,19 @@
     "kind": "External AI video creation website",
     "status": "Free account includes access to models but no monthly generation credits; credits must be purchased to generate.",
     "note": "Listed transparently as a credit-based external option, not described as free video generation."
+  },
+  {
+    "name": "Vidu AI",
+    "url": "https://www.vidu.com/pricing",
+    "kind": "External AI video creation website",
+    "status": "Official pricing page lists a $0 Free plan. Exact generation credits, watermarks and commercial rights depend on current account/model terms.",
+    "note": "Supports short 3–16 second generations on paid tiers; useful for free-tier experiments. No official public API key is included by the consumer free plan."
+  },
+  {
+    "name": "Hailuo AI / MiniMax",
+    "url": "https://hailuoai.video/",
+    "kind": "External AI video creation website",
+    "status": "Reported one-time trial credits rather than recurring monthly free credits; amounts and expiry can change. Verify the offer in the official account before relying on it.",
+    "note": "Short cinematic clips. API access and consumer-site trial credits are separate; do not assume the trial can be used through Wonder."
   }
 ]
