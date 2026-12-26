@@ -199,11 +199,15 @@ async function movies(sub){
   const posterFor=(m,category)=>{
     /* A real picture for titles without their own poster: barAngel artwork matched to the subject. */
     const text=[m.title,m.genre,category].join(' ').toLowerCase(),A='assets/cinema/',B='assets/brand/';
-    const sets=[[/electri|energy|power|tesla|brain|bio|nerve/,[B+'power-path.jpg',B+'thermal-sciences.jpg','tech-ai.jpg']],
+    const sets=[[/farm|agricultur|seed|forest|soil|food|harvest|climate|environment|tree/,[A+'agritech.jpg',A+'review-blue.jpg',A+'hero-home.jpg']],
+      [/african|uganda|kenya|ghana|sierra|niger|kingdom|colonial|history|tuko|apocalypse|civilization/,[A+'kingdom-web.jpg',A+'queen.jpg',A+'review.jpg']],
+      [/tech|innovation|digital|mobility|artificial intelligence|\bai\b/,[ 'tech-ai.jpg',B+'power-path.jpg',B+'thermal-sciences.jpg']],
+      [/electri|energy|power|tesla|brain|bio|nerve/,[B+'power-path.jpg',B+'thermal-sciences.jpg','tech-ai.jpg']],
       [/engin|machine|craft|metal|iron|making/,[B+'power-transmission-atlas.jpg','barangel-lab.jpg','tech-automotive.jpg']],
       [/anima|blender|film|cinema|story/,[A+'hero-home.jpg',A+'queen.jpg',A+'shamayim.jpg',A+'agritech.jpg',A+'review.jpg']],
-      [/faith|christ|heaven|jesus|death|earth|geodesy|world/,[A+'kingdom-web.jpg',A+'shamayim.jpg',A+'agritech.jpg']]];
-    const pool=(sets.find(x=>x[0].test(text))||[0,[A+'shamayim.jpg',A+'hero-home.jpg',A+'agritech.jpg','afro-supercar.jpg']])[1];
+      [/faith|christ|heaven|jesus|death|earth|geodesy|world/,[A+'kingdom-web.jpg',A+'shamayim.jpg',A+'agritech.jpg']],
+      [/documentary|documentaries/,[A+'review-blue.jpg',A+'review.jpg',A+'hero-home.jpg']]];
+    const pool=(sets.find(x=>x[0].test(text))||[0,[A+'review-blue.jpg',A+'hero-home.jpg',A+'agritech.jpg']])[1];
     let n=0;for(const ch of String(m.title))n=(n*31+ch.charCodeAt(0))>>>0;
     return pool[n%pool.length];
   };
