@@ -68,5 +68,24 @@ class VideoServerlessTests(unittest.TestCase):
             vs._safe_poll_url("https://attacker.test/steal", "queue.fal.run")
 
 
+    def test_fal_kling_submit_passes_start_frame_and_duration(self):
+        rec = {"id": "fal-kling-45", "name": "Kling 4.5", "adapter": "fal_video",
+               "model": "kling/v4.5-preview/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {"i2v_model": "kling/v4.5-preview/image-to-video",
+               "image_field": "start_image_url", "duration_field": "duration", "max_duration": 45}}
+        with patch.object(vs, "_json_response", return_value={
+                "status_url": "https://queue.fal.run/status/1",
+                "response_url": "https://queue.fal.run/result/1"}) as request, \
+             patch.object(vs, "_safe_poll_url", side_effect=lambda url, host: url), \
+             patch.object(vs, "key_of", return_value="test-key"):
+            task = vs._submit(rec, "A cinematic shot", "https://cdn.test/start.jpg",
+                              __import__("time").monotonic() + 20, 30)
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["start_image_url"], "https://cdn.test/start.jpg")
+        self.assertEqual(body["duration"], 30)
+        self.assertIn("s", task)
+        self.assertIn("r", task)
+
+
 if __name__ == "__main__":
     unittest.main()
