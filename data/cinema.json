@@ -840,6 +840,59 @@
           "kind": "trailer"
         }
       ]
+    },
+    {
+      "name": "New African cinematic futures & learning · 2025–2026",
+      "items": [
+        {
+          "yt": "6reLu5MfXPo",
+          "title": "Ancestral Visions of the Future",
+          "note": "2025 · Lesotho · visually ambitious cinematic essay · official VIFF trailer",
+          "year": 2025,
+          "genre": "African cinematic documentary",
+          "poster": "https://i.ytimg.com/vi/6reLu5MfXPo/maxresdefault.jpg",
+          "source": "https://www.europeanfilmawards.eu/efa-movie/ancestral-visions-of-the-future/",
+          "synopsis": "Lemohang Jeremiah Mosese blends memory, myth, childhood and exile in a visually rich journey rooted in Lesotho and the filmmaker’s life.",
+          "kind": "trailer",
+          "availability": "trailer"
+        },
+        {
+          "yt": "ZQhSxsxppTE",
+          "title": "Matabeleland",
+          "note": "2025 · Zimbabwe/Kenya · historical and family documentary · official trailer",
+          "year": 2025,
+          "genre": "African history documentary",
+          "poster": "https://i.ytimg.com/vi/ZQhSxsxppTE/maxresdefault.jpg",
+          "source": "https://lbxafrica.com/film/matabeleland",
+          "synopsis": "A Zimbabwean man living in Botswana confronts family trauma connected to the history of Matabeleland and seeks a way to honour his father.",
+          "kind": "trailer",
+          "availability": "trailer"
+        },
+        {
+          "yt": "AR_oycTrDIc",
+          "title": "How to Build a Library",
+          "note": "2025 · Kenya · education, architecture and cultural restoration documentary · official trailer",
+          "year": 2025,
+          "genre": "African educational documentary",
+          "poster": "https://i.ytimg.com/vi/AR_oycTrDIc/maxresdefault.jpg",
+          "source": "https://www.sinemafocus.com/2025-nbo-film-festival-must-watch-african-films/",
+          "synopsis": "Two Nairobi women work to transform the historic McMillan Memorial Library into a vibrant cultural centre, exploring architecture, public learning, restoration and the legacy of colonial-era institutions.",
+          "kind": "trailer",
+          "availability": "trailer"
+        },
+        {
+          "yt": "jkMFbpCVHu8",
+          "title": "Crocodile",
+          "note": "2026 · Nigeria · Tribeca documentary about young Afrofuturist filmmakers · official festival clip",
+          "year": 2026,
+          "genre": "African science-fiction documentary",
+          "poster": "https://i.ytimg.com/vi/jkMFbpCVHu8/maxresdefault.jpg",
+          "source": "https://www.tribecafilm.com/festival/archive/crocodile-2026",
+          "synopsis": "A Kaduna filmmaking collective turns everyday life into science fiction set in 2089, using a mobile phone, imagination and DIY filmmaking to build a creative world and tell its own story.",
+          "kind": "clip",
+          "availability": "clip"
+        }
+      ]
     }
   ],
   "reel": [
