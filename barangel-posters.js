@@ -28,7 +28,9 @@ function decorate(root){
     const view=card.closest('.view');
     const label=(card.querySelector('.badge,.tag')||{}).textContent||(view?view.id.replace('v-',''):'barAngel');
     const fig=document.createElement('span');fig.className='bap-poster';fig.setAttribute('aria-hidden','true');
-    fig.style.backgroundImage='url("'+artFor(title+' '+card.textContent.slice(0,120))+'")';
+    const yt=/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})(?![\w-])/.exec(card.outerHTML);
+    const local='url("'+artFor(title+' '+card.textContent.slice(0,120))+'")';
+    fig.style.backgroundImage=yt?'url("https://i.ytimg.com/vi/'+yt[1]+'/hqdefault.jpg"),'+local:local;
     const tag=document.createElement('i');tag.textContent=label.trim().slice(0,28);fig.appendChild(tag);
     card.dataset.bap='1';card.prepend(fig);
   });

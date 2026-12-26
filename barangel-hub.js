@@ -179,26 +179,42 @@ function freeCourses(){
 const SHELVES=[['Classics','collection:(feature_films) AND licenseurl:(*publicdomain*)'],['Cartoons','collection:(classic_cartoons)'],['Silent films','collection:(silent_films)'],['Documentaries','collection:(prelinger)']];
 let shelf=0,movieToken=0;
 let cine=null,reelTimer=null;
+/* Blender films: ask the video host for each film's own thumbnail; the artwork stays if it cannot. */
+function blenderThumbs(){
+  const host='https://video.blender.org';
+  document.querySelectorAll('#v-movies img[data-blender]').forEach(async img=>{
+    try{
+      const v=await (await fetch(host+'/api/v1/videos/'+encodeURIComponent(img.dataset.blender))).json();
+      const big=(v.thumbnails||[]).slice().sort((a,b)=>b.width-a.width)[0];
+      const path=(big&&big.fileUrl)||v.previewPath||v.thumbnailPath;
+      if(path)img.src=new URL(path,host).href;
+    }catch(_){}
+  });
+}
 async function movies(sub){
   cine=cine||await BW.data('cinema',{rows:[],reel:[]});
   clearInterval(reelTimer);
   cinemaFilter='all';
   const found=/^watch:([\w.\-]+)$/.exec(sub||'');
   const posterFor=(m,category)=>{
-    const words=String(m.title||'BARANGEL CINEMA').split(/\s+/),lines=['',''];
-    words.forEach(w=>{const n=lines[0].length?lines[0]+' '+w:w;if(n.length<=19&&!lines[1])lines[0]=n;else lines[1]=(lines[1]?lines[1]+' ':'')+w;});
-    const title1=esc(lines[0]||m.title||'BARANGEL'),title2=esc(lines[1].slice(0,22)),label=esc(category||'AFRO-FUTURIST CINEMA');
-    const original=!!m.concept;
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#07132e"/><stop offset=".52" stop-color="#152c65"/><stop offset="1" stop-color="#080b20"/></linearGradient><radialGradient id="sun"><stop stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#e4a52c" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2b5"/><stop offset="1" stop-color="#d99a24"/></linearGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="430" cy="300" r="250" fill="url(#sun)"/><circle cx="430" cy="300" r="105" fill="none" stroke="#f4c85c" stroke-opacity=".65" stroke-width="2"/><path d="M0 610L120 420l85 115 90-210 120 245 90-120 95 160v290H0Z" fill="#09152f" stroke="#d6a53d" stroke-opacity=".65" stroke-width="3"/><path d="M0 690l100-95 70 45 80-125 85 100 85-75 90 90 90-55v325H0Z" fill="#050a19" stroke="#d8ad53" stroke-opacity=".45" stroke-width="2"/><g fill="#f2c65c" opacity=".75"><rect x="86" y="575" width="24" height="80"/><rect x="124" y="548" width="32" height="107"/><rect x="178" y="592" width="20" height="63"/><rect x="365" y="555" width="28" height="100"/><rect x="405" y="520" width="24" height="135"/><rect x="448" y="578" width="35" height="77"/></g><path d="M0 710Q150 655 300 720T600 700" fill="none" stroke="#4dc7ee" stroke-opacity=".75" stroke-width="3"/><g fill="#f5d78b"><circle cx="92" cy="160" r="3"/><circle cx="170" cy="230" r="2"/><circle cx="280" cy="115" r="3"/><circle cx="500" cy="150" r="2"/><circle cx="545" cy="380" r="3"/></g><path d="M48 70h504M48 78h140M48 822h504" stroke="#e9bd53" stroke-opacity=".7"/><text x="48" y="58" fill="url(#gold)" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5">BARANGEL CINEMA</text><text x="48" y="710" fill="#fff4cf" font-family="Arial,sans-serif" font-size="42" font-weight="800">${title1}</text><text x="48" y="762" fill="#fff4cf" font-family="Arial,sans-serif" font-size="38" font-weight="800">${title2}</text><text x="48" y="800" fill="#78d9f1" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">${label.toUpperCase().slice(0,34)}</text><text x="48" y="860" fill="#e8c36c" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">${original?'ORIGINAL STORY CONCEPT':'WATCH · LEARN · IMAGINE'}</text></svg>`;
-    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+    /* A real picture for titles without their own poster: barAngel artwork matched to the subject. */
+    const text=[m.title,m.genre,category].join(' ').toLowerCase(),A='assets/cinema/',B='assets/brand/';
+    const sets=[[/electri|energy|power|tesla|brain|bio|nerve/,[B+'power-path.jpg',B+'thermal-sciences.jpg','tech-ai.jpg']],
+      [/engin|machine|craft|metal|iron|making/,[B+'power-transmission-atlas.jpg','barangel-lab.jpg','tech-automotive.jpg']],
+      [/anima|blender|film|cinema|story/,[A+'hero-home.jpg',A+'queen.jpg',A+'shamayim.jpg',A+'agritech.jpg',A+'review.jpg']],
+      [/faith|christ|heaven|jesus|death|earth|geodesy|world/,[A+'kingdom-web.jpg',A+'shamayim.jpg',A+'agritech.jpg']]];
+    const pool=(sets.find(x=>x[0].test(text))||[0,[A+'shamayim.jpg',A+'hero-home.jpg',A+'agritech.jpg','afro-supercar.jpg']])[1];
+    let n=0;for(const ch of String(m.title))n=(n*31+ch.charCodeAt(0))>>>0;
+    return pool[n%pool.length];
   };
   const card=(m,r,i,category)=>{
     const fallback=posterFor(m,category);
-    const art=m.poster||m.art||(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/maxresdefault.jpg':'')||fallback;
+    const art=String(m.poster||m.art||(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')||fallback).replace('/maxresdefault.','/hqdefault.');
+    const film=/^https:/.test(art)&&!art.includes('ytimg.com');
     const kind=String(m.genre||category||'').toLowerCase();
     const playable=m.yt||m.list||m.blender||m.concept;
     const search=[m.title,m.note,m.genre,category,m.year].join(' ').toLowerCase();
-    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-thumb="'+esc(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">'+(playable?'▶':'↗')+'</i></span><em class="cn-tag">'+esc(playable?(m.concept?'barAngel original':m.yt?'Watch here':'Watch in app'):'Publisher page')+'</em><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot'+(film?' cn-film':'')+'"><img loading="lazy"'+(m.blender&&art===fallback?' data-blender="'+esc(m.blender)+'"':'')+' alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-thumb="'+esc(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">'+(playable?'▶':'↗')+'</i></span><em class="cn-tag">'+esc(playable?(m.concept?'barAngel original':m.yt?'Watch here':'Watch in app'):'Publisher page')+'</em><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
   '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA & KNOWLEDGE</span><h1>Watch. Learn. Imagine.</h1><p>African stories, civilizations, engineering, crafts, philosophy and original barAngel worlds — curated in one playable library.</p></div></header>'+
@@ -213,6 +229,7 @@ async function movies(sub){
   '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive. Search results are screened using available title and catalogue metadata; unclear records are hidden.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
   '<p class="hb-note">Videos belong to their publishers and can be removed by them. Blender films are by Blender Studio, openly licensed (CC BY).</p>'+hubNav('movies')+'</div>';
   document.querySelectorAll('#v-movies .cn-shot img[data-fallback]').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.thumb){const thumb=img.dataset.thumb;img.dataset.thumb='';img.src=thumb;return;}if(img.dataset.fallback){img.src=img.dataset.fallback;img.removeAttribute('data-fallback');}},{once:false}));
+  blenderThumbs();
   if(found)watch(found[1]);
   films('');
 }
