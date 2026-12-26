@@ -107,5 +107,36 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("generated so far:", source)
 
 
+    def test_nano_banana_queue_uses_provider_schema_for_generation_and_editing(self):
+        class Reply:
+            def __init__(self, payload=None, content=b""):
+                self.payload = payload or {}
+                self.content = content
+                self.headers = {"Content-Type": "image/png"}
+            def json(self):
+                return self.payload
+        rec = {"id": "fal-nano-banana-21", "base_url": "https://queue.fal.run",
+               "model": "google/nano-banana-2.1", "key_env": "FAL_KEY",
+               "extra": {"i2i_model": "fal-ai/gemini-3.1-flash-image-preview/edit",
+                         "aspect_field": "aspect_ratio", "image_field": "image_urls",
+                         "image_field_list": True, "resolution": "2K",
+                         "output_format": "png", "thinking_level": "medium"}}
+        replies = [Reply({"status_url": "https://queue.fal.run/status/1",
+                          "response_url": "https://queue.fal.run/result/1"}),
+                   Reply({"status": "COMPLETED"}),
+                   Reply({"images": [{"url": "https://storage.googleapis.com/output.png"}]})]
+        with patch.object(image, "http", side_effect=replies) as request, \
+             patch.object(image, "check", side_effect=lambda value: value), \
+             patch.object(image, "key_of", return_value="test-key"), \
+             patch.object(image, "_download", return_value=self.PNG), \
+             patch.object(image.time, "sleep"):
+            result = image.fal_queue_image(rec, "Afrofuturist engineering hero", "16:9")
+        body = request.call_args_list[0].kwargs["json"]
+        self.assertEqual(body["aspect_ratio"], "16:9")
+        self.assertEqual(body["resolution"], "2K")
+        self.assertEqual(body["thinking_level"], "medium")
+        self.assertEqual(result, self.PNG)
+
+
 if __name__ == "__main__":
     unittest.main()
