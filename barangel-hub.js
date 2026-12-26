@@ -16,15 +16,72 @@ function loadImage(src){return new Promise((ok,no)=>{const i=new Image();i.cross
 
 /* ---------- AI Space ---------- */
 function aiSpace(){
-  const a=data.ai,p=sget('ba_prompt');
-  $('v-aispace').innerHTML='<div class="hb">'+hubNav('aispace')+'<header class="hb-head"><span>BARANGEL AI SPACE</span><h1>One question, many AIs</h1><p>Free websites, no API key. Free limits and sign-in rules belong to each provider and can change.</p></header>'+
-  '<nav class="hb-chips">'+[['council','Ask many AIs'],['make','Free image'],['film','Movie maker'],['agents','Agents'],['tools','Generators']].map(x=>'<button type="button" data-hb-jump="hb-'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>'+
-  '<section id="hb-council"><h2>AI council</h2><textarea id="hb-q" rows="4" aria-label="Your question" placeholder="Write your question once…">'+esc(p)+'</textarea><p class="hb-note">Tap an AI: your question is copied and the site opens. If its box is empty, paste.</p><div class="hb-grid">'+a.ask.map((x,i)=>'<button type="button" class="hb-card" data-hb-ask="'+i+'"><strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small></button>').join('')+'</div>'+
-  '<details><summary>Bring the answers back and compare</summary><textarea id="hb-a1" rows="3" aria-label="First answer" placeholder="Answer 1"></textarea><textarea id="hb-a2" rows="3" aria-label="Second answer" placeholder="Answer 2"></textarea><textarea id="hb-a3" rows="3" aria-label="Third answer" placeholder="Answer 3 (optional)"></textarea><button type="button" class="hb-btn" data-hb-judge>Ask Wonder to compare them</button></details></section>'+
-  '<section id="hb-make"><h2>Wonder AI image generator</h2><textarea id="hb-ip" rows="2" aria-label="Image description" placeholder="A lathe in a bright Ugandan workshop, photorealistic">'+esc(p)+'</textarea><select id="hb-shape" aria-label="Shape"><option value="1024x576">Wide</option><option value="1024x1024">Square</option><option value="576x1024">Tall</option></select><button type="button" class="hb-btn" data-hb-image>Generate</button><div id="hb-img" aria-live="polite"></div><p class="hb-note">Generates through Wonder’s shared image-provider router. Availability depends on a connected backend and configured provider credentials; results can be saved to Wonder Gallery.</p></section>'+
-  '<section id="hb-film"><h2>Wonder AI video generator</h2><p class="hb-note">Generate a real AI video inside Wonder. Uses the shared video-provider router, supports text-to-video and image-to-video, and saves finished movies to your Wonder Gallery.</p><textarea id="hb-vp" rows="3" aria-label="Video prompt" placeholder="A cinematic tracking shot through a futuristic African engineering workshop at sunrise, realistic motion, sapphire and gold lighting"></textarea><label class="hb-file">Starting image (optional, for image-to-video)<input id="hb-vimage" type="file" accept="image/*"></label><select id="hb-vduration" aria-label="Video duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select><button type="button" class="hb-btn" data-hb-video>Generate AI video</button><p id="hb-vst" class="hb-note" aria-live="polite"></p><div id="hb-video-out"></div></section><section id="hb-film-slideshow"><h2>Slideshow movie maker</h2><p class="hb-note">This is a lightweight local editor for captions and photos, not generative AI motion.</p><textarea id="hb-scenes" rows="5" aria-label="Scenes" placeholder="Sunrise over Mbale and Mount Elgon&#10;A student opens the workshop&#10;Sparks fly from a welding torch"></textarea><label class="hb-file">Your photos (optional)<input id="hb-photos" type="file" accept="image/*" multiple></label><select id="hb-ratio" aria-label="Video shape"><option value="1280x720">Wide 16:9</option><option value="720x1280">Tall 9:16</option></select><button type="button" class="hb-btn" data-hb-movie>Make slideshow</button><p id="hb-mst" class="hb-note" aria-live="polite"></p><div id="hb-movie"></div></section>'+
-  '<section id="hb-agents"><h2>Free AI agents and AI spaces</h2>'+links(a.agents)+'</section>'+
-  '<section id="hb-tools"><h2>Image generators</h2>'+links(a.image)+'<h2>Video generators</h2>'+links(a.video)+'<h2>Movie editors</h2>'+links(a.movie)+'</section></div>';
+  const p=sget('ba_prompt');
+  const agents=[
+    ['general','Wonder General','general','Answer clearly and directly.'],
+    ['research','Research Navigator','research','Investigate systematically, separate evidence from interpretation, identify uncertainty and cite sources when available.'],
+    ['engineer','Engineering Architect','engineer','Use first principles, SI units, dimensional checks, calculations, design trade-offs and safe validation steps.'],
+    ['study','Virtual University Tutor','study','Teach from the big picture to foundations, with practical examples, worked steps, recap and knowledge checks.'],
+    ['code','Software Builder','code','Act as a careful software engineer. Inspect context, produce runnable code, tests and security notes; never claim unrun tests passed.'],
+    ['creative','Creative Producer','creative','Develop original, coherent creative work with cinematic African-futurist visual direction.'],
+    ['faith','Bible Study Assistant','faith','Handle Bible study respectfully, distinguish scripture from interpretation and provide references where possible.']
+  ];
+  $('v-aispace').innerHTML='<div class="hb hb-engine">'+hubNav('aispace')+
+    '<header class="hb-head"><span>BARANGEL · WONDER ENGINE</span><h1>One engine. Many connected AIs.</h1><p>Give Wonder one task. The shared engine routes it to compatible connected models, retries available providers when one fails, and returns the result here. No provider-directory buttons and no leaving Wonder to generate.</p></header>'+
+    '<section class="we-console" aria-label="Wonder unified AI workspace">'+
+      '<div class="we-top"><div><span class="we-kicker">UNIFIED CREATION & INTELLIGENCE</span><h2>What shall Wonder do?</h2></div><span class="we-status"><i></i> Shared engine</span></div>'+
+      '<label class="we-label" for="we-task">Task</label><div class="we-task-grid">'+
+        '<label class="we-task"><input type="radio" name="we-task" value="chat" checked><span>✦</span><b>Think & research</b><small>Ask, reason, plan, compare</small></label>'+
+        '<label class="we-task"><input type="radio" name="we-task" value="image"><span>▧</span><b>Create image</b><small>Text-to-image generation</small></label>'+
+        '<label class="we-task"><input type="radio" name="we-task" value="video"><span>▶</span><b>Create video</b><small>Text or image-to-video</small></label>'+
+      '</div>'+
+      '<label class="we-label" for="we-agent">Specialist agent</label><select id="we-agent">'+agents.map(a=>'<option value="'+a[0]+'">'+a[1]+'</option>').join('')+'</select>'+
+      '<label class="we-label" for="we-prompt">Your instruction</label><textarea id="we-prompt" rows="5" placeholder="Describe what you want Wonder to think through, research or create…">'+esc(p)+'</textarea>'+
+      '<div class="we-options" id="we-image-options" hidden><label class="we-label" for="we-shape">Image format</label><select id="we-shape"><option value="16:9">Landscape · 16:9</option><option value="1:1">Square · 1:1</option><option value="9:16">Portrait · 9:16</option></select></div>'+
+      '<div class="we-options" id="we-video-options" hidden><label class="we-label" for="we-reference">Starting image (optional)</label><input id="we-reference" type="file" accept="image/*"><label class="we-label" for="we-duration">Video duration</label><select id="we-duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div>'+
+      '<div class="we-actions"><button type="button" class="hb-btn we-run" data-hb-unified-run>Run in Wonder <span>→</span></button><span class="we-hint">Uses connected providers configured in Wonder Admin.</span></div>'+
+      '<p class="hb-note" id="we-status" aria-live="polite">Wonder automatically selects an available provider for the task.</p>'+
+      '<div id="we-output" class="we-output" aria-live="polite"></div>'+
+      '<details class="we-advanced"><summary>Engine connections & provider status</summary><p>Provider credentials stay in Wonder’s secure backend configuration. Open Admin → API Manager to connect, enable or disable providers. The engine uses capability matching and fallback; a website link is not treated as an API integration.</p><button type="button" class="hb-btn" data-go="connect">Open connection settings</button></details>'+
+    '</section><section class="we-agents"><h2>Specialist agents</h2><p>Choose an agent above; each agent runs through the same Wonder engine and connected provider network.</p><div class="we-agent-list">'+agents.slice(1).map(a=>'<button type="button" data-we-agent="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[3]+'</small></button>').join('')+'</div></section></div>';
+}
+async function runUnifiedTask(){
+  const prompt=$('we-prompt').value.trim(),status=$('we-status'),out=$('we-output'),btn=document.querySelector('[data-hb-unified-run]');
+  if(!prompt){toast('Write an instruction first');return}
+  const task=document.querySelector('input[name="we-task"]:checked').value;
+  const profile={
+    general:['general','Answer clearly and directly.'],
+    research:['research','Investigate systematically, separate evidence from interpretation, identify uncertainty and cite sources when available.'],
+    engineer:['engineer','Use first principles, SI units, dimensional checks, calculations, design trade-offs and safe validation steps.'],
+    study:['study','Teach from foundations with practical examples, worked steps, recap and knowledge checks.'],
+    code:['code','Produce runnable code, tests and security notes; never claim unrun tests passed.'],
+    creative:['creative','Create original work with coherent cinematic African-futurist direction.'],
+    faith:['faith','Handle Bible study respectfully, distinguish scripture from interpretation and provide references.']
+  }[$('we-agent').value]||['general','Answer clearly.'];
+  const agent={id:'wonder-'+profile[0],name:profile[0],role:'Wonder specialist agent',mode:profile[0],prompt:profile[1]};
+  btn.disabled=true;out.innerHTML='';status.textContent='Wonder is routing your task to a compatible connected AI…';
+  try{
+    if(task==='chat'){
+      const answer=await BW.gen.text(prompt,{mode:profile[0],agent,max:2200});
+      out.innerHTML='<article class="we-answer"><div class="we-answer-head">WONDER ENGINE · RESPONSE</div><div class="md">'+(BW.md?BW.md(answer):esc(answer).replace(/\n/g,'<br>'))+'</div></article>';
+      status.textContent='Task completed inside Wonder.';
+    }else if(task==='image'){
+      const result=await BW.gen.image({prompt,aspect:$('we-shape').value});
+      const url=URL.createObjectURL(result.blob),img=document.createElement('img');img.className='we-media';img.alt=prompt;img.src=url;out.appendChild(img);
+      const meta=document.createElement('p');meta.className='hb-note';meta.textContent='Generated inside Wonder · '+(result.provider||'Connected image provider')+(result.model?' · '+result.model:'');out.appendChild(meta);
+      const save=document.createElement('button');save.className='hb-btn';save.textContent='Save to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'image',prompt,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+      status.textContent='Image generation completed.';
+    }else{
+      let image=null;const file=$('we-reference').files[0];if(file){const shrunk=await BW.shrink(file,1024,.85);image=await BW.blobToDataURL(shrunk)}
+      const result=await BW.gen.video({prompt,image,duration:Number($('we-duration').value)||5,onProgress:j=>{status.textContent='Wonder is creating video · '+(j.provider||'AI provider')+' · '+(j.status||'running')+' · '+(j.elapsed||0)+'s'}});
+      const url=URL.createObjectURL(result.blob),video=document.createElement('video');video.className='we-media';video.controls=true;video.playsInline=true;video.src=url;out.appendChild(video);
+      const meta=document.createElement('p');meta.className='hb-note';meta.textContent='Generated inside Wonder · '+(result.provider||'Connected video provider');out.appendChild(meta);
+      const save=document.createElement('button');save.className='hb-btn';save.textContent='Save to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'video',prompt,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+      const dl=document.createElement('a');dl.className='hb-btn';dl.href=url;dl.download='barangel-wonder-video.'+(result.blob.type.includes('mp4')?'mp4':'webm');dl.textContent='Download video';out.appendChild(dl);
+      status.textContent='Video generation completed.';
+    }
+  }catch(error){status.textContent='Wonder could not complete this task: '+(error.message||String(error));}
+  finally{btn.disabled=false}
 }
 async function makeImage(){
   const p=$('hb-ip').value.trim(); if(!p){toast('Describe the image first');return}
@@ -229,16 +286,24 @@ async function read(){
   }catch(_){out.innerHTML='<p class="hb-note">Could not open that passage here. '+ext('https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref),'Open it on Bible Gateway ↗','hb-link')+'</p>'}
 }
 
+document.addEventListener('change',e=>{
+  if(e.target.name==='we-task'){
+    const task=e.target.value;
+    const image=$('we-image-options'),video=$('we-video-options');
+    if(image)image.hidden=task!=='image';
+    if(video)video.hidden=task!=='video';
+    const run=document.querySelector('[data-hb-unified-run]');
+    if(run)run.textContent=task==='image'?'Generate image in Wonder →':task==='video'?'Generate video in Wonder →':'Run in Wonder →';
+  }
+});
 document.addEventListener('input',e=>{if(e.target.id==='cn-search'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#v-movies .cn-card').forEach(card=>{card.hidden=!!q&&!card.dataset.cnSearch.includes(q)});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cn-filter]');if(!b)return;const filter=b.dataset.cnFilter;document.querySelectorAll('#v-movies [data-cn-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#v-movies .cn-card').forEach(card=>{const kind=card.dataset.cnKind||'';const african=/african|nigeria|kenya|sudan|uganda|senegal|benin/.test(kind);const animation=/animation|animated|family/.test(kind);const documentary=/documentary|documentaries/.test(kind);card.hidden=filter==='african'?!african:filter==='animation'?!animation:filter==='documentary'?!documentary:false});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-find'){e.preventDefault();films($('hb-mq').value)}});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-read'){e.preventDefault();read()}});
 document.addEventListener('click',async e=>{
   const at=s=>e.target.closest(s);let b;
-  if((b=at('[data-hb-ask]'))){
-    const q=$('hb-q').value.trim(),x=data.ai.ask[Number(b.dataset.hbAsk)];
-    const w=window.open(q&&x.q?x.q+encodeURIComponent(q.slice(0,1500)):x.url,'_blank');if(w)w.opener=null;
-    if(q){sset('ba_prompt',q);if(await copy(q))toast('Question copied')}
+  if(at('[data-hb-unified-run]')){runUnifiedTask();
+  }else if((b=at('[data-we-agent]'))){const select=$('we-agent');if(select)select.value=b.dataset.weAgent;const prompt=$('we-prompt');if(prompt)prompt.focus();
   }else if((b=at('[data-hb-watch]')))watch(b.dataset.hbWatch);
   else if((b=at('[data-hb-play]')))play(b.dataset.hbPlay);
   else if(at('[data-hb-trailer]'))trailer();
