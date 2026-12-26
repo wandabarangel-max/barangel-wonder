@@ -90,7 +90,7 @@ def _image_url(image, public_base):
     return public_base.rstrip("/") + "/api/cloud/gallery/" + owner + "/" + filename
 
 
-def _submit(rec, prompt, image, deadline):
+def _submit(rec, prompt, image, deadline, duration=5):
     """Start a provider task and return only the provider's task identifier/URLs."""
     kind, base, extra = rec["adapter"], resolve_base(rec), rec.get("extra") or {}
     timeout = max(3, min(12, deadline - time.monotonic()))
@@ -110,7 +110,14 @@ def _submit(rec, prompt, image, deadline):
             raise ProviderError("No fal image-to-video model is configured.")
         body = {"prompt": prompt}
         if image:
-            body["image_url"] = image
+            body[extra.get("image_field") or "image_url"] = image
+        duration_field = extra.get("duration_field")
+        if duration_field:
+            body[duration_field] = max(3, min(int(duration or 5), int(extra.get("max_duration") or 45)))
+        if extra.get("resolution"):
+            body["resolution"] = extra["resolution"]
+        if "audio" in extra:
+            body["audio"] = bool(extra["audio"])
         j = _json_response("POST", f"{base}/{model}", headers={"Authorization": "Key " + key_of(rec)},
                            json=body, timeout=timeout)
         status_url = _safe_poll_url(j.get("status_url"), "queue.fal.run")
@@ -138,7 +145,7 @@ def _submit(rec, prompt, image, deadline):
         if not model:
             raise ProviderError("No ModelScope image-to-video model is configured.")
         body = {"model": model, "prompt": prompt, "size": str(extra.get("size") or "768x1280"),
-                "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+                "duration": max(2, min(int(duration or extra.get("duration", 3)), 8)),
                 "steps": max(8, min(int(extra.get("steps", 20)), 30)),
                 "guidance": float(extra.get("guidance", 7.0))}
         if image:
@@ -152,7 +159,8 @@ def _submit(rec, prompt, image, deadline):
     raise ProviderError("This provider did not accept the requested video mode.")
 
 
-def start(prompt, image, public_base=""):
+def start(prompt, image, public_base="", duration=5):
+    duration = max(3, min(int(duration or 5), 45))
     errors = []
     candidates = active("video")
     # Pollinations is a synchronous download API and cannot be held open safely
@@ -171,7 +179,7 @@ def start(prompt, image, public_base=""):
         if time.monotonic() >= deadline:
             break
         try:
-            task = _submit(rec, prompt, image, deadline)
+            task = _submit(rec, prompt, image, deadline, duration)
             return _pack({"p": rec["id"], "task": task, "t": int(time.time())})
         except Exception as e:
             note(rec, False, e)
