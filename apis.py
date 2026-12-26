@@ -183,6 +183,14 @@ def registry():
         if item.get("id") == "pollinations-image" and item.get("adapter") == "pollinations_image":
             item.update(base_url="https://gen.pollinations.ai", key_env="POLLINATIONS_KEY",
                         keyless=False, note="Current Gen API; requires a Pollinations API key and available balance/credits")
+    # Add newly shipped media engines to existing owner-managed registries without
+    # resetting the owner's enabled flags, keys, order, or custom provider edits.
+    existing_ids = {item.get("id") for item in out}
+    for provider_id in ("fal-kling-45", "fal-veo-31-fast", "fal-nano-banana-21"):
+        default = next((item for item in DEFAULT_APIS if item.get("id") == provider_id), None)
+        if default and provider_id not in existing_ids:
+            out.append(dict(default))
+            existing_ids.add(provider_id)
     cloud_id = "wonder-cloud-chat"
     if (os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN")
             and not any(item.get("id") == cloud_id for item in out)):
