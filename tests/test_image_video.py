@@ -79,6 +79,14 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("Direct prompt fallback · reference analysis unavailable", source)
 
 
+    def test_long_duration_candidates_prioritise_kling(self):
+        records = [
+            {"id": "short", "adapter": "modelscope_video", "extra": {}},
+            {"id": "long", "adapter": "fal_video", "extra": {"max_duration": 45}},
+        ]
+        ordered = video._ordered_candidates(records, 20)
+        self.assertEqual([item["id"] for item in ordered], ["long", "short"])
+
     def test_fal_kling_uses_documented_reference_field_and_requested_duration(self):
         rec = {"base_url": "https://queue.fal.run", "model": "kling/v4.5-preview/text-to-video",
                "key_env": "FAL_KEY", "extra": {"i2v_model": "kling/v4.5-preview/image-to-video",
