@@ -2159,5 +2159,60 @@
     "provider": "NPTEL / IITs",
     "embed": "website",
     "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "thomas-henry-moray-archive",
+    "title": "Thomas Henry Moray · The Sea of Energy and Radiant Energy Device",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical archive / inventor's own account",
+    "url": "https://www.nzdr.ru/data/media/biblio/nauka/af/6.%20Public%20Chest/Sea-of-Energy-1960.pdf",
+    "description": "Digitised edition of Moray's own book, including his account of the radiant-energy receiver, his historical claims and correspondence. This is a primary account of what Moray claimed, not independent proof of the device's output.",
+    "topics": [
+      "Thomas Henry Moray",
+      "T. Henry Moray",
+      "radiant energy receiver",
+      "Sea of Energy",
+      "energy history"
+    ],
+    "access": "Free scanned book; source quality and completeness vary",
+    "provider": "The Sea of Energy in Which the Earth Floats",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "thomas-henry-moray-history",
+    "title": "A Radiant Sea of Energy · Thomas Henry Moray historical profile",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical research article",
+    "url": "https://www.theguardian.com/education/2003/jun/26/research.highereducation",
+    "description": "A historical profile of Thomas Henry Moray and the radiant-energy receiver claims, useful as a secondary source to compare with Moray's own writings and patent records.",
+    "topics": [
+      "Thomas Henry Moray",
+      "radiant energy",
+      "historical research",
+      "inventor biographies"
+    ],
+    "access": "Free article",
+    "provider": "The Guardian",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "moray-radiant-energy-patent",
+    "title": "Thomas H. Moray · US Patent 550,611 · Radiant Energy Device",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical patent record",
+    "url": "https://patents.google.com/patent/US550611A/en",
+    "description": "Patent record associated with Moray's radiant-energy device. A patent documents an application and described invention; it is not itself proof of independent performance or over-unity output.",
+    "topics": [
+      "Thomas Henry Moray",
+      "patent",
+      "radiant energy",
+      "historical inventions"
+    ],
+    "access": "Free patent record",
+    "provider": "Google Patents",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
   }
 ]
