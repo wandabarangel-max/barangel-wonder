@@ -113,6 +113,8 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("duration: 10", source)
         self.assertIn("duration:Number($('#s-duration',root)?.value||5)", source)
         self.assertIn("generated so far:", source)
+        self.assertIn("function measuredDuration(blob)", source)
+        self.assertIn("Actual clip:", source)
 
 
     def test_nano_banana_queue_uses_provider_schema_for_generation_and_editing(self):
