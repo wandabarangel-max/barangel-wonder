@@ -298,5 +298,16 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         for category in ("African History & Civilization", "African Philosophy & Design", "Craft & Indigenous Knowledge", "Research & Publications"):
             self.assertIn(category, source)
 
+    def test_cinema_video_ids_are_deduplicated_and_original_articles_are_readable(self):
+        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+        ids = [item["yt"] for row in cinema["rows"] for item in row["items"] if item.get("yt")]
+        self.assertEqual(len(ids), len(set(ids)))
+        articles = json.loads((ROOT / "data/barangel_articles.json").read_text(encoding="utf-8"))
+        article_ids = {x["id"] for x in articles}
+        self.assertTrue({"ba-african-civilizational-excellence", "ba-african-engineering-heritage", "ba-ubuntu-maat-technology", "ba-african-craft-industrial-design", "ba-shamayim-engineering-architecture"}.issubset(article_ids))
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("Read full barAngel article", media)
+        self.assertIn("BW.library.add({type,title", media)
+
 if __name__ == "__main__":
     unittest.main()
