@@ -389,10 +389,10 @@
   }
 
   function renderBoard(out) {
-    out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">${esc(S.plan.style || '')}</small></div>
+    out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">Target: ${S.runtime || 20}s · generated so far: ${S.scenes.reduce((sum,scene)=>sum+(Number(scene.durationSec)||0),0).toFixed(1)}s · ${esc(S.plan.style || '')}</small></div>
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
         <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid" ${s.img ? '' : 'disabled'}>${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
-        <small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
+        <small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
       <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export WebM</button><button class="btn gold" id="m-export-mp4" ${S.scenes.filter(s => s.vid).length >= 2 ? "" : "disabled"}>Export MP4</button></div><div id="m-reelbox"></div>`;
     out.onclick = async e => {
       const b = e.target.closest('[data-a]'); const sc = e.target.closest('[data-s]');
