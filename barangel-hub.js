@@ -26,7 +26,7 @@ function aiSpace(){
   '<section id="hb-agents"><h2>Free AI agents and AI spaces</h2>'+links(a.agents)+'</section>'+
   '<section id="hb-tools"><h2>Image generators</h2>'+links(a.image)+'<h2>Video generators</h2>'+links(a.video)+'<h2>Movie editors</h2>'+links(a.movie)+'</section></div>';
 }
-async async function makeImage(){
+async function makeImage(){
   const p=$('hb-ip').value.trim(); if(!p){toast('Describe the image first');return}
   const shape=$('hb-shape').value,aspect=shape==='1024x576'?'16:9':shape==='576x1024'?'9:16':'1:1',out=$('hb-img'),btn=document.querySelector('[data-hb-image]');
   if(btn)btn.disabled=true;
