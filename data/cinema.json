@@ -910,6 +910,44 @@
           "availability": "trailer"
         }
       ]
+    },
+    {
+      "name": "PeerTube cinema & production learning · 2025–2026",
+      "items": [
+        {
+          "title": "WING IT! · Blender Open Movie",
+          "year": 2023,
+          "genre": "Animated science-fiction comedy",
+          "note": "2023 · complete open animated short · Blender Studio · PeerTube player",
+          "synopsis": "An uptight engineer and an enthusiastic would-be pilot are launched into an out-of-control space shuttle. A complete short film, not merely a trailer.",
+          "url": "https://video.blender.org/w/pkDDcE7HiLU3UTGmRV1nJG",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Studio",
+          "kind": "video"
+        },
+        {
+          "title": "A glimpse into Flow · Blender Conference 2025",
+          "year": 2025,
+          "genre": "Animation production documentary",
+          "note": "2025 · 26-minute production breakdown · Blender Conference · PeerTube player",
+          "synopsis": "The artists behind Flow explain the film's real-time Eevee workflow, creative-technical decisions and production challenges. Educational behind-the-scenes session, not the feature film.",
+          "url": "https://video.blender.org/w/8d4P9XVfac8u1njK3WQMBk",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Conference",
+          "kind": "video"
+        },
+        {
+          "title": "Trophy Son · The journey of an animated short",
+          "year": 2025,
+          "genre": "Animation and 3D production lesson",
+          "note": "2025 · 35-minute production case study · Blender Conference · PeerTube player",
+          "synopsis": "A production breakdown covering a year-long animated short, custom Geometry Nodes tools and the design of a stylised 3D character. This is a making-of session, not the short film itself.",
+          "url": "https://video.blender.org/w/nkUXRsy2ZJnzniLSzfFcwv",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Conference",
+          "kind": "video"
+        }
+      ]
     }
   ],
   "reel": [
@@ -1029,6 +1067,36 @@
       "name": "African Cultural Landmarks · The Met",
       "url": "https://www.metmuseum.org/perspectives/bronze-casters-igun-street",
       "note": "Documentary shorts on living African craft and cultural heritage."
+    },
+    {
+      "name": "PeerTube · independent video network",
+      "url": "https://joinpeertube.org/instances",
+      "note": "Federated independent video servers. Wonder can play supported public PeerTube videos inside its player; each instance controls availability and embedding."
+    },
+    {
+      "name": "Internet Archive · Moving Images",
+      "url": "https://archive.org/details/movies",
+      "note": "Public digital archive with films, historical footage and documentaries. Wonder's in-app player supports archive.org item embeds; check the rights and item-level availability."
+    },
+    {
+      "name": "Vimeo · independent films and learning",
+      "url": "https://vimeo.com/",
+      "note": "Vimeo videos can play inside Wonder when the publisher enables embedding. Private, domain-restricted or unlisted videos may not work."
+    },
+    {
+      "name": "Dailymotion · documentaries and video",
+      "url": "https://www.dailymotion.com/",
+      "note": "Supports an embedded player and adaptive HLS/DASH delivery where the publisher and account permit it."
+    },
+    {
+      "name": "Wikimedia Commons · freely licensed video",
+      "url": "https://commons.wikimedia.org/wiki/Category:Videos",
+      "note": "Video files are freely licensed and can be played directly when the browser supports their WebM/Ogg format."
+    },
+    {
+      "name": "National Film Board of Canada · NFB",
+      "url": "https://www.nfb.ca/documentary/",
+      "note": "Thousands of documentaries and educational films. Use only the NFB-generated embed code when a title offers it; many films are region-limited or paid, so not all can be embedded in Wonder."
     }
   ],
   "classes": [
@@ -1056,6 +1124,31 @@
       "name": "National Film Board · Education",
       "url": "https://www.nfb.ca/education/",
       "note": "Film-based educational resources and classroom-ready documentary material."
+    },
+    {
+      "name": "MIT OpenCourseWare · engineering and science",
+      "url": "https://ocw.mit.edu/",
+      "note": "Free course materials, lecture videos, notes, problem sets and exams across engineering and science. Videos are playable through their permitted source embeds."
+    },
+    {
+      "name": "NPTEL · IIT engineering courses",
+      "url": "https://nptel.ac.in/courses",
+      "note": "University-level engineering and science video courses, with self-assessment and course materials."
+    },
+    {
+      "name": "OpenLearn · The Open University",
+      "url": "https://www.open.edu/openlearn/",
+      "note": "Free structured courses, including science, engineering, technology and practical learning."
+    },
+    {
+      "name": "Khan Academy · STEM lessons",
+      "url": "https://www.khanacademy.org/",
+      "note": "Structured video lessons and practice in mathematics, physics, chemistry and computing."
+    },
+    {
+      "name": "Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/",
+      "note": "Open engineering texts and learning materials for thermodynamics, fluid mechanics, materials and more."
     }
   ],
   "policy": {
