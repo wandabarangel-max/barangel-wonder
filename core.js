@@ -436,6 +436,16 @@
     if (home) BW.go('home');
   });
   BW.go = (name, sub) => {
+    // Centralise navigation cleanup so every doorway (drawer, bottom bar,
+    // cards and in-page links) leaves the same predictable page state.
+    if (window.BA_NAV && typeof window.BA_NAV.close === 'function') window.BA_NAV.close();
+    document.body.classList.remove('ba-nav-open');
+    const drawer = document.getElementById('ba-nav-drawer');
+    if (drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+    const menu = document.getElementById('ba-menu-button');
+    if (menu) menu.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('ba-topbar-hidden', 'ba-header-hidden');
+    if (window.BA_TOPBAR && typeof window.BA_TOPBAR.reveal === 'function') window.BA_TOPBAR.reveal();
     const h = '#' + name + (sub ? '/' + sub : '');
     if (location.hash !== h) history.pushState(null, '', h);
     route();
