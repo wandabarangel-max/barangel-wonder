@@ -128,14 +128,14 @@ class VideoOutputTests(unittest.TestCase):
         with patch.object(image, "http", side_effect=replies) as request, \
              patch.object(image, "check", side_effect=lambda value: value), \
              patch.object(image, "key_of", return_value="test-key"), \
-             patch.object(image, "_download", return_value=self.PNG), \
+             patch.object(image, "_download", return_value=ImageOutputTests.PNG), \
              patch.object(image.time, "sleep"):
             result = image.fal_queue_image(rec, "Afrofuturist engineering hero", "16:9")
         body = request.call_args_list[0].kwargs["json"]
         self.assertEqual(body["aspect_ratio"], "16:9")
         self.assertEqual(body["resolution"], "2K")
         self.assertEqual(body["thinking_level"], "medium")
-        self.assertEqual(result, self.PNG)
+        self.assertEqual(result, ImageOutputTests.PNG)
 
 
 if __name__ == "__main__":
