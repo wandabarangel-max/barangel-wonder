@@ -418,5 +418,5 @@
   var observer = new MutationObserver(function () { decorate(); });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); });
   else { observer.observe(doc.body, { childList: true, subtree: true }); decorate(); }
-  window.WONDER_MEDIA_EXPERIENCE = { version: '1.1.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open, findImage: onlineImage };
+  window.WONDER_MEDIA_EXPERIENCE = { version: '1.2.0', decorate: decorate, openPlayer: showPlayer, openBrowser: BW.browser.open, findImage: onlineImage };
 })();
