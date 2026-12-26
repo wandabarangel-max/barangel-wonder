@@ -406,7 +406,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
         self.assertIn("app.js?v=12", index)
-        self.assertIn("bw-v130", worker)
+        self.assertIn("bw-v131", worker)
 
 
     def test_wonder_chat_fullscreen_mode_is_route_driven_and_keeps_navigation(self):
