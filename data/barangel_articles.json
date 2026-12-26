@@ -543,5 +543,23 @@
       "patents",
       "barAngel"
     ]
+  },
+  {
+    "id": "ba-african-animation-engineering-pipeline",
+    "title": "African Animation and the Engineering of Imagined Worlds",
+    "category": "African Cinema & Afrofuturism",
+    "source": "barAngel Editorial",
+    "url": "https://studio.blender.org/films/",
+    "summary": "A practical barAngel guide to African animation, open movie pipelines, character design, modelling, rigging, simulation, rendering and original Afrofuturist production.",
+    "body": "Animation is engineering joined to storytelling. A finished film depends on concept art, research, script, storyboards, layout, modelling, topology, materials, rigging, keyframe animation, simulation, lighting, rendering, compositing, sound and editing. Each stage is a craft and a technical discipline.\\n\\nAfrican animation is developing across many styles and countries. Kizazi Moto: Generation Fire brought together ten science-fiction and fantasy shorts from creators in Egypt, Kenya, Nigeria, South Africa, Uganda and Zimbabwe, including Raymond Malinga's Ugandan short Herderboy and Shofela Coker's Nigerian short Moremi. YouNeek Studios and Anthill Studios have also developed Nigerian animation such as Malika: Warrior Queen. These projects deserve to be studied as African creative and technical production, not only as imported entertainment.\\n\\nFor practical learning, Blender Studio's open movies provide a production reference library. Study Wing It! for mechanical invention and visual comedy; Charge for energy scarcity and cinematic world-building; Sprite Fright for character and environment art; Coffee Run for stylized rendering; and Spring for atmosphere, lighting and visual effects. Blender's films page links to production assets and behind-the-scenes work. Check each project's exact licence before reusing assets.\\n\\nbarAngel's production pathway: develop an African story world; research its cultural and technical setting; create character and environment sheets; storyboard; model and rig; animate; simulate machinery, cloth and particles; light and render; edit and score; test the story with viewers; publish with correct credits and licences. Build original African animation that carries wisdom, beauty, engineering imagination and excellence.",
+    "approved": true,
+    "tags": [
+      "African animation",
+      "Afrofuturism",
+      "Blender",
+      "engineering",
+      "film production",
+      "barAngel"
+    ]
   }
 ]
