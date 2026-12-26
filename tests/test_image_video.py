@@ -79,5 +79,33 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("Direct prompt fallback · reference analysis unavailable", source)
 
 
+    def test_fal_kling_uses_documented_reference_field_and_requested_duration(self):
+        rec = {"base_url": "https://queue.fal.run", "model": "kling/v4.5-preview/text-to-video",
+               "key_env": "FAL_KEY", "extra": {"i2v_model": "kling/v4.5-preview/image-to-video",
+               "image_field": "start_image_url", "duration_field": "duration", "max_duration": 45}}
+        class Reply:
+            def json(self):
+                return {"status_url": "https://queue.fal.run/status/1",
+                        "response_url": "https://queue.fal.run/result/1"}
+        with patch.object(video, "http", return_value=Reply()) as request, \
+             patch.object(video, "check", side_effect=lambda value: value), \
+             patch.object(video, "key_of", return_value="test-key"), \
+             patch.object(video, "_poll", return_value="https://cdn.test/clip.mp4"):
+            result = video.fal_video(rec, "A cinematic African city", "https://cdn.test/start.jpg",
+                                     {"duration": 20})
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["start_image_url"], "https://cdn.test/start.jpg")
+        self.assertEqual(body["duration"], 20)
+        self.assertEqual(result, "https://cdn.test/clip.mp4")
+
+    def test_studio_exposes_clip_and_feature_film_runtime_controls(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn('id="s-duration"', source)
+        self.assertIn('id="m-runtime"', source)
+        self.assertIn("duration: 10", source)
+        self.assertIn("duration:Number($('#s-duration',root)?.value||5)", source)
+        self.assertIn("generated so far:", source)
+
+
 if __name__ == "__main__":
     unittest.main()
