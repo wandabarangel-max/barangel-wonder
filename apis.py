@@ -117,7 +117,7 @@ DEFAULT_APIS = [
        "google/nano-banana-2.1", "FAL_KEY",
        extra={"i2i_model": "fal-ai/gemini-3.1-flash-image-preview/edit", "aspect_field": "aspect_ratio",
               "image_field": "image_urls", "image_field_list": True, "resolution": "2K",
-              "output_format": "png", "thinking_level": "medium", "num_images": 1},
+              "output_format": "png", "num_images": 1},
        note="Nano Banana 2.1 text-to-image; Gemini 3.1 Flash Image Preview reference-edit endpoint; up to 4K; paid; requires FAL_KEY"),
     _a("replicate-image", "Replicate FLUX", "image", "replicate_image", "https://api.replicate.com/v1",
        "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
