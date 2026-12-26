@@ -229,7 +229,7 @@
   // Every slot resolves to a known asset and BW.img supplies a visible fallback on load failure.
   BW.images = {
     'hero-tech': 'hero-tech.jpg',
-    'home-hero': 'assets/cinema/hero-home.jpg',
+    'home-hero': 'supercar-metropolis-39883511352cdb34.webp',
     'wonder-ai': 'wonder-ai.jpg',
     'barangel-lab': 'barangel-lab.jpg',
     'afro-supercar': 'afro-supercar.jpg',
