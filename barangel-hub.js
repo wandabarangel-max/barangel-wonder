@@ -8,7 +8,7 @@ const sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
 const ext=(u,inner,cls)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>';
 const links=a=>'<div class="hb-grid">'+a.map(x=>ext(x.url,'<strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small>','hb-card')).join('')+'</div>';
 let data=null;
-const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[],movie_sites:[],picks:[],themes:[]}));
+const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[],themes:[]}));
 const toast=m=>BW.toast&&BW.toast(m);
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){return false}}
 const imageUrl=(p,w,h,seed)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(p.slice(0,900))+'?width='+w+'&height='+h+'&seed='+seed;
@@ -96,16 +96,42 @@ function freeCourses(){
 /* ---------- Free movies (Internet Archive public-domain and archive collections) ---------- */
 const SHELVES=[['Classics','collection:(feature_films) AND licenseurl:(*publicdomain*)'],['Cartoons','collection:(classic_cartoons)'],['Silent films','collection:(silent_films)'],['Documentaries','collection:(prelinger)']];
 let shelf=0,movieToken=0;
-function movies(sub){
+let cine=null,reelTimer=null;
+async function movies(sub){
+  cine=cine||await BW.data('cinema',{rows:[],reel:[]});
+  clearInterval(reelTimer);
   const found=/^watch:([\w.\-]+)$/.exec(sub||'');
-  $('v-movies').innerHTML='<div class="hb">'+hubNav('movies')+'<header class="hb-head"><span>FREE MOVIES</span><h1>Search and watch</h1><p>Plays films from the Internet Archive. Check an item\'s rights before reusing it.</p></header><div id="hb-player"></div><section><h2>barAngel picks</h2><p class="hb-note">Openly licensed Blender films chosen for courage, craft and wonder.</p><div class="hb-grid">'+(data.picks||[]).map((m,i)=>'<button type="button" class="hb-card hb-pick" data-hb-pick="'+i+'"><span class="hb-art" aria-hidden="true">▶</span><strong>'+esc(m.title)+'</strong><small>'+esc(m.tag)+'</small></button>').join('')+'</div></section><section><h2>barAngel originals</h2><p class="hb-note">African Wonder: The Liberation Saga and more from barAngel. Videos from the barAngel channel.</p><div class="hb-videos"><figure><iframe loading="lazy" title="barAngel channel videos" src="https://www.youtube.com/embed/videoseries?list=UUw4Z3WORwen6IkGXq_Xv8aw" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure></div></section><h2>Search the film library</h2><div class="hb-chips">'+(data.themes||[]).map(t=>'<button type="button" data-hb-theme="'+esc(t[1])+'">'+esc(t[0])+'</button>').join('')+'</div><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title, actor or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div><section><h2>More free movie sites</h2>'+links(data.movie_sites||[])+'</section></div>';
+  const card=(m,r,i)=>{
+    const art=m.yt?'https://i.ytimg.com/vi/'+m.yt+'/hqdefault.jpg':m.art||'';
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'"><span class="cn-shot'+(art?'':' cn-poster')+'">'+(art?'<img loading="lazy" alt="" src="'+esc(art)+'">':'<b>'+esc(m.title)+'</b><em>barAngel cinema</em>')+'<i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+  };
+  $('v-movies').innerHTML='<div class="hb cn">'+
+  '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA</span><h1>Watch. Learn. Imagine.</h1><p>Documentaries, African futures and adventures, inside Wonder.</p><button type="button" class="hb-btn" data-hb-trailer>▶ barAngel trailer</button></div></header>'+
+  '<div id="hb-player" class="cn-player" aria-live="polite"></div>'+
+  '<nav class="hb-chips">'+cine.rows.map((r,i)=>'<button type="button" data-hb-jump="cn-'+i+'">'+esc(r.name)+'</button>').join('')+'<button type="button" data-hb-jump="cn-library">Film library</button></nav>'+
+  cine.rows.map((r,i)=>'<section id="cn-'+i+'"><h2>'+esc(r.name)+'</h2><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j)).join('')+'</div></section>').join('')+
+  '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
+  '<p class="hb-note">Videos belong to their publishers and can be removed by them. Blender films are by Blender Studio, openly licensed (CC BY).</p>'+hubNav('movies')+'</div>';
   if(found)watch(found[1]);
   films('');
 }
-function watch(id){
-  const u=encodeURIComponent(id);
-  $('hb-player').innerHTML='<div class="hb-videos"><figure><iframe title="Film player" src="https://archive.org/embed/'+u+'" allow="fullscreen" allowfullscreen></iframe><figcaption>'+ext('https://archive.org/details/'+u,'Details and rights ↗','hb-btn')+'<button type="button" class="hb-btn" data-hb-about="'+esc(id)+'">Ask Wonder about it</button></figcaption></figure></div>';
-  window.scrollTo(0,0);
+function show(src,title,note){
+  clearInterval(reelTimer);
+  const p=$('hb-player');
+  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small><button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function play(key){
+  const [r,i]=key.split(':').map(Number),m=cine.rows[r].items[i];
+  show(m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1',m.title,m.note);
+}
+function watch(id){show('https://archive.org/embed/'+encodeURIComponent(id),id.replace(/[_-]+/g,' '),'Internet Archive')}
+function trailer(){
+  clearInterval(reelTimer);
+  const p=$('hb-player'),reel=cine.reel;if(!reel.length)return;let i=0;
+  const frame=()=>{const [img,h,t]=reel[i];p.innerHTML='<figure class="cn-reel"><img src="'+esc(img)+'" alt=""><figcaption><b>'+esc(h)+'</b><span>'+esc(t)+'</span></figcaption></figure><div class="cn-now"><button type="button" class="hb-btn" data-hb-close>Close trailer</button></div>'};
+  frame();p.scrollIntoView({behavior:'smooth'});
+  reelTimer=setInterval(()=>{if(!p.isConnected||!p.querySelector('.cn-reel'))return clearInterval(reelTimer);i=(i+1)%reel.length;frame()},4000);
 }
 async function films(q){
   const out=$('hb-films'),mine=++movieToken;if(!out)return;
@@ -117,7 +143,7 @@ async function films(q){
     const docs=(await r.json()).response.docs;
     if(mine!==movieToken||!out.isConnected)return;
     out.innerHTML=docs.length?'<div class="hb-grid">'+docs.map(d=>'<button type="button" class="hb-card" data-hb-watch="'+esc(d.identifier)+'"><img class="hb-poster" loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(d.identifier)+'"><strong>'+esc(d.title||d.identifier)+'</strong><small>'+esc(d.year||'')+'</small></button>').join('')+'</div>':'<p class="hb-note">Nothing found on this shelf. Try another word or shelf.</p>';
-  }catch(_){if(mine===movieToken)out.innerHTML='<p class="hb-note">The film library did not answer. '+ext('https://archive.org/details/feature_films','Browse it on archive.org ↗','hb-link')+'</p>'}
+  }catch(_){if(mine===movieToken)out.innerHTML='<p class="hb-note">The film library did not answer. Tap a shelf to try again.</p>'}
 }
 
 /* One row that links every part of Wonder together. */
@@ -159,10 +185,11 @@ document.addEventListener('click',async e=>{
     const w=window.open(q&&x.q?x.q+encodeURIComponent(q.slice(0,1500)):x.url,'_blank');if(w)w.opener=null;
     if(q){sset('ba_prompt',q);if(await copy(q))toast('Question copied')}
   }else if((b=at('[data-hb-watch]')))watch(b.dataset.hbWatch);
-  else if((b=at('[data-hb-pick]'))){const m=data.picks[Number(b.dataset.hbPick)],u='https://video.blender.org/';$('hb-player').innerHTML='<div class="hb-videos"><figure><iframe title="'+esc(m.title)+'" src="'+u+'videos/embed/'+m.id+'" allow="fullscreen" allowfullscreen></iframe><figcaption>'+esc(m.title)+' · Blender Studio<br>'+ext(u+'w/'+m.id,'Watch page and licence ↗','hb-btn')+'</figcaption></figure></div>';$('hb-player').scrollIntoView({behavior:'smooth'})}
-  else if((b=at('[data-hb-theme]'))){$('hb-mq').value=b.dataset.hbTheme;films(b.dataset.hbTheme);$('hb-films').scrollIntoView({behavior:'smooth'})}
+  else if((b=at('[data-hb-play]')))play(b.dataset.hbPlay);
+  else if(at('[data-hb-trailer]'))trailer();
+  else if(at('[data-hb-close]')){clearInterval(reelTimer);$('hb-player').innerHTML=''}
   else if((b=at('[data-hb-shelf]'))){shelf=Number(b.dataset.hbShelf);films($('hb-mq').value)}
-  else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask('Tell me about the film with Internet Archive identifier "'+b.dataset.hbAbout+'". Say if you are not sure which film it is.')}
+  else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask('Tell me about the film or documentary "'+b.dataset.hbAbout+'" and what an engineering student can learn from it. Say if you are not sure which one it is.')}
   else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(at('[data-hb-image]'))makeImage();
   else if(at('[data-hb-movie]'))makeMovie();
@@ -178,6 +205,9 @@ BW.views.aispace=view(aiSpace);
 BW.views.freecourses=view(freeCourses);
 BW.views.faith=view(faith);
 BW.views.movies=view(movies);
+/* Stop playback when leaving the cinema. */
+if($('v-movies'))new MutationObserver(leaveCinema).observe($('v-movies'),{attributes:true,attributeFilter:['class']});
+function leaveCinema(){const p=$('hb-player');if(p&&p.firstChild&&!$('v-movies').classList.contains('on')){clearInterval(reelTimer);p.innerHTML=''}}
 /* Doorways from the existing media pages. */
 ['mediahub'].forEach(name=>{const v=BW.views[name];if(!v)return;const show=v.show;v.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-'+name);if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch public-domain films and cartoons</span></button>')};setTimeout(add,60);if(r&&r.then)r.then(add);return r}});
 

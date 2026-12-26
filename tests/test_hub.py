@@ -12,7 +12,7 @@ def test_hub_is_wired():
 
 def test_hub_links_are_https():
     hub = json.loads((ROOT / "data/hub.json").read_text())
-    rows = sum(hub["ai"].values(), []) + hub["courses"] + hub["original"] + hub["study"] + hub["texts"] + hub["lw_links"] + hub["movie_sites"]
+    rows = sum(hub["ai"].values(), []) + hub["courses"] + hub["original"] + hub["study"] + hub["texts"] + hub["lw_links"]
     for row in rows:
         assert row["url"].startswith("https://") or "collections.imj.org.il" in row["url"]
 
@@ -20,3 +20,16 @@ def test_hub_links_are_https():
 def test_bible_is_the_default_tab():
     source = (ROOT / "barangel-hub.js").read_text()
     assert "?sub:'bible'" in source
+
+
+def test_cinema_plays_inside_the_app():
+    cinema = json.loads((ROOT / "data/cinema.json").read_text())
+    for row in cinema["rows"]:
+        for item in row["items"]:
+            assert {"yt", "list", "blender"} & item.keys() and "url" not in item
+    for image, _, _ in cinema["reel"]:
+        assert (ROOT / image).is_file()
+
+
+def test_only_the_chosen_wonder_panel_shows():
+    assert "#v-wonder .wgrid>.wpane:not(.on){display:none!important}" in (ROOT / "barangel-pure.css").read_text()

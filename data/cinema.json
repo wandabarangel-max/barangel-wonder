@@ -1,0 +1,264 @@
+{
+ "rows": [
+  {
+   "name": "AI documentaries",
+   "items": [
+    {
+     "yt": "d95J8yzvjbQ",
+     "title": "The Thinking Game",
+     "note": "Google DeepMind \u00b7 feature documentary"
+    },
+    {
+     "yt": "WXuK6gekU1Y",
+     "title": "AlphaGo - The Movie",
+     "note": "Google DeepMind \u00b7 feature documentary"
+    },
+    {
+     "yt": "Le122vas9aM",
+     "title": "The race for AI supremacy",
+     "note": "DW documentary"
+    }
+   ]
+  },
+  {
+   "name": "Engineering and megaprojects",
+   "items": [
+    {
+     "yt": "nIqYoXmyXp4",
+     "title": "Remarkable Engineering",
+     "note": "Megaprojects documentary"
+    },
+    {
+     "yt": "k5EEXDbt2NA",
+     "title": "Incredible Engineering",
+     "note": "Enormous construction"
+    },
+    {
+     "yt": "P6KH70AwiXk",
+     "title": "Extreme Construction",
+     "note": "Impossible megaprojects"
+    }
+   ]
+  },
+  {
+   "name": "Space and the heavens",
+   "items": [
+    {
+     "yt": "uSMGENDH_QI",
+     "title": "Cosmic Dawn",
+     "note": "NASA \u00b7 the James Webb telescope"
+    }
+   ]
+  },
+  {
+   "name": "African inventors",
+   "items": [
+    {
+     "yt": "crjU5hu2fag",
+     "title": "How I harnessed the wind",
+     "note": "William Kamkwamba \u00b7 TED talk"
+    },
+    {
+     "yt": "G8yKFVPOD6o",
+     "title": "How I built a windmill",
+     "note": "William Kamkwamba \u00b7 TED talk"
+    }
+   ]
+  },
+  {
+   "name": "Afrofuturism and African sci-fi",
+   "items": [
+    {
+     "yt": "CqEim54x_ns",
+     "title": "Mikolo",
+     "note": "Fantasy adventure feature \u00b7 rated PG-13 \u00b7 BlackTreeTV"
+    },
+    {
+     "yt": "IlR7l_B86Fc",
+     "title": "Pumzi",
+     "note": "Wanuri Kahiu \u00b7 East African future"
+    },
+    {
+     "yt": "bjZ2e3QIAKI",
+     "title": "Afrofuturism",
+     "note": "Animated short"
+    },
+    {
+     "list": "PLe6HRcYEjeMI",
+     "title": "The Rise of Africa",
+     "note": "Sci-fi drama series",
+     "art": "assets/cinema/kingdom-web.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Sci-fi shorts",
+   "items": [
+    {
+     "yt": "xJhC263Rj9k",
+     "title": "Query",
+     "note": "DUST \u00b7 an AI story"
+    },
+    {
+     "yt": "5ex-TziGcfA",
+     "title": "Planet",
+     "note": "DUST \u00b7 year 2730"
+    },
+    {
+     "yt": "G_6bj8NoX_w",
+     "title": "Void",
+     "note": "DUST \u00b7 synthetic humans"
+    },
+    {
+     "list": "PL2X2odndvaIc145J7IBL2T-rN1y-gl9-_",
+     "title": "DUST collection",
+     "note": "Many short films",
+     "art": "assets/cinema/shamayim.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Animated adventures",
+   "items": [
+    {
+     "blender": "2PcJe5aZqozRvH7MJ8BTmC",
+     "title": "Sintel",
+     "note": "Courage and quest"
+    },
+    {
+     "blender": "hs1zJY8mdr3iH2JNmxpeGV",
+     "title": "Tears of Steel",
+     "note": "Machines and sci-fi"
+    },
+    {
+     "blender": "8B5QmoLSS3mWJ4fmZZu3Ye",
+     "title": "Spring",
+     "note": "Mountain spirit"
+    },
+    {
+     "blender": "1AKMruUNPJQQQ4bvtHYVZQ",
+     "title": "Charge",
+     "note": "Power and action"
+    },
+    {
+     "blender": "4pSeQCu9XXz9wWMh5gTNMf",
+     "title": "Singularity",
+     "note": "Space adventure"
+    },
+    {
+     "blender": "wfW3bDTkUhQKRnEfT9Wpeq",
+     "title": "Cosmos Laundromat",
+     "note": "Wonder"
+    },
+    {
+     "blender": "pkDDcE7HiLU3UTGmRV1nJG",
+     "title": "Wing It!",
+     "note": "Launch day comedy"
+    },
+    {
+     "blender": "8KerEHuf8qyGtCVoAoEdzQ",
+     "title": "Hero",
+     "note": "Animated action"
+    }
+   ]
+  },
+  {
+   "name": "Family shorts",
+   "items": [
+    {
+     "blender": "mziZQzmf95pGMSqk7BPZvi",
+     "title": "Sprite Fright",
+     "note": "Forest comedy-horror \u00b7 older children"
+    },
+    {
+     "blender": "xymLD6rkpHNug3fzzMyhmZ",
+     "title": "Coffee Run",
+     "note": "Life's journey"
+    },
+    {
+     "blender": "pAQiVCgv2CsLg79KKXUoMw",
+     "title": "Big Buck Bunny",
+     "note": "Cartoon"
+    },
+    {
+     "blender": "rhMeBiBURa2KgsAfkC6kda",
+     "title": "Elephants Dream",
+     "note": "Surreal journey"
+    },
+    {
+     "blender": "x3QKwgFXGZQ7yvCTD2wHJA",
+     "title": "Caminandes: Gran Dillama",
+     "note": "Cartoon"
+    },
+    {
+     "blender": "dnayqfMS4PAE9pSZ3kyVUb",
+     "title": "Glass Half",
+     "note": "Cartoon"
+    }
+   ]
+  },
+  {
+   "name": "How films are made",
+   "items": [
+    {
+     "blender": "e6GZbnEzN3psna92oSFMDb",
+     "title": "Making of Sintel",
+     "note": "Behind the scenes"
+    },
+    {
+     "blender": "rJH1ZsahbNi6MzJNFTH9cE",
+     "title": "Making of Charge",
+     "note": "Behind the scenes"
+    },
+    {
+     "blender": "pT59NDdBRLHX3zmnvGNm9c",
+     "title": "Making of Singularity",
+     "note": "Behind the scenes"
+    },
+    {
+     "blender": "b3NFGS1Un3X8359xBz9q6E",
+     "title": "Making of Caminandes",
+     "note": "Behind the scenes"
+    }
+   ]
+  },
+  {
+   "name": "barAngel originals",
+   "items": [
+    {
+     "list": "UUw4Z3WORwen6IkGXq_Xv8aw",
+     "title": "barAngel channel",
+     "note": "Videos from barAngel",
+     "art": "assets/cinema/review.jpg"
+    }
+   ]
+  }
+ ],
+ "reel": [
+  [
+   "assets/cinema/review.jpg",
+   "barAngel",
+   "Engineering a better tomorrow"
+  ],
+  [
+   "assets/cinema/agritech.jpg",
+   "barAngel Technology",
+   "Smart farming, driven by nature"
+  ],
+  [
+   "assets/cinema/shamayim.jpg",
+   "Shamayim Universe",
+   "Imagination becomes invention"
+  ],
+  [
+   "assets/cinema/kingdom-web.jpg",
+   "barAngel Kingdom",
+   "Where innovation meets prosperity"
+  ],
+  [
+   "assets/cinema/review-blue.jpg",
+   "Africa rising",
+   "Dream. Innovate. Transform."
+  ]
+ ]
+}
