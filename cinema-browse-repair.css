@@ -1,0 +1,40 @@
+/* Cinema browsing repair — additive overrides; preserves existing catalogue and playback. */
+#v-movies .cn-toolbar{
+  position:relative!important;top:auto!important;inset:auto!important;z-index:1!important;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  margin:14px 0 22px;padding:12px;
+  border:1px solid rgba(218,181,94,.28);border-radius:16px;
+  background:linear-gradient(135deg,rgba(16,24,38,.96),rgba(18,13,29,.94));
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+#v-movies .cn-search-label{display:block;font-size:.76rem;font-weight:750;letter-spacing:.08em;color:#e8ca7c}
+#v-movies #cn-search{width:100%;min-width:0;box-sizing:border-box;margin:0;padding:12px 14px;border:1px solid rgba(222,190,117,.38);border-radius:11px;background:#080e19;color:#fff;font:inherit}
+#v-movies .cn-filterbar{
+  display:flex;flex-wrap:nowrap;gap:8px;max-width:100%;overflow-x:auto;overflow-y:hidden;
+  padding:2px 2px 9px;overscroll-behavior-x:contain;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x;
+}
+#v-movies .cn-filterbar button{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:8px 13px;border:1px solid rgba(220,183,102,.38);border-radius:999px;background:#151d2b;color:#eee2c5;font-size:.78rem}
+#v-movies .cn-filterbar button[aria-pressed="true"]{background:linear-gradient(135deg,#f1d58c,#c99b42);border-color:#f4dc9e;color:#17120b;font-weight:800}
+#v-movies .cn-shelf{margin:26px 0 30px;scroll-margin-top:16px}
+#v-movies .cn-shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+#v-movies .cn-shelf-head h2{margin:0;color:#f0d58f;font-size:clamp(1.05rem,2.4vw,1.35rem)}
+#v-movies .cn-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:13px;align-items:start}
+#v-movies .cn-card{display:flex;min-width:0;flex-direction:column;gap:6px;padding:0 0 10px;overflow:hidden;text-align:left;border:1px solid rgba(218,181,94,.24);border-radius:13px;background:linear-gradient(160deg,#172235,#0c111c);color:#f6f0e3;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#v-movies .cn-card:hover,#v-movies .cn-card:focus-visible{transform:translateY(-3px);border-color:#d9b45e;box-shadow:0 10px 24px #0007;outline:none}
+#v-movies .cn-shot{display:block;position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;background:#111a2a}
+#v-movies .cn-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+#v-movies .cn-card:hover .cn-shot img{transform:scale(1.035)}
+#v-movies .cn-shot>i{position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:34px;height:34px;border:1px solid #f3d68e;border-radius:50%;background:#090d17df;color:#f3d68e;font-style:normal}
+#v-movies .cn-tag{margin:4px 10px 0;color:#e4c575;font-size:.62rem;font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#v-movies .cn-card strong{margin:0 10px;font-size:.9rem;line-height:1.3}
+#v-movies .cn-card small{display:-webkit-box;margin:0 10px;overflow:hidden;color:#bdc4d0;font-size:.72rem;line-height:1.45;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#v-movies .cn-player{scroll-margin-top:12px;margin:18px 0 22px}
+#v-movies .cn-player:empty{display:none}
+#v-movies .cn-player iframe{display:block;width:100%;aspect-ratio:16/9;min-height:210px;border:0;border-radius:14px;background:#03060b}
+#v-movies .cn-quick-links{position:relative!important;top:auto!important;z-index:auto!important;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:8px 0 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#v-movies .cn-quick-links button{flex:0 0 auto}
+#v-movies .cn-card[hidden],#v-movies .cn-shelf[hidden]{display:none!important}
+@media(min-width:760px){#v-movies .cn-toolbar{grid-template-columns:minmax(190px,.38fr) minmax(0,1fr);align-items:center}#v-movies .cn-search-label{grid-column:1}#v-movies #cn-search{grid-column:1}#v-movies .cn-filterbar{grid-column:2;grid-row:1/3}}
+@media(max-width:520px){#v-movies .cn-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-movies .cn-card{border-radius:11px}#v-movies .cn-card strong{font-size:.83rem}#v-movies .cn-card small{font-size:.68rem}#v-movies .cn-toolbar{padding:10px}#v-movies .cn-player iframe{min-height:190px}}
+@media(prefers-reduced-motion:reduce){#v-movies .cn-card,#v-movies .cn-shot img{transition:none}}
