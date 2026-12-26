@@ -58,7 +58,7 @@
       el.innerHTML = `
         <div id="bannerbox"></div>
         <div class="hero">
-          ${BW.img('hero-tech', 'barAngel', 'hero-img')}
+          ${BW.img('home-hero', 'barAngel Shamayim Universe', 'hero-img')}
           <div class="hero-in">
             <div class="kick">${esc(site.title)}</div>
             <h1 class="gold">barAngel</h1>

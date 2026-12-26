@@ -571,6 +571,34 @@
       "note": "Find more free certificates",
       "tag": "Directory",
       "art": "assets/brand/power-path.jpg"
+    },
+    {
+      "name": "SWAYAM",
+      "url": "https://swayam.gov.in/",
+      "note": "National online courses; exams may charge",
+      "tag": "Engineering",
+      "art": "assets/brand/power-path.jpg"
+    },
+    {
+      "name": "LibreTexts Engineering",
+      "url": "https://eng.libretexts.org/",
+      "note": "Open engineering textbooks",
+      "tag": "Textbooks",
+      "art": "assets/brand/power-transmission-atlas.jpg"
+    },
+    {
+      "name": "OpenStax",
+      "url": "https://openstax.org/",
+      "note": "Free peer-reviewed textbooks for maths and physics",
+      "tag": "Textbooks",
+      "art": "assets/brand/matter-to-ai.jpg"
+    },
+    {
+      "name": "PhET Simulations",
+      "url": "https://phet.colorado.edu/",
+      "note": "Interactive physics and maths simulations",
+      "tag": "Practice",
+      "art": "assets/brand/thermal-sciences.jpg"
     }
   ],
   "original": [

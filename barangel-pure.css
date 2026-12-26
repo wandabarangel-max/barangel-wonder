@@ -110,3 +110,32 @@ body.wonder-expanded #v-wonder #ba-chat-close{display:grid!important}
 #v-movies .cn-civ p{font-size:.84rem;line-height:1.55;color:#e7e7e7}
 #v-movies .cn-civ:focus-within{outline:2px solid #e7c66b;outline-offset:2px}
 @media(max-width:520px){#v-movies .cn-civilization-grid{grid-template-columns:1fr}#v-movies .cn-civilization-atlas{border-radius:14px}}
+
+/* Posters and labels on picture-less cards */
+.bap-poster{display:block;position:relative;flex:0 0 auto;width:100%;height:118px;margin:0 0 10px;border-radius:12px;background:#140c33 center/cover no-repeat;border:1px solid rgba(246,201,90,.35);grid-column:1/-1;box-sizing:border-box}
+.bap-poster i{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(9,6,32,.88);color:#f6c95a;font:600 .68rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+
+/* Home hero: show the artwork clearly on phones, text below it */
+@media(max-width:640px){
+  #v-home .hero{display:flex;flex-direction:column;min-height:0}
+  #v-home .hero-img{position:static!important;height:250px!important;min-height:0!important;object-fit:cover;object-position:center top;border-radius:inherit}
+  #v-home .hero:before,#v-home .hero:after{display:none}
+}
+
+/* Cinema search: compact and follows the screen */
+#v-movies .cn-toolbar{top:62px;margin:8px 0;padding:6px 8px;border-radius:14px;transition:top .2s}
+body.ba-topbar-hidden #v-movies .cn-toolbar{top:4px}
+#v-movies .cn-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v-movies #cn-search{padding:8px 12px;margin:0}
+#v-movies .cn-filterbar{padding-top:6px;gap:6px;scrollbar-width:none}
+#v-movies .cn-filterbar button{padding:4px 10px;font-size:.78rem}
+#v-movies .cn-shelf,#v-movies section{scroll-margin-top:150px}
+
+.hb input[type=radio],.hb input[type=checkbox]{width:auto;margin:0}
+
+/* University level posters */
+.bap-level{display:block;position:relative;height:170px;margin:8px 0 14px;border-radius:16px;overflow:hidden;border:1px solid rgba(246,201,90,.4)}
+.bap-level img{width:100%;height:100%;object-fit:cover}
+.bap-level figcaption{position:absolute;inset:auto 0 0 0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,4,20,.94));color:#fff0bd}
+.bap-level b{display:block;font-size:1.05rem}.bap-level small{color:#fff}
+#v-movies .cn-tag{display:block;margin:6px 0 2px;font:600 .66rem system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#f6c95a}

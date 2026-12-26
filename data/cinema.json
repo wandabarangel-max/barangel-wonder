@@ -960,7 +960,8 @@
           "url": "https://video.blender.org/w/pkDDcE7HiLU3UTGmRV1nJG",
           "platform": "peertube",
           "source": "PeerTube · Blender Studio",
-          "kind": "video"
+          "kind": "video",
+          "blender": "pkDDcE7HiLU3UTGmRV1nJG"
         },
         {
           "title": "A glimpse into Flow · Blender Conference 2025",
@@ -971,7 +972,8 @@
           "url": "https://video.blender.org/w/8d4P9XVfac8u1njK3WQMBk",
           "platform": "peertube",
           "source": "PeerTube · Blender Conference",
-          "kind": "video"
+          "kind": "video",
+          "blender": "8d4P9XVfac8u1njK3WQMBk"
         },
         {
           "title": "Trophy Son · The journey of an animated short",
@@ -982,7 +984,8 @@
           "url": "https://video.blender.org/w/nkUXRsy2ZJnzniLSzfFcwv",
           "platform": "peertube",
           "source": "PeerTube · Blender Conference",
-          "kind": "video"
+          "kind": "video",
+          "blender": "nkUXRsy2ZJnzniLSzfFcwv"
         }
       ]
     },
