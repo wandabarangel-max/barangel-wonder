@@ -985,6 +985,277 @@
           "kind": "video"
         }
       ]
+    },
+    {
+      "name": "African feature films · cinema, myth and modern life",
+      "items": [
+        {
+          "yt": "2Tktsd2-dKA",
+          "title": "Mami Wata",
+          "year": 2023,
+          "genre": "Nigerian fantasy feature",
+          "note": "Nigeria · 107 min · C.J. 'Fiery' Obasi · official trailer; full feature through listed distributors",
+          "poster": "https://i.ytimg.com/vi/2Tktsd2-dKA/maxresdefault.jpg",
+          "source": "https://cjobasi.com/mami-wata/",
+          "url": "https://trigon-film.org/en/films/mami-wata/",
+          "kind": "feature_film",
+          "availability": "Distributor streaming/rental; access and price vary by region",
+          "synopsis": "A visually striking black-and-white Nigerian fantasy drawing on West African water folklore, community, power and intergenerational change."
+        },
+        {
+          "yt": "vhcXyK8s-io",
+          "title": "Atlantics (Atlantique)",
+          "year": 2019,
+          "genre": "Senegalese supernatural drama feature",
+          "note": "Senegal · 104 min · Mati Diop · official Netflix trailer; full feature on Netflix where available",
+          "poster": "https://i.ytimg.com/vi/vhcXyK8s-io/maxresdefault.jpg",
+          "source": "https://www.netflix.com/title/81082007",
+          "kind": "feature_film",
+          "availability": "Subscription; catalogue varies by region",
+          "synopsis": "A Dakar-set story of love, labour, migration and the supernatural, winner of the Cannes Grand Prix."
+        },
+        {
+          "yt": "2l7gC3fa3m0",
+          "title": "The Burial of Kojo",
+          "year": 2018,
+          "genre": "Ghanaian magical-realist feature",
+          "note": "Ghana · 80 min · Blitz Bazawule · official trailer; full film distributor page",
+          "poster": "https://i.ytimg.com/vi/2l7gC3fa3m0/maxresdefault.jpg",
+          "source": "https://arraynow.com/project/the-burial-of-kojo/",
+          "url": "https://arraynow.com/project/the-burial-of-kojo/",
+          "kind": "feature_film",
+          "availability": "ARRAY NOW streaming; access varies by territory",
+          "synopsis": "A young girl recounts her father's conflict with his brother and a journey shaped by memory, dreams and a mining tragedy."
+        },
+        {
+          "yt": "G7ToKioHCoU",
+          "title": "Supa Modo",
+          "year": 2018,
+          "genre": "Kenyan family feature",
+          "note": "Kenya · 77 min · Likarion Wainaina · official trailer; check legal regional streaming",
+          "poster": "https://i.ytimg.com/vi/G7ToKioHCoU/maxresdefault.jpg",
+          "source": "https://www.rushlake-media.com/portfolio-items/supa-modo/",
+          "kind": "feature_film",
+          "availability": "Distributor and regional platform availability varies; trailer only here",
+          "synopsis": "A young Kenyan girl dreams of becoming a superhero, inspiring her village to help make her dream real."
+        },
+        {
+          "yt": "iUF-u7oESc0",
+          "title": "Rafiki",
+          "year": 2018,
+          "genre": "Kenyan coming-of-age feature",
+          "note": "Kenya · 83 min · Wanuri Kahiu · official YouTube Movies listing/trailer; check rental availability",
+          "poster": "https://i.ytimg.com/vi/iUF-u7oESc0/maxresdefault.jpg",
+          "source": "https://filmmovement.com/product/rafiki",
+          "kind": "feature_film",
+          "availability": "Streaming subscription or rental depending on region; not represented as free",
+          "synopsis": "Two young women in Nairobi pursue their ambitions and navigate family expectations and social pressures."
+        }
+      ]
+    },
+    {
+      "name": "Energy frontiers · Tesla, wireless power & extraordinary energy claims",
+      "items": [
+        {
+          "yt": "tzD8sFvH4PA",
+          "title": "Tesla (2016) · American Experience",
+          "year": 2016,
+          "genre": "Historical engineering documentary",
+          "note": "PBS America · complete 53-minute documentary upload",
+          "poster": "https://i.ytimg.com/vi/tzD8sFvH4PA/maxresdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/americanexperience/films/tesla/",
+          "kind": "full_documentary",
+          "availability": "Official PBS America full documentary on YouTube; region and ads may vary",
+          "synopsis": "Tesla's verified electrical inventions, wireless-power ambitions, Wardenclyffe, funding and the gap between his demonstrated work and larger claims."
+        },
+        {
+          "yt": "Mju4lGUBIE8",
+          "title": "Inside Tesla's Secret Laboratory · The Tesla Files",
+          "year": 2022,
+          "genre": "Wireless-power history and experiment documentary",
+          "note": "HISTORY Channel · full episode · Colorado Springs and Wardenclyffe",
+          "poster": "https://i.ytimg.com/vi/Mju4lGUBIE8/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Mju4lGUBIE8",
+          "kind": "full_documentary",
+          "availability": "Official full episode; publisher and region access may vary",
+          "synopsis": "A documentary investigation of Tesla's Colorado Springs laboratory and attempts to replicate wireless electricity transmission."
+        },
+        {
+          "title": "Joseph Newman's Energy Machine · NIST test report",
+          "year": 1986,
+          "genre": "Primary research record",
+          "note": "National Bureau of Standards/NIST technical report; source document, not a promotional film",
+          "poster": "https://www.nist.gov/sites/default/files/images/2017/05/09/nbsir86-3405.jpg",
+          "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+          "kind": "research_document",
+          "availability": "Free primary-source PDF",
+          "synopsis": "The official test report records the measured input and output power of Joseph Newman's device. Wonder labels this as a historical test result and invites scrutiny of methods, calibration and claims."
+        },
+        {
+          "title": "Tesla's Colorado Springs experiments · Tesla Science Center",
+          "genre": "Primary historical research",
+          "note": "Original historical timeline and institutional context",
+          "source": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+          "url": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+          "kind": "research_resource",
+          "availability": "Free research page",
+          "synopsis": "Historical overview of Tesla's high-frequency, high-voltage experiments and wireless telegraphy work."
+        },
+        {
+          "title": "Engineering the Future · Perpetual Power",
+          "year": 2021,
+          "genre": "Energy storage documentary",
+          "note": "54 min · Tubi · grid-scale electricity storage and energy systems",
+          "source": "https://tubitv.com/tv-shows/200046197/s02-e05-perpetual-power",
+          "url": "https://tubitv.com/tv-shows/200046197/s02-e05-perpetual-power",
+          "kind": "full_documentary",
+          "availability": "Free ad-supported streaming where available",
+          "synopsis": "Engineers investigate large-scale, lower-cost electricity storage. A practical look at real energy technologies rather than a claim of energy from nothing."
+        }
+      ]
+    },
+    {
+      "name": "Christian doctrine, spiritual questions & life after death",
+      "items": [
+        {
+          "title": "Jesus Film Project · Gospel films and Bible stories",
+          "genre": "Christian film library",
+          "note": "Official free films, Gospel stories and Bible videos in many languages",
+          "poster": "https://www.jesusfilm.org/assets/images/jesus-film-poster.jpg",
+          "source": "https://www.jesusfilm.org/watch/",
+          "url": "https://www.jesusfilm.org/watch/",
+          "kind": "film_library",
+          "availability": "Free official library; language and regional catalogue vary",
+          "synopsis": "A curated starting point for films about Jesus, the Gospels, prayer, forgiveness, resurrection and Christian faith."
+        },
+        {
+          "title": "The Case for Heaven",
+          "year": 2022,
+          "genre": "Christian documentary",
+          "note": "Lee Strobel · interviews with medical experts, researchers and survivors",
+          "source": "https://www.thecaseforheavenmovie.com/",
+          "url": "https://www.thecaseforheavenmovie.com/",
+          "kind": "feature_documentary",
+          "availability": "Purchase/rental; not labelled free",
+          "synopsis": "A Christian documentary investigating heaven, hell and near-death experiences through interviews with supporters and skeptics."
+        },
+        {
+          "title": "The Evidence for Heaven",
+          "year": 2004,
+          "genre": "Christian afterlife documentary",
+          "note": "70 min · C3 Entertainment · official catalogue listing",
+          "source": "https://c3entertainment.com/library/the-evidence-for-heaven/",
+          "url": "https://c3entertainment.com/library/the-evidence-for-heaven/",
+          "kind": "feature_documentary",
+          "availability": "Rights-holder catalogue; trailer and licensing/access details on official page",
+          "synopsis": "Interviews with people reporting near-death experiences alongside doctors, physicists and biblical scholars. Testimony and interpretation are distinguished from clinical evidence."
+        },
+        {
+          "title": "After Death",
+          "year": 2023,
+          "genre": "Christian-themed documentary",
+          "note": "106 min · official Angel Studios listing",
+          "source": "https://www.angel.com/watch/after-death",
+          "url": "https://www.angel.com/watch/after-death",
+          "kind": "feature_documentary",
+          "availability": "Angel membership / purchase options; not represented as free",
+          "synopsis": "Interviews with people reporting near-death experiences and with researchers. Includes both testimony and interpretive claims."
+        }
+      ]
+    },
+    {
+      "name": "The electric body · bioelectricity, nerves, heart & brain",
+      "items": [
+        {
+          "yt": "Tk2IiaVC-Z8",
+          "title": "The Body Electric · Professor Bulte's Incredible Medical Machines",
+          "year": 2017,
+          "genre": "Medical engineering documentary",
+          "note": "Oxford Digital Media · ECG history and a simple demonstration",
+          "poster": "https://i.ytimg.com/vi/Tk2IiaVC-Z8/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Tk2IiaVC-Z8",
+          "kind": "video",
+          "availability": "Free video"
+        },
+        {
+          "yt": "W3_Qqxo_VEE",
+          "title": "The Nervous System · Systems of the Human Body",
+          "year": 2017,
+          "genre": "Neuroscience documentary",
+          "note": "Canal Encuentro · neurons, synapses and electrical activity",
+          "poster": "https://i.ytimg.com/vi/W3_Qqxo_VEE/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=W3_Qqxo_VEE",
+          "kind": "video",
+          "availability": "Free educational video"
+        },
+        {
+          "title": "How Your Brain Makes Its Own Electricity",
+          "year": 2021,
+          "genre": "Neuroscience documentary",
+          "note": "PBS Be Smart · 18 min 46 sec · neurons and action potentials",
+          "source": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+          "url": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+          "kind": "full_documentary",
+          "availability": "PBS stream; regional access varies"
+        },
+        {
+          "title": "Electricity in Our Bodies · hands-on EMG lesson",
+          "genre": "Bioelectricity lesson",
+          "note": "BC Hydro · classroom experiment measuring muscle electrical signals",
+          "source": "https://schools.bchydro.com/activities/electricity/electricity-in-our-bodies",
+          "url": "https://schools.bchydro.com/activities/electricity/electricity-in-our-bodies",
+          "kind": "lesson",
+          "availability": "Free lesson and activity"
+        },
+        {
+          "title": "Bioelectromagnetism · complete university lecture videos",
+          "genre": "University lecture course",
+          "note": "RWTH Aachen / TU Berlin-hosted lecture series · ECG, nerve and muscle cells, heart and brain",
+          "source": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+          "url": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+          "kind": "video_course",
+          "availability": "Free lecture videos; large 1080p files"
+        }
+      ]
+    },
+    {
+      "name": "Earth models, flat-earth claims & geodesy investigations",
+      "items": [
+        {
+          "yt": "06bvdFK3vVU",
+          "title": "Flat Earth vs. Round Earth · Explorer",
+          "year": 2019,
+          "genre": "Documentary investigation",
+          "note": "National Geographic · interviews and evidence review",
+          "poster": "https://i.ytimg.com/vi/06bvdFK3vVU/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=06bvdFK3vVU",
+          "kind": "documentary",
+          "availability": "Free official video",
+          "synopsis": "A documentary examining the modern flat-earth movement and the evidence used in debates. Included as a topic investigation, not as proof of a flat-earth model."
+        },
+        {
+          "title": "Is It True That We All Believed the World Was Flat?",
+          "year": 2025,
+          "genre": "History documentary",
+          "note": "ARTE · 24 min · available until 15 October 2030",
+          "poster": "https://www.arte.tv/sites/olivierpere/files/2025/09/flat-earth.jpg",
+          "source": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+          "url": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+          "kind": "full_documentary",
+          "availability": "Free streaming until 15 October 2030 where available"
+        },
+        {
+          "title": "Looking Down a Well · A Brief History of Geodesy",
+          "year": 2023,
+          "genre": "Earth measurement science",
+          "note": "NASA+ · 2 min 24 sec · Eratosthenes, surveying and modern geodesy",
+          "source": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+          "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+          "kind": "video",
+          "availability": "Free NASA+ video"
+        }
+      ]
     }
   ],
   "reel": [
