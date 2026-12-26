@@ -5,7 +5,7 @@
  const categories=[
   ['all','All approved'],['Engineering & STEM Study','Engineering & STEM'],['African History & Civilization','African history'],['African Philosophy & Design','African philosophy & design'],['Craft & Indigenous Knowledge','Craft & indigenous knowledge'],['Research & Publications','Research & publications'],['LoveWorld TV & Channels','LoveWorld TV'],['Bible & Scripture Study','Bible study'],['LoveWorld Articles & Publications','LoveWorld publications'],['barAngel Original Channels','barAngel channels'],['social','Social platforms'],['articles','Articles']
  ];
- let channels=[],articles=[],active='all',query='',searchRows=[];
+ let channels=[],articles=[],active='Engineering & STEM Study',query='',searchRows=[];
  const clean=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(_){return'';}};
  const isAllowed=x=>x&&x.approved===true&&clean(x.url);
  function open(url,title){const u=clean(url);if(!u)return; if(BW.browser)BW.browser.open(u,title);else window.open(u,'_blank','noopener');}
