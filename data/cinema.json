@@ -802,6 +802,55 @@
           "poster": "https://i.ytimg.com/vi/ezjkvCdxPMw/hqdefault.jpg"
         }
       ]
+    },
+    {
+      "name": "African documentaries & future stories · 2024–2026",
+      "items": [
+        {
+          "yt": "O7UBB3VH19w",
+          "title": "The Legend of the Vagabond Queen of Lagos",
+          "note": "2024 · Nigeria/South Africa · official trailer · Agbajowo Collective",
+          "year": 2024,
+          "genre": "African adventure drama",
+          "poster": "https://i.ytimg.com/vi/O7UBB3VH19w/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=O7UBB3VH19w",
+          "synopsis": "A young mother in a Lagos waterfront community is drawn into a struggle to protect her neighbours and their homes from corrupt development interests. The story blends community resistance, folklore and contemporary urban life.",
+          "kind": "trailer"
+        },
+        {
+          "yt": "BYBypll6Frw",
+          "title": "Memories of Love Returned",
+          "note": "2024 · Uganda · documentary · official trailer from African Film Festival",
+          "year": 2024,
+          "genre": "African documentary",
+          "poster": "https://i.ytimg.com/vi/BYBypll6Frw/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=BYBypll6Frw",
+          "synopsis": "Filmmaker Ntare Guma Mbaho Mwine follows a decades-long encounter with Ugandan photographer Kibaate Aloysius Ssalongo and the people whose lives were captured in his photographs.",
+          "kind": "trailer"
+        },
+        {
+          "yt": "V8ULRoJ2KGY",
+          "title": "Umuganda",
+          "note": "2026 · Rwanda · documentary teaser · Zion Films Company",
+          "year": 2026,
+          "genre": "African documentary",
+          "poster": "https://i.ytimg.com/vi/V8ULRoJ2KGY/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=V8ULRoJ2KGY",
+          "synopsis": "A documentary exploring Umuganda as a practice of community work, belonging and collective rebuilding, connecting cultural memory with contemporary Rwanda.",
+          "kind": "teaser"
+        },
+        {
+          "yt": "TEDPc7HPVBA",
+          "title": "Azania Rises",
+          "note": "Afrofuturist African science-fiction series · official series trailer",
+          "year": 2025,
+          "genre": "African science fiction",
+          "poster": "https://i.ytimg.com/vi/TEDPc7HPVBA/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=TEDPc7HPVBA",
+          "synopsis": "An imagined future in which African nations pursue a united political project, until a new threat tests the young people tasked with protecting its future.",
+          "kind": "trailer"
+        }
+      ]
     }
   ],
   "reel": [
