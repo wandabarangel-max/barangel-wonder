@@ -1,6 +1,74 @@
 {
   "rows": [
     {
+      "name": "New & award-winning cinema · 2024–2026",
+      "items": [
+        {
+          "yt": "50ICTaEuQxg",
+          "title": "My Father's Shadow",
+          "note": "2025 · Nigeria/UK · award-winning family drama · official MUBI trailer",
+          "year": 2025,
+          "genre": "African drama",
+          "poster": "https://i.ytimg.com/vi/50ICTaEuQxg/maxresdefault.jpg",
+          "source": "https://www.mubi.com/"
+        },
+        {
+          "yt": "OMytTsr2psM",
+          "title": "Khartoum",
+          "note": "2025 · Sudan · award-winning feature documentary · official trailer",
+          "year": 2025,
+          "genre": "African documentary",
+          "poster": "https://www.arabfilmnetwork.com/wp-content/uploads/2025/12/1766161446038temp-1766161445735-poster.jpg",
+          "source": "https://www.arabfilmnetwork.com/film/khartoum/"
+        },
+        {
+          "yt": "OE9I9cOvqEY",
+          "title": "Nawi · Dear Future Me",
+          "note": "2024/2025 · Kenya · award-winning drama · official trailer",
+          "year": 2024,
+          "genre": "African drama",
+          "poster": "https://i.ytimg.com/vi/OE9I9cOvqEY/maxresdefault.jpg",
+          "source": "https://nawi.film/"
+        },
+        {
+          "yt": "S4ay7xulYLg",
+          "title": "Memory of Princess Mumbi",
+          "note": "2025 · Kenya · Afrofuturist science-fiction drama · official trailer",
+          "year": 2025,
+          "genre": "African science fiction",
+          "poster": "https://i.ytimg.com/vi/S4ay7xulYLg/maxresdefault.jpg",
+          "source": "https://dsmplayers.or.tz/news/memory-of-princess-mumbi-film"
+        },
+        {
+          "yt": "bNt7vAuEjho",
+          "title": "Osamede",
+          "note": "2025 · Nigeria · historical fantasy adventure · official trailer",
+          "year": 2025,
+          "genre": "African adventure",
+          "poster": "https://osamede.net/wp-content/uploads/2025/04/OSAMEDE-LOOKBOOK1-6-scaled.jpg",
+          "source": "https://osamede.net/"
+        },
+        {
+          "yt": "82WW9dVbglI",
+          "title": "Flow",
+          "note": "2024 · Latvia/France/Belgium · Oscar-winning animated adventure · official trailer",
+          "year": 2024,
+          "genre": "Animation",
+          "poster": "https://i.ytimg.com/vi/82WW9dVbglI/maxresdefault.jpg",
+          "source": "https://flow.movie/"
+        },
+        {
+          "yt": "67vbA5ZJdKQ",
+          "title": "The Wild Robot",
+          "note": "2024 · DreamWorks · family science-fiction adventure · official trailer",
+          "year": 2024,
+          "genre": "Animation",
+          "poster": "https://i.ytimg.com/vi/67vbA5ZJdKQ/maxresdefault.jpg",
+          "source": "https://www.universalpicturesathome.com/movies/the-wild-robot"
+        }
+      ]
+    },
+    {
       "name": "AI documentaries",
       "items": [
         {
