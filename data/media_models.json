@@ -158,7 +158,7 @@
         "multi-shot"
       ],
       "license": "Commercial-use availability is listed by fal; verify the current Kling/fal terms for each account and use.",
-      "hosted_cost_note": "Paid per generated second through fal.ai. Current published rates: $0.066/s at 480p Draft Mode and $0.246/s at 1080p; a 10-second take is approximately $0.66 or $2.46 before account-specific pricing. No guaranteed free production API.",
+      "hosted_cost_note": "Paid per generated second through fal.ai. Wonder currently uses the API's 1080p default at $0.246/s: about $2.46 per 10-second shot, $4.92 for a 20-second two-shot film, or $14.76 for a 60-second six-shot film. 480p Draft Mode is $0.066/s ($0.66 per 10-second shot) but is not yet exposed in Studio. No guaranteed free production API.",
       "recommendation": "Primary higher-duration cinematic engine for Wonder Studio. The 20-second direct clip and six-shot 60-second Movie Hub workflows can use this provider when FAL_KEY is configured.",
       "sources": [
         "https://fal.ai/kling-4.5",
