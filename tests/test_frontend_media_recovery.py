@@ -255,16 +255,3 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-    def test_cinema_catalogue_has_curated_official_sources_and_originals(self):
-        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(cinema.get("sources", [])), 8)
-        self.assertGreaterEqual(len(cinema.get("classes", [])), 4)
-        items = [item for row in cinema["rows"] for item in row["items"]]
-        self.assertTrue({"shamayim-r1", "liberation-saga"}.issubset({item.get("concept") for item in items}))
-        source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
-        self.assertIn("const blocked=", source)
-        self.assertIn("const positive=", source)
-        self.assertIn("cn-discover", source)
-        self.assertIn("cn-classes", source)
