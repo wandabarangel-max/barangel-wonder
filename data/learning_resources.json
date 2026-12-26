@@ -2280,10 +2280,10 @@
     "title": "Behind the Curve · 2018 feature documentary",
     "category": "Earth Models & Geodesy",
     "kind": "Full feature documentary",
-    "url": "https://www.tubitv.com/movies/100000939/behind-the-curve",
+    "url": "https://www.youtube.com/watch?v=nuAoQsrYJqI",
     "videoId": "nuAoQsrYJqI",
     "thumb": "https://i.ytimg.com/vi/nuAoQsrYJqI/hqdefault.jpg",
-    "description": "A documentary following flat-earth proponents and their experiments, while including scientific voices. Useful for understanding the movement and its arguments; do not confuse a documentary about a claim with proof of the claim.",
+    "description": "A documentary following flat-earth proponents and their experiments, while including scientific voices. Useful for understanding the movement and its arguments; do not confuse a documentary about a claim with proof of the claim. Official trailer is playable in Wonder; the full documentary is linked on Tubi where available.",
     "topics": [
       "flat earth",
       "documentary",
@@ -2293,7 +2293,8 @@
     "access": "Free with ads on Tubi where available; regional options vary",
     "provider": "Delta-v Productions / Tubi",
     "embed": "website",
-    "discipline": "Earth Science & History"
+    "discipline": "Earth Science & History",
+    "watchUrl": "https://www.tubitv.com/movies/100000939/behind-the-curve"
   },
   {
     "id": "final-experiment-flat-earth-documentary",
