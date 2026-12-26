@@ -8,7 +8,7 @@ const sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
 const ext=(u,inner,cls)=>'<a class="'+cls+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>';
 const links=a=>'<div class="hb-grid">'+a.map(x=>ext(x.url,'<strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small>','hb-card')).join('')+'</div>';
 let data=null;
-const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[]}));
+const load=async()=>data||(data=await BW.data('hub',{ai:{ask:[],agents:[],image:[],video:[],movie:[]},courses:[],original:[],study:[],texts:[],lw_videos:[],lw_links:[],movie_sites:[]}));
 const toast=m=>BW.toast&&BW.toast(m);
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){return false}}
 const imageUrl=(p,w,h,seed)=>'https://image.pollinations.ai/prompt/'+encodeURIComponent(p.slice(0,900))+'?width='+w+'&height='+h+'&seed='+seed;
@@ -17,7 +17,7 @@ function loadImage(src){return new Promise((ok,no)=>{const i=new Image();i.cross
 /* ---------- AI Space ---------- */
 function aiSpace(){
   const a=data.ai,p=sget('ba_prompt');
-  $('v-aispace').innerHTML='<div class="hb"><header class="hb-head"><span>BARANGEL AI SPACE</span><h1>One question, many AIs</h1><p>Free websites, no API key. Free limits and sign-in rules belong to each provider and can change.</p></header>'+
+  $('v-aispace').innerHTML='<div class="hb">'+hubNav('aispace')+'<header class="hb-head"><span>BARANGEL AI SPACE</span><h1>One question, many AIs</h1><p>Free websites, no API key. Free limits and sign-in rules belong to each provider and can change.</p></header>'+
   '<nav class="hb-chips">'+[['council','Ask many AIs'],['make','Free image'],['film','Movie maker'],['agents','Agents'],['tools','Generators']].map(x=>'<button type="button" data-hb-jump="hb-'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>'+
   '<section id="hb-council"><h2>AI council</h2><textarea id="hb-q" rows="4" aria-label="Your question" placeholder="Write your question once…">'+esc(p)+'</textarea><p class="hb-note">Tap an AI: your question is copied and the site opens. If its box is empty, paste.</p><div class="hb-grid">'+a.ask.map((x,i)=>'<button type="button" class="hb-card" data-hb-ask="'+i+'"><strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small></button>').join('')+'</div>'+
   '<details><summary>Bring the answers back and compare</summary><textarea id="hb-a1" rows="3" aria-label="First answer" placeholder="Answer 1"></textarea><textarea id="hb-a2" rows="3" aria-label="Second answer" placeholder="Answer 2"></textarea><textarea id="hb-a3" rows="3" aria-label="Third answer" placeholder="Answer 3 (optional)"></textarea><button type="button" class="hb-btn" data-hb-judge>Ask Wonder to compare them</button></details></section>'+
@@ -89,8 +89,40 @@ async function makeMovie(){
 
 /* ---------- Free courses ---------- */
 function freeCourses(){
-  $('v-freecourses').innerHTML='<div class="hb"><header class="hb-head"><span>FREE COURSES</span><h1>Study more, pay nothing to start</h1><p>Outside providers. Some charge for certificates.</p></header><div class="hb-grid hb-covers">'+
+  $('v-freecourses').innerHTML='<div class="hb">'+hubNav('freecourses')+'<header class="hb-head"><span>FREE COURSES</span><h1>Study more, pay nothing to start</h1><p>Outside providers. Some charge for certificates.</p></header><div class="hb-grid hb-covers">'+
   data.courses.map(c=>ext(c.url,'<span class="hb-cover" style="background-image:url(\''+esc(c.art)+'\')"><b>'+esc(c.tag)+'</b></span><strong>'+esc(c.name)+' ↗</strong><small>'+esc(c.note)+'</small>','hb-card')).join('')+'</div></div>';
+}
+
+/* ---------- Free movies (Internet Archive public-domain and archive collections) ---------- */
+const SHELVES=[['Classics','collection:(feature_films) AND licenseurl:(*publicdomain*)'],['Cartoons','collection:(classic_cartoons)'],['Silent films','collection:(silent_films)'],['Documentaries','collection:(prelinger)']];
+let shelf=0,movieToken=0;
+function movies(sub){
+  const found=/^watch:([\w.\-]+)$/.exec(sub||'');
+  $('v-movies').innerHTML='<div class="hb">'+hubNav('movies')+'<header class="hb-head"><span>FREE MOVIES</span><h1>Search and watch</h1><p>Plays films from the Internet Archive. Check an item\'s rights before reusing it.</p></header><div id="hb-player"></div><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title, actor or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div><section><h2>More free movie sites</h2>'+links(data.movie_sites||[])+'</section></div>';
+  if(found)watch(found[1]);
+  films('');
+}
+function watch(id){
+  const u=encodeURIComponent(id);
+  $('hb-player').innerHTML='<div class="hb-videos"><figure><iframe title="Film player" src="https://archive.org/embed/'+u+'" allow="fullscreen" allowfullscreen></iframe><figcaption>'+ext('https://archive.org/details/'+u,'Details and rights ↗','hb-btn')+'<button type="button" class="hb-btn" data-hb-about="'+esc(id)+'">Ask Wonder about it</button></figcaption></figure></div>';
+  window.scrollTo(0,0);
+}
+async function films(q){
+  const out=$('hb-films'),mine=++movieToken;if(!out)return;
+  out.innerHTML='<p class="hb-note">Loading films…</p>';
+  const words=q.replace(/[^\p{L}\p{N} ']/gu,' ').trim();
+  const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR sex)';
+  try{
+    const r=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&sort[]=downloads+desc&rows=24&output=json');
+    const docs=(await r.json()).response.docs;
+    if(mine!==movieToken||!out.isConnected)return;
+    out.innerHTML=docs.length?'<div class="hb-grid">'+docs.map(d=>'<button type="button" class="hb-card" data-hb-watch="'+esc(d.identifier)+'"><img class="hb-poster" loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(d.identifier)+'"><strong>'+esc(d.title||d.identifier)+'</strong><small>'+esc(d.year||'')+'</small></button>').join('')+'</div>':'<p class="hb-note">Nothing found on this shelf. Try another word or shelf.</p>';
+  }catch(_){if(mine===movieToken)out.innerHTML='<p class="hb-note">The film library did not answer. '+ext('https://archive.org/details/feature_films','Browse it on archive.org ↗','hb-link')+'</p>'}
+}
+
+/* One row that links every part of Wonder together. */
+function hubNav(here){
+  return '<nav class="hb-chips" aria-label="Wonder sections">'+[['wonder','Wonder AI'],['aispace','AI Space'],['movies','Free Movies'],['movie','Movie Hub'],['academy','Video Academy'],['freecourses','Free Courses'],['university','University'],['faith','Bible']].map(x=>'<button type="button" data-go="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</nav>';
 }
 
 /* ---------- Bible & sacred texts (LoveWorld study is one optional tab) ---------- */
@@ -105,7 +137,7 @@ async function faith(sub){
     const lw=await BW.data('loveworld_courses',{courses:[]});
     body='<section><h2>LoveWorld · Pastor Chris study</h2><div class="hb-videos">'+data.lw_videos.map(v=>'<figure><iframe loading="lazy" title="'+esc(v.title)+'" src="https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(v.list)+'" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>'+esc(v.title)+'<small>'+esc(v.by)+'</small></figcaption></figure>').join('')+'</div><h2>Study pathways</h2><p class="hb-note">barAngel study guides, not formal LoveWorld courses.</p>'+(lw.courses||[]).map(c=>'<details><summary>'+esc(c.title)+'</summary><p>'+esc(c.focus)+'</p><ul>'+(c.topics||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+(c.official_url?ext(c.official_url,esc(c.source_label||'Source')+' ↗','hb-btn'):'')+'</details>').join('')+'<h2>Ministry websites</h2>'+links(data.lw_links)+'</section>';
   }
-  $('v-faith').innerHTML='<div class="hb"><header class="hb-head"><span>WORD AND STUDY</span><h1>Bible and sacred texts</h1></header><nav class="hb-chips">'+[['bible','Bible'],['original','Original languages'],['texts','Sacred texts'],['loveworld','LoveWorld study']].map(t=>'<button type="button" data-go="faith/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</nav>'+body+'</div>';
+  $('v-faith').innerHTML='<div class="hb">'+hubNav('faith')+'<header class="hb-head"><span>WORD AND STUDY</span><h1>Bible and sacred texts</h1></header><nav class="hb-chips">'+[['bible','Bible'],['original','Original languages'],['texts','Sacred texts'],['loveworld','LoveWorld study']].map(t=>'<button type="button" data-go="faith/'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</button>').join('')+'</nav>'+body+'</div>';
   if(tab==='bible')read();
 }
 async function read(){
@@ -118,6 +150,7 @@ async function read(){
   }catch(_){out.innerHTML='<p class="hb-note">Could not open that passage here. '+ext('https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref),'Open it on Bible Gateway ↗','hb-link')+'</p>'}
 }
 
+document.addEventListener('submit',e=>{if(e.target.id==='hb-find'){e.preventDefault();films($('hb-mq').value)}});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-read'){e.preventDefault();read()}});
 document.addEventListener('click',async e=>{
   const at=s=>e.target.closest(s);let b;
@@ -125,7 +158,10 @@ document.addEventListener('click',async e=>{
     const q=$('hb-q').value.trim(),x=data.ai.ask[Number(b.dataset.hbAsk)];
     const w=window.open(q&&x.q?x.q+encodeURIComponent(q.slice(0,1500)):x.url,'_blank');if(w)w.opener=null;
     if(q){sset('ba_prompt',q);if(await copy(q))toast('Question copied')}
-  }else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
+  }else if((b=at('[data-hb-watch]')))watch(b.dataset.hbWatch);
+  else if((b=at('[data-hb-shelf]'))){shelf=Number(b.dataset.hbShelf);films($('hb-mq').value)}
+  else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask('Tell me about the film with Internet Archive identifier "'+b.dataset.hbAbout+'". Say if you are not sure which film it is.')}
+  else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(at('[data-hb-image]'))makeImage();
   else if(at('[data-hb-movie]'))makeMovie();
   else if(at('[data-hb-judge]')){
@@ -139,9 +175,12 @@ const view=fn=>({show:async sub=>{await load();await fn(sub)}});
 BW.views.aispace=view(aiSpace);
 BW.views.freecourses=view(freeCourses);
 BW.views.faith=view(faith);
+BW.views.movies=view(movies);
+/* Doorways from the existing media pages. */
+['mediahub','movie'].forEach(name=>{const v=BW.views[name];if(!v)return;const show=v.show;v.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-'+name);if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch public-domain films and cartoons</span></button>')};setTimeout(add,60);if(r&&r.then)r.then(add);return r}});
 
 /* A small doorway on the University page; its courses are left as they are. */
 const uni=BW.views.university;
 if(uni){const show=uni.show;uni.show=function(){const r=show.apply(this,arguments);const add=()=>{const el=$('v-university');if(el&&!el.querySelector('.hb-banner'))el.insertAdjacentHTML('beforeend','<button type="button" class="hb-banner" data-go="freecourses"><b>More free courses ↗</b><span>MIT OpenCourseWare, NPTEL, Saylor and others</span></button>')};setTimeout(add,60);return r}}
-if(/^#(aispace|freecourses|faith|university)/.test(location.hash))BW.route();
+if(/^#(aispace|freecourses|faith|university|movies|movie)/.test(location.hash))BW.route();
 })();

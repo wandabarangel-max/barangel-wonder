@@ -48,6 +48,7 @@
         ['library', 'book', 'Learning Library', 'Books, courses, study notes and technical references'],
         ['academy', 'film', 'Video Academy', 'Ordered video courses and illustrated books'],
         ['aispace', 'spark', 'AI Space', 'Free AIs, images and movie maker'],
+        ['movies', 'film', 'Free Movies', 'Search and watch free films'],
         ['freecourses', 'cap', 'Free Courses', 'Open courses from trusted providers'],
         ['mediahub', 'film', 'Media Hub', 'Engineering videos, demonstrations and documentaries'],
         ['studio', 'image', 'Creation Studio', 'Visual concepts, diagrams and video creation'],

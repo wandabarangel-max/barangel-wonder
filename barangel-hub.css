@@ -25,4 +25,5 @@
 .hb-videos figure{margin:0}
 .hb-videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .hb-videos small{display:block}
+.hb-poster{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#1b1830}
 .hb-banner{display:flex;flex-direction:column;width:calc(100% - 28px);margin:18px 14px;padding:14px;text-align:left;border-radius:14px;border:1px solid rgba(216,179,90,.4);background:rgba(216,179,90,.1);color:inherit;cursor:pointer}
