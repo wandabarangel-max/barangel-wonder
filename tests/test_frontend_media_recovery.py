@@ -293,7 +293,8 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
 
     def test_content_filters_surface_african_history_philosophy_craft_and_research(self):
         source = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
-        self.assertIn("active='all'", source)
+        self.assertIn("active='Engineering & STEM Study'", source)
+        self.assertIn("['all','All approved']", source)
         for category in ("African History & Civilization", "African Philosophy & Design", "Craft & Indigenous Knowledge", "Research & Publications"):
             self.assertIn(category, source)
 
