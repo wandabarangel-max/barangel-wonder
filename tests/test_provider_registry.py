@@ -93,5 +93,19 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
         self.assertEqual(model["extra"]["image_field"], "image_urls")
 
 
+    def test_new_media_engines_migrate_without_resetting_existing_owner_settings(self):
+        existing = [{"id": "fal-image", "name": "My custom FLUX", "type": "image",
+                     "adapter": "fal_image", "base_url": "https://fal.run",
+                     "model": "fal-ai/flux/schnell", "enabled": False, "extra": {}}]
+        with patch.object(apis.store, "read_json", return_value=existing), \
+             patch.object(apis.store, "gh_get_json", return_value=None):
+            records = apis.registry()
+        custom = next(item for item in records if item["id"] == "fal-image")
+        self.assertFalse(custom["enabled"])
+        self.assertEqual(custom["name"], "My custom FLUX")
+        ids = {item["id"] for item in records}
+        self.assertTrue({"fal-kling-45", "fal-veo-31-fast", "fal-nano-banana-21"}.issubset(ids))
+
+
 if __name__ == "__main__":
     unittest.main()
