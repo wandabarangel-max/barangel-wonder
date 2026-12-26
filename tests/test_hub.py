@@ -33,5 +33,16 @@ def test_cinema_plays_inside_the_app():
         assert (ROOT / image).is_file()
 
 
+def test_cinema_has_custom_fallback_posters_and_more_african_titles():
+    source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
+    cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+    items = [item for row in cinema["rows"] for item in row["items"]]
+    assert "const posterFor=" in source
+    assert "data-fallback=" in source
+    assert any(item.get("yt") == "VTywX_dkHZg" for item in items)
+    assert any(item.get("yt") == "KEoGrbKAyKE" for item in items)
+    assert len([item for item in items if item.get("concept")]) >= 8
+
+
 def test_only_the_chosen_wonder_panel_shows():
     assert "#v-wonder .wgrid>.wpane:not(.on){display:none!important}" in (ROOT / "barangel-pure.css").read_text()
