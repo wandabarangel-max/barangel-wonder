@@ -244,5 +244,23 @@
     "name": "Netflix · Atlantics",
     "url": "https://www.netflix.com/title/81082007",
     "description": "Official streaming listing for Mati Diop's Senegalese feature; subscription and regional availability vary."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "Thomas Henry Moray · The Sea of Energy (scanned book)",
+    "url": "https://www.nzdr.ru/data/media/biblio/nauka/af/6.%20Public%20Chest/Sea-of-Energy-1960.pdf",
+    "description": "Moray's own historical account of the radiant-energy receiver; primary testimony, not independent proof of device performance."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "Thomas Henry Moray · Radiant Energy Device patent",
+    "url": "https://patents.google.com/patent/US550611A/en",
+    "description": "Historical patent record for Moray's radiant-energy device."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "The Guardian · A Radiant Sea of Energy",
+    "url": "https://www.theguardian.com/education/2003/jun/26/research.highereducation",
+    "description": "Secondary historical profile of Thomas Henry Moray and his energy-device claims."
   }
 ]
