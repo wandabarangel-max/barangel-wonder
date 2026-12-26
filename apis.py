@@ -113,6 +113,12 @@ DEFAULT_APIS = [
     _a("fal-image", "fal.ai FLUX", "image", "fal_image", "https://fal.run", "fal-ai/flux/schnell",
        "FAL_KEY", extra={"i2i_model": "fal-ai/flux/dev/image-to-image"},
        note="text->image + image->image (free trial credits)"),
+    _a("fal-nano-banana-21", "fal.ai Google Nano Banana 2.1", "image", "fal_queue_image", "https://queue.fal.run",
+       "google/nano-banana-2.1", "FAL_KEY",
+       extra={"i2i_model": "fal-ai/gemini-3.1-flash-image-preview/edit", "aspect_field": "aspect_ratio",
+              "image_field": "image_urls", "image_field_list": True, "resolution": "2K",
+              "output_format": "png", "thinking_level": "medium", "num_images": 1},
+       note="High-detail image generation and reference editing up to 4K; paid per image; requires FAL_KEY"),
     _a("replicate-image", "Replicate FLUX", "image", "replicate_image", "https://api.replicate.com/v1",
        "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
     _a("agnes-image", "Agnes Image", "image", "openai_image", "https://apihub.agnes-ai.com/v1",
@@ -156,7 +162,7 @@ DEFAULT_APIS = [
     _a("cf-stt", "Cloudflare Whisper", "stt", "cf_stt", CF, "@cf/openai/whisper", "CF_KEY"),
 ]
 
-I2I_ADAPTERS = {"fal_image", "cf_image"}
+I2I_ADAPTERS = {"fal_image", "fal_queue_image", "cf_image"}
 I2V_ADAPTERS = {"modelscope_video", "zai_video", "fal_video", "replicate_video"}
 
 USAGE = {}
