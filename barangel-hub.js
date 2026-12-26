@@ -286,6 +286,16 @@ async function read(){
   }catch(_){out.innerHTML='<p class="hb-note">Could not open that passage here. '+ext('https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref),'Open it on Bible Gateway ↗','hb-link')+'</p>'}
 }
 
+document.addEventListener('change',e=>{
+  if(e.target.name==='we-task'){
+    const task=e.target.value;
+    const image=$('we-image-options'),video=$('we-video-options');
+    if(image)image.hidden=task!=='image';
+    if(video)video.hidden=task!=='video';
+    const run=document.querySelector('[data-hb-unified-run]');
+    if(run)run.textContent=task==='image'?'Generate image in Wonder →':task==='video'?'Generate video in Wonder →':'Run in Wonder →';
+  }
+});
 document.addEventListener('input',e=>{if(e.target.id==='cn-search'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#v-movies .cn-card').forEach(card=>{card.hidden=!!q&&!card.dataset.cnSearch.includes(q)});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cn-filter]');if(!b)return;const filter=b.dataset.cnFilter;document.querySelectorAll('#v-movies [data-cn-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#v-movies .cn-card').forEach(card=>{const kind=card.dataset.cnKind||'';const african=/african|nigeria|kenya|sudan|uganda|senegal|benin/.test(kind);const animation=/animation|animated|family/.test(kind);const documentary=/documentary|documentaries/.test(kind);card.hidden=filter==='african'?!african:filter==='animation'?!animation:filter==='documentary'?!documentary:false});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-find'){e.preventDefault();films($('hb-mq').value)}});
