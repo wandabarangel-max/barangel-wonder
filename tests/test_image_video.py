@@ -144,7 +144,7 @@ class VideoOutputTests(unittest.TestCase):
         body = request.call_args_list[0].kwargs["json"]
         self.assertEqual(body["aspect_ratio"], "16:9")
         self.assertEqual(body["resolution"], "2K")
-        self.assertEqual(body["thinking_level"], "medium")
+        self.assertEqual(body["output_format"], "png")
         self.assertEqual(result, ImageOutputTests.PNG)
 
 
