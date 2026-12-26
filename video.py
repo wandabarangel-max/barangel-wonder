@@ -1,10 +1,12 @@
 """Video router: text->video and image->video as background jobs (they take 1-5 minutes)."""
+import os
 import time
 import uuid
 import threading
 from urllib.parse import quote, urlparse
 
 import apis
+import video_serverless
 from apis import (http, check, bearer, resolve_base, key_of, note, active, first_url, split_data_uri,
                   tmp_put, ProviderError, Unsupported, I2V_ADAPTERS, FALLBACK_DELAY)
 
@@ -245,6 +247,8 @@ def _run(jid, prompt, image, public_base):
 
 
 def start(prompt, image, public_base):
+    if os.environ.get("VERCEL"):
+        return video_serverless.start(prompt, image, public_base)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
@@ -256,6 +260,8 @@ def start(prompt, image, public_base):
 
 
 def status(jid):
+    if "." in jid:
+        return video_serverless.status(jid)
     j = JOBS.get(jid)
     if not j:
         return None

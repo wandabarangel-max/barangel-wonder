@@ -1,0 +1,260 @@
+"""Video jobs for serverless hosting.
+
+Tickets are stateless and signed; provider polling is bounded and tolerant of
+transient upstream errors. Existing non-serverless adapters remain unchanged.
+"""
+import base64
+import hashlib
+import hmac
+import json
+import os
+import time
+import uuid
+from urllib.parse import urlparse
+
+import apis
+import auth
+import store
+from apis import http, check, bearer, resolve_base, key_of, note, active, first_url, ProviderError, AllFailed
+
+MAX_AGE = 3600
+FAILED = ("FAIL", "FAILED", "ERROR", "CANCELED", "CANCELLED")
+PENDING = ("", "PENDING", "QUEUED", "IN_QUEUE", "PROCESSING", "IN_PROGRESS", "RUNNING")
+MAX_SUBMIT_SECONDS = 38
+POLL_TIMEOUT = 12
+
+
+def _ticket_secret():
+    # Prefer a dedicated stable secret. Existing configured auth secrets remain
+    # compatible, but do not silently sign public tickets with a predictable default.
+    secret = os.environ.get("VIDEO_JOB_SECRET") or os.environ.get("SECRET_KEY")
+    if secret:
+        return secret.encode()
+    if auth.configured():
+        return auth._secret()
+    raise ProviderError("Video jobs need VIDEO_JOB_SECRET (or SECRET_KEY) configured on the backend.")
+
+
+def _sign(body):
+    return hmac.new(_ticket_secret(), ("video." + body).encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def _pack(data):
+    body = base64.urlsafe_b64encode(json.dumps(data).encode()).decode().rstrip("=")
+    return body + "." + _sign(body)
+
+
+def _unpack(ticket):
+    try:
+        body, sig = ticket.split(".")
+        if not hmac.compare_digest(sig, _sign(body)):
+            return None
+        data = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+        age = time.time() - int(data["t"])
+        return data if 0 <= age < MAX_AGE else None
+    except Exception:
+        return None
+
+
+def _json_response(method, url, **kwargs):
+    kwargs.setdefault("timeout", POLL_TIMEOUT)
+    kwargs.setdefault("allow_redirects", False)
+    response = http(method, url, **kwargs)
+    if 300 <= response.status_code < 400:
+        raise ProviderError("Video provider redirected a polling request; retry the job.")
+    return check(response).json()
+
+
+def _safe_poll_url(url, expected_host):
+    parsed = urlparse(str(url or ""))
+    if parsed.scheme != "https" or parsed.hostname != expected_host or parsed.username or parsed.password:
+        raise ProviderError("Video provider returned an unsupported polling URL.")
+    return url
+
+
+def _image_url(image, public_base):
+    if not image or not str(image).startswith("data:"):
+        return image
+    if not store.cloud_configured():
+        raise ProviderError("Image-to-video on Vercel needs Wonder Cloud storage enabled so the reference image can be shared with the video provider.")
+    mime, data = apis.split_data_uri(image)
+    ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}.get(mime)
+    if not ext or not data or len(data) > 12 * 1024 * 1024:
+        raise ProviderError("Choose a valid JPG, PNG or WebP reference image under 12 MB.")
+    owner = str(uuid.uuid4())
+    filename = str(uuid.uuid4()) + "." + ext
+    key = "gallery/" + owner + "/" + filename
+    response = store.cloud_request("PUT", "/v1/storage/" + key, data=data, content_type=mime, timeout=20)
+    if response is None or not response.ok:
+        raise ProviderError("Could not upload the reference image to Wonder Cloud storage.")
+    return public_base.rstrip("/") + "/api/cloud/gallery/" + owner + "/" + filename
+
+
+def _submit(rec, prompt, image, deadline):
+    """Start a provider task and return only the provider's task identifier/URLs."""
+    kind, base, extra = rec["adapter"], resolve_base(rec), rec.get("extra") or {}
+    timeout = max(3, min(12, deadline - time.monotonic()))
+    if timeout <= 3:
+        raise ProviderError("Video provider start time budget exhausted.")
+    if kind == "zai_video":
+        body = {"model": rec["model"], "prompt": prompt}
+        if image:
+            body["image_url"] = image
+        j = _json_response("POST", base + "/videos/generations", headers=bearer(rec), json=body, timeout=timeout)
+        task_id = j.get("id") or j.get("request_id")
+        if task_id:
+            return {"id": str(task_id)}
+    elif kind == "fal_video":
+        model = extra.get("i2v_model") if image else rec["model"]
+        if not model:
+            raise ProviderError("No fal image-to-video model is configured.")
+        body = {"prompt": prompt}
+        if image:
+            body["image_url"] = image
+        j = _json_response("POST", f"{base}/{model}", headers={"Authorization": "Key " + key_of(rec)},
+                           json=body, timeout=timeout)
+        status_url = _safe_poll_url(j.get("status_url"), "queue.fal.run")
+        response_url = _safe_poll_url(j.get("response_url"), "queue.fal.run")
+        return {"s": status_url, "r": response_url}
+    elif kind == "replicate_video":
+        model = extra.get("i2v_model") if image else rec["model"]
+        if not model:
+            raise ProviderError("No Replicate image-to-video model is configured.")
+        inp = {"prompt": prompt}
+        if image:
+            inp["image"] = image
+        j = _json_response("POST", f"{base}/models/{model}/predictions", headers=bearer(rec),
+                           json={"input": inp}, timeout=timeout)
+        get_url = _safe_poll_url((j.get("urls") or {}).get("get"), "api.replicate.com")
+        return {"g": get_url}
+    elif kind == "agnes_video" and not image:
+        j = _json_response("POST", base + "/videos", headers=bearer(rec),
+                           json={"model": rec["model"], "prompt": prompt}, timeout=timeout)
+        vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")
+        if vid:
+            return {"id": str(vid)}
+    elif kind == "modelscope_video":
+        model = extra.get("i2v_model") if image else rec["model"]
+        if not model:
+            raise ProviderError("No ModelScope image-to-video model is configured.")
+        body = {"model": model, "prompt": prompt, "size": str(extra.get("size") or "768x1280"),
+                "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+                "steps": max(8, min(int(extra.get("steps", 20)), 30)),
+                "guidance": float(extra.get("guidance", 7.0))}
+        if image:
+            body["media"] = [{"type": "image", "url": image}]
+        j = _json_response("POST", base + "/v1/videos/generations",
+                           headers={**bearer(rec), "Content-Type": "application/json"},
+                           json=body, timeout=timeout)
+        task_id = j.get("task_id") or j.get("id")
+        if task_id:
+            return {"id": str(task_id)}
+    raise ProviderError("This provider did not accept the requested video mode.")
+
+
+def start(prompt, image, public_base=""):
+    errors = []
+    candidates = active("video")
+    # Pollinations is a synchronous download API and cannot be held open safely
+    # inside a short serverless request. Its normal adapter remains available elsewhere.
+    candidates = [r for r in candidates if r.get("adapter") in
+                  {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+    if not candidates:
+        raise AllFailed(["No serverless-compatible video provider is enabled."])
+    if image:
+        try:
+            image = _image_url(image, public_base)
+        except Exception as e:
+            raise AllFailed([str(e)])
+    deadline = time.monotonic() + MAX_SUBMIT_SECONDS
+    for rec in candidates:
+        if time.monotonic() >= deadline:
+            break
+        try:
+            task = _submit(rec, prompt, image, deadline)
+            return _pack({"p": rec["id"], "task": task, "t": int(time.time())})
+        except Exception as e:
+            note(rec, False, e)
+            errors.append(f"{rec['name']}: {str(e)[:140]}")
+    raise AllFailed(errors or ["Video provider start time limit reached."])
+
+
+def _result_url(value):
+    if isinstance(value, str):
+        return value if value.startswith("https://") else None
+    if isinstance(value, list):
+        for item in value:
+            found = _result_url(item)
+            if found:
+                return found
+    if isinstance(value, dict):
+        return first_url(value, (".mp4", ".webm", ".mov"))
+    return None
+
+
+def _check(rec, task):
+    """Return (state, url). state is running, done or failed."""
+    kind = rec["adapter"]
+    if kind == "zai_video":
+        r = _json_response("GET", f"{resolve_base(rec)}/async-result/{task['id']}",
+                           headers=bearer(rec), timeout=POLL_TIMEOUT)
+        state = str(r.get("task_status") or r.get("status") or "").upper()
+        if state == "SUCCESS":
+            return "done", _result_url(r.get("video_result") or r.get("data"))
+    elif kind == "fal_video":
+        h = {"Authorization": "Key " + key_of(rec)}
+        s = _json_response("GET", task["s"], headers=h, timeout=POLL_TIMEOUT)
+        state = str(s.get("status") or "").upper()
+        if state == "COMPLETED":
+            res = _json_response("GET", task["r"], headers=h, timeout=POLL_TIMEOUT)
+            return "done", _result_url(res.get("video") or res)
+    elif kind == "replicate_video":
+        r = _json_response("GET", task["g"], headers=bearer(rec), timeout=POLL_TIMEOUT)
+        state = str(r.get("status") or "").upper()
+        if state == "SUCCEEDED":
+            return "done", _result_url(r.get("output"))
+    elif kind == "modelscope_video":
+        base = resolve_base(rec)
+        r = _json_response("GET", f"{base}/v1/tasks/{task['id']}",
+                           headers={**bearer(rec), "X-ModelScope-Task-Type": "video_generation"},
+                           timeout=POLL_TIMEOUT)
+        state = str(r.get("task_status") or r.get("status") or "").upper()
+        if state in ("SUCCEED", "SUCCESS", "COMPLETED"):
+            output = r.get("outputs") or {}
+            return "done", _result_url(output.get("url") if isinstance(output, dict) else output) or _result_url(r)
+    else:  # Agnes
+        poll = (rec.get("extra") or {}).get("poll_url")
+        host = urlparse(poll or "").hostname
+        expected_host = urlparse(resolve_base(rec)).hostname
+        if not host or host != expected_host or urlparse(poll).scheme != "https":
+            raise ProviderError("Agnes polling endpoint must use the configured Agnes API host.")
+        r = _json_response("GET", poll, headers=bearer(rec), params={"video_id": task["id"]},
+                           timeout=POLL_TIMEOUT)
+        url = _result_url(r)
+        if url:
+            return "done", url
+        nested = r.get("video") if isinstance(r.get("video"), dict) else {}
+        state = str(r.get("status") or r.get("state") or nested.get("status") or "").upper()
+    return ("failed" if state in FAILED else "running"), None
+
+
+def status(ticket):
+    data = _unpack(ticket)
+    rec = data and next((r for r in apis.registry() if r["id"] == data["p"]), None)
+    if not rec:
+        return None
+    out = {"id": ticket, "status": "running", "provider": rec["name"], "tried": [],
+           "url": None, "error": None, "elapsed": int(time.time() - data["t"])}
+    try:
+        state, url = _check(rec, data["task"])
+    except Exception as e:
+        # A temporary upstream timeout must not kill the browser's polling loop.
+        out["retry_after"] = 5
+        out["last_check_error"] = str(e)[:160]
+        return out
+    if state == "done" and str(url or "").startswith("https://"):
+        note(rec, True)
+        out.update(status="done", url=url)
+    elif state in ("done", "failed"):
+        out.update(status="failed", error="The video provider could not finish this job. Try another enabled provider.")
+    return out

@@ -345,7 +345,11 @@ def api_video():
     if not prompt and not img:
         return fail("Describe the video or attach an image.")
     prompt = prompt or "Animate this image with natural, cinematic motion"
-    return jsonify(ok=True, job=video.start(prompt, img, public_base()))
+    try:
+        return jsonify(ok=True, job=video.start(prompt, img, public_base()))
+    except apis.AllFailed as e:
+        app.logger.warning("Video provider chain exhausted: %s", str(e)[:1200])
+        return fail("No video provider accepted the job. Check Admin -> API Manager.", 502)
 
 
 @app.get("/api/job/<jid>")
