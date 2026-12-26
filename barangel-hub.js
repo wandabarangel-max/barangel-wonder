@@ -111,7 +111,7 @@ async function movies(sub){
   };
   const card=(m,r,i,category)=>{
     const fallback=posterFor(m,category);
-    const art=m.poster||(m.yt?'https://i.ytimg.com/vi/'+m.yt+'/hqdefault.jpg':m.art||fallback);
+    const art=m.poster||m.art||fallback;
     return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' poster" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
