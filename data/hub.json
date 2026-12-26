@@ -241,6 +241,222 @@
         "name": "Pika",
         "url": "https://pika.art/pricing",
         "note": "External studio; generation requires credits on current pricing, so do not count it as a free API."
+      },
+      {
+        "name": "Dreamina (CapCut)",
+        "url": "https://dreamina.capcut.com/",
+        "note": "Chinese-origin studio; free credits and regional eligibility vary; not a free public API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Kling AI",
+        "url": "https://klingai.com/",
+        "note": "Chinese video studio; account credits may be available; API access and quota are separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Hailuo AI / MiniMax",
+        "url": "https://hailuoai.video/",
+        "note": "Chinese text/image-to-video studio; free limits vary; no free public API assumed.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Vidu AI",
+        "url": "https://www.vidu.com/",
+        "note": "Chinese generator; login bonus credits may be offered; API is separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Adobe Firefly Video",
+        "url": "https://firefly.adobe.com/",
+        "note": "Limited free generative credits may include video; not an unlimited API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Runway",
+        "url": "https://runwayml.com/",
+        "note": "Trial/free credits may be available; ongoing API generation is paid.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Canva AI Video",
+        "url": "https://www.canva.com/ai-video-generator/",
+        "note": "Free editor with limited AI features; eligibility varies.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "InVideo AI",
+        "url": "https://invideo.io/ai/",
+        "note": "Free plan has export limits/watermarks; not a free API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "VEED AI Video",
+        "url": "https://www.veed.io/tools/ai-video",
+        "note": "Browser AI video tools; free-tier limits apply.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Kapwing AI Video",
+        "url": "https://www.kapwing.com/ai/video-generator",
+        "note": "Browser AI video workflow; free-tier limits/watermarks may apply.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "FlexClip AI Video",
+        "url": "https://www.flexclip.com/tools/ai-video-generator/",
+        "note": "Web generator/editor; free exports and credits are limited.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Pollo AI",
+        "url": "https://pollo.ai/",
+        "note": "Multi-model studio; free credits vary; API separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Higgsfield",
+        "url": "https://higgsfield.ai/",
+        "note": "Multi-model studio; selected free access varies by model/region.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Aragon AI Video",
+        "url": "https://www.aragon.ai/",
+        "note": "Hosted video generator; trial credits may be available, not a free API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "FreeVideoGenerator MCP",
+        "url": "https://freevideogenerator.app/api/mcp",
+        "note": "Hosted MCP service; account credits required; proprietary, not open-source.",
+        "kind": "hosted-mcp"
+      },
+      {
+        "name": "BytePlus ModelArk / Seedance",
+        "url": "https://www.byteplus.com/en/product/modelark",
+        "note": "Chinese video API; model activation may require paid balance/resource packs; not counted as free.",
+        "kind": "api-paid-or-trial"
+      },
+      {
+        "name": "Wan 2.1 / 2.2",
+        "url": "https://github.com/Wan-Video/Wan2.2",
+        "note": "Alibaba open T2V/I2V weights; self-host GPU or eligible hosted inference.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "CogVideoX",
+        "url": "https://github.com/zai-org/CogVideo",
+        "note": "Zhipu open T2V/I2V weights; hosted API quota must be checked.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "HunyuanVideo",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+        "note": "Tencent open weights/inference; self-host GPU required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "HunyuanVideo-I2V",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V",
+        "note": "Tencent image-to-video open model; self-host GPU required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "LTX-Video",
+        "url": "https://github.com/Lightricks/LTX-Video",
+        "note": "Open video model/code; self-host or use separately priced inference.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "LTX-2",
+        "url": "https://github.com/Lightricks/LTX-2",
+        "note": "Open audio/video model family; self-host GPU or hosted paid routes.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Mochi 1",
+        "url": "https://github.com/genmoai/mochi",
+        "note": "Open text-to-video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Open-Sora",
+        "url": "https://github.com/hpcaitech/Open-Sora",
+        "note": "Open text/image-to-video research; self-host compute required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Pyramid Flow",
+        "url": "https://github.com/jy0205/Pyramid-Flow",
+        "note": "Open text/image-to-video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "MAGI-1",
+        "url": "https://github.com/SandAI-org/MAGI-1",
+        "note": "Open autoregressive video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "AnimateDiff",
+        "url": "https://github.com/guoyww/AnimateDiff",
+        "note": "Open animation module for Stable Diffusion/ComfyUI workflows.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "FramePack",
+        "url": "https://github.com/lllyasviel/FramePack",
+        "note": "Open image-to-video workflow; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "WanGP local server",
+        "url": "https://github.com/DeepBeepMeep/WanGP",
+        "note": "Free local generation studio supporting Wan, LTX, Hunyuan and more; own GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "ComfyUI server",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "note": "Open node-based image/video workflow server; operator supplies GPU.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "FreeVideo (FlashML)",
+        "url": "https://github.com/FlashML-org/FreeVideo",
+        "note": "Open HTTP/MCP video-agent server built around ComfyUI; own GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "ComfyUI MCP",
+        "url": "https://github.com/Comfy-Org/comfy-mcp",
+        "note": "Open MCP server to submit/monitor workflows and retrieve generated media.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "Pixelle MCP",
+        "url": "https://github.com/ATH-MaaS/Pixelle-MCP",
+        "note": "Open MCP/agent workflows for ComfyUI image/video; local or remote GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "YouTube open video-model demos",
+        "url": "https://www.youtube.com/results?search_query=open+source+AI+video+generation+Wan+Hunyuan+ComfyUI",
+        "note": "Discovery/tutorials only; not an inference API or proof of free quota.",
+        "kind": "research"
+      },
+      {
+        "name": "TikTok AI video research",
+        "url": "https://www.tiktok.com/search?q=AI%20video%20generator%20Wan%20ComfyUI",
+        "note": "Creator demonstrations only; verify claims against official docs.",
+        "kind": "research"
+      },
+      {
+        "name": "Instagram AI video research",
+        "url": "https://www.instagram.com/explore/tags/aivideogenerator/",
+        "note": "Creator examples only; not an API or proof of free quota.",
+        "kind": "research"
       }
     ],
     "movie": [
