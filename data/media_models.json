@@ -158,7 +158,7 @@
         "multi-shot"
       ],
       "license": "Commercial-use availability is listed by fal; verify the current Kling/fal terms for each account and use.",
-      "hosted_cost_note": "Paid per generated second through fal.ai; no guaranteed free production API. Supports 3–45 seconds per generation, with reference-frame and multi-shot controls.",
+      "hosted_cost_note": "Paid per generated second through fal.ai. Current published rates: $0.066/s at 480p Draft Mode and $0.246/s at 1080p; a 10-second take is approximately $0.66 or $2.46 before account-specific pricing. No guaranteed free production API.",
       "recommendation": "Primary higher-duration cinematic engine for Wonder Studio. The 20-second direct clip and six-shot 60-second Movie Hub workflows can use this provider when FAL_KEY is configured.",
       "sources": [
         "https://fal.ai/kling-4.5",
@@ -177,7 +177,7 @@
         "native-audio"
       ],
       "license": "Follow current Google and fal.ai terms; generated outputs carry SynthID watermarking.",
-      "hosted_cost_note": "Paid per second through fal.ai; up to 8 seconds per generation. No guaranteed free API quota.",
+      "hosted_cost_note": "Paid per generated second through fal.ai; pricing depends on resolution and whether native audio is enabled. Up to 8 seconds per generation; extension is a separate workflow not yet wired into Wonder.",
       "recommendation": "Secondary high-quality video option for short shots and native audio. Extend longer films through the Movie Hub scene workflow.",
       "sources": [
         "https://fal.ai/models/fal-ai/veo3.1",
