@@ -1720,5 +1720,72 @@
     "provider": "Open Textbook Library",
     "embed": "website",
     "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nova-building-stuff-explore-2024",
+    "title": "Building Stuff: Inventing New Ways to Explore",
+    "category": "Engineering Documentaries",
+    "kind": "Full documentary video",
+    "url": "https://www.youtube.com/watch?v=AmDhMT8fHEc",
+    "videoId": "AmDhMT8fHEc",
+    "thumb": "https://i.ytimg.com/vi/AmDhMT8fHEc/hqdefault.jpg",
+    "description": "A full NOVA documentary following engineers designing and testing wind-resistant skyscrapers, a safe submersible, protective firefighting suits and human habitats in space.",
+    "topics": [
+      "engineering",
+      "structural design",
+      "materials",
+      "submersibles",
+      "space habitats",
+      "manufacturing"
+    ],
+    "access": "Free official full documentary; publisher controls ads and regional availability",
+    "provider": "NOVA / PBS",
+    "embed": "youtube",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nova-building-stuff-change-2024",
+    "title": "Building Stuff: Change It!",
+    "category": "Engineering Documentaries",
+    "kind": "Full documentary video",
+    "url": "https://www.youtube.com/watch?v=LvkXxB9_JMw",
+    "videoId": "LvkXxB9_JMw",
+    "thumb": "https://i.ytimg.com/vi/LvkXxB9_JMw/hqdefault.jpg",
+    "description": "A full NOVA documentary about engineering solutions including electric aircraft, food-waste sensing, coral-reef monitoring robots and drinking-water treatment.",
+    "topics": [
+      "engineering",
+      "electric aircraft",
+      "robotics",
+      "sensors",
+      "water treatment",
+      "sustainability"
+    ],
+    "access": "Free official full documentary; publisher controls ads and regional availability",
+    "provider": "NOVA / PBS",
+    "embed": "youtube",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "pbs-africas-great-civilizations-2026",
+    "title": "Africa's Great Civilizations: Origins — Hour One",
+    "category": "African History & Civilization",
+    "kind": "Full documentary video",
+    "url": "https://www.youtube.com/watch?v=2XS7s9S6q8Q",
+    "videoId": "2XS7s9S6q8Q",
+    "thumb": "https://i.ytimg.com/vi/2XS7s9S6q8Q/hqdefault.jpg",
+    "description": "A full PBS documentary episode exploring early African societies, the Nile Valley, Kush, the Black Pharaohs, ancient technologies and the historical foundations of civilization. Includes discussion of African ironworking and technical knowledge.",
+    "topics": [
+      "African civilizations",
+      "Kush",
+      "Nubia",
+      "Egypt",
+      "African technology",
+      "ironworking",
+      "history"
+    ],
+    "access": "Free official documentary upload; PBS availability and regional access may vary",
+    "provider": "PBS Documentaries",
+    "embed": "youtube",
+    "discipline": "African & Craft Knowledge"
   }
 ]
