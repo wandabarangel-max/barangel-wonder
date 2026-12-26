@@ -56,3 +56,32 @@ body.wonder-expanded #v-wonder #ba-chat-close{display:grid!important}
 .cn-row{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:row;grid-auto-columns:auto;gap:14px;overflow:visible;scroll-snap-type:none;padding:4px 2px 12px}
 .cn-card{min-width:0;scroll-snap-align:none}
 @media(max-width:520px){.cn-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+
+/* Cinema streaming refresh: real remote artwork, readable shelves and fast discovery. */
+#v-movies .cn{max-width:1440px;padding:12px 18px 110px}
+#v-movies .cn-hero{min-height:clamp(290px,48vw,560px);background-position:center 35%;border-radius:24px}
+#v-movies .cn-hero>div{padding:clamp(70px,15vw,170px) 24px 24px;background:linear-gradient(90deg,rgba(5,5,20,.88),rgba(5,5,20,.28) 75%),linear-gradient(0deg,rgba(5,5,20,.96),transparent 78%)}
+#v-movies .cn-hero h1{font-size:clamp(2rem,5vw,4.2rem);max-width:720px}
+#v-movies .cn-hero p{max-width:620px;font-size:1.05rem}
+#v-movies .cn-toolbar{position:sticky;top:62px;z-index:5;margin:14px 0;padding:12px;border:1px solid rgba(246,201,90,.32);border-radius:16px;background:rgba(9,6,32,.94);backdrop-filter:blur(14px)}
+#v-movies .cn-search-label{display:block;font-size:.8rem;color:#f6c95a;margin-bottom:5px}
+#v-movies #cn-search{box-sizing:border-box;width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(246,201,90,.35);background:#100c2b;color:#fff;font:inherit}
+#v-movies .cn-filterbar{display:flex;gap:8px;overflow-x:auto;padding-top:9px}
+#v-movies .cn-filterbar button{white-space:nowrap;border:1px solid rgba(246,201,90,.36);border-radius:999px;padding:8px 13px;background:transparent;color:#fff0bd;font:inherit}
+#v-movies .cn-filterbar button[aria-pressed=true]{background:linear-gradient(135deg,#fff0bd,#f6c95a);color:#1b0d00}
+#v-movies .cn-shelf{margin:22px 0 28px}
+#v-movies .cn-shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#v-movies .cn-shelf-head span{font-size:.78rem;opacity:.7}
+#v-movies .cn-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#v-movies .cn-card[hidden],#v-movies .cn-shelf[hidden]{display:none!important}
+#v-movies .cn-shot{aspect-ratio:2/3;max-height:none;border-radius:13px;background:#0d1530}
+#v-movies .cn-shot img{object-fit:cover;transition:transform .35s ease}
+#v-movies .cn-card:hover .cn-shot img{transform:scale(1.045)}
+#v-movies .cn-card:focus-visible{outline:2px solid #f6c95a;outline-offset:4px;border-radius:14px}
+#v-movies .cn-card>strong{font-size:.92rem;min-height:2.5em}
+#v-movies .cn-card>small{font-size:.78rem;line-height:1.45}
+#v-movies .cn-player{margin:16px 0}
+#v-movies .cn-player iframe{width:100%;max-height:72vh}
+@media(min-width:900px){#v-movies .cn-row{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}}
+@media(max-width:520px){#v-movies .cn{padding:8px 11px 100px}#v-movies .cn-hero{min-height:310px;border-radius:16px}#v-movies .cn-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-movies .cn-toolbar{top:54px}}
+@media(prefers-reduced-motion:reduce){#v-movies .cn-shot img{transition:none}}

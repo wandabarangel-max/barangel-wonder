@@ -136,14 +136,17 @@ async function movies(sub){
   };
   const card=(m,r,i,category)=>{
     const fallback=posterFor(m,category);
-    const art=m.poster||m.art||fallback;
-    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' poster" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+    const art=m.poster||m.art||(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')||fallback;
+    const kind=String(m.genre||category||'').toLowerCase();
+    const search=[m.title,m.note,m.genre,category,m.year].join(' ').toLowerCase();
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
   '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA</span><h1>Watch. Learn. Imagine.</h1><p>Documentaries, African futures and adventures, inside Wonder.</p><button type="button" class="hb-btn" data-hb-trailer>▶ barAngel trailer</button></div></header>'+
+  '<div class="cn-toolbar"><label class="cn-search-label" for="cn-search">Find a film</label><input id="cn-search" type="search" placeholder="Search titles, genres, countries…" autocomplete="off"><div class="cn-filterbar" aria-label="Filter cinema"><button type="button" data-cn-filter="all" aria-pressed="true">All films</button><button type="button" data-cn-filter="african" aria-pressed="false">African cinema</button><button type="button" data-cn-filter="animation" aria-pressed="false">Animation</button><button type="button" data-cn-filter="documentary" aria-pressed="false">Documentaries</button></div></div>'+
   '<div id="hb-player" class="cn-player" aria-live="polite"></div>'+
   '<nav class="hb-chips">'+cine.rows.map((r,i)=>'<button type="button" data-hb-jump="cn-'+i+'">'+esc(r.name)+'</button>').join('')+'<button type="button" data-hb-jump="cn-discover">Film libraries</button><button type="button" data-hb-jump="cn-classes">Cinema classes</button><button type="button" data-hb-jump="cn-library">Film library</button></nav>'+
-  cine.rows.map((r,i)=>'<section id="cn-'+i+'"><h2>'+esc(r.name)+'</h2><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j,r.name)).join('')+'</div></section>').join('')+
+  cine.rows.map((r,i)=>'<section class="cn-shelf" id="cn-'+i+'"><div class="cn-shelf-head"><h2>'+esc(r.name)+'</h2><span>'+r.items.length+' titles</span></div><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j,r.name)).join('')+'</div></section>').join('')+
   '<section id="cn-discover"><h2>Official film libraries</h2><p class="hb-note">Find African cinema, documentaries, faith films and archival collections from their official publishers. Availability, language and viewing rights vary by title and country.</p>'+links(cine.sources||[])+'</section>'+
   '<section id="cn-classes"><h2>Cinema and filmmaking classes</h2><p class="hb-note">Learn how films are researched, written, animated, edited and produced.</p>'+links(cine.classes||[])+'</section>'+
   '<section class="cn-policy"><h2>barAngel viewing standard</h2><p>'+esc((cine.policy||{}).standard||'Curated, family-respectful viewing.')+'</p><p class="hb-note">'+esc((cine.policy||{}).review_note||'Check the publisher description before viewing.')+'</p></section>'+
@@ -153,17 +156,19 @@ async function movies(sub){
   if(found)watch(found[1]);
   films('');
 }
-function show(src,title,note){
+function show(src,title,note,source){
   clearInterval(reelTimer);
   const p=$('hb-player');
-  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small><button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
+  const sourceLink=source?'<a class="hb-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official film page / availability ↗</a>':'';
+  const synopsis=(cine&&cine.rows||[]).flatMap(r=>r.items||[]).find(m=>m.title===title);
+  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small>'+(synopsis&&synopsis.synopsis?'<p class="cn-synopsis">'+esc(synopsis.synopsis)+'</p>':'')+sourceLink+'<button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
   p.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function play(key){
   const [r,i]=key.split(':').map(Number),m=cine.rows[r].items[i];
   if(m.concept){const p=$('hb-player');clearInterval(reelTimer);p.innerHTML='<article class="cn-concept"><img src="'+esc(m.art||'assets/cinema/shamayim.jpg')+'" alt=""><span>BARANGEL ORIGINAL · IN DEVELOPMENT</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.synopsis||m.note)+'</p><small>This is an original story concept, not a completed or released film.</small><button type="button" class="hb-btn" data-hb-about="Develop the screenplay, characters, scene plan and production brief for the barAngel original film: '+esc(m.title)+'. Keep the lead as a fictional barAngel character and mark all generated scenes as concept artwork until approved.">Develop with Wonder</button><button type="button" class="hb-btn" data-hb-close>Close</button></article>';p.scrollIntoView({behavior:'smooth',block:'start'});return;}
   const src=m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':m.blender?'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1':'';
-  if(!src){BW.toast&&BW.toast('This title has no playable source yet.');return;}show(src,m.title,m.note);
+  if(!src){BW.toast&&BW.toast('This title has no playable source yet.');return;}show(src,m.title,m.note,m.source);
 }
 function watch(id){show('https://archive.org/embed/'+encodeURIComponent(id),id.replace(/[_-]+/g,' '),'Internet Archive')}
 function trailer(){
@@ -224,6 +229,8 @@ async function read(){
   }catch(_){out.innerHTML='<p class="hb-note">Could not open that passage here. '+ext('https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref),'Open it on Bible Gateway ↗','hb-link')+'</p>'}
 }
 
+document.addEventListener('input',e=>{if(e.target.id==='cn-search'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#v-movies .cn-card').forEach(card=>{card.hidden=!!q&&!card.dataset.cnSearch.includes(q)});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cn-filter]');if(!b)return;const filter=b.dataset.cnFilter;document.querySelectorAll('#v-movies [data-cn-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('#v-movies .cn-card').forEach(card=>{const kind=card.dataset.cnKind||'';const african=/african|nigeria|kenya|sudan|uganda|senegal|benin/.test(kind);const animation=/animation|animated|family/.test(kind);const documentary=/documentary|documentaries/.test(kind);card.hidden=filter==='african'?!african:filter==='animation'?!animation:filter==='documentary'?!documentary:false});document.querySelectorAll('#v-movies .cn-shelf').forEach(s=>{s.hidden=!s.querySelector('.cn-card:not([hidden])')})});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-find'){e.preventDefault();films($('hb-mq').value)}});
 document.addEventListener('submit',e=>{if(e.target.id==='hb-read'){e.preventDefault();read()}});
 document.addEventListener('click',async e=>{
