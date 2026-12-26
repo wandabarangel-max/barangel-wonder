@@ -89,5 +89,33 @@
     "kind": "Hosted AI filmmaking workspace",
     "status": "Access and free credits depend on account and region; not a general-purpose free API.",
     "note": "Useful for storyboards and experimenting with Veo-based film sequences; no API keyless embedding into Wonder."
+  },
+  {
+    "name": "Google Nano Banana 2.1 via fal.ai",
+    "url": "https://fal.ai/models/google/nano-banana-2.1/api",
+    "kind": "Image generation and editing API",
+    "status": "Paid per image; no guaranteed free production API.",
+    "note": "Up to 4K, flexible aspect ratios and reference editing through a separate endpoint. Integrated into Wonder using FAL_KEY."
+  },
+  {
+    "name": "PixVerse",
+    "url": "https://app.pixverse.ai/subscribe",
+    "kind": "External AI video creation website",
+    "status": "Basic web plan currently lists 60 initial credits and 30 daily credits; limited 540p output with watermark. API access is separate.",
+    "note": "Free-credit option for short-clip experiments; external studio link, not a free in-app API."
+  },
+  {
+    "name": "Runway",
+    "url": "https://runwayml.com/",
+    "kind": "External AI video creation website",
+    "status": "Limited free/trial access depends on current plan and account; API generation is paid.",
+    "note": "External studio link only unless the owner configures a paid API account."
+  },
+  {
+    "name": "Pika",
+    "url": "https://pika.art/pricing",
+    "kind": "External AI video creation website",
+    "status": "Free account includes access to models but no monthly generation credits; credits must be purchased to generate.",
+    "note": "Listed transparently as a credit-based external option, not described as free video generation."
   }
-]
+]\n
