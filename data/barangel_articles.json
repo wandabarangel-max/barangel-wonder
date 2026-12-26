@@ -124,5 +124,174 @@
       "articles",
       "study"
     ]
+  },
+  {
+    "id": "aehn-history-african-development",
+    "title": "The History of African Development — Open Textbook",
+    "category": "African History & Civilization",
+    "source": "African Economic History Network",
+    "url": "https://aehnetwork.org/textbook/",
+    "summary": "An open-access textbook for African university students and teachers. Chapters examine production systems, trade, institutions, technology and long-run African development, with suggested readings, data sources and study questions.",
+    "approved": true,
+    "tags": [
+      "Africa",
+      "history",
+      "civilization",
+      "development",
+      "production",
+      "technology",
+      "open textbook"
+    ]
+  },
+  {
+    "id": "unisa-african-digital-library",
+    "title": "African Digital Library",
+    "category": "Books & Digital Libraries",
+    "source": "University of South Africa",
+    "url": "https://www.unisa.ac.za/sites/corporate/default/Library/African-Digital-Library/About",
+    "summary": "A digital library for people living in Africa, with e-books and resources across engineering, science, technology, humanities and social sciences. Access arrangements are described by the library.",
+    "approved": true,
+    "tags": [
+      "Africa",
+      "books",
+      "library",
+      "engineering",
+      "technology",
+      "e-books"
+    ]
+  },
+  {
+    "id": "unilag-engineering-oer",
+    "title": "Faculty of Engineering Open Educational Resources",
+    "category": "Engineering & Technology",
+    "source": "University of Lagos Library",
+    "url": "https://library.unilag.edu.ng/oer-engineering.html",
+    "summary": "A curated engineering collection with open textbooks, computational code, simulation datasets and design handbooks, including mechanics, electrical engineering, fluids, heat transfer and materials.",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "mechanical",
+      "materials",
+      "fluid mechanics",
+      "design",
+      "open textbooks"
+    ]
+  },
+  {
+    "id": "routledge-open-engineering",
+    "title": "Open Access Books in Engineering",
+    "category": "Engineering & Technology",
+    "source": "Taylor & Francis / Routledge",
+    "url": "https://www.routledge.com/go/open-access-books-engineering",
+    "summary": "A publisher directory of open-access engineering books across mechanical, civil, electrical, materials, environmental and industrial engineering. Check each title's access and licence.",
+    "approved": true,
+    "tags": [
+      "engineering",
+      "books",
+      "mechanical",
+      "civil",
+      "materials",
+      "open access"
+    ]
+  },
+  {
+    "id": "african-mind-culture-technology",
+    "title": "African Mind, Culture, and Technology: Philosophical Perspectives",
+    "category": "African Philosophy & Technology",
+    "source": "Palgrave Macmillan / Springer Nature",
+    "url": "https://link.springer.com/book/10.1007/978-3-031-62979-2",
+    "summary": "A 2024 scholarly book by Yamikani Ndasauka exploring African perspectives on technology, indigenous innovation, communitarian values and human-centred technological development. Publisher access is partly restricted; this is not labelled as a free full-text book.",
+    "approved": true,
+    "tags": [
+      "African philosophy",
+      "technology",
+      "indigenous knowledge",
+      "ethics",
+      "design",
+      "2024"
+    ]
+  },
+  {
+    "id": "african-industrial-design-ubuntu",
+    "title": "African Industrial Design Practice: Perspectives on Ubuntu Philosophy",
+    "category": "African Philosophy & Design",
+    "source": "Routledge",
+    "url": "https://doi.org/10.4324/9781003270249",
+    "summary": "A 2024 book examining African industrial design through Ubuntu philosophy and sustainable design perspectives. Some chapters have open-access availability; verify the chapter-level licence.",
+    "approved": true,
+    "tags": [
+      "African design",
+      "Ubuntu",
+      "industrial design",
+      "philosophy",
+      "sustainability"
+    ]
+  },
+  {
+    "id": "asc-leiden-african-film-library",
+    "title": "African Studies Centre Leiden — African Film Collection",
+    "category": "African History & Civilization",
+    "source": "African Studies Centre Leiden",
+    "url": "https://www.ascleiden.nl/content/films",
+    "summary": "A specialist African film collection of more than 2,500 titles, including films and documentaries from across the continent. Some films are publicly borrowable; online access may require institutional login.",
+    "approved": true,
+    "tags": [
+      "African cinema",
+      "documentary",
+      "history",
+      "film library",
+      "Africa"
+    ]
+  },
+  {
+    "id": "tree-of-iron-film",
+    "title": "The Tree of Iron — African Iron-Smelting Documentary",
+    "category": "African Engineering & Craft",
+    "source": "Documentary Educational Resources",
+    "url": "https://store.der.org/mobile/the-tree-of-iron-p318.aspx",
+    "summary": "A 57-minute documentary about Haya iron smelting in Tanzania, reconstructed furnaces, charcoal production, metallurgy and traditional technical knowledge. The listed film is a licensed paid title; only a preview is offered publicly.",
+    "approved": true,
+    "tags": [
+      "African engineering",
+      "iron smelting",
+      "metallurgy",
+      "Tanzania",
+      "Haya",
+      "craft",
+      "documentary"
+    ]
+  },
+  {
+    "id": "african-philosophy-handbook",
+    "title": "Handbook of African Philosophy",
+    "category": "African Philosophy & Design",
+    "source": "Springer Nature",
+    "url": "https://link.springer.com/referencework/10.1007/978-3-030-77898-9",
+    "summary": "A scholarly reference work covering African philosophy, ethics, epistemology, communitarian thought, political philosophy and emerging questions. Publisher preview and institutional access conditions apply.",
+    "approved": true,
+    "tags": [
+      "African philosophy",
+      "ethics",
+      "epistemology",
+      "Ubuntu",
+      "research"
+    ]
+  },
+  {
+    "id": "african-library-film-and-knowledge",
+    "title": "African Library — Films, Books and Research",
+    "category": "African History & Civilization",
+    "source": "African Studies Centre Leiden",
+    "url": "https://www.ascleiden.nl/content/library",
+    "summary": "A specialist research library for African studies, with books, films, journals and materials spanning African countries, history, society and culture.",
+    "approved": true,
+    "tags": [
+      "Africa",
+      "library",
+      "books",
+      "films",
+      "research",
+      "civilization"
+    ]
   }
 ]
