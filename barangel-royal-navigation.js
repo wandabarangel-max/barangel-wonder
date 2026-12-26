@@ -9,7 +9,7 @@
     {name:'Create & Build',items:[['studio','Creation Studio','Create images and video'],['aispace','Wonder Engine','One workspace for connected AI models and specialist agents'],['technology','Technology & Engineering','Machines, energy and invention'],['workshops','Workshops & Labs','Practical experiments and simulations'],['agents','AI Agents','Specialist assistants']]},
     {name:'Learn & Research',items:[['university','Virtual University','Structured courses and study'],['academy','Video Academy','Ordered video lessons'],['freecourses','Free Courses','Open learning pathways'],['workspace','Research Workspace','Projects, notes and investigations'],['library','Library & Browser','Books and reference material'],['channels','Channels & Publications','Curated learning sources']]},
     {name:'Civilizations & Worlds',items:[['universe','SHAMAYIM Universe','Afro-futurist worlds and stories'],['worlds','Story Worlds','Interactive experiences'],['kingdom','barAngel Kingdom','Institutions and systems'],['faith','Bible & Sacred Texts','Scripture and study resources']]},
-    {name:'Account & Support',items:[['money','Enterprise','Business and project planning'],['connect','Connections','Connected services and provider settings'],['account','Account','Sign-in and cross-device sync'],['contact','Contact barAngel','Project enquiries and support']]}
+    {name:'Account & Support',items:[['money','Enterprise','Business and project planning'],['connect','Connections & Integrations','Connected services and provider settings'],['account','Account','Sign-in and cross-device sync'],['contact','Contact barAngel','Project enquiries and support']]}
   ];
   function close(){
     const d=document.getElementById('ba-nav-drawer');
