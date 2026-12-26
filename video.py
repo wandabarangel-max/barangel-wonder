@@ -39,16 +39,21 @@ def zai_video(rec, prompt, image_url, job):
         body["image_url"] = image_url
     body.update(rec.get("extra") or {})
     j = check(http("POST", base + "/videos/generations", headers=bearer(rec), json=body)).json()
-    tid = j.get("id") or j.get("request_id")
+    tid = j.get("id") or j.get("request_id") or j.get("task_id")
     if not tid:
         raise ProviderError("no task id: " + str(j)[:200])
 
     def step():
         r = check(http("GET", f"{base}/async-result/{tid}", headers=bearer(rec))).json()
-        st = str(r.get("task_status", "")).upper()
-        if st == "SUCCESS":
+        st = str(r.get("task_status") or r.get("status") or "").upper()
+        if st in ("SUCCESS", "SUCCEED", "COMPLETED"):
             vr = r.get("video_result") or []
-            url = (vr[0].get("url") if vr else None) or first_url(r, (".mp4",))
+            if isinstance(vr, dict):
+                vr = [vr]
+            output = r.get("output") or {}
+            url = ((vr[0].get("url") if vr and isinstance(vr[0], dict) else None)
+                   or (output.get("url") if isinstance(output, dict) else None)
+                   or first_url(r, (".mp4",)))
             if not url:
                 raise ProviderError("finished without a video url")
             return True, url
@@ -60,11 +65,11 @@ def zai_video(rec, prompt, image_url, job):
 
 
 def agnes_video(rec, prompt, image_url, job):
-    if image_url:
-        raise Unsupported("Agnes image->video fields are not documented")
     extra = dict(rec.get("extra") or {})
     poll_url = extra.pop("poll_url", None) or resolve_base(rec).rsplit("/v1", 1)[0] + "/agnesapi"
     body = {"model": rec["model"], "prompt": prompt}
+    if image_url:
+        body["image_url"] = image_url
     body.update(extra.pop("body", {}) or {})
     j = check(http("POST", resolve_base(rec) + "/videos", headers=bearer(rec), json=body)).json()
     vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")

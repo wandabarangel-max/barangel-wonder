@@ -1,436 +1,747 @@
 {
- "ai": {
-  "ask": [
-   {
-    "name": "ChatGPT",
-    "url": "https://chatgpt.com/",
-    "note": "Free plan with limits",
-    "q": "https://chatgpt.com/?q="
-   },
-   {
-    "name": "Claude",
-    "url": "https://claude.ai/",
-    "note": "Free plan with limits",
-    "q": "https://claude.ai/new?q="
-   },
-   {
-    "name": "Google Gemini",
-    "url": "https://gemini.google.com/",
-    "note": "Free plan, Google account"
-   },
-   {
-    "name": "DeepSeek",
-    "url": "https://chat.deepseek.com/",
-    "note": "Free web chat"
-   },
-   {
-    "name": "Qwen Chat",
-    "url": "https://chat.qwen.ai/",
-    "note": "Free web chat"
-   },
-   {
-    "name": "Le Chat (Mistral)",
-    "url": "https://chat.mistral.ai/",
-    "note": "Free tier",
-    "q": "https://chat.mistral.ai/chat?q="
-   },
-   {
-    "name": "Perplexity",
-    "url": "https://www.perplexity.ai/",
-    "note": "Search with sources",
-    "q": "https://www.perplexity.ai/search?q="
-   },
-   {
-    "name": "Duck.ai",
-    "url": "https://duck.ai/",
-    "note": "Private chat",
-    "q": "https://duckduckgo.com/?ia=chat&q="
-   },
-   {
-    "name": "Microsoft Copilot",
-    "url": "https://copilot.microsoft.com/",
-    "note": "Free plan"
-   },
-   {
-    "name": "Kimi",
-    "url": "https://www.kimi.com/",
-    "note": "Free web chat"
-   },
-   {
-    "name": "HuggingChat",
-    "url": "https://huggingface.co/chat/",
-    "note": "Open models"
-   }
+  "ai": {
+    "ask": [
+      {
+        "name": "ChatGPT",
+        "url": "https://chatgpt.com/",
+        "note": "Free plan with limits",
+        "q": "https://chatgpt.com/?q="
+      },
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/",
+        "note": "Free plan with limits",
+        "q": "https://claude.ai/new?q="
+      },
+      {
+        "name": "Google Gemini",
+        "url": "https://gemini.google.com/",
+        "note": "Free plan, Google account"
+      },
+      {
+        "name": "DeepSeek",
+        "url": "https://chat.deepseek.com/",
+        "note": "Free web chat"
+      },
+      {
+        "name": "Qwen Chat",
+        "url": "https://chat.qwen.ai/",
+        "note": "Free web chat"
+      },
+      {
+        "name": "Le Chat (Mistral)",
+        "url": "https://chat.mistral.ai/",
+        "note": "Free tier",
+        "q": "https://chat.mistral.ai/chat?q="
+      },
+      {
+        "name": "Perplexity",
+        "url": "https://www.perplexity.ai/",
+        "note": "Search with sources",
+        "q": "https://www.perplexity.ai/search?q="
+      },
+      {
+        "name": "Duck.ai",
+        "url": "https://duck.ai/",
+        "note": "Private chat",
+        "q": "https://duckduckgo.com/?ia=chat&q="
+      },
+      {
+        "name": "Microsoft Copilot",
+        "url": "https://copilot.microsoft.com/",
+        "note": "Free plan"
+      },
+      {
+        "name": "Kimi",
+        "url": "https://www.kimi.com/",
+        "note": "Free web chat"
+      },
+      {
+        "name": "HuggingChat",
+        "url": "https://huggingface.co/chat/",
+        "note": "Open models"
+      }
+    ],
+    "agents": [
+      {
+        "name": "Manus",
+        "url": "https://manus.im/",
+        "note": "Agent for research and slides, daily free credits"
+      },
+      {
+        "name": "Genspark",
+        "url": "https://www.genspark.ai/",
+        "note": "Agent workspace, daily free credits"
+      },
+      {
+        "name": "Gemini Notebook",
+        "url": "https://notebooklm.google.com/",
+        "note": "Study your own notes and PDFs"
+      },
+      {
+        "name": "Hugging Face Spaces",
+        "url": "https://huggingface.co/spaces",
+        "note": "Thousands of community AI apps"
+      },
+      {
+        "name": "LM Arena",
+        "url": "https://lmarena.ai/",
+        "note": "Compare two models side by side"
+      },
+      {
+        "name": "Google AI Studio",
+        "url": "https://aistudio.google.com/",
+        "note": "Try Gemini models"
+      },
+      {
+        "name": "FreeVideo — Agent API + MCP",
+        "url": "https://github.com/FlashML-org/FreeVideo",
+        "note": "Open-source ComfyUI video workspace with HTTP/MCP agent control; runs on a GPU you provide."
+      },
+      {
+        "name": "ComfyUI MCP (Comfy-Org)",
+        "url": "https://github.com/Comfy-Org/comfy-mcp",
+        "note": "Open-source MCP bridge: agents can submit workflows, monitor jobs and collect image/video outputs."
+      },
+      {
+        "name": "Pixelle MCP",
+        "url": "https://github.com/ATH-MaaS/Pixelle-MCP",
+        "note": "Chinese/English multimodal agent stack: ComfyUI + MCP + local or cloud workflow backends."
+      },
+      {
+        "name": "ComfyUI Agent Control",
+        "url": "https://github.com/artokun/comfyui-mcp",
+        "note": "Agent-native ComfyUI control for image, video and audio; local, LAN, VPS or cloud GPU."
+      },
+      {
+        "name": "Qwen-Agent",
+        "url": "https://github.com/QwenLM/Qwen-Agent",
+        "note": "Open-source Qwen tool-calling and agent framework; can power a Wonder specialist agent."
+      },
+      {
+        "name": "ModelScope MCP Directory",
+        "url": "https://modelscope.cn/mcp",
+        "note": "Chinese open-source MCP servers, including image/video generation connectors."
+      }
+    ],
+    "image": [
+      {
+        "name": "Raphael",
+        "url": "https://raphael.app/",
+        "note": "Free tier, no sign-up"
+      },
+      {
+        "name": "Bing Image Creator",
+        "url": "https://www.bing.com/images/create",
+        "note": "Microsoft account"
+      },
+      {
+        "name": "Gemini images",
+        "url": "https://gemini.google.com/",
+        "note": "Google account"
+      },
+      {
+        "name": "Ideogram",
+        "url": "https://ideogram.ai/",
+        "note": "Good with text in pictures"
+      },
+      {
+        "name": "Leonardo",
+        "url": "https://leonardo.ai/",
+        "note": "Daily free tokens"
+      },
+      {
+        "name": "ModelScope AIGC Studio",
+        "url": "https://modelscope.cn/aigc/home",
+        "note": "China-origin image/video generation workspace; daily MagicPoints are limited and generation consumes points."
+      },
+      {
+        "name": "Z-Image-Turbo (Tongyi)",
+        "url": "https://github.com/Tongyi-MAI/Z-Image",
+        "note": "Open Apache-2.0 image model; self-host with GPU or use a hosted ModelScope/API endpoint."
+      },
+      {
+        "name": "FLUX.1 Schnell ZeroGPU",
+        "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
+        "note": "Public Hugging Face demo; shared queue and daily GPU quota, not a guaranteed API."
+      },
+      {
+        "name": "Qwen Image models",
+        "url": "https://modelscope.cn/models?name=Qwen-Image",
+        "note": "Alibaba image-generation model family; check each model's license and hosted inference badge."
+      }
+    ],
+    "video": [
+      {
+        "name": "Google Flow",
+        "url": "https://labs.google/flow",
+        "note": "External filmmaking workspace; access and credits depend on account, region and plan."
+      },
+      {
+        "name": "PixVerse",
+        "url": "https://pixverse.ai/",
+        "note": "External studio with limited promotional/free credits that can change; API access is separate."
+      },
+      {
+        "name": "Luma Dream Machine",
+        "url": "https://lumalabs.ai/dream-machine",
+        "note": "Limited free credits"
+      },
+      {
+        "name": "FreeGen Video",
+        "url": "https://freegen.video/",
+        "note": "About one free clip a day, no sign-up"
+      },
+      {
+        "name": "ModelScope AIGC Video",
+        "url": "https://modelscope.cn/aigc/home",
+        "note": "Chinese hosted text/image-to-video studio; video typically consumes 8–28 MagicPoints, so not unlimited free."
+      },
+      {
+        "name": "ModelScope Wan 2.2 API",
+        "url": "https://modelscope.cn/models/muse/Wan2.2-T2V-A14B-FP8",
+        "note": "Hosted open-weight Wan 2.2 route already present in Wonder API Manager; quota/MagicPoints apply."
+      },
+      {
+        "name": "BigModel CogVideoX Flash",
+        "url": "https://open.bigmodel.cn/",
+        "note": "Zhipu/BigModel API portal; CogVideoX Flash is referenced by an open MCP connector. Verify account quota and model access."
+      },
+      {
+        "name": "SkyReels V3",
+        "url": "https://github.com/SkyworkAI/SkyReels-V2",
+        "note": "Chinese open-source long-film video research; V3 API announced via apifree.ai. Check live access and pricing before use."
+      },
+      {
+        "name": "HunyuanVideo 1.5",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+        "note": "Tencent open video model, 8.3B parameters; GPU inference required (official guide states 14GB minimum with offload)."
+      },
+      {
+        "name": "LongCat-Video",
+        "url": "https://github.com/meituan-longcat/LongCat-Video",
+        "note": "Meituan 13.6B model for text/image-to-video and continuation; hardware-heavy, not a free hosted API."
+      },
+      {
+        "name": "Wan 2.2 official",
+        "url": "https://github.com/Wan-Video/Wan2.2",
+        "note": "Alibaba open-weight text/image/speech-to-video models; self-host through ComfyUI or a GPU server."
+      },
+      {
+        "name": "Hugging Face video demos",
+        "url": "https://huggingface.co/spaces?category=video-generation",
+        "note": "Community video Spaces; free shared GPU queues and daily quotas vary by Space."
+      },
+      {
+        "name": "SkyReels V3 API portal",
+        "url": "https://apifree.ai/",
+        "note": "API gateway announced by Skywork; confirm current model availability, free credits and terms in the account."
+      },
+      {
+        "name": "Pika",
+        "url": "https://pika.art/pricing",
+        "note": "External studio; generation requires credits on current pricing, so do not count it as a free API."
+      },
+      {
+        "name": "Dreamina (CapCut)",
+        "url": "https://dreamina.capcut.com/",
+        "note": "Chinese-origin studio; free credits and regional eligibility vary; not a free public API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Kling AI",
+        "url": "https://klingai.com/",
+        "note": "Chinese video studio; account credits may be available; API access and quota are separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Hailuo AI / MiniMax",
+        "url": "https://hailuoai.video/",
+        "note": "Chinese text/image-to-video studio; free limits vary; no free public API assumed.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Vidu AI",
+        "url": "https://www.vidu.com/",
+        "note": "Chinese generator; login bonus credits may be offered; API is separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Adobe Firefly Video",
+        "url": "https://firefly.adobe.com/",
+        "note": "Limited free generative credits may include video; not an unlimited API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Runway",
+        "url": "https://runwayml.com/",
+        "note": "Trial/free credits may be available; ongoing API generation is paid.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Canva AI Video",
+        "url": "https://www.canva.com/ai-video-generator/",
+        "note": "Free editor with limited AI features; eligibility varies.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "InVideo AI",
+        "url": "https://invideo.io/ai/",
+        "note": "Free plan has export limits/watermarks; not a free API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "VEED AI Video",
+        "url": "https://www.veed.io/tools/ai-video",
+        "note": "Browser AI video tools; free-tier limits apply.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Kapwing AI Video",
+        "url": "https://www.kapwing.com/ai/video-generator",
+        "note": "Browser AI video workflow; free-tier limits/watermarks may apply.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "FlexClip AI Video",
+        "url": "https://www.flexclip.com/tools/ai-video-generator/",
+        "note": "Web generator/editor; free exports and credits are limited.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Pollo AI",
+        "url": "https://pollo.ai/",
+        "note": "Multi-model studio; free credits vary; API separate.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Higgsfield",
+        "url": "https://higgsfield.ai/",
+        "note": "Multi-model studio; selected free access varies by model/region.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "Aragon AI Video",
+        "url": "https://www.aragon.ai/",
+        "note": "Hosted video generator; trial credits may be available, not a free API.",
+        "kind": "hosted-studio"
+      },
+      {
+        "name": "FreeVideoGenerator MCP",
+        "url": "https://freevideogenerator.app/api/mcp",
+        "note": "Hosted MCP service; account credits required; proprietary, not open-source.",
+        "kind": "hosted-mcp"
+      },
+      {
+        "name": "BytePlus ModelArk / Seedance",
+        "url": "https://www.byteplus.com/en/product/modelark",
+        "note": "Chinese video API; model activation may require paid balance/resource packs; not counted as free.",
+        "kind": "api-paid-or-trial"
+      },
+      {
+        "name": "Wan 2.1 / 2.2",
+        "url": "https://github.com/Wan-Video/Wan2.2",
+        "note": "Alibaba open T2V/I2V weights; self-host GPU or eligible hosted inference.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "CogVideoX",
+        "url": "https://github.com/zai-org/CogVideo",
+        "note": "Zhipu open T2V/I2V weights; hosted API quota must be checked.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "HunyuanVideo",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+        "note": "Tencent open weights/inference; self-host GPU required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "HunyuanVideo-I2V",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V",
+        "note": "Tencent image-to-video open model; self-host GPU required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "LTX-Video",
+        "url": "https://github.com/Lightricks/LTX-Video",
+        "note": "Open video model/code; self-host or use separately priced inference.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "LTX-2",
+        "url": "https://github.com/Lightricks/LTX-2",
+        "note": "Open audio/video model family; self-host GPU or hosted paid routes.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Mochi 1",
+        "url": "https://github.com/genmoai/mochi",
+        "note": "Open text-to-video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Open-Sora",
+        "url": "https://github.com/hpcaitech/Open-Sora",
+        "note": "Open text/image-to-video research; self-host compute required.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "Pyramid Flow",
+        "url": "https://github.com/jy0205/Pyramid-Flow",
+        "note": "Open text/image-to-video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "MAGI-1",
+        "url": "https://github.com/SandAI-org/MAGI-1",
+        "note": "Open autoregressive video model; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "AnimateDiff",
+        "url": "https://github.com/guoyww/AnimateDiff",
+        "note": "Open animation module for Stable Diffusion/ComfyUI workflows.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "FramePack",
+        "url": "https://github.com/lllyasviel/FramePack",
+        "note": "Open image-to-video workflow; self-host GPU.",
+        "kind": "open-model-self-host"
+      },
+      {
+        "name": "WanGP local server",
+        "url": "https://github.com/DeepBeepMeep/WanGP",
+        "note": "Free local generation studio supporting Wan, LTX, Hunyuan and more; own GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "ComfyUI server",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "note": "Open node-based image/video workflow server; operator supplies GPU.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "FreeVideo (FlashML)",
+        "url": "https://github.com/FlashML-org/FreeVideo",
+        "note": "Open HTTP/MCP video-agent server built around ComfyUI; own GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "ComfyUI MCP",
+        "url": "https://github.com/Comfy-Org/comfy-mcp",
+        "note": "Open MCP server to submit/monitor workflows and retrieve generated media.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "Pixelle MCP",
+        "url": "https://github.com/ATH-MaaS/Pixelle-MCP",
+        "note": "Open MCP/agent workflows for ComfyUI image/video; local or remote GPU required.",
+        "kind": "self-hosted-server"
+      },
+      {
+        "name": "YouTube open video-model demos",
+        "url": "https://www.youtube.com/results?search_query=open+source+AI+video+generation+Wan+Hunyuan+ComfyUI",
+        "note": "Discovery/tutorials only; not an inference API or proof of free quota.",
+        "kind": "research"
+      },
+      {
+        "name": "TikTok AI video research",
+        "url": "https://www.tiktok.com/search?q=AI%20video%20generator%20Wan%20ComfyUI",
+        "note": "Creator demonstrations only; verify claims against official docs.",
+        "kind": "research"
+      },
+      {
+        "name": "Instagram AI video research",
+        "url": "https://www.instagram.com/explore/tags/aivideogenerator/",
+        "note": "Creator examples only; not an API or proof of free quota.",
+        "kind": "research"
+      }
+    ],
+    "movie": [
+      {
+        "name": "CapCut",
+        "url": "https://www.capcut.com/",
+        "note": "Online editor, some paid features"
+      },
+      {
+        "name": "Clipchamp",
+        "url": "https://clipchamp.com/",
+        "note": "Free browser editor"
+      },
+      {
+        "name": "Shotcut",
+        "url": "https://shotcut.org/",
+        "note": "Fully free desktop editor"
+      },
+      {
+        "name": "Kdenlive",
+        "url": "https://kdenlive.org/",
+        "note": "Fully free desktop editor"
+      },
+      {
+        "name": "Blender",
+        "url": "https://www.blender.org/",
+        "note": "Fully free 3D animation and film"
+      }
+    ]
+  },
+  "courses": [
+    {
+      "name": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/",
+      "note": "University materials, no sign-up",
+      "tag": "Engineering",
+      "art": "assets/brand/thermal-sciences.jpg"
+    },
+    {
+      "name": "NPTEL",
+      "url": "https://nptel.ac.in/",
+      "note": "Engineering video courses; exam certificate is paid",
+      "tag": "Engineering",
+      "art": "assets/brand/power-path.jpg"
+    },
+    {
+      "name": "OpenLearn (Open University)",
+      "url": "https://www.open.edu/openlearn/",
+      "note": "Free statements of participation",
+      "tag": "University",
+      "art": "assets/brand/matter-to-ai.jpg"
+    },
+    {
+      "name": "Saylor Academy",
+      "url": "https://www.saylor.org/",
+      "note": "Free self-paced courses with certificates",
+      "tag": "Certificates",
+      "art": "assets/brand/power-transmission-atlas.jpg"
+    },
+    {
+      "name": "Khan Academy",
+      "url": "https://www.khanacademy.org/",
+      "note": "Maths and physics foundations",
+      "tag": "Maths",
+      "art": "assets/brand/shamayim-universe.jpg"
+    },
+    {
+      "name": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/",
+      "note": "Programming with free certifications",
+      "tag": "Coding",
+      "art": "assets/brand/matter-to-ai.jpg"
+    },
+    {
+      "name": "CS50 by Harvard",
+      "url": "https://cs50.harvard.edu/x/",
+      "note": "Computer science, free certificate",
+      "tag": "Coding",
+      "art": "assets/brand/power-path.jpg"
+    },
+    {
+      "name": "IBM SkillsBuild",
+      "url": "https://skillsbuild.org/",
+      "note": "Digital skills and badges",
+      "tag": "Skills",
+      "art": "assets/brand/thermal-sciences.jpg"
+    },
+    {
+      "name": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/",
+      "note": "Networking and cybersecurity",
+      "tag": "Skills",
+      "art": "assets/brand/power-transmission-atlas.jpg"
+    },
+    {
+      "name": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/training/",
+      "note": "Cloud and software paths",
+      "tag": "Skills",
+      "art": "assets/brand/matter-to-ai.jpg"
+    },
+    {
+      "name": "Alison",
+      "url": "https://alison.com/",
+      "note": "Vocational courses; certificates are paid",
+      "tag": "Vocational",
+      "art": "assets/brand/shamayim-universe.jpg"
+    },
+    {
+      "name": "Class Central free certificates",
+      "url": "https://www.classcentral.com/report/free-certificates/",
+      "note": "Find more free certificates",
+      "tag": "Directory",
+      "art": "assets/brand/power-path.jpg"
+    }
   ],
-  "agents": [
-   {
-    "name": "Manus",
-    "url": "https://manus.im/",
-    "note": "Agent for research and slides, daily free credits"
-   },
-   {
-    "name": "Genspark",
-    "url": "https://www.genspark.ai/",
-    "note": "Agent workspace, daily free credits"
-   },
-   {
-    "name": "Gemini Notebook",
-    "url": "https://notebooklm.google.com/",
-    "note": "Study your own notes and PDFs"
-   },
-   {
-    "name": "Hugging Face Spaces",
-    "url": "https://huggingface.co/spaces",
-    "note": "Thousands of community AI apps"
-   },
-   {
-    "name": "LM Arena",
-    "url": "https://lmarena.ai/",
-    "note": "Compare two models side by side"
-   },
-   {
-    "name": "Google AI Studio",
-    "url": "https://aistudio.google.com/",
-    "note": "Try Gemini models"
-   }
+  "original": [
+    {
+      "name": "STEP Bible",
+      "url": "https://www.stepbible.org/",
+      "note": "Hebrew and Greek with word meanings (Tyndale House)"
+    },
+    {
+      "name": "Bible Hub Interlinear",
+      "url": "https://biblehub.com/interlinear/",
+      "note": "Word-by-word original text"
+    },
+    {
+      "name": "Blue Letter Bible",
+      "url": "https://www.blueletterbible.org/",
+      "note": "Lexicons and concordance"
+    },
+    {
+      "name": "Codex Sinaiticus",
+      "url": "https://codexsinaiticus.org/",
+      "note": "4th-century Greek manuscript"
+    },
+    {
+      "name": "Codex Vaticanus",
+      "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+      "note": "Vatican Library scans"
+    },
+    {
+      "name": "Leon Levy Dead Sea Scrolls",
+      "url": "https://www.deadseascrolls.org.il/",
+      "note": "Scroll photographs"
+    },
+    {
+      "name": "Great Isaiah Scroll",
+      "url": "http://dss.collections.imj.org.il/isaiah",
+      "note": "Israel Museum"
+    },
+    {
+      "name": "Cambridge Digital Library",
+      "url": "https://cudl.lib.cam.ac.uk/",
+      "note": "Cairo Genizah and more"
+    }
   ],
-  "image": [
-   {
-    "name": "Raphael",
-    "url": "https://raphael.app/",
-    "note": "Free tier, no sign-up"
-   },
-   {
-    "name": "Bing Image Creator",
-    "url": "https://www.bing.com/images/create",
-    "note": "Microsoft account"
-   },
-   {
-    "name": "Gemini images",
-    "url": "https://gemini.google.com/",
-    "note": "Google account"
-   },
-   {
-    "name": "Ideogram",
-    "url": "https://ideogram.ai/",
-    "note": "Good with text in pictures"
-   },
-   {
-    "name": "Leonardo",
-    "url": "https://leonardo.ai/",
-    "note": "Daily free tokens"
-   }
+  "study": [
+    {
+      "name": "YouVersion Bible",
+      "url": "https://www.bible.com/",
+      "note": "Many languages and reading plans"
+    },
+    {
+      "name": "Bible Gateway",
+      "url": "https://www.biblegateway.com/",
+      "note": "Compare translations"
+    },
+    {
+      "name": "BibleProject videos",
+      "url": "https://www.youtube.com/@bibleproject",
+      "note": "Animated book overviews"
+    },
+    {
+      "name": "BibleProject",
+      "url": "https://bibleproject.com/",
+      "note": "Guides and classes"
+    },
+    {
+      "name": "Christian Classics Ethereal Library",
+      "url": "https://ccel.org/",
+      "note": "Classic commentaries and writings"
+    }
   ],
-  "video": [
-   {
-    "name": "Google Flow",
-    "url": "https://labs.google/flow",
-    "note": "Daily free credits"
-   },
-   {
-    "name": "PixVerse",
-    "url": "https://pixverse.ai/",
-    "note": "Daily free credits"
-   },
-   {
-    "name": "Pika",
-    "url": "https://pika.art/",
-    "note": "Daily free credits"
-   },
-   {
-    "name": "Luma Dream Machine",
-    "url": "https://lumalabs.ai/dream-machine",
-    "note": "Limited free credits"
-   },
-   {
-    "name": "FreeGen Video",
-    "url": "https://freegen.video/",
-    "note": "About one free clip a day, no sign-up"
-   }
+  "texts": [
+    {
+      "name": "Sefaria",
+      "url": "https://www.sefaria.org/texts",
+      "note": "Tanakh, Talmud and commentary"
+    },
+    {
+      "name": "Early Christian Writings",
+      "url": "https://www.earlychristianwritings.com/",
+      "note": "Historical documents"
+    },
+    {
+      "name": "Quran.com",
+      "url": "https://quran.com/",
+      "note": "Arabic with translations"
+    },
+    {
+      "name": "Gita Supersite",
+      "url": "https://www.gitasupersite.iitk.ac.in/",
+      "note": "Bhagavad Gita in Sanskrit"
+    },
+    {
+      "name": "SuttaCentral",
+      "url": "https://suttacentral.net/",
+      "note": "Early Buddhist texts"
+    },
+    {
+      "name": "Chinese Text Project",
+      "url": "https://ctext.org/",
+      "note": "Classical Chinese texts"
+    },
+    {
+      "name": "Internet Sacred Text Archive",
+      "url": "https://sacred-texts.com/",
+      "note": "Wide historical collection"
+    }
   ],
-  "movie": [
-   {
-    "name": "CapCut",
-    "url": "https://www.capcut.com/",
-    "note": "Online editor, some paid features"
-   },
-   {
-    "name": "Clipchamp",
-    "url": "https://clipchamp.com/",
-    "note": "Free browser editor"
-   },
-   {
-    "name": "Shotcut",
-    "url": "https://shotcut.org/",
-    "note": "Fully free desktop editor"
-   },
-   {
-    "name": "Kdenlive",
-    "url": "https://kdenlive.org/",
-    "note": "Fully free desktop editor"
-   },
-   {
-    "name": "Blender",
-    "url": "https://www.blender.org/",
-    "note": "Fully free 3D animation and film"
-   }
+  "lw_videos": [
+    {
+      "title": "Bible Study: Understanding God's Word",
+      "list": "PL1oKN7mCRrAIzg31oHlP0Ots8dCZrkyjH",
+      "by": "Playlist by Christ Embassy Houston-Fulshear"
+    },
+    {
+      "title": "Pastor Chris sermons",
+      "list": "PL1oKN7mCRrAL9EamEA6ANYEo5Pa8CEEvH",
+      "by": "Playlist by Christ Embassy Houston-Fulshear"
+    }
+  ],
+  "lw_links": [
+    {
+      "name": "Pastor Chris Online",
+      "url": "https://www.pastorchrisonline.org/",
+      "note": ""
+    },
+    {
+      "name": "Rhapsody of Realities",
+      "url": "https://rhapsodyofrealities.org/",
+      "note": ""
+    },
+    {
+      "name": "Christ Embassy",
+      "url": "https://christembassy.org/",
+      "note": ""
+    },
+    {
+      "name": "Healing Streams TV",
+      "url": "https://healingstreams.tv/",
+      "note": ""
+    },
+    {
+      "name": "WatchPastorChris on YouTube",
+      "url": "https://www.youtube.com/@WatchPastorChris",
+      "note": ""
+    }
+  ],
+  "themes": [
+    [
+      "Bible stories",
+      "bible"
+    ],
+    [
+      "Kings and queens",
+      "king"
+    ],
+    [
+      "Africa",
+      "africa"
+    ],
+    [
+      "Inventors",
+      "inventor"
+    ],
+    [
+      "Engineering",
+      "engineering"
+    ],
+    [
+      "Space and heavens",
+      "space"
+    ]
   ]
- },
- "courses": [
-  {
-   "name": "MIT OpenCourseWare",
-   "url": "https://ocw.mit.edu/",
-   "note": "University materials, no sign-up",
-   "tag": "Engineering",
-   "art": "assets/brand/thermal-sciences.jpg"
-  },
-  {
-   "name": "NPTEL",
-   "url": "https://nptel.ac.in/",
-   "note": "Engineering video courses; exam certificate is paid",
-   "tag": "Engineering",
-   "art": "assets/brand/power-path.jpg"
-  },
-  {
-   "name": "OpenLearn (Open University)",
-   "url": "https://www.open.edu/openlearn/",
-   "note": "Free statements of participation",
-   "tag": "University",
-   "art": "assets/brand/matter-to-ai.jpg"
-  },
-  {
-   "name": "Saylor Academy",
-   "url": "https://www.saylor.org/",
-   "note": "Free self-paced courses with certificates",
-   "tag": "Certificates",
-   "art": "assets/brand/power-transmission-atlas.jpg"
-  },
-  {
-   "name": "Khan Academy",
-   "url": "https://www.khanacademy.org/",
-   "note": "Maths and physics foundations",
-   "tag": "Maths",
-   "art": "assets/brand/shamayim-universe.jpg"
-  },
-  {
-   "name": "freeCodeCamp",
-   "url": "https://www.freecodecamp.org/",
-   "note": "Programming with free certifications",
-   "tag": "Coding",
-   "art": "assets/brand/matter-to-ai.jpg"
-  },
-  {
-   "name": "CS50 by Harvard",
-   "url": "https://cs50.harvard.edu/x/",
-   "note": "Computer science, free certificate",
-   "tag": "Coding",
-   "art": "assets/brand/power-path.jpg"
-  },
-  {
-   "name": "IBM SkillsBuild",
-   "url": "https://skillsbuild.org/",
-   "note": "Digital skills and badges",
-   "tag": "Skills",
-   "art": "assets/brand/thermal-sciences.jpg"
-  },
-  {
-   "name": "Cisco Networking Academy",
-   "url": "https://www.netacad.com/",
-   "note": "Networking and cybersecurity",
-   "tag": "Skills",
-   "art": "assets/brand/power-transmission-atlas.jpg"
-  },
-  {
-   "name": "Microsoft Learn",
-   "url": "https://learn.microsoft.com/training/",
-   "note": "Cloud and software paths",
-   "tag": "Skills",
-   "art": "assets/brand/matter-to-ai.jpg"
-  },
-  {
-   "name": "Alison",
-   "url": "https://alison.com/",
-   "note": "Vocational courses; certificates are paid",
-   "tag": "Vocational",
-   "art": "assets/brand/shamayim-universe.jpg"
-  },
-  {
-   "name": "Class Central free certificates",
-   "url": "https://www.classcentral.com/report/free-certificates/",
-   "note": "Find more free certificates",
-   "tag": "Directory",
-   "art": "assets/brand/power-path.jpg"
-  }
- ],
- "original": [
-  {
-   "name": "STEP Bible",
-   "url": "https://www.stepbible.org/",
-   "note": "Hebrew and Greek with word meanings (Tyndale House)"
-  },
-  {
-   "name": "Bible Hub Interlinear",
-   "url": "https://biblehub.com/interlinear/",
-   "note": "Word-by-word original text"
-  },
-  {
-   "name": "Blue Letter Bible",
-   "url": "https://www.blueletterbible.org/",
-   "note": "Lexicons and concordance"
-  },
-  {
-   "name": "Codex Sinaiticus",
-   "url": "https://codexsinaiticus.org/",
-   "note": "4th-century Greek manuscript"
-  },
-  {
-   "name": "Codex Vaticanus",
-   "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
-   "note": "Vatican Library scans"
-  },
-  {
-   "name": "Leon Levy Dead Sea Scrolls",
-   "url": "https://www.deadseascrolls.org.il/",
-   "note": "Scroll photographs"
-  },
-  {
-   "name": "Great Isaiah Scroll",
-   "url": "http://dss.collections.imj.org.il/isaiah",
-   "note": "Israel Museum"
-  },
-  {
-   "name": "Cambridge Digital Library",
-   "url": "https://cudl.lib.cam.ac.uk/",
-   "note": "Cairo Genizah and more"
-  }
- ],
- "study": [
-  {
-   "name": "YouVersion Bible",
-   "url": "https://www.bible.com/",
-   "note": "Many languages and reading plans"
-  },
-  {
-   "name": "Bible Gateway",
-   "url": "https://www.biblegateway.com/",
-   "note": "Compare translations"
-  },
-  {
-   "name": "BibleProject videos",
-   "url": "https://www.youtube.com/@bibleproject",
-   "note": "Animated book overviews"
-  },
-  {
-   "name": "BibleProject",
-   "url": "https://bibleproject.com/",
-   "note": "Guides and classes"
-  },
-  {
-   "name": "Christian Classics Ethereal Library",
-   "url": "https://ccel.org/",
-   "note": "Classic commentaries and writings"
-  }
- ],
- "texts": [
-  {
-   "name": "Sefaria",
-   "url": "https://www.sefaria.org/texts",
-   "note": "Tanakh, Talmud and commentary"
-  },
-  {
-   "name": "Early Christian Writings",
-   "url": "https://www.earlychristianwritings.com/",
-   "note": "Historical documents"
-  },
-  {
-   "name": "Quran.com",
-   "url": "https://quran.com/",
-   "note": "Arabic with translations"
-  },
-  {
-   "name": "Gita Supersite",
-   "url": "https://www.gitasupersite.iitk.ac.in/",
-   "note": "Bhagavad Gita in Sanskrit"
-  },
-  {
-   "name": "SuttaCentral",
-   "url": "https://suttacentral.net/",
-   "note": "Early Buddhist texts"
-  },
-  {
-   "name": "Chinese Text Project",
-   "url": "https://ctext.org/",
-   "note": "Classical Chinese texts"
-  },
-  {
-   "name": "Internet Sacred Text Archive",
-   "url": "https://sacred-texts.com/",
-   "note": "Wide historical collection"
-  }
- ],
- "lw_videos": [
-  {
-   "title": "Bible Study: Understanding God's Word",
-   "list": "PL1oKN7mCRrAIzg31oHlP0Ots8dCZrkyjH",
-   "by": "Playlist by Christ Embassy Houston-Fulshear"
-  },
-  {
-   "title": "Pastor Chris sermons",
-   "list": "PL1oKN7mCRrAL9EamEA6ANYEo5Pa8CEEvH",
-   "by": "Playlist by Christ Embassy Houston-Fulshear"
-  }
- ],
- "lw_links": [
-  {
-   "name": "Pastor Chris Online",
-   "url": "https://www.pastorchrisonline.org/",
-   "note": ""
-  },
-  {
-   "name": "Rhapsody of Realities",
-   "url": "https://rhapsodyofrealities.org/",
-   "note": ""
-  },
-  {
-   "name": "Christ Embassy",
-   "url": "https://christembassy.org/",
-   "note": ""
-  },
-  {
-   "name": "Healing Streams TV",
-   "url": "https://healingstreams.tv/",
-   "note": ""
-  },
-  {
-   "name": "WatchPastorChris on YouTube",
-   "url": "https://www.youtube.com/@WatchPastorChris",
-   "note": ""
-  }
- ],
- "themes": [
-  [
-   "Bible stories",
-   "bible"
-  ],
-  [
-   "Kings and queens",
-   "king"
-  ],
-  [
-   "Africa",
-   "africa"
-  ],
-  [
-   "Inventors",
-   "inventor"
-  ],
-  [
-   "Engineering",
-   "engineering"
-  ],
-  [
-   "Space and heavens",
-   "space"
-  ]
- ]
 }

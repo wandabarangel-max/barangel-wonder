@@ -101,7 +101,7 @@ def _submit(rec, prompt, image, deadline, duration=5):
         if image:
             body["image_url"] = image
         j = _json_response("POST", base + "/videos/generations", headers=bearer(rec), json=body, timeout=timeout)
-        task_id = j.get("id") or j.get("request_id")
+        task_id = j.get("id") or j.get("request_id") or j.get("task_id")
         if task_id:
             return {"id": str(task_id)}
     elif kind == "fal_video":
@@ -134,9 +134,12 @@ def _submit(rec, prompt, image, deadline, duration=5):
                            json={"input": inp}, timeout=timeout)
         get_url = _safe_poll_url((j.get("urls") or {}).get("get"), "api.replicate.com")
         return {"g": get_url}
-    elif kind == "agnes_video" and not image:
+    elif kind == "agnes_video":
+        body = {"model": rec["model"], "prompt": prompt}
+        if image:
+            body["image_url"] = image
         j = _json_response("POST", base + "/videos", headers=bearer(rec),
-                           json={"model": rec["model"], "prompt": prompt}, timeout=timeout)
+                           json=body, timeout=timeout)
         vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")
         if vid:
             return {"id": str(vid)}
@@ -218,8 +221,8 @@ def _check(rec, task):
         r = _json_response("GET", f"{resolve_base(rec)}/async-result/{task['id']}",
                            headers=bearer(rec), timeout=POLL_TIMEOUT)
         state = str(r.get("task_status") or r.get("status") or "").upper()
-        if state == "SUCCESS":
-            return "done", _result_url(r.get("video_result") or r.get("data"))
+        if state in ("SUCCESS", "SUCCEED", "COMPLETED"):
+            return "done", _result_url(r.get("video_result") or r.get("output") or r.get("data"))
     elif kind == "fal_video":
         h = {"Authorization": "Key " + key_of(rec)}
         s = _json_response("GET", task["s"], headers=h, timeout=POLL_TIMEOUT)

@@ -54,7 +54,7 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
         video_ref = {"type": "video", "adapter": "zai_video"}
         self.assertEqual(apis.capabilities(image_text), ["text-to-image"])
         self.assertEqual(apis.capabilities(image_edit), ["text-to-image", "image-to-image"])
-        self.assertEqual(apis.capabilities(video_text), ["text-to-video"])
+        self.assertEqual(apis.capabilities(video_text), ["text-to-video", "image-to-video"])
         self.assertEqual(apis.capabilities(video_ref), ["text-to-video", "image-to-video"])
 
     def test_media_provider_ranking_uses_success_history_and_keeps_stable_ties(self):
@@ -81,6 +81,10 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
         self.assertEqual(kling["extra"]["image_field"], "start_image_url")
         self.assertEqual(veo["extra"]["max_duration"], 8)
         self.assertEqual(apis.capabilities(kling), ["text-to-video", "image-to-video"])
+        bigmodel = next(item for item in records if item["id"] == "bigmodel-cogvideox-flash")
+        self.assertEqual(bigmodel["adapter"], "zai_video")
+        self.assertEqual(bigmodel["key_env"], "BIGMODEL_KEY")
+        self.assertEqual(apis.capabilities(bigmodel), ["text-to-video", "image-to-video"])
 
 
     def test_nano_banana_is_an_additive_image_and_edit_provider(self):
