@@ -68,5 +68,26 @@
     "kind": "Free API research index",
     "status": "Directory, not an API provider.",
     "note": "Provider terms change; do not assume a listed API is permanently free."
+  },
+  {
+    "name": "fal.ai Video APIs (Kling 4.5 / Veo 3.1 / LTX)",
+    "url": "https://fal.ai/kling-4.5",
+    "kind": "Hosted video generation API",
+    "status": "Paid per generated second; account trial credits may vary and are not guaranteed.",
+    "note": "Kling 4.5 supports up to 45 seconds per generation. Veo 3.1 supports up to 8 seconds per generation. Wonder integration uses the owner's FAL_KEY; long films are assembled from shots."
+  },
+  {
+    "name": "Kling AI Studio",
+    "url": "https://kling.ai/",
+    "kind": "Hosted video creation website",
+    "status": "Selected free account features may be available; credits, model access, and watermark rules vary.",
+    "note": "Use the official web studio when API access is unavailable. API integration is provided through fal.ai in Wonder."
+  },
+  {
+    "name": "Google Flow",
+    "url": "https://labs.google/fx/tools/flow",
+    "kind": "Hosted AI filmmaking workspace",
+    "status": "Access and free credits depend on account and region; not a general-purpose free API.",
+    "note": "Useful for storyboards and experimenting with Veo-based film sequences; no API keyless embedding into Wonder."
   }
 ]
