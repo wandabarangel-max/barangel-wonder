@@ -194,10 +194,10 @@ async function movies(sub){
   };
   const card=(m,r,i,category)=>{
     const fallback=posterFor(m,category);
-    const art=m.poster||m.art||(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')||fallback;
+    const art=m.poster||m.art||(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/maxresdefault.jpg':'')||fallback;
     const kind=String(m.genre||category||'').toLowerCase();
     const search=[m.title,m.note,m.genre,category,m.year].join(' ').toLowerCase();
-    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-thumb="'+esc(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
   '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA & KNOWLEDGE</span><h1>Watch. Learn. Imagine.</h1><p>African stories, civilizations, engineering, crafts, philosophy and original barAngel worlds — curated in one playable library.</p></div></header>'+
@@ -211,7 +211,7 @@ async function movies(sub){
   '<section class="cn-policy"><h2>barAngel viewing standard</h2><p>'+esc((cine.policy||{}).standard||'Curated, family-respectful viewing.')+'</p><p class="hb-note">'+esc((cine.policy||{}).review_note||'Check the publisher description before viewing.')+'</p></section>'+
   '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive. Search results are screened using available title and catalogue metadata; unclear records are hidden.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
   '<p class="hb-note">Videos belong to their publishers and can be removed by them. Blender films are by Blender Studio, openly licensed (CC BY).</p>'+hubNav('movies')+'</div>';
-  document.querySelectorAll('#v-movies .cn-shot img[data-fallback]').forEach(img=>img.addEventListener('error',()=>{img.src=img.dataset.fallback;img.removeAttribute('data-fallback');},{once:true}));
+  document.querySelectorAll('#v-movies .cn-shot img[data-fallback]').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.thumb){const thumb=img.dataset.thumb;img.dataset.thumb='';img.src=thumb;return;}if(img.dataset.fallback){img.src=img.dataset.fallback;img.removeAttribute('data-fallback');}},{once:false}));
   if(found)watch(found[1]);
   films('');
 }
