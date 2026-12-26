@@ -44,5 +44,13 @@ def test_cinema_has_custom_fallback_posters_and_more_african_titles():
     assert len([item for item in items if item.get("concept")]) >= 8
 
 
+def test_media_model_catalogues_remain_valid_json():
+    models = json.loads((ROOT / "data/media_models.json").read_text(encoding="utf-8"))
+    sites = json.loads((ROOT / "data/free_api_catalog.json").read_text(encoding="utf-8"))
+    assert any(item.get("id") == "fal-nano-banana-21" for item in models["image"])
+    assert any(item.get("id") == "fal-kling-45" for item in models["video"])
+    assert any(item.get("name") == "PixVerse" for item in sites)
+
+
 def test_only_the_chosen_wonder_panel_shows():
     assert "#v-wonder .wgrid>.wpane:not(.on){display:none!important}" in (ROOT / "barangel-pure.css").read_text()
