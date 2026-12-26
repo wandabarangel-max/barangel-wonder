@@ -336,56 +336,372 @@
           "title": "SHAMAYIM R1: The Dawn Engine",
           "note": "Original barAngel science-fiction concept · in development",
           "art": "assets/cinema/shamayim.jpg",
-          "synopsis": "An African engineering visionary and a young research team build SHAMAYIM R1, a modular hybrid machine designed around practical energy systems, repairability and service to communities. A fictional barAngel lead character carries the story through invention, setbacks, discovery and responsibility."
+          "synopsis": "An African engineering visionary and a young research team build SHAMAYIM R1, a modular hybrid machine designed around practical energy systems, repairability and service to communities. A fictional barAngel lead character carries the story through invention, setbacks, discovery and responsibility.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "liberation-saga",
           "title": "African Wonder: The Liberation Saga",
           "note": "Afrofuturist adventure · original barAngel concept",
           "art": "assets/cinema/kingdom-web.jpg",
-          "synopsis": "A future African civilisation connects knowledge, agriculture, clean water, mobility and intelligent machines. A barAngel hero and a diverse team protect the freedom to learn, invent and build prosperity. This is an original story concept, not a completed film."
+          "synopsis": "A future African civilisation connects knowledge, agriculture, clean water, mobility and intelligent machines. A barAngel hero and a diverse team protect the freedom to learn, invent and build prosperity. This is an original story concept, not a completed film.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "kingdom-tomorrow",
           "title": "The Kingdom of Tomorrow",
           "note": "Afro-royal future · original barAngel concept",
           "art": "assets/cinema/review-blue.jpg",
-          "synopsis": "A cinematic journey through an Afro-futurist city shaped by African architecture, craftsmanship, engineering excellence, faith, creativity and service. The central barAngel character leads by wisdom, courage and invention. This is a concept awaiting screenplay and production."
+          "synopsis": "A cinematic journey through an Afro-futurist city shaped by African architecture, craftsmanship, engineering excellence, faith, creativity and service. The central barAngel character leads by wisdom, courage and invention. This is a concept awaiting screenplay and production.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "engineer-of-mbale",
           "title": "The Engineer of Mbale",
           "note": "barAngel edutainment adventure · original film concept",
           "art": "assets/cinema/shamayim.jpg",
-          "synopsis": "In a fast-growing Ugandan town, barAngel leads a small workshop team asked to solve a real community problem: unreliable farm transport and post-harvest losses. The team studies forces, gears, materials, engine efficiency and repair economics, then designs and tests a modular machine. The adventure includes setbacks, a public demonstration and a lesson in engineering for service. Educational layer: mechanical design, power transmission, workshop safety, prototyping and measurement."
+          "synopsis": "In a fast-growing Ugandan town, barAngel leads a small workshop team asked to solve a real community problem: unreliable farm transport and post-harvest losses. The team studies forces, gears, materials, engine efficiency and repair economics, then designs and tests a modular machine. The adventure includes setbacks, a public demonstration and a lesson in engineering for service. Educational layer: mechanical design, power transmission, workshop safety, prototyping and measurement.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "water-of-tomorrow",
           "title": "The Water of Tomorrow",
           "note": "barAngel science adventure · original film concept",
           "art": "assets/cinema/kingdom-web.jpg",
-          "synopsis": "A long dry season challenges a rural community. barAngel and a team of young inventors investigate rainwater harvesting, filtration, solar pumping, groundwater and atmospheric moisture capture. They compare energy and water balances, test prototypes and learn why no water system works without maintenance and local ownership. Educational layer: fluid mechanics, pumps, water treatment, solar energy and resource planning."
+          "synopsis": "A long dry season challenges a rural community. barAngel and a team of young inventors investigate rainwater harvesting, filtration, solar pumping, groundwater and atmospheric moisture capture. They compare energy and water balances, test prototypes and learn why no water system works without maintenance and local ownership. Educational layer: fluid mechanics, pumps, water treatment, solar energy and resource planning.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "last-battery",
           "title": "The Last Battery",
           "note": "barAngel energy thriller · original film concept",
           "art": "assets/cinema/review-blue.jpg",
-          "synopsis": "When a remote learning and health centre loses power, barAngel leads an engineering team to audit demand, repair a solar array and design a safer modular storage system. The story explores batteries, supercapacitors, inverters, thermal management, protection circuits and honest energy accounting. Educational layer: electricity, energy storage, battery safety, power electronics and microgrids."
+          "synopsis": "When a remote learning and health centre loses power, barAngel leads an engineering team to audit demand, repair a solar array and design a safer modular storage system. The story explores batteries, supercapacitors, inverters, thermal management, protection circuits and honest energy accounting. Educational layer: electricity, energy storage, battery safety, power electronics and microgrids.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "shamayim-academy",
           "title": "Kingdom Builders: Shamayim Academy",
           "note": "Afro-futurist family edutainment · original film concept",
           "art": "assets/cinema/shamayim.jpg",
-          "synopsis": "A new generation enters Shamayim Academy, an African high-technology learning city where each team must design something that genuinely helps people. barAngel mentors the inventors as they build robots, agricultural machines, clean-energy systems and assistive devices. The film celebrates wisdom, faith, creativity, teamwork and practical excellence. Educational layer: robotics, coding, CAD, materials, teamwork and design thinking."
+          "synopsis": "A new generation enters Shamayim Academy, an African high-technology learning city where each team must design something that genuinely helps people. barAngel mentors the inventors as they build robots, agricultural machines, clean-energy systems and assistive devices. The film celebrates wisdom, faith, creativity, teamwork and practical excellence. Educational layer: robotics, coding, CAD, materials, teamwork and design thinking.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
         },
         {
           "concept": "african-skyforge",
           "title": "African Skyforge",
           "note": "Afro-futurist science-fiction adventure · original film concept",
           "art": "assets/cinema/kingdom-web.jpg",
-          "synopsis": "An African aerospace research team discovers that its most important breakthrough is not a secret weapon but a new way to make flight training, weather monitoring and emergency communications accessible. barAngel guides the team through aerodynamics, structures, propulsion concepts, sensors and responsible testing. Educational layer: flight principles, engineering materials, control systems and the scientific method."
+          "synopsis": "An African aerospace research team discovers that its most important breakthrough is not a secret weapon but a new way to make flight training, weather monitoring and emergency communications accessible. barAngel guides the team through aerodynamics, structures, propulsion concepts, sensors and responsible testing. Educational layer: flight principles, engineering materials, control systems and the scientific method.",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM"
+        },
+        {
+          "concept": "shamayim-forge-chronicles",
+          "title": "SHAMAYIM Forge Chronicles",
+          "note": "Original barAngel character saga · Afrofuturist engineering adventure · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/shamayim.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "In a future African innovation city, the fictional barAngel lead discovers an abandoned forge containing designs for machines that once connected farms, workshops and communities. With a team of young makers, the hero rebuilds the forge, studies engines, materials, robotics and clean-energy systems, and uncovers the choices that caused the city to lose its knowledge. Adventure, mystery and practical engineering lessons run through the story. This is an original film concept, not a released movie."
+        },
+        {
+          "concept": "guardians-of-the-great-lakes",
+          "title": "Guardians of the Great Lakes",
+          "note": "Original barAngel character adventure · African eco-tech epic · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/agritech.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "A fictional barAngel explorer and a cross-border team of engineers, historians and craftspeople travel through an imagined future East Africa to protect the Great Lakes water systems. They investigate ancient settlement routes, traditional water knowledge, modern hydrology, electric mobility and community-built machines. The adventure connects African landscapes, cultural memory and responsible technology. This is an original film concept, not a released movie."
+        },
+        {
+          "concept": "the-last-library-of-timbuktu",
+          "title": "The Last Library of Timbuktu",
+          "note": "Original barAngel character mystery · African history meets future science · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/kingdom-web.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "When a mysterious signal appears in a digitised manuscript archive, the fictional barAngel lead joins historians, linguists and engineers on a journey through the scholarly legacy of Timbuktu and the wider Sahel. The team follows clues through astronomy, mathematics, manuscripts, architecture and oral memory, discovering how knowledge networks can help shape a new African future. The story treats historical kingdoms and scholarship as diverse, documented traditions rather than a single lost super-civilisation. This is an original film concept, not a released movie."
+        }
+      ]
+    },
+    {
+      "name": "Afrofuturist cinema & African adventure",
+      "items": [
+        {
+          "yt": "acfBNIXovww",
+          "title": "Neptune Frost",
+          "note": "2021 · Burundi/Rwanda · Afrofuturist science-fiction musical · official trailer",
+          "year": 2021,
+          "genre": "African science fiction",
+          "source": "https://www.kinolorber.com/film/neptunefrost",
+          "synopsis": "A radical, visually inventive Afrofuturist story set in Burundi, where miners and hackers imagine new forms of freedom, technology and collective power.",
+          "poster": "https://cinemalegyptis.org/app/uploads/sites/2/2023/03/NeptuneFrostAFF.jpg"
+        },
+        {
+          "yt": "nPkr9HmglG0",
+          "title": "The Boy Who Harnessed the Wind",
+          "note": "2019 · Malawi · engineering and survival drama · official Netflix trailer",
+          "year": 2019,
+          "genre": "African adventure",
+          "source": "https://www.netflix.com/title/80200047",
+          "synopsis": "Inspired by William Kamkwamba's story, a young Malawian builds a wind-powered machine to help his village confront famine. A strong story of practical invention and perseverance.",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZmZlODlkM2MtOTI5OS00MmJmLTkwMTUtNjAxYjlmMDhmZDE1XkEyXkFqcGc%40._V1_.jpg"
+        }
+      ]
+    },
+    {
+      "name": "African civilizations & powerful historic kingdoms",
+      "items": [
+        {
+          "yt": "2XS7s9S6q8Q",
+          "title": "Africa's Great Civilizations",
+          "note": "PBS · documentary series · 200,000 years of African history",
+          "year": 2017,
+          "genre": "African history documentary",
+          "source": "https://video.pbsnorth.org/show/africas-great-civilizations/",
+          "synopsis": "A broad journey through African origins, art, writing, science, kingdoms and the civilizations that shaped the continent and the wider world."
+        },
+        {
+          "yt": "GfUT6LhBBYs",
+          "title": "The Songhai Empire · Africa's Age of Gold",
+          "note": "Fall of Civilizations · long-form history documentary",
+          "year": 2020,
+          "genre": "African history documentary",
+          "source": "https://www.youtube.com/watch?v=GfUT6LhBBYs",
+          "synopsis": "A detailed account of Songhai's rise, trans-Saharan trade, scholarship, Timbuktu, political power and eventual decline."
+        },
+        {
+          "yt": "Mpz8h_MFkWg",
+          "title": "Lost Kingdoms of Africa · Nubia",
+          "note": "BBC · ancient Kush, Kerma and Meroë",
+          "year": 2009,
+          "genre": "African history documentary",
+          "source": "https://www.si.edu/object/siris_sil_1053498",
+          "synopsis": "Explores Nubian history and the ancient centres of Kerma, Jebel Barkal and Meroë."
+        },
+        {
+          "yt": "qF8EqEqoI24",
+          "title": "Lost Kingdoms of Africa · Ethiopia",
+          "note": "BBC · Ethiopian history, art and architecture",
+          "year": 2009,
+          "genre": "African history documentary",
+          "source": "https://www.si.edu/object/siris_sil_1053498",
+          "synopsis": "A journey through Ethiopia's long historical traditions, art, language, architecture and religious heritage."
+        },
+        {
+          "yt": "U2JR2FVrDHM",
+          "title": "Lost Kingdoms of Africa · Great Zimbabwe",
+          "note": "BBC · stone architecture and Indian Ocean trade",
+          "year": 2009,
+          "genre": "African history documentary",
+          "source": "https://www.si.edu/object/siris_sil_1053498",
+          "synopsis": "Explores Great Zimbabwe's monumental stonework, political centre and connections to long-distance gold trade."
+        },
+        {
+          "yt": "tmrdunRXfbw",
+          "title": "Lost Kingdoms of Africa · West Africa and Benin",
+          "note": "BBC · Benin plaques, metalwork and royal history",
+          "year": 2009,
+          "genre": "African history documentary",
+          "source": "https://www.si.edu/object/siris_sil_1053498",
+          "synopsis": "Traces the history of West African kingdoms through the artistic and technical achievements of Benin and neighbouring regions."
+        }
+      ]
+    },
+    {
+      "name": "African engineering, engines & electric mobility",
+      "items": [
+        {
+          "yt": "z5c7haYv3CA",
+          "title": "Recharging Hope · Episode 1",
+          "note": "2026 · Kenya/South Africa · solar-powered electric motorcycle expedition",
+          "year": 2026,
+          "genre": "African engineering documentary",
+          "source": "https://www.youtube.com/@recharginghope",
+          "synopsis": "A research team prepares a Kenyan-built electric motorcycle for a 6,200 km journey powered by solar energy, revealing engineering, logistics and real-world testing."
+        },
+        {
+          "yt": "6NpN42Skxd4",
+          "title": "Recharging Hope · Episode 2",
+          "note": "2026 · Roam Air · electric motorcycle engineering in the field",
+          "year": 2026,
+          "genre": "African engineering documentary",
+          "source": "https://www.youtube.com/@recharginghope",
+          "synopsis": "The expedition begins in Nairobi, introducing the mechanical engineering and product-development work behind the Roam Air electric motorcycle."
+        },
+        {
+          "yt": "ZQvfHyfgBtA",
+          "title": "How a Car Engine Works",
+          "note": "Animagraffs · detailed 3D cutaway · four-stroke cycle and engine systems",
+          "year": 2021,
+          "genre": "Engineering lesson",
+          "source": "https://www.youtube.com/watch?v=ZQvfHyfgBtA",
+          "synopsis": "A clear visual walkthrough of the four-stroke cycle, firing order, camshaft, crankshaft, intake, fuel, cooling, lubrication and exhaust."
+        },
+        {
+          "yt": "XCUkg0ut61I",
+          "title": "How a Car Engine Works · V8 3D Animation",
+          "note": "2026 · Exploded Works · engine systems, turbo, injection and torque",
+          "year": 2026,
+          "genre": "Engineering lesson",
+          "source": "https://www.youtube.com/watch?v=XCUkg0ut61I",
+          "synopsis": "A modern V8 is taken apart in 3D to explain cylinders, pistons, crankshaft, timing, turbocharging, fuel injection, ignition, lubrication and cooling."
+        },
+        {
+          "yt": "CWulQ1ZSE3c",
+          "title": "How Does an Electric Motor Work?",
+          "note": "Jared Owen · verified 3D animation · DC motor",
+          "year": 2020,
+          "genre": "Engineering lesson",
+          "source": "https://www.youtube.com/watch?v=CWulQ1ZSE3c",
+          "synopsis": "A 3D animation explains how electromagnetic forces turn electrical energy into rotation in a DC motor."
+        },
+        {
+          "yt": "j_F4limaHYI",
+          "title": "Working Principle of a DC Motor",
+          "note": "chrvoje_engineering · animated technical explanation",
+          "year": 2017,
+          "genre": "Engineering lesson",
+          "source": "https://www.youtube.com/watch?v=j_F4limaHYI",
+          "synopsis": "An elementary model explains poles, armature, commutator, brushes, current, magnetic field and torque production."
+        }
+      ]
+    },
+    {
+      "name": "African crafts, metallurgy & making",
+      "items": [
+        {
+          "yt": "s4IpqnBW0x0",
+          "title": "Bronze Casters of Igun Street, Benin City",
+          "note": "2025 · The Metropolitan Museum of Art · lost-wax casting craft",
+          "year": 2025,
+          "genre": "African craft documentary",
+          "source": "https://www.metmuseum.org/perspectives/bronze-casters-igun-street",
+          "synopsis": "A close look at the brass-casting guild of Igun Street and the specialist craft of lost-wax metal casting, passed between generations."
+        },
+        {
+          "yt": "gOrzwBiXGkc",
+          "title": "Bronze Casting in Benin · Preserving a Royal Artistry",
+          "note": "Horniman Museum · lost-wax casting process",
+          "year": 2017,
+          "genre": "African craft documentary",
+          "source": "https://www.horniman.ac.uk/",
+          "synopsis": "Demonstrates the traditional lost-wax process used by Benin metalworkers to create intricate plaques and sculptures."
+        },
+        {
+          "yt": "codSvGM-WQo",
+          "title": "Blacksmith in Agbara, Kwara State, Nigeria",
+          "note": "UCLA Fowler Museum teaching resource · family forge and metalworking",
+          "year": 2021,
+          "genre": "African craft documentary",
+          "source": "https://www.fowler.ucla.edu/exhibitions/striking-iron/",
+          "synopsis": "A close look at a Nigerian family forge, its tools, working methods and the social setting of blacksmithing."
+        },
+        {
+          "yt": "1_tA_Imel2s",
+          "title": "Blacksmithing Market in Cameroon",
+          "note": "African metalworking · short field documentary",
+          "year": 2021,
+          "genre": "African craft documentary",
+          "source": "https://www.fowler.ucla.edu/exhibitions/striking-iron/",
+          "synopsis": "A short view of blacksmithing tools, trade and workshop activity in Cameroon."
+        },
+        {
+          "yt": "9yxdUwDe1JM",
+          "title": "Dokwaza · Last of the African Masters",
+          "note": "Documentary · rebuilding an ancestral forge and ironworking practice",
+          "year": 2021,
+          "genre": "African craft documentary",
+          "source": "https://www.fowler.ucla.edu/exhibitions/striking-iron/",
+          "synopsis": "Follows a blacksmith restoring an ancestral forge and keeping African ironworking knowledge alive."
+        },
+        {
+          "yt": "fcVAJ36TaoY",
+          "title": "Craftsmanship of Traditional Woven Textile · Kente",
+          "note": "2024 · UNESCO · Ghanaian weaving and cultural heritage",
+          "year": 2024,
+          "genre": "African craft documentary",
+          "source": "https://ich.unesco.org/en/video/73125",
+          "synopsis": "A UNESCO documentary on Kente cloth, woven in strips on horizontal looms, and the social histories and proverbs carried in its patterns."
+        },
+        {
+          "yt": "ycORz_ECb-s",
+          "title": "Kente Cloth Weaving Demonstration",
+          "note": "Birmingham Museums Trust · master weaver and traditional loom",
+          "year": 2012,
+          "genre": "African craft lesson",
+          "source": "https://www.unesco.org/archives/multimedia/document-6908",
+          "synopsis": "A practical demonstration of a Ghanaian master weaver producing Kente strips on a handmade loom."
+        },
+        {
+          "yt": "WLglbBobTjA",
+          "title": "Adire · Indigo Textiles Among the Yoruba",
+          "note": "Educational documentary · Yoruba indigo dyeing in Nigeria",
+          "year": 1995,
+          "genre": "African craft documentary",
+          "source": "https://www.iffizi.com/adire-stories",
+          "synopsis": "Documents the making of Adire cloth, including hand-painted and resist-dyed patterns, indigo vats, and the craft's social setting."
+        },
+        {
+          "yt": "1OzthpelIm8",
+          "title": "How to Make Nigeria's Traditional Adire Cloth",
+          "note": "BattaBox · practical craft demonstration in Osogbo",
+          "year": 2016,
+          "genre": "African craft lesson",
+          "source": "https://www.iffizi.com/adire-stories",
+          "synopsis": "A practical look at Yoruba Adire patterning, resist techniques and indigo dyeing in a Nigerian workshop."
+        }
+      ]
+    },
+    {
+      "name": "African philosophy, wisdom & civilization",
+      "items": [
+        {
+          "yt": "iIc24sakT84",
+          "title": "Ubuntu · I Am Because We Are",
+          "note": "Global Oneness Project · South African philosophy documentary short",
+          "year": 2009,
+          "genre": "African philosophy documentary",
+          "source": "https://www.globalonenessproject.org/library/films/ubuntu",
+          "synopsis": "A short documentary explores Ubuntu through community work, cultural knowledge and the idea that human life is deeply interconnected."
+        },
+        {
+          "yt": "fcRHIwqxteM",
+          "title": "Colonialism & Philosophy in Africa",
+          "note": "Grâce Ndjako · public lecture on African philosophy",
+          "year": 2022,
+          "genre": "African philosophy lesson",
+          "source": "https://www.ascleiden.nl/content/webdossiers/african-philosophy",
+          "synopsis": "A lecture examining colonial histories, intellectual traditions and debates about African philosophical thought."
+        },
+        {
+          "yt": "5HLeyXDnQOM",
+          "title": "African Philosophy · Ideas and Intellectual Traditions",
+          "note": "African Studies Centre Leiden · lecture resource",
+          "year": 2022,
+          "genre": "African philosophy lesson",
+          "source": "https://www.ascleiden.nl/content/webdossiers/african-philosophy",
+          "synopsis": "An introduction to questions, traditions and intellectual voices in African philosophy."
+        },
+        {
+          "yt": "ezjkvCdxPMw",
+          "title": "Defining African Philosophy",
+          "note": "School of Pan African Thought · public lecture",
+          "year": 2022,
+          "genre": "African philosophy lesson",
+          "source": "https://www.ascleiden.nl/content/webdossiers/african-philosophy",
+          "synopsis": "A lecture on the meaning, scope and development of African philosophy and its place in contemporary thought."
         }
       ]
     }
@@ -487,6 +803,26 @@
       "name": "Cultures of Resistance Films",
       "url": "https://culturesofresistancefilms.com/",
       "note": "Independent documentary films and educational stories; check each title's availability and rights."
+    },
+    {
+      "name": "African history and archaeology · Stanford guide",
+      "url": "https://guides.library.stanford.edu/teaching-about-Africa-K-12",
+      "note": "Curated links to BBC Lost Kingdoms of Africa and educational resources."
+    },
+    {
+      "name": "African philosophy · African Studies Centre Leiden",
+      "url": "https://www.ascleiden.nl/content/webdossiers/african-philosophy",
+      "note": "Lectures and research resources on African philosophy and intellectual history."
+    },
+    {
+      "name": "African crafts · UCLA Fowler Museum",
+      "url": "https://www.fowler.ucla.edu/exhibitions/striking-iron/",
+      "note": "Educational resources on African iron forging and blacksmithing."
+    },
+    {
+      "name": "African Cultural Landmarks · The Met",
+      "url": "https://www.metmuseum.org/perspectives/bronze-casters-igun-street",
+      "note": "Documentary shorts on living African craft and cultural heritage."
     }
   ],
   "classes": [
@@ -520,5 +856,119 @@
     "standard": "barAngel Cinema is curated for family-respectful viewing. Explicit sexual content, pornography and erotic titles are not accepted.",
     "archive_filter": "Archive search hides titles with adult, erotic, nude, pornographic or sexual metadata and only displays records with recognisable educational, family, historical, scientific, documentary or animation context. Unclear records are excluded.",
     "review_note": "Online catalogues can have incomplete metadata. Each film should be checked at its official source before it is promoted as family-safe."
-  }
+  },
+  "civilizations": [
+    {
+      "name": "Ancient Egypt / Kemet",
+      "region": "Northeast Africa · Nile Valley",
+      "period": "c. 3100 BCE onward",
+      "strengths": "Nile agriculture, state administration, writing systems, monumental architecture, mathematics, medicine and long-distance exchange.",
+      "note": "A long sequence of kingdoms and periods, not one unchanging state."
+    },
+    {
+      "name": "Kush / Nubia",
+      "region": "Northeast Africa · present-day Sudan",
+      "period": "Kerma, Napata and Meroë · c. 2500 BCE–4th century CE",
+      "strengths": "Royal cities, Nile trade, iron production at Meroë, monumental building and periods of rule over Egypt.",
+      "note": "Kush had several centres and political phases across many centuries."
+    },
+    {
+      "name": "Carthage",
+      "region": "North Africa · present-day Tunisia",
+      "period": "c. 9th–2nd century BCE",
+      "strengths": "Mediterranean maritime trade, shipbuilding, ports, agriculture, diplomacy and military organization.",
+      "note": "Founded by Phoenician settlers, it became a major North African power with a distinct Punic civilization."
+    },
+    {
+      "name": "Aksum",
+      "region": "Horn of Africa · Ethiopia and Eritrea",
+      "period": "c. 1st–7th century CE",
+      "strengths": "Red Sea and Indian Ocean trade, coinage, monumental stelae, state administration and early Christian heritage.",
+      "note": "A major trading state connecting African, Arabian and Mediterranean networks."
+    },
+    {
+      "name": "Ghana / Wagadu",
+      "region": "West Africa · Sahel",
+      "period": "c. 6th–13th century CE",
+      "strengths": "Control of important trans-Saharan trade routes, gold and salt exchange, taxation and regional diplomacy.",
+      "note": "The medieval Ghana Empire was not the same territory or state as the modern Republic of Ghana."
+    },
+    {
+      "name": "Mali Empire",
+      "region": "West Africa · upper Niger region",
+      "period": "c. 13th–16th century CE",
+      "strengths": "Gold and trans-Saharan commerce, regional governance, scholarship, manuscript culture and the learning centres of Timbuktu and Djenné.",
+      "note": "Its influence changed over time and varied across its wide territory."
+    },
+    {
+      "name": "Songhai Empire",
+      "region": "West Africa · Niger River bend and Sahel",
+      "period": "15th–16th century CE",
+      "strengths": "Large territorial administration, river and caravan trade, military organization, scholarship and the intellectual life of Timbuktu.",
+      "note": "One of the major imperial powers of the western Sahel before its fragmentation."
+    },
+    {
+      "name": "Benin Kingdom",
+      "region": "West Africa · present-day southern Nigeria",
+      "period": "c. 13th century–1897",
+      "strengths": "Court administration, urban planning, earthworks and walls, diplomacy, bronze and brass casting, and highly skilled guilds.",
+      "note": "The historic Kingdom of Benin is distinct from the modern Republic of Benin."
+    },
+    {
+      "name": "Oyo Empire",
+      "region": "West Africa · Yoruba region",
+      "period": "c. 17th–19th century",
+      "strengths": "Regional commerce, cavalry and military organization, political institutions and influence across parts of the Yoruba region.",
+      "note": "Its power rose and changed through alliances, trade and internal political shifts."
+    },
+    {
+      "name": "Asante Empire",
+      "region": "West Africa · present-day Ghana",
+      "period": "c. 17th–19th century",
+      "strengths": "Gold commerce, centralized political institutions, military organization, diplomacy, craft guilds and Kente textile traditions.",
+      "note": "The Asante state remains an important source of cultural and political history."
+    },
+    {
+      "name": "Kanem-Bornu",
+      "region": "Central Sahel · Lake Chad basin",
+      "period": "c. 9th–19th century",
+      "strengths": "Long-lived state institutions, trans-Saharan trade, cavalry, scholarship and diplomacy across the Lake Chad region.",
+      "note": "A succession of political centres and dynasties sustained this state tradition for many centuries."
+    },
+    {
+      "name": "Kingdom of Kongo",
+      "region": "Central Africa · Congo River region",
+      "period": "c. 14th–19th century",
+      "strengths": "Regional administration, agriculture, metalworking, trade, diplomacy and complex relations with Atlantic powers.",
+      "note": "Kongo's history includes both African political agency and the profound disruptions of the Atlantic slave trade and colonial expansion."
+    },
+    {
+      "name": "Swahili city-states",
+      "region": "East African coast · Indian Ocean",
+      "period": "c. 8th–16th century and beyond",
+      "strengths": "Maritime commerce, shipbuilding and navigation, stone towns, coral architecture, multilingual exchange and Indian Ocean networks.",
+      "note": "A network of distinct coastal cities rather than one unified empire."
+    },
+    {
+      "name": "Great Zimbabwe",
+      "region": "Southern Africa · present-day Zimbabwe",
+      "period": "c. 11th–15th century",
+      "strengths": "Monumental dry-stone architecture, cattle and agricultural wealth, gold trade and connections to Indian Ocean commerce.",
+      "note": "Its stone complexes demonstrate sophisticated planning and skilled construction."
+    },
+    {
+      "name": "Mapungubwe",
+      "region": "Southern Africa · Limpopo-Shashe region",
+      "period": "c. 11th–13th century",
+      "strengths": "Early state formation, elite craft production, gold working, regional trade and a strategically located settlement landscape.",
+      "note": "Often studied as an important predecessor in the region's later state traditions."
+    },
+    {
+      "name": "Mutapa",
+      "region": "Southern Africa · Zimbabwe plateau and Zambezi region",
+      "period": "c. 15th–18th century",
+      "strengths": "Agriculture, gold trade, regional political authority and links to Indian Ocean commerce.",
+      "note": "Its boundaries and political strength shifted across successive rulers and periods."
+    }
+  ]
 }
