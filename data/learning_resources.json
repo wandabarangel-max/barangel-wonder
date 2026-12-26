@@ -2214,5 +2214,65 @@
     "provider": "Google Patents",
     "embed": "website",
     "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "newman-documentary-2015",
+    "title": "NEWMAN · 2015 documentary by Jon Fox",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full feature documentary",
+    "url": "https://vimeo.com/150912942",
+    "thumb": "https://cdn1.review-mag.com/articles_images/articles_5d49724cec334.webp",
+    "description": "An 81–88 minute character-driven documentary about Joseph Westley Newman, his claimed energy machine, the patent dispute and the people around the project. Compare the film with the NBS/NIST test report and patent records.",
+    "topics": [
+      "Joseph Newman",
+      "documentary",
+      "energy machine",
+      "patent history"
+    ],
+    "access": "Full-film Vimeo listing; access may require purchase or vary",
+    "provider": "Jon Fox / Pure Nonfiction",
+    "embed": "vimeo",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "race-zero-point-documentary",
+    "title": "Free Energy: The Race to Zero Point (1997)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Feature-length documentary",
+    "url": "https://www.youtube.com/watch?v=hEND8dlUp1Y",
+    "videoId": "hEND8dlUp1Y",
+    "thumb": "https://i.ytimg.com/vi/hEND8dlUp1Y/hqdefault.jpg",
+    "description": "Historical advocacy documentary covering the free-energy movement, Tesla, Joseph Newman, magnetic motors, cold fusion and other claims. Its perspective is advocacy-oriented; treat device demonstrations as claims and compare them with independent test records.",
+    "topics": [
+      "free energy",
+      "zero point energy",
+      "Tesla",
+      "Joseph Newman",
+      "over-unity claims"
+    ],
+    "access": "Free third-party upload; uploader and rights status may vary",
+    "provider": "Integrity Research Institute archive / third-party upload",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "free-energy-tesla-docudrama",
+    "title": "Free Energy of Tesla (2011)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full docudrama / documentary",
+    "url": "https://www.youtube.com/watch?v=ecni9SjkWoM",
+    "videoId": "ecni9SjkWoM",
+    "thumb": "https://i.ytimg.com/vi/ecni9SjkWoM/hqdefault.jpg",
+    "description": "FILM.UA documentary-style dramatization of Nikola Tesla's life, experiments and research ambitions. Use primary historical records to distinguish dramatized scenes from documented events.",
+    "topics": [
+      "Nikola Tesla",
+      "documentary",
+      "docudrama",
+      "electrical engineering"
+    ],
+    "access": "Free official FILM.UA upload",
+    "provider": "FILM.UA Group",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
   }
 ]
