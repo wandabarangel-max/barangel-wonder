@@ -22,18 +22,43 @@ function aiSpace(){
   '<section id="hb-council"><h2>AI council</h2><textarea id="hb-q" rows="4" aria-label="Your question" placeholder="Write your question once…">'+esc(p)+'</textarea><p class="hb-note">Tap an AI: your question is copied and the site opens. If its box is empty, paste.</p><div class="hb-grid">'+a.ask.map((x,i)=>'<button type="button" class="hb-card" data-hb-ask="'+i+'"><strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small></button>').join('')+'</div>'+
   '<details><summary>Bring the answers back and compare</summary><textarea id="hb-a1" rows="3" aria-label="First answer" placeholder="Answer 1"></textarea><textarea id="hb-a2" rows="3" aria-label="Second answer" placeholder="Answer 2"></textarea><textarea id="hb-a3" rows="3" aria-label="Third answer" placeholder="Answer 3 (optional)"></textarea><button type="button" class="hb-btn" data-hb-judge>Ask Wonder to compare them</button></details></section>'+
   '<section id="hb-make"><h2>Free image (no key)</h2><textarea id="hb-ip" rows="2" aria-label="Image description" placeholder="A lathe in a bright Ugandan workshop, photorealistic">'+esc(p)+'</textarea><select id="hb-shape" aria-label="Shape"><option value="1024x576">Wide</option><option value="1024x1024">Square</option><option value="576x1024">Tall</option></select><button type="button" class="hb-btn" data-hb-image>Generate</button><div id="hb-img" aria-live="polite"></div><p class="hb-note">Uses the public Pollinations service. It is rate limited, may add a watermark and may stop without notice.</p></section>'+
-  '<section id="hb-film"><h2>barAngel movie maker</h2><p class="hb-note">One scene per line. Add your own photos, or leave them out to generate a picture per scene. This makes a moving slideshow with captions, not AI motion video.</p><textarea id="hb-scenes" rows="5" aria-label="Scenes" placeholder="Sunrise over Mbale and Mount Elgon&#10;A student opens the workshop&#10;Sparks fly from a welding torch"></textarea><label class="hb-file">Your photos (optional)<input id="hb-photos" type="file" accept="image/*" multiple></label><select id="hb-ratio" aria-label="Video shape"><option value="1280x720">Wide 16:9</option><option value="720x1280">Tall 9:16</option></select><button type="button" class="hb-btn" data-hb-movie>Make video</button><p id="hb-mst" class="hb-note" aria-live="polite"></p><div id="hb-movie"></div></section>'+
+  '<section id="hb-film"><h2>Wonder AI video generator</h2><p class="hb-note">Generate a real AI video inside Wonder. Uses the shared video-provider router, supports text-to-video and image-to-video, and saves finished movies to your Wonder Gallery.</p><textarea id="hb-vp" rows="3" aria-label="Video prompt" placeholder="A cinematic tracking shot through a futuristic African engineering workshop at sunrise, realistic motion, sapphire and gold lighting"></textarea><label class="hb-file">Starting image (optional, for image-to-video)<input id="hb-vimage" type="file" accept="image/*"></label><select id="hb-vduration" aria-label="Video duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select><button type="button" class="hb-btn" data-hb-video>Generate AI video</button><p id="hb-vst" class="hb-note" aria-live="polite"></p><div id="hb-video-out"></div></section><section id="hb-film-slideshow"><h2>Slideshow movie maker</h2><p class="hb-note">This is a lightweight local editor for captions and photos, not generative AI motion.</p><textarea id="hb-scenes" rows="5" aria-label="Scenes" placeholder="Sunrise over Mbale and Mount Elgon&#10;A student opens the workshop&#10;Sparks fly from a welding torch"></textarea><label class="hb-file">Your photos (optional)<input id="hb-photos" type="file" accept="image/*" multiple></label><select id="hb-ratio" aria-label="Video shape"><option value="1280x720">Wide 16:9</option><option value="720x1280">Tall 9:16</option></select><button type="button" class="hb-btn" data-hb-movie>Make slideshow</button><p id="hb-mst" class="hb-note" aria-live="polite"></p><div id="hb-movie"></div></section>'+
   '<section id="hb-agents"><h2>Free AI agents and AI spaces</h2>'+links(a.agents)+'</section>'+
   '<section id="hb-tools"><h2>Image generators</h2>'+links(a.image)+'<h2>Video generators</h2>'+links(a.video)+'<h2>Movie editors</h2>'+links(a.movie)+'</section></div>';
 }
-async function makeImage(){
+async async function makeImage(){
   const p=$('hb-ip').value.trim(); if(!p){toast('Describe the image first');return}
-  const [w,h]=$('hb-shape').value.split('x').map(Number),out=$('hb-img'),url=imageUrl(p,w,h,Date.now()%100000);
-  out.innerHTML='<p class="hb-note">Creating… this can take up to a minute.</p>';
-  const img=new Image();img.alt=p;img.className='hb-result';
-  img.onload=()=>{out.innerHTML='';out.appendChild(img);out.insertAdjacentHTML('beforeend',ext(url,'Open full image ↗','hb-btn'))};
-  img.onerror=()=>{out.innerHTML='<p class="hb-note">The free service did not answer. Wait a minute and retry, or use a generator below.</p>'};
-  img.src=url;
+  const shape=$('hb-shape').value,aspect=shape==='1024x576'?'16:9':shape==='576x1024'?'9:16':'1:1',out=$('hb-img'),btn=document.querySelector('[data-hb-image]');
+  if(btn)btn.disabled=true;
+  out.innerHTML='<p class="hb-note">Wonder is selecting an available image provider and generating…</p>';
+  try{
+    const result=await BW.gen.image({prompt:p,aspect});
+    const url=URL.createObjectURL(result.blob),img=new Image();img.alt=p;img.className='hb-result';img.src=url;
+    out.innerHTML='';out.appendChild(img);
+    out.insertAdjacentHTML('beforeend','<p class="hb-note">Generated by '+esc(result.provider||'Wonder AI provider')+' · '+esc(result.model||'')+'</p>');
+    const save=document.createElement('button');save.className='hb-btn';save.textContent='Save to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'image',prompt:p,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+  }catch(e){out.innerHTML='<p class="hb-note">Image generation failed: '+esc(e.message)+'. Check Admin → API Manager for ready image providers.</p>'}
+  finally{if(btn)btn.disabled=false}
+}
+async function makeAIVideo(){
+  if(busy)return;
+  const p=$('hb-vp').value.trim(),out=$('hb-video-out'),status=$('hb-vst'),btn=document.querySelector('[data-hb-video]');
+  if(!p){toast('Describe the video first');return}
+  let image=null;
+  const file=$('hb-vimage').files[0];
+  if(file){const b=await BW.shrink(file,1024,.85);image=await BW.blobToDataURL(b)}
+  const duration=Number($('hb-vduration').value)||5;
+  busy=true;if(btn)btn.disabled=true;out.innerHTML='';status.textContent='Starting Wonder video generation…';
+  try{
+    const result=await BW.gen.video({prompt:p,image,duration,onProgress:j=>{status.textContent='Generating video… '+(j.provider||'Provider')+' · '+(j.status||'running')+' · '+(j.elapsed||0)+'s elapsed'}});
+    const url=URL.createObjectURL(result.blob),video=document.createElement('video');video.className='hb-result';video.controls=true;video.playsInline=true;video.src=url;
+    out.appendChild(video);
+    const meta=document.createElement('p');meta.className='hb-note';meta.textContent='Generated by '+(result.provider||'Wonder AI provider');out.appendChild(meta);
+    const save=document.createElement('button');save.className='hb-btn';save.textContent='Save movie to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'video',prompt:p,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+    const dl=document.createElement('a');dl.className='hb-btn';dl.href=url;dl.download='barangel-wonder-movie.'+(result.blob.type.includes('mp4')?'mp4':'webm');dl.textContent='Download movie';out.appendChild(dl);
+    status.textContent='Video completed successfully.';
+  }catch(e){status.textContent='Video generation failed: '+e.message+' Check Admin → API Manager for ready text-to-video or image-to-video providers.'}
+  finally{busy=false;if(btn)btn.disabled=false}
 }
 function drawFrame(ctx,W,H,img,text,k,i){
   ctx.fillStyle='#0b0b14';ctx.fillRect(0,0,W,H);
@@ -215,6 +240,7 @@ document.addEventListener('click',async e=>{
   else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask(b.dataset.hbAbout.startsWith('Develop the screenplay')?b.dataset.hbAbout:'Tell me about the film or documentary "'+b.dataset.hbAbout+'" and what an engineering student can learn from it. Say if you are not sure which one it is.')}
   else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(at('[data-hb-image]'))makeImage();
+  else if(at('[data-hb-video]'))makeAIVideo();
   else if(at('[data-hb-movie]'))makeMovie();
   else if(at('[data-hb-judge]')){
     const list=['hb-a1','hb-a2','hb-a3'].map(i=>$(i).value.trim()).filter(Boolean);
