@@ -146,9 +146,15 @@ async function films(q){
   const positive=/\b(family|animation|animated|cartoon|documentary|history|historical|science|nature|education|educational|engineering|technology|biography|adventure|comedy|travel|religion|christian|space|industry|agriculture|wildlife|children|public domain|silent film|invention)\b/i;
   const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR nude OR porn OR pornography OR sex OR striptease) AND NOT title:(adult OR erotic OR nude OR porn OR sexual)';
   try{
-    const r=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&fl[]=subject&fl[]=collection&sort[]=downloads+desc&rows=60&output=json');
-    const docs=(await r.json()).response.docs.filter(d=>{const meta=[d.title,d.description,...(Array.isArray(d.subject)?d.subject:[d.subject||'']),...(Array.isArray(d.collection)?d.collection:[d.collection||''])].join(' ');return !blocked.test(meta)&&positive.test(meta)}).slice(0,24);
-    if(mine!==movieToken||!out.isConnected)return;
+    const safeDocs=[];
+    for(let page=1;page<=5&&safeDocs.length<24;page++){
+      const r=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&fl[]=subject&fl[]=collection&sort[]=downloads+desc&rows=60&page='+page+'&output=json');
+      const batch=(await r.json()).response.docs||[];
+      safeDocs.push(...batch.filter(d=>{const meta=[d.title,d.description,...(Array.isArray(d.subject)?d.subject:[d.subject||'']),...(Array.isArray(d.collection)?d.collection:[d.collection||''])].join(' ');return !blocked.test(meta)&&positive.test(meta)}));
+      if(mine!==movieToken||!out.isConnected)return;
+      if(batch.length<60)break;
+    }
+    const docs=safeDocs.slice(0,24);
     out.innerHTML=docs.length?'<div class="hb-grid">'+docs.map(d=>'<button type="button" class="hb-card" data-hb-watch="'+esc(d.identifier)+'"><img class="hb-poster" loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(d.identifier)+'"><strong>'+esc(d.title||d.identifier)+'</strong><small>'+esc(d.year||'')+' · screened catalogue metadata</small></button>').join('')+'</div>':'<p class="hb-note">No suitable titles found in this shelf. The gallery hides items with adult-content flags or insufficient descriptive metadata; try another shelf or a more specific subject.</p>';
   }catch(_){if(mine===movieToken)out.innerHTML='<p class="hb-note">The film library did not answer. Tap a shelf to try again.</p>'}
 }
