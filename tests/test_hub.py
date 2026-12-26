@@ -26,7 +26,9 @@ def test_cinema_plays_inside_the_app():
     cinema = json.loads((ROOT / "data/cinema.json").read_text())
     for row in cinema["rows"]:
         for item in row["items"]:
-            assert {"yt", "list", "blender"} & item.keys() and "url" not in item
+            assert {"yt", "list", "blender", "concept"} & item.keys() and "url" not in item
+            if item.get("concept"):
+                assert item.get("synopsis") and item.get("art")
     for image, _, _ in cinema["reel"]:
         assert (ROOT / image).is_file()
 
