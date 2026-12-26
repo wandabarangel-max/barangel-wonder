@@ -154,5 +154,95 @@
     "name": "OpenAlex",
     "url": "https://openalex.org/",
     "description": "Open scholarly index for finding papers, authors, institutions and research topics."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "Tesla Science Center at Wardenclyffe",
+    "url": "https://teslasciencecenter.org/",
+    "description": "Institutional history and primary context for Nikola Tesla, Colorado Springs, Wardenclyffe and wireless-power experiments."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "NBS/NIST · Joseph Newman device test report",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+    "description": "Original technical report with measurement methods and input/output results for Joseph Newman's energy-generation device."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "PBS American Experience · Tesla",
+    "url": "https://www.pbs.org/wgbh/americanexperience/films/tesla/",
+    "description": "PBS historical documentary page, transcript and background on Tesla's electrical inventions and wireless-power ambitions."
+  },
+  {
+    "group": "Energy systems · open research & courses",
+    "name": "MIT OpenCourseWare · Energy",
+    "url": "https://ocw.mit.edu/search/?q=energy",
+    "description": "Free university course materials on energy, electrical engineering, power electronics and thermodynamics."
+  },
+  {
+    "group": "Energy systems · open research & courses",
+    "name": "NPTEL · IIT engineering courses",
+    "url": "https://nptel.ac.in/courses",
+    "description": "Structured video courses and assessments in electrical machines, power systems, renewable energy and mechanical engineering."
+  },
+  {
+    "group": "Biomedical engineering · the electric body",
+    "name": "TU Berlin / RWTH · Bioelectromagnetism lectures",
+    "url": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+    "description": "Free university lecture videos on nerve and muscle cells, ECG, brain and heart bioelectricity."
+  },
+  {
+    "group": "Christian studies · Scripture and documentary",
+    "name": "Jesus Film Project · Free Gospel films",
+    "url": "https://www.jesusfilm.org/watch/",
+    "description": "Free Bible films and Gospel videos in many languages, including the life, death and resurrection of Jesus."
+  },
+  {
+    "group": "Christian studies · Scripture and documentary",
+    "name": "The Case for Heaven · Official film",
+    "url": "https://www.thecaseforheavenmovie.com/",
+    "description": "Christian documentary on heaven, hell and near-death experiences; rental/purchase availability."
+  },
+  {
+    "group": "Earth science · history and geodesy",
+    "name": "NASA+ · A Brief History of Geodesy",
+    "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+    "description": "Short free video introducing Earth measurement, Eratosthenes and modern geodesy."
+  },
+  {
+    "group": "Earth science · history and geodesy",
+    "name": "ARTE · We All Believed the World Was Flat?",
+    "url": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+    "description": "24-minute historical documentary examining the flat-Earth myth and how we know Earth's shape; free until 2030 where available."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "C.J. 'Fiery' Obasi · Mami Wata",
+    "url": "https://cjobasi.com/mami-wata/",
+    "description": "Official filmmaker page, poster, credits and film information for the Nigerian fantasy feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "ARRAY NOW · The Burial of Kojo",
+    "url": "https://arraynow.com/project/the-burial-of-kojo/",
+    "description": "Official distributor page for Blitz Bazawule's Ghanaian magical-realist feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Rushlake Media · Supa Modo",
+    "url": "https://www.rushlake-media.com/portfolio-items/supa-modo/",
+    "description": "Official distributor information, synopsis and rights contact for the Kenyan feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Film Movement · Rafiki",
+    "url": "https://filmmovement.com/product/rafiki",
+    "description": "Official distributor streaming and DVD page for Wanuri Kahiu's Kenyan feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Netflix · Atlantics",
+    "url": "https://www.netflix.com/title/81082007",
+    "description": "Official streaming listing for Mati Diop's Senegalese feature; subscription and regional availability vary."
   }
 ]
