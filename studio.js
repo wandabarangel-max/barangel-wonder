@@ -300,6 +300,15 @@
       box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+(p.max_duration?' · up to '+p.max_duration+'s':'')+(p.max_duration?' · up to '+p.max_duration+'s':'')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
     }catch(e){box.innerHTML='<p class="mut">Cannot reach video status. '+esc(BW.explain(e))+'</p>';}
   }
+  async function measuredDuration(blob) {
+    const url = URL.createObjectURL(blob);
+    return new Promise(resolve => {
+      const video = document.createElement('video'); video.preload = 'metadata';
+      video.onloadedmetadata = () => { const duration = Number.isFinite(video.duration) ? video.duration : 0; URL.revokeObjectURL(url); resolve(duration); };
+      video.onerror = () => { URL.revokeObjectURL(url); resolve(0); };
+      video.src = url;
+    });
+  }
   async function videoGo(root) {
     const prompt = $('#s-p', root).value.trim(); if (!prompt && !S.ref) return BW.toast('Describe the video or add an image');
     S.prompt = prompt; const out = $('#s-out', root);
@@ -316,8 +325,10 @@
       }
       const finalPrompt=brief.motion_prompt+(brief.continuity_anchor?' Continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'');
       const st=$('#s-st',out);if(st)st.textContent='Video generation model is animating the approved keyframe…';
-      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, duration:Number($('#s-duration',root)?.value||5), onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
-      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      const requestedDuration = Number($('#s-duration',root)?.value||5);
+      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, duration:requestedDuration, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
+      const actualDuration = await measuredDuration(r.blob);
+      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Requested: ' + requestedDuration + 's · Actual clip: ' + (actualDuration ? actualDuration.toFixed(1)+'s' : 'not measurable') + ' · Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'video', finalPrompt, r.provider);
     } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button> <button class="btn sm gold" data-hb-free>Use the free movie maker</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
