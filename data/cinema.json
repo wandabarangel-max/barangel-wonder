@@ -118,6 +118,30 @@
           "title": "Extreme Construction",
           "note": "Impossible megaprojects",
           "poster": "https://i.ytimg.com/vi/P6KH70AwiXk/hqdefault.jpg"
+        },
+        {
+          "yt": "AmDhMT8fHEc",
+          "title": "Building Stuff: Inventing New Ways to Explore",
+          "note": "2024 · complete NOVA/PBS engineering documentary · skyscrapers, submersibles, protective materials and space habitats",
+          "year": 2024,
+          "genre": "Engineering documentary",
+          "poster": "https://i.ytimg.com/vi/AmDhMT8fHEc/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full NOVA documentary following engineers designing and testing wind-resistant skyscrapers, a safe submersible, protective firefighting suits and human habitats in space.",
+          "kind": "full_documentary",
+          "availability": "full film"
+        },
+        {
+          "yt": "LvkXxB9_JMw",
+          "title": "Building Stuff: Change It!",
+          "note": "2024 · complete NOVA/PBS engineering documentary · electric aircraft, robotics, sensing and water treatment",
+          "year": 2024,
+          "genre": "Engineering and sustainability documentary",
+          "poster": "https://i.ytimg.com/vi/LvkXxB9_JMw/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full NOVA documentary about engineering solutions including electric aircraft, food-waste sensing, coral-reef monitoring robots and drinking-water treatment.",
+          "kind": "full_documentary",
+          "availability": "full film"
         }
       ]
     },
@@ -595,6 +619,18 @@
           "source": "https://www.si.edu/object/siris_sil_1053498",
           "synopsis": "Traces the history of West African kingdoms through the artistic and technical achievements of Benin and neighbouring regions.",
           "poster": "https://i.ytimg.com/vi/tmrdunRXfbw/hqdefault.jpg"
+        },
+        {
+          "yt": "2XS7s9S6q8Q",
+          "title": "Africa's Great Civilizations: Origins — Hour One",
+          "note": "PBS full documentary episode · 52 minutes · African origins, Kush, Nile Valley technologies and early ironworking",
+          "year": 2017,
+          "genre": "African civilizations documentary",
+          "poster": "https://i.ytimg.com/vi/2XS7s9S6q8Q/hqdefault.jpg",
+          "source": "https://www.pbs.org/video/africas-great-civilizations-origins-hour-one/",
+          "synopsis": "A full PBS documentary episode exploring early African societies, the Nile Valley, Kush, the Black Pharaohs, ancient technologies and the historical foundations of civilization. Includes discussion of African ironworking and technical knowledge.",
+          "kind": "full_documentary",
+          "availability": "full film"
         }
       ]
     },
