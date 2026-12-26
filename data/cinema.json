@@ -62,6 +62,11 @@
           "yt": "G8yKFVPOD6o",
           "title": "How I built a windmill",
           "note": "William Kamkwamba · TED talk"
+        },
+        {
+          "yt": "VTywX_dkHZg",
+          "title": "Zara's Garage",
+          "note": "AfriDocs documentary · Niger · 33 min · a young woman trains as a mechanic; may be geo-restricted in some African countries"
         }
       ]
     },
@@ -72,6 +77,21 @@
           "yt": "or22I3KOerA",
           "title": "JESUS · Full Movie (Official HD)",
           "note": "Jesus Film · official Gospel of Luke feature film"
+        }
+      ]
+    },
+    {
+      "name": "Ugandan cinema and local storytelling",
+      "items": [
+        {
+          "yt": "KEoGrbKAyKE",
+          "title": "Who Killed Captain Alex?",
+          "note": "Official Wakaliwood feature · Uganda · action-comedy with VJ commentary · free on the filmmaker's channel"
+        },
+        {
+          "yt": "Sa5kPuDtosQ",
+          "title": "BAD BLACK",
+          "note": "Official Wakaliwood feature · Uganda · action-comedy with English subtitles and VJ Emmie · free on the filmmaker's channel"
         }
       ]
     },
@@ -256,6 +276,41 @@
           "note": "Afro-royal future · original barAngel concept",
           "art": "assets/cinema/review-blue.jpg",
           "synopsis": "A cinematic journey through an Afro-futurist city shaped by African architecture, craftsmanship, engineering excellence, faith, creativity and service. The central barAngel character leads by wisdom, courage and invention. This is a concept awaiting screenplay and production."
+        },
+        {
+          "concept": "engineer-of-mbale",
+          "title": "The Engineer of Mbale",
+          "note": "barAngel edutainment adventure · original film concept",
+          "art": "assets/cinema/shamayim.jpg",
+          "synopsis": "In a fast-growing Ugandan town, barAngel leads a small workshop team asked to solve a real community problem: unreliable farm transport and post-harvest losses. The team studies forces, gears, materials, engine efficiency and repair economics, then designs and tests a modular machine. The adventure includes setbacks, a public demonstration and a lesson in engineering for service. Educational layer: mechanical design, power transmission, workshop safety, prototyping and measurement."
+        },
+        {
+          "concept": "water-of-tomorrow",
+          "title": "The Water of Tomorrow",
+          "note": "barAngel science adventure · original film concept",
+          "art": "assets/cinema/kingdom-web.jpg",
+          "synopsis": "A long dry season challenges a rural community. barAngel and a team of young inventors investigate rainwater harvesting, filtration, solar pumping, groundwater and atmospheric moisture capture. They compare energy and water balances, test prototypes and learn why no water system works without maintenance and local ownership. Educational layer: fluid mechanics, pumps, water treatment, solar energy and resource planning."
+        },
+        {
+          "concept": "last-battery",
+          "title": "The Last Battery",
+          "note": "barAngel energy thriller · original film concept",
+          "art": "assets/cinema/review-blue.jpg",
+          "synopsis": "When a remote learning and health centre loses power, barAngel leads an engineering team to audit demand, repair a solar array and design a safer modular storage system. The story explores batteries, supercapacitors, inverters, thermal management, protection circuits and honest energy accounting. Educational layer: electricity, energy storage, battery safety, power electronics and microgrids."
+        },
+        {
+          "concept": "shamayim-academy",
+          "title": "Kingdom Builders: Shamayim Academy",
+          "note": "Afro-futurist family edutainment · original film concept",
+          "art": "assets/cinema/shamayim.jpg",
+          "synopsis": "A new generation enters Shamayim Academy, an African high-technology learning city where each team must design something that genuinely helps people. barAngel mentors the inventors as they build robots, agricultural machines, clean-energy systems and assistive devices. The film celebrates wisdom, faith, creativity, teamwork and practical excellence. Educational layer: robotics, coding, CAD, materials, teamwork and design thinking."
+        },
+        {
+          "concept": "african-skyforge",
+          "title": "African Skyforge",
+          "note": "Afro-futurist science-fiction adventure · original film concept",
+          "art": "assets/cinema/kingdom-web.jpg",
+          "synopsis": "An African aerospace research team discovers that its most important breakthrough is not a secret weapon but a new way to make flight training, weather monitoring and emergency communications accessible. barAngel guides the team through aerodynamics, structures, propulsion concepts, sensors and responsible testing. Educational layer: flight principles, engineering materials, control systems and the scientific method."
         }
       ]
     }
@@ -337,6 +392,26 @@
       "name": "Library of Congress · Film & Video",
       "url": "https://www.loc.gov/film-and-videos/",
       "note": "Historical moving-image collections and public access archival films."
+    },
+    {
+      "name": "Official Wakaliwood films",
+      "url": "https://www.youtube.com/@wakaliwood",
+      "note": "Ugandan independent cinema from Wakaliga; use the producer's own channel and official links."
+    },
+    {
+      "name": "FESPACO African Film Library",
+      "url": "https://fespaco.bf/en/the-african-film-library/",
+      "note": "African film heritage archive and research institution; access to catalogue material may require consultation."
+    },
+    {
+      "name": "Generation Africa · Zara's Garage",
+      "url": "https://www.generationafrica.co.za/films/zaras-garage/",
+      "note": "Official film background, credits and synopsis for the documentary about a Nigerien apprentice mechanic."
+    },
+    {
+      "name": "Cultures of Resistance Films",
+      "url": "https://culturesofresistancefilms.com/",
+      "note": "Independent documentary films and educational stories; check each title's availability and rights."
     }
   ],
   "classes": [
