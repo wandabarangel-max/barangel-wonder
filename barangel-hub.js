@@ -142,7 +142,7 @@ async function films(q){
   const out=$('hb-films'),mine=++movieToken;if(!out)return;
   out.innerHTML='<p class="hb-note">Loading films…</p>';
   const words=q.replace(/[^\p{L}\p{N} ']/gu,' ').trim();
-  const blocked=/\b(adult|erotic|nudity|nude|porn|pornography|sexual|striptease)\b/i;
+  const blocked=/\b(adult|erotic|nudity|nude|porn\w*|sex\w*|striptease|prostitut\w*)\b/i;
   const positive=/\b(family|animation|animated|cartoon|documentary|history|historical|science|nature|education|educational|engineering|technology|biography|adventure|comedy|travel|religion|christian|space|industry|agriculture|wildlife|children|public domain|silent film|invention)\b/i;
   const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR nude OR porn OR pornography OR sex OR striptease) AND NOT title:(adult OR erotic OR nude OR porn OR sexual)';
   try{
