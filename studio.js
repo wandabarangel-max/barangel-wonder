@@ -297,7 +297,7 @@
     try{
       const j=await BW.api('/api/status',{timeout:25000}),rows=(j.providers&&j.providers.video)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No video provider is listed by the backend. Check the backend connection and deployment.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
+      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+(p.max_duration?' · up to '+p.max_duration+'s':'')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
     }catch(e){box.innerHTML='<p class="mut">Cannot reach video status. '+esc(BW.explain(e))+'</p>';}
   }
   async function videoGo(root) {
@@ -336,7 +336,7 @@
     S.idea = idea; S.runtime = Number($('#m-runtime', root)?.value || S.runtime || 20); const n = S.runtime >= 60 ? 6 : 2; S.n = n; const out = $('#m-out', root);
     out.innerHTML = `<div class="card"><span class="spin"></span> Writing the plan…</div>`;
     try {
-      const txt = await BW.gen.text(`Create a production-ready barAngel edutainment short film. Idea: ${idea}\nTarget runtime: ${S.runtime} seconds. Return JSON exactly: {"title":"","logline":"","style":"","scenes":[{"title":"","narration":"","image_prompt":"","video_prompt":""}]} with exactly ${n} scenes. Each scene should be about 10 seconds. Keep the same fictional barAngel lead character, African-inspired wardrobe, face, proportions, colour palette and key props consistent across every scene. Blend an exciting story with a real educational idea or practical lesson. Give each scene a clear action, camera direction, sound cue and continuity note.`, { mode: 'json', max: 4200 });
+      const txt = await BW.gen.text(`Create a production-ready barAngel edutainment short film. Idea: ${idea}\nTarget runtime: ${S.runtime} seconds. Return JSON exactly: {"title":"","logline":"","style":"","scenes":[{"title":"","narration":"","image_prompt":"","video_prompt":""}]} with exactly ${n} scenes. Each scene should target 10 seconds. The final film length must be measured from the generated clips and shown honestly; never claim the target runtime if the actual output is shorter. Keep the same fictional barAngel lead character, African-inspired wardrobe, face, proportions, colour palette and key props consistent across every scene. Blend an exciting story with a real educational idea or practical lesson. Give each scene a clear action, camera direction, sound cue and continuity note.`, { mode: 'json', max: 4200 });
       const plan = BW.parseJSON(txt);
       S.plan = plan; S.scenes = plan.scenes.slice(0, n).map(s => ({ ...s, img: null, vid: null, imgMediaId: null, vidMediaId: null }));
       saveMovieProject(); renderBoard(out);
@@ -349,7 +349,7 @@
       plan: S.plan,
       scenes: S.scenes.map(s => ({
         title: s.title, narration: s.narration, image_prompt: s.image_prompt, video_prompt: s.video_prompt,
-        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null
+        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null, durationSec: Number(s.durationSec)||0
       }))
     };
     try { localStorage.setItem('bw_movie_project_v1', JSON.stringify(project)); }
@@ -420,6 +420,8 @@
       const b = await (await fetch(s.img)).blob();
       const r = await BW.gen.video({ prompt: s.video_prompt, image: await BW.blobToDataURL(await BW.shrink(b, 1024)), duration: 10 });
       const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt: s.video_prompt, provider: r.provider });
+      const previewUrl = URL.createObjectURL(r.blob);
+      s.durationSec = await new Promise(resolve => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { const d = Number.isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(previewUrl); resolve(d); }; v.onerror = () => { URL.revokeObjectURL(previewUrl); resolve(0); }; v.src = previewUrl; });
       s.vidMediaId = saved.mediaId; s.vid = URL.createObjectURL(r.blob);
       saveMovieProject(); renderBoard(out);
     } catch (e) { BW.toast(BW.explain(e)); }
