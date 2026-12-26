@@ -112,7 +112,7 @@ async function movies(sub){
   cine.rows.map((r,i)=>'<section id="cn-'+i+'"><h2>'+esc(r.name)+'</h2><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j)).join('')+'</div></section>').join('')+
   '<section id="cn-discover"><h2>Official film libraries</h2><p class="hb-note">Find African cinema, documentaries, faith films and archival collections from their official publishers. Availability, language and viewing rights vary by title and country.</p>'+links(cine.sources||[])+'</section>'+
   '<section id="cn-classes"><h2>Cinema and filmmaking classes</h2><p class="hb-note">Learn how films are researched, written, animated, edited and produced.</p>'+links(cine.classes||[])+'</section>'+
-  '<section class="cn-policy"><h2>barAngel viewing standard</h2><p>'+esc((cine.policy||{}).standard||'Curated, family-respectful viewing.')+'</p><p class="hb-note">'+esc((cine.policy||{}).review_note||'Check the publisher description before viewing.')+'</p></section>+
+  '<section class="cn-policy"><h2>barAngel viewing standard</h2><p>'+esc((cine.policy||{}).standard||'Curated, family-respectful viewing.')+'</p><p class="hb-note">'+esc((cine.policy||{}).review_note||'Check the publisher description before viewing.')+'</p></section>'+
   '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive. Search results are screened using available title and catalogue metadata; unclear records are hidden.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
   '<p class="hb-note">Videos belong to their publishers and can be removed by them. Blender films are by Blender Studio, openly licensed (CC BY).</p>'+hubNav('movies')+'</div>';
   if(found)watch(found[1]);
@@ -142,7 +142,7 @@ async function films(q){
   const out=$('hb-films'),mine=++movieToken;if(!out)return;
   out.innerHTML='<p class="hb-note">Loading films…</p>';
   const words=q.replace(/[^\p{L}\p{N} ']/gu,' ').trim();
-  const blocked=/\b(adult|erotic|nudity|nude|porn|pornography|sexually explicit|sexual content|striptease)\b/i;
+  const blocked=/\b(adult|erotic|nudity|nude|porn|pornography|sexual|striptease)\b/i;
   const positive=/\b(family|animation|animated|cartoon|documentary|history|historical|science|nature|education|educational|engineering|technology|biography|adventure|comedy|travel|religion|christian|space|industry|agriculture|wildlife|children|public domain|silent film|invention)\b/i;
   const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR nude OR porn OR pornography OR sex OR striptease) AND NOT title:(adult OR erotic OR nude OR porn OR sexual)';
   try{
