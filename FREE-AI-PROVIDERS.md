@@ -20,6 +20,18 @@ Wonder AI is a multi-provider client. It calls providers from the backend, never
 | Pollinations | Text, image, audio and video model gateway | Current API key required; check balance, Quest credits, model prices and quotas. |
 | Ollama | Local chat | Runs on your own computer; no hosted API key, but uses local RAM/CPU/GPU. |
 
+## Video generation engines added to Wonder Studio
+
+- **fal.ai Kling 4.5** — text-to-video and image-to-video, with up to 45 seconds per generation. Requires the owner's FAL key and is billed per output second; this is not a free unlimited API. Wonder exposes it as a selectable fallback provider.
+- **fal.ai Google Veo 3.1 Fast** — short 4/6/8-second video shots with native audio support. Requires the owner's FAL key and paid usage; no guaranteed free production quota.
+- **Movie Hub runtimes** — 20-second films use two generated shots; 60-second films use six shots. Kling 4.5 can generate the requested 10-second shots. Shorter providers may produce shorter final films; Wonder must report actual runtime rather than promise exact duration.
+
+Official model documentation:
+- Kling 4.5: https://fal.ai/kling-4.5
+- Kling 4.5 API schema: https://fal.ai/models/kling/v4.5-preview/image-to-video/api
+- Veo 3.1: https://fal.ai/models/fal-ai/veo3.1
+- Google Veo duration limits: https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate
+
 ## Image and video generation
 
 The Studio already contains Image, Video and Movie Hub workflows. Movie Hub can draft a film concept, break it into scenes, generate storyboard images, create clips and play a scene reel.
