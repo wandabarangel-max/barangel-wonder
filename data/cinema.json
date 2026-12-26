@@ -1295,13 +1295,14 @@
           "title": "Behind the Curve",
           "year": 2018,
           "genre": "Flat-earth movement documentary",
-          "note": "96 min · Daniel J. Clark · official trailer; full documentary through licensed streaming/rental",
+          "note": "96 min · Daniel J. Clark · official trailer; full documentary through licensed streaming/rental Full documentary linked on Tubi where available; trailer plays in Wonder.",
           "poster": "https://i.ytimg.com/vi/nuAoQsrYJqI/maxresdefault.jpg",
           "source": "https://www.deltavproductions.com/behindthecurve",
-          "url": "https://www.tubitv.com/movies/100000939/behind-the-curve",
+          "url": "https://www.youtube.com/watch?v=nuAoQsrYJqI",
           "kind": "feature_documentary",
           "availability": "Free with ads on Tubi where available; other rental/subscription options vary",
-          "synopsis": "A documentary following flat-earth proponents and their experiments while also including scientific voices. It documents a movement and its arguments; the experiments should be evaluated on their actual results."
+          "synopsis": "A documentary following flat-earth proponents and their experiments while also including scientific voices. It documents a movement and its arguments; the experiments should be evaluated on their actual results.",
+          "watchUrl": "https://www.tubitv.com/movies/100000939/behind-the-curve"
         },
         {
           "yt": "SoRpSrF9XHE",
