@@ -111,3 +111,14 @@ For official provider key pages and the Admin bulk-import JSON example, see [`PR
 Wonder Workspace → GitHub AI & APIs contains curated links to open-source model runtimes, model libraries, agent frameworks, API gateways, speech tools and public API directories. It also searches GitHub's public repository API through `GET /api/github/repos?q=...`; no GitHub token is required for public search. This is repository discovery, not hosted inference. Public code can be free while model hosting, compute and upstream API calls still have limits or costs.
 
 **GitHub Models is retired:** GitHub retired its Models playground, catalogue and inference API on 30 July 2026. Wonder does not depend on that service; it uses GitHub's public repository API instead. See https://github.blog/changelog/2026-07-30-github-models-is-now-retired/.
+
+## Additional image engines and free-credit video studios
+
+- **Google Nano Banana 2.1 through fal.ai** — now available as an optional Wonder image provider for text-to-image and reference editing. It supports aspect-ratio selection and resolutions up to 4K. Usage is billed per image/tokens; configure a private `FAL_KEY`.
+- **PixVerse** — its Basic web plan currently lists 60 initial credits and 30 daily credits, with 540p watermarked output. Its API access is separate from the consumer free-credit website. [Official plan](https://app.pixverse.ai/subscribe)
+- **Google Flow** — Google currently lists 50 Flow credits per day for non-subscribers, but access may be restricted at peak hours and by supported regions. [Official credit rules](https://support.google.com/flow/answer/16526234)
+- **Pika** — the free account exposes the product but includes no monthly generation credits; video generation requires purchased credits. [Official pricing](https://pika.art/pricing)
+- **Runway** and **Kling AI** — external creative studios. Free/trial access and API access are separate; do not assume the web free tier can be called from Wonder.
+
+Only providers with a supported, documented API adapter can generate inside Wonder. External websites are listed as launch links rather than being scraped or embedded as if they were free APIs. Availability and free-credit allowances change, so check the official account page before planning a production.
+
