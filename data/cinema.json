@@ -1454,6 +1454,99 @@
           "synopsis": "A historical fantasy set in 15th-century West Africa, inspired by Queen Amina of Zazzau and animated by Nigerian studio Anthill."
         }
       ]
+    },
+    {
+      "name": "African innovation & technology documentaries · new discoveries",
+      "items": [
+        {
+          "title": "Africa's Tech Pioneers · Innovative Solutions for a Sustainable Future",
+          "genre": "African technology documentary",
+          "year": 2025,
+          "yt": "9z52xavACQY",
+          "source": "https://www.dw.com/en/africa/s-12756",
+          "note": "DW Documentary follows African innovators developing climate-friendly technologies, digital services, mobility and AI."
+        },
+        {
+          "title": "Digital Solutions for Decent Lives · Founders Valley",
+          "genre": "African technology and entrepreneurship documentary",
+          "year": 2023,
+          "yt": "rEvBbGynDCs",
+          "source": "https://www.dw.com/en/top-stories/s-9097",
+          "note": "A DW documentary about Ghanaian entrepreneurs using digital tools to support farmers and fishing communities."
+        },
+        {
+          "title": "The Future of Farming · Tanzania",
+          "genre": "African agriculture and innovation documentary",
+          "year": 2024,
+          "url": "https://new.ffftanzania.com/overview.html",
+          "source": "https://new.ffftanzania.com/overview.html",
+          "note": "A documentary on youth-led agricultural innovation, seed production, macadamia farming and food security in Tanzania."
+        },
+        {
+          "title": "The Forest Maker",
+          "genre": "African environment and restoration documentary",
+          "year": 2022,
+          "url": "https://vimeo.com/ondemand/forestmaker",
+          "source": "https://vimeo.com/ondemand/forestmaker",
+          "note": "A documentary follows farmer-managed natural regeneration and restoration work across African drylands; Vimeo on-demand availability may be paid."
+        }
+      ]
+    },
+    {
+      "name": "African history, identity & documentary cinema · expanded",
+      "items": [
+        {
+          "title": "The Last Seed",
+          "genre": "African agriculture and seed sovereignty documentary",
+          "year": 2022,
+          "url": "https://www.thelastseed.org/about",
+          "source": "https://www.thelastseed.org/about",
+          "note": "A feature documentary about African seed systems, farming knowledge, food sovereignty and the future of agriculture."
+        },
+        {
+          "title": "Seeds of Freedom · Documentary",
+          "genre": "African agriculture documentary",
+          "url": "https://gaiafoundation.org/seeds-of-freedom-trilogy/",
+          "source": "https://gaiafoundation.org/seeds-of-freedom-trilogy/",
+          "note": "Part of a three-film documentary series on traditional farming systems, seed diversity and control of the global food system."
+        },
+        {
+          "title": "African Apocalypse",
+          "genre": "African history documentary",
+          "url": "https://africanapocalypsefilm.com/",
+          "source": "https://africanapocalypsefilm.com/",
+          "note": "A British-Nigerian documentary journey examining colonial violence in Niger; the full film is offered through the official site on Vimeo VOD."
+        },
+        {
+          "title": "Tuko Pamoja · Ugandan historical docuseries",
+          "genre": "Ugandan history documentary series",
+          "year": 2024,
+          "url": "https://www.nyatimotionpictures.com/film/",
+          "source": "https://www.nyatimotionpictures.com/film/",
+          "note": "A 13-part Ugandan series exploring Great Lakes kingdoms and chiefdoms before and during colonial rule; publisher streaming options apply."
+        },
+        {
+          "title": "Where Are You Taking Me?",
+          "genre": "Ugandan documentary feature",
+          "url": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "source": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "note": "A poetic documentary journey through contemporary Uganda and questions of cross-cultural representation; check the distributor page for availability."
+        },
+        {
+          "title": "Taking Root: The Vision of Wangari Maathai",
+          "genre": "Kenyan environmental documentary",
+          "url": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "source": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "note": "The story of the Green Belt Movement and the women whose tree-planting work helped transform Kenya."
+        },
+        {
+          "title": "War Don Don",
+          "genre": "Sierra Leone history documentary",
+          "url": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "source": "https://www.newday.com/subject-areas/regional-studies/africa",
+          "note": "A documentary following a war-crimes trial and Sierra Leone's reckoning with its wartime past."
+        }
+      ]
     }
   ],
   "reel": [
