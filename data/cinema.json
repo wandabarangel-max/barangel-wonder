@@ -386,6 +386,36 @@
           "note": "Afro-futurist science-fiction adventure · original film concept",
           "art": "assets/cinema/kingdom-web.jpg",
           "synopsis": "An African aerospace research team discovers that its most important breakthrough is not a secret weapon but a new way to make flight training, weather monitoring and emergency communications accessible. barAngel guides the team through aerodynamics, structures, propulsion concepts, sensors and responsible testing. Educational layer: flight principles, engineering materials, control systems and the scientific method."
+        },
+        {
+          "concept": "shamayim-forge-chronicles",
+          "title": "SHAMAYIM Forge Chronicles",
+          "note": "Original barAngel character saga · Afrofuturist engineering adventure · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/shamayim.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "In a future African innovation city, the fictional barAngel lead discovers an abandoned forge containing designs for machines that once connected farms, workshops and communities. With a team of young makers, the hero rebuilds the forge, studies engines, materials, robotics and clean-energy systems, and uncovers the choices that caused the city to lose its knowledge. Adventure, mystery and practical engineering lessons run through the story. This is an original film concept, not a released movie."
+        },
+        {
+          "concept": "guardians-of-the-great-lakes",
+          "title": "Guardians of the Great Lakes",
+          "note": "Original barAngel character adventure · African eco-tech epic · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/agritech.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "A fictional barAngel explorer and a cross-border team of engineers, historians and craftspeople travel through an imagined future East Africa to protect the Great Lakes water systems. They investigate ancient settlement routes, traditional water knowledge, modern hydrology, electric mobility and community-built machines. The adventure connects African landscapes, cultural memory and responsible technology. This is an original film concept, not a released movie."
+        },
+        {
+          "concept": "the-last-library-of-timbuktu",
+          "title": "The Last Library of Timbuktu",
+          "note": "Original barAngel character mystery · African history meets future science · concept in development",
+          "genre": "barAngel original concept",
+          "art": "assets/cinema/kingdom-web.jpg",
+          "character": "fictional barAngel lead",
+          "universe": "SHAMAYIM",
+          "synopsis": "When a mysterious signal appears in a digitised manuscript archive, the fictional barAngel lead joins historians, linguists and engineers on a journey through the scholarly legacy of Timbuktu and the wider Sahel. The team follows clues through astronomy, mathematics, manuscripts, architecture and oral memory, discovering how knowledge networks can help shape a new African future. The story treats historical kingdoms and scholarship as diverse, documented traditions rather than a single lost super-civilisation. This is an original film concept, not a released movie."
         }
       ]
     },
