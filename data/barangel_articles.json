@@ -393,5 +393,135 @@
       "invention",
       "faith"
     ]
+  },
+  {
+    "id": "ba-tesla-wireless-power-research",
+    "title": "Nikola Tesla, Wireless Power and the Difference Between Vision and Demonstration",
+    "category": "Energy Systems & Inventors",
+    "source": "barAngel Research Desk",
+    "url": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+    "summary": "A balanced research guide to Tesla's real electrical achievements, high-frequency experiments, wireless transmission concepts and the unfinished Wardenclyffe project.",
+    "body": "Nikola Tesla's work deserves serious study. His alternating-current power system, induction motor, high-frequency apparatus and contributions to radio-frequency engineering changed technology. His Colorado Springs experiments explored high-voltage and high-frequency phenomena, wireless telegraphy and the possibility of transmitting electrical energy through resonant coupling and the Earth.\\n\\nThe Wardenclyffe project was an ambitious attempt to build a global wireless communications system and, in Tesla's vision, distribute electrical power more broadly. The tower was never completed as a functioning global power network. A wireless power transfer demonstration is not the same thing as creating energy from nothing: energy must still come from a source, and transmission has losses.\\n\\nThe barAngel research route: read Tesla's patents and historical notes; inspect the Tesla Science Center timeline; study transformer coupling, resonance, antennas, grounding, field strength and power transfer; build low-voltage, current-limited demonstrations; measure source input and receiver output; calculate efficiency and losses. High-voltage Tesla-coil experiments are hazardous and are not beginner projects.\\n\\nResearch questions: What did Tesla actually demonstrate? What did he propose? What remains technically feasible today? What would a modern system cost in copper, electronics, infrastructure and losses? Separate historical evidence, engineering possibility and speculative claims.",
+    "approved": true,
+    "tags": [
+      "Nikola Tesla",
+      "wireless power",
+      "Wardenclyffe",
+      "energy systems",
+      "engineering history",
+      "barAngel"
+    ]
+  },
+  {
+    "id": "ba-joseph-newman-energy-claims",
+    "title": "Joseph Newman and the Energy-Machine Debate: Read the Original Test Record",
+    "category": "Energy Systems & Inventors",
+    "source": "barAngel Research Desk",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+    "summary": "An evidence-led reading guide to Joseph Newman's energy-machine claims, the official NBS test report and how to design fair energy measurements.",
+    "body": "Joseph W. Newman claimed that his motor-like device could deliver more energy than it consumed. This is a useful historical case study in invention, measurement, patents and extraordinary claims. The National Bureau of Standards report NBSIR 86-3405 documents tests requested by the US Patent and Trademark Office. Its summary states that, under the tested conditions, measured input power exceeded output power. The report is a primary source and should be read directly rather than relying on short internet summaries.\\n\\nA proper replication should document the exact device configuration, instrumentation, calibration, electrical waveform, power factor, transient behaviour, mechanical load, temperature, measurement uncertainty and duration. Measure real power, not voltage or current alone. Record all energy entering and leaving the system, including batteries, capacitors, hidden supplies and stored mechanical or thermal energy. Independent observers should be able to repeat the test.\\n\\nThis does not mean unusual energy research should be forbidden. It means the claim becomes stronger when its measurement is transparent and repeatable. Wonder's research lab should welcome unconventional hypotheses while keeping a clear distinction between a claim, a prototype, a measured result and an independently replicated technology.",
+    "approved": true,
+    "tags": [
+      "Joseph Newman",
+      "NBS",
+      "NIST",
+      "energy measurement",
+      "replication",
+      "free energy claims",
+      "barAngel"
+    ]
+  },
+  {
+    "id": "ba-free-energy-research-map",
+    "title": "Free Energy, Ambient Energy and Energy Independence: A Research Map",
+    "category": "Energy Systems & Inventors",
+    "source": "barAngel Research Desk",
+    "url": "https://www.energy.gov/eere",
+    "summary": "A broad map of technologies sometimes grouped under free energy, separating practical energy harvesting and efficiency from unsupported over-unity claims.",
+    "body": "The phrase 'free energy' is used for very different ideas. Some refer to energy sources whose fuel is freely available at the point of use, such as sunlight, wind, flowing water, geothermal heat and environmental temperature differences. Others refer to energy harvesting from vibration, radio-frequency fields, pressure, waste heat or human motion. Still others claim a device can produce more energy than all the energy supplied to it. These are not the same category.\\n\\nPractical research areas include photovoltaic systems, solar thermal collectors, wind turbines, micro-hydro, biogas, sustainable biomass, heat pumps, thermoelectric generators, piezoelectric harvesters, regenerative braking, flywheels, batteries, supercapacitors, hydrogen storage and wireless power transfer. Their usefulness depends on source availability, conversion efficiency, cost, maintenance, safety and lifecycle impacts.\\n\\nOver-unity or perpetual-motion claims require especially careful testing. A convincing demonstration must account for every energy input and every stored-energy reservoir, use calibrated instruments, measure real power over adequate time, and permit independent replication. A spinning motor, bright lamp, high voltage, resonance or unusual waveform alone does not establish net energy gain.\\n\\nbarAngel research protocol: state the hypothesis; draw the system boundary; list all inputs and outputs; calculate energy in joules or watt-hours; measure uncertainty; run control tests; repeat independently; publish raw data and schematics. The goal is not to limit imagination but to turn promising ideas into dependable systems that help communities.",
+    "approved": true,
+    "tags": [
+      "free energy",
+      "energy harvesting",
+      "renewable energy",
+      "Tesla",
+      "research methods",
+      "energy storage",
+      "barAngel"
+    ]
+  },
+  {
+    "id": "ba-electric-body-bioelectricity",
+    "title": "The Electric Body: Bioelectricity, Nerves, Heart and Living Systems",
+    "category": "Biomedical Engineering",
+    "source": "barAngel Research Desk",
+    "url": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+    "summary": "An introduction to the measurable electrical activity of living cells and how it connects to physiology, medical instruments and biomedical engineering.",
+    "body": "The human body is electrical in a precise biological sense. Cell membranes maintain voltage differences through ion gradients and selective channels. Neurons generate action potentials; muscle cells respond to electrical and chemical signals; the heart coordinates contraction through its conduction system. These processes can be measured with instruments such as electrocardiograms (ECG), electroencephalograms (EEG) and electromyography (EMG).\\n\\nThis bioelectricity is not evidence that the body is an unlimited electrical generator or that every spiritual experience has an electrical explanation. The body's electrical signals are coupled to biochemical energy use, especially ATP-dependent ion pumps and cellular metabolism. Measurement requires electrodes, amplification, filtering, calibration and careful interpretation.\\n\\nA practical learning sequence: observe a safe ECG demonstration; study the cardiac conduction pathway; learn membrane potential and action potentials; compare ECG, EEG and EMG; build a simple educational signal amplifier only with safe isolated circuits; analyse noise, frequency and signal amplitude. Do not connect homemade circuits to mains electricity or use unapproved devices on the body.\\n\\nThe spiritual significance of human life can be explored in a separate Christian theology track. Biomedical engineering should describe what instruments measure and avoid turning metaphors about energy into unsupported medical claims.",
+    "approved": true,
+    "tags": [
+      "bioelectricity",
+      "electric body",
+      "ECG",
+      "EEG",
+      "EMG",
+      "neuroscience",
+      "biomedical engineering"
+    ]
+  },
+  {
+    "id": "ba-spiritual-world-christian-research",
+    "title": "The Spiritual World in Christian Doctrine: Scripture, Discernment and Evidence",
+    "category": "Christian Studies & Spiritual Questions",
+    "source": "barAngel Editorial",
+    "url": "https://www.biblegateway.com/",
+    "summary": "A Bible-centred study path for angels, spiritual warfare, prayer, resurrection, eternal life and discernment, distinguishing Scripture from testimony and speculation.",
+    "body": "Christian doctrine takes the spiritual world seriously while calling believers to test claims and remain grounded in Scripture. A study of angels, spiritual opposition, prayer, the Holy Spirit, resurrection, judgment and eternal life should begin with the biblical texts in their literary and historical contexts. Useful passages include Hebrews 1, Luke 24, John 11 and 1 Corinthians 15, alongside the wider biblical witness.\\n\\nWonder should distinguish four kinds of material: (1) what the Bible explicitly teaches; (2) theological interpretation and denominational differences; (3) personal testimonies and reported experiences; and (4) empirical research into topics such as near-death experiences and consciousness. These categories can inform one another, but they are not interchangeable. A testimony may be meaningful without proving a universal claim, and a medical study cannot by itself settle a theological question.\\n\\nThe barAngel approach is Christ-centred, Scripture-led, respectful and discerning. Avoid sensationalism, fear-based manipulation, occult instruction and claims that cannot be traced to their sources. Keep Jesus Christ, the Gospel, love, truth, wisdom and service at the centre.",
+    "approved": true,
+    "tags": [
+      "Jesus Christ",
+      "Christian doctrine",
+      "spiritual world",
+      "Bible",
+      "resurrection",
+      "discernment",
+      "barAngel"
+    ]
+  },
+  {
+    "id": "ba-earth-models-evidence",
+    "title": "Earth Models and the Discipline of Measurement: Questions, Claims and Geodesy",
+    "category": "Earth Science & Research Methods",
+    "source": "barAngel Research Desk",
+    "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+    "summary": "A respectful investigation guide for flat-earth and globe claims, using direct observation, historical measurement, surveying and reproducible experiments.",
+    "body": "Questions about the shape and measurement of the Earth have a long history. Wonder can host flat-earth arguments, alternative interpretations, historical texts, documentaries and scientific explanations in a structured comparison space. The purpose is to let users examine sources and test claims rather than to hide a viewpoint or declare a conclusion without investigation.\\n\\nGeodesy is the measurement and representation of Earth's shape, orientation and gravity field. Relevant methods include surveying, astronomical observations, triangulation, satellite geodesy, radio measurements, timekeeping, navigation and measurements of shadows at different latitudes. Historical work associated with Eratosthenes is a particularly accessible starting point.\\n\\nA useful comparison asks: What does each model predict? What observation would distinguish the models? Can the experiment be repeated locally? What are the measurement uncertainties? Do independent methods agree? A documentary or testimony is a source to examine, not a substitute for measurement.\\n\\nWonder should label media accurately: a documentary about the flat-earth movement is not automatically evidence for a flat Earth; a scientific explainer is not a replacement for direct investigation. Encourage users to inspect original data, instruments, assumptions and calculations.",
+    "approved": true,
+    "tags": [
+      "Earth models",
+      "flat earth",
+      "geodesy",
+      "measurement",
+      "scientific method",
+      "research"
+    ]
+  },
+  {
+    "id": "ba-african-feature-cinema-map",
+    "title": "African Cinema: Feature Films, Afrofuturism and Storytelling Futures",
+    "category": "African Cinema & Afrofuturism",
+    "source": "barAngel Editorial",
+    "url": "https://www.africanfilmfestival.org/",
+    "summary": "A curated guide to African feature films, animation, speculative futures and the filmmakers and distributors who preserve access to African stories.",
+    "body": "African cinema is not a single genre. It includes historical epics, social drama, comedy, animation, documentary, fantasy, spiritual storytelling and Afrofuturist science fiction. Wonder's catalogue should make room for filmmakers across the continent and diaspora, while identifying country, language, director, year, runtime, source and access status.\\n\\nA growing watchlist includes Nigerian fantasy Mami Wata; Senegalese supernatural drama Atlantics; Ghanaian magical-realist feature The Burial of Kojo; Kenyan films Supa Modo and Rafiki; Afrofuturist works such as Pumzi, Neptune Frost and Memory of Princess Mumbi; and Ugandan independent cinema from Wakaliwood. These titles do not all have free full-film access. Each record should link to an official distributor, filmmaker, festival or licensed platform and clearly say whether it is a full film, trailer, rental, subscription or festival screening.\\n\\nAnimation belongs in the same creative ecosystem. Blender open movies and production breakdowns teach storyboarding, modelling, rigging, simulation, lighting, rendering, sound and collaborative production. The barAngel vision is to develop original African animation and science-fiction films rooted in African design, engineering, wisdom, faith and imagination.",
+    "approved": true,
+    "tags": [
+      "African cinema",
+      "Afrofuturism",
+      "African animation",
+      "feature films",
+      "Ugandan cinema",
+      "barAngel"
+    ]
   }
 ]
