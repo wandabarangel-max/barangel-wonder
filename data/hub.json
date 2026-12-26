@@ -1,0 +1,410 @@
+{
+ "ai": {
+  "ask": [
+   {
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com/",
+    "note": "Free plan with limits",
+    "q": "https://chatgpt.com/?q="
+   },
+   {
+    "name": "Claude",
+    "url": "https://claude.ai/",
+    "note": "Free plan with limits",
+    "q": "https://claude.ai/new?q="
+   },
+   {
+    "name": "Google Gemini",
+    "url": "https://gemini.google.com/",
+    "note": "Free plan, Google account"
+   },
+   {
+    "name": "DeepSeek",
+    "url": "https://chat.deepseek.com/",
+    "note": "Free web chat"
+   },
+   {
+    "name": "Qwen Chat",
+    "url": "https://chat.qwen.ai/",
+    "note": "Free web chat"
+   },
+   {
+    "name": "Le Chat (Mistral)",
+    "url": "https://chat.mistral.ai/",
+    "note": "Free tier",
+    "q": "https://chat.mistral.ai/chat?q="
+   },
+   {
+    "name": "Perplexity",
+    "url": "https://www.perplexity.ai/",
+    "note": "Search with sources",
+    "q": "https://www.perplexity.ai/search?q="
+   },
+   {
+    "name": "Duck.ai",
+    "url": "https://duck.ai/",
+    "note": "Private chat",
+    "q": "https://duckduckgo.com/?ia=chat&q="
+   },
+   {
+    "name": "Microsoft Copilot",
+    "url": "https://copilot.microsoft.com/",
+    "note": "Free plan"
+   },
+   {
+    "name": "Kimi",
+    "url": "https://www.kimi.com/",
+    "note": "Free web chat"
+   },
+   {
+    "name": "HuggingChat",
+    "url": "https://huggingface.co/chat/",
+    "note": "Open models"
+   }
+  ],
+  "agents": [
+   {
+    "name": "Manus",
+    "url": "https://manus.im/",
+    "note": "Agent for research and slides, daily free credits"
+   },
+   {
+    "name": "Genspark",
+    "url": "https://www.genspark.ai/",
+    "note": "Agent workspace, daily free credits"
+   },
+   {
+    "name": "Gemini Notebook",
+    "url": "https://notebooklm.google.com/",
+    "note": "Study your own notes and PDFs"
+   },
+   {
+    "name": "Hugging Face Spaces",
+    "url": "https://huggingface.co/spaces",
+    "note": "Thousands of community AI apps"
+   },
+   {
+    "name": "LM Arena",
+    "url": "https://lmarena.ai/",
+    "note": "Compare two models side by side"
+   },
+   {
+    "name": "Google AI Studio",
+    "url": "https://aistudio.google.com/",
+    "note": "Try Gemini models"
+   }
+  ],
+  "image": [
+   {
+    "name": "Raphael",
+    "url": "https://raphael.app/",
+    "note": "Free tier, no sign-up"
+   },
+   {
+    "name": "Bing Image Creator",
+    "url": "https://www.bing.com/images/create",
+    "note": "Microsoft account"
+   },
+   {
+    "name": "Gemini images",
+    "url": "https://gemini.google.com/",
+    "note": "Google account"
+   },
+   {
+    "name": "Ideogram",
+    "url": "https://ideogram.ai/",
+    "note": "Good with text in pictures"
+   },
+   {
+    "name": "Leonardo",
+    "url": "https://leonardo.ai/",
+    "note": "Daily free tokens"
+   }
+  ],
+  "video": [
+   {
+    "name": "Google Flow",
+    "url": "https://labs.google/flow",
+    "note": "Daily free credits"
+   },
+   {
+    "name": "PixVerse",
+    "url": "https://pixverse.ai/",
+    "note": "Daily free credits"
+   },
+   {
+    "name": "Pika",
+    "url": "https://pika.art/",
+    "note": "Daily free credits"
+   },
+   {
+    "name": "Luma Dream Machine",
+    "url": "https://lumalabs.ai/dream-machine",
+    "note": "Limited free credits"
+   },
+   {
+    "name": "FreeGen Video",
+    "url": "https://freegen.video/",
+    "note": "About one free clip a day, no sign-up"
+   }
+  ],
+  "movie": [
+   {
+    "name": "CapCut",
+    "url": "https://www.capcut.com/",
+    "note": "Online editor, some paid features"
+   },
+   {
+    "name": "Clipchamp",
+    "url": "https://clipchamp.com/",
+    "note": "Free browser editor"
+   },
+   {
+    "name": "Shotcut",
+    "url": "https://shotcut.org/",
+    "note": "Fully free desktop editor"
+   },
+   {
+    "name": "Kdenlive",
+    "url": "https://kdenlive.org/",
+    "note": "Fully free desktop editor"
+   },
+   {
+    "name": "Blender",
+    "url": "https://www.blender.org/",
+    "note": "Fully free 3D animation and film"
+   }
+  ]
+ },
+ "courses": [
+  {
+   "name": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/",
+   "note": "University materials, no sign-up",
+   "tag": "Engineering",
+   "art": "assets/brand/thermal-sciences.jpg"
+  },
+  {
+   "name": "NPTEL",
+   "url": "https://nptel.ac.in/",
+   "note": "Engineering video courses; exam certificate is paid",
+   "tag": "Engineering",
+   "art": "assets/brand/power-path.jpg"
+  },
+  {
+   "name": "OpenLearn (Open University)",
+   "url": "https://www.open.edu/openlearn/",
+   "note": "Free statements of participation",
+   "tag": "University",
+   "art": "assets/brand/matter-to-ai.jpg"
+  },
+  {
+   "name": "Saylor Academy",
+   "url": "https://www.saylor.org/",
+   "note": "Free self-paced courses with certificates",
+   "tag": "Certificates",
+   "art": "assets/brand/power-transmission-atlas.jpg"
+  },
+  {
+   "name": "Khan Academy",
+   "url": "https://www.khanacademy.org/",
+   "note": "Maths and physics foundations",
+   "tag": "Maths",
+   "art": "assets/brand/shamayim-universe.jpg"
+  },
+  {
+   "name": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/",
+   "note": "Programming with free certifications",
+   "tag": "Coding",
+   "art": "assets/brand/matter-to-ai.jpg"
+  },
+  {
+   "name": "CS50 by Harvard",
+   "url": "https://cs50.harvard.edu/x/",
+   "note": "Computer science, free certificate",
+   "tag": "Coding",
+   "art": "assets/brand/power-path.jpg"
+  },
+  {
+   "name": "IBM SkillsBuild",
+   "url": "https://skillsbuild.org/",
+   "note": "Digital skills and badges",
+   "tag": "Skills",
+   "art": "assets/brand/thermal-sciences.jpg"
+  },
+  {
+   "name": "Cisco Networking Academy",
+   "url": "https://www.netacad.com/",
+   "note": "Networking and cybersecurity",
+   "tag": "Skills",
+   "art": "assets/brand/power-transmission-atlas.jpg"
+  },
+  {
+   "name": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/training/",
+   "note": "Cloud and software paths",
+   "tag": "Skills",
+   "art": "assets/brand/matter-to-ai.jpg"
+  },
+  {
+   "name": "Alison",
+   "url": "https://alison.com/",
+   "note": "Vocational courses; certificates are paid",
+   "tag": "Vocational",
+   "art": "assets/brand/shamayim-universe.jpg"
+  },
+  {
+   "name": "Class Central free certificates",
+   "url": "https://www.classcentral.com/report/free-certificates/",
+   "note": "Find more free certificates",
+   "tag": "Directory",
+   "art": "assets/brand/power-path.jpg"
+  }
+ ],
+ "original": [
+  {
+   "name": "STEP Bible",
+   "url": "https://www.stepbible.org/",
+   "note": "Hebrew and Greek with word meanings (Tyndale House)"
+  },
+  {
+   "name": "Bible Hub Interlinear",
+   "url": "https://biblehub.com/interlinear/",
+   "note": "Word-by-word original text"
+  },
+  {
+   "name": "Blue Letter Bible",
+   "url": "https://www.blueletterbible.org/",
+   "note": "Lexicons and concordance"
+  },
+  {
+   "name": "Codex Sinaiticus",
+   "url": "https://codexsinaiticus.org/",
+   "note": "4th-century Greek manuscript"
+  },
+  {
+   "name": "Codex Vaticanus",
+   "url": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+   "note": "Vatican Library scans"
+  },
+  {
+   "name": "Leon Levy Dead Sea Scrolls",
+   "url": "https://www.deadseascrolls.org.il/",
+   "note": "Scroll photographs"
+  },
+  {
+   "name": "Great Isaiah Scroll",
+   "url": "http://dss.collections.imj.org.il/isaiah",
+   "note": "Israel Museum"
+  },
+  {
+   "name": "Cambridge Digital Library",
+   "url": "https://cudl.lib.cam.ac.uk/",
+   "note": "Cairo Genizah and more"
+  }
+ ],
+ "study": [
+  {
+   "name": "YouVersion Bible",
+   "url": "https://www.bible.com/",
+   "note": "Many languages and reading plans"
+  },
+  {
+   "name": "Bible Gateway",
+   "url": "https://www.biblegateway.com/",
+   "note": "Compare translations"
+  },
+  {
+   "name": "BibleProject videos",
+   "url": "https://www.youtube.com/@bibleproject",
+   "note": "Animated book overviews"
+  },
+  {
+   "name": "BibleProject",
+   "url": "https://bibleproject.com/",
+   "note": "Guides and classes"
+  },
+  {
+   "name": "Christian Classics Ethereal Library",
+   "url": "https://ccel.org/",
+   "note": "Classic commentaries and writings"
+  }
+ ],
+ "texts": [
+  {
+   "name": "Sefaria",
+   "url": "https://www.sefaria.org/texts",
+   "note": "Tanakh, Talmud and commentary"
+  },
+  {
+   "name": "Early Christian Writings",
+   "url": "https://www.earlychristianwritings.com/",
+   "note": "Historical documents"
+  },
+  {
+   "name": "Quran.com",
+   "url": "https://quran.com/",
+   "note": "Arabic with translations"
+  },
+  {
+   "name": "Gita Supersite",
+   "url": "https://www.gitasupersite.iitk.ac.in/",
+   "note": "Bhagavad Gita in Sanskrit"
+  },
+  {
+   "name": "SuttaCentral",
+   "url": "https://suttacentral.net/",
+   "note": "Early Buddhist texts"
+  },
+  {
+   "name": "Chinese Text Project",
+   "url": "https://ctext.org/",
+   "note": "Classical Chinese texts"
+  },
+  {
+   "name": "Internet Sacred Text Archive",
+   "url": "https://sacred-texts.com/",
+   "note": "Wide historical collection"
+  }
+ ],
+ "lw_videos": [
+  {
+   "title": "Bible Study: Understanding God's Word",
+   "list": "PL1oKN7mCRrAIzg31oHlP0Ots8dCZrkyjH",
+   "by": "Playlist by Christ Embassy Houston-Fulshear"
+  },
+  {
+   "title": "Pastor Chris sermons",
+   "list": "PL1oKN7mCRrAL9EamEA6ANYEo5Pa8CEEvH",
+   "by": "Playlist by Christ Embassy Houston-Fulshear"
+  }
+ ],
+ "lw_links": [
+  {
+   "name": "Pastor Chris Online",
+   "url": "https://www.pastorchrisonline.org/",
+   "note": ""
+  },
+  {
+   "name": "Rhapsody of Realities",
+   "url": "https://rhapsodyofrealities.org/",
+   "note": ""
+  },
+  {
+   "name": "Christ Embassy",
+   "url": "https://christembassy.org/",
+   "note": ""
+  },
+  {
+   "name": "Healing Streams TV",
+   "url": "https://healingstreams.tv/",
+   "note": ""
+  },
+  {
+   "name": "WatchPastorChris on YouTube",
+   "url": "https://www.youtube.com/@WatchPastorChris",
+   "note": ""
+  }
+ ]
+}

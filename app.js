@@ -47,6 +47,8 @@
         ['wonder', 'spark', 'Wonder AI', 'Ask, learn, explain and create'],
         ['library', 'book', 'Learning Library', 'Books, courses, study notes and technical references'],
         ['academy', 'film', 'Video Academy', 'Ordered video courses and illustrated books'],
+        ['aispace', 'spark', 'AI Space', 'Free AIs, images and movie maker'],
+        ['freecourses', 'cap', 'Free Courses', 'Open courses from trusted providers'],
         ['mediahub', 'film', 'Media Hub', 'Engineering videos, demonstrations and documentaries'],
         ['studio', 'image', 'Creation Studio', 'Visual concepts, diagrams and video creation'],
         ['explore', 'compass', 'Explore', 'Discover technology, science and new ideas'],

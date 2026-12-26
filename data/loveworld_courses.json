@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "title": "LoveWorld Teaching & Truth Studies",
+  "description": "A dedicated in-app collection of official LoveWorld resources and clearly labelled barAngel-guided study pathways. Course pathways are study guides, not claims that LoveWorld has published a formal course under each title.",
+  "teacher": {
+    "name": "Rev. Dr. Chris Oyakhilome",
+    "honours": "DSc. DSc. DD.",
+    "official_bio": "https://christembassy.org/about-pastor-chris/"
+  },
+  "sources": [
+    {
+      "title": "LoveWorld Incorporated",
+      "url": "https://loveworld.inc/",
+      "kind": "Official ministry"
+    },
+    {
+      "title": "Christ Embassy — About Pastor Chris",
+      "url": "https://christembassy.org/about-pastor-chris/",
+      "kind": "Official biography"
+    },
+    {
+      "title": "Christ Embassy Digital Media Podcast",
+      "url": "https://christembassy.org/podcast/",
+      "kind": "Official teaching audio"
+    },
+    {
+      "title": "LoveWorld Books",
+      "url": "https://loveworldbooks.org/",
+      "kind": "Official books and publications"
+    },
+    {
+      "title": "LoveWorld Books e-Library",
+      "url": "https://elibrary.loveworldbooks.org/",
+      "kind": "Official digital library"
+    },
+    {
+      "title": "International School of Ministry",
+      "url": "https://christembassy.org/",
+      "kind": "Official ministry training portal"
+    }
+  ],
+  "courses": [
+    {
+      "id": "lw-word-faith",
+      "title": "The Word, Faith & the New Creation",
+      "category": "Word & Faith",
+      "kind": "LoveWorld-guided study pathway",
+      "focus": "Study Scripture-centred teaching on faith, the new creation, identity in Christ and living by the Word.",
+      "topics": [
+        "Reading Scripture in context",
+        "Faith and the Christian life",
+        "The new creation in Christ",
+        "Meditation, confession and practical application"
+      ],
+      "official_url": "https://christembassy.org/podcast/",
+      "source_label": "Christ Embassy teaching podcast",
+      "image_query": "African Christian Bible study teaching auditorium LoveWorld"
+    },
+    {
+      "id": "lw-holy-spirit",
+      "title": "The Holy Spirit, Prayer & Fellowship",
+      "category": "Holy Spirit & Prayer",
+      "kind": "LoveWorld-guided study pathway",
+      "focus": "A structured study of the Holy Spirit, prayer, fellowship, spiritual growth and Christian service.",
+      "topics": [
+        "The Holy Spirit in Scripture",
+        "Prayer and fellowship",
+        "Spiritual growth and character",
+        "Service, ministry and discernment"
+      ],
+      "official_url": "https://loveworld.inc/",
+      "source_label": "LoveWorld official resources",
+      "image_query": "African Christian worship prayer gathering auditorium"
+    },
+    {
+      "id": "lw-wisdom-mind",
+      "title": "Wisdom, the Mind & Purposeful Living",
+      "category": "Wisdom & Philosophy",
+      "kind": "barAngel-curated study pathway",
+      "focus": "Explore biblical wisdom, renewing the mind, purpose, knowledge, reasoning and the ethical use of understanding.",
+      "topics": [
+        "Wisdom literature and context",
+        "Renewing the mind",
+        "Knowledge, belief and reasoning",
+        "Purpose, character and leadership"
+      ],
+      "official_url": "https://loveworldbooks.org/",
+      "source_label": "LoveWorld books and publications",
+      "image_query": "African university library thoughtful student reading books"
+    },
+    {
+      "id": "lw-truth-science",
+      "title": "Truth, Science & Philosophy",
+      "category": "Science & Philosophy",
+      "kind": "barAngel interdisciplinary study pathway",
+      "focus": "A deep study connecting biblical worldview, philosophical questions and the investigation of nature. Pastor Chris teachings are treated as theological and worldview sources; engineering and scientific claims are separately checked against measurements, primary research and reproducible methods.",
+      "topics": [
+        "What is truth? Scripture, philosophy and knowledge",
+        "Creation, nature and the study of physical systems",
+        "Cause, evidence, observation and experiment",
+        "Consciousness, mind, ethics and human purpose",
+        "Scientific models, uncertainty and responsible interpretation"
+      ],
+      "official_url": "https://christembassy.org/podcast/",
+      "source_label": "Official teaching archive; supplementary scientific sources are separately identified",
+      "image_query": "African scientist researcher observatory laboratory philosophy books"
+    },
+    {
+      "id": "lw-excellence",
+      "title": "Excellence, Creativity & Stewardship",
+      "category": "Excellence & Service",
+      "kind": "barAngel-curated study pathway",
+      "focus": "Connect Christian character and stewardship with disciplined creativity, excellence, service and responsible enterprise.",
+      "topics": [
+        "Excellence and diligence",
+        "Creativity and useful work",
+        "Stewardship of resources",
+        "Leadership, service and community impact"
+      ],
+      "official_url": "https://loveworld.inc/",
+      "source_label": "LoveWorld official resources",
+      "image_query": "African engineer artisan creative workshop gold light"
+    },
+    {
+      "id": "lw-divine-health",
+      "title": "Divine Health: Scripture, Faith & Discernment",
+      "category": "Christian Living",
+      "kind": "LoveWorld-guided theological study pathway",
+      "focus": "Study the ministry's biblical teaching on divine health and healing while clearly distinguishing theological claims, personal testimony and medical evidence. This pathway does not replace diagnosis or medical care.",
+      "topics": [
+        "Scripture passages about healing",
+        "Faith, prayer and pastoral teaching",
+        "Testimony and interpretation",
+        "How to distinguish spiritual teaching from medical evidence"
+      ],
+      "official_url": "https://loveworld.inc/",
+      "source_label": "LoveWorld official resources",
+      "image_query": "Christian prayer service African congregation"
+    },
+    {
+      "id": "lw-ministry",
+      "title": "Ministry, Leadership & the Gospel",
+      "category": "Ministry & Leadership",
+      "kind": "Official ministry pathway reference",
+      "focus": "Explore LoveWorld's ministry-training resources and the International School of Ministry; follow the official programme for enrolment, requirements and course availability.",
+      "topics": [
+        "Biblical foundations of ministry",
+        "Teaching and communicating Scripture",
+        "Leadership and service",
+        "Ministry training and practical application"
+      ],
+      "official_url": "https://christembassy.org/",
+      "source_label": "Christ Embassy and International School of Ministry",
+      "image_query": "African ministry training classroom students"
+    },
+    {
+      "id": "lw-rhapsody",
+      "title": "Rhapsody of Realities: Daily Word Study",
+      "category": "Word & Faith",
+      "kind": "Official devotional resource",
+      "focus": "A daily reading and reflection pathway using the official Rhapsody of Realities devotional, with Scripture references, notes and review questions.",
+      "topics": [
+        "Daily devotional reading",
+        "Read the cited Bible passages in context",
+        "Personal reflection and application",
+        "Save notes and revisit key themes"
+      ],
+      "official_url": "https://read.rhapsodyofrealities.org/",
+      "source_label": "Rhapsody of Realities official reading portal",
+      "image_query": "Rhapsody of Realities devotional Bible reading"
+    }
+  ]
+}

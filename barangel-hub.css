@@ -1,0 +1,28 @@
+.hb{max-width:1100px;margin:0 auto;padding:12px 14px 90px}
+.hb-head>span{font-size:.72rem;letter-spacing:.2em;color:#d8b35a}
+.hb-head h1{margin:.2em 0}
+.hb p,.hb small{line-height:1.5}
+.hb-note,.hb small{opacity:.75;font-size:.85rem}
+.hb section{margin-top:28px;scroll-margin-top:80px}
+.hb-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.hb-chips button{white-space:nowrap;border:1px solid rgba(216,179,90,.4);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
+.hb-chips [aria-current]{background:#d8b35a;color:#111}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.hb-card{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid rgba(150,130,255,.25);background:rgba(130,110,220,.09);color:inherit;border-radius:14px;padding:12px;text-decoration:none;font:inherit;cursor:pointer}
+.hb-covers{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.hb-cover{height:110px;border-radius:10px;background:#1b1830 center/cover;display:flex;align-items:flex-end;padding:8px}
+.hb-cover b{background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:2px 8px;font-size:.75rem}
+.hb textarea,.hb input,.hb select{box-sizing:border-box;width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid rgba(150,130,255,.35);background:rgba(0,0,0,.2);color:inherit;font:inherit}
+.hb select option{color:#111}
+.hb-btn{display:inline-block;margin:6px 6px 6px 0;padding:10px 16px;border:0;border-radius:10px;background:#d8b35a;color:#111;font-weight:700;text-decoration:none;cursor:pointer}
+.hb-result{display:block;max-width:100%;max-height:70vh;margin:10px 0;border-radius:12px}
+.hb-file{display:block;font-size:.85rem}
+.hb details{border:1px solid rgba(150,130,255,.25);border-radius:12px;padding:10px 12px;margin:8px 0}
+.hb-verse{margin:10px 0;padding:14px;border-left:3px solid #d8b35a;background:rgba(216,179,90,.08);border-radius:8px}
+.hb-verse p{font-size:1.35rem;margin:0 0 6px}
+.hb-text{font-size:1.08rem;line-height:1.8}
+.hb-videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.hb-videos figure{margin:0}
+.hb-videos iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.hb-videos small{display:block}
+.hb-banner{display:flex;flex-direction:column;width:calc(100% - 28px);margin:18px 14px;padding:14px;text-align:left;border-radius:14px;border:1px solid rgba(216,179,90,.4);background:rgba(216,179,90,.1);color:inherit;cursor:pointer}

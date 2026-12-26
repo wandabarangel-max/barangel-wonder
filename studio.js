@@ -281,7 +281,7 @@
       out.innerHTML = '<div class="card">' + resultHTML('image', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(useTeam?(referenceSheet?(brief.analysisSucceeded===false?'Direct prompt fallback · reference analysis unavailable':'Visual Blueprint Architect → reference-aware image model'):'Image Creative Director → image generation model'):'Direct prompt → image generation model') + ' · ' + esc(brief.visual_intent||'') + '</p>'+(brief.analysisSucceeded===false?'<p class="banner">'+esc(brief.fallbackReason||'Reference analysis was unavailable; the original prompt was used.')+'</p>':'');
       await showResult(out.querySelector('.card'), r.blob, 'image', prompt, r.provider);
       refreshImageGallery(root);
-    } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '</div>'; }
+    } catch (e) { out.innerHTML = '<div class="banner bad">' + esc(BW.explain(e)) + '<p><button class="btn sm gold" data-hb-free>Try the free no-key generator</button></p></div>'; }
   }
 
   /* ---------- video ---------- */
@@ -319,7 +319,7 @@
       const r = await BW.gen.video({ prompt:finalPrompt, image:reference, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
       out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'video', finalPrompt, r.provider);
-    } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
+    } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button> <button class="btn sm gold" data-hb-free>Use the free movie maker</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
 
   /* ---------- movie hub ---------- */
