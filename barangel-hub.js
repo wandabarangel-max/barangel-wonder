@@ -220,7 +220,8 @@ function show(src,title,note,source){
   const p=$('hb-player');
   const sourceLink=source?'<a class="hb-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official film page / availability ↗</a>':'';
   const synopsis=(cine&&cine.rows||[]).flatMap(r=>r.items||[]).find(m=>m.title===title);
-  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small>'+(synopsis&&synopsis.synopsis?'<p class="cn-synopsis">'+esc(synopsis.synopsis)+'</p>':'')+sourceLink+'<button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
+  const fullFilmLink=synopsis&&synopsis.watchUrl?'<a class="hb-btn" href="'+esc(synopsis.watchUrl)+'" target="_blank" rel="noopener noreferrer">Watch full film / streaming page ↗</a>':'';
+  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small>'+(synopsis&&synopsis.synopsis?'<p class="cn-synopsis">'+esc(synopsis.synopsis)+'</p>':'')+sourceLink+fullFilmLink+'<button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
   p.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function play(key){
