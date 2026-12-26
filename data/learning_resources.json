@@ -2335,5 +2335,87 @@
     "provider": "Flat Earth International Conference",
     "embed": "youtube",
     "discipline": "Earth Science & History"
+  },
+  {
+    "id": "kizazi-moto-animation",
+    "title": "Kizazi Moto: Generation Fire · African animated sci-fi anthology",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "10-part animated series",
+    "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+    "thumb": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+    "description": "Ten animated science-fiction and fantasy shorts by creators from Egypt, Kenya, Nigeria, South Africa, Uganda and Zimbabwe. Includes Ugandan short Herderboy by Raymond Malinga and Nigerian short Moremi by Shofela Coker.",
+    "topics": [
+      "African animation",
+      "Afrofuturism",
+      "Ugandan animation",
+      "African sci-fi",
+      "technology",
+      "fantasy"
+    ],
+    "access": "Disney+ subscription; regional catalogue varies",
+    "provider": "Disney+ / Triggerfish",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
+  },
+  {
+    "id": "blender-open-movies",
+    "title": "Blender Studio · Open Movies collection",
+    "category": "Animation & Digital Production",
+    "kind": "Open movie collection",
+    "url": "https://studio.blender.org/films/",
+    "thumb": "https://studio.blender.org/files/cache/d6/29/d6298873b2276dfed0c00955dd01904b.jpg",
+    "description": "Official catalogue of Blender Studio open movies, production files, assets, artwork and behind-the-scenes material. Includes Wing It!, Charge, Sprite Fright, Coffee Run, Spring, Agent 327, Sintel and more.",
+    "topics": [
+      "3D animation",
+      "Blender",
+      "rendering",
+      "rigging",
+      "storyboarding",
+      "visual effects",
+      "film production"
+    ],
+    "access": "Free films; some production files and advanced learning material may require Blender Studio account",
+    "provider": "Blender Studio",
+    "embed": "website",
+    "discipline": "Animation & Digital Production"
+  },
+  {
+    "id": "blender-spring-cc-by",
+    "title": "Spring · Blender Open Movie (CC BY 4.0)",
+    "category": "Animation & Digital Production",
+    "kind": "Full animated short",
+    "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+    "videoId": "WhWc3b3KhnY",
+    "thumb": "https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg",
+    "description": "7:44 animated short by Blender Animation Studio. Blender Studio explicitly releases the film and its project content under Creative Commons Attribution 4.0, subject to exclusions for logos and third-party material.",
+    "topics": [
+      "Blender",
+      "animation",
+      "CC BY 4.0",
+      "3D film"
+    ],
+    "access": "Free official upload; CC BY 4.0",
+    "provider": "Blender Foundation",
+    "embed": "youtube",
+    "discipline": "Animation & Digital Production"
+  },
+  {
+    "id": "malika-warrior-queen",
+    "title": "Malika: Warrior Queen · YouNeek Studios",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "Animated short / project",
+    "url": "https://youneekstudios.com/film-tv/",
+    "description": "15-minute Nigerian historical fantasy animated short inspired by Queen Amina of Zazzau, animated by Anthill Studios. Official filmmaker page includes current project and viewing details.",
+    "topics": [
+      "African animation",
+      "Nigeria",
+      "Queen Amina",
+      "historical fantasy",
+      "Anthill Studios"
+    ],
+    "access": "Check official filmmaker page for current viewing access",
+    "provider": "YouNeek Studios / Anthill Studios",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
   }
 ]
