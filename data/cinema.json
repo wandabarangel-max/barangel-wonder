@@ -985,6 +985,472 @@
           "kind": "video"
         }
       ]
+    },
+    {
+      "name": "African feature films · cinema, myth and modern life",
+      "items": [
+        {
+          "yt": "2Tktsd2-dKA",
+          "title": "Mami Wata",
+          "year": 2023,
+          "genre": "Nigerian fantasy feature",
+          "note": "Nigeria · 107 min · C.J. 'Fiery' Obasi · official trailer; full feature through listed distributors",
+          "poster": "https://i.ytimg.com/vi/2Tktsd2-dKA/maxresdefault.jpg",
+          "source": "https://cjobasi.com/mami-wata/",
+          "url": "https://trigon-film.org/en/films/mami-wata/",
+          "kind": "feature_film",
+          "availability": "Distributor streaming/rental; access and price vary by region",
+          "synopsis": "A visually striking black-and-white Nigerian fantasy drawing on West African water folklore, community, power and intergenerational change."
+        },
+        {
+          "yt": "vhcXyK8s-io",
+          "title": "Atlantics (Atlantique)",
+          "year": 2019,
+          "genre": "Senegalese supernatural drama feature",
+          "note": "Senegal · 104 min · Mati Diop · official Netflix trailer; full feature on Netflix where available",
+          "poster": "https://i.ytimg.com/vi/vhcXyK8s-io/maxresdefault.jpg",
+          "source": "https://www.netflix.com/title/81082007",
+          "kind": "feature_film",
+          "availability": "Subscription; catalogue varies by region",
+          "synopsis": "A Dakar-set story of love, labour, migration and the supernatural, winner of the Cannes Grand Prix."
+        },
+        {
+          "yt": "2l7gC3fa3m0",
+          "title": "The Burial of Kojo",
+          "year": 2018,
+          "genre": "Ghanaian magical-realist feature",
+          "note": "Ghana · 80 min · Blitz Bazawule · official trailer; full film distributor page",
+          "poster": "https://i.ytimg.com/vi/2l7gC3fa3m0/maxresdefault.jpg",
+          "source": "https://arraynow.com/project/the-burial-of-kojo/",
+          "url": "https://arraynow.com/project/the-burial-of-kojo/",
+          "kind": "feature_film",
+          "availability": "ARRAY NOW streaming; access varies by territory",
+          "synopsis": "A young girl recounts her father's conflict with his brother and a journey shaped by memory, dreams and a mining tragedy."
+        },
+        {
+          "yt": "G7ToKioHCoU",
+          "title": "Supa Modo",
+          "year": 2018,
+          "genre": "Kenyan family feature",
+          "note": "Kenya · 77 min · Likarion Wainaina · official trailer; check legal regional streaming",
+          "poster": "https://i.ytimg.com/vi/G7ToKioHCoU/maxresdefault.jpg",
+          "source": "https://www.rushlake-media.com/portfolio-items/supa-modo/",
+          "kind": "feature_film",
+          "availability": "Distributor and regional platform availability varies; trailer only here",
+          "synopsis": "A young Kenyan girl dreams of becoming a superhero, inspiring her village to help make her dream real."
+        },
+        {
+          "yt": "iUF-u7oESc0",
+          "title": "Rafiki",
+          "year": 2018,
+          "genre": "Kenyan coming-of-age feature",
+          "note": "Kenya · 83 min · Wanuri Kahiu · official YouTube Movies listing/trailer; check rental availability",
+          "poster": "https://i.ytimg.com/vi/iUF-u7oESc0/maxresdefault.jpg",
+          "source": "https://filmmovement.com/product/rafiki",
+          "kind": "feature_film",
+          "availability": "Streaming subscription or rental depending on region; not represented as free",
+          "synopsis": "Two young women in Nairobi pursue their ambitions and navigate family expectations and social pressures."
+        }
+      ]
+    },
+    {
+      "name": "Energy frontiers · Tesla, wireless power & extraordinary energy claims",
+      "items": [
+        {
+          "yt": "tzD8sFvH4PA",
+          "title": "Tesla (2016) · American Experience",
+          "year": 2016,
+          "genre": "Historical engineering documentary",
+          "note": "PBS America · complete 53-minute documentary upload",
+          "poster": "https://i.ytimg.com/vi/tzD8sFvH4PA/maxresdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/americanexperience/films/tesla/",
+          "kind": "full_documentary",
+          "availability": "Official PBS America full documentary on YouTube; region and ads may vary",
+          "synopsis": "Tesla's verified electrical inventions, wireless-power ambitions, Wardenclyffe, funding and the gap between his demonstrated work and larger claims."
+        },
+        {
+          "yt": "Mju4lGUBIE8",
+          "title": "Inside Tesla's Secret Laboratory · The Tesla Files",
+          "year": 2022,
+          "genre": "Wireless-power history and experiment documentary",
+          "note": "HISTORY Channel · full episode · Colorado Springs and Wardenclyffe",
+          "poster": "https://i.ytimg.com/vi/Mju4lGUBIE8/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Mju4lGUBIE8",
+          "kind": "full_documentary",
+          "availability": "Official full episode; publisher and region access may vary",
+          "synopsis": "A documentary investigation of Tesla's Colorado Springs laboratory and attempts to replicate wireless electricity transmission."
+        },
+        {
+          "title": "Joseph Newman's Energy Machine · NIST test report",
+          "year": 1986,
+          "genre": "Primary research record",
+          "note": "National Bureau of Standards/NIST technical report; source document, not a promotional film",
+          "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+          "kind": "research_document",
+          "availability": "Free primary-source PDF",
+          "synopsis": "The official test report records the measured input and output power of Joseph Newman's device. Wonder labels this as a historical test result and invites scrutiny of methods, calibration and claims."
+        },
+        {
+          "title": "Tesla's Colorado Springs experiments · Tesla Science Center",
+          "genre": "Primary historical research",
+          "note": "Original historical timeline and institutional context",
+          "source": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+          "url": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+          "kind": "research_resource",
+          "availability": "Free research page",
+          "synopsis": "Historical overview of Tesla's high-frequency, high-voltage experiments and wireless telegraphy work."
+        },
+        {
+          "title": "Engineering the Future · Perpetual Power",
+          "year": 2021,
+          "genre": "Energy storage documentary",
+          "note": "54 min · Tubi · grid-scale electricity storage and energy systems",
+          "source": "https://tubitv.com/tv-shows/200046197/s02-e05-perpetual-power",
+          "url": "https://tubitv.com/tv-shows/200046197/s02-e05-perpetual-power",
+          "kind": "full_documentary",
+          "availability": "Free ad-supported streaming where available",
+          "synopsis": "Engineers investigate large-scale, lower-cost electricity storage. A practical look at real energy technologies rather than a claim of energy from nothing."
+        },
+        {
+          "yt": "ecni9SjkWoM",
+          "title": "Free Energy of Tesla",
+          "year": 2011,
+          "genre": "Tesla historical docudrama",
+          "note": "FILM.UA Group · documentary/dramatized biography · complete upload",
+          "poster": "https://i.ytimg.com/vi/ecni9SjkWoM/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=ecni9SjkWoM",
+          "url": "https://www.youtube.com/watch?v=ecni9SjkWoM",
+          "kind": "full_documentary",
+          "availability": "Free official FILM.UA upload",
+          "synopsis": "A dramatized documentary about Nikola Tesla's life, electrical research and experimental ambitions. Historical dramatization should be separated from primary-source records."
+        },
+        {
+          "yt": "hEND8dlUp1Y",
+          "title": "Free Energy: The Race to Zero Point",
+          "year": 1997,
+          "genre": "Independent energy-claims documentary",
+          "note": "Approx. 110 min · historical advocacy documentary covering Tesla, Joseph Newman, magnetic motors, cold fusion and other claimed technologies",
+          "poster": "https://i.ytimg.com/vi/hEND8dlUp1Y/maxresdefault.jpg",
+          "source": "https://integrityresearchinstitute.org/videos.html",
+          "url": "https://www.youtube.com/watch?v=hEND8dlUp1Y",
+          "kind": "full_documentary",
+          "availability": "Free third-party YouTube upload linked in the Integrity Research Institute archive; uploader/rights status may vary",
+          "synopsis": "A historical film documenting the free-energy movement and the inventors and devices it promoted. Treat demonstrations and over-unity claims as claims to investigate, and compare them with independent test records."
+        },
+        {
+          "title": "NEWMAN",
+          "year": 2015,
+          "genre": "Feature documentary · Joseph Newman",
+          "note": "Jon Fox · 81–88 min depending on festival listing · documentary about the inventor, device claims and patent dispute",
+          "poster": "https://cdn1.review-mag.com/articles_images/articles_5d49724cec334.webp",
+          "source": "https://www.docnyc.net/film/newman/",
+          "url": "https://vimeo.com/150912942",
+          "kind": "full_documentary",
+          "availability": "Full-film Vimeo listing; availability may require purchase or may vary",
+          "synopsis": "A character-driven documentary about Joseph Westley Newman and his energy-machine claims, with interviews and archival material. Pair with the NBS/NIST test report and patent record."
+        }
+      ]
+    },
+    {
+      "name": "Christian doctrine, spiritual questions & life after death",
+      "items": [
+        {
+          "title": "Jesus Film Project · Gospel films and Bible stories",
+          "genre": "Christian film library",
+          "note": "Official free films, Gospel stories and Bible videos in many languages",
+          "source": "https://www.jesusfilm.org/watch/",
+          "url": "https://www.jesusfilm.org/watch/",
+          "kind": "film_library",
+          "availability": "Free official library; language and regional catalogue vary",
+          "synopsis": "A curated starting point for films about Jesus, the Gospels, prayer, forgiveness, resurrection and Christian faith."
+        },
+        {
+          "title": "The Case for Heaven",
+          "year": 2022,
+          "genre": "Christian documentary",
+          "note": "Lee Strobel · interviews with medical experts, researchers and survivors",
+          "source": "https://www.thecaseforheavenmovie.com/",
+          "url": "https://www.thecaseforheavenmovie.com/",
+          "kind": "feature_documentary",
+          "availability": "Purchase/rental; not labelled free",
+          "synopsis": "A Christian documentary investigating heaven, hell and near-death experiences through interviews with supporters and skeptics."
+        },
+        {
+          "title": "The Evidence for Heaven",
+          "year": 2004,
+          "genre": "Christian afterlife documentary",
+          "note": "70 min · C3 Entertainment · official catalogue listing",
+          "source": "https://c3entertainment.com/library/the-evidence-for-heaven/",
+          "url": "https://c3entertainment.com/library/the-evidence-for-heaven/",
+          "kind": "feature_documentary",
+          "availability": "Rights-holder catalogue; trailer and licensing/access details on official page",
+          "synopsis": "Interviews with people reporting near-death experiences alongside doctors, physicists and biblical scholars. Testimony and interpretation are distinguished from clinical evidence."
+        },
+        {
+          "title": "After Death",
+          "year": 2023,
+          "genre": "Christian-themed documentary",
+          "note": "106 min · official Angel Studios listing",
+          "source": "https://www.angel.com/watch/after-death",
+          "url": "https://www.angel.com/watch/after-death",
+          "kind": "feature_documentary",
+          "availability": "Angel membership / purchase options; not represented as free",
+          "synopsis": "Interviews with people reporting near-death experiences and with researchers. Includes both testimony and interpretive claims."
+        }
+      ]
+    },
+    {
+      "name": "The electric body · bioelectricity, nerves, heart & brain",
+      "items": [
+        {
+          "yt": "Tk2IiaVC-Z8",
+          "title": "The Body Electric · Professor Bulte's Incredible Medical Machines",
+          "year": 2017,
+          "genre": "Medical engineering documentary",
+          "note": "Oxford Digital Media · ECG history and a simple demonstration",
+          "poster": "https://i.ytimg.com/vi/Tk2IiaVC-Z8/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Tk2IiaVC-Z8",
+          "kind": "video",
+          "availability": "Free video"
+        },
+        {
+          "yt": "W3_Qqxo_VEE",
+          "title": "The Nervous System · Systems of the Human Body",
+          "year": 2017,
+          "genre": "Neuroscience documentary",
+          "note": "Canal Encuentro · neurons, synapses and electrical activity",
+          "poster": "https://i.ytimg.com/vi/W3_Qqxo_VEE/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=W3_Qqxo_VEE",
+          "kind": "video",
+          "availability": "Free educational video"
+        },
+        {
+          "title": "How Your Brain Makes Its Own Electricity",
+          "year": 2021,
+          "genre": "Neuroscience documentary",
+          "note": "PBS Be Smart · 18 min 46 sec · neurons and action potentials",
+          "source": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+          "url": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+          "kind": "full_documentary",
+          "availability": "PBS stream; regional access varies"
+        },
+        {
+          "title": "Electricity in Our Bodies · hands-on EMG lesson",
+          "genre": "Bioelectricity lesson",
+          "note": "BC Hydro · classroom experiment measuring muscle electrical signals",
+          "source": "https://schools.bchydro.com/activities/electricity/electricity-in-our-bodies",
+          "url": "https://schools.bchydro.com/activities/electricity/electricity-in-our-bodies",
+          "kind": "lesson",
+          "availability": "Free lesson and activity"
+        },
+        {
+          "title": "Bioelectromagnetism · complete university lecture videos",
+          "genre": "University lecture course",
+          "note": "RWTH Aachen / TU Berlin-hosted lecture series · ECG, nerve and muscle cells, heart and brain",
+          "source": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+          "url": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+          "kind": "video_course",
+          "availability": "Free lecture videos; large 1080p files"
+        }
+      ]
+    },
+    {
+      "name": "Earth models, flat-earth claims & geodesy investigations",
+      "items": [
+        {
+          "yt": "06bvdFK3vVU",
+          "title": "Flat Earth vs. Round Earth · Explorer",
+          "year": 2019,
+          "genre": "Documentary investigation",
+          "note": "National Geographic · interviews and evidence review",
+          "poster": "https://i.ytimg.com/vi/06bvdFK3vVU/maxresdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=06bvdFK3vVU",
+          "kind": "documentary",
+          "availability": "Free official video",
+          "synopsis": "A documentary examining the modern flat-earth movement and the evidence used in debates. Included as a topic investigation, not as proof of a flat-earth model."
+        },
+        {
+          "title": "Is It True That We All Believed the World Was Flat?",
+          "year": 2025,
+          "genre": "History documentary",
+          "note": "ARTE · 24 min · available until 15 October 2030",
+          "source": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+          "url": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+          "kind": "full_documentary",
+          "availability": "Free streaming until 15 October 2030 where available"
+        },
+        {
+          "title": "Looking Down a Well · A Brief History of Geodesy",
+          "year": 2023,
+          "genre": "Earth measurement science",
+          "note": "NASA+ · 2 min 24 sec · Eratosthenes, surveying and modern geodesy",
+          "source": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+          "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+          "kind": "video",
+          "availability": "Free NASA+ video"
+        },
+        {
+          "yt": "nuAoQsrYJqI",
+          "title": "Behind the Curve",
+          "year": 2018,
+          "genre": "Flat-earth movement documentary",
+          "note": "96 min · Daniel J. Clark · official trailer; full documentary through licensed streaming/rental Full documentary linked on Tubi where available; trailer plays in Wonder.",
+          "poster": "https://i.ytimg.com/vi/nuAoQsrYJqI/maxresdefault.jpg",
+          "source": "https://www.deltavproductions.com/behindthecurve",
+          "url": "https://www.youtube.com/watch?v=nuAoQsrYJqI",
+          "kind": "feature_documentary",
+          "availability": "Free with ads on Tubi where available; other rental/subscription options vary",
+          "synopsis": "A documentary following flat-earth proponents and their experiments while also including scientific voices. It documents a movement and its arguments; the experiments should be evaluated on their actual results.",
+          "watchUrl": "https://www.tubitv.com/movies/100000939/behind-the-curve"
+        },
+        {
+          "yt": "SoRpSrF9XHE",
+          "title": "The Final Experiment Documentary · Glerfs on Ice",
+          "year": 2024,
+          "genre": "Flat-earth proponent documentary",
+          "note": "Full documentary from the Final Experiment participants' viewpoint; Blu-ray also offered by the filmmakers",
+          "poster": "https://i.ytimg.com/vi/SoRpSrF9XHE/maxresdefault.jpg",
+          "source": "https://journalofgeocentriccosmology.org/the-final-experiment-documentary/",
+          "url": "https://www.youtube.com/watch?v=SoRpSrF9XHE",
+          "kind": "full_documentary",
+          "availability": "Free YouTube upload; Blu-ray purchase option",
+          "synopsis": "A documentary following flat-earth and globe-earth participants in an Antarctica observation project. Presented as the proponents' own account; compare the observations, methods and interpretations with independent records."
+        },
+        {
+          "yt": "cIFTYw1USKY",
+          "title": "Flat Earth 101 · Flat Earth International Conference 2019",
+          "year": 2019,
+          "genre": "Primary-source conference presentation",
+          "note": "Recorded conference presentation by a flat-earth proponent; included to represent the movement's own arguments",
+          "poster": "https://i.ytimg.com/vi/cIFTYw1USKY/maxresdefault.jpg",
+          "source": "https://flatearthconference.com/",
+          "url": "https://www.youtube.com/watch?v=cIFTYw1USKY",
+          "kind": "lecture",
+          "availability": "Free conference recording",
+          "synopsis": "A first-person presentation of the flat-earth movement's case. Treat it as a primary source for the viewpoint, then compare each claim against repeatable measurements and competing predictions."
+        }
+      ]
+    },
+    {
+      "name": "Animated cinema · African futures, Blender open movies & visual storytelling",
+      "items": [
+        {
+          "yt": "CHrDUcGGs14",
+          "title": "Kizazi Moto: Generation Fire",
+          "year": 2023,
+          "genre": "African Afrofuturist animated sci-fi anthology",
+          "note": "10 animated shorts by creators from Egypt, Kenya, Nigeria, South Africa, Uganda and Zimbabwe · official Disney+ trailer",
+          "poster": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+          "source": "https://press.disneyplus.com/media-kits/kizazi-moto-generation-fire",
+          "url": "https://www.youtube.com/watch?v=CHrDUcGGs14",
+          "watchUrl": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+          "kind": "feature_animation_series",
+          "availability": "Full anthology on Disney+ where available; subscription and regional catalogue vary",
+          "synopsis": "Ten African science-fiction and fantasy shorts imagining futures shaped by African histories and cultures. Includes Herderboy (Uganda), Moremi (Nigeria), Enkai (Kenya), Mkhuzi: The Spirit Racer (South Africa), and stories from Egypt and Zimbabwe."
+        },
+        {
+          "yt": "u9Ij-c29dxI",
+          "title": "Wing It! · Blender Open Movie",
+          "year": 2023,
+          "genre": "3D animated short · engineering comedy",
+          "note": "Blender Studio · 3 min 58 sec · official open movie",
+          "poster": "https://studio.blender.org/files/cache/d6/29/d6298873b2276dfed0c00955dd01904b.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=u9Ij-c29dxI",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production materials and licensing on Blender Studio",
+          "synopsis": "An engineer and an enthusiastic wannabe pilot are launched into the air in an out-of-control shuttle. Great for visual storytelling, mechanical design and animation production study."
+        },
+        {
+          "yt": "UXqq0ZvbOnk",
+          "title": "CHARGE · Blender Open Movie",
+          "year": 2022,
+          "genre": "3D animated science-fiction short · energy technology",
+          "note": "Blender Studio · 4 min 23 sec · official open movie",
+          "poster": "https://i.ytimg.com/vi/UXqq0ZvbOnk/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=UXqq0ZvbOnk",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production files and licence details at Blender Studio",
+          "synopsis": "In an energy-scarce future, an older man protects his last energy cell from scavengers. A compact sci-fi film with strong energy-storage and visual-design themes."
+        },
+        {
+          "yt": "_cMxraX_5RE",
+          "title": "Sprite Fright · Blender Open Movie",
+          "year": 2021,
+          "genre": "3D animated short · horror comedy",
+          "note": "Blender Studio · 10 min 30 sec · official open movie",
+          "poster": "https://i.ytimg.com/vi/_cMxraX_5RE/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=_cMxraX_5RE",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production assets and licence details at Blender Studio",
+          "synopsis": "A group of teenagers enters a forest and meets unusual mushroom creatures. Useful for studying character animation, environment art, lighting and production pipelines."
+        },
+        {
+          "yt": "PVGeM4OdABA",
+          "title": "Coffee Run · Blender Open Movie",
+          "year": 2020,
+          "genre": "2D/3D animated short · visual storytelling",
+          "note": "Blender Studio · 3 min 4 sec · official open movie",
+          "poster": "https://studio.blender.org/files/cache/12/ca/12ca22ba0d7c0eb8659e2ae75d352d2a.jpg",
+          "source": "https://www.blender.org/press/coffee-run-open-movie/",
+          "url": "https://www.youtube.com/watch?v=PVGeM4OdABA",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production files and licence details at Blender Studio",
+          "synopsis": "A young woman runs through memories of a past relationship. A concise case study in stylized animation, EEVEE rendering and visual transitions."
+        },
+        {
+          "yt": "WhWc3b3KhnY",
+          "title": "Spring · Blender Open Movie",
+          "year": 2019,
+          "genre": "3D animated fantasy short",
+          "note": "Blender Studio · 7 min 44 sec · Creative Commons Attribution 4.0",
+          "poster": "https://i.ytimg.com/vi/WhWc3b3KhnY/maxresdefault.jpg",
+          "source": "https://studio.blender.org/projects/spring/pages/about/",
+          "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+          "kind": "full_animation",
+          "availability": "Free official upload; CC BY 4.0 as specified by Blender Studio",
+          "synopsis": "A shepherd girl and her dog encounter ancient spirits in a story about the cycle of life. A strong example of environment art, rigging, lighting and visual effects."
+        },
+        {
+          "yt": "mNOzP0pADL4",
+          "title": "Agent 327: Operation Barbershop · Blender Open Movie",
+          "year": 2017,
+          "genre": "3D animated action-comedy short",
+          "note": "Blender Studio · official animation test",
+          "poster": "https://i.ytimg.com/vi/mNOzP0pADL4/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=mNOzP0pADL4",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; check project licence for reuse",
+          "synopsis": "A spy mission unfolds inside a barbershop. Study camera movement, character performance, stylized rendering and action staging."
+        },
+        {
+          "title": "Herderboy · Kizazi Moto: Generation Fire",
+          "year": 2023,
+          "genre": "Ugandan Afrofuturist animation",
+          "note": "Animated short by Ugandan creator Raymond Malinga · part of the 10-film Kizazi Moto anthology",
+          "poster": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+          "source": "https://press.disneyplus.com/media-kits/kizazi-moto-generation-fire",
+          "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+          "kind": "feature_animation",
+          "availability": "Disney+ subscription where available",
+          "synopsis": "One of the African-created shorts in Kizazi Moto, directed by Raymond Malinga of Uganda. The anthology brings African futuristic stories into premium animated science fiction."
+        },
+        {
+          "title": "Malika: Warrior Queen · Animated short",
+          "year": 2019,
+          "genre": "Nigerian historical fantasy animation",
+          "note": "15 min · YouNeek Studios / Anthill Studios · official project and access information",
+          "source": "https://youneekstudios.com/film-tv/",
+          "url": "https://youneekstudios.com/film-tv/",
+          "kind": "short_animation",
+          "availability": "Check official filmmaker page for current viewing access",
+          "synopsis": "A historical fantasy set in 15th-century West Africa, inspired by Queen Amina of Zazzau and animated by Nigerian studio Anthill."
+        }
+      ]
     }
   ],
   "reel": [

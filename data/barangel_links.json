@@ -154,5 +154,173 @@
     "name": "OpenAlex",
     "url": "https://openalex.org/",
     "description": "Open scholarly index for finding papers, authors, institutions and research topics."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "Tesla Science Center at Wardenclyffe",
+    "url": "https://teslasciencecenter.org/",
+    "description": "Institutional history and primary context for Nikola Tesla, Colorado Springs, Wardenclyffe and wireless-power experiments."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "NBS/NIST · Joseph Newman device test report",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+    "description": "Original technical report with measurement methods and input/output results for Joseph Newman's energy-generation device."
+  },
+  {
+    "group": "Energy systems · inventors & primary research",
+    "name": "PBS American Experience · Tesla",
+    "url": "https://www.pbs.org/wgbh/americanexperience/films/tesla/",
+    "description": "PBS historical documentary page, transcript and background on Tesla's electrical inventions and wireless-power ambitions."
+  },
+  {
+    "group": "Energy systems · open research & courses",
+    "name": "MIT OpenCourseWare · Energy",
+    "url": "https://ocw.mit.edu/search/?q=energy",
+    "description": "Free university course materials on energy, electrical engineering, power electronics and thermodynamics."
+  },
+  {
+    "group": "Energy systems · open research & courses",
+    "name": "NPTEL · IIT engineering courses",
+    "url": "https://nptel.ac.in/courses",
+    "description": "Structured video courses and assessments in electrical machines, power systems, renewable energy and mechanical engineering."
+  },
+  {
+    "group": "Biomedical engineering · the electric body",
+    "name": "TU Berlin / RWTH · Bioelectromagnetism lectures",
+    "url": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+    "description": "Free university lecture videos on nerve and muscle cells, ECG, brain and heart bioelectricity."
+  },
+  {
+    "group": "Christian studies · Scripture and documentary",
+    "name": "Jesus Film Project · Free Gospel films",
+    "url": "https://www.jesusfilm.org/watch/",
+    "description": "Free Bible films and Gospel videos in many languages, including the life, death and resurrection of Jesus."
+  },
+  {
+    "group": "Christian studies · Scripture and documentary",
+    "name": "The Case for Heaven · Official film",
+    "url": "https://www.thecaseforheavenmovie.com/",
+    "description": "Christian documentary on heaven, hell and near-death experiences; rental/purchase availability."
+  },
+  {
+    "group": "Earth science · history and geodesy",
+    "name": "NASA+ · A Brief History of Geodesy",
+    "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+    "description": "Short free video introducing Earth measurement, Eratosthenes and modern geodesy."
+  },
+  {
+    "group": "Earth science · history and geodesy",
+    "name": "ARTE · We All Believed the World Was Flat?",
+    "url": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+    "description": "24-minute historical documentary examining the flat-Earth myth and how we know Earth's shape; free until 2030 where available."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "C.J. 'Fiery' Obasi · Mami Wata",
+    "url": "https://cjobasi.com/mami-wata/",
+    "description": "Official filmmaker page, poster, credits and film information for the Nigerian fantasy feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "ARRAY NOW · The Burial of Kojo",
+    "url": "https://arraynow.com/project/the-burial-of-kojo/",
+    "description": "Official distributor page for Blitz Bazawule's Ghanaian magical-realist feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Rushlake Media · Supa Modo",
+    "url": "https://www.rushlake-media.com/portfolio-items/supa-modo/",
+    "description": "Official distributor information, synopsis and rights contact for the Kenyan feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Film Movement · Rafiki",
+    "url": "https://filmmovement.com/product/rafiki",
+    "description": "Official distributor streaming and DVD page for Wanuri Kahiu's Kenyan feature."
+  },
+  {
+    "group": "African cinema · filmmakers and distributors",
+    "name": "Netflix · Atlantics",
+    "url": "https://www.netflix.com/title/81082007",
+    "description": "Official streaming listing for Mati Diop's Senegalese feature; subscription and regional availability vary."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "Thomas Henry Moray · The Sea of Energy (scanned book)",
+    "url": "https://www.nzdr.ru/data/media/biblio/nauka/af/6.%20Public%20Chest/Sea-of-Energy-1960.pdf",
+    "description": "Moray's own historical account of the radiant-energy receiver; primary testimony, not independent proof of device performance."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "Thomas Henry Moray · Radiant Energy Device patent",
+    "url": "https://patents.google.com/patent/US550611A/en",
+    "description": "Historical patent record for Moray's radiant-energy device."
+  },
+  {
+    "group": "Energy systems · inventors & historical claims",
+    "name": "The Guardian · A Radiant Sea of Energy",
+    "url": "https://www.theguardian.com/education/2003/jun/26/research.highereducation",
+    "description": "Secondary historical profile of Thomas Henry Moray and his energy-device claims."
+  },
+  {
+    "group": "Energy systems · documentaries and inventor case studies",
+    "name": "NEWMAN (2015) · Jon Fox documentary",
+    "url": "https://stfdocs.com/films/newman/",
+    "description": "Festival/distributor information for the feature documentary about Joseph Newman, his device claims and patent dispute."
+  },
+  {
+    "group": "Energy systems · documentaries and inventor case studies",
+    "name": "Free Energy: The Race to Zero Point · IRI archive",
+    "url": "https://integrityresearchinstitute.org/videos.html",
+    "description": "Archive page for the historical free-energy movement documentary; its claims should be evaluated alongside independent measurements."
+  },
+  {
+    "group": "Energy systems · documentaries and inventor case studies",
+    "name": "Free Energy of Tesla · FILM.UA",
+    "url": "https://www.youtube.com/watch?v=ecni9SjkWoM",
+    "description": "Official FILM.UA documentary-style dramatization of Tesla's life and electrical research."
+  },
+  {
+    "group": "Earth models · multiple viewpoints and primary sources",
+    "name": "Delta-v Productions · Behind the Curve",
+    "url": "https://www.deltavproductions.com/behindthecurve",
+    "description": "Official filmmaker page and licensed access routes for the documentary about the flat-earth movement."
+  },
+  {
+    "group": "Earth models · multiple viewpoints and primary sources",
+    "name": "The Final Experiment · Glerfs on Ice documentary",
+    "url": "https://journalofgeocentriccosmology.org/the-final-experiment-documentary/",
+    "description": "Participant-produced documentary and first-person account of the Antarctica observation project; compare methods and interpretations."
+  },
+  {
+    "group": "Earth models · multiple viewpoints and primary sources",
+    "name": "Flat Earth International Conference archive",
+    "url": "https://flatearthconference.com/",
+    "description": "Conference archive and recorded talks representing the flat-earth movement's own arguments and presenters."
+  },
+  {
+    "group": "Animation · open movies and production learning",
+    "name": "Blender Studio · Open Movies",
+    "url": "https://studio.blender.org/films/",
+    "description": "Official collection of Blender open movies, posters, production files, assets and making-of material."
+  },
+  {
+    "group": "Animation · African cinema and Afrofuturism",
+    "name": "Disney+ · Kizazi Moto: Generation Fire",
+    "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+    "description": "Ten African science-fiction and fantasy animation shorts, including Uganda's Herderboy and Nigeria's Moremi."
+  },
+  {
+    "group": "Animation · African cinema and Afrofuturism",
+    "name": "YouNeek Studios · Malika: Warrior Queen",
+    "url": "https://youneekstudios.com/film-tv/",
+    "description": "Official filmmaker page for the Nigerian animated historical fantasy short and other African animation projects."
+  },
+  {
+    "group": "Animation · open movies and production learning",
+    "name": "Blender Foundation · Spring Open Movie licence",
+    "url": "https://studio.blender.org/projects/spring/pages/about/",
+    "description": "Official project page, film details and CC BY 4.0 licensing information for Spring."
   }
 ]

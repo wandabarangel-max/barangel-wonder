@@ -1787,5 +1787,635 @@
     "provider": "PBS Documentaries",
     "embed": "youtube",
     "discipline": "African & Craft Knowledge"
+  },
+  {
+    "id": "tesla-american-experience",
+    "title": "Tesla · American Experience (PBS America)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full documentary video",
+    "url": "https://www.youtube.com/watch?v=tzD8sFvH4PA",
+    "videoId": "tzD8sFvH4PA",
+    "thumb": "https://i.ytimg.com/vi/tzD8sFvH4PA/hqdefault.jpg",
+    "description": "Complete historical documentary on Nikola Tesla's AC system, wireless communication and power ambitions, Wardenclyffe, funding and the difference between demonstrated inventions and unrealized plans.",
+    "topics": [
+      "Nikola Tesla",
+      "alternating current",
+      "wireless power",
+      "Wardenclyffe",
+      "history of engineering"
+    ],
+    "access": "Free official PBS America upload; region and ads may vary",
+    "provider": "PBS America",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "tesla-files-colorado",
+    "title": "Inside Tesla's Secret Laboratory · The Tesla Files",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full documentary episode",
+    "url": "https://www.youtube.com/watch?v=Mju4lGUBIE8",
+    "videoId": "Mju4lGUBIE8",
+    "thumb": "https://i.ytimg.com/vi/Mju4lGUBIE8/hqdefault.jpg",
+    "description": "HISTORY Channel episode exploring Tesla's Colorado Springs laboratory and wireless electricity experiments.",
+    "topics": [
+      "Tesla coil",
+      "wireless power",
+      "Colorado Springs",
+      "high voltage"
+    ],
+    "access": "Free official episode; availability may vary",
+    "provider": "HISTORY",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "newman-nist-report",
+    "title": "Report of Tests on Joseph Newman's Device · NBS/NIST",
+    "category": "Energy Systems & Inventors",
+    "kind": "Primary-source technical report (PDF)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3405.pdf",
+    "description": "The official National Bureau of Standards report documenting tests of Joseph Newman's claimed energy-generation device, including test setup, calibration and measured input/output power. Read the original report and evaluate its methods and conclusions.",
+    "topics": [
+      "Joseph Newman",
+      "energy measurement",
+      "input output testing",
+      "NIST",
+      "patent history"
+    ],
+    "access": "Free primary-source PDF",
+    "provider": "National Bureau of Standards / NIST",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "newman-patent-case",
+    "title": "In re Newman · US Federal Circuit decision (1986)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Court decision / historical record",
+    "url": "https://law.justia.com/cases/federal/appellate-courts/F2/782/971/299298/",
+    "description": "Court record concerning Joseph W. Newman's patent application for an energy generation system. Useful for understanding the legal and technical history; consult the NBS test report for measurements.",
+    "topics": [
+      "Joseph Newman",
+      "patents",
+      "energy claims",
+      "legal history"
+    ],
+    "access": "Free legal record",
+    "provider": "US Federal Circuit / Justia",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "tesla-colorado-history",
+    "title": "Tesla Science Center · Colorado Springs experiments",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical research page",
+    "url": "https://teslasciencecenter.org/pivotalmoments/colorado-springs/",
+    "description": "Institutional history of Tesla's high-voltage and high-frequency experiments and wireless telegraphy research in Colorado Springs.",
+    "topics": [
+      "Nikola Tesla",
+      "Colorado Springs",
+      "wireless telegraphy",
+      "Tesla coil"
+    ],
+    "access": "Free",
+    "provider": "Tesla Science Center at Wardenclyffe",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "power-trip-pbs",
+    "title": "Power Trip: The Story of Energy · PBS",
+    "category": "Energy Systems & Inventors",
+    "kind": "12-part documentary series",
+    "url": "https://www.pbs.org/show/power-trip-story-energy/",
+    "description": "Twelve-hour documentary series tracing energy through water, food, cities, transport, wealth, war, space, disasters, work, culture and globalization.",
+    "topics": [
+      "energy history",
+      "power generation",
+      "energy storage",
+      "transport",
+      "sustainability"
+    ],
+    "access": "PBS Passport / regional streaming; access varies",
+    "provider": "PBS",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "body-electric-documentary",
+    "title": "The Body Electric · Electroceuticals and the Future of Medicine",
+    "category": "Bioelectricity & Human Body",
+    "kind": "Full documentary (68 min)",
+    "url": "https://www.sovrintv.com/body-electric",
+    "description": "Documentary exploring bioelectricity and electroceutical research. Treat therapeutic claims as claims to evaluate against clinical evidence; do not substitute this material for medical advice.",
+    "topics": [
+      "bioelectricity",
+      "electromagnetic fields",
+      "electroceuticals",
+      "medical engineering"
+    ],
+    "access": "Free full film on YouTube through publisher page; claims require evidence review",
+    "provider": "Sovrin TV",
+    "embed": "website",
+    "discipline": "Biomedical Engineering"
+  },
+  {
+    "id": "brain-electricity-pbs",
+    "title": "How Your Brain Makes Its Own Electricity",
+    "category": "Bioelectricity & Human Body",
+    "kind": "PBS science documentary",
+    "url": "https://www.pbs.org/video/how-your-brain-makes-its-own-electricity-tqg5tk/",
+    "description": "18-minute PBS Be Smart episode explaining neurons, action potentials and the electrical signalling behind thought and movement.",
+    "topics": [
+      "neurons",
+      "action potentials",
+      "brain",
+      "bioelectricity"
+    ],
+    "access": "PBS stream; regional availability varies",
+    "provider": "PBS Be Smart",
+    "embed": "website",
+    "discipline": "Biomedical Engineering"
+  },
+  {
+    "id": "body-electric-emg",
+    "title": "Electricity in Our Bodies · EMG practical lesson",
+    "category": "Bioelectricity & Human Body",
+    "kind": "Hands-on lesson",
+    "url": "https://schools.bchydro.com/activities/electricity/electricity-in-our-bodies",
+    "description": "A 45-minute lesson using EMG equipment to observe electrical signals from muscles at rest and during movement.",
+    "topics": [
+      "EMG",
+      "muscle signals",
+      "nervous system",
+      "practical experiment"
+    ],
+    "access": "Free",
+    "provider": "BC Hydro Power Smart for Schools",
+    "embed": "website",
+    "discipline": "Biomedical Engineering"
+  },
+  {
+    "id": "bioelectromagnetism-course",
+    "title": "Bioelectromagnetism · University lecture video collection",
+    "category": "Bioelectricity & Human Body",
+    "kind": "Complete university lecture series",
+    "url": "https://lehre-svn.emsp.tu-berlin.de/Evicab/abem/14malmi/1080p/index.htm",
+    "description": "Recorded university lectures on nerve and muscle cells, membrane behaviour, synapses, the brain and heart, with downloadable 1080p MP4 files.",
+    "topics": [
+      "bioelectromagnetism",
+      "ECG",
+      "nerve cells",
+      "muscle cells",
+      "brain",
+      "heart"
+    ],
+    "access": "Free lecture videos; large downloads",
+    "provider": "TU Berlin / RWTH Aachen lecture collection",
+    "embed": "website",
+    "discipline": "Biomedical Engineering"
+  },
+  {
+    "id": "jesus-film-library",
+    "title": "Jesus Film Project · Free Gospel and Bible film library",
+    "category": "Christian Studies & Spiritual Questions",
+    "kind": "Official Christian film library",
+    "url": "https://www.jesusfilm.org/watch/",
+    "description": "Free films, Bible videos, Gospel stories and Christian teaching resources in many languages, including the life, death and resurrection of Jesus.",
+    "topics": [
+      "Jesus Christ",
+      "Gospels",
+      "Bible",
+      "resurrection",
+      "Christian doctrine"
+    ],
+    "access": "Free; language catalogue varies",
+    "provider": "Jesus Film Project",
+    "embed": "website",
+    "discipline": "Christian Studies"
+  },
+  {
+    "id": "case-for-heaven-film",
+    "title": "The Case for Heaven · Official documentary",
+    "category": "Christian Studies & Spiritual Questions",
+    "kind": "Feature documentary",
+    "url": "https://www.thecaseforheavenmovie.com/",
+    "description": "Christian documentary exploring heaven, hell and near-death experiences through interviews with supporters and skeptics. Separates biblical doctrine, personal testimony and empirical questions.",
+    "topics": [
+      "heaven",
+      "afterlife",
+      "near-death experiences",
+      "Christian theology"
+    ],
+    "access": "Purchase/rental; not free",
+    "provider": "The Case for Heaven",
+    "embed": "website",
+    "discipline": "Christian Studies"
+  },
+  {
+    "id": "evidence-for-heaven-film",
+    "title": "The Evidence for Heaven · Documentary catalogue",
+    "category": "Christian Studies & Spiritual Questions",
+    "kind": "Feature documentary listing",
+    "url": "https://c3entertainment.com/library/the-evidence-for-heaven/",
+    "description": "70-minute documentary listing about near-death experiences, featuring interviews with people reporting experiences and with medical, scientific and biblical commentators.",
+    "topics": [
+      "afterlife",
+      "near-death experiences",
+      "Christian worldview",
+      "testimony"
+    ],
+    "access": "Rights-holder access/licensing; trailer and details on page",
+    "provider": "C3 Entertainment",
+    "embed": "website",
+    "discipline": "Christian Studies"
+  },
+  {
+    "id": "arte-flat-earth",
+    "title": "Is It True That We All Believed the World Was Flat?",
+    "category": "Earth Models & Geodesy",
+    "kind": "24-minute documentary",
+    "url": "https://www.arte.tv/en/videos/123428-006-A/is-it-true-that/",
+    "description": "ARTE history documentary investigating the historical myth that everyone before Columbus believed Earth was flat, and asking how Earth measurements developed.",
+    "topics": [
+      "flat earth claims",
+      "history of science",
+      "geodesy",
+      "navigation"
+    ],
+    "access": "Free until 15 October 2030 where available",
+    "provider": "ARTE",
+    "embed": "website",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "natgeo-flat-earth",
+    "title": "Flat Earth vs. Round Earth · Explorer",
+    "category": "Earth Models & Geodesy",
+    "kind": "Documentary investigation",
+    "url": "https://www.youtube.com/watch?v=06bvdFK3vVU",
+    "videoId": "06bvdFK3vVU",
+    "thumb": "https://i.ytimg.com/vi/06bvdFK3vVU/hqdefault.jpg",
+    "description": "National Geographic investigation of the modern flat-earth movement and the arguments presented in its debates. Use alongside primary geodesy observations and repeatable measurements.",
+    "topics": [
+      "flat earth movement",
+      "geodesy",
+      "evidence",
+      "documentary"
+    ],
+    "access": "Free official video",
+    "provider": "National Geographic",
+    "embed": "youtube",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "nasa-geodesy",
+    "title": "Looking Down a Well · A Brief History of Geodesy",
+    "category": "Earth Models & Geodesy",
+    "kind": "NASA science video",
+    "url": "https://plus.nasa.gov/video/looking-down-a-well-a-brief-history-of-geodesy-2/",
+    "description": "NASA+ short on Eratosthenes, measurement of Earth's circumference, surveying and modern geodesy.",
+    "topics": [
+      "geodesy",
+      "Eratosthenes",
+      "Earth measurement",
+      "surveying"
+    ],
+    "access": "Free",
+    "provider": "NASA+",
+    "embed": "website",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "african-feature-film-library",
+    "title": "African feature cinema · verified distributor and filmmaker pages",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "Curated feature-film catalogue",
+    "url": "https://arraynow.com/",
+    "description": "A growing list of African features with official filmmaker, festival and distributor records. Includes Mami Wata, Atlantics, The Burial of Kojo, Supa Modo and Rafiki; each title's rental, subscription or regional access is shown separately.",
+    "topics": [
+      "African cinema",
+      "feature films",
+      "Afrofuturism",
+      "African directors"
+    ],
+    "access": "Mixed: free festival screenings, rentals and subscriptions; item-level access shown",
+    "provider": "ARRAY NOW, Netflix, Kino Lorber, Film Movement and African film festivals",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
+  },
+  {
+    "id": "african-film-archive",
+    "title": "African Film Library · heritage and feature cinema",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "Film archive",
+    "url": "https://www.youtube.com/@AfricanFilmLibrary",
+    "description": "African film heritage, classic features and documentary material. Use official uploads and verify item-level rights and availability.",
+    "topics": [
+      "African film history",
+      "feature cinema",
+      "archives",
+      "documentary"
+    ],
+    "access": "Catalogue and individual uploads vary",
+    "provider": "African Film Library",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
+  },
+  {
+    "id": "mit-energy-courses",
+    "title": "MIT OpenCourseWare · Energy and electrical engineering",
+    "category": "Energy Systems & Inventors",
+    "kind": "Open university course library",
+    "url": "https://ocw.mit.edu/search/?q=energy",
+    "description": "Free course materials, lecture notes, assignments and selected video lessons for energy systems, electrical engineering, power electronics and thermodynamics.",
+    "topics": [
+      "energy systems",
+      "electrical engineering",
+      "power electronics",
+      "thermodynamics"
+    ],
+    "access": "Free; course assets and videos vary",
+    "provider": "MIT OpenCourseWare",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "nptel-energy-courses",
+    "title": "NPTEL · Electrical, energy and mechanical engineering courses",
+    "category": "Energy Systems & Inventors",
+    "kind": "University video course library",
+    "url": "https://nptel.ac.in/courses",
+    "description": "Structured IIT-led university video courses with syllabi and assessments across electrical machines, power systems, renewable energy and mechanical engineering.",
+    "topics": [
+      "electrical machines",
+      "power systems",
+      "renewable energy",
+      "mechanical engineering"
+    ],
+    "access": "Free course videos; certificates may cost",
+    "provider": "NPTEL / IITs",
+    "embed": "website",
+    "discipline": "Engineering & Craft"
+  },
+  {
+    "id": "thomas-henry-moray-archive",
+    "title": "Thomas Henry Moray · The Sea of Energy and Radiant Energy Device",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical archive / inventor's own account",
+    "url": "https://www.nzdr.ru/data/media/biblio/nauka/af/6.%20Public%20Chest/Sea-of-Energy-1960.pdf",
+    "description": "Digitised edition of Moray's own book, including his account of the radiant-energy receiver, his historical claims and correspondence. This is a primary account of what Moray claimed, not independent proof of the device's output.",
+    "topics": [
+      "Thomas Henry Moray",
+      "T. Henry Moray",
+      "radiant energy receiver",
+      "Sea of Energy",
+      "energy history"
+    ],
+    "access": "Free scanned book; source quality and completeness vary",
+    "provider": "The Sea of Energy in Which the Earth Floats",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "thomas-henry-moray-history",
+    "title": "A Radiant Sea of Energy · Thomas Henry Moray historical profile",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical research article",
+    "url": "https://www.theguardian.com/education/2003/jun/26/research.highereducation",
+    "description": "A historical profile of Thomas Henry Moray and the radiant-energy receiver claims, useful as a secondary source to compare with Moray's own writings and patent records.",
+    "topics": [
+      "Thomas Henry Moray",
+      "radiant energy",
+      "historical research",
+      "inventor biographies"
+    ],
+    "access": "Free article",
+    "provider": "The Guardian",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "moray-radiant-energy-patent",
+    "title": "Thomas H. Moray · US Patent 550,611 · Radiant Energy Device",
+    "category": "Energy Systems & Inventors",
+    "kind": "Historical patent record",
+    "url": "https://patents.google.com/patent/US550611A/en",
+    "description": "Patent record associated with Moray's radiant-energy device. A patent documents an application and described invention; it is not itself proof of independent performance or over-unity output.",
+    "topics": [
+      "Thomas Henry Moray",
+      "patent",
+      "radiant energy",
+      "historical inventions"
+    ],
+    "access": "Free patent record",
+    "provider": "Google Patents",
+    "embed": "website",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "newman-documentary-2015",
+    "title": "NEWMAN · 2015 documentary by Jon Fox",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full feature documentary",
+    "url": "https://vimeo.com/150912942",
+    "thumb": "https://cdn1.review-mag.com/articles_images/articles_5d49724cec334.webp",
+    "description": "An 81–88 minute character-driven documentary about Joseph Westley Newman, his claimed energy machine, the patent dispute and the people around the project. Compare the film with the NBS/NIST test report and patent records.",
+    "topics": [
+      "Joseph Newman",
+      "documentary",
+      "energy machine",
+      "patent history"
+    ],
+    "access": "Full-film Vimeo listing; access may require purchase or vary",
+    "provider": "Jon Fox / Pure Nonfiction",
+    "embed": "vimeo",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "race-zero-point-documentary",
+    "title": "Free Energy: The Race to Zero Point (1997)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Feature-length documentary",
+    "url": "https://www.youtube.com/watch?v=hEND8dlUp1Y",
+    "videoId": "hEND8dlUp1Y",
+    "thumb": "https://i.ytimg.com/vi/hEND8dlUp1Y/hqdefault.jpg",
+    "description": "Historical advocacy documentary covering the free-energy movement, Tesla, Joseph Newman, magnetic motors, cold fusion and other claims. Its perspective is advocacy-oriented; treat device demonstrations as claims and compare them with independent test records.",
+    "topics": [
+      "free energy",
+      "zero point energy",
+      "Tesla",
+      "Joseph Newman",
+      "over-unity claims"
+    ],
+    "access": "Free third-party upload; uploader and rights status may vary",
+    "provider": "Integrity Research Institute archive / third-party upload",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "free-energy-tesla-docudrama",
+    "title": "Free Energy of Tesla (2011)",
+    "category": "Energy Systems & Inventors",
+    "kind": "Full docudrama / documentary",
+    "url": "https://www.youtube.com/watch?v=ecni9SjkWoM",
+    "videoId": "ecni9SjkWoM",
+    "thumb": "https://i.ytimg.com/vi/ecni9SjkWoM/hqdefault.jpg",
+    "description": "FILM.UA documentary-style dramatization of Nikola Tesla's life, experiments and research ambitions. Use primary historical records to distinguish dramatized scenes from documented events.",
+    "topics": [
+      "Nikola Tesla",
+      "documentary",
+      "docudrama",
+      "electrical engineering"
+    ],
+    "access": "Free official FILM.UA upload",
+    "provider": "FILM.UA Group",
+    "embed": "youtube",
+    "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "behind-the-curve-documentary",
+    "title": "Behind the Curve · 2018 feature documentary",
+    "category": "Earth Models & Geodesy",
+    "kind": "Full feature documentary",
+    "url": "https://www.youtube.com/watch?v=nuAoQsrYJqI",
+    "videoId": "nuAoQsrYJqI",
+    "thumb": "https://i.ytimg.com/vi/nuAoQsrYJqI/hqdefault.jpg",
+    "description": "A documentary following flat-earth proponents and their experiments, while including scientific voices. Useful for understanding the movement and its arguments; do not confuse a documentary about a claim with proof of the claim. Official trailer is playable in Wonder; the full documentary is linked on Tubi where available.",
+    "topics": [
+      "flat earth",
+      "documentary",
+      "experiments",
+      "geodesy"
+    ],
+    "access": "Free with ads on Tubi where available; regional options vary",
+    "provider": "Delta-v Productions / Tubi",
+    "embed": "website",
+    "discipline": "Earth Science & History",
+    "watchUrl": "https://www.tubitv.com/movies/100000939/behind-the-curve"
+  },
+  {
+    "id": "final-experiment-flat-earth-documentary",
+    "title": "The Final Experiment · Glerfs on Ice",
+    "category": "Earth Models & Geodesy",
+    "kind": "Full documentary from participant viewpoint",
+    "url": "https://www.youtube.com/watch?v=SoRpSrF9XHE",
+    "videoId": "SoRpSrF9XHE",
+    "thumb": "https://i.ytimg.com/vi/SoRpSrF9XHE/hqdefault.jpg",
+    "description": "Full documentary from the Final Experiment participants' viewpoint, documenting the Antarctica observation project. Compare the recorded observations and interpretations with independent data and other participants' accounts.",
+    "topics": [
+      "flat earth",
+      "Antarctica",
+      "documentary",
+      "observation"
+    ],
+    "access": "Free YouTube upload; Blu-ray option",
+    "provider": "The Final Experiment / Glerfs on Ice",
+    "embed": "youtube",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "feic-flat-earth-101",
+    "title": "Flat Earth 101 · FEIC 2019 conference presentation",
+    "category": "Earth Models & Geodesy",
+    "kind": "Primary-source lecture",
+    "url": "https://www.youtube.com/watch?v=cIFTYw1USKY",
+    "videoId": "cIFTYw1USKY",
+    "thumb": "https://i.ytimg.com/vi/cIFTYw1USKY/hqdefault.jpg",
+    "description": "A conference presentation by a flat-earth proponent. Included to represent the movement's own arguments, not as an independent validation of its conclusions.",
+    "topics": [
+      "flat earth",
+      "primary source",
+      "conference",
+      "cosmology"
+    ],
+    "access": "Free",
+    "provider": "Flat Earth International Conference",
+    "embed": "youtube",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "kizazi-moto-animation",
+    "title": "Kizazi Moto: Generation Fire · African animated sci-fi anthology",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "10-part animated series",
+    "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+    "thumb": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+    "description": "Ten animated science-fiction and fantasy shorts by creators from Egypt, Kenya, Nigeria, South Africa, Uganda and Zimbabwe. Includes Ugandan short Herderboy by Raymond Malinga and Nigerian short Moremi by Shofela Coker.",
+    "topics": [
+      "African animation",
+      "Afrofuturism",
+      "Ugandan animation",
+      "African sci-fi",
+      "technology",
+      "fantasy"
+    ],
+    "access": "Disney+ subscription; regional catalogue varies",
+    "provider": "Disney+ / Triggerfish",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
+  },
+  {
+    "id": "blender-open-movies",
+    "title": "Blender Studio · Open Movies collection",
+    "category": "Animation & Digital Production",
+    "kind": "Open movie collection",
+    "url": "https://studio.blender.org/films/",
+    "thumb": "https://studio.blender.org/files/cache/d6/29/d6298873b2276dfed0c00955dd01904b.jpg",
+    "description": "Official catalogue of Blender Studio open movies, production files, assets, artwork and behind-the-scenes material. Includes Wing It!, Charge, Sprite Fright, Coffee Run, Spring, Agent 327, Sintel and more.",
+    "topics": [
+      "3D animation",
+      "Blender",
+      "rendering",
+      "rigging",
+      "storyboarding",
+      "visual effects",
+      "film production"
+    ],
+    "access": "Free films; some production files and advanced learning material may require Blender Studio account",
+    "provider": "Blender Studio",
+    "embed": "website",
+    "discipline": "Animation & Digital Production"
+  },
+  {
+    "id": "blender-spring-cc-by",
+    "title": "Spring · Blender Open Movie (CC BY 4.0)",
+    "category": "Animation & Digital Production",
+    "kind": "Full animated short",
+    "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+    "videoId": "WhWc3b3KhnY",
+    "thumb": "https://i.ytimg.com/vi/WhWc3b3KhnY/hqdefault.jpg",
+    "description": "7:44 animated short by Blender Animation Studio. Blender Studio explicitly releases the film and its project content under Creative Commons Attribution 4.0, subject to exclusions for logos and third-party material.",
+    "topics": [
+      "Blender",
+      "animation",
+      "CC BY 4.0",
+      "3D film"
+    ],
+    "access": "Free official upload; CC BY 4.0",
+    "provider": "Blender Foundation",
+    "embed": "youtube",
+    "discipline": "Animation & Digital Production"
+  },
+  {
+    "id": "malika-warrior-queen",
+    "title": "Malika: Warrior Queen · YouNeek Studios",
+    "category": "African Cinema & Afrofuturism",
+    "kind": "Animated short / project",
+    "url": "https://youneekstudios.com/film-tv/",
+    "description": "15-minute Nigerian historical fantasy animated short inspired by Queen Amina of Zazzau, animated by Anthill Studios. Official filmmaker page includes current project and viewing details.",
+    "topics": [
+      "African animation",
+      "Nigeria",
+      "Queen Amina",
+      "historical fantasy",
+      "Anthill Studios"
+    ],
+    "access": "Check official filmmaker page for current viewing access",
+    "provider": "YouNeek Studios / Anthill Studios",
+    "embed": "website",
+    "discipline": "African Cinema & Storytelling"
   }
 ]
