@@ -254,6 +254,19 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("cn-discover", source)
         self.assertIn("cn-classes", source)
 
+    def test_cinema_routes_non_youtube_sources_through_unified_player(self):
+        source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
+        self.assertIn("BW.universalPlayer.open({...m,topic:m.genre||'Cinema & learning'})", source)
+        self.assertIn("BW.universalPlayer.embedFor(m)", source)
+
+    def test_cinema_catalogue_includes_non_youtube_playable_sources(self):
+        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+        items = [item for row in cinema["rows"] for item in row["items"]]
+        peertube = [item for item in items if item.get("platform") == "peertube"]
+        self.assertGreaterEqual(len(peertube), 3)
+        self.assertTrue(all(item.get("url", "").startswith("https://video.blender.org/w/") for item in peertube))
+        self.assertTrue(any("Internet Archive" in x["name"] for x in cinema["sources"]))
+        self.assertTrue(any("Vimeo" in x["name"] for x in cinema["sources"]))
 
 if __name__ == "__main__":
     unittest.main()
