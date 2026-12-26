@@ -523,5 +523,25 @@
       "Ugandan cinema",
       "barAngel"
     ]
+  },
+  {
+    "id": "ba-thomas-henry-moray-radiant-energy",
+    "title": "Thomas Henry Moray: Radiant Energy, Historical Claims and the Evidence Trail",
+    "category": "Energy Systems & Inventors",
+    "source": "barAngel Research Desk",
+    "url": "https://www.nzdr.ru/data/media/biblio/nauka/af/6.%20Public%20Chest/Sea-of-Energy-1960.pdf",
+    "summary": "A source-led guide to Thomas Henry Moray's radiant-energy receiver, his own book, patent record, contemporary accounts and the limits of the available independent measurements.",
+    "body": "You mentioned Joseph Morey. The historical inventor most closely matching the radiant-energy/free-energy context appears to be **Thomas Henry Moray** (also written T. Henry Moray), not a Joseph Morey. I have kept that distinction explicit so Wonder does not merge different people or invent a biography. If you meant a different Joseph Morey, his exact name or project can be added separately once identified.\\n\\nMoray described a 'radiant energy' receiver and published *The Sea of Energy in Which the Earth Floats*. His own book, patent record and later historical accounts preserve what he said he built and demonstrated. These are valuable sources for historical research, but a patent or witness statement is not the same as a modern, independently calibrated energy audit.\\n\\nA careful research sequence is: (1) read Moray's own account and note which statements are first-person claims; (2) inspect the patent and distinguish the described circuit from demonstrated output; (3) compare contemporary reporting and later historical profiles; (4) locate independent test records, calibration details and raw measurements; (5) if a device is reconstructed, measure all input energy, antenna/ground coupling, RF pickup, stored energy, load output and uncertainty.\\n\\nThe same protocol should be applied across the wider field: Nikola Tesla's wireless-power concepts; Joseph Newman's motor and the NBS test report; John Keely's historical motor claims; Edwin Gray's pulsed-power claims; Floyd Sweet's VTA; Steven Mark's toroidal power unit; and modern ambient-energy harvesting. These projects are not all equivalent, and their evidence quality varies greatly. Wonder should preserve the original claims, show the strongest available counter-evidence, and label independently replicated engineering separately from unresolved or unsupported claims.\\n\\nThe aim is open investigation, not automatic acceptance or dismissal. A discovery becomes useful engineering when other people can inspect the design, reproduce the result, account for every energy source and independently measure performance.",
+    "approved": true,
+    "tags": [
+      "Thomas Henry Moray",
+      "T. Henry Moray",
+      "radiant energy",
+      "Nikola Tesla",
+      "Joseph Newman",
+      "free energy research",
+      "patents",
+      "barAngel"
+    ]
   }
 ]
