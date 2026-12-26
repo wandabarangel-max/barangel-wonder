@@ -95,7 +95,15 @@ def fal_video(rec, prompt, image, job):
     h = {"Authorization": "Key " + key_of(rec)}
     body = {"prompt": prompt}
     if image:
-        body["image_url"] = image
+        body[extra.get("image_field") or "image_url"] = image
+    duration_field = extra.get("duration_field")
+    if duration_field and job.get("duration"):
+        maximum = int(extra.get("max_duration") or 45)
+        body[duration_field] = max(3, min(int(job["duration"]), maximum))
+    if extra.get("resolution"):
+        body["resolution"] = extra["resolution"]
+    if "audio" in extra:
+        body["audio"] = bool(extra["audio"])
     j = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body)).json()
     status_url, resp_url = j.get("status_url"), j.get("response_url")
     if not status_url or not resp_url:
@@ -121,7 +129,7 @@ def pollinations_video(rec, prompt, image, job):
     """Generate an MP4 via Pollinations and serve it through this backend."""
     if image:
         raise Unsupported("Pollinations image-to-video is not enabled in this adapter yet")
-    params = {"model": rec["model"], "duration": int((rec.get("extra") or {}).get("duration", 4))}
+    params = {"model": rec["model"], "duration": max(3, min(int(job.get("duration") or (rec.get("extra") or {}).get("duration", 4)), 15))}
     r = check(http("GET", resolve_base(rec) + "/video/" + quote(prompt, safe=""),
                    headers=bearer(rec), params=params, timeout=(20, MAX_WAIT)))
     mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
@@ -144,7 +152,7 @@ def modelscope_video(rec, prompt, image_url, job):
         "model": model,
         "prompt": prompt,
         "size": str(extra.get("size") or "768x1280"),
-        "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+        "duration": max(2, min(int(job.get("duration") or extra.get("duration", 3)), 8)),
         "steps": max(8, min(int(extra.get("steps", 20)), 30)),
         "guidance": float(extra.get("guidance", 7.0))
     }
@@ -246,15 +254,16 @@ def _run(jid, prompt, image, public_base):
                "and supports the selected text-to-video or image-to-video mode."))
 
 
-def start(prompt, image, public_base):
+def start(prompt, image, public_base, duration=5):
+    duration = max(3, min(int(duration or 5), 45))
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image, public_base)
+        return video_serverless.start(prompt, image, public_base, duration)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
     jid = uuid.uuid4().hex[:12]
     JOBS[jid] = {"id": jid, "status": "queued", "created": now, "provider": "", "tried": [],
-                 "url": None, "error": None}
+                 "url": None, "error": None, "duration": duration}
     threading.Thread(target=_run, args=(jid, prompt, image, public_base), daemon=True).start()
     return jid
 
