@@ -213,7 +213,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("renderPublicStatus(root)", hub)
     def test_movie_route_is_a_studio_movie_tab_alias(self):
         source = (ROOT / "studio.js").read_text(encoding="utf-8")
-        self.assertIn("BW.views.movie = { show() { S.tab = 'movie'; BW.go('studio'); } }", source)
+        self.assertIn("BW.views.movie = { show() { S.tab = 'movie'; setTimeout(() => BW.go('studio'), 0); } }", source)
         self.assertIn("movie", self.html)
 
 
