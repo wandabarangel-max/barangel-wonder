@@ -183,6 +183,22 @@
         "https://fal.ai/models/fal-ai/veo3.1",
         "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
       ]
+    },
+    {
+      "id": "pollinations-video",
+      "provider": "Pollinations",
+      "model": "alibaba/wan-2.2-fast",
+      "origin": "Alibaba Wan 2.2 Fast via Pollinations",
+      "task": [
+        "text-to-video"
+      ],
+      "license": "Check the selected upstream model and Pollinations usage terms.",
+      "hosted_cost_note": "Requires a Pollinations API key and available balance/credits. This configured Wan 2.2 Fast route currently returns fixed 5-second clips; other Pollinations models have different duration limits.",
+      "recommendation": "Low-cost fallback for short clips. It is not a full 20-second or 60-second generator by itself; use Movie Hub shot assembly.",
+      "sources": [
+        "https://gen.pollinations.ai/docs/tag/video",
+        "https://github.com/pollinations/pollinations/blob/main/packages/polli-cli/SKILL.md"
+      ]
     }
   ],
   "platforms": [
