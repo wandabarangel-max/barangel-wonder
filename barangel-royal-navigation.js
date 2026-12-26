@@ -5,7 +5,7 @@
   if(!BW||window.__baRoyalNavInstalled)return;
   window.__baRoyalNavInstalled=true;
   const groups=[
-    {name:'Discover',items:[['home','Home','House'],['wonder','Wonder AI','Chat, create and ask'],['explore','Explore','Research and discover'],['library','Library & Browser','Knowledge and resources'],['channels','Channels & Content','Approved channels and publications'],['mediahub','Media Hub','Learning and media'],['feed','Live Feed','Latest updates']]},
+    {name:'Discover',items:[['home','Home','House'],['wonder','Wonder AI','Chat, create and ask'],['explore','Explore','Research and discover'],['library','Library & Browser','Knowledge and resources'],['channels','Channels & Content','Approved channels and publications'],['academy','Video Academy','Ordered video courses and books'],['mediahub','Media Hub','Learning and media'],['feed','Live Feed','Latest updates']]},
     {name:'Create & Build',items:[['studio','Creation Studio','Images and video'],['movie','Movie Hub','Stories and cinematic work'],['technology','Technology','Engineering and invention'],['workshops','Workshops & Labs','Interactive experiments'],['agents','AI Agents','Specialist assistants']]},
     {name:'Learn & Research',items:[['university','Virtual University','Courses and study'],['workspace','Intelligence Workspace','Research and projects']]},
     {name:'World & Civilization',items:[['universe','SHAMAYIM Universe','Explore the universe'],['worlds','Story Worlds','Interactive experiences'],['kingdom','barAngel Kingdom','Institutions and systems']]},

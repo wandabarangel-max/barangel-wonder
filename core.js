@@ -50,6 +50,9 @@
     robot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M3 13v2M21 13v2"/>',
     tower: '<path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/>',
     leaf: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15zM5 19l8-8"/>',
+    settings: '<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    wrench: '<path d="M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   };
   BW.icon = (n, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
   BW.paintIcons = (root = document) => BW.$$('[data-i]', root).forEach(e => { e.innerHTML = BW.icon(e.dataset.i, +e.dataset.s || 22); });

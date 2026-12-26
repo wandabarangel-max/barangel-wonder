@@ -46,6 +46,7 @@
         ['workspace', 'search', 'Research Workspace', 'Investigate ideas, compare sources and plan projects'],
         ['wonder', 'spark', 'Wonder AI', 'Ask, learn, explain and create'],
         ['library', 'book', 'Learning Library', 'Books, courses, study notes and technical references'],
+        ['academy', 'film', 'Video Academy', 'Ordered video courses and illustrated books'],
         ['mediahub', 'film', 'Media Hub', 'Engineering videos, demonstrations and documentaries'],
         ['studio', 'image', 'Creation Studio', 'Visual concepts, diagrams and video creation'],
         ['explore', 'compass', 'Explore', 'Discover technology, science and new ideas'],
@@ -67,6 +68,10 @@
             </div>
           </div>
         </div>
+        <nav class="home-dash" aria-label="Explore barAngel Learning & Technology">
+          <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
+        </nav>
+        <img class="home-poster" src="assets/brand/shamayim-universe.jpg" alt="barAngel Shamayim Universe" loading="lazy">
         <section class="card" style="margin:14px 0;padding:16px">
           <span class="badge">LEARNING QUICK ACCESS</span>
           <h2 class="gold" style="margin:6px 0">Find a course or video</h2>
@@ -88,8 +93,6 @@
           </div>
         </section>
         <div class="motto">${esc(site.motto)}</div>
-        <h2>Explore barAngel Learning & Technology</h2>
-        <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
         <section class="ba-home-learning"><header><span>LEARN · EXPLORE · BUILD</span><h2>Start with Engineering</h2><p>Move from first principles to practical projects. Study the idea, understand the science, calculate the design, then build and test.</p></header><div class="ba-home-paths"><button class="ba-home-path" data-go="university"><b>01 · STRUCTURED COURSES</b><strong>Learn the foundations</strong><small>Mechanical, electrical, civil, computing, mathematics and wider STEM.</small><span>Explore courses →</span></button><button class="ba-home-path" data-go="technology"><b>02 · ENGINEERING LABORATORY</b><strong>Design and simulate</strong><small>CAD, Python, mechanical systems, fluids, thermal science and electronics.</small><span>Enter engineering centre →</span></button><button class="ba-home-path" data-go="workshops"><b>03 · PRACTICAL PROJECTS</b><strong>Make ideas real</strong><small>Repair, fabrication, machines, prototypes and guided builds.</small><span>Explore workshops →</span></button><button class="ba-home-path" data-go="mediahub"><b>04 · WATCH AND UNDERSTAND</b><strong>See technology in action</strong><small>Practical demonstrations, animated explainers and engineering documentaries.</small><span>Open Media Hub →</span></button></div></section>
         <h2>Latest Engineering & STEM</h2>
         <div id="home-feed"></div>

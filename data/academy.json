@@ -1,0 +1,292 @@
+{
+ "tracks": [
+  {
+   "id": "maths",
+   "name": "Mathematics & Physics",
+   "art": "technology",
+   "courses": [
+    {
+     "list": "PLD7F5E25BF583F56B",
+     "title": "Calculus 1",
+     "by": "Professor Leonard",
+     "count": 177
+    },
+    {
+     "list": "PL0o_zxa4K1BWYThyV4T2Allw6zY0jEumv",
+     "title": "Calculus: short worked lessons",
+     "by": "The Organic Chemistry Tutor"
+    },
+    {
+     "list": "PLBEl4BT8wUgOqJCBijQxClMIuumgtMinc",
+     "title": "Calculus 3, full semester",
+     "by": "NC State MA 242"
+    },
+    {
+     "list": "PL21BCE50ABFF029F1",
+     "title": "Single Variable Calculus: worked problems",
+     "by": "MIT OpenCourseWare"
+    },
+    {
+     "list": "PLUl4u3cNGP61qDex7XslwNJ-xxxEFzMNV",
+     "title": "Classical Mechanics 8.01SC",
+     "by": "MIT OpenCourseWare"
+    }
+   ]
+  },
+  {
+   "id": "thermo",
+   "name": "Thermodynamics & Fluids",
+   "art": "pump",
+   "courses": [
+    {
+     "list": "PLUl4u3cNGP61g-yRbJz4ghFPJLiok1HxX",
+     "title": "Thermodynamics of Materials",
+     "by": "MIT OpenCourseWare"
+    },
+    {
+     "list": "PLbMVogVj5nJTZJHsH6uLCO00I-ffGyBEm",
+     "title": "Fluid Mechanics",
+     "by": "NPTEL \u00b7 IIT Kharagpur"
+    },
+    {
+     "list": "PLZOZfX_TaWAGocs2k5QmTL44OKOl7rn34",
+     "title": "Fluid Mechanics I",
+     "by": "Dr. John Biddle"
+    },
+    {
+     "list": "PLbMVogVj5nJQqyKLjvvgAC38ThsmjCJad",
+     "title": "Fluid Mechanics (chemical engineering)",
+     "by": "NPTEL \u00b7 IIT Kanpur"
+    },
+    {
+     "list": "PLUl4u3cNGP6309d0oJDiVo1CvxUQXJ2il",
+     "title": "Advanced Thermodynamics",
+     "by": "MIT OpenCourseWare",
+     "count": 38
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "name": "Automotive & Engines",
+   "art": "engine",
+   "courses": [
+    {
+     "list": "PLufzrgxQ_SUT8XieLaEeu3BQ802e6IeG5",
+     "title": "Small Engine Basics",
+     "by": "Beginners Small Engine Repair"
+    },
+    {
+     "list": "PLTf9PlArhjp_hFnEz1G2p7wq6nCZBueFL",
+     "title": "Small Engine Repair Course",
+     "by": "ARC class recordings"
+    },
+    {
+     "list": "PLY9mgCQatPBzV8kjqRmUhjVT4M09WHzVt",
+     "title": "Car Engine Diagnosis & Repair",
+     "by": "YouTube playlist"
+    },
+    {
+     "list": "PLatJ1euxSWhGR_VaDjSj0fAUQdGJFmG3c",
+     "title": "Engine Building 101",
+     "by": "YouTube playlist"
+    },
+    {
+     "list": "PLwdnzlV3ogoXHbVNKWL1BYOo_8PpyNtnC",
+     "title": "IC Engines & Gas Turbines",
+     "by": "NPTEL"
+    }
+   ]
+  },
+  {
+   "id": "metal",
+   "name": "Welding & Machining",
+   "art": "weld",
+   "courses": [
+    {
+     "list": "PLEO_xClyxpNQgzNj7iA9rJkZYfMLegXM8",
+     "title": "Welding Fundamentals",
+     "by": "YouTube playlist"
+    },
+    {
+     "list": "PLmBhMvACafFYfvsPqrGJCI-HQjoUGZ9Zf",
+     "title": "Flux Core Welding for Beginners",
+     "by": "YouTube playlist"
+    },
+    {
+     "list": "PL45433B009A098999",
+     "title": "Lathe Work",
+     "by": "Tubal Cain (mrpete222)"
+    }
+   ]
+  },
+  {
+   "id": "cad",
+   "name": "CAD & Design",
+   "art": "gears",
+   "courses": [
+    {
+     "list": "PLP1rv37BojTd5NY3E_aqOWUe0uA8J-J1T",
+     "title": "FreeCAD for Complete Beginners",
+     "by": "YouTube playlist"
+    },
+    {
+     "list": "PL1Fv0Kg44dc0WbIB_OoFnEqzanDI7nRQi",
+     "title": "FreeCAD Beginner Tutorials",
+     "by": "YouTube playlist",
+     "count": 26
+    },
+    {
+     "list": "PLqxU0VL2U08t3y40DLRl4-byjPlgsirm7",
+     "title": "FreeCAD Drawings & Assemblies",
+     "by": "YouTube playlist",
+     "count": 40
+    },
+    {
+     "list": "PLKu--JcOZKTMarWmiyverbC2K3MipfFkF",
+     "title": "FreeCAD 1.0 Projects",
+     "by": "YouTube playlist",
+     "count": 70
+    }
+   ]
+  },
+  {
+   "id": "elec",
+   "name": "Electrical",
+   "art": "solar",
+   "courses": [
+    {
+     "list": "PLOAuB8dR35ocf9Typ1iX9NRmX0V04UYfQ",
+     "title": "Electrical Circuits",
+     "by": "YouTube playlist"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Programming & AI",
+   "art": "ai",
+   "courses": [
+    {
+     "list": "PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
+     "title": "CS50 Python",
+     "by": "Harvard CS50"
+    },
+    {
+     "list": "PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R",
+     "title": "CS50x Computer Science",
+     "by": "Harvard CS50"
+    },
+    {
+     "list": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+     "title": "Neural Networks, visualised",
+     "by": "3Blue1Brown"
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "title": "Calculus, Volume 1",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/calculus-volume-1"
+  },
+  {
+   "title": "Calculus, Volume 2",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/calculus-volume-2"
+  },
+  {
+   "title": "University Physics, Volume 1",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/university-physics-volume-1"
+  },
+  {
+   "title": "University Physics, Volume 2",
+   "by": "OpenStax",
+   "track": "thermo",
+   "url": "https://openstax.org/details/books/university-physics-volume-2"
+  },
+  {
+   "title": "University Physics, Volume 3",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/university-physics-volume-3"
+  },
+  {
+   "title": "College Algebra 2e",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/college-algebra-2e"
+  },
+  {
+   "title": "Precalculus 2e",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/precalculus-2e"
+  },
+  {
+   "title": "Chemistry 2e",
+   "by": "OpenStax",
+   "track": "metal",
+   "url": "https://openstax.org/details/books/chemistry-2e"
+  },
+  {
+   "title": "Introductory Statistics 2e",
+   "by": "OpenStax",
+   "track": "maths",
+   "url": "https://openstax.org/details/books/introductory-statistics-2e"
+  },
+  {
+   "title": "Introduction to Python Programming",
+   "by": "OpenStax",
+   "track": "ai",
+   "url": "https://openstax.org/details/books/introduction-python-programming"
+  },
+  {
+   "title": "Engineering Library",
+   "by": "LibreTexts",
+   "track": "cad",
+   "url": "https://eng.libretexts.org/"
+  },
+  {
+   "title": "Lessons in Electric Circuits",
+   "by": "All About Circuits",
+   "track": "elec",
+   "url": "https://www.allaboutcircuits.com/textbook/"
+  },
+  {
+   "title": "Think Python",
+   "by": "Green Tea Press",
+   "track": "ai",
+   "url": "https://greenteapress.com/wp/think-python/"
+  },
+  {
+   "title": "Automotive & workshop texts",
+   "by": "Open Textbook Library",
+   "track": "auto",
+   "url": "https://open.umn.edu/opentextbooks"
+  }
+ ],
+ "sheets": [
+  {
+   "title": "Thermal sciences: DTME 214 and 218",
+   "image": "assets/brand/thermal-sciences.jpg"
+  },
+  {
+   "title": "Power transmission atlas: DTME 215",
+   "image": "assets/brand/power-transmission-atlas.jpg"
+  },
+  {
+   "title": "Power transmission: the power path",
+   "image": "assets/brand/power-path.jpg"
+  },
+  {
+   "title": "From matter to artificial intelligence",
+   "image": "assets/brand/matter-to-ai.jpg"
+  }
+ ]
+}

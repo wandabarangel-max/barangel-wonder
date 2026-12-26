@@ -43,3 +43,5 @@
 .wme-browser-result p{font-size:.8rem;color:#c7c4be;line-height:1.45}
 .wme-browser-result button{font-size:.72rem;padding:7px 9px;margin:4px 5px 0 0}
 @media(max-width:620px){.wme-browser-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.wme-browser-result-grid{grid-template-columns:1fr}.wme-browser-home{padding:8px}.wme-browser-search{flex-direction:column}.wme-browser-search button{width:100%}}
+
+.wme-engines{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wme-engines button{padding:9px 13px;border-radius:999px;border:1px solid rgba(232,200,90,.5);background:#161024;color:#ffe29a;cursor:pointer}

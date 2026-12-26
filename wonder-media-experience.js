@@ -307,6 +307,12 @@
     root.classList.add('on'); doc.body.classList.add('wme-locked');
     root.querySelector('#wme-browser-search').addEventListener('submit', function (e) { e.preventDefault(); browserNavigate(root.querySelector('#wme-home-query').value); });
   }
+  function engineButtons(query) {
+    var q = encodeURIComponent(query);
+    return '<p class="wme-engines">Search the whole web: ' + [['Google', 'https://www.google.com/search?q='], ['Bing', 'https://www.bing.com/search?q='], ['DuckDuckGo', 'https://duckduckgo.com/?q='], ['YouTube', 'https://www.youtube.com/results?search_query=']].map(function (e) {
+      return '<button type="button" data-wme-external="' + e[1] + q + '">' + e[0] + ' ↗</button>';
+    }).join(' ') + '</p>';
+  }
   async function searchBrowser(query) {
     var root = ensureOverlay(), results = root.querySelector('#wme-browser-results');
     if (!results) { browserHome(); results = root.querySelector('#wme-browser-results'); }
@@ -317,11 +323,11 @@
     try {
       var data = await BW.api('/api/search?q=' + encodeURIComponent(query) + '&src=web', { timeout: 35000 });
       var rows = Object.values(data.results || {}).flat().filter(function (x) { return x && safe(x.url); }).slice(0, 18);
-      results.innerHTML = rows.length ? '<div class="wme-browser-result-grid">' + rows.map(function (x) {
+      results.innerHTML = engineButtons(query) + rows.length ? '<div class="wme-browser-result-grid">' + rows.map(function (x) {
         return '<article class="wme-browser-result"><small>' + esc(x.source || x.provider || 'WEB') + '</small><h3>' + esc(x.title || 'Web result') + '</h3><p>' + esc(x.snippet || x.description || '') + '</p><button type="button" data-wme-browser="' + esc(x.url) + '">Open in Wonder ↗</button><button type="button" data-wme-external="' + esc(x.url) + '">External ↗</button></article>';
       }).join('') + '</div>' : '<div class="wme-browser-welcome">No results returned. Try a different phrase or enter a website address.</div>';
     } catch (_) {
-      results.innerHTML = '<div class="wme-browser-welcome">The search service is unavailable. You can still open a website address or use an external search engine.<p><button type="button" data-wme-external="https://duckduckgo.com/?q=' + encodeURIComponent(query) + '">Search with DuckDuckGo ↗</button></p></div>';
+      results.innerHTML = engineButtons(query) + '<div class="wme-browser-welcome">The search service is unavailable. You can still open a website address or use an external search engine.<p><button type="button" data-wme-external="https://duckduckgo.com/?q=' + encodeURIComponent(query) + '">Search with DuckDuckGo ↗</button></p></div>';
     }
   }
   BW.browser = BW.browser || {};

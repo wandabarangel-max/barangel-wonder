@@ -233,7 +233,7 @@ def wikiversity(q, n=5):
 def archive(q, n=6):
     params = [("q", q), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "mediatype"),
               ("fl[]", "description"), ("rows", min(max(int(n), 1), 10)),
-              ("output", "json"), ("sort[]", "downloads desc")]
+              ("output", "json")]
     docs = _get("https://archive.org/advancedsearch.php", params=params).json().get("response", {}).get("docs", [])
     out = []
     for item in docs:
@@ -251,7 +251,7 @@ def archive(q, n=6):
 def archive_videos(q, n=8):
     params = [("q", "mediatype:movies AND (" + q + ")"), ("fl[]", "identifier"),
               ("fl[]", "title"), ("fl[]", "description"), ("fl[]", "year"),
-              ("rows", min(max(int(n), 1), 10)), ("output", "json"), ("sort[]", "downloads desc")]
+              ("rows", min(max(int(n), 1), 10)), ("output", "json")]
     docs = _get("https://archive.org/advancedsearch.php", params=params, timeout=(4, 14)).json().get("response", {}).get("docs", [])
     out = []
     for item in docs:
@@ -434,6 +434,12 @@ def web_search(q, n=8):
             rows.extend(fn(q, n))
         except Exception:
             continue
+    if not rows:
+        # Keyless engines often refuse cloud servers; never return an empty browser.
+        try:
+            rows = wikipedia(q, n)
+        except Exception:
+            rows = []
     return _dedupe(rows)[:n]
 
 
@@ -545,7 +551,7 @@ def youtube(q, n=8):
                     "https://www.youtube.com/watch?v=" + video_id, item.get("uploaderName"),
                     kind="video", id=video_id,
                     embed_url="https://www.youtube-nocookie.com/embed/" + video_id,
-                    channel_name=item.get("uploaderName", ""), thumb=item.get("thumbnail"))
+                    channel_name=item.get("uploaderName", ""), thumb="https://i.ytimg.com/vi/" + video_id + "/hqdefault.jpg")
                 if row:
                     out.append(row)
             if out:
