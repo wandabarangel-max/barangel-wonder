@@ -2274,5 +2274,65 @@
     "provider": "FILM.UA Group",
     "embed": "youtube",
     "discipline": "Energy Systems & Engineering"
+  },
+  {
+    "id": "behind-the-curve-documentary",
+    "title": "Behind the Curve · 2018 feature documentary",
+    "category": "Earth Models & Geodesy",
+    "kind": "Full feature documentary",
+    "url": "https://www.tubitv.com/movies/100000939/behind-the-curve",
+    "videoId": "nuAoQsrYJqI",
+    "thumb": "https://i.ytimg.com/vi/nuAoQsrYJqI/hqdefault.jpg",
+    "description": "A documentary following flat-earth proponents and their experiments, while including scientific voices. Useful for understanding the movement and its arguments; do not confuse a documentary about a claim with proof of the claim.",
+    "topics": [
+      "flat earth",
+      "documentary",
+      "experiments",
+      "geodesy"
+    ],
+    "access": "Free with ads on Tubi where available; regional options vary",
+    "provider": "Delta-v Productions / Tubi",
+    "embed": "website",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "final-experiment-flat-earth-documentary",
+    "title": "The Final Experiment · Glerfs on Ice",
+    "category": "Earth Models & Geodesy",
+    "kind": "Full documentary from participant viewpoint",
+    "url": "https://www.youtube.com/watch?v=SoRpSrF9XHE",
+    "videoId": "SoRpSrF9XHE",
+    "thumb": "https://i.ytimg.com/vi/SoRpSrF9XHE/hqdefault.jpg",
+    "description": "Full documentary from the Final Experiment participants' viewpoint, documenting the Antarctica observation project. Compare the recorded observations and interpretations with independent data and other participants' accounts.",
+    "topics": [
+      "flat earth",
+      "Antarctica",
+      "documentary",
+      "observation"
+    ],
+    "access": "Free YouTube upload; Blu-ray option",
+    "provider": "The Final Experiment / Glerfs on Ice",
+    "embed": "youtube",
+    "discipline": "Earth Science & History"
+  },
+  {
+    "id": "feic-flat-earth-101",
+    "title": "Flat Earth 101 · FEIC 2019 conference presentation",
+    "category": "Earth Models & Geodesy",
+    "kind": "Primary-source lecture",
+    "url": "https://www.youtube.com/watch?v=cIFTYw1USKY",
+    "videoId": "cIFTYw1USKY",
+    "thumb": "https://i.ytimg.com/vi/cIFTYw1USKY/hqdefault.jpg",
+    "description": "A conference presentation by a flat-earth proponent. Included to represent the movement's own arguments, not as an independent validation of its conclusions.",
+    "topics": [
+      "flat earth",
+      "primary source",
+      "conference",
+      "cosmology"
+    ],
+    "access": "Free",
+    "provider": "Flat Earth International Conference",
+    "embed": "youtube",
+    "discipline": "Earth Science & History"
   }
 ]
