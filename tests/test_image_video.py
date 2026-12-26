@@ -111,7 +111,7 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn('id="s-duration"', source)
         self.assertIn('id="m-runtime"', source)
         self.assertIn("duration: 10", source)
-        self.assertIn("duration:Number($('#s-duration',root)?.value||5)", source)
+        self.assertIn("duration:requestedDuration", source)
         self.assertIn("generated so far:", source)
         self.assertIn("function measuredDuration(blob)", source)
         self.assertIn("Actual clip:", source)
