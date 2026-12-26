@@ -254,6 +254,60 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("cn-discover", source)
         self.assertIn("cn-classes", source)
 
+    def test_cinema_routes_non_youtube_sources_through_unified_player(self):
+        source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
+        self.assertIn("BW.universalPlayer.open({...m,topic:m.genre||'Cinema & learning'})", source)
+        self.assertIn("BW.universalPlayer.embedFor(m)", source)
+
+    def test_cinema_catalogue_includes_non_youtube_playable_sources(self):
+        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+        items = [item for row in cinema["rows"] for item in row["items"]]
+        peertube = [item for item in items if item.get("platform") == "peertube"]
+        self.assertGreaterEqual(len(peertube), 3)
+        self.assertTrue(all(item.get("url", "").startswith("https://video.blender.org/w/") for item in peertube))
+        self.assertTrue(any("Internet Archive" in x["name"] for x in cinema["sources"]))
+        self.assertTrue(any("Vimeo" in x["name"] for x in cinema["sources"]))
+
+    def test_engineering_and_african_full_documentaries_are_playable_catalogue_entries(self):
+        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+        items = [item for row in cinema["rows"] for item in row["items"]]
+        by_title = {item["title"]: item for item in items}
+        self.assertIn("Building Stuff: Inventing New Ways to Explore", by_title)
+        self.assertIn("Building Stuff: Change It!", by_title)
+        self.assertIn("Africa's Great Civilizations: Origins — Hour One", by_title)
+        for title in ("Building Stuff: Inventing New Ways to Explore", "Building Stuff: Change It!", "Africa's Great Civilizations: Origins — Hour One"):
+            self.assertEqual(by_title[title]["kind"], "full_documentary")
+            self.assertRegex(by_title[title]["yt"], r"^[A-Za-z0-9_-]{11}$")
+
+    def test_african_books_libraries_and_research_are_in_shared_catalogues(self):
+        articles = json.loads((ROOT / "data/barangel_articles.json").read_text(encoding="utf-8"))
+        resources = json.loads((ROOT / "data/learning_resources.json").read_text(encoding="utf-8"))
+        links = json.loads((ROOT / "data/barangel_links.json").read_text(encoding="utf-8"))
+        article_ids = {x["id"] for x in articles}
+        resource_ids = {x["id"] for x in resources}
+        link_urls = {x["url"] for x in links}
+        self.assertTrue({"aehn-history-african-development", "unisa-african-digital-library", "unilag-engineering-oer", "african-mind-culture-technology"}.issubset(article_ids))
+        self.assertTrue({"aehn-african-development", "unisa-african-digital-library", "unilag-engineering-oer", "ajol", "asc-leiden-film-library"}.issubset(resource_ids))
+        self.assertIn("https://aehnetwork.org/textbook/", link_urls)
+        self.assertIn("https://library.unilag.edu.ng/oer-engineering.html", link_urls)
+
+    def test_content_filters_surface_african_history_philosophy_craft_and_research(self):
+        source = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
+        self.assertIn("active='Engineering & STEM Study'", source)
+        self.assertIn("['all','All approved']", source)
+        for category in ("African History & Civilization", "African Philosophy & Design", "Craft & Indigenous Knowledge", "Research & Publications"):
+            self.assertIn(category, source)
+
+    def test_cinema_video_ids_are_deduplicated_and_original_articles_are_readable(self):
+        cinema = json.loads((ROOT / "data/cinema.json").read_text(encoding="utf-8"))
+        ids = [item["yt"] for row in cinema["rows"] for item in row["items"] if item.get("yt")]
+        self.assertEqual(len(ids), len(set(ids)))
+        articles = json.loads((ROOT / "data/barangel_articles.json").read_text(encoding="utf-8"))
+        article_ids = {x["id"] for x in articles}
+        self.assertTrue({"ba-african-civilizational-excellence", "ba-african-engineering-heritage", "ba-ubuntu-maat-technology", "ba-african-craft-industrial-design", "ba-shamayim-engineering-architecture"}.issubset(article_ids))
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("Read full barAngel article", media)
+        self.assertIn("BW.library.add({type,title", media)
 
 if __name__ == "__main__":
     unittest.main()

@@ -118,6 +118,30 @@
           "title": "Extreme Construction",
           "note": "Impossible megaprojects",
           "poster": "https://i.ytimg.com/vi/P6KH70AwiXk/hqdefault.jpg"
+        },
+        {
+          "yt": "AmDhMT8fHEc",
+          "title": "Building Stuff: Inventing New Ways to Explore",
+          "note": "2024 · complete NOVA/PBS engineering documentary · skyscrapers, submersibles, protective materials and space habitats",
+          "year": 2024,
+          "genre": "Engineering documentary",
+          "poster": "https://i.ytimg.com/vi/AmDhMT8fHEc/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full NOVA documentary following engineers designing and testing wind-resistant skyscrapers, a safe submersible, protective firefighting suits and human habitats in space.",
+          "kind": "full_documentary",
+          "availability": "full film"
+        },
+        {
+          "yt": "LvkXxB9_JMw",
+          "title": "Building Stuff: Change It!",
+          "note": "2024 · complete NOVA/PBS engineering documentary · electric aircraft, robotics, sensing and water treatment",
+          "year": 2024,
+          "genre": "Engineering and sustainability documentary",
+          "poster": "https://i.ytimg.com/vi/LvkXxB9_JMw/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full NOVA documentary about engineering solutions including electric aircraft, food-waste sensing, coral-reef monitoring robots and drinking-water treatment.",
+          "kind": "full_documentary",
+          "availability": "full film"
         }
       ]
     },
@@ -537,16 +561,6 @@
       "name": "African civilizations & powerful historic kingdoms",
       "items": [
         {
-          "yt": "2XS7s9S6q8Q",
-          "title": "Africa's Great Civilizations",
-          "note": "PBS · documentary series · 200,000 years of African history",
-          "year": 2017,
-          "genre": "African history documentary",
-          "source": "https://video.pbsnorth.org/show/africas-great-civilizations/",
-          "synopsis": "A broad journey through African origins, art, writing, science, kingdoms and the civilizations that shaped the continent and the wider world.",
-          "poster": "https://i.ytimg.com/vi/2XS7s9S6q8Q/hqdefault.jpg"
-        },
-        {
           "yt": "GfUT6LhBBYs",
           "title": "The Songhai Empire · Africa's Age of Gold",
           "note": "Fall of Civilizations · long-form history documentary",
@@ -595,6 +609,18 @@
           "source": "https://www.si.edu/object/siris_sil_1053498",
           "synopsis": "Traces the history of West African kingdoms through the artistic and technical achievements of Benin and neighbouring regions.",
           "poster": "https://i.ytimg.com/vi/tmrdunRXfbw/hqdefault.jpg"
+        },
+        {
+          "yt": "2XS7s9S6q8Q",
+          "title": "Africa's Great Civilizations: Origins — Hour One",
+          "note": "PBS full documentary episode · 52 minutes · African origins, Kush, Nile Valley technologies and early ironworking",
+          "year": 2017,
+          "genre": "African civilizations documentary",
+          "poster": "https://i.ytimg.com/vi/2XS7s9S6q8Q/hqdefault.jpg",
+          "source": "https://www.pbs.org/video/africas-great-civilizations-origins-hour-one/",
+          "synopsis": "A full PBS documentary episode exploring early African societies, the Nile Valley, Kush, the Black Pharaohs, ancient technologies and the historical foundations of civilization. Includes discussion of African ironworking and technical knowledge.",
+          "kind": "full_documentary",
+          "availability": "full film"
         }
       ]
     },
@@ -660,6 +686,17 @@
           "source": "https://www.youtube.com/watch?v=j_F4limaHYI",
           "synopsis": "An elementary model explains poles, armature, commutator, brushes, current, magnetic field and torque production.",
           "poster": "https://i.ytimg.com/vi/j_F4limaHYI/hqdefault.jpg"
+        },
+        {
+          "title": "The Tree of Iron",
+          "year": 1988,
+          "genre": "African metallurgy and industrial archaeology documentary",
+          "note": "57 minutes · Haya iron smelting in Tanzania · licensed film listing; public preview only, paid access",
+          "synopsis": "A documentary following Haya smelters and archaeological research into ancient iron production, including charcoal making, furnace construction, smelting and high-carbon steel. It documents indigenous technical knowledge and its environmental context.",
+          "url": "https://store.der.org/mobile/the-tree-of-iron-p318.aspx",
+          "source": "Documentary Educational Resources",
+          "kind": "licensed_film_listing",
+          "availability": "licensed paid title; preview only"
         }
       ]
     },
@@ -910,6 +947,44 @@
           "availability": "trailer"
         }
       ]
+    },
+    {
+      "name": "PeerTube cinema & production learning · 2023–2025",
+      "items": [
+        {
+          "title": "WING IT! · Blender Open Movie",
+          "year": 2023,
+          "genre": "Animated science-fiction comedy",
+          "note": "2023 · complete open animated short · Blender Studio · PeerTube player",
+          "synopsis": "An uptight engineer and an enthusiastic would-be pilot are launched into an out-of-control space shuttle. A complete short film, not merely a trailer.",
+          "url": "https://video.blender.org/w/pkDDcE7HiLU3UTGmRV1nJG",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Studio",
+          "kind": "video"
+        },
+        {
+          "title": "A glimpse into Flow · Blender Conference 2025",
+          "year": 2025,
+          "genre": "Animation production documentary",
+          "note": "2025 · 26-minute production breakdown · Blender Conference · PeerTube player",
+          "synopsis": "The artists behind Flow explain the film's real-time Eevee workflow, creative-technical decisions and production challenges. Educational behind-the-scenes session, not the feature film.",
+          "url": "https://video.blender.org/w/8d4P9XVfac8u1njK3WQMBk",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Conference",
+          "kind": "video"
+        },
+        {
+          "title": "Trophy Son · The journey of an animated short",
+          "year": 2025,
+          "genre": "Animation and 3D production lesson",
+          "note": "2025 · 35-minute production case study · Blender Conference · PeerTube player",
+          "synopsis": "A production breakdown covering a year-long animated short, custom Geometry Nodes tools and the design of a stylised 3D character. This is a making-of session, not the short film itself.",
+          "url": "https://video.blender.org/w/nkUXRsy2ZJnzniLSzfFcwv",
+          "platform": "peertube",
+          "source": "PeerTube · Blender Conference",
+          "kind": "video"
+        }
+      ]
     }
   ],
   "reel": [
@@ -1029,6 +1104,61 @@
       "name": "African Cultural Landmarks · The Met",
       "url": "https://www.metmuseum.org/perspectives/bronze-casters-igun-street",
       "note": "Documentary shorts on living African craft and cultural heritage."
+    },
+    {
+      "name": "PeerTube · independent video network",
+      "url": "https://joinpeertube.org/instances",
+      "note": "Federated independent video servers. Wonder can play supported public PeerTube videos inside its player; each instance controls availability and embedding."
+    },
+    {
+      "name": "Internet Archive · Moving Images",
+      "url": "https://archive.org/details/movies",
+      "note": "Public digital archive with films, historical footage and documentaries. Wonder's in-app player supports archive.org item embeds; check the rights and item-level availability."
+    },
+    {
+      "name": "Vimeo · independent films and learning",
+      "url": "https://vimeo.com/",
+      "note": "Vimeo videos can play inside Wonder when the publisher enables embedding. Private, domain-restricted or unlisted videos may not work."
+    },
+    {
+      "name": "Dailymotion · documentaries and video",
+      "url": "https://www.dailymotion.com/",
+      "note": "Supports an embedded player and adaptive HLS/DASH delivery where the publisher and account permit it."
+    },
+    {
+      "name": "Wikimedia Commons · freely licensed video",
+      "url": "https://commons.wikimedia.org/wiki/Category:Videos",
+      "note": "Video files are freely licensed and can be played directly when the browser supports their WebM/Ogg format."
+    },
+    {
+      "name": "National Film Board of Canada · NFB",
+      "url": "https://www.nfb.ca/documentary/",
+      "note": "Thousands of documentaries and educational films. Use only the NFB-generated embed code when a title offers it; many films are region-limited or paid, so not all can be embedded in Wonder."
+    },
+    {
+      "name": "African Studies Centre Leiden · African Film Collection",
+      "url": "https://www.ascleiden.nl/content/films",
+      "note": "Specialist African film and documentary catalogue. Public borrowing is possible for many titles; online access may require university credentials."
+    },
+    {
+      "name": "African Economic History Network · Open Textbook",
+      "url": "https://aehnetwork.org/textbook/",
+      "note": "Open African history and development textbook with chapters, data sources and study questions."
+    },
+    {
+      "name": "African Digital Library · University of South Africa",
+      "url": "https://www.unisa.ac.za/sites/corporate/default/Library/African-Digital-Library/About",
+      "note": "Digital e-books and learning resources for eligible residents of Africa; registration and access rules apply."
+    },
+    {
+      "name": "University of Lagos · Faculty of Engineering OER",
+      "url": "https://library.unilag.edu.ng/oer-engineering.html",
+      "note": "Open engineering textbooks, computational code, simulation datasets and design handbooks."
+    },
+    {
+      "name": "African Journals Online",
+      "url": "https://www.ajol.info/",
+      "note": "African-published research journals across science, engineering, humanities and development; full-text access varies."
     }
   ],
   "classes": [
@@ -1056,6 +1186,51 @@
       "name": "National Film Board · Education",
       "url": "https://www.nfb.ca/education/",
       "note": "Film-based educational resources and classroom-ready documentary material."
+    },
+    {
+      "name": "MIT OpenCourseWare · engineering and science",
+      "url": "https://ocw.mit.edu/",
+      "note": "Free course materials, lecture videos, notes, problem sets and exams across engineering and science. Videos are playable through their permitted source embeds."
+    },
+    {
+      "name": "NPTEL · IIT engineering courses",
+      "url": "https://nptel.ac.in/courses",
+      "note": "University-level engineering and science video courses, with self-assessment and course materials."
+    },
+    {
+      "name": "OpenLearn · The Open University",
+      "url": "https://www.open.edu/openlearn/",
+      "note": "Free structured courses, including science, engineering, technology and practical learning."
+    },
+    {
+      "name": "Khan Academy · STEM lessons",
+      "url": "https://www.khanacademy.org/",
+      "note": "Structured video lessons and practice in mathematics, physics, chemistry and computing."
+    },
+    {
+      "name": "Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/",
+      "note": "Open engineering texts and learning materials for thermodynamics, fluid mechanics, materials and more."
+    },
+    {
+      "name": "African history & development · AEHN textbook",
+      "url": "https://aehnetwork.org/textbook/",
+      "note": "Open university-level African history and development textbook, with readings, data and chapter questions."
+    },
+    {
+      "name": "African philosophy & technology · scholarly reading",
+      "url": "https://link.springer.com/book/10.1007/978-3-031-62979-2",
+      "note": "2024 scholarly book on African philosophy of technology and indigenous innovation; full-text access may be restricted."
+    },
+    {
+      "name": "African industrial design · Ubuntu perspectives",
+      "url": "https://doi.org/10.4324/9781003270249",
+      "note": "2024 research on African industrial design, Ubuntu philosophy and sustainable design; check chapter licences."
+    },
+    {
+      "name": "Engineering OER · University of Lagos",
+      "url": "https://library.unilag.edu.ng/oer-engineering.html",
+      "note": "Open engineering textbooks, code, simulation datasets and design handbooks."
     }
   ],
   "policy": {

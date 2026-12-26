@@ -227,7 +227,15 @@ function play(key){
   const [r,i]=key.split(':').map(Number),m=cine.rows[r].items[i];
   if(m.concept){const p=$('hb-player');clearInterval(reelTimer);p.innerHTML='<article class="cn-concept"><img src="'+esc(m.art||'assets/cinema/shamayim.jpg')+'" alt=""><span>BARANGEL ORIGINAL · IN DEVELOPMENT</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.synopsis||m.note)+'</p><small>This is an original story concept, not a completed or released film.</small><button type="button" class="hb-btn" data-hb-about="Develop the screenplay, characters, scene plan and production brief for the barAngel original film: '+esc(m.title)+'. Keep the lead as a fictional barAngel character and mark all generated scenes as concept artwork until approved.">Develop with Wonder</button><button type="button" class="hb-btn" data-hb-close>Close</button></article>';p.scrollIntoView({behavior:'smooth',block:'start'});return;}
   const src=m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':m.blender?'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1':'';
-  if(!src){BW.toast&&BW.toast('This title has no playable source yet.');return;}show(src,m.title,m.note,m.source);
+  if(src){show(src,m.title,m.note,m.source);return;}
+  /* Route non-YouTube catalogue records through the same in-app player used by Wonder Media. */
+  if(BW.universalPlayer&&typeof BW.universalPlayer.open==='function'&&BW.universalPlayer.embedFor(m)){
+    BW.universalPlayer.open({...m,topic:m.genre||'Cinema & learning'});return;
+  }
+  if(m.url||m.embed_url){
+    if(BW.browser&&typeof BW.browser.open==='function'){BW.browser.open(m.url||m.embed_url,m.title||'Cinema source');return;}
+  }
+  BW.toast&&BW.toast('This title has no verified playable source yet.');
 }
 function watch(id){show('https://archive.org/embed/'+encodeURIComponent(id),id.replace(/[_-]+/g,' '),'Internet Archive')}
 function trailer(){

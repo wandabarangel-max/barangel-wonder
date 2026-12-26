@@ -62,11 +62,29 @@ class CanonMediaExpansionTests(unittest.TestCase):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("'./data/barangel_course_catalog.json'", sw)
-        self.assertIn("bw-v132", sw)
-        self.assertIn("barangel-media-network.js?v=25", index)
+        self.assertIn("bw-v133", sw)
+        self.assertIn("barangel-media-network.js?v=26", index)
         self.assertIn("barangel-library.js?v=7", index)
         self.assertIn("app.js?v=12", index)
 
+
+    def test_reading_room_covers_african_knowledge_and_opens_inside_wonder(self):
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        self.assertIn("African Digital Library", media)
+        self.assertIn("African Industrial Design Practice: Ubuntu Perspectives", media)
+        self.assertIn("data-ba-media-open-site", media)
+        self.assertIn("uniqueBooks", media)
+        self.assertIn("Research libraries", media)
+        self.assertIn("African philosophy", media)
+
+    def test_media_hub_and_content_scripts_keep_their_existing_routes(self):
+        media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
+        tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        content = (ROOT / "barangel-content.js").read_text(encoding="utf-8")
+        self.assertIn("BW.views.mediahub =", media)
+        self.assertIn("const previous = BW.views.mediahub", tv)
+        self.assertIn("data-ba-open-wonder-tv", tv)
+        self.assertIn("BW.views.channels=", content)
 
 if __name__ == "__main__":
     unittest.main()
