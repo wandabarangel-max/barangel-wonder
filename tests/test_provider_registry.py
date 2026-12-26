@@ -70,5 +70,18 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
             self.assertEqual(apis.rank_candidates(records), records)
 
 
+    def test_kling_and_veo_video_engines_are_available_as_additive_defaults(self):
+        with patch.object(apis.store, "read_json", return_value=None), \
+             patch.object(apis.store, "gh_get_json", return_value=None):
+            records = apis.registry()
+        kling = next(item for item in records if item["id"] == "fal-kling-45")
+        veo = next(item for item in records if item["id"] == "fal-veo-31-fast")
+        self.assertEqual(kling["adapter"], "fal_video")
+        self.assertEqual(kling["extra"]["max_duration"], 45)
+        self.assertEqual(kling["extra"]["image_field"], "start_image_url")
+        self.assertEqual(veo["extra"]["max_duration"], 8)
+        self.assertEqual(apis.capabilities(kling), ["text-to-video", "image-to-video"])
+
+
 if __name__ == "__main__":
     unittest.main()
