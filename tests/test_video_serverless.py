@@ -53,6 +53,31 @@ class VideoServerlessTests(unittest.TestCase):
              patch.object(vs, "_json_response", return_value={"request_id": "req-1"}):
             self.assertEqual(vs._submit(REC, "prompt", None, __import__("time").monotonic() + 20), {"id": "req-1"})
 
+
+    def test_bigmodel_task_id_and_succeed_status_are_supported(self):
+        rec = dict(REC, id="bigmodel-cogvideox-flash", base_url="https://open.bigmodel.cn/api/paas/v4",
+                   key_env="BIGMODEL_KEY")
+        with patch.dict(os.environ, {"BIGMODEL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret"}), \
+             patch.object(vs, "_json_response", return_value={"task_id": "task-big"}):
+            self.assertEqual(vs._submit(rec, "cinematic city", None,
+                                       __import__("time").monotonic() + 20), {"id": "task-big"})
+        with patch.object(vs, "_json_response", return_value={
+                "task_status": "succeed",
+                "video_result": {"url": "https://cdn.test/bigmodel.mp4"}}):
+            state, url = vs._check(rec, {"id": "task-big"})
+        self.assertEqual((state, url), ("done", "https://cdn.test/bigmodel.mp4"))
+
+    def test_agnes_image_to_video_submits_reference_image(self):
+        rec = {"id": "agnes-video", "name": "Agnes", "adapter": "agnes_video",
+               "model": "agnes-video-2.5-flash", "base_url": "https://apihub.agnes-ai.com/v1",
+               "key_env": "AGNES_KEY", "extra": {"poll_url": "https://apihub.agnes-ai.com/agnesapi"}}
+        with patch.object(vs, "_json_response", return_value={"video_id": "agnes-task"}) as request:
+            task = vs._submit(rec, "animate the reference", "https://cdn.test/ref.jpg",
+                              __import__("time").monotonic() + 20)
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["image_url"], "https://cdn.test/ref.jpg")
+        self.assertEqual(task, {"id": "agnes-task"})
+
     def test_polling_exception_is_retryable(self):
         with patch.object(vs, "_unpack", return_value={"p": "zai-video", "task": {"id": "1"}, "t": 1}), \
              patch.object(vs.apis, "registry", return_value=[REC]), \
