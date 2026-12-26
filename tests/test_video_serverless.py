@@ -68,6 +68,15 @@ class VideoServerlessTests(unittest.TestCase):
             vs._safe_poll_url("https://attacker.test/steal", "queue.fal.run")
 
 
+    def test_long_duration_jobs_try_kling_before_short_clip_providers(self):
+        records = [
+            {"id": "modelscope", "adapter": "modelscope_video", "extra": {"duration": 8}},
+            {"id": "veo", "adapter": "fal_video", "extra": {"max_duration": 8}},
+            {"id": "kling", "adapter": "fal_video", "extra": {"max_duration": 45}},
+        ]
+        ordered = vs._ordered_candidates(records, 20)
+        self.assertEqual([item["id"] for item in ordered], ["kling", "modelscope", "veo"])
+
     def test_fal_kling_submit_passes_start_frame_and_duration(self):
         rec = {"id": "fal-kling-45", "name": "Kling 4.5", "adapter": "fal_video",
                "model": "kling/v4.5-preview/text-to-video", "base_url": "https://queue.fal.run",
