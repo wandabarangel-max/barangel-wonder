@@ -155,7 +155,8 @@ DEFAULT_APIS = [
        extra={"i2v_model": "wan-video/wan-2.2-i2v-fast"}, note="text->video + image->video"),
     _a("pollinations-video", "Pollinations Video", "video", "pollinations_video",
        "https://gen.pollinations.ai", "alibaba/wan-2.2-fast", "POLLINATIONS_KEY",
-       note="Text-to-video MP4; API key and available balance/credits required; not guaranteed free"),
+       extra={"max_duration": 15, "duration": 5},
+       note="Text-to-video MP4 up to 15 seconds; API key and available balance/credits required; not guaranteed free"),
     # -------------------------------------------------- SPEECH-TO-TEXT ----
     _a("groq-stt", "Groq Whisper", "stt", "groq_stt", "https://api.groq.com/openai/v1",
        "whisper-large-v3-turbo", "GROQ_KEY", note="voice notes -> text"),
