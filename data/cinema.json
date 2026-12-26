@@ -1331,6 +1331,126 @@
           "synopsis": "A first-person presentation of the flat-earth movement's case. Treat it as a primary source for the viewpoint, then compare each claim against repeatable measurements and competing predictions."
         }
       ]
+    },
+    {
+      "name": "Animated cinema · African futures, Blender open movies & visual storytelling",
+      "items": [
+        {
+          "yt": "CHrDUcGGs14",
+          "title": "Kizazi Moto: Generation Fire",
+          "year": 2023,
+          "genre": "African Afrofuturist animated sci-fi anthology",
+          "note": "10 animated shorts by creators from Egypt, Kenya, Nigeria, South Africa, Uganda and Zimbabwe · official Disney+ trailer",
+          "poster": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+          "source": "https://press.disneyplus.com/media-kits/kizazi-moto-generation-fire",
+          "url": "https://www.youtube.com/watch?v=CHrDUcGGs14",
+          "watchUrl": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+          "kind": "feature_animation_series",
+          "availability": "Full anthology on Disney+ where available; subscription and regional catalogue vary",
+          "synopsis": "Ten African science-fiction and fantasy shorts imagining futures shaped by African histories and cultures. Includes Herderboy (Uganda), Moremi (Nigeria), Enkai (Kenya), Mkhuzi: The Spirit Racer (South Africa), and stories from Egypt and Zimbabwe."
+        },
+        {
+          "yt": "u9Ij-c29dxI",
+          "title": "Wing It! · Blender Open Movie",
+          "year": 2023,
+          "genre": "3D animated short · engineering comedy",
+          "note": "Blender Studio · 3 min 58 sec · official open movie",
+          "poster": "https://studio.blender.org/files/cache/d6/29/d6298873b2276dfed0c00955dd01904b.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=u9Ij-c29dxI",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production materials and licensing on Blender Studio",
+          "synopsis": "An engineer and an enthusiastic wannabe pilot are launched into the air in an out-of-control shuttle. Great for visual storytelling, mechanical design and animation production study."
+        },
+        {
+          "yt": "UXqq0ZvbOnk",
+          "title": "CHARGE · Blender Open Movie",
+          "year": 2022,
+          "genre": "3D animated science-fiction short · energy technology",
+          "note": "Blender Studio · 4 min 23 sec · official open movie",
+          "poster": "https://i.ytimg.com/vi/UXqq0ZvbOnk/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=UXqq0ZvbOnk",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production files and licence details at Blender Studio",
+          "synopsis": "In an energy-scarce future, an older man protects his last energy cell from scavengers. A compact sci-fi film with strong energy-storage and visual-design themes."
+        },
+        {
+          "yt": "_cMxraX_5RE",
+          "title": "Sprite Fright · Blender Open Movie",
+          "year": 2021,
+          "genre": "3D animated short · horror comedy",
+          "note": "Blender Studio · 10 min 30 sec · official open movie",
+          "poster": "https://i.ytimg.com/vi/_cMxraX_5RE/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=_cMxraX_5RE",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production assets and licence details at Blender Studio",
+          "synopsis": "A group of teenagers enters a forest and meets unusual mushroom creatures. Useful for studying character animation, environment art, lighting and production pipelines."
+        },
+        {
+          "yt": "PVGeM4OdABA",
+          "title": "Coffee Run · Blender Open Movie",
+          "year": 2020,
+          "genre": "2D/3D animated short · visual storytelling",
+          "note": "Blender Studio · 3 min 4 sec · official open movie",
+          "poster": "https://studio.blender.org/files/cache/12/ca/12ca22ba0d7c0eb8659e2ae75d352d2a.jpg",
+          "source": "https://www.blender.org/press/coffee-run-open-movie/",
+          "url": "https://www.youtube.com/watch?v=PVGeM4OdABA",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; production files and licence details at Blender Studio",
+          "synopsis": "A young woman runs through memories of a past relationship. A concise case study in stylized animation, EEVEE rendering and visual transitions."
+        },
+        {
+          "yt": "WhWc3b3KhnY",
+          "title": "Spring · Blender Open Movie",
+          "year": 2019,
+          "genre": "3D animated fantasy short",
+          "note": "Blender Studio · 7 min 44 sec · Creative Commons Attribution 4.0",
+          "poster": "https://i.ytimg.com/vi/WhWc3b3KhnY/maxresdefault.jpg",
+          "source": "https://studio.blender.org/projects/spring/pages/about/",
+          "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+          "kind": "full_animation",
+          "availability": "Free official upload; CC BY 4.0 as specified by Blender Studio",
+          "synopsis": "A shepherd girl and her dog encounter ancient spirits in a story about the cycle of life. A strong example of environment art, rigging, lighting and visual effects."
+        },
+        {
+          "yt": "mNOzP0pADL4",
+          "title": "Agent 327: Operation Barbershop · Blender Open Movie",
+          "year": 2017,
+          "genre": "3D animated action-comedy short",
+          "note": "Blender Studio · official animation test",
+          "poster": "https://i.ytimg.com/vi/mNOzP0pADL4/maxresdefault.jpg",
+          "source": "https://studio.blender.org/films/",
+          "url": "https://www.youtube.com/watch?v=mNOzP0pADL4",
+          "kind": "full_animation",
+          "availability": "Free official Blender Studio upload; check project licence for reuse",
+          "synopsis": "A spy mission unfolds inside a barbershop. Study camera movement, character performance, stylized rendering and action staging."
+        },
+        {
+          "title": "Herderboy · Kizazi Moto: Generation Fire",
+          "year": 2023,
+          "genre": "Ugandan Afrofuturist animation",
+          "note": "Animated short by Ugandan creator Raymond Malinga · part of the 10-film Kizazi Moto anthology",
+          "poster": "https://lumiere-a.akamaihd.net/v1/images/kizazi_moto_portrait_jpg_fd95ab3b.jpeg?region=0%2C417%2C1350%2C1347",
+          "source": "https://press.disneyplus.com/media-kits/kizazi-moto-generation-fire",
+          "url": "https://www.disneyplus.com/whats-on/entity-cf145e80-7c60-4d21-881b-dc48e46c9807",
+          "kind": "feature_animation",
+          "availability": "Disney+ subscription where available",
+          "synopsis": "One of the African-created shorts in Kizazi Moto, directed by Raymond Malinga of Uganda. The anthology brings African futuristic stories into premium animated science fiction."
+        },
+        {
+          "title": "Malika: Warrior Queen · Animated short",
+          "year": 2019,
+          "genre": "Nigerian historical fantasy animation",
+          "note": "15 min · YouNeek Studios / Anthill Studios · official project and access information",
+          "source": "https://youneekstudios.com/film-tv/",
+          "url": "https://youneekstudios.com/film-tv/",
+          "kind": "short_animation",
+          "availability": "Check official filmmaker page for current viewing access",
+          "synopsis": "A historical fantasy set in 15th-century West Africa, inspired by Queen Amina of Zazzau and animated by Nigerian studio Anthill."
+        }
+      ]
     }
   ],
   "reel": [
