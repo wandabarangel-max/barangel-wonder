@@ -68,5 +68,68 @@
     "kind": "Free API research index",
     "status": "Directory, not an API provider.",
     "note": "Provider terms change; do not assume a listed API is permanently free."
+  },
+  {
+    "name": "fal.ai Video APIs (Kling 4.5 / Veo 3.1 / LTX)",
+    "url": "https://fal.ai/kling-4.5",
+    "kind": "Hosted video generation API",
+    "status": "Paid per generated second; account trial credits may vary and are not guaranteed.",
+    "note": "Kling 4.5 supports up to 45 seconds per generation. Veo 3.1 supports up to 8 seconds per generation. Wonder integration uses the owner's FAL_KEY; long films are assembled from shots."
+  },
+  {
+    "name": "Kling AI Studio",
+    "url": "https://kling.ai/",
+    "kind": "Hosted video creation website",
+    "status": "Selected free account features may be available; credits, model access, and watermark rules vary.",
+    "note": "Use the official web studio when API access is unavailable. API integration is provided through fal.ai in Wonder."
+  },
+  {
+    "name": "Google Flow",
+    "url": "https://labs.google/fx/tools/flow",
+    "kind": "Hosted AI filmmaking workspace",
+    "status": "Access and free credits depend on account and region; not a general-purpose free API.",
+    "note": "Useful for storyboards and experimenting with Veo-based film sequences; no API keyless embedding into Wonder."
+  },
+  {
+    "name": "Google Nano Banana 2.1 via fal.ai",
+    "url": "https://fal.ai/models/google/nano-banana-2.1/api",
+    "kind": "Image generation and editing API",
+    "status": "Paid per image; no guaranteed free production API.",
+    "note": "Up to 4K, flexible aspect ratios and reference editing through a separate endpoint. Integrated into Wonder using FAL_KEY."
+  },
+  {
+    "name": "PixVerse",
+    "url": "https://app.pixverse.ai/subscribe",
+    "kind": "External AI video creation website",
+    "status": "Basic web plan currently lists 60 initial credits and 30 daily credits; limited 540p output with watermark. API access is separate.",
+    "note": "Free-credit option for short-clip experiments; external studio link, not a free in-app API."
+  },
+  {
+    "name": "Runway",
+    "url": "https://runwayml.com/",
+    "kind": "External AI video creation website",
+    "status": "Limited free/trial access depends on current plan and account; API generation is paid.",
+    "note": "External studio link only unless the owner configures a paid API account."
+  },
+  {
+    "name": "Pika",
+    "url": "https://pika.art/pricing",
+    "kind": "External AI video creation website",
+    "status": "Free account includes access to models but no monthly generation credits; credits must be purchased to generate.",
+    "note": "Listed transparently as a credit-based external option, not described as free video generation."
+  },
+  {
+    "name": "Vidu AI",
+    "url": "https://www.vidu.com/pricing",
+    "kind": "External AI video creation website",
+    "status": "Official pricing page lists a $0 Free plan. Exact generation credits, watermarks and commercial rights depend on current account/model terms.",
+    "note": "Supports short 3–16 second generations on paid tiers; useful for free-tier experiments. No official public API key is included by the consumer free plan."
+  },
+  {
+    "name": "Hailuo AI / MiniMax",
+    "url": "https://hailuoai.video/",
+    "kind": "External AI video creation website",
+    "status": "Reported one-time trial credits rather than recurring monthly free credits; amounts and expiry can change. Verify the offer in the official account before relying on it.",
+    "note": "Short cinematic clips. API access and consumer-site trial credits are separate; do not assume the trial can be used through Wonder."
   }
 ]

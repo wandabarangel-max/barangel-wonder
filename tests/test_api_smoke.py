@@ -27,6 +27,13 @@ class WonderApiSmokeTests(unittest.TestCase):
         self.assertTrue(data["ok"])
         self.assertIsInstance(data["time"], int)
 
+    def test_video_route_passes_requested_duration_to_router(self):
+        from unittest.mock import patch
+        with patch.object(wonder_app.video, "start", return_value={"id": "test-job"}) as start:
+            response = self.client.post("/api/video", json={"prompt": "A cinematic African city", "duration": 20})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(start.call_args.args[3], 20)
+
     def test_public_github_repository_search_uses_public_api(self):
         from unittest.mock import patch
         class FakeResponse:

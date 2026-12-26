@@ -39,16 +39,21 @@ def zai_video(rec, prompt, image_url, job):
         body["image_url"] = image_url
     body.update(rec.get("extra") or {})
     j = check(http("POST", base + "/videos/generations", headers=bearer(rec), json=body)).json()
-    tid = j.get("id") or j.get("request_id")
+    tid = j.get("id") or j.get("request_id") or j.get("task_id")
     if not tid:
         raise ProviderError("no task id: " + str(j)[:200])
 
     def step():
         r = check(http("GET", f"{base}/async-result/{tid}", headers=bearer(rec))).json()
-        st = str(r.get("task_status", "")).upper()
-        if st == "SUCCESS":
+        st = str(r.get("task_status") or r.get("status") or "").upper()
+        if st in ("SUCCESS", "SUCCEED", "COMPLETED"):
             vr = r.get("video_result") or []
-            url = (vr[0].get("url") if vr else None) or first_url(r, (".mp4",))
+            if isinstance(vr, dict):
+                vr = [vr]
+            output = r.get("output") or {}
+            url = ((vr[0].get("url") if vr and isinstance(vr[0], dict) else None)
+                   or (output.get("url") if isinstance(output, dict) else None)
+                   or first_url(r, (".mp4",)))
             if not url:
                 raise ProviderError("finished without a video url")
             return True, url
@@ -60,11 +65,11 @@ def zai_video(rec, prompt, image_url, job):
 
 
 def agnes_video(rec, prompt, image_url, job):
-    if image_url:
-        raise Unsupported("Agnes image->video fields are not documented")
     extra = dict(rec.get("extra") or {})
     poll_url = extra.pop("poll_url", None) or resolve_base(rec).rsplit("/v1", 1)[0] + "/agnesapi"
     body = {"model": rec["model"], "prompt": prompt}
+    if image_url:
+        body["image_url"] = image_url
     body.update(extra.pop("body", {}) or {})
     j = check(http("POST", resolve_base(rec) + "/videos", headers=bearer(rec), json=body)).json()
     vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")
@@ -95,7 +100,15 @@ def fal_video(rec, prompt, image, job):
     h = {"Authorization": "Key " + key_of(rec)}
     body = {"prompt": prompt}
     if image:
-        body["image_url"] = image
+        body[extra.get("image_field") or "image_url"] = image
+    duration_field = extra.get("duration_field")
+    if duration_field and job.get("duration"):
+        maximum = int(extra.get("max_duration") or 45)
+        body[duration_field] = max(3, min(int(job["duration"]), maximum))
+    if extra.get("resolution"):
+        body["resolution"] = extra["resolution"]
+    if "audio" in extra:
+        body["audio"] = bool(extra["audio"])
     j = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body)).json()
     status_url, resp_url = j.get("status_url"), j.get("response_url")
     if not status_url or not resp_url:
@@ -121,7 +134,7 @@ def pollinations_video(rec, prompt, image, job):
     """Generate an MP4 via Pollinations and serve it through this backend."""
     if image:
         raise Unsupported("Pollinations image-to-video is not enabled in this adapter yet")
-    params = {"model": rec["model"], "duration": int((rec.get("extra") or {}).get("duration", 4))}
+    params = {"model": rec["model"], "duration": max(3, min(int(job.get("duration") or (rec.get("extra") or {}).get("duration", 5)), int((rec.get("extra") or {}).get("max_duration") or 5)))}
     r = check(http("GET", resolve_base(rec) + "/video/" + quote(prompt, safe=""),
                    headers=bearer(rec), params=params, timeout=(20, MAX_WAIT)))
     mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
@@ -144,7 +157,7 @@ def modelscope_video(rec, prompt, image_url, job):
         "model": model,
         "prompt": prompt,
         "size": str(extra.get("size") or "768x1280"),
-        "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+        "duration": max(2, min(int(job.get("duration") or extra.get("duration", 3)), 8)),
         "steps": max(8, min(int(extra.get("steps", 20)), 30)),
         "guidance": float(extra.get("guidance", 7.0))
     }
@@ -208,11 +221,21 @@ ADAPTERS = {"modelscope_video": modelscope_video, "zai_video": zai_video, "agnes
 
 
 # ------------------------------------------------------------------ jobs ----
+def _ordered_candidates(records, duration):
+    """Prefer providers that can honour long requested clips; retain normal fallback order otherwise."""
+    if int(duration or 5) > 8:
+        def max_length(rec):
+            extra = rec.get("extra") or {}
+            return int(extra.get("max_duration") or (8 if rec.get("adapter") == "modelscope_video" else 0))
+        return sorted(records, key=max_length, reverse=True)
+    return records
+
+
 def _run(jid, prompt, image, public_base):
     job = JOBS[jid]
     job["public_base"] = public_base.rstrip("/")
     job["status"] = "running"
-    cands = apis.rank_candidates([r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS])
+    cands = _ordered_candidates(apis.rank_candidates([r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS]), job.get("duration", 5))
     if not cands:
         job.update(status="failed", error="No video provider is ready"
                    + (" for image->video (needs Z.AI, fal.ai or Replicate)" if image else "")
@@ -246,15 +269,16 @@ def _run(jid, prompt, image, public_base):
                "and supports the selected text-to-video or image-to-video mode."))
 
 
-def start(prompt, image, public_base):
+def start(prompt, image, public_base, duration=5):
+    duration = max(3, min(int(duration or 5), 45))
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image, public_base)
+        return video_serverless.start(prompt, image, public_base, duration)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
     jid = uuid.uuid4().hex[:12]
     JOBS[jid] = {"id": jid, "status": "queued", "created": now, "provider": "", "tried": [],
-                 "url": None, "error": None}
+                 "url": None, "error": None, "duration": duration}
     threading.Thread(target=_run, args=(jid, prompt, image, public_base), daemon=True).start()
     return jid
 

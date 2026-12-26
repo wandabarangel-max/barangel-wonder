@@ -2,7 +2,7 @@
 (function () {
   const BW = window.BW, $ = BW.$, esc = BW.esc;
   const ASPECTS = ['1:1', '16:9', '9:16', '4:3'];
-  const S = { tab: 'image', aspect: '1:1', ref: null, refs: [], imagePrompt: '', imageWorkflow: 'team', busy: false, plan: null, scenes: [], idea: '', n: 3, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
+  const S = { tab: 'image', aspect: '1:1', ref: null, refs: [], imagePrompt: '', imageWorkflow: 'team', busy: false, plan: null, scenes: [], idea: '', n: 3, runtime: 20, imageStyle: localStorage.getItem('bw_image_style') || 'cinematic' };
 
   function refBox(id) {
     return `<label class="f">Reference image (optional)</label>
@@ -224,7 +224,7 @@
   function imageTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Image Studio</h3><p>Develop visual concepts, product renders, engineering illustrations and cinematic scenes.</p></div><span class="iw-engine-mark">IMAGE</span></div>
       <div class="iw-layout"><section class="iw-panel"><label class="f">Describe what you want to create</label><textarea id="s-p" rows="5" placeholder="Describe the subject, environment, composition, lighting, materials and visual details…">${esc(S.imagePrompt || '')}</textarea>
-      <label class="f">Creative workflow</label><select id="s-team-mode"><option value="team" ${S.imageWorkflow !== 'direct' ? 'selected' : ''}>Coordinated AI team (recommended)</option><option value="direct" ${S.imageWorkflow === 'direct' ? 'selected' : ''}>Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
+      <label class="f">Clip duration</label><select id="s-duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds (supported engines only)</option></select><label class="f">Creative workflow</label><select id="s-team-mode"><option value="team" ${S.imageWorkflow !== 'direct' ? 'selected' : ''}>Coordinated AI team (recommended)</option><option value="direct" ${S.imageWorkflow === 'direct' ? 'selected' : ''}>Direct prompt to media model</option></select><label class="f">Visual direction</label><select id="s-style"><option value="cinematic" ${S.imageStyle==='cinematic'?'selected':''}>Cinematic realism</option><option value="photoreal" ${S.imageStyle==='photoreal'?'selected':''}>Photorealistic</option><option value="technical" ${S.imageStyle==='technical'?'selected':''}>Technical illustration</option><option value="blueprint" ${S.imageStyle==='blueprint'?'selected':''}>Engineering blueprint</option><option value="product" ${S.imageStyle==='product'?'selected':''}>Product render</option><option value="afrofuturist" ${S.imageStyle==='afrofuturist'?'selected':''}>African futurist</option><option value="concept" ${S.imageStyle==='concept'?'selected':''}>Concept art</option></select>
       ${multiRefBox()}<label class="f">Image proportions</label>${ratio()}
       <div class="btns"><button class="btn sm pur" id="s-visual-lab">✦ Visual Learning Lab</button><button class="btn gold" id="s-go">${BW.icon('image', 18)} ${S.refs.length ? 'Combine references & generate' : 'Generate image'}</button><button class="btn sm" id="s-prompt-help">Improve prompt with Wonder AI</button></div>
       <p class="mut iw-hint">Generation uses image providers configured on the Wonder AI backend. This status checks configuration only; a provider is confirmed working only after a generation request succeeds.</p></section>
@@ -248,7 +248,8 @@
     try {
       const j=await BW.api('/api/status',{timeout:20000}), rows=(j.providers&&j.providers.image)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No image provider is listed. Configure one in Admin → API Manager.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
+      const ready=rows.filter(p=>p.ready&&p.enabled).length;
+      box.innerHTML='<p class="mut">'+ready+'/'+rows.length+' image engines ready. '+(ready?'Ready providers are available for generation.':'Connect an API key or cloud account in Admin → API Manager; enabled does not mean credentials are configured.')+'</p><div class="btns"><a class="btn sm" href="admin.html">Connect image APIs · API Manager</a></div>'+rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Image model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs setup':'Disabled'))+'</strong></div>').join('');
     } catch(e) { box.innerHTML='<p class="mut">Backend status is unavailable. Check More → Connect and the backend connection.</p>'; }
   }
   async function refreshImageGallery(root) {
@@ -287,9 +288,9 @@
   /* ---------- video ---------- */
   function videoTab(root) {
     root.innerHTML = `<div class="iw-banner"><div><span class="iw-kicker">barAngel CREATION WORKSPACE</span><h3>Video Studio</h3><p>Create motion from a text description or a reference image.</p></div><span class="iw-engine-mark">VIDEO</span></div>
-      <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea><label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to video model</option></select><p class="mut iw-hint">Coordinated team: Motion Director plans the opening frame and movement. Without a reference image, Wonder creates a keyframe first, then passes it to a compatible image-to-video model.</p>
+      <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea><label class="f">Clip duration</label><select id="s-duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds (supported engines only)</option></select><label class="f">Creative workflow</label><select id="s-team-mode"><option value="team">Coordinated AI team (recommended)</option><option value="direct">Direct prompt to video model</option></select><p class="mut iw-hint">Coordinated team: Motion Director plans the opening frame and movement. Without a reference image, Wonder creates a keyframe first, then passes it to a compatible image-to-video model.</p>
       ${refBox('s-vid')}<div class="btns"><button class="btn gold" id="s-go">${BW.icon('film', 18)} ${S.ref ? 'Image to video' : 'Text to video'}</button><button class="btn sm" id="s-video-refresh">Check video engines</button></div>
-      <p class="mut" style="font-size:.8rem;margin-top:8px">Video generation depends on a configured provider and can take several minutes. Keep this screen open while the job runs.</p><div id="s-video-engine" class="mut">Checking available video providers…</div></section><div id="s-out"></div>`;
+      <p class="mut" style="font-size:.8rem;margin-top:8px">Video generation depends on a configured provider and can take several minutes. Keep this screen open while the job runs.</p><div id="s-video-engine" class="mut">Checking available video providers…</div><div class="iw-panel"><b>External video studios with free-credit or trial access</b><p class="mut">These open their own websites; they are not silently treated as free APIs inside Wonder. Credits and country availability vary.</p><p><a href="https://app.pixverse.ai/" target="_blank" rel="noopener">PixVerse · daily free credits</a> · <a href="https://www.vidu.com/" target="_blank" rel="noopener">Vidu · free tier</a> · <a href="https://hailuoai.video/" target="_blank" rel="noopener">Hailuo · trial credits</a> · <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow · 50 daily credits where supported</a> · <a href="https://kling.ai/" target="_blank" rel="noopener">Kling AI Studio</a> · <a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a> · <a href="https://pika.art/" target="_blank" rel="noopener">Pika · credits required to generate</a></p></div></section><div id="s-out"></div>`;
     refreshVideoEngine(root);$('#s-video-refresh',root).onclick=()=>refreshVideoEngine(root);
   }
   async function refreshVideoEngine(root) {
@@ -297,8 +298,18 @@
     try{
       const j=await BW.api('/api/status',{timeout:25000}),rows=(j.providers&&j.providers.video)||[];
       if(!rows.length){box.innerHTML='<p class="mut">No video provider is listed by the backend. Check the backend connection and deployment.</p>';return;}
-      box.innerHTML=rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
+      const ready=rows.filter(p=>p.ready&&p.enabled).length;
+      box.innerHTML='<p class="mut">'+ready+'/'+rows.length+' video engines ready. '+(ready?'Ready providers can generate clips.':'No in-app video provider is configured yet. Connect a key in Admin → API Manager; long clips prioritise engines with declared duration support.')+'</p>'+rows.map(p=>'<div class="iw-provider"><span class="iw-provider-dot '+(p.ready&&p.enabled?'ready':'')+'"></span><span><b>'+esc(p.name)+'</b><small class="mut">'+esc(p.model||'Video model')+' · '+(p.capabilities||[]).join(' + ')+(p.max_duration?' · up to '+p.max_duration+'s':'')+(p.note?' · '+esc(p.note):'')+' · '+(p.enabled?'enabled':'disabled')+'</small></span><strong class="'+(p.ready&&p.enabled?'ok':'mut')+'">'+(p.ready&&p.enabled?'Ready':(p.enabled?'Needs API key':'Disabled'))+'</strong></div>').join('')+'<p class="mut">Image-to-video requires a compatible provider. Text-to-video may work even when image-to-video is unavailable.</p><div class="btns"><a class="btn sm" href="admin.html">Connect more APIs · API Manager</a></div>';
     }catch(e){box.innerHTML='<p class="mut">Cannot reach video status. '+esc(BW.explain(e))+'</p>';}
+  }
+  async function measuredDuration(blob) {
+    const url = URL.createObjectURL(blob);
+    return new Promise(resolve => {
+      const video = document.createElement('video'); video.preload = 'metadata';
+      video.onloadedmetadata = () => { const duration = Number.isFinite(video.duration) ? video.duration : 0; URL.revokeObjectURL(url); resolve(duration); };
+      video.onerror = () => { URL.revokeObjectURL(url); resolve(0); };
+      video.src = url;
+    });
   }
   async function videoGo(root) {
     const prompt = $('#s-p', root).value.trim(); if (!prompt && !S.ref) return BW.toast('Describe the video or add an image');
@@ -316,8 +327,10 @@
       }
       const finalPrompt=brief.motion_prompt+(brief.continuity_anchor?' Continuity: '+brief.continuity_anchor:'')+(brief.avoid?' Avoid: '+brief.avoid:'');
       const st=$('#s-st',out);if(st)st.textContent='Video generation model is animating the approved keyframe…';
-      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
-      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
+      const requestedDuration = Number($('#s-duration',root)?.value||5);
+      const r = await BW.gen.video({ prompt:finalPrompt, image:reference, duration:requestedDuration, onProgress: j => { const st=$('#s-st',out);if(st)st.innerHTML='<span class="spin"></span> '+esc(j.status||'working')+' · '+esc(j.provider||'Selecting provider')+(j.elapsed?' · '+Math.floor(j.elapsed/60)+'m '+(j.elapsed%60)+'s':'');const bar=$('#s-bar',out);if(bar)bar.style.width=j.status==='done'?'100%':(j.status==='queued'?'18%':'55%'); } });
+      const actualDuration = await measuredDuration(r.blob);
+      out.innerHTML = '<div class="card">' + resultHTML('video', null, r.provider) + '</div><p class="mut">Requested: ' + requestedDuration + 's · Actual clip: ' + (actualDuration ? actualDuration.toFixed(1)+'s' : 'not measurable') + ' · Workflow: ' + esc(coordinated?'Motion Director → image keyframe → image-to-video model':'Direct prompt → video model') + ' · ' + esc(brief.visual_intent||'') + '</p>';
       await showResult(out.querySelector('.card'), r.blob, 'video', finalPrompt, r.provider);
     } catch (e) { out.innerHTML = '<div class="banner bad"><b>Video generation did not complete.</b><p>' + esc(BW.explain(e)) + '</p><p class="mut">Check the Video Studio engine list above. A provider marked “Needs API key” or “Disabled” cannot generate. If a running job disappears, the backend may have restarted.</p><button class="btn sm" id="s-video-retry">Retry video</button> <button class="btn sm gold" data-hb-free>Use the free movie maker</button></div>';const retry=$('#s-video-retry',out);if(retry)retry.onclick=()=>videoGo(root); }
   }
@@ -327,16 +340,16 @@
     const hasSaved = !!localStorage.getItem('bw_movie_project_v1');
     root.innerHTML = `<div class="banner">Build a film scene by scene: plan the story, create consistent storyboards, generate short clips, preview the reel and export an MP4. Your project can be resumed on this device.</div>
       <label class="f">Your story idea</label><textarea id="m-idea" rows="3" placeholder="In Mbale, a young engineer builds a robot that helps farmers">${esc(S.idea || '')}</textarea>
-      <label class="f">Scenes</label><div class="chipbar">${[2, 3, 4].map(n => `<button class="chip ${n === (S.n || 3) ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+      <label class="f">Target film length</label><select id="m-runtime"><option value="20">20-second short film · 2 scenes</option><option value="60">60-second short film · 6 scenes</option></select><p class="mut">Each scene is generated as a separate shot and assembled into one film. Final length depends on the connected engine and is measured after generation. Cost warning: if Kling 4.5 is enabled, its current 1080p list price is about $0.246/second — roughly $4.92 for a 20-second film or $14.76 for a 60-second film. It is optional; use the external free-credit studios or disable paid providers if you do not want paid generation. The video API currently allows six requests per hour; a six-scene film uses the full allowance, and retries also count.</p>
       <div class="btns"><button class="btn gold" id="m-plan">Plan the film</button><button class="btn" id="m-resume" ${hasSaved ? '' : 'disabled'}>Resume saved film</button></div><div id="m-out"></div>`;
     $('#m-resume', root).onclick = () => resumeMovieProject(root);
   }
   async function moviePlan(root) {
     const idea = $('#m-idea', root).value.trim(); if (!idea) return BW.toast('Write your story idea');
-    S.idea = idea; const out = $('#m-out', root), n = S.n || 3;
+    S.idea = idea; S.runtime = Number($('#m-runtime', root)?.value || S.runtime || 20); const n = S.runtime >= 60 ? 6 : 2; S.n = n; const out = $('#m-out', root);
     out.innerHTML = `<div class="card"><span class="spin"></span> Writing the plan…</div>`;
     try {
-      const txt = await BW.gen.text(`Idea: ${idea}\nReturn JSON exactly: {"title":"","logline":"","style":"","scenes":[{"title":"","narration":"","image_prompt":"","video_prompt":""}]} with ${n} scenes. Keep each character's look identical in every prompt. Each video_prompt describes about 10 seconds of motion.`, { mode: 'json', max: 1800 });
+      const txt = await BW.gen.text(`Create a production-ready barAngel edutainment short film. Idea: ${idea}\nTarget runtime: ${S.runtime} seconds. Return JSON exactly: {"title":"","logline":"","style":"","scenes":[{"title":"","narration":"","image_prompt":"","video_prompt":""}]} with exactly ${n} scenes. Each scene should target 10 seconds. The final film length must be measured from the generated clips and shown honestly; never claim the target runtime if the actual output is shorter. Keep the same fictional barAngel lead character, African-inspired wardrobe, face, proportions, colour palette and key props consistent across every scene. Blend an exciting story with a real educational idea or practical lesson. Give each scene a clear action, camera direction, sound cue and continuity note.`, { mode: 'json', max: 4200 });
       const plan = BW.parseJSON(txt);
       S.plan = plan; S.scenes = plan.scenes.slice(0, n).map(s => ({ ...s, img: null, vid: null, imgMediaId: null, vidMediaId: null }));
       saveMovieProject(); renderBoard(out);
@@ -345,11 +358,11 @@
   function saveMovieProject() {
     if (!S.plan || !S.scenes.length) return;
     const project = {
-      version: 1, savedAt: Date.now(), idea: S.idea, count: S.n || S.scenes.length,
+      version: 2, savedAt: Date.now(), idea: S.idea, count: S.n || S.scenes.length, runtime: S.runtime || 20,
       plan: S.plan,
       scenes: S.scenes.map(s => ({
         title: s.title, narration: s.narration, image_prompt: s.image_prompt, video_prompt: s.video_prompt,
-        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null
+        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null, durationSec: Number(s.durationSec)||0
       }))
     };
     try { localStorage.setItem('bw_movie_project_v1', JSON.stringify(project)); }
@@ -363,10 +376,10 @@
       const raw = localStorage.getItem('bw_movie_project_v1');
       if (!raw) throw new Error('No saved movie project was found on this device.');
       const project = JSON.parse(raw);
-      if (!project || project.version !== 1 || !project.plan || !Array.isArray(project.scenes)) {
+      if (!project || ![1, 2].includes(project.version) || !project.plan || !Array.isArray(project.scenes)) {
         throw new Error('The saved movie project is not in a supported format.');
       }
-      S.idea = project.idea || ''; S.n = project.count || project.scenes.length; S.plan = project.plan;
+      S.idea = project.idea || ''; S.n = project.count || project.scenes.length; S.runtime = project.runtime || (S.n >= 6 ? 60 : 20); S.plan = project.plan;
       S.scenes = [];
       for (const item of project.scenes) {
         const scene = { ...item, img: null, vid: null };
@@ -389,10 +402,10 @@
   }
 
   function renderBoard(out) {
-    out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">${esc(S.plan.style || '')}</small></div>
+    out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">Target: ${S.runtime || 20}s · generated so far: ${S.scenes.reduce((sum,scene)=>sum+(Number(scene.durationSec)||0),0).toFixed(1)}s · ${esc(S.plan.style || '')}</small></div>
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
         <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid" ${s.img ? '' : 'disabled'}>${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
-        <div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
+        <small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
       <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export WebM</button><button class="btn gold" id="m-export-mp4" ${S.scenes.filter(s => s.vid).length >= 2 ? "" : "disabled"}>Export MP4</button></div><div id="m-reelbox"></div>`;
     out.onclick = async e => {
       const b = e.target.closest('[data-a]'); const sc = e.target.closest('[data-s]');
@@ -415,11 +428,13 @@
   }
   async function clipScene(i, out) {
     const s = S.scenes[i]; if (!s.img) return;
-    BW.toast('Making clip ' + (i + 1) + ' - 1-4 minutes');
+    BW.toast('Generating scene ' + (i + 1) + ' of ' + S.scenes.length + '…');
     try {
       const b = await (await fetch(s.img)).blob();
-      const r = await BW.gen.video({ prompt: s.video_prompt, image: await BW.blobToDataURL(await BW.shrink(b, 1024)) });
+      const r = await BW.gen.video({ prompt: s.video_prompt, image: await BW.blobToDataURL(await BW.shrink(b, 1024)), duration: 10 });
       const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt: s.video_prompt, provider: r.provider });
+      const previewUrl = URL.createObjectURL(r.blob);
+      s.durationSec = await new Promise(resolve => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { const d = Number.isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(previewUrl); resolve(d); }; v.onerror = () => { URL.revokeObjectURL(previewUrl); resolve(0); }; v.src = previewUrl; });
       s.vidMediaId = saved.mediaId; s.vid = URL.createObjectURL(r.blob);
       saveMovieProject(); renderBoard(out);
     } catch (e) { BW.toast(BW.explain(e)); }
@@ -565,7 +580,7 @@
     const body = $('#st-body', root);
     if (S.tab === 'image') { imageTab(body); $('#s-go', body).onclick = () => imageGo(body); const multi=$('#s-multi-file',body); multi.onchange=async e=>{try{await addRefs(e.target.files);render();}catch(error){BW.toast('Could not add that reference image: '+(error.message||error));}}; $('#s-multi-preview',body).onclick=e=>{const b=e.target.closest('[data-ref-remove]');if(b){S.imagePrompt=$('#s-p',body)?.value||S.imagePrompt;S.imageWorkflow=$('#s-team-mode',body)?.value||S.imageWorkflow;S.refs.splice(Number(b.dataset.refRemove),1);render();}}; }
     if (S.tab === 'video') { videoTab(body); $('#s-go', body).onclick = () => videoGo(body); bindRef(body, 's-vid', render); }
-    if (S.tab === 'movie') { movieTab(body); body.insertAdjacentHTML('afterbegin', '<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch films, or play barAngel originals</span></button>'); $('#m-plan', body).onclick = () => moviePlan(body); body.onclick = e => { const n = e.target.closest('[data-n]'); if (n) { S.n = +n.dataset.n; render(); } }; }
+    if (S.tab === 'movie') { movieTab(body); body.insertAdjacentHTML('afterbegin', '<button type="button" class="hb-banner" data-go="movies"><b>Free Movies ▶</b><span>Search and watch films, or play barAngel originals</span></button>'); $('#m-plan', body).onclick = () => moviePlan(body); $('#m-runtime',body).value=String(S.runtime||20); $('#m-runtime',body).onchange=()=>{S.runtime=Number($('#m-runtime',body).value)||20;S.n=S.runtime>=60?6:2;}; }
     if (S.tab === 'assets') assetTab(body);
     if (S.tab === 'audio') audioTab(body);
     $$t(root);

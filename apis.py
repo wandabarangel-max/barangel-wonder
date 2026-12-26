@@ -113,6 +113,12 @@ DEFAULT_APIS = [
     _a("fal-image", "fal.ai FLUX", "image", "fal_image", "https://fal.run", "fal-ai/flux/schnell",
        "FAL_KEY", extra={"i2i_model": "fal-ai/flux/dev/image-to-image"},
        note="text->image + image->image (free trial credits)"),
+    _a("fal-nano-banana-21", "fal.ai Google Nano Banana 2.1", "image", "fal_queue_image", "https://queue.fal.run",
+       "google/nano-banana-2.1", "FAL_KEY",
+       extra={"i2i_model": "fal-ai/gemini-3.1-flash-image-preview/edit", "aspect_field": "aspect_ratio",
+              "image_field": "image_urls", "image_field_list": True, "resolution": "2K",
+              "output_format": "png", "num_images": 1},
+       note="Nano Banana 2.1 text-to-image; Gemini 3.1 Flash Image Preview reference-edit endpoint; up to 4K; paid; requires FAL_KEY"),
     _a("replicate-image", "Replicate FLUX", "image", "replicate_image", "https://api.replicate.com/v1",
        "black-forest-labs/flux-schnell", "REPLICATE_KEY"),
     _a("agnes-image", "Agnes Image", "image", "openai_image", "https://apihub.agnes-ai.com/v1",
@@ -131,23 +137,37 @@ DEFAULT_APIS = [
        note="text->video"),
     _a("zai-video", "Z.AI CogVideoX", "video", "zai_video", "https://api.z.ai/api/paas/v4",
        "cogvideox-flash", "ZAI_KEY", note="text->video + image->video, $0"),
+    _a("bigmodel-cogvideox-flash", "BigModel CogVideoX Flash", "video", "zai_video",
+       "https://open.bigmodel.cn/api/paas/v4", "cogvideox-flash", "BIGMODEL_KEY",
+       note="Chinese CogVideoX Flash endpoint; free model access is reported, but account quota/eligibility must be confirmed; same async task adapter pending live-key validation"),
     _a("fal-video", "fal.ai LTX Video", "video", "fal_video", "https://queue.fal.run",
        "fal-ai/ltx-video", "FAL_KEY", extra={"i2v_model": "fal-ai/ltx-video/image-to-video"},
        note="text->video + image->video"),
+    _a("fal-kling-45", "fal.ai Kling 4.5", "video", "fal_video", "https://queue.fal.run",
+       "kling/v4.5-preview/text-to-video", "FAL_KEY",
+       extra={"i2v_model": "kling/v4.5-preview/image-to-video", "image_field": "start_image_url",
+              "duration_field": "duration", "max_duration": 45},
+       note="3–45 seconds; this adapter currently uses fal 1080p default ($0.246/s). 480p Draft ($0.066/s) is available but not yet exposed in Studio. Requires FAL_KEY."),
+    _a("fal-veo-31-fast", "fal.ai Google Veo 3.1 Fast", "video", "fal_video", "https://queue.fal.run",
+       "fal-ai/veo3.1/fast", "FAL_KEY",
+       extra={"i2v_model": "fal-ai/veo3.1/fast/image-to-video", "image_field": "image_url",
+              "duration_field": "duration", "max_duration": 8},
+       note="Text/image-to-video with native audio; 4/6/8-second shots; paid per second; requires FAL_KEY"),
     _a("replicate-video", "Replicate Wan 2.2", "video", "replicate_video", "https://api.replicate.com/v1",
        "wan-video/wan-2.2-t2v-fast", "REPLICATE_KEY",
        extra={"i2v_model": "wan-video/wan-2.2-i2v-fast"}, note="text->video + image->video"),
     _a("pollinations-video", "Pollinations Video", "video", "pollinations_video",
        "https://gen.pollinations.ai", "alibaba/wan-2.2-fast", "POLLINATIONS_KEY",
-       note="Text-to-video MP4; API key and available balance/credits required; not guaranteed free"),
+       extra={"max_duration": 5, "duration": 5},
+       note="Wan 2.2 Fast currently returns fixed 5-second MP4 clips; API key and available balance/credits required; not guaranteed free"),
     # -------------------------------------------------- SPEECH-TO-TEXT ----
     _a("groq-stt", "Groq Whisper", "stt", "groq_stt", "https://api.groq.com/openai/v1",
        "whisper-large-v3-turbo", "GROQ_KEY", note="voice notes -> text"),
     _a("cf-stt", "Cloudflare Whisper", "stt", "cf_stt", CF, "@cf/openai/whisper", "CF_KEY"),
 ]
 
-I2I_ADAPTERS = {"fal_image", "cf_image"}
-I2V_ADAPTERS = {"modelscope_video", "zai_video", "fal_video", "replicate_video"}
+I2I_ADAPTERS = {"fal_image", "fal_queue_image", "cf_image"}
+I2V_ADAPTERS = {"modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video"}
 
 USAGE = {}
 
@@ -167,6 +187,14 @@ def registry():
         if item.get("id") == "pollinations-image" and item.get("adapter") == "pollinations_image":
             item.update(base_url="https://gen.pollinations.ai", key_env="POLLINATIONS_KEY",
                         keyless=False, note="Current Gen API; requires a Pollinations API key and available balance/credits")
+    # Add newly shipped media engines to existing owner-managed registries without
+    # resetting the owner's enabled flags, keys, order, or custom provider edits.
+    existing_ids = {item.get("id") for item in out}
+    for provider_id in ("fal-kling-45", "fal-veo-31-fast", "fal-nano-banana-21"):
+        default = next((item for item in DEFAULT_APIS if item.get("id") == provider_id), None)
+        if default and provider_id not in existing_ids:
+            out.append(dict(default))
+            existing_ids.add(provider_id)
     cloud_id = "wonder-cloud-chat"
     if (os.environ.get("WONDER_CLOUD_URL") and os.environ.get("WONDER_CLOUD_TOKEN")
             and not any(item.get("id") == cloud_id for item in out)):

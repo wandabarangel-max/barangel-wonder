@@ -53,6 +53,31 @@ class VideoServerlessTests(unittest.TestCase):
              patch.object(vs, "_json_response", return_value={"request_id": "req-1"}):
             self.assertEqual(vs._submit(REC, "prompt", None, __import__("time").monotonic() + 20), {"id": "req-1"})
 
+
+    def test_bigmodel_task_id_and_succeed_status_are_supported(self):
+        rec = dict(REC, id="bigmodel-cogvideox-flash", base_url="https://open.bigmodel.cn/api/paas/v4",
+                   key_env="BIGMODEL_KEY")
+        with patch.dict(os.environ, {"BIGMODEL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret"}), \
+             patch.object(vs, "_json_response", return_value={"task_id": "task-big"}):
+            self.assertEqual(vs._submit(rec, "cinematic city", None,
+                                       __import__("time").monotonic() + 20), {"id": "task-big"})
+        with patch.object(vs, "_json_response", return_value={
+                "task_status": "succeed",
+                "video_result": {"url": "https://cdn.test/bigmodel.mp4"}}):
+            state, url = vs._check(rec, {"id": "task-big"})
+        self.assertEqual((state, url), ("done", "https://cdn.test/bigmodel.mp4"))
+
+    def test_agnes_image_to_video_submits_reference_image(self):
+        rec = {"id": "agnes-video", "name": "Agnes", "adapter": "agnes_video",
+               "model": "agnes-video-2.5-flash", "base_url": "https://apihub.agnes-ai.com/v1",
+               "key_env": "AGNES_KEY", "extra": {"poll_url": "https://apihub.agnes-ai.com/agnesapi"}}
+        with patch.object(vs, "_json_response", return_value={"video_id": "agnes-task"}) as request:
+            task = vs._submit(rec, "animate the reference", "https://cdn.test/ref.jpg",
+                              __import__("time").monotonic() + 20)
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["image_url"], "https://cdn.test/ref.jpg")
+        self.assertEqual(task, {"id": "agnes-task"})
+
     def test_polling_exception_is_retryable(self):
         with patch.object(vs, "_unpack", return_value={"p": "zai-video", "task": {"id": "1"}, "t": 1}), \
              patch.object(vs.apis, "registry", return_value=[REC]), \
@@ -66,6 +91,34 @@ class VideoServerlessTests(unittest.TestCase):
                          "https://queue.fal.run/task/1")
         with self.assertRaises(vs.ProviderError):
             vs._safe_poll_url("https://attacker.test/steal", "queue.fal.run")
+
+
+    def test_long_duration_jobs_try_kling_before_short_clip_providers(self):
+        records = [
+            {"id": "modelscope", "adapter": "modelscope_video", "extra": {"duration": 8}},
+            {"id": "veo", "adapter": "fal_video", "extra": {"max_duration": 8}},
+            {"id": "kling", "adapter": "fal_video", "extra": {"max_duration": 45}},
+        ]
+        ordered = vs._ordered_candidates(records, 20)
+        self.assertEqual([item["id"] for item in ordered], ["kling", "modelscope", "veo"])
+
+    def test_fal_kling_submit_passes_start_frame_and_duration(self):
+        rec = {"id": "fal-kling-45", "name": "Kling 4.5", "adapter": "fal_video",
+               "model": "kling/v4.5-preview/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {"i2v_model": "kling/v4.5-preview/image-to-video",
+               "image_field": "start_image_url", "duration_field": "duration", "max_duration": 45}}
+        with patch.object(vs, "_json_response", return_value={
+                "status_url": "https://queue.fal.run/status/1",
+                "response_url": "https://queue.fal.run/result/1"}) as request, \
+             patch.object(vs, "_safe_poll_url", side_effect=lambda url, host: url), \
+             patch.object(vs, "key_of", return_value="test-key"):
+            task = vs._submit(rec, "A cinematic shot", "https://cdn.test/start.jpg",
+                              __import__("time").monotonic() + 20, 30)
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["start_image_url"], "https://cdn.test/start.jpg")
+        self.assertEqual(body["duration"], 30)
+        self.assertIn("s", task)
+        self.assertIn("r", task)
 
 
 if __name__ == "__main__":

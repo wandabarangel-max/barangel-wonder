@@ -90,7 +90,7 @@ def _image_url(image, public_base):
     return public_base.rstrip("/") + "/api/cloud/gallery/" + owner + "/" + filename
 
 
-def _submit(rec, prompt, image, deadline):
+def _submit(rec, prompt, image, deadline, duration=5):
     """Start a provider task and return only the provider's task identifier/URLs."""
     kind, base, extra = rec["adapter"], resolve_base(rec), rec.get("extra") or {}
     timeout = max(3, min(12, deadline - time.monotonic()))
@@ -101,7 +101,7 @@ def _submit(rec, prompt, image, deadline):
         if image:
             body["image_url"] = image
         j = _json_response("POST", base + "/videos/generations", headers=bearer(rec), json=body, timeout=timeout)
-        task_id = j.get("id") or j.get("request_id")
+        task_id = j.get("id") or j.get("request_id") or j.get("task_id")
         if task_id:
             return {"id": str(task_id)}
     elif kind == "fal_video":
@@ -110,7 +110,14 @@ def _submit(rec, prompt, image, deadline):
             raise ProviderError("No fal image-to-video model is configured.")
         body = {"prompt": prompt}
         if image:
-            body["image_url"] = image
+            body[extra.get("image_field") or "image_url"] = image
+        duration_field = extra.get("duration_field")
+        if duration_field:
+            body[duration_field] = max(3, min(int(duration or 5), int(extra.get("max_duration") or 45)))
+        if extra.get("resolution"):
+            body["resolution"] = extra["resolution"]
+        if "audio" in extra:
+            body["audio"] = bool(extra["audio"])
         j = _json_response("POST", f"{base}/{model}", headers={"Authorization": "Key " + key_of(rec)},
                            json=body, timeout=timeout)
         status_url = _safe_poll_url(j.get("status_url"), "queue.fal.run")
@@ -127,9 +134,12 @@ def _submit(rec, prompt, image, deadline):
                            json={"input": inp}, timeout=timeout)
         get_url = _safe_poll_url((j.get("urls") or {}).get("get"), "api.replicate.com")
         return {"g": get_url}
-    elif kind == "agnes_video" and not image:
+    elif kind == "agnes_video":
+        body = {"model": rec["model"], "prompt": prompt}
+        if image:
+            body["image_url"] = image
         j = _json_response("POST", base + "/videos", headers=bearer(rec),
-                           json={"model": rec["model"], "prompt": prompt}, timeout=timeout)
+                           json=body, timeout=timeout)
         vid = j.get("video_id") or j.get("id") or (j.get("data") or {}).get("video_id")
         if vid:
             return {"id": str(vid)}
@@ -138,7 +148,7 @@ def _submit(rec, prompt, image, deadline):
         if not model:
             raise ProviderError("No ModelScope image-to-video model is configured.")
         body = {"model": model, "prompt": prompt, "size": str(extra.get("size") or "768x1280"),
-                "duration": max(2, min(int(extra.get("duration", 3)), 8)),
+                "duration": max(2, min(int(duration or extra.get("duration", 3)), 8)),
                 "steps": max(8, min(int(extra.get("steps", 20)), 30)),
                 "guidance": float(extra.get("guidance", 7.0))}
         if image:
@@ -152,13 +162,25 @@ def _submit(rec, prompt, image, deadline):
     raise ProviderError("This provider did not accept the requested video mode.")
 
 
-def start(prompt, image, public_base=""):
+def _ordered_candidates(records, duration):
+    """Try duration-capable engines first when a long clip is requested."""
+    if int(duration or 5) > 8:
+        def max_length(rec):
+            extra = rec.get("extra") or {}
+            return int(extra.get("max_duration") or (8 if rec.get("adapter") == "modelscope_video" else 0))
+        return sorted(records, key=max_length, reverse=True)
+    return records
+
+
+def start(prompt, image, public_base="", duration=5):
+    duration = max(3, min(int(duration or 5), 45))
     errors = []
     candidates = active("video")
     # Pollinations is a synchronous download API and cannot be held open safely
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
                   {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+    candidates = _ordered_candidates(candidates, duration)
     if not candidates:
         raise AllFailed(["No serverless-compatible video provider is enabled."])
     if image:
@@ -171,7 +193,7 @@ def start(prompt, image, public_base=""):
         if time.monotonic() >= deadline:
             break
         try:
-            task = _submit(rec, prompt, image, deadline)
+            task = _submit(rec, prompt, image, deadline, duration)
             return _pack({"p": rec["id"], "task": task, "t": int(time.time())})
         except Exception as e:
             note(rec, False, e)
@@ -199,8 +221,8 @@ def _check(rec, task):
         r = _json_response("GET", f"{resolve_base(rec)}/async-result/{task['id']}",
                            headers=bearer(rec), timeout=POLL_TIMEOUT)
         state = str(r.get("task_status") or r.get("status") or "").upper()
-        if state == "SUCCESS":
-            return "done", _result_url(r.get("video_result") or r.get("data"))
+        if state in ("SUCCESS", "SUCCEED", "COMPLETED"):
+            return "done", _result_url(r.get("video_result") or r.get("output") or r.get("data"))
     elif kind == "fal_video":
         h = {"Authorization": "Key " + key_of(rec)}
         s = _json_response("GET", task["s"], headers=h, timeout=POLL_TIMEOUT)

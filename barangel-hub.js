@@ -21,19 +21,44 @@ function aiSpace(){
   '<nav class="hb-chips">'+[['council','Ask many AIs'],['make','Free image'],['film','Movie maker'],['agents','Agents'],['tools','Generators']].map(x=>'<button type="button" data-hb-jump="hb-'+x[0]+'">'+x[1]+'</button>').join('')+'</nav>'+
   '<section id="hb-council"><h2>AI council</h2><textarea id="hb-q" rows="4" aria-label="Your question" placeholder="Write your question once…">'+esc(p)+'</textarea><p class="hb-note">Tap an AI: your question is copied and the site opens. If its box is empty, paste.</p><div class="hb-grid">'+a.ask.map((x,i)=>'<button type="button" class="hb-card" data-hb-ask="'+i+'"><strong>'+esc(x.name)+' ↗</strong><small>'+esc(x.note)+'</small></button>').join('')+'</div>'+
   '<details><summary>Bring the answers back and compare</summary><textarea id="hb-a1" rows="3" aria-label="First answer" placeholder="Answer 1"></textarea><textarea id="hb-a2" rows="3" aria-label="Second answer" placeholder="Answer 2"></textarea><textarea id="hb-a3" rows="3" aria-label="Third answer" placeholder="Answer 3 (optional)"></textarea><button type="button" class="hb-btn" data-hb-judge>Ask Wonder to compare them</button></details></section>'+
-  '<section id="hb-make"><h2>Free image (no key)</h2><textarea id="hb-ip" rows="2" aria-label="Image description" placeholder="A lathe in a bright Ugandan workshop, photorealistic">'+esc(p)+'</textarea><select id="hb-shape" aria-label="Shape"><option value="1024x576">Wide</option><option value="1024x1024">Square</option><option value="576x1024">Tall</option></select><button type="button" class="hb-btn" data-hb-image>Generate</button><div id="hb-img" aria-live="polite"></div><p class="hb-note">Uses the public Pollinations service. It is rate limited, may add a watermark and may stop without notice.</p></section>'+
-  '<section id="hb-film"><h2>barAngel movie maker</h2><p class="hb-note">One scene per line. Add your own photos, or leave them out to generate a picture per scene. This makes a moving slideshow with captions, not AI motion video.</p><textarea id="hb-scenes" rows="5" aria-label="Scenes" placeholder="Sunrise over Mbale and Mount Elgon&#10;A student opens the workshop&#10;Sparks fly from a welding torch"></textarea><label class="hb-file">Your photos (optional)<input id="hb-photos" type="file" accept="image/*" multiple></label><select id="hb-ratio" aria-label="Video shape"><option value="1280x720">Wide 16:9</option><option value="720x1280">Tall 9:16</option></select><button type="button" class="hb-btn" data-hb-movie>Make video</button><p id="hb-mst" class="hb-note" aria-live="polite"></p><div id="hb-movie"></div></section>'+
+  '<section id="hb-make"><h2>Wonder AI image generator</h2><textarea id="hb-ip" rows="2" aria-label="Image description" placeholder="A lathe in a bright Ugandan workshop, photorealistic">'+esc(p)+'</textarea><select id="hb-shape" aria-label="Shape"><option value="1024x576">Wide</option><option value="1024x1024">Square</option><option value="576x1024">Tall</option></select><button type="button" class="hb-btn" data-hb-image>Generate</button><div id="hb-img" aria-live="polite"></div><p class="hb-note">Generates through Wonder’s shared image-provider router. Availability depends on a connected backend and configured provider credentials; results can be saved to Wonder Gallery.</p></section>'+
+  '<section id="hb-film"><h2>Wonder AI video generator</h2><p class="hb-note">Generate a real AI video inside Wonder. Uses the shared video-provider router, supports text-to-video and image-to-video, and saves finished movies to your Wonder Gallery.</p><textarea id="hb-vp" rows="3" aria-label="Video prompt" placeholder="A cinematic tracking shot through a futuristic African engineering workshop at sunrise, realistic motion, sapphire and gold lighting"></textarea><label class="hb-file">Starting image (optional, for image-to-video)<input id="hb-vimage" type="file" accept="image/*"></label><select id="hb-vduration" aria-label="Video duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select><button type="button" class="hb-btn" data-hb-video>Generate AI video</button><p id="hb-vst" class="hb-note" aria-live="polite"></p><div id="hb-video-out"></div></section><section id="hb-film-slideshow"><h2>Slideshow movie maker</h2><p class="hb-note">This is a lightweight local editor for captions and photos, not generative AI motion.</p><textarea id="hb-scenes" rows="5" aria-label="Scenes" placeholder="Sunrise over Mbale and Mount Elgon&#10;A student opens the workshop&#10;Sparks fly from a welding torch"></textarea><label class="hb-file">Your photos (optional)<input id="hb-photos" type="file" accept="image/*" multiple></label><select id="hb-ratio" aria-label="Video shape"><option value="1280x720">Wide 16:9</option><option value="720x1280">Tall 9:16</option></select><button type="button" class="hb-btn" data-hb-movie>Make slideshow</button><p id="hb-mst" class="hb-note" aria-live="polite"></p><div id="hb-movie"></div></section>'+
   '<section id="hb-agents"><h2>Free AI agents and AI spaces</h2>'+links(a.agents)+'</section>'+
   '<section id="hb-tools"><h2>Image generators</h2>'+links(a.image)+'<h2>Video generators</h2>'+links(a.video)+'<h2>Movie editors</h2>'+links(a.movie)+'</section></div>';
 }
 async function makeImage(){
   const p=$('hb-ip').value.trim(); if(!p){toast('Describe the image first');return}
-  const [w,h]=$('hb-shape').value.split('x').map(Number),out=$('hb-img'),url=imageUrl(p,w,h,Date.now()%100000);
-  out.innerHTML='<p class="hb-note">Creating… this can take up to a minute.</p>';
-  const img=new Image();img.alt=p;img.className='hb-result';
-  img.onload=()=>{out.innerHTML='';out.appendChild(img);out.insertAdjacentHTML('beforeend',ext(url,'Open full image ↗','hb-btn'))};
-  img.onerror=()=>{out.innerHTML='<p class="hb-note">The free service did not answer. Wait a minute and retry, or use a generator below.</p>'};
-  img.src=url;
+  const shape=$('hb-shape').value,aspect=shape==='1024x576'?'16:9':shape==='576x1024'?'9:16':'1:1',out=$('hb-img'),btn=document.querySelector('[data-hb-image]');
+  if(btn)btn.disabled=true;
+  out.innerHTML='<p class="hb-note">Wonder is selecting an available image provider and generating…</p>';
+  try{
+    const result=await BW.gen.image({prompt:p,aspect});
+    const url=URL.createObjectURL(result.blob),img=new Image();img.alt=p;img.className='hb-result';img.src=url;
+    out.innerHTML='';out.appendChild(img);
+    out.insertAdjacentHTML('beforeend','<p class="hb-note">Generated by '+esc(result.provider||'Wonder AI provider')+' · '+esc(result.model||'')+'</p>');
+    const save=document.createElement('button');save.className='hb-btn';save.textContent='Save to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'image',prompt:p,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+  }catch(e){out.innerHTML='<p class="hb-note">Image generation failed: '+esc(e.message)+'. Check Admin → API Manager for ready image providers.</p>'}
+  finally{if(btn)btn.disabled=false}
+}
+async function makeAIVideo(){
+  if(busy)return;
+  const p=$('hb-vp').value.trim(),out=$('hb-video-out'),status=$('hb-vst'),btn=document.querySelector('[data-hb-video]');
+  if(!p){toast('Describe the video first');return}
+  let image=null;
+  const file=$('hb-vimage').files[0];
+  if(file){const b=await BW.shrink(file,1024,.85);image=await BW.blobToDataURL(b)}
+  const duration=Number($('hb-vduration').value)||5;
+  busy=true;if(btn)btn.disabled=true;out.innerHTML='';status.textContent='Starting Wonder video generation…';
+  try{
+    const result=await BW.gen.video({prompt:p,image,duration,onProgress:j=>{status.textContent='Generating video… '+(j.provider||'Provider')+' · '+(j.status||'running')+' · '+(j.elapsed||0)+'s elapsed'}});
+    const url=URL.createObjectURL(result.blob),video=document.createElement('video');video.className='hb-result';video.controls=true;video.playsInline=true;video.src=url;
+    out.appendChild(video);
+    const meta=document.createElement('p');meta.className='hb-note';meta.textContent='Generated by '+(result.provider||'Wonder AI provider');out.appendChild(meta);
+    const save=document.createElement('button');save.className='hb-btn';save.textContent='Save movie to Wonder Gallery';save.onclick=async()=>{await BW.gen.saveGallery({blob:result.blob,kind:'video',prompt:p,provider:result.provider});toast('Saved to Wonder Gallery')};out.appendChild(save);
+    const dl=document.createElement('a');dl.className='hb-btn';dl.href=url;dl.download='barangel-wonder-movie.'+(result.blob.type.includes('mp4')?'mp4':'webm');dl.textContent='Download movie';out.appendChild(dl);
+    status.textContent='Video completed successfully.';
+  }catch(e){status.textContent='Video generation failed: '+e.message+' Check Admin → API Manager for ready text-to-video or image-to-video providers.'}
+  finally{busy=false;if(btn)btn.disabled=false}
 }
 function drawFrame(ctx,W,H,img,text,k,i){
   ctx.fillStyle='#0b0b14';ctx.fillRect(0,0,W,H);
@@ -101,17 +126,30 @@ async function movies(sub){
   cine=cine||await BW.data('cinema',{rows:[],reel:[]});
   clearInterval(reelTimer);
   const found=/^watch:([\w.\-]+)$/.exec(sub||'');
-  const card=(m,r,i)=>{
-    const art=m.yt?'https://i.ytimg.com/vi/'+m.yt+'/hqdefault.jpg':m.art||'';
-    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'"><span class="cn-shot'+(art?'':' cn-poster')+'">'+(art?'<img loading="lazy" alt="" src="'+esc(art)+'">':'<b>'+esc(m.title)+'</b><em>barAngel cinema</em>')+'<i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+  const posterFor=(m,category)=>{
+    const words=String(m.title||'BARANGEL CINEMA').split(/\s+/),lines=['',''];
+    words.forEach(w=>{const n=lines[0].length?lines[0]+' '+w:w;if(n.length<=19&&!lines[1])lines[0]=n;else lines[1]=(lines[1]?lines[1]+' ':'')+w;});
+    const title1=esc(lines[0]||m.title||'BARANGEL'),title2=esc(lines[1].slice(0,22)),label=esc(category||'AFRO-FUTURIST CINEMA');
+    const original=!!m.concept;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#07132e"/><stop offset=".52" stop-color="#152c65"/><stop offset="1" stop-color="#080b20"/></linearGradient><radialGradient id="sun"><stop stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#e4a52c" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2b5"/><stop offset="1" stop-color="#d99a24"/></linearGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="430" cy="300" r="250" fill="url(#sun)"/><circle cx="430" cy="300" r="105" fill="none" stroke="#f4c85c" stroke-opacity=".65" stroke-width="2"/><path d="M0 610L120 420l85 115 90-210 120 245 90-120 95 160v290H0Z" fill="#09152f" stroke="#d6a53d" stroke-opacity=".65" stroke-width="3"/><path d="M0 690l100-95 70 45 80-125 85 100 85-75 90 90 90-55v325H0Z" fill="#050a19" stroke="#d8ad53" stroke-opacity=".45" stroke-width="2"/><g fill="#f2c65c" opacity=".75"><rect x="86" y="575" width="24" height="80"/><rect x="124" y="548" width="32" height="107"/><rect x="178" y="592" width="20" height="63"/><rect x="365" y="555" width="28" height="100"/><rect x="405" y="520" width="24" height="135"/><rect x="448" y="578" width="35" height="77"/></g><path d="M0 710Q150 655 300 720T600 700" fill="none" stroke="#4dc7ee" stroke-opacity=".75" stroke-width="3"/><g fill="#f5d78b"><circle cx="92" cy="160" r="3"/><circle cx="170" cy="230" r="2"/><circle cx="280" cy="115" r="3"/><circle cx="500" cy="150" r="2"/><circle cx="545" cy="380" r="3"/></g><path d="M48 70h504M48 78h140M48 822h504" stroke="#e9bd53" stroke-opacity=".7"/><text x="48" y="58" fill="url(#gold)" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5">BARANGEL CINEMA</text><text x="48" y="710" fill="#fff4cf" font-family="Arial,sans-serif" font-size="42" font-weight="800">${title1}</text><text x="48" y="762" fill="#fff4cf" font-family="Arial,sans-serif" font-size="38" font-weight="800">${title2}</text><text x="48" y="800" fill="#78d9f1" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">${label.toUpperCase().slice(0,34)}</text><text x="48" y="860" fill="#e8c36c" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">${original?'ORIGINAL STORY CONCEPT':'WATCH · LEARN · IMAGINE'}</text></svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  };
+  const card=(m,r,i,category)=>{
+    const fallback=posterFor(m,category);
+    const art=m.poster||m.art||fallback;
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'"><span class="cn-shot"><img loading="lazy" alt="'+esc(m.title)+' poster" src="'+esc(art)+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">▶</i></span><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
   '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA</span><h1>Watch. Learn. Imagine.</h1><p>Documentaries, African futures and adventures, inside Wonder.</p><button type="button" class="hb-btn" data-hb-trailer>▶ barAngel trailer</button></div></header>'+
   '<div id="hb-player" class="cn-player" aria-live="polite"></div>'+
-  '<nav class="hb-chips">'+cine.rows.map((r,i)=>'<button type="button" data-hb-jump="cn-'+i+'">'+esc(r.name)+'</button>').join('')+'<button type="button" data-hb-jump="cn-library">Film library</button></nav>'+
-  cine.rows.map((r,i)=>'<section id="cn-'+i+'"><h2>'+esc(r.name)+'</h2><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j)).join('')+'</div></section>').join('')+
-  '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
+  '<nav class="hb-chips">'+cine.rows.map((r,i)=>'<button type="button" data-hb-jump="cn-'+i+'">'+esc(r.name)+'</button>').join('')+'<button type="button" data-hb-jump="cn-discover">Film libraries</button><button type="button" data-hb-jump="cn-classes">Cinema classes</button><button type="button" data-hb-jump="cn-library">Film library</button></nav>'+
+  cine.rows.map((r,i)=>'<section id="cn-'+i+'"><h2>'+esc(r.name)+'</h2><div class="cn-row">'+r.items.map((m,j)=>card(m,i,j,r.name)).join('')+'</div></section>').join('')+
+  '<section id="cn-discover"><h2>Official film libraries</h2><p class="hb-note">Find African cinema, documentaries, faith films and archival collections from their official publishers. Availability, language and viewing rights vary by title and country.</p>'+links(cine.sources||[])+'</section>'+
+  '<section id="cn-classes"><h2>Cinema and filmmaking classes</h2><p class="hb-note">Learn how films are researched, written, animated, edited and produced.</p>'+links(cine.classes||[])+'</section>'+
+  '<section class="cn-policy"><h2>barAngel viewing standard</h2><p>'+esc((cine.policy||{}).standard||'Curated, family-respectful viewing.')+'</p><p class="hb-note">'+esc((cine.policy||{}).review_note||'Check the publisher description before viewing.')+'</p></section>'+
+  '<section id="cn-library"><h2>Film library</h2><p class="hb-note">Older films and cartoons from the Internet Archive. Search results are screened using available title and catalogue metadata; unclear records are hidden.</p><form id="hb-find"><input id="hb-mq" type="search" aria-label="Search films" placeholder="Title or subject"><button class="hb-btn">Search</button></form><div class="hb-chips">'+SHELVES.map((s,i)=>'<button type="button" data-hb-shelf="'+i+'">'+s[0]+'</button>').join('')+'</div><div id="hb-films" aria-live="polite"></div></section>'+
   '<p class="hb-note">Videos belong to their publishers and can be removed by them. Blender films are by Blender Studio, openly licensed (CC BY).</p>'+hubNav('movies')+'</div>';
+  document.querySelectorAll('#v-movies .cn-shot img[data-fallback]').forEach(img=>img.addEventListener('error',()=>{img.src=img.dataset.fallback;img.removeAttribute('data-fallback');},{once:true}));
   if(found)watch(found[1]);
   films('');
 }
@@ -123,7 +161,9 @@ function show(src,title,note){
 }
 function play(key){
   const [r,i]=key.split(':').map(Number),m=cine.rows[r].items[i];
-  show(m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1',m.title,m.note);
+  if(m.concept){const p=$('hb-player');clearInterval(reelTimer);p.innerHTML='<article class="cn-concept"><img src="'+esc(m.art||'assets/cinema/shamayim.jpg')+'" alt=""><span>BARANGEL ORIGINAL · IN DEVELOPMENT</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.synopsis||m.note)+'</p><small>This is an original story concept, not a completed or released film.</small><button type="button" class="hb-btn" data-hb-about="Develop the screenplay, characters, scene plan and production brief for the barAngel original film: '+esc(m.title)+'. Keep the lead as a fictional barAngel character and mark all generated scenes as concept artwork until approved.">Develop with Wonder</button><button type="button" class="hb-btn" data-hb-close>Close</button></article>';p.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const src=m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':m.blender?'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1':'';
+  if(!src){BW.toast&&BW.toast('This title has no playable source yet.');return;}show(src,m.title,m.note);
 }
 function watch(id){show('https://archive.org/embed/'+encodeURIComponent(id),id.replace(/[_-]+/g,' '),'Internet Archive')}
 function trailer(){
@@ -137,12 +177,20 @@ async function films(q){
   const out=$('hb-films'),mine=++movieToken;if(!out)return;
   out.innerHTML='<p class="hb-note">Loading films…</p>';
   const words=q.replace(/[^\p{L}\p{N} ']/gu,' ').trim();
-  const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR sex)';
+  const blocked=/\b(adult|erotic|nudity|nude|porn\w*|sex\w*|striptease|prostitut\w*)\b/i;
+  const positive=/\b(family|animation|animated|cartoon|documentary|history|historical|science|nature|education|educational|engineering|technology|biography|adventure|comedy|travel|religion|christian|space|industry|agriculture|wildlife|children|public domain|silent film|invention)\b/i;
+  const query='mediatype:(movies) AND '+SHELVES[shelf][1]+(words?' AND ('+words.split(/\s+/).map(w=>'"'+w+'"').join(' AND ')+')':'')+' AND NOT subject:(adult OR erotic OR nudity OR nude OR porn OR pornography OR sex OR striptease) AND NOT title:(adult OR erotic OR nude OR porn OR sexual)';
   try{
-    const r=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&sort[]=downloads+desc&rows=24&output=json');
-    const docs=(await r.json()).response.docs;
-    if(mine!==movieToken||!out.isConnected)return;
-    out.innerHTML=docs.length?'<div class="hb-grid">'+docs.map(d=>'<button type="button" class="hb-card" data-hb-watch="'+esc(d.identifier)+'"><img class="hb-poster" loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(d.identifier)+'"><strong>'+esc(d.title||d.identifier)+'</strong><small>'+esc(d.year||'')+'</small></button>').join('')+'</div>':'<p class="hb-note">Nothing found on this shelf. Try another word or shelf.</p>';
+    const safeDocs=[];
+    for(let page=1;page<=5&&safeDocs.length<24;page++){
+      const r=await fetch('https://archive.org/advancedsearch.php?q='+encodeURIComponent(query)+'&fl[]=identifier&fl[]=title&fl[]=year&fl[]=description&fl[]=subject&fl[]=collection&sort[]=downloads+desc&rows=60&page='+page+'&output=json');
+      const batch=(await r.json()).response.docs||[];
+      safeDocs.push(...batch.filter(d=>{const meta=[d.title,d.description,...(Array.isArray(d.subject)?d.subject:[d.subject||'']),...(Array.isArray(d.collection)?d.collection:[d.collection||''])].join(' ');return !blocked.test(meta)&&positive.test(meta)}));
+      if(mine!==movieToken||!out.isConnected)return;
+      if(batch.length<60)break;
+    }
+    const docs=safeDocs.slice(0,24);
+    out.innerHTML=docs.length?'<div class="hb-grid">'+docs.map(d=>'<button type="button" class="hb-card" data-hb-watch="'+esc(d.identifier)+'"><img class="hb-poster" loading="lazy" alt="" src="https://archive.org/services/img/'+encodeURIComponent(d.identifier)+'"><strong>'+esc(d.title||d.identifier)+'</strong><small>'+esc(d.year||'')+' · screened catalogue metadata</small></button>').join('')+'</div>':'<p class="hb-note">No suitable titles found in this shelf. The gallery hides items with adult-content flags or insufficient descriptive metadata; try another shelf or a more specific subject.</p>';
   }catch(_){if(mine===movieToken)out.innerHTML='<p class="hb-note">The film library did not answer. Tap a shelf to try again.</p>'}
 }
 
@@ -189,9 +237,10 @@ document.addEventListener('click',async e=>{
   else if(at('[data-hb-trailer]'))trailer();
   else if(at('[data-hb-close]')){clearInterval(reelTimer);$('hb-player').innerHTML=''}
   else if((b=at('[data-hb-shelf]'))){shelf=Number(b.dataset.hbShelf);films($('hb-mq').value)}
-  else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask('Tell me about the film or documentary "'+b.dataset.hbAbout+'" and what an engineering student can learn from it. Say if you are not sure which one it is.')}
+  else if((b=at('[data-hb-about]'))){if(BW.ask)BW.ask(b.dataset.hbAbout.startsWith('Develop the screenplay')?b.dataset.hbAbout:'Tell me about the film or documentary "'+b.dataset.hbAbout+'" and what an engineering student can learn from it. Say if you are not sure which one it is.')}
   else if((b=at('[data-hb-jump]'))){const el=$(b.dataset.hbJump);if(el)el.scrollIntoView({behavior:'smooth'})}
   else if(at('[data-hb-image]'))makeImage();
+  else if(at('[data-hb-video]'))makeAIVideo();
   else if(at('[data-hb-movie]'))makeMovie();
   else if(at('[data-hb-judge]')){
     const list=['hb-a1','hb-a2','hb-a3'].map(i=>$(i).value.trim()).filter(Boolean);

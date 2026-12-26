@@ -28,3 +28,17 @@
 .hb-poster{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#1b1830}
 .hb-art{display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;font-size:1.6rem;color:#ffe7a3;background:radial-gradient(circle at 50% 0,rgba(255,214,102,.45),transparent 60%),linear-gradient(160deg,#3b1670,#0d1440)}
 .hb-banner{display:flex;flex-direction:column;width:calc(100% - 28px);margin:18px 14px;padding:14px;text-align:left;border-radius:14px;border:1px solid rgba(216,179,90,.4);background:rgba(216,179,90,.1);color:inherit;cursor:pointer}
+
+/* Cinema gallery: richer cards, source directory and original-film concepts. */
+.cn .hb-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.cn .hb-card{min-width:0}
+.cn #cn-discover .hb-grid,.cn #cn-classes .hb-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cn #cn-discover .hb-card,.cn #cn-classes .hb-card{min-height:88px;justify-content:center}
+.cn-concept{margin:16px 0;padding:14px;border:1px solid rgba(216,179,90,.5);border-radius:18px;background:linear-gradient(145deg,rgba(55,22,110,.92),rgba(8,17,48,.96))}
+.cn-concept img{display:block;width:100%;max-height:250px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.cn-concept>span{font-size:.68rem;letter-spacing:.18em;color:#f6c95a}
+.cn-concept h2{margin:6px 0;color:#fff0bd}
+.cn-concept p{line-height:1.65;max-width:75ch}
+.cn-concept small{display:block;opacity:.75;margin:8px 0}
+.cn-policy{padding:14px;border:1px solid rgba(216,179,90,.28);border-radius:14px;background:rgba(216,179,90,.06)}
+@media(max-width:520px){.cn #cn-discover .hb-grid,.cn #cn-classes .hb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cn #cn-discover .hb-card,.cn #cn-classes .hb-card{padding:10px}}

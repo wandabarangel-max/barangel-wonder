@@ -132,7 +132,7 @@ def status():
     for r in apis.registry():
         out.setdefault(r["type"], []).append({
             "id": r["id"], "name": r["name"], "model": r["model"], "enabled": r["enabled"],
-            "ready": apis.ready(r), "capabilities": apis.capabilities(r), "note": r.get("note", "")})
+            "ready": apis.ready(r), "capabilities": apis.capabilities(r), "note": r.get("note", ""), "max_duration": (r.get("extra") or {}).get("max_duration") or (8 if r.get("adapter") == "modelscope_video" else None)})
     return jsonify(ok=True, version=VERSION, providers=out, github=bool(store.gh_conf()),
                    youtube=bool(os.environ.get("YOUTUBE_KEY")), web_search=bool(os.environ.get("BRAVE_SEARCH_KEY")),
                    cloud_configured=store.cloud_configured(), admin=auth.configured())
@@ -340,13 +340,17 @@ def api_video():
     d = request.get_json(silent=True) or {}
     prompt = str(d.get("prompt") or "").strip()[:1500]
     img = d.get("image")
+    try:
+        duration = max(3, min(int(d.get("duration") or 5), 45))
+    except (TypeError, ValueError):
+        return fail("Video duration must be between 3 and 45 seconds.")
     if img and (not str(img).startswith("data:image/") or len(img) > 11_000_000):
         return fail("Reference image must be an image under 8 MB.")
     if not prompt and not img:
         return fail("Describe the video or attach an image.")
     prompt = prompt or "Animate this image with natural, cinematic motion"
     try:
-        return jsonify(ok=True, job=video.start(prompt, img, public_base()))
+        return jsonify(ok=True, job=video.start(prompt, img, public_base(), duration))
     except apis.AllFailed as e:
         app.logger.warning("Video provider chain exhausted: %s", str(e)[:1200])
         return fail("No video provider accepted the job. Check Admin -> API Manager.", 502)

@@ -79,5 +79,76 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("Direct prompt fallback · reference analysis unavailable", source)
 
 
+    def test_long_duration_candidates_prioritise_kling(self):
+        records = [
+            {"id": "short", "adapter": "modelscope_video", "extra": {}},
+            {"id": "long", "adapter": "fal_video", "extra": {"max_duration": 45}},
+        ]
+        ordered = video._ordered_candidates(records, 20)
+        self.assertEqual([item["id"] for item in ordered], ["long", "short"])
+
+    def test_fal_kling_uses_documented_reference_field_and_requested_duration(self):
+        rec = {"base_url": "https://queue.fal.run", "model": "kling/v4.5-preview/text-to-video",
+               "key_env": "FAL_KEY", "extra": {"i2v_model": "kling/v4.5-preview/image-to-video",
+               "image_field": "start_image_url", "duration_field": "duration", "max_duration": 45}}
+        class Reply:
+            def json(self):
+                return {"status_url": "https://queue.fal.run/status/1",
+                        "response_url": "https://queue.fal.run/result/1"}
+        with patch.object(video, "http", return_value=Reply()) as request, \
+             patch.object(video, "check", side_effect=lambda value: value), \
+             patch.object(video, "key_of", return_value="test-key"), \
+             patch.object(video, "_poll", return_value="https://cdn.test/clip.mp4"):
+            result = video.fal_video(rec, "A cinematic African city", "https://cdn.test/start.jpg",
+                                     {"duration": 20})
+        body = request.call_args.kwargs["json"]
+        self.assertEqual(body["start_image_url"], "https://cdn.test/start.jpg")
+        self.assertEqual(body["duration"], 20)
+        self.assertEqual(result, "https://cdn.test/clip.mp4")
+
+    def test_studio_exposes_clip_and_feature_film_runtime_controls(self):
+        source = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn('id="s-duration"', source)
+        self.assertIn('id="m-runtime"', source)
+        self.assertIn("duration: 10", source)
+        self.assertIn("duration:requestedDuration", source)
+        self.assertIn("generated so far:", source)
+        self.assertIn("function measuredDuration(blob)", source)
+        self.assertIn("Actual clip:", source)
+        self.assertIn("image engines ready", source)
+        self.assertIn("video engines ready", source)
+
+
+    def test_nano_banana_queue_uses_provider_schema_for_generation_and_editing(self):
+        class Reply:
+            def __init__(self, payload=None, content=b""):
+                self.payload = payload or {}
+                self.content = content
+                self.headers = {"Content-Type": "image/png"}
+            def json(self):
+                return self.payload
+        rec = {"id": "fal-nano-banana-21", "base_url": "https://queue.fal.run",
+               "model": "google/nano-banana-2.1", "key_env": "FAL_KEY",
+               "extra": {"i2i_model": "fal-ai/gemini-3.1-flash-image-preview/edit",
+                         "aspect_field": "aspect_ratio", "image_field": "image_urls",
+                         "image_field_list": True, "resolution": "2K",
+                         "output_format": "png", "thinking_level": "medium"}}
+        replies = [Reply({"status_url": "https://queue.fal.run/status/1",
+                          "response_url": "https://queue.fal.run/result/1"}),
+                   Reply({"status": "COMPLETED"}),
+                   Reply({"images": [{"url": "https://storage.googleapis.com/output.png"}]})]
+        with patch.object(image, "http", side_effect=replies) as request, \
+             patch.object(image, "check", side_effect=lambda value: value), \
+             patch.object(image, "key_of", return_value="test-key"), \
+             patch.object(image, "_download", return_value=ImageOutputTests.PNG), \
+             patch.object(image.time, "sleep"):
+            result = image.fal_queue_image(rec, "Afrofuturist engineering hero", "16:9")
+        body = request.call_args_list[0].kwargs["json"]
+        self.assertEqual(body["aspect_ratio"], "16:9")
+        self.assertEqual(body["resolution"], "2K")
+        self.assertEqual(body["output_format"], "png")
+        self.assertEqual(result, ImageOutputTests.PNG)
+
+
 if __name__ == "__main__":
     unittest.main()
