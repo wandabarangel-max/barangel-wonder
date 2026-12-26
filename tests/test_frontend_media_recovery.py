@@ -249,6 +249,8 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
         self.assertIn("const blocked=", source)
         self.assertIn("const positive=", source)
+        self.assertIn("for(let page=1;page<=5", source)
+        self.assertIn("const safeDocs=[]", source)
         self.assertIn("cn-discover", source)
         self.assertIn("cn-classes", source)
 
