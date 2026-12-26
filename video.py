@@ -129,7 +129,7 @@ def pollinations_video(rec, prompt, image, job):
     """Generate an MP4 via Pollinations and serve it through this backend."""
     if image:
         raise Unsupported("Pollinations image-to-video is not enabled in this adapter yet")
-    params = {"model": rec["model"], "duration": max(3, min(int(job.get("duration") or (rec.get("extra") or {}).get("duration", 4)), 15))}
+    params = {"model": rec["model"], "duration": max(3, min(int(job.get("duration") or (rec.get("extra") or {}).get("duration", 5)), int((rec.get("extra") or {}).get("max_duration") or 5)))}
     r = check(http("GET", resolve_base(rec) + "/video/" + quote(prompt, safe=""),
                    headers=bearer(rec), params=params, timeout=(20, MAX_WAIT)))
     mime = (r.headers.get("Content-Type") or "").split(";")[0].lower()
