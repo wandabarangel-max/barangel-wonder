@@ -83,5 +83,15 @@ class ProviderRegistryMigrationTests(unittest.TestCase):
         self.assertEqual(apis.capabilities(kling), ["text-to-video", "image-to-video"])
 
 
+    def test_nano_banana_is_an_additive_image_and_edit_provider(self):
+        with patch.object(apis.store, "read_json", return_value=None), \
+             patch.object(apis.store, "gh_get_json", return_value=None):
+            records = apis.registry()
+        model = next(item for item in records if item["id"] == "fal-nano-banana-21")
+        self.assertEqual(model["adapter"], "fal_queue_image")
+        self.assertIn("image-to-image", apis.capabilities(model))
+        self.assertEqual(model["extra"]["image_field"], "image_urls")
+
+
 if __name__ == "__main__":
     unittest.main()
