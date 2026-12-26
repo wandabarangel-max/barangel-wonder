@@ -159,6 +159,16 @@ def _submit(rec, prompt, image, deadline, duration=5):
     raise ProviderError("This provider did not accept the requested video mode.")
 
 
+def _ordered_candidates(records, duration):
+    """Try duration-capable engines first when a long clip is requested."""
+    if int(duration or 5) > 8:
+        def max_length(rec):
+            extra = rec.get("extra") or {}
+            return int(extra.get("max_duration") or (8 if rec.get("adapter") == "modelscope_video" else 0))
+        return sorted(records, key=max_length, reverse=True)
+    return records
+
+
 def start(prompt, image, public_base="", duration=5):
     duration = max(3, min(int(duration or 5), 45))
     errors = []
@@ -167,6 +177,7 @@ def start(prompt, image, public_base="", duration=5):
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
                   {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+    candidates = _ordered_candidates(candidates, duration)
     if not candidates:
         raise AllFailed(["No serverless-compatible video provider is enabled."])
     if image:
