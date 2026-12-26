@@ -125,6 +125,44 @@
         "https://huggingface.co/Lightricks/LTX-2.3",
         "https://modelscope.cn/models/Lightricks/LTX-2.3"
       ]
+    },
+    {
+      "id": "fal-kling-45",
+      "provider": "fal.ai",
+      "model": "kling/v4.5-preview/text-to-video",
+      "image_to_video_model": "kling/v4.5-preview/image-to-video",
+      "origin": "Kuaishou / Kling",
+      "task": [
+        "text-to-video",
+        "image-to-video",
+        "multi-shot"
+      ],
+      "license": "Commercial-use availability is listed by fal; verify the current Kling/fal terms for each account and use.",
+      "hosted_cost_note": "Paid per generated second through fal.ai; no guaranteed free production API. Supports 3–45 seconds per generation, with reference-frame and multi-shot controls.",
+      "recommendation": "Primary higher-duration cinematic engine for Wonder Studio. The 20-second direct clip and six-shot 60-second Movie Hub workflows can use this provider when FAL_KEY is configured.",
+      "sources": [
+        "https://fal.ai/kling-4.5",
+        "https://fal.ai/models/kling/v4.5-preview/image-to-video/api"
+      ]
+    },
+    {
+      "id": "fal-veo-31-fast",
+      "provider": "fal.ai / Google Veo",
+      "model": "fal-ai/veo3.1/fast",
+      "image_to_video_model": "fal-ai/veo3.1/fast/image-to-video",
+      "origin": "Google DeepMind via fal.ai",
+      "task": [
+        "text-to-video",
+        "image-to-video",
+        "native-audio"
+      ],
+      "license": "Follow current Google and fal.ai terms; generated outputs carry SynthID watermarking.",
+      "hosted_cost_note": "Paid per second through fal.ai; up to 8 seconds per generation. No guaranteed free API quota.",
+      "recommendation": "Secondary high-quality video option for short shots and native audio. Extend longer films through the Movie Hub scene workflow.",
+      "sources": [
+        "https://fal.ai/models/fal-ai/veo3.1",
+        "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
+      ]
     }
   ],
   "platforms": [
