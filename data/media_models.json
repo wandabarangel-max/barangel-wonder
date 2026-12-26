@@ -52,6 +52,26 @@
         "https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/",
         "https://developers.cloudflare.com/workers-ai/platform/pricing/"
       ]
+    },
+    {
+      "id": "fal-nano-banana-21",
+      "provider": "fal.ai / Google",
+      "model": "google/nano-banana-2.1",
+      "image_to_image_model": "fal-ai/gemini-3.1-flash-image-preview/edit",
+      "origin": "Google Gemini 3.1 Flash Image",
+      "task": [
+        "text-to-image",
+        "image-editing",
+        "multi-reference",
+        "up-to-4K"
+      ],
+      "license": "Follow current Google and fal.ai terms; generated outputs include SynthID provenance marking.",
+      "hosted_cost_note": "Paid per image through fal.ai; pricing varies by resolution and token usage. No guaranteed free production API.",
+      "recommendation": "High-quality image engine for posters, consistent characters, concept art, product visuals and natural-language image editing. Requires FAL_KEY.",
+      "sources": [
+        "https://fal.ai/models/google/nano-banana-2.1/api",
+        "https://fal.ai/models/fal-ai/gemini-3.1-flash-image-preview/edit/api"
+      ]
     }
   ],
   "video": [
@@ -198,4 +218,4 @@
       ]
     }
   ]
-}
+}\n
