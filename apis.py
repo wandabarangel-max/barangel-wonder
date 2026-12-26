@@ -144,7 +144,7 @@ DEFAULT_APIS = [
        "kling/v4.5-preview/text-to-video", "FAL_KEY",
        extra={"i2v_model": "kling/v4.5-preview/image-to-video", "image_field": "start_image_url",
               "duration_field": "duration", "max_duration": 45},
-       note="3–45 seconds; paid per second. Current fal list price: $0.066/s at 480p Draft or $0.246/s at 1080p; requires FAL_KEY."),
+       note="3–45 seconds; this adapter currently uses fal 1080p default ($0.246/s). 480p Draft ($0.066/s) is available but not yet exposed in Studio. Requires FAL_KEY."),
     _a("fal-veo-31-fast", "fal.ai Google Veo 3.1 Fast", "video", "fal_video", "https://queue.fal.run",
        "fal-ai/veo3.1/fast", "FAL_KEY",
        extra={"i2v_model": "fal-ai/veo3.1/fast/image-to-video", "image_field": "image_url",
