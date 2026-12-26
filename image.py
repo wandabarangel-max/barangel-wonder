@@ -157,6 +157,54 @@ def fal_image(rec, prompt, aspect, image=None, public_base=None):
     return _download(imgs[0]["url"])
 
 
+def fal_queue_image(rec, prompt, aspect, image=None, public_base=None):
+    """Queue-based fal image generation/editing with provider-owned schema mapping."""
+    extra = rec.get("extra") or {}
+    model = extra.get("i2i_model") if image else rec["model"]
+    if not model:
+        raise Unsupported("no fal image-edit model is configured")
+    headers = {"Authorization": "Key " + key_of(rec)}
+    body = {"prompt": prompt, "num_images": int(extra.get("num_images", 1))}
+    if image:
+        mime, data = apis.split_data_uri(image)
+        if not public_base:
+            raise ProviderError("Image editing needs a public backend URL for the reference image.")
+        image_url = f"{public_base.rstrip('/')}/media/tmp/{apis.tmp_put(data, mime)}"
+        field = extra.get("image_field") or "image_url"
+        body[field] = [image_url] if extra.get("image_field_list") else image_url
+    elif extra.get("aspect_field"):
+        body[extra["aspect_field"]] = aspect
+    for field in ("resolution", "output_format", "thinking_level", "enable_web_search", "enable_image_search"):
+        if extra.get(field) is not None:
+            body[field] = extra[field]
+    base = resolve_base(rec).rstrip("/")
+    submit = check(http("POST", f"{base}/{model}", headers=headers, json=body, timeout=90)).json()
+    status_url, result_url = submit.get("status_url"), submit.get("response_url")
+    def safe_queue_url(value):
+        from urllib.parse import urlparse
+        parsed = urlparse(str(value or ""))
+        if parsed.scheme != "https" or parsed.hostname != "queue.fal.run":
+            raise ProviderError("fal returned an unsafe queue URL")
+        return str(value)
+    if not status_url or not result_url:
+        raise ProviderError("fal queue did not return status and result URLs")
+    status_url, result_url = safe_queue_url(status_url), safe_queue_url(result_url)
+    deadline = time.monotonic() + 240
+    while time.monotonic() < deadline:
+        state = check(http("GET", status_url, headers=headers, timeout=30)).json()
+        phase = str(state.get("status") or "").upper()
+        if phase in ("FAILED", "ERROR", "CANCELLED", "CANCELED"):
+            raise ProviderError("fal image task failed: " + str(state)[:220])
+        if phase == "COMPLETED":
+            result = check(http("GET", result_url, headers=headers, timeout=45)).json()
+            images = result.get("images") or []
+            if not images or not images[0].get("url"):
+                raise ProviderError("fal image task completed without an image")
+            return _download(images[0]["url"])
+        time.sleep(2)
+    raise ProviderError("fal image generation timed out")
+
+
 def replicate_image(rec, prompt, aspect, image=None):
     if image:
         raise Unsupported("image->image not supported here")
@@ -177,7 +225,7 @@ def pollinations_image(rec, prompt, aspect, image=None):
     return _image_payload(r.content, r.headers.get("Content-Type", ""))
 
 
-ADAPTERS = {"cf_image": cf_image, "modelscope_image": modelscope_image, "openai_image": openai_image, "fal_image": fal_image,
+ADAPTERS = {"cf_image": cf_image, "modelscope_image": modelscope_image, "openai_image": openai_image, "fal_image": fal_image, "fal_queue_image": fal_queue_image,
             "replicate_image": replicate_image, "pollinations_image": pollinations_image}
 
 
