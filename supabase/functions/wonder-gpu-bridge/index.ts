@@ -51,7 +51,7 @@ async function workerFor(req: Request) {
   return worker;
 }
 function validJobType(value: string) {
-  return ["video_generation", "image_generation", "llm_inference", "compile", "blender_render", "unreal_build"].includes(value);
+  return ["video_generation", "llm_inference"].includes(value);
 }
 function validFileName(value: string) {
   return /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(value);
@@ -127,9 +127,10 @@ Deno.serve(async (req: Request) => {
       const prompt = String(body.prompt || "").slice(0, 2000);
       const modelId = String(body.model_id || "").slice(0, 160);
       const params = body.params && typeof body.params === "object" && !Array.isArray(body.params) ? body.params : {};
-      if (!validJobType(jobType)) return reply({ ok: false, error: "Unsupported GPU job type." }, 400, origin);
-      if (!prompt.trim() && !["compile", "blender_render", "unreal_build"].includes(jobType))
-        return reply({ ok: false, error: "A prompt or job payload is required." }, 400, origin);
+      if (!validJobType(jobType)) return reply({ ok: false, error: "No executor is installed for this GPU job type yet." }, 400, origin);
+      if (!prompt.trim()) return reply({ ok: false, error: "A prompt is required." }, 400, origin);
+      const expectedModel = jobType === "video_generation" ? "Wan-AI/Wan2.1-T2V-1.3B-Diffusers" : "Qwen/Qwen2.5-0.5B-Instruct";
+      if (modelId !== expectedModel) return reply({ ok: false, error: "This worker queue currently supports " + expectedModel + " for this task." }, 400, origin);
       const { data, error } = await db.from("wonder_gpu_jobs").insert({
         owner_id: user.id, job_type: jobType, prompt, model_id: modelId, params
       }).select("id,status,created_at").single();
