@@ -154,10 +154,14 @@ def run_job(job):
     try:
         with tempfile.TemporaryDirectory(prefix="wonder-gpu-") as folder:
             if job.get("job_type") == "video_generation":
+                if job.get("model_id") != MODEL_ID:
+                    raise RuntimeError("Requested video model is not installed on this worker.")
                 output = generate_video(job, folder)
                 upload_artifact(job, output, "output.mp4", "video/mp4", MODEL_ID,
                     {"model": MODEL_ID, "width": 832, "height": 480, "format": "mp4"})
             elif job.get("job_type") == "llm_inference":
+                if job.get("model_id") != LLM_MODEL_ID:
+                    raise RuntimeError("Requested LLM model is not installed on this worker.")
                 output, answer = generate_text(job, folder)
                 upload_artifact(job, output, "response.json", "application/json", LLM_MODEL_ID,
                     {"model": LLM_MODEL_ID, "preview": answer[:600]})
