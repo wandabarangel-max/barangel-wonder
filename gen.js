@@ -41,7 +41,7 @@
               throw new Error('Your video was made but could not be downloaded here. Open it directly: ' + j.url);
             } finally { clearTimeout(timer); }
           }
-          return { blob, provider: j.provider };
+          return { blob, provider: j.provider, url: j.url || null };
         }
         if (j.status === 'failed') {
           // Try up to two other providers before reporting failure.
