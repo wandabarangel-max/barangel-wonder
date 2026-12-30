@@ -26,6 +26,14 @@ class BloodTests(unittest.TestCase):
         with self.assertRaises(blood.BloodError):
             blood.run('import os; print os;')
 
+    def test_string_repeat_is_not_allowed(self):
+        with self.assertRaisesRegex(blood.BloodError, "requires numbers"):
+            blood.run('print "a" * 1000000000;')
+
+    def test_large_numeric_literal_is_rejected(self):
+        with self.assertRaisesRegex(blood.BloodError, "Number is too large"):
+            blood.run("print 123456789012345678901234567890;")
+
     def test_nested_expression_overflow_is_a_blood_error(self):
         source = "print " + "(" * 2000 + "1" + ")" * 2000
         with self.assertRaisesRegex(blood.BloodError, "Nesting"):
