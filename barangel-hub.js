@@ -453,10 +453,12 @@ function codelab(){
   root.innerHTML='<div class="hb">'+hubNav('codelab')+'<header class="hb-head"><span>BARANGEL · BUILD IT</span><h1>Code Lab</h1><p>HTML, CSS and JavaScript. It runs on your device, separated from the rest of Wonder.</p></header><textarea id="cl-code" rows="12" spellcheck="false" autocapitalize="off" aria-label="Code"></textarea><button type="button" class="hb-btn" id="cl-run">▶ Run</button><button type="button" class="hb-btn" id="cl-reset">Reset</button><button type="button" class="hb-btn" id="cl-ask">Explain my code</button><iframe id="cl-out" title="Preview" sandbox="allow-scripts"></iframe><pre id="cl-log" aria-live="polite"></pre></div>';
   const code=$('cl-code'),out=$('cl-out'),log=$('cl-log');
   code.value=saved||STARTER;
-  const hook='<script>const s=m=>parent.postMessage({clab:String(m)},"*");console.log=(...a)=>s(a.join(" "));console.error=console.log;onerror=(m,u,l)=>s("Line "+l+": "+m);<\/script>\n';
+  const hook='<script>(()=>{const s=m=>parent.postMessage({clab:String(m)},"*");console.log=(...a)=>s(a.join(" "));console.error=console.log;window.onerror=(m,u,l)=>{s("Line "+l+": "+m)}})();<\/script>\n';
   $('cl-run').onclick=()=>{log.textContent='';out.srcdoc=hook+code.value;try{localStorage.setItem('bw_codelab',code.value)}catch(_){}};
   $('cl-reset').onclick=()=>{code.value=STARTER;$('cl-run').click()};
   $('cl-ask').onclick=()=>BW.ask&&BW.ask('Explain this code line by line and point out any bugs:\n```\n'+code.value.slice(0,6000)+'\n```',{mode:'code'});
+  // Leaving the lab unloads the preview so its timers and sound stop.
+  new MutationObserver(()=>{if(!root.classList.contains('on'))out.removeAttribute('srcdoc')}).observe(root,{attributes:true,attributeFilter:['class']});
   window.addEventListener('message',e=>{if(e.source===out.contentWindow&&e.data&&typeof e.data.clab==='string')log.textContent=(log.textContent+e.data.clab+'\n').slice(-3000)});
 }
 

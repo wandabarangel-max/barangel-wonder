@@ -78,10 +78,11 @@ function open(list){
   youtubeApi().then(()=>{
     if(mine!==token)return;
     player=new window.YT.Player('ac-yt',{width:'100%',height:'100%',playerVars:{listType:'playlist',list,index:pos,playsinline:1,rel:0},
-      events:{onReady:()=>{sync();setTimeout(sync,1500)},onStateChange:sync,
-        onError:()=>{
+      events:{onReady:()=>{sync();setTimeout(sync,1500)},onStateChange:ev=>{if(ev.data===1)skips=0;sync()},
+        onError:ev=>{
           // Skip a removed or blocked lesson, at most three in a row.
-          if(skips<3&&pos+1<total(c)){skips++;const bad=pos+1;play(pos+1);if(BW.toast)BW.toast('Lesson '+bad+' is unavailable, moved to the next one.');return}
+          // 100 removed, 101/150 embedding blocked. Other codes are player faults: stay put.
+          if([100,101,150].includes(ev&&ev.data)&&skips<3&&pos+1<total(c)){skips++;const bad=pos+1;play(pos+1);if(BW.toast)BW.toast('Lesson '+bad+' is unavailable, moved to the next one.');return}
           const el=document.getElementById('ac-now');if(el)el.textContent='This lesson is not available here. Choose another, or Open on YouTube.'}}});
   }).catch(()=>{if(mine===token)fallback(c)});
 }

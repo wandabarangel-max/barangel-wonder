@@ -48,6 +48,6 @@
 .tk-lesson summary{cursor:pointer;font-weight:700;padding:4px 0}
 #cl-code{font:13px/1.5 ui-monospace,Menlo,monospace;width:100%}
 #cl-out{width:100%;height:260px;background:#fff;border:0;border-radius:12px}
-#cl-log{white-space:pre-wrap;background:#020812;color:#7dffb2;border-radius:10px;padding:10px;min-height:44px;font-size:12px}
+#cl-log{white-space:pre-wrap;overflow-wrap:anywhere;background:#020812;color:#7dffb2;border-radius:10px;padding:10px;min-height:44px;font-size:12px}
 #gm-road{width:100%;max-width:360px;display:block;border-radius:16px;touch-action:manipulation}
 #gm-a{max-width:180px;margin-right:6px}
