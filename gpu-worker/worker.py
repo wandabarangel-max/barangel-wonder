@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wonder AI remote GPU worker for Kaggle / Colab."""
 from __future__ import annotations
-import json, os, platform, tempfile, time, threading
+import json, os, platform, tempfile, time, threading, subprocess
 from pathlib import Path
 import requests
 
