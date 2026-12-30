@@ -179,6 +179,27 @@ def diagnostics():
             kaggle_gpu["error"] = "Kaggle GPU worker could not be reached; check notebook and tunnel."
         except ValueError:
             kaggle_gpu["error"] = "Kaggle worker health endpoint did not return JSON."
+
+    colab_url = (os.environ.get("COLAB_WORKER_URL") or "").strip().rstrip("/")
+    colab_token = os.environ.get("COLAB_WORKER_TOKEN", "").strip()
+    colab_gpu = {"configured": bool(colab_url and colab_token), "reachable": False,
+                 "gpu": None, "model": None, "queue_depth": None}
+    if colab_url and colab_token:
+        try:
+            response = requests.get(colab_url + "/v1/health", timeout=6,
+                                     headers={"Authorization": "Bearer " + colab_token,
+                                              "Accept": "application/json"})
+            if response.ok:
+                payload = response.json()
+                colab_gpu.update({"reachable": bool(payload.get("ok")),
+                                  "gpu": payload.get("gpu"), "model": payload.get("model"),
+                                  "queue_depth": payload.get("queue_depth")})
+            else:
+                colab_gpu["error"] = "Colab worker returned HTTP " + str(response.status_code)
+        except requests.RequestException:
+            colab_gpu["error"] = "Colab GPU worker could not be reached; check notebook and tunnel."
+        except ValueError:
+            colab_gpu["error"] = "Colab worker health endpoint did not return JSON."
     if worker_url:
         try:
             response = requests.get(worker_url + "/health", timeout=5,
@@ -215,6 +236,7 @@ def diagnostics():
         ready_counts=configured_counts,
         cloud_worker=worker,
         kaggle_gpu_worker=kaggle_gpu,
+        colab_gpu_worker=colab_gpu,
         storage={
             "supabase_configured": bool(os.environ.get("SUPABASE_URL") and
                 (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY"))),
