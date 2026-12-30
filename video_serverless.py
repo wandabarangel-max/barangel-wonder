@@ -208,7 +208,7 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
-    priority = {"hf-zerogpu-t2v": 0, "zai-video": 1, "fal-h3-max-video": 2}
+    priority = {"hf-zerogpu-t2v": 0, "hf-latte-zerogpu": 1, "zai-video": 2, "fal-h3-max-video": 3}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
