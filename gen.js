@@ -26,7 +26,17 @@
         try { j = await BW.apiAt(host, '/api/job/' + s.job, { timeout: 30000 }); errs = 0; }
         catch (e) { if (/expired|unknown|not found/i.test(e.message) || ++errs > 10) throw new Error('The video job status is temporarily unavailable on the backend that started it. The job may have been interrupted by a host restart; start a new generation if it does not recover.'); continue; }
         onProgress && onProgress(j);
-        if (j.status === 'done') return { blob: await BW.apiBlob(j.url), provider: j.provider };
+        if (j.status === 'done') {
+          let blob;
+          try { blob = await BW.apiBlob(j.url); }
+          catch (e) {
+            // The proxy failed: try the provider's own file before giving up on a finished video.
+            const direct = await fetch(j.url).catch(() => null);
+            if (!direct || !direct.ok) throw new Error('Your video was made but could not be downloaded here. Open it directly: ' + j.url);
+            blob = await direct.blob();
+          }
+          return { blob, provider: j.provider };
+        }
         if (j.status === 'failed') throw new Error(j.error || 'Video generation failed');
         if (Date.now() - t0 > 660000) throw new Error('The video took too long. Try a shorter prompt.');
       }

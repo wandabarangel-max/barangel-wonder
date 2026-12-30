@@ -651,13 +651,24 @@ def media_proxy():
     ctype = (r.headers.get("Content-Type") or "").split(";")[0]
     if not ctype.startswith(("image/", "video/", "audio/")):
         return fail("Only image, video and audio files can be fetched.")
-    buf, size = io.BytesIO(), 0
-    for chunk in r.iter_content(1024 * 256):
-        size += len(chunk)
-        if size > 80 * 1024 * 1024:
-            return fail("File too large.")
-        buf.write(chunk)
-    return Response(buf.getvalue(), mimetype=ctype, headers={"Cache-Control": "private, max-age=3600"})
+    limit = 80 * 1024 * 1024
+    declared = r.headers.get("Content-Length")
+    if declared and declared.isdigit() and int(declared) > limit:
+        return fail("File too large.")
+
+    # Stream instead of buffering: Vercel rejects buffered responses over 4.5 MB.
+    def chunks():
+        size = 0
+        try:
+            for chunk in r.iter_content(1024 * 256):
+                size += len(chunk)
+                if size > limit:
+                    raise RuntimeError("File too large.")
+                yield chunk
+        finally:
+            r.close()
+
+    return Response(chunks(), mimetype=ctype, headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.get("/media/tmp/<tid>")
