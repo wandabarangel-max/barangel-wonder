@@ -3,6 +3,7 @@ import os
 import time
 import uuid
 import threading
+import requests
 from urllib.parse import quote, urlparse
 
 import apis
@@ -87,7 +88,7 @@ def hf_space_video(rec, prompt, image_url, job):
                             raise ProviderError("Hugging Face ZeroGPU returned an unexpected media URL.")
                         return True, url
             return False, None
-        except (TimeoutError,):
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
             return False, None
         finally:
             response.close()
