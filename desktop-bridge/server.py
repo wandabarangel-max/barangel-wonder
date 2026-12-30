@@ -190,6 +190,77 @@ def get_file(name):
         return jsonify(ok=False, error="File not found."), 404
     return send_file(path, as_attachment=False)
 
+
+@app.get("/system/status")
+@require_token
+def system_status():
+    tools = {
+        "rust": ["rustc"], "c": ["gcc", "clang"], "cpp": ["g++", "clang++"],
+        "julia": ["julia"], "mojo": ["mojo"], "javascript": ["node"],
+        "docker": ["docker"], "podman": ["podman"],
+    }
+    found = {}
+    for name, candidates in tools.items():
+        found[name] = next((shutil.which(candidate) for candidate in candidates if shutil.which(candidate)), None)
+    return jsonify(ok=True, tools=found, workspace=str(PROJECTS))
+
+def _limits():
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CPU, (12, 12))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024 * 1024, 8 * 1024 * 1024))
+        resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    except Exception:
+        pass
+
+@app.post("/compile")
+@require_token
+def compile_code():
+    data = request.get_json(silent=True) or {}
+    language = str(data.get("language") or "").lower()
+    source = data.get("source")
+    if not isinstance(source, str) or not source.strip():
+        return jsonify(ok=False, error="Enter source code first."), 400
+    if len(source) > 64000:
+        return jsonify(ok=False, error="Source is limited to 64 KB."), 413
+    names = {
+        "rust": ("main.rs", ["rustc", "--edition=2021", "main.rs", "-o", "program"], ["./program"]),
+        "c": ("main.c", ["gcc", "-std=c17", "-O0", "main.c", "-o", "program"], ["./program"]),
+        "cpp": ("main.cpp", ["g++", "-std=c++20", "-O0", "main.cpp", "-o", "program"], ["./program"]),
+        "javascript": ("main.js", None, ["node", "--disable-proto=throw", "main.js"]),
+        "julia": ("main.jl", None, ["julia", "--startup-file=no", "--history-file=no", "main.jl"]),
+        "mojo": ("main.mojo", None, ["mojo", "run", "main.mojo"]),
+    }
+    if language not in names:
+        return jsonify(ok=False, error="Choose Rust, C, C++, JavaScript, Julia or Mojo."), 400
+    filename, compile_cmd, run_cmd = names[language]
+    compiler = (compile_cmd or run_cmd)[0]
+    if not shutil.which(compiler):
+        return jsonify(ok=False, error=language + " toolchain is not installed on this computer. Install it, restart the bridge and refresh tool status."), 501
+    with tempfile.TemporaryDirectory(prefix="wonder-computer-") as folder:
+        root = Path(folder)
+        (root / filename).write_text(source, encoding="utf-8")
+        compile_output = ""
+        if compile_cmd:
+            try:
+                built = subprocess.run(compile_cmd, cwd=folder, capture_output=True, text=True,
+                    timeout=90, check=False, preexec_fn=_limits if os.name == "posix" else None)
+            except subprocess.TimeoutExpired:
+                return jsonify(ok=False, error="Compilation exceeded 90 seconds."), 504
+            compile_output = (built.stdout + "\n" + built.stderr)[-8000:]
+            if built.returncode:
+                return jsonify(ok=True, compiled=False, exit_code=built.returncode,
+                    output=compile_output, error="Compiler reported an error.")
+        try:
+            result = subprocess.run(run_cmd, cwd=folder, capture_output=True, text=True,
+                timeout=15, check=False, preexec_fn=_limits if os.name == "posix" else None)
+        except subprocess.TimeoutExpired:
+            return jsonify(ok=False, compiled=bool(compile_cmd), error="Program exceeded the 15-second execution limit.", output=compile_output), 504
+        output = (compile_output + "\n" + result.stdout + "\n" + result.stderr)[-12000:]
+        return jsonify(ok=True, compiled=True, exit_code=result.returncode, output=output,
+            message="Completed." if result.returncode == 0 else "Program exited with a non-zero status.")
+
 @app.get("/unreal/status")
 @require_token
 def unreal_status():
