@@ -104,10 +104,15 @@ def _submit(rec, prompt, image, deadline, duration=5):
         token = os.environ.get("HF_TOKEN", "").strip()
         if token:
             headers["Authorization"] = "Bearer " + token
-        frames = int(extra.get("frames") or 32)
-        steps = int(extra.get("steps") or 8)
-        body = {"data": [prompt, 7.5, 0.5, steps, frames, 0, True, "bf16"]}
-        response = http("POST", base + "/gradio_api/call/" + str(extra.get("api_name") or "predict"),
+        if extra.get("data_mode") == "latte":
+            data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 50]
+        else:
+            frames = int(extra.get("frames") or 32)
+            steps = int(extra.get("steps") or 8)
+            data = [prompt, 7.5, 0.5, steps, frames, 0, True, "bf16"]
+        body = {"data": data}
+        api_name = str(extra.get("api_name") or "predict")
+        response = http("POST", base + "/gradio_api/call/" + api_name,
                         headers=headers, json=body, timeout=timeout, allow_redirects=False)
         j = check(response).json()
         event_id = j.get("event_id")
@@ -249,7 +254,8 @@ def _check(rec, task):
         token = os.environ.get("HF_TOKEN", "").strip()
         if token:
             headers["Authorization"] = "Bearer " + token
-        response = requests.get(base + "/gradio_api/call/predict/" + quote(task["e"], safe=""),
+        api_name = str((rec.get("extra") or {}).get("api_name") or "predict")
+        response = requests.get(base + "/gradio_api/call/" + api_name + "/" + quote(task["e"], safe=""),
                                 headers=headers, timeout=(4, POLL_TIMEOUT), stream=True,
                                 allow_redirects=False)
         try:
