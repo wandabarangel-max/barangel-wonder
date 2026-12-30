@@ -1,4 +1,5 @@
 """Regression tests for expanded canon courses, video collection and browser agents."""
+import re
 from pathlib import Path
 import json
 import unittest
@@ -62,9 +63,9 @@ class CanonMediaExpansionTests(unittest.TestCase):
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("'./data/barangel_course_catalog.json'", sw)
-        self.assertIn("bw-v136", sw)
+        self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", sw).group(1)), 136)
         self.assertIn("barangel-media-network.js?v=26", index)
-        self.assertIn("barangel-library.js?v=7", index)
+        self.assertRegex(index, r"barangel-library\.js\?v=([7-9]|\d\d+)")
         self.assertIn("app.js?v=12", index)
 
 
