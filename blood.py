@@ -6,6 +6,7 @@ Python eval, imports, filesystem, network, process or reflection access.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 
@@ -182,6 +183,8 @@ class Parser:
             self.expect(")")
             return value
         if t.kind == "NUMBER":
+            if len(t.value) > 18:
+                raise BloodError(f"Number is too large at line {t.line}, column {t.col}.")
             return ("literal", float(t.value) if "." in t.value else int(t.value))
         if t.kind == "STRING":
             try:
