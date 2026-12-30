@@ -1,0 +1,594 @@
+{
+ "categories": [
+  {
+   "name": "IQ-style reasoning",
+   "questions": [
+    {
+     "q": "2, 6, 12, 20, 30, ?",
+     "options": [
+      "44",
+      "40",
+      "42",
+      "36"
+     ],
+     "answer": 2,
+     "why": "Differences are 4, 6, 8, 10, so the next is 12: 30+12=42."
+    },
+    {
+     "q": "Book is to library as painting is to ?",
+     "options": [
+      "brush",
+      "frame",
+      "canvas",
+      "gallery"
+     ],
+     "answer": 3,
+     "why": "A collection of books is housed in a library; paintings in a gallery."
+    },
+    {
+     "q": "All pumps are machines. Some machines are electric. Which must be true?",
+     "options": [
+      "All pumps are electric",
+      "All pumps are machines",
+      "All machines are pumps",
+      "Some pumps are electric"
+     ],
+     "answer": 1,
+     "why": "The other statements do not follow from the two premises."
+    },
+    {
+     "q": "A gear with 20 teeth drives one with 60 teeth. The driver turns at 900 rpm. Driven speed?",
+     "options": [
+      "900 rpm",
+      "450 rpm",
+      "300 rpm",
+      "2700 rpm"
+     ],
+     "answer": 2,
+     "why": "Speed ratio is inverse to teeth: 900 x 20/60 = 300."
+    },
+    {
+     "q": "3 machines make 3 parts in 3 minutes. How long for 100 machines to make 100 parts?",
+     "options": [
+      "33 minutes",
+      "3 minutes",
+      "100 minutes",
+      "1 minute"
+     ],
+     "answer": 1,
+     "why": "Each machine makes one part in 3 minutes."
+    },
+    {
+     "q": "A bolt and nut cost 110 shillings. The bolt costs 100 more than the nut. The nut costs?",
+     "options": [
+      "100",
+      "15",
+      "5",
+      "10"
+     ],
+     "answer": 2,
+     "why": "nut + (nut+100) = 110, so nut = 5."
+    },
+    {
+     "q": "Which does not belong: triangle, square, circle, cube?",
+     "options": [
+      "triangle",
+      "circle",
+      "square",
+      "cube"
+     ],
+     "answer": 3,
+     "why": "A cube is 3D; the others are flat."
+    },
+    {
+     "q": "1, 1, 2, 3, 5, 8, ?",
+     "options": [
+      "16",
+      "13",
+      "12",
+      "11"
+     ],
+     "answer": 1,
+     "why": "Each term is the sum of the two before it."
+    }
+   ]
+  },
+  {
+   "name": "Philosophy",
+   "questions": [
+    {
+     "q": "Who is credited with saying the unexamined life is not worth living?",
+     "options": [
+      "Aristotle",
+      "Descartes",
+      "Socrates",
+      "Kant"
+     ],
+     "answer": 2,
+     "why": "Plato's Apology reports Socrates saying this at his trial."
+    },
+    {
+     "q": "'I think, therefore I am' is associated with",
+     "options": [
+      "Hume",
+      "Nietzsche",
+      "Locke",
+      "Descartes"
+     ],
+     "answer": 3,
+     "why": "Descartes used it as a foundation that doubt cannot remove."
+    },
+    {
+     "q": "Epistemology studies",
+     "options": [
+      "being",
+      "knowledge and justification",
+      "beauty",
+      "right action"
+     ],
+     "answer": 1,
+     "why": "Ethics studies action, aesthetics beauty, ontology being."
+    },
+    {
+     "q": "An argument is valid when",
+     "options": [
+      "the conclusion is true",
+      "all premises are true",
+      "most people agree",
+      "the conclusion follows from the premises"
+     ],
+     "answer": 3,
+     "why": "Validity is about form; soundness also needs true premises."
+    },
+    {
+     "q": "The golden mean between cowardice and recklessness is, for Aristotle,",
+     "options": [
+      "anger",
+      "caution",
+      "courage",
+      "pride"
+     ],
+     "answer": 2,
+     "why": "Virtue lies between excess and deficiency."
+    },
+    {
+     "q": "Attacking the person instead of the argument is called",
+     "options": [
+      "straw man",
+      "circular reasoning",
+      "ad hominem",
+      "false dilemma"
+     ],
+     "answer": 2,
+     "why": "A straw man distorts the argument itself."
+    }
+   ]
+  },
+  {
+   "name": "African philosophy and knowledge",
+   "questions": [
+    {
+     "q": "Ubuntu is often summed up as",
+     "options": [
+      "might is right",
+      "time is money",
+      "each for himself",
+      "a person is a person through other persons"
+     ],
+     "answer": 3,
+     "why": "It stresses that personhood grows through relationship."
+    },
+    {
+     "q": "Maat in ancient Egypt stood for",
+     "options": [
+      "truth, balance and justice",
+      "war",
+      "trade",
+      "rain"
+     ],
+     "answer": 0,
+     "why": "Maat was both a principle of order and a goddess."
+    },
+    {
+     "q": "'Sage philosophy' was developed by which Kenyan philosopher?",
+     "options": [
+      "Henry Odera Oruka",
+      "Wangari Maathai",
+      "Kwame Nkrumah",
+      "Chinua Achebe"
+     ],
+     "answer": 0,
+     "why": "Oruka recorded the critical reasoning of indigenous sages."
+    },
+    {
+     "q": "John Mbiti wrote",
+     "options": [
+      "Decolonising the Mind",
+      "African Religions and Philosophy",
+      "Things Fall Apart",
+      "Consciencism"
+     ],
+     "answer": 1,
+     "why": "Published in 1969; Mbiti was born in Kenya."
+    },
+    {
+     "q": "Consciencism is a work by",
+     "options": [
+      "Frantz Fanon",
+      "Kwame Nkrumah",
+      "Leopold Senghor",
+      "Julius Nyerere"
+     ],
+     "answer": 1,
+     "why": "Nkrumah published it in 1964."
+    },
+    {
+     "q": "Ujamaa is linked with",
+     "options": [
+      "Milton Obote",
+      "Haile Selassie",
+      "Jomo Kenyatta",
+      "Julius Nyerere"
+     ],
+     "answer": 3,
+     "why": "Nyerere's Tanzanian idea of familyhood and cooperative development."
+    }
+   ]
+  },
+  {
+   "name": "History and African craft",
+   "questions": [
+    {
+     "q": "Great Zimbabwe is famous for",
+     "options": [
+      "dry-stone walls built without mortar",
+      "glass towers",
+      "iron bridges",
+      "steam engines"
+     ],
+     "answer": 0,
+     "why": "Its granite walls were fitted without mortar."
+    },
+    {
+     "q": "Barkcloth, a craft of Buganda, is made mainly from the bark of the",
+     "options": [
+      "eucalyptus",
+      "mutuba fig tree",
+      "pine",
+      "mango"
+     ],
+     "answer": 1,
+     "why": "UNESCO recognises Ugandan barkcloth making."
+    },
+    {
+     "q": "Uganda became independent in",
+     "options": [
+      "1980",
+      "1957",
+      "1963",
+      "1962"
+     ],
+     "answer": 3,
+     "why": "9 October 1962."
+    },
+    {
+     "q": "Haya people of Tanzania are known for early",
+     "options": [
+      "telescopes",
+      "iron and steel smelting",
+      "paper money",
+      "printing presses"
+     ],
+     "answer": 1,
+     "why": "Their preheated-air furnaces produced high-carbon steel."
+    },
+    {
+     "q": "The rock-hewn churches of Lalibela are in",
+     "options": [
+      "Mali",
+      "Ethiopia",
+      "Sudan",
+      "Ghana"
+     ],
+     "answer": 1,
+     "why": "They were carved downward out of solid rock."
+    },
+    {
+     "q": "Timbuktu was renowned as a centre of",
+     "options": [
+      "automobiles",
+      "shipbuilding",
+      "diamond mining",
+      "scholarship and manuscripts"
+     ],
+     "answer": 3,
+     "why": "Its libraries held many manuscripts."
+    }
+   ]
+  },
+  {
+   "name": "Engineering",
+   "questions": [
+    {
+     "q": "The SI unit of pressure is the",
+     "options": [
+      "pascal",
+      "newton",
+      "watt",
+      "joule"
+     ],
+     "answer": 0,
+     "why": "1 Pa = 1 N per square metre."
+    },
+    {
+     "q": "In a four-stroke diesel engine, the intake stroke draws in",
+     "options": [
+      "air only",
+      "air and fuel mixture",
+      "fuel only",
+      "exhaust gas only"
+     ],
+     "answer": 0,
+     "why": "Fuel is injected near the end of compression."
+    },
+    {
+     "q": "Bernoulli's equation expresses conservation of",
+     "options": [
+      "charge",
+      "mass",
+      "momentum only",
+      "energy in ideal flow"
+     ],
+     "answer": 3,
+     "why": "It assumes steady, incompressible, frictionless flow along a streamline."
+    },
+    {
+     "q": "A thermostat in an engine cooling system",
+     "options": [
+      "pumps the coolant",
+      "controls coolant flow to the radiator",
+      "cools the oil",
+      "charges the battery"
+     ],
+     "answer": 1,
+     "why": "It stays closed until the engine warms up."
+    },
+    {
+     "q": "Stress is defined as",
+     "options": [
+      "mass per volume",
+      "force times distance",
+      "change in length per length",
+      "force per unit area"
+     ],
+     "answer": 3,
+     "why": "Change in length per length is strain."
+    },
+    {
+     "q": "Which welding process uses a continuously fed wire electrode and shielding gas?",
+     "options": [
+      "MIG",
+      "shielded metal arc",
+      "TIG",
+      "oxy-fuel"
+     ],
+     "answer": 0,
+     "why": "TIG uses a non-consumable tungsten electrode."
+    },
+    {
+     "q": "Quenching hardened steel is usually followed by",
+     "options": [
+      "broaching",
+      "casting",
+      "tempering",
+      "galvanising"
+     ],
+     "answer": 2,
+     "why": "Tempering reduces brittleness."
+    }
+   ]
+  },
+  {
+   "name": "Technology and AI",
+   "questions": [
+    {
+     "q": "LLM stands for",
+     "options": [
+      "linear logic machine",
+      "low latency memory",
+      "large language model",
+      "local learning module"
+     ],
+     "answer": 2,
+     "why": "LLMs predict text tokens."
+    },
+    {
+     "q": "When an AI states something false with confidence, it is often called",
+     "options": [
+      "compilation",
+      "overclocking",
+      "hallucination",
+      "caching"
+     ],
+     "answer": 2,
+     "why": "Always verify important claims."
+    },
+    {
+     "q": "A GPU is well suited to AI because it",
+     "options": [
+      "stores more files",
+      "connects to Wi-Fi",
+      "does many calculations in parallel",
+      "needs no power"
+     ],
+     "answer": 2,
+     "why": "Neural networks are largely parallel matrix maths."
+    },
+    {
+     "q": "Testing a model on data it trained on mainly risks",
+     "options": [
+      "overestimating how good it is",
+      "losing the data",
+      "a slower computer",
+      "lower electricity use"
+     ],
+     "answer": 0,
+     "why": "Use held-out test data."
+    },
+    {
+     "q": "In CNC machining, G-code mainly describes",
+     "options": [
+      "the invoice",
+      "the metal's chemistry",
+      "the operator's shift",
+      "tool movements and machine actions"
+     ],
+     "answer": 3,
+     "why": "G0 and G1 are rapid and feed moves."
+    },
+    {
+     "q": "Open-source software means",
+     "options": [
+      "its source code is licensed for use, study and change",
+      "it has no author",
+      "it is always online",
+      "it cannot be sold"
+     ],
+     "answer": 0,
+     "why": "The licence sets the terms."
+    }
+   ]
+  },
+  {
+   "name": "Programming",
+   "questions": [
+    {
+     "q": "In Python, len([1,2,3]) returns",
+     "options": [
+      "3",
+      "6",
+      "an error",
+      "2"
+     ],
+     "answer": 0,
+     "why": "len counts items."
+    },
+    {
+     "q": "In Python, range(3) produces",
+     "options": [
+      "0, 1, 2",
+      "0, 1, 2, 3",
+      "1, 2, 3",
+      "3"
+     ],
+     "answer": 0,
+     "why": "The stop value is excluded."
+    },
+    {
+     "q": "What does 7 // 2 give in Python?",
+     "options": [
+      "1",
+      "4",
+      "3",
+      "3.5"
+     ],
+     "answer": 2,
+     "why": "// is floor division."
+    },
+    {
+     "q": "A compiler",
+     "options": [
+      "is a kind of monitor",
+      "stores passwords",
+      "translates source code into another form before running",
+      "is a text editor"
+     ],
+     "answer": 2,
+     "why": "Often the target is machine code or bytecode."
+    },
+    {
+     "q": "HTML is mainly used to",
+     "options": [
+      "manage databases",
+      "train models",
+      "structure web page content",
+      "style pages"
+     ],
+     "answer": 2,
+     "why": "CSS styles; JavaScript adds behaviour."
+    },
+    {
+     "q": "Binary 1010 in decimal is",
+     "options": [
+      "10",
+      "12",
+      "5",
+      "8"
+     ],
+     "answer": 0,
+     "why": "8 + 2 = 10."
+    }
+   ]
+  },
+  {
+   "name": "Money skills",
+   "questions": [
+    {
+     "q": "Profit equals",
+     "options": [
+      "cash in your pocket",
+      "revenue plus costs",
+      "price of one item",
+      "revenue minus costs"
+     ],
+     "answer": 3,
+     "why": "Cash and profit can differ."
+    },
+    {
+     "q": "A workshop job sells for 200,000 and costs 150,000. Margin on the selling price?",
+     "options": [
+      "25%",
+      "33%",
+      "75%",
+      "50%"
+     ],
+     "answer": 0,
+     "why": "50,000 / 200,000 = 25%."
+    },
+    {
+     "q": "An offer of guaranteed 30% return every week is most likely",
+     "options": [
+      "normal trading",
+      "a scam",
+      "a government bond",
+      "a savings account"
+     ],
+     "answer": 1,
+     "why": "Guaranteed very high returns are a classic warning sign."
+    },
+    {
+     "q": "An emergency fund is for",
+     "options": [
+      "unexpected necessary costs",
+      "gambling",
+      "daily snacks",
+      "lending to strangers"
+     ],
+     "answer": 0,
+     "why": "It keeps a shock from becoming debt."
+    },
+    {
+     "q": "Compound interest means interest is earned",
+     "options": [
+      "on principal and past interest",
+      "once",
+      "only on principal",
+      "only by banks"
+     ],
+     "answer": 0,
+     "why": "Growth builds on itself."
+    }
+   ]
+  }
+ ]
+}

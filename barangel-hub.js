@@ -291,7 +291,7 @@ async function films(q){
 
 /* One row that links every part of Wonder together. */
 function hubNav(here){
-  return '<nav class="hb-chips" aria-label="Wonder sections">'+[['wonder','Wonder AI'],['aispace','Wonder Engine'],['movies','Cinema'],['academy','Video Academy'],['freecourses','Free Courses'],['university','University'],['faith','Bible study']].map(x=>'<button type="button" data-go="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</nav>';
+  return '<nav class="hb-chips" aria-label="Wonder sections">'+[['wonder','Wonder AI'],['aispace','Wonder Engine'],['movies','Cinema'],['academy','Video Academy'],['freecourses','Free Courses'],['university','University'],['faith','Bible study'],['quiz','Quiz & IQ']].map(x=>'<button type="button" data-go="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</nav>';
 }
 
 /* ---------- Bible & sacred texts (LoveWorld study is one optional tab) ---------- */
@@ -382,11 +382,45 @@ document.addEventListener('click',async e=>{
   }else if((b=at('[data-hb-free]'))){const q=$('s-p');if(q)sset('ba_prompt',q.value);BW.go('aispace')}
 });
 
+/* ---------- Quiz and IQ-style practice ---------- */
+let quizData=null;
+async function quiz(){
+  quizData=quizData||await BW.data('quiz',{categories:[]});
+  if(!(quizData.categories||[]).length){quizData=null;delete BW.cache.quiz}
+  const root=$('v-quiz'),cats=(quizData&&quizData.categories)||[];
+  const best=n=>{try{return localStorage.getItem('bw_quiz_'+n)}catch(_){return null}};
+  const head='<div class="hb">'+hubNav('quiz')+'<header class="hb-head"><span>BARANGEL · SHARPEN YOUR MIND</span><h1>Quiz & reasoning practice</h1><p>Every answer is explained. The reasoning set is practice only, not a certified IQ test.</p></header>';
+  const menu=()=>{root.innerHTML=head+(cats.length?'<div class="hb-grid">'+cats.map((c,i)=>'<button type="button" class="hb-card" data-quiz="'+i+'"><strong>'+esc(c.name)+'</strong><small>'+c.questions.length+' questions'+(best(c.name)?' · best '+esc(best(c.name)):'')+'</small></button>').join('')+'</div>':'<p class="hb-note">Questions could not be loaded. Check your connection and reopen this page.</p>')+'</div>'};
+  root.onclick=e=>{
+    const pick=e.target.closest('[data-quiz]');if(!pick)return;
+    const c=cats[+pick.dataset.quiz];let n=0,score=0;
+    const ask=()=>{
+      const q=c.questions[n];
+      root.innerHTML=head+'<p class="hb-note">'+esc(c.name)+' · question '+(n+1)+' of '+c.questions.length+'</p><h2>'+esc(q.q)+'</h2><div class="hb-grid">'+q.options.map((o,i)=>'<button type="button" class="hb-card" data-opt="'+i+'">'+esc(o)+'</button>').join('')+'</div><div id="qz-why" aria-live="polite"></div></div>';
+      root.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{
+        const right=+b.dataset.opt===q.answer;if(right)score++;
+        root.querySelectorAll('[data-opt]').forEach(x=>x.disabled=true);
+        $('qz-why').innerHTML='<p><strong>'+(right?'Correct.':'Not quite. Answer: '+esc(q.options[q.answer])+'.')+'</strong> '+esc(q.why)+'</p><button type="button" class="hb-btn" id="qz-next">'+(n+1<c.questions.length?'Next question':'See score')+'</button>';
+        $('qz-next').onclick=()=>{n++;n<c.questions.length?ask():done()};
+      });
+    };
+    const done=()=>{
+      const result=score+'/'+c.questions.length;
+      if(score>=(parseInt(best(c.name),10)||0)){try{localStorage.setItem('bw_quiz_'+c.name,result)}catch(_){}}
+      root.innerHTML=head+'<h2>'+esc(c.name)+': '+result+'</h2><button type="button" class="hb-btn" id="qz-back">Choose another set</button></div>';
+      $('qz-back').onclick=menu;
+    };
+    ask();
+  };
+  menu();
+}
+
 const view=fn=>({show:async sub=>{await load();await fn(sub)}});
 BW.views.aispace=view(aiSpace);
 BW.views.freecourses=view(freeCourses);
 BW.views.faith=view(faith);
 BW.views.movies=view(movies);
+BW.views.quiz=view(quiz);
 /* Stop playback when leaving the cinema. */
 if($('v-movies'))new MutationObserver(leaveCinema).observe($('v-movies'),{attributes:true,attributeFilter:['class']});
 function leaveCinema(){const p=$('hb-player');if(p&&p.firstChild&&!$('v-movies').classList.contains('on')){clearInterval(reelTimer);p.innerHTML=''}}

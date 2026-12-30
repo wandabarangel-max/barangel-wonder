@@ -13,7 +13,7 @@
     if($('#ba-menu-overlay'))return;
     const groups=[
       {name:'CORE',items:[['home','Home','home'],['wonder','Wonder AI','spark'],['workspace','Intelligence Workspace','search'],['agents','AI Council & Agents','robot'],['worlds','Story Worlds & Games','film'],['library','barAngel Library & Browser','book-open'],['channels','Channels, TV & Publications','radio']]},
-      {name:'UNIVERSITY & LEARNING',items:[['university','Virtual University','cap'],['workshops','Interactive Workshops','wrench'],['mediahub','Learning Media','play'],['explore','Explore & Resources','globe'],['library','Library & Wonder Browser','book-open'],['channels','Channels & TV','radio']]},
+      {name:'UNIVERSITY & LEARNING',items:[['university','Virtual University','cap'],['quiz','Quiz & IQ Practice','spark'],['workshops','Interactive Workshops','wrench'],['mediahub','Learning Media','play'],['explore','Explore & Resources','globe'],['library','Library & Wonder Browser','book-open'],['channels','Channels & TV','radio']]},
       {name:'ENGINEERING & CREATION',items:[['technology','Technology Fields','gear'],['workshops','CAD & CADCraft Lab','wrench'],['university','Engine Systems & Study','cap'],['universe','barAngel Universe','globe'],['studio','Creation Studio','image'],['movie','Movie Hub','film']]},
       {name:'BARANGEL WORLD',items:[['kingdom','Kingdom','tower'],['feed','Community Feed','play'],['connect','Connect','link'],['contact','Contact barAngel','mail']]}
     ];
