@@ -344,12 +344,15 @@ class Runtime:
             raise BloodError("Enter Blood source code first.")
         if len(source) > MAX_SOURCE:
             raise BloodError(f"Source is limited to {MAX_SOURCE} characters.")
-        tokens = lex(source)
-        program = Parser(tokens).program()
         try:
-            self.exec_block(program, self.global_env)
-        except ReturnSignal:
-            raise BloodError("'return' can only be used inside a function.")
+            tokens = lex(source)
+            program = Parser(tokens).program()
+            try:
+                self.exec_block(program, self.global_env)
+            except ReturnSignal:
+                raise BloodError("'return' can only be used inside a function.")
+        except RecursionError:
+            raise BloodError("Nesting or function recursion limit reached.")
         return {"ok": True, "output": self.output, "steps": self.steps,
                 "variables": {k: v for k, v in self.global_env.values.items()
                               if not isinstance(v, Function)}}
