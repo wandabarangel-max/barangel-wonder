@@ -60,11 +60,11 @@ def get_pipeline():
         free_gb = props.total_memory / (1024 ** 3)
         if free_gb < 12:
             raise RuntimeError(f"GPU has {free_gb:.1f} GB VRAM; Wan 1.3B needs a larger GPU. Select a T4/P100-class GPU with sufficient memory.")
-        from diffusers import WanPipeline
-        from diffusers.utils import export_to_video
+        from diffusers import AutoencoderKLWan, WanPipeline
         dtype = torch.float16
         os.environ.setdefault("HF_HOME", "/kaggle/working/huggingface-cache")
-        pipe = WanPipeline.from_pretrained(MODEL_ID, torch_dtype=dtype)
+        vae = AutoencoderKLWan.from_pretrained(MODEL_ID, subfolder="vae", torch_dtype=torch.float32)
+        pipe = WanPipeline.from_pretrained(MODEL_ID, vae=vae, torch_dtype=dtype)
         pipe.enable_model_cpu_offload()
         try:
             pipe.vae.enable_slicing()
