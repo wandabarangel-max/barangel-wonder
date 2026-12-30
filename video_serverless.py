@@ -97,6 +97,18 @@ def _submit(rec, prompt, image, deadline, duration=5):
     timeout = max(3, min(12, deadline - time.monotonic()))
     if timeout <= 3:
         raise ProviderError("Video provider start time budget exhausted.")
+    if kind == "kaggle_worker_video":
+        if image:
+            raise ProviderError("Kaggle Wan worker currently supports text-to-video; use a text prompt without a reference image.")
+        duration_s = max(3, min(int(duration or 4), int(extra.get("max_duration") or 5)))
+        body = {"prompt": prompt, "duration": duration_s,
+                "width": 832, "height": 480}
+        j = _json_response("POST", base.rstrip("/") + "/v1/generate",
+                           headers=bearer(rec), json=body, timeout=timeout)
+        job_id = j.get("id")
+        if not job_id:
+            raise ProviderError("Kaggle worker did not return a generation job ID.")
+        return {"id": str(job_id)}
     if kind == "hf_ltx_video":
         if image:
             raise ProviderError("LTX ZeroGPU is currently configured for text-to-video; remove the reference image or use an image-to-video engine.")
@@ -223,17 +235,17 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     # Pollinations is a synchronous download API and cannot be held open safely
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
-                  {"hf_ltx_video", "hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+                  {"kaggle_worker_video", "hf_ltx_video", "hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     # Never spend a user's paid credits as an automatic fallback. Paid video
     # providers require an explicit ALLOW_PAID_VIDEO=true backend setting.
     allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         candidates = [r for r in candidates if r.get("id") in
-                      {"hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
+                      {"kaggle-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
-    priority = {"hf-ltx-video-distilled": 0, "hf-zerogpu-t2v": 1, "hf-latte-zerogpu": 2, "zai-video": 3, "fal-h3-max-video": 4}
+    priority = {"kaggle-wan-worker": 0, "hf-ltx-video-distilled": 1, "hf-zerogpu-t2v": 2, "hf-latte-zerogpu": 3, "zai-video": 4, "fal-h3-max-video": 5}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
@@ -273,6 +285,20 @@ def _result_url(value):
 def _check(rec, task):
     """Return (state, url). state is running, done or failed."""
     kind = rec["adapter"]
+    if kind == "kaggle_worker_video":
+        base = resolve_base(rec).rstrip("/")
+        j = _json_response("GET", base + "/v1/jobs/" + quote(task["id"], safe=""),
+                           headers=bearer(rec), timeout=POLL_TIMEOUT)
+        state = str(j.get("status") or "").lower()
+        if state in ("failed", "error"):
+            raise ProviderError("Kaggle GPU worker failed: " + str(j.get("error") or "unknown worker error")[:180])
+        if state == "completed":
+            media_url = str(j.get("output_url") or "")
+            parsed, expected = urlparse(media_url), urlparse(base)
+            if parsed.scheme != "https" or parsed.hostname != expected.hostname or not parsed.path.startswith("/v1/media/"):
+                raise ProviderError("Kaggle worker returned an invalid MP4 URL.")
+            return "done", media_url
+        return "running", None
     if kind in ("hf_space_video", "hf_ltx_video"):
         base = resolve_base(rec).rstrip("/")
         headers = {"Accept": "text/event-stream"}
