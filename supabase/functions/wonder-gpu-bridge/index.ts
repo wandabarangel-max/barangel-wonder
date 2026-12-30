@@ -200,6 +200,8 @@ Deno.serve(async (req: Request) => {
     const fileName = String(body.file_name || "output.mp4");
     const contentType = String(body.content_type || "video/mp4");
     if (!validFileName(fileName)) return reply({ ok: false, error: "Invalid output filename." }, 400, origin);
+    if (!["video/mp4", "application/json", "image/png", "application/octet-stream"].includes(contentType))
+      return reply({ ok: false, error: "Unsupported artifact content type." }, 400, origin);
     const { data: job } = await db.from("wonder_gpu_jobs").select("id,owner_id,assigned_worker_id,status")
       .eq("id", jobId).eq("assigned_worker_id", worker.id).eq("status", "running").maybeSingle();
     if (!job) return reply({ ok: false, error: "This worker does not own the running job." }, 403, origin);
