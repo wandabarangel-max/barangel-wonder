@@ -20,6 +20,7 @@ Completed MP4 files upload to the existing private wonder-files Supabase bucket 
 
 ## Supported job
 - video_generation: Wan2.1 T2V 1.3B, 480p, up to 81 frames.
+- llm_inference: Qwen2.5 0.5B Instruct text generation, up to 768 new tokens.
 
 Other queue types are reserved for future executors; they are not advertised as installed yet.
 
