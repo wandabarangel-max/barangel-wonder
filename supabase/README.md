@@ -51,3 +51,16 @@ The app sends the code with Supabase Auth and verifies it in-app using `verifyOt
 Vercel environment variables for the Supabase URL and publishable key are configured for production, preview, and development. Other provider credentials are intentionally not fabricated. AI providers, email services, social networks, WhatsApp Business APIs, Telegram bots, and external cloud services each require their own authorised credentials and provider configuration. A ChatGPT-connected account is not automatically an OAuth connection inside this public website.
 
 The app retains a no-key chat fallback where the provider remains available and rate limits permit it. Image/video generation and most third-party integrations need their own credentials.
+
+
+## GPU worker network
+
+The remote GPU bridge is deployed as the Supabase Edge Function named wonder-gpu-bridge. It authenticates signed-in Wonder users for worker registration and job creation, and separately issued high-entropy worker tokens for polling and artifact upload.
+
+The schema migration at migrations/20261230_wonder_gpu_worker_network.sql creates:
+- wonder_gpu_workers: owner-scoped worker status and capabilities.
+- wonder_gpu_worker_credentials: hashed one-time worker tokens; never readable by browser users.
+- wonder_gpu_jobs: private generation/inference queue with leases.
+- wonder_gpu_artifacts: owner-scoped index of outputs in the existing private wonder-files bucket.
+
+Do not expose the Supabase service-role key to the browser or GPU notebook. The Edge Function uses its server-side service-role environment. GPU output uploads use short-lived signed upload URLs scoped to a single object path. Generated artifacts are stored under the authenticated user's folder in wonder-files.

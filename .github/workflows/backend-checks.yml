@@ -49,6 +49,7 @@ jobs:
           node --check university.js
           node --check research-workspace.js
           node --check gen.js
+          node --check barangel-integrated-forge.js
           node --check service-worker.js
           node --check --input-type=module < cloudflare/src/index.js
           node --test cloudflare/test/worker.test.mjs

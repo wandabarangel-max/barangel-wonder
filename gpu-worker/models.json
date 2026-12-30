@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "name": "Wan2.1 T2V 1.3B",
+      "task": "text-to-video",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "minimum_vram_gb": 8.2,
+      "default_resolution": "832x480",
+      "default_frames": 81,
+      "enabled": true,
+      "executor": "wan2_video"
+    },
+    {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "name": "Qwen2.5 0.5B Instruct",
+      "task": "text-generation",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+      "parameters_billion": 0.49,
+      "enabled": true,
+      "executor": "qwen25_text"
+    }
+  ],
+  "storage": {
+    "bucket": "wonder-files",
+    "owner_scoped": true,
+    "artifact_prefix": "<user-id>/gpu/jobs/<job-id>/",
+    "model_cache": "HF_HOME"
+  }
+}
