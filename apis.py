@@ -38,7 +38,7 @@ class AllFailed(Exception):
 ADAPTER_NAMES = {
     "chat": ["openai_chat"],
     "image": ["openai_image", "cf_image", "modelscope_image", "fal_image", "replicate_image", "pollinations_image"],
-    "video": ["hf_space_video", "modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
+    "video": ["hf_ltx_video", "hf_space_video", "modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
     "stt": ["groq_stt", "cf_stt"],
 }
 
@@ -127,6 +127,11 @@ DEFAULT_APIS = [
        "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
        note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
+    _a("hf-ltx-video-distilled", "Hugging Face LTX Video Distilled (free ZeroGPU)", "video", "hf_ltx_video",
+       "https://lightricks-ltx-video-distilled.hf.space", "LTX-Video-0.9.8-Distilled", "HF_TOKEN", keyless=True,
+       extra={"api_name": "text_to_video", "max_duration": 8, "width": 704, "height": 512,
+              "negative_prompt": "worst quality, inconsistent motion, blurry, jittery, distorted, watermark, text"},
+       note="Live-tested open LTX Video distilled Space on free Hugging Face ZeroGPU; short text-to-video shots; shared free daily GPU quota; optional HF_TOKEN improves public Space access"),
     _a("hf-zerogpu-t2v", "Hugging Face ZeroGPU T2V-Turbo", "video", "hf_space_video",
        "https://tiger-lab-t2v-turbo-v2.hf.space", "T2V-Turbo-v2", "HF_TOKEN", keyless=True,
        extra={"api_name": "predict", "frames": 32, "steps": 8, "max_duration": 4},

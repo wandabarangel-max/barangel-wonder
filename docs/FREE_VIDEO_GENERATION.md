@@ -1,3 +1,12 @@
+# Free video generation in Wonder AI
+
+## Live-tested ZeroGPU route
+
+- **LTX Video Distilled (text-to-video):** https://huggingface.co/spaces/Lightricks/ltx-video-distilled
+- Space API endpoint: `/text_to_video` on its Gradio queue API. The adapter uses a short 2-second, 704×512 test preset and polls the returned event until the MP4 URL is ready.
+- This route was exercised successfully with a real prompt and returned an MP4 file from the public Space. It is configured as the first free candidate in Wonder AI.
+- **Important:** Hugging Face ZeroGPU is shared free quota, not unlimited compute. See https://huggingface.co/docs/hub/main/en/spaces-zerogpu for current quotas and queue policies.
+
 # Wonder AI — Free video generation
 
 Wonder AI now has a free-first video route using open-source models hosted on Hugging Face ZeroGPU.

@@ -723,8 +723,32 @@ def _score(item, query):
     return score
 
 
+def video_search(q, n=12):
+    """Resilient video-only federation: one dead platform never blanks the whole search."""
+    sources = {"youtube": youtube, "peertube": peertube, "archive_video": archive_videos,
+               "vimeo": vimeo, "dailymotion": dailymotion}
+    rows = []
+    with cf.ThreadPoolExecutor(max_workers=len(sources)) as pool:
+        futures = {pool.submit(fn, q, max(2, min(int(n), 8))): name
+                   for name, fn in sources.items()}
+        for future in cf.as_completed(futures):
+            try:
+                rows.extend(future.result() or [])
+            except Exception:
+                # Record no fabricated placeholder; other platforms still return results.
+                continue
+    if not rows:
+        try:
+            rows.extend(web_search(q + " educational video documentary", n))
+        except Exception:
+            pass
+    rows = _dedupe(rows)
+    rows.sort(key=lambda item: _score(item, q), reverse=True)
+    return rows[:n]
+
+
 SOURCES = {
-    "web": web_search, "wiki": wikipedia, "papers": openalex, "arxiv": arxiv,
+    "web": web_search, "videos": video_search, "wiki": wikipedia, "papers": openalex, "arxiv": arxiv,
     "crossref": crossref, "doaj": doaj, "wikiversity": wikiversity,
     "archive": archive, "archive_video": archive_videos, "peertube": peertube,
     "video": youtube, "vimeo": vimeo, "dailymotion": dailymotion,
