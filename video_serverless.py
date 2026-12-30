@@ -383,7 +383,9 @@ def status(ticket):
     except Exception as e:
         message = str(e)[:200]
         terminal = ("HTTP 400" in message or "HTTP 401" in message or "HTTP 403" in message
-                    or "HTTP 404" in message or "HTTP 410" in message
+                    or "HTTP 404" in message or "HTTP 410" in message or "HTTP 429" in message
+                    or "HTTP 500" in message or "HTTP 502" in message or "HTTP 503" in message
+                    or "HTTP 504" in message
                     or "generation failed" in message.lower()
                     or "did not return" in message.lower()
                     or "without a downloadable" in message.lower())
