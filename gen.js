@@ -46,7 +46,7 @@
         if (j.status === 'failed') {
           // Try up to two other providers before reporting failure.
           const failure = new Error(j.error || 'Video generation failed');
-          if (j.provider_id && exclude.length < 2 && Date.now() - t0 < 660000) {
+          if (j.provider_id && exclude.length < 5 && Date.now() - t0 < 660000) {
             try { return await this.video({ prompt, image, duration, onProgress, started: t0, exclude: [...exclude, j.provider_id] }); }
             catch (e) { throw /not responding/.test(e.message) ? failure : e; }
           }
