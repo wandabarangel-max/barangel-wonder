@@ -57,6 +57,7 @@ def hf_space_video(rec, prompt, image_url, job):
                         timeout=(4, 20), stream=True, allow_redirects=False)
         try:
             check(response)
+            response.encoding = "utf-8"
             event = ""
             for raw in response.iter_lines(decode_unicode=True):
                 if not raw:
@@ -79,6 +80,8 @@ def hf_space_video(rec, prompt, image_url, job):
                         else:
                             path = first if isinstance(first, str) else None
                             url = path if path and path.startswith("https://") else None
+                        if url and str(url).startswith("/"):
+                            url = base + str(url)
                         if not url and path:
                             url = (base + path if str(path).startswith("/gradio_api/file=")
                                    else base + "/gradio_api/file=" + quote(str(path), safe="/"))
