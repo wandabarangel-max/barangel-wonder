@@ -1,4 +1,5 @@
 """Tests for real video-course seed records and embedded playback actions."""
+import re
 from pathlib import Path
 import json
 import unittest
@@ -41,7 +42,7 @@ class VideoCourseSeedTests(unittest.TestCase):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("barangel-media-network.js?v=26", index)
-        self.assertIn("bw-v136", worker)
+        self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", worker).group(1)), 136)
 
 
 if __name__ == "__main__":

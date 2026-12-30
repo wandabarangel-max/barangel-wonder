@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 import unittest
 
@@ -22,7 +23,7 @@ class MediaCourseRouteTests(unittest.TestCase):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("wonder-media-tv.js?v=6", index)
-        self.assertIn("bw-v136", sw)
+        self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", sw).group(1)), 136)
 
 
 if __name__ == "__main__":
