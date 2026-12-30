@@ -196,7 +196,7 @@ def get_file(name):
 def system_status():
     tools = {
         "rust": ["rustc"], "c": ["gcc", "clang"], "cpp": ["g++", "clang++"],
-        "julia": ["julia"], "mojo": ["mojo"], "javascript": ["node"],
+        "julia": ["julia"], "mojo": ["mojo"], "javascript": ["node"], "python": ["python3", "python"],
         "docker": ["docker"], "podman": ["podman"],
     }
     found = {}
@@ -231,11 +231,12 @@ def compile_code():
         "c": ("main.c", ["gcc", "-std=c17", "-O0", "main.c", "-o", "program"], ["./program"]),
         "cpp": ("main.cpp", ["g++", "-std=c++20", "-O0", "main.cpp", "-o", "program"], ["./program"]),
         "javascript": ("main.js", None, ["node", "--disable-proto=throw", "main.js"]),
+        "python": ("main.py", None, ["python3", "-I", "main.py"]),
         "julia": ("main.jl", None, ["julia", "--startup-file=no", "--history-file=no", "main.jl"]),
         "mojo": ("main.mojo", None, ["mojo", "run", "main.mojo"]),
     }
     if language not in names:
-        return jsonify(ok=False, error="Choose Rust, C, C++, JavaScript, Julia or Mojo."), 400
+        return jsonify(ok=False, error="Choose Rust, C, C++, JavaScript, Python, Julia or Mojo."), 400
     filename, compile_cmd, run_cmd = names[language]
     compiler = (compile_cmd or run_cmd)[0]
     if not shutil.which(compiler):
