@@ -242,10 +242,10 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         candidates = [r for r in candidates if r.get("id") in
-                      {"kaggle-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
+                      {"kaggle-wan-worker", "colab-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
-    priority = {"kaggle-wan-worker": 0, "hf-ltx-video-distilled": 1, "hf-zerogpu-t2v": 2, "hf-latte-zerogpu": 3, "zai-video": 4, "fal-h3-max-video": 5}
+    priority = {"kaggle-wan-worker": 0, "colab-wan-worker": 1, "hf-ltx-video-distilled": 2, "hf-zerogpu-t2v": 2, "hf-latte-zerogpu": 3, "zai-video": 4, "fal-h3-max-video": 5}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
