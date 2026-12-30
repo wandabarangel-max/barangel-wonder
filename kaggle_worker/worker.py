@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import time
 import uuid
+import secrets
 import threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -23,6 +24,7 @@ OUT = ROOT / "outputs"
 OUT.mkdir(parents=True, exist_ok=True)
 TOKEN = os.environ.get("KAGGLE_WORKER_TOKEN", "")
 MODEL_ID = os.environ.get("WONDER_VIDEO_MODEL", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers")
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
 MAX_DURATION = int(os.environ.get("WONDER_MAX_VIDEO_SECONDS", "5"))
 JOBS: dict[str, dict] = {}
 LOCK = threading.Lock()
@@ -125,7 +127,8 @@ def generate(req: GenerateRequest, authorization: str | None = Header(default=No
         raise HTTPException(429, "GPU worker is busy. Retry after the current generation completes.")
     job_id = uuid.uuid4().hex[:16]
     with LOCK:
-        JOBS[job_id] = {"id": job_id, "status": "queued", "created_at": time.time()}
+        JOBS[job_id] = {"id": job_id, "status": "queued", "created_at": time.time(),
+                        "media_token": secrets.token_urlsafe(24)}
     POOL.submit(run_job, job_id, req)
     return {"id": job_id, "status": "queued"}
 
@@ -139,16 +142,16 @@ def job_status(job_id: str, authorization: str | None = Header(default=None)):
             raise HTTPException(404, "Unknown worker job.")
         result = {k: v for k, v in job.items() if k != "output_path"}
     if job.get("status") == "completed":
-        result["output_url"] = f"/v1/media/{job_id}"
+        result["output_url"] = f"{PUBLIC_BASE_URL}/v1/media/{job_id}?access={job.get('media_token', '')}"
     return result
 
 
 @app.get("/v1/media/{job_id}")
-def media(job_id: str, authorization: str | None = Header(default=None)):
-    authorize(authorization)
+def media(job_id: str, access: str = ""):
     with LOCK:
         job = JOBS.get(job_id)
-        path = job.get("output_path") if job and job.get("status") == "completed" else None
+        valid = bool(job and access and secrets.compare_digest(access, job.get("media_token", "")))
+        path = job.get("output_path") if valid and job and job.get("status") == "completed" else None
     if not path or not Path(path).is_file():
         raise HTTPException(404, "Video is not ready.")
     return FileResponse(path, media_type="video/mp4", filename=f"wonder-{job_id}.mp4")
