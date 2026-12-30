@@ -127,6 +127,10 @@ DEFAULT_APIS = [
        "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
        note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
+    _a("colab-wan-worker", "Google Colab Wan 2.1 (your free GPU worker)", "video", "kaggle_worker_video",
+       "{COLAB_WORKER_URL}", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", "COLAB_WORKER_TOKEN",
+       extra={"max_duration": 5, "default_duration": 4},
+       note="Your Google Colab GPU runtime running open Wan 2.1 T2V 1.3B; free GPU availability and runtime are dynamic; notebook must remain running"),
     _a("kaggle-wan-worker", "Kaggle Wan 2.1 (your free GPU worker)", "video", "kaggle_worker_video",
        "{KAGGLE_WORKER_URL}", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", "KAGGLE_WORKER_TOKEN",
        extra={"max_duration": 5, "default_duration": 4},
