@@ -300,4 +300,4 @@ def unreal_console():
 if __name__ == "__main__":
     print("Wonder desktop bridge listening on http://127.0.0.1:" + str(PORT))
     print("Local token file: " + str(TOKEN_FILE))
-    app.run(host=HOST, port=PORT, debug=False, threaded=True)
+    app.run(host=HOST, port=PORT, debug=False, threaded=False)
