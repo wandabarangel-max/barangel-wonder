@@ -38,7 +38,7 @@ class AllFailed(Exception):
 ADAPTER_NAMES = {
     "chat": ["openai_chat"],
     "image": ["openai_image", "cf_image", "modelscope_image", "fal_image", "replicate_image", "pollinations_image"],
-    "video": ["modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
+    "video": ["hf_space_video", "modelscope_video", "zai_video", "agnes_video", "fal_video", "replicate_video", "pollinations_video"],
     "stt": ["groq_stt", "cf_stt"],
 }
 
@@ -127,6 +127,10 @@ DEFAULT_APIS = [
        "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
        note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
+    _a("hf-zerogpu-t2v", "Hugging Face ZeroGPU T2V-Turbo", "video", "hf_space_video",
+       "https://tiger-lab-t2v-turbo-v2.hf.space", "T2V-Turbo-v2", "HF_TOKEN", keyless=True,
+       extra={"api_name": "predict", "frames": 32, "steps": 8, "max_duration": 4},
+       note="Apache-2.0 T2V-Turbo-v2 on public Hugging Face ZeroGPU; 5 GPU minutes/day with HF_TOKEN or 2 unauthenticated minutes; shared queue and quota"),
     _a("modelscope-video", "ModelScope Wan 2.2", "video", "modelscope_video",
        "https://api-inference.modelscope.ai", "muse/Wan2.2-T2V-A14B-FP8", "MODELSCOPE_TOKEN",
        extra={"i2v_model": "muse/Wan2.2-I2V-A14B-FP8", "size": "768x1280",

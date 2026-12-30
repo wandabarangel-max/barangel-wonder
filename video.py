@@ -3,6 +3,7 @@ import os
 import time
 import uuid
 import threading
+import requests
 from urllib.parse import quote, urlparse
 
 import apis
@@ -32,6 +33,72 @@ def _poll(step, timeout=MAX_WAIT, every=4):
 
 
 # ------------------------------------------------------------- adapters ----
+def hf_space_video(rec, prompt, image_url, job):
+    """Free public Hugging Face ZeroGPU T2V-Turbo queue adapter."""
+    if image_url:
+        raise Unsupported("This free ZeroGPU model currently supports text-to-video only.")
+    base = resolve_base(rec).rstrip("/")
+    headers = {"Content-Type": "application/json"}
+    token = os.environ.get("HF_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    extra = rec.get("extra") or {}
+    data = [prompt, 7.5, 0.5, int(extra.get("steps") or 8),
+            int(extra.get("frames") or 32), 0, True, "bf16"]
+    submitted = check(http("POST", base + "/gradio_api/call/" + str(extra.get("api_name") or "predict"),
+                           headers=headers, json={"data": data}, timeout=30)).json()
+    event_id = submitted.get("event_id")
+    if not event_id:
+        raise ProviderError("Hugging Face ZeroGPU did not return a queue event ID.")
+
+    def step():
+        response = http("GET", base + "/gradio_api/call/predict/" + quote(str(event_id), safe=""),
+                        headers={**headers, "Accept": "text/event-stream"},
+                        timeout=(4, 20), stream=True, allow_redirects=False)
+        try:
+            check(response)
+            response.encoding = "utf-8"
+            event = ""
+            for raw in response.iter_lines(decode_unicode=True):
+                if not raw:
+                    continue
+                if raw.startswith("event:"):
+                    event = raw[6:].strip().lower()
+                elif raw.startswith("data:"):
+                    payload_text = raw[5:].strip()
+                    if event in ("error", "failed"):
+                        raise ProviderError("Hugging Face ZeroGPU generation failed: " + payload_text[:180])
+                    if event in ("complete", "done"):
+                        try:
+                            payload = __import__("json").loads(payload_text)
+                        except Exception:
+                            payload = payload_text
+                        values = payload.get("data") if isinstance(payload, dict) else payload
+                        first = values[0] if isinstance(values, list) and values else values
+                        if isinstance(first, dict):
+                            url, path = first.get("url"), first.get("path")
+                        else:
+                            path = first if isinstance(first, str) else None
+                            url = path if path and path.startswith("https://") else None
+                        if url and str(url).startswith("/"):
+                            url = base + str(url)
+                        if not url and path:
+                            url = (base + path if str(path).startswith("/gradio_api/file=")
+                                   else base + "/gradio_api/file=" + quote(str(path), safe="/"))
+                        parsed = urlparse(url or "")
+                        host = urlparse(base).hostname
+                        if parsed.scheme != "https" or not parsed.hostname or not (parsed.hostname == host or parsed.hostname.endswith(".hf.space")):
+                            raise ProviderError("Hugging Face ZeroGPU returned an unexpected media URL.")
+                        return True, url
+            return False, None
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
+            return False, None
+        finally:
+            response.close()
+
+    return _poll(step, timeout=MAX_WAIT, every=2)
+
+
 def zai_video(rec, prompt, image_url, job):
     base = resolve_base(rec)
     body = {"model": rec["model"], "prompt": prompt}
@@ -215,7 +282,7 @@ def replicate_video(rec, prompt, image, job):
     return apis.replicate_wait(j, rec, timeout=MAX_WAIT)
 
 
-ADAPTERS = {"modelscope_video": modelscope_video, "zai_video": zai_video, "agnes_video": agnes_video,
+ADAPTERS = {"hf_space_video": hf_space_video, "modelscope_video": modelscope_video, "zai_video": zai_video, "agnes_video": agnes_video,
             "fal_video": fal_video, "replicate_video": replicate_video,
             "pollinations_video": pollinations_video}
 

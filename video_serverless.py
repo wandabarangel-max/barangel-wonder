@@ -10,7 +10,8 @@ import json
 import os
 import time
 import uuid
-from urllib.parse import urlparse
+import requests
+from urllib.parse import quote, urlparse
 
 import apis
 import auth
@@ -96,6 +97,23 @@ def _submit(rec, prompt, image, deadline, duration=5):
     timeout = max(3, min(12, deadline - time.monotonic()))
     if timeout <= 3:
         raise ProviderError("Video provider start time budget exhausted.")
+    if kind == "hf_space_video":
+        if image:
+            raise ProviderError("This free ZeroGPU model currently supports text-to-video only.")
+        headers = {"Content-Type": "application/json"}
+        token = os.environ.get("HF_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        frames = int(extra.get("frames") or 32)
+        steps = int(extra.get("steps") or 8)
+        body = {"data": [prompt, 7.5, 0.5, steps, frames, 0, True, "bf16"]}
+        response = http("POST", base + "/gradio_api/call/" + str(extra.get("api_name") or "predict"),
+                        headers=headers, json=body, timeout=timeout, allow_redirects=False)
+        j = check(response).json()
+        event_id = j.get("event_id")
+        if event_id:
+            return {"e": str(event_id)}
+        raise ProviderError("Hugging Face ZeroGPU did not return a queue event ID: " + str(j)[:180])
     if kind == "zai_video":
         body = {"model": rec["model"], "prompt": prompt}
         if image:
@@ -181,12 +199,11 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     # Pollinations is a synchronous download API and cannot be held open safely
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
-                  {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+                  {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
-    # Prefer the free Z.AI route when configured, then the current H3 Max
-    # production route; retain all remaining engines as automatic fallbacks.
-    priority = {"zai-video": 0, "fal-h3-max-video": 1}
+    # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
+    priority = {"hf-zerogpu-t2v": 0, "zai-video": 1, "fal-h3-max-video": 2}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
@@ -226,6 +243,60 @@ def _result_url(value):
 def _check(rec, task):
     """Return (state, url). state is running, done or failed."""
     kind = rec["adapter"]
+    if kind == "hf_space_video":
+        base = resolve_base(rec).rstrip("/")
+        headers = {"Accept": "text/event-stream"}
+        token = os.environ.get("HF_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        response = requests.get(base + "/gradio_api/call/predict/" + quote(task["e"], safe=""),
+                                headers=headers, timeout=(4, POLL_TIMEOUT), stream=True,
+                                allow_redirects=False)
+        try:
+            if response.status_code >= 400:
+                raise ProviderError("Hugging Face ZeroGPU queue returned HTTP " + str(response.status_code) + ": " + response.text[:180])
+            response.encoding = "utf-8"
+            event = ""
+            for raw in response.iter_lines(decode_unicode=True):
+                if not raw:
+                    continue
+                if raw.startswith("event:"):
+                    event = raw[6:].strip().lower()
+                elif raw.startswith("data:"):
+                    payload_text = raw[5:].strip()
+                    if event in ("error", "failed"):
+                        raise ProviderError("Hugging Face ZeroGPU generation failed: " + payload_text[:180])
+                    if event in ("complete", "done"):
+                        try:
+                            payload = json.loads(payload_text)
+                        except Exception:
+                            payload = payload_text
+                        values = payload.get("data") if isinstance(payload, dict) else payload
+                        first = values[0] if isinstance(values, list) and values else values
+                        file_url = None
+                        if isinstance(first, dict):
+                            file_url = first.get("url")
+                            path = first.get("path")
+                        else:
+                            path = first if isinstance(first, str) else None
+                            file_url = path if path and path.startswith("https://") else None
+                        if not file_url and path:
+                            if str(path).startswith("/gradio_api/file="):
+                                file_url = base + str(path)
+                            else:
+                                file_url = base + "/gradio_api/file=" + quote(str(path), safe="/")
+                        if not file_url:
+                            raise ProviderError("Hugging Face ZeroGPU finished without a downloadable video file.")
+                        parsed = urlparse(file_url)
+                        expected = urlparse(base).hostname
+                        if parsed.scheme != "https" or not parsed.hostname or not (parsed.hostname == expected or parsed.hostname.endswith(".hf.space")):
+                            raise ProviderError("Hugging Face ZeroGPU returned an unexpected media host.")
+                        return "done", file_url
+            return "running", None
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
+            return "running", None
+        finally:
+            response.close()
     if kind == "zai_video":
         r = _json_response("GET", f"{resolve_base(rec)}/async-result/{task['id']}",
                            headers=bearer(rec), timeout=POLL_TIMEOUT)
