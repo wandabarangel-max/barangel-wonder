@@ -43,16 +43,20 @@ def hf_space_video(rec, prompt, image_url, job):
     if token:
         headers["Authorization"] = "Bearer " + token
     extra = rec.get("extra") or {}
-    data = [prompt, 7.5, 0.5, int(extra.get("steps") or 8),
-            int(extra.get("frames") or 32), 0, True, "bf16"]
-    submitted = check(http("POST", base + "/gradio_api/call/" + str(extra.get("api_name") or "predict"),
+    if extra.get("data_mode") == "latte":
+        data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 50]
+    else:
+        data = [prompt, 7.5, 0.5, int(extra.get("steps") or 8),
+                int(extra.get("frames") or 32), 0, True, "bf16"]
+    api_name = str(extra.get("api_name") or "predict")
+    submitted = check(http("POST", base + "/gradio_api/call/" + api_name,
                            headers=headers, json={"data": data}, timeout=30)).json()
     event_id = submitted.get("event_id")
     if not event_id:
         raise ProviderError("Hugging Face ZeroGPU did not return a queue event ID.")
 
     def step():
-        response = http("GET", base + "/gradio_api/call/predict/" + quote(str(event_id), safe=""),
+        response = http("GET", base + "/gradio_api/call/" + api_name + "/" + quote(str(event_id), safe=""),
                         headers={**headers, "Accept": "text/event-stream"},
                         timeout=(4, 20), stream=True, allow_redirects=False)
         try:
