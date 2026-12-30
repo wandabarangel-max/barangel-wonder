@@ -22,6 +22,17 @@ This folder contains an opt-in GPU worker that lets Wonder AI send video-generat
 6. Restart/redeploy the backend. The API registry automatically migrates the new **Kaggle Wan 2.1 (your free GPU worker)** provider into older saved registries.
 7. Open Wonder AI → Video Studio and submit a short text-to-video prompt. The Kaggle worker is tried before public ZeroGPU demos when configured and ready.
 
+## Google Colab alternative
+
+The same worker can also run on a Colab GPU runtime:
+
+- Open [Wonder AI Colab GPU Worker notebook](https://colab.research.google.com/github/wandabarangel-max/barangel-wonder/blob/main/kaggle_worker/Wonder_AI_Colab_GPU_Worker.ipynb).
+- Select Runtime → Change runtime type → GPU (T4 when available), then run all cells.
+- Copy the printed `COLAB_WORKER_URL` and `COLAB_WORKER_TOKEN` into backend environment variables.
+- Colab free GPU access and session duration are dynamic and not guaranteed. See the [official Colab FAQ](https://research.google.com/colaboratory/faq.html).
+
+Wonder tries a configured Kaggle worker first, then a configured Colab worker, then public Hugging Face ZeroGPU providers.
+
 ## Important limits
 
 - Kaggle's free GPU quota is currently up to 30 hours per week in the documented standard case; actual GPU availability and quota can vary. See [Kaggle GPU usage](https://www.kaggle.com/docs/efficient-gpu-usage).
