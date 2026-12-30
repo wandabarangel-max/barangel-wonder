@@ -271,15 +271,23 @@ class Runtime:
                 return True
             right = self.eval(right_node, env)
             try:
-                if op == "+": return left + right
-                if op == "-": return left - right
-                if op == "*": return left * right
-                if op == "/":
-                    if right == 0: raise BloodError("Division by zero.")
-                    return left / right
-                if op == "%":
-                    if right == 0: raise BloodError("Division by zero.")
-                    return left % right
+                if op in ("+", "-", "*", "/", "%"):
+                    if op == "+" and isinstance(left, str) and isinstance(right, str):
+                        joined = left + right
+                        if len(joined) > MAX_OUTPUT:
+                            raise BloodError("String length limit reached.")
+                        return joined
+                    if (isinstance(left, bool) or isinstance(right, bool) or
+                        not isinstance(left, (int, float)) or not isinstance(right, (int, float))):
+                        raise BloodError(f"Operator '{op}' requires numbers (or two strings for '+').")
+                    if op in ("/", "%") and right == 0:
+                        raise BloodError("Division by zero.")
+                    value = left + right if op == "+" else left - right if op == "-" else left * right if op == "*" else left / right if op == "/" else left % right
+                    if isinstance(value, int) and value.bit_length() > 256:
+                        raise BloodError("Numeric magnitude limit reached.")
+                    if isinstance(value, float) and not math.isfinite(value):
+                        raise BloodError("Numeric magnitude limit reached.")
+                    return value
                 if op == "==": return left == right
                 if op == "!=": return left != right
                 if op == "<": return left < right
