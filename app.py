@@ -398,12 +398,76 @@ def api_stt():
 
 
 # ------------------------------------------------------ Studio movie export ----
+def _generated_video_source_allowed(url):
+    if not _safe_url(url):
+        return False
+    host = (urlparse(url).hostname or "").lower().rstrip(".")
+    allowed = (
+        "fal.media", "replicate.delivery", "replicate.com",
+        "storage.googleapis.com", "modelscope.cn", "modelscope.com",
+        "pollinations.ai", "agnes-ai.com", "bigmodel.cn", "z.ai",
+    )
+    return any(host == domain or host.endswith("." + domain) for domain in allowed)
+
+
+def _download_generated_clip(url, index, remaining):
+    current = url
+    for _ in range(4):
+        if not _generated_video_source_allowed(current):
+            raise ValueError("A movie clip URL is not from an approved public video provider.")
+        response = requests.get(current, stream=True, timeout=(10, 60),
+                                allow_redirects=False, headers={"User-Agent": apis.UA})
+        if response.status_code in (301, 302, 303, 307, 308) and response.headers.get("Location"):
+            current = urljoin(current, response.headers["Location"])
+            response.close()
+            continue
+        if response.status_code >= 400:
+            response.close()
+            raise ValueError("A hosted scene clip could not be retrieved (HTTP " + str(response.status_code) + ").")
+        mime = (response.headers.get("Content-Type") or "").split(";")[0].lower()
+        if not (mime.startswith("video/") or mime == "application/octet-stream"):
+            response.close()
+            raise ValueError("A hosted scene URL did not return a video file.")
+        declared = response.headers.get("Content-Length")
+        if declared and declared.isdigit() and int(declared) > remaining:
+            response.close()
+            raise ValueError("The combined movie clips exceed the 26 MB export limit.")
+        chunks, size = [], 0
+        try:
+            for chunk in response.iter_content(256 * 1024):
+                if not chunk:
+                    continue
+                size += len(chunk)
+                if size > remaining:
+                    raise ValueError("The combined movie clips exceed the 26 MB export limit.")
+                chunks.append(chunk)
+        finally:
+            response.close()
+        data = b"".join(chunks)
+        if not data:
+            raise ValueError("A hosted scene clip was empty.")
+        ext = ".webm" if "webm" in mime else (".mov" if "quicktime" in mime else ".mp4")
+        return ("scene-" + str(index + 1) + ext, data)
+    raise ValueError("A hosted scene clip redirected too many times.")
+
+
 @app.post("/api/media/compose")
 @auth.rate("media-compose", 2, 3600)
 def api_media_compose():
-    clips = request.files.getlist("clips")
     try:
-        files = [(secure_filename(f.filename or "clip.mp4"), f.read()) for f in clips]
+        payload = request.get_json(silent=True) if request.is_json else None
+        if isinstance(payload, dict) and isinstance(payload.get("clip_urls"), list):
+            urls = payload["clip_urls"]
+            if not 2 <= len(urls) <= 6:
+                return fail("Choose between 2 and 6 hosted scene clips.", 400)
+            files, total = [], 0
+            for index, url in enumerate(urls):
+                name, data = _download_generated_clip(str(url), index, media_tools.MAX_TOTAL_BYTES - total)
+                total += len(data)
+                files.append((name, data))
+        else:
+            clips = request.files.getlist("clips")
+            files = [(secure_filename(f.filename or "clip.mp4"), f.read()) for f in clips]
         result = media_tools.compose_mp4(files)
         # Stream the finished MP4 in chunks. Vercel applies a 4.5 MB
         # buffered-response limit; streaming avoids buffering the whole movie
