@@ -73,7 +73,7 @@ Deno.serve(async (req: Request) => {
   const action = String(body.action || "");
 
   if (action === "register_worker" || action === "list_workers" || action === "enqueue" ||
-      action === "get_job" || action === "cancel_job") {
+      action === "get_job" || action === "cancel_job" || action === "revoke_worker") {
     const user = await userFor(req);
     if (!user) return reply({ ok: false, error: "Sign in to your Wonder account first." }, 401, origin);
 
@@ -109,6 +109,17 @@ Deno.serve(async (req: Request) => {
         return { ...worker, status: last && now - last < 90000 ? worker.status : "offline" };
       });
       return reply({ ok: true, workers }, 200, origin);
+    }
+
+    if (action === "revoke_worker") {
+      const workerId = String(body.worker_id || "");
+      const { data: owned } = await db.from("wonder_gpu_workers").select("id")
+        .eq("id", workerId).eq("owner_id", user.id).maybeSingle();
+      if (!owned) return reply({ ok: false, error: "Worker not found." }, 404, origin);
+      const { error: credentialError } = await db.from("wonder_gpu_worker_credentials").delete().eq("worker_id", workerId);
+      if (credentialError) return reply({ ok: false, error: credentialError.message }, 500, origin);
+      await db.from("wonder_gpu_workers").update({ status: "offline", updated_at: new Date().toISOString() }).eq("id", workerId);
+      return reply({ ok: true, revoked: workerId }, 200, origin);
     }
 
     if (action === "enqueue") {
