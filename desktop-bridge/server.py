@@ -204,13 +204,15 @@ def system_status():
         found[name] = next((shutil.which(candidate) for candidate in candidates if shutil.which(candidate)), None)
     return jsonify(ok=True, tools=found, workspace=str(PROJECTS))
 
-def _limits():
+def _limits(cpu_seconds=12, memory_mb=1024):
     try:
         import resource
-        resource.setrlimit(resource.RLIMIT_CPU, (12, 12))
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
         resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024 * 1024, 8 * 1024 * 1024))
         resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        memory = memory_mb * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     except Exception:
         pass
 
@@ -245,7 +247,7 @@ def compile_code():
         if compile_cmd:
             try:
                 built = subprocess.run(compile_cmd, cwd=folder, capture_output=True, text=True,
-                    timeout=90, check=False, preexec_fn=_limits if os.name == "posix" else None)
+                    timeout=90, check=False, preexec_fn=(lambda: _limits(90, 2048)) if os.name == "posix" else None)
             except subprocess.TimeoutExpired:
                 return jsonify(ok=False, error="Compilation exceeded 90 seconds."), 504
             compile_output = (built.stdout + "\n" + built.stderr)[-8000:]
@@ -254,7 +256,7 @@ def compile_code():
                     output=compile_output, error="Compiler reported an error.")
         try:
             result = subprocess.run(run_cmd, cwd=folder, capture_output=True, text=True,
-                timeout=15, check=False, preexec_fn=_limits if os.name == "posix" else None)
+                timeout=15, check=False, preexec_fn=(lambda: _limits(12, 1024)) if os.name == "posix" else None)
         except subprocess.TimeoutExpired:
             return jsonify(ok=False, compiled=bool(compile_cmd), error="Program exceeded the 15-second execution limit.", output=compile_output), 504
         output = (compile_output + "\n" + result.stdout + "\n" + result.stderr)[-12000:]
