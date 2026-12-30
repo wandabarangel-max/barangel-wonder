@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wonder AI remote GPU worker for Kaggle / Colab."""
 from __future__ import annotations
-import json, os, platform, tempfile, time
+import json, os, platform, tempfile, time, threading
 from pathlib import Path
 import requests
 
@@ -93,6 +93,14 @@ def upload_result(job, file_path):
 
 def run_job(job):
     print("Claimed", job["id"], job.get("job_type"), job.get("model_id"))
+    stop = threading.Event()
+    capabilities = {"video": ["Wan2.1-T2V-1.3B"], "framework": "diffusers", **hardware_info()}
+    def renew_lease():
+        while not stop.wait(60):
+            try: call("heartbeat", busy=True, job_id=job["id"], capabilities=capabilities)
+            except Exception as exc: print("Lease heartbeat:", str(exc)[:180])
+    thread = threading.Thread(target=renew_lease, daemon=True)
+    thread.start()
     try:
         if job.get("job_type") != "video_generation":
             raise RuntimeError("This worker currently executes Wan video_generation jobs only.")
@@ -102,6 +110,9 @@ def run_job(job):
         try: call("fail", job_id=job["id"], error=str(exc)[:900])
         except Exception as bridge_error: print("Could not report failure:", bridge_error)
         print("Job failed:", str(exc)[:1000])
+    finally:
+        stop.set()
+        thread.join(timeout=2)
 
 def main():
     print("Wonder GPU worker starting")
