@@ -338,7 +338,7 @@
   /* ---------- movie hub ---------- */
   function movieTab(root) {
     const hasSaved = !!localStorage.getItem('bw_movie_project_v1');
-    root.innerHTML = `<div class="banner">Build a film scene by scene: plan the story, create consistent storyboards, generate short clips, preview the reel and export an MP4. Your project can be resumed on this device.</div>
+    root.innerHTML = `<div class="banner">Build a film scene by scene: plan the story, optionally create storyboards, generate short clips directly from scene prompts, preview the reel and export your movie. Storyboards are optional; direct video generation works without image-cloud storage. Your project can be resumed on this device.</div>
       <label class="f">Your story idea</label><textarea id="m-idea" rows="3" placeholder="In Mbale, a young engineer builds a robot that helps farmers">${esc(S.idea || '')}</textarea>
       <label class="f">Target film length</label><select id="m-runtime"><option value="20">20-second short film · 2 scenes</option><option value="60">60-second short film · 6 scenes</option></select><p class="mut">Each scene is generated as a separate shot and assembled into one film. Final length depends on the connected engine and is measured after generation. Cost warning: if Kling 4.5 is enabled, its current 1080p list price is about $0.246/second — roughly $4.92 for a 20-second film or $14.76 for a 60-second film. It is optional; use the external free-credit studios or disable paid providers if you do not want paid generation. The video API currently allows six requests per hour; a six-scene film uses the full allowance, and retries also count.</p>
       <div class="btns"><button class="btn gold" id="m-plan">Plan the film</button><button class="btn" id="m-resume" ${hasSaved ? '' : 'disabled'}>Resume saved film</button></div><div id="m-out"></div>`;
@@ -404,7 +404,7 @@
   function renderBoard(out) {
     out.innerHTML = `<div class="card"><h3 class="gold">${esc(S.plan.title || 'Untitled film')}</h3><p class="mut">${esc(S.plan.logline || '')}</p><small class="mut">Target: ${S.runtime || 20}s · generated so far: ${S.scenes.reduce((sum,scene)=>sum+(Number(scene.durationSec)||0),0).toFixed(1)}s · ${esc(S.plan.style || '')}</small></div>
       ${S.scenes.map((s, i) => `<div class="scene" data-s="${i}"><b>Scene ${i + 1}: ${esc(s.title || '')}</b><p class="mut" style="font-size:.85rem;margin:4px 0">${esc(s.narration || '')}</p>
-        <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid" ${s.img ? '' : 'disabled'}>${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
+        <div class="btns" style="margin-top:4px"><button class="btn sm" data-a="img">${s.img ? 'Redraw storyboard' : 'Draw storyboard'}</button><button class="btn sm" data-a="vid">${s.vid ? 'Remake clip' : 'Make clip'}</button></div>
         <small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><small class="mut">${s.durationSec ? 'Generated clip: '+s.durationSec.toFixed(1)+'s' : ''}</small><div class="th">${s.img ? `<img src="${s.img}" alt="">` : ''}${s.vid ? `<video src="${s.vid}" controls playsinline></video>` : ''}</div></div>`).join('')}
       <div class="btns"><button class="btn gold" id="m-all">Draw all storyboards</button><button class="btn pur" id="m-reel" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Play reel</button><button class="btn" id="m-export" ${S.scenes.some(s => s.vid) ? '' : 'disabled'}>Export WebM</button><button class="btn gold" id="m-export-mp4" ${S.scenes.filter(s => s.vid).length >= 2 ? "" : "disabled"}>Export MP4</button></div><div id="m-reelbox"></div>`;
     out.onclick = async e => {
@@ -427,12 +427,15 @@
     } catch (e) { BW.toast(BW.explain(e)); }
   }
   async function clipScene(i, out) {
-    const s = S.scenes[i]; if (!s.img) return;
+    const s = S.scenes[i];
+    const prompt = [S.plan.style || '', s.video_prompt || s.image_prompt || s.narration || s.title,
+      'Cinematic scene. Preserve the lead character, wardrobe, props, lighting and visual continuity established in the film plan.'].filter(Boolean).join(' ');
     BW.toast('Generating scene ' + (i + 1) + ' of ' + S.scenes.length + '…');
     try {
-      const b = await (await fetch(s.img)).blob();
-      const r = await BW.gen.video({ prompt: s.video_prompt, image: await BW.blobToDataURL(await BW.shrink(b, 1024)), duration: 10 });
-      const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt: s.video_prompt, provider: r.provider });
+      // Direct text-to-video keeps Movie Hub usable on Vercel without requiring
+      // optional image-reference cloud storage. Storyboard images remain optional.
+      const r = await BW.gen.video({ prompt, duration: 10 });
+      const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt, provider: r.provider });
       const previewUrl = URL.createObjectURL(r.blob);
       s.durationSec = await new Promise(resolve => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { const d = Number.isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(previewUrl); resolve(d); }; v.onerror = () => { URL.revokeObjectURL(previewUrl); resolve(0); }; v.src = previewUrl; });
       s.vidMediaId = saved.mediaId; s.vid = URL.createObjectURL(r.blob);
