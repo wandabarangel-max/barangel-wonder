@@ -34,6 +34,15 @@ class VideoServerlessTests(unittest.TestCase):
             done = vs.status(ticket)
         self.assertEqual((done["status"], done["url"]), ("done", "https://cdn.test/a.mp4"))
 
+    def test_excluded_provider_is_skipped(self):
+        other = dict(REC, id="second", name="Second")
+        with patch.dict(os.environ, {"ZAI_KEY": "x", "SECRET_KEY": "s"}), \
+             patch.object(vs, "active", return_value=[REC, other]), \
+             patch.object(vs.apis, "registry", return_value=[REC, other]), \
+             patch.object(vs, "http", side_effect=[Reply({"id": "t"}), Reply({"task_status": "FAIL"})]):
+            status = vs.status(vs.start("a lion", None, exclude=("zai-video",)))
+        self.assertEqual((status["provider_id"], status["status"]), ("second", "failed"))
+
     def test_forged_ticket_is_rejected(self):
         with patch.dict(os.environ, {"VIDEO_JOB_SECRET": "test-secret"}):
             ticket = vs._pack({"p": "zai-video", "task": {"id": "1"}, "t": int(__import__("time").time())})

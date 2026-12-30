@@ -291,7 +291,7 @@ async function films(q){
 
 /* One row that links every part of Wonder together. */
 function hubNav(here){
-  return '<nav class="hb-chips" aria-label="Wonder sections">'+[['wonder','Wonder AI'],['aispace','Wonder Engine'],['movies','Cinema'],['academy','Video Academy'],['freecourses','Free Courses'],['university','University'],['faith','Bible study'],['quiz','Quiz & IQ']].map(x=>'<button type="button" data-go="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</nav>';
+  return '<nav class="hb-chips" aria-label="Wonder sections">'+[['wonder','Wonder AI'],['aispace','Wonder Engine'],['movies','Cinema'],['academy','Video Academy'],['freecourses','Free Courses'],['university','University'],['faith','Bible study'],['quiz','Quiz & IQ'],['tracks','Study tracks'],['codelab','Code Lab'],['games','Games']].map(x=>'<button type="button" data-go="'+x[0]+'"'+(x[0]===here?' aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</nav>';
 }
 
 /* ---------- Bible & sacred texts (LoveWorld study is one optional tab) ---------- */
@@ -415,12 +415,104 @@ async function quiz(){
   menu();
 }
 
+/* ---------- Study tracks ---------- */
+let trackData=null;
+async function tracks(sub){
+  trackData=trackData||await BW.data('tracks',{tracks:[]});
+  const root=$('v-tracks'),list=(trackData&&trackData.tracks)||[];
+  if(!list.length){trackData=null;delete BW.cache.tracks}
+  const seen=id=>{try{return JSON.parse(localStorage.getItem('bw_track_'+id)||'[]')}catch(_){return []}};
+  const t=list.find(x=>x.id===sub);
+  const head=(k,h1,p)=>'<div class="hb">'+hubNav('tracks')+'<header class="hb-head"><span>'+k+'</span><h1>'+esc(h1)+'</h1><p>'+esc(p)+'</p></header>';
+  if(!t){
+    const go=(to,icon,name,note)=>'<button type="button" class="hb-card" data-go="'+to+'"><b class="tk-ic">'+icon+'</b><strong>'+name+'</strong><small>'+note+'</small></button>';
+    root.innerHTML=head('BARANGEL · LEARN AND BUILD','Study tracks','Short lessons with a check after each, videos and a tutor.')+
+      (list.length?'<div class="hb-grid">'+list.map(x=>'<button type="button" class="hb-card" data-track="'+x.id+'"><b class="tk-ic">'+x.icon+'</b><strong>'+esc(x.name)+'</strong><small>'+esc(x.blurb)+' · '+seen(x.id).length+'/'+x.lessons.length+' done</small></button>').join('')+'</div>':'<p class="hb-note">Lessons could not be loaded. Check your connection and reopen this page.</p>')+
+      '<h2>Practise and explore</h2><div class="hb-grid">'+go('codelab','⌨️','Code Lab','Write a page and preview it')+go('games','🎮','Games','Drive and gear challenge')+go('quiz','🧠','Quiz & IQ','Explained answers')+go('universe','🌌','barAngel Universe','Stories and worlds')+go('kingdom','🏛️','barAngel Kingdom','Institutions and systems')+'</div></div>';
+  }else{
+    const done=seen(t.id);
+    root.innerHTML=head('STUDY TRACK',t.name,t.blurb)+'<button type="button" class="hb-btn" data-go="tracks">← All tracks</button>'+
+      t.lessons.map((l,i)=>'<details class="tk-lesson"'+(i===0?' open':'')+'><summary>'+(done.includes(i)?'✓ ':'')+(i+1)+'. '+esc(l.t)+'</summary><p>'+esc(l.body)+'</p><p><strong>Check: </strong>'+esc(l.check)+'</p><details><summary>Show answer</summary><p>'+esc(l.answer)+'</p></details><button type="button" class="hb-btn" data-done="'+i+'">Mark done</button></details>').join('')+
+      '<div><button type="button" class="hb-btn" data-videos>Find videos</button><button type="button" class="hb-btn" data-tutor>Ask the tutor</button>'+(t.links||[]).map(k=>ext(k[1],esc(k[0])+' ↗','hb-btn')).join('')+'</div></div>';
+  }
+  root.onclick=e=>{
+    let b;
+    if((b=e.target.closest('[data-track]')))BW.go('tracks',b.dataset.track);
+    else if((b=e.target.closest('[data-done]'))&&t){const d=new Set(seen(t.id));d.add(+b.dataset.done);try{localStorage.setItem('bw_track_'+t.id,JSON.stringify([...d]))}catch(_){}b.textContent='Done ✓'}
+    else if(e.target.closest('[data-videos]')&&t){if(BW.browser)BW.browser.search(t.video)}
+    else if(e.target.closest('[data-tutor]')&&t&&BW.ask)BW.ask('Tutor me in '+t.name+', starting with "'+t.lessons[0].t+'". Teach step by step with a worked example, then ask me questions.');
+  };
+}
+
+/* ---------- Code lab: runs in a sandboxed frame, on this device ---------- */
+const STARTER='<h2 style="color:#0a7">Hello from barAngel</h2>\n<p>Gear ratio 80:20 = <b id="r"></b></p>\n<button onclick="console.log(\'clicked\')">Click me</button>\n<script>\ndocument.getElementById("r").textContent = 80 / 20;\nconsole.log("page ready");\n<\/script>';
+function codelab(){
+  const root=$('v-codelab');
+  if(root.querySelector('#cl-code'))return;
+  let saved='';try{saved=localStorage.getItem('bw_codelab')||''}catch(_){}
+  root.innerHTML='<div class="hb">'+hubNav('codelab')+'<header class="hb-head"><span>BARANGEL · BUILD IT</span><h1>Code Lab</h1><p>HTML, CSS and JavaScript. It runs on your device, separated from the rest of Wonder.</p></header><textarea id="cl-code" rows="12" spellcheck="false" autocapitalize="off" aria-label="Code"></textarea><button type="button" class="hb-btn" id="cl-run">▶ Run</button><button type="button" class="hb-btn" id="cl-reset">Reset</button><button type="button" class="hb-btn" id="cl-ask">Explain my code</button><iframe id="cl-out" title="Preview" sandbox="allow-scripts"></iframe><pre id="cl-log" aria-live="polite"></pre></div>';
+  const code=$('cl-code'),out=$('cl-out'),log=$('cl-log');
+  code.value=saved||STARTER;
+  const hook='<script>const s=m=>parent.postMessage({clab:String(m)},"*");console.log=(...a)=>s(a.join(" "));console.error=console.log;onerror=(m,u,l)=>s("Line "+l+": "+m);<\/script>\n';
+  $('cl-run').onclick=()=>{log.textContent='';out.srcdoc=hook+code.value;try{localStorage.setItem('bw_codelab',code.value)}catch(_){}};
+  $('cl-reset').onclick=()=>{code.value=STARTER;$('cl-run').click()};
+  $('cl-ask').onclick=()=>BW.ask&&BW.ask('Explain this code line by line and point out any bugs:\n```\n'+code.value.slice(0,6000)+'\n```',{mode:'code'});
+  window.addEventListener('message',e=>{if(e.source===out.contentWindow&&e.data&&typeof e.data.clab==='string')log.textContent=(log.textContent+e.data.clab+'\n').slice(-3000)});
+}
+
+/* ---------- Games ---------- */
+let gameFrame=0;
+function games(){
+  const root=$('v-games');cancelAnimationFrame(gameFrame);
+  root.innerHTML='<div class="hb">'+hubNav('games')+'<header class="hb-head"><span>BARANGEL · PLAY</span><h1>Games</h1><p>Drive the night road, or test your gear maths.</p></header><h2>Kingdom Drive</h2><canvas id="gm-road" width="360" height="420" aria-label="Driving game"></canvas><div><button type="button" class="hb-btn" data-lane="-1">◀ Left</button><button type="button" class="hb-btn" id="gm-start">Start</button><button type="button" class="hb-btn" data-lane="1">Right ▶</button></div><h2>Gear challenge</h2><p id="gm-q"></p><input id="gm-a" type="number" inputmode="numeric" aria-label="Output speed in rpm" placeholder="Output rpm"><button type="button" class="hb-btn" id="gm-check">Check</button><p id="gm-r" aria-live="polite"></p></div>';
+  let ans=0,streak=0;
+  const next=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)],d=pick([20,30,40]),k=pick([2,3,4]),n=pick([600,900,1200,1800]);ans=n/k;$('gm-q').textContent='A '+d+'-tooth gear turns at '+n+' rpm and drives a '+d*k+'-tooth gear. Output rpm?';$('gm-a').value=''};
+  $('gm-check').onclick=()=>{const right=Number($('gm-a').value)===ans;streak=right?streak+1:0;$('gm-r').textContent=(right?'Correct. ':'Not quite, it was '+ans+' rpm. ')+'Streak: '+streak;next()};
+  next();
+  const c=$('gm-road'),x=c.getContext('2d'),W=c.width,H=c.height,top=130;
+  let lane=0,pos=0,cars=[],score=0,run=false,last=0,best=0;
+  try{best=+localStorage.getItem('bw_drive_best')||0}catch(_){}
+  const project=(l,z)=>{const p=1/(1+z*5);return{x:W/2+l*115*p,y:top+(H-top-30)*p,s:p}};
+  const car=(l,z,col)=>{const q=project(l,z),w=70*q.s,h=42*q.s;x.fillStyle='rgba(0,0,0,.45)';x.fillRect(q.x-w/2,q.y-4*q.s,w,10*q.s);x.fillStyle=col;x.fillRect(q.x-w/2,q.y-h*.6,w,h*.6);x.fillRect(q.x-w*.32,q.y-h,w*.64,h*.45);x.fillStyle='#ff4a3d';x.fillRect(q.x-w*.42,q.y-h*.4,w*.16,h*.14);x.fillRect(q.x+w*.26,q.y-h*.4,w*.16,h*.14)};
+  const draw=()=>{
+    const sky=x.createLinearGradient(0,0,0,top+40);sky.addColorStop(0,'#040b1d');sky.addColorStop(1,'#0e5a6b');x.fillStyle=sky;x.fillRect(0,0,W,H);
+    x.fillStyle='#f6c95a';x.beginPath();x.arc(280,55,22,0,7);x.fill();
+    x.fillStyle='#0b1a2b';for(let i=0;i<12;i++)x.fillRect(i*32,top-20-((i*37)%55),26,90);
+    x.fillStyle='#0d3324';x.fillRect(0,top+10,W,H);
+    x.fillStyle='#1d222b';x.beginPath();x.moveTo(W/2-22,top+10);x.lineTo(W/2+22,top+10);x.lineTo(W+20,H);x.lineTo(-20,H);x.fill();
+    x.fillStyle='#f6c95a';for(let i=0;i<9;i++){const z=((i/9-pos)%1+1)%1*2;[-.5,.5].forEach(l=>{const q=project(l,z);x.fillRect(q.x-2*q.s,q.y,4*q.s,26*q.s)})}
+    cars.slice().sort((a,b)=>b.z-a.z).forEach(o=>car(o.l,o.z,o.col));
+    car(lane,0,'#f6c95a');
+    x.fillStyle='#fff';x.font='700 15px system-ui';x.fillText('Score '+Math.floor(score)+'   Best '+best,12,24);
+    if(!run)x.fillText(score?'Crash! Tap Start to drive again':'Tap Start to drive',70,H/2);
+  };
+  const step=t=>{
+    if(!c.isConnected||!root.classList.contains('on')){run=false;return}
+    const dt=Math.min((t-last)/1000||0,.05);last=t;const speed=.55+score/600;
+    pos+=dt*speed;score+=dt*10;
+    cars.forEach(o=>o.z-=dt*speed);
+    if(!cars.length||cars[cars.length-1].z<1.2)cars.push({l:Math.floor(Math.random()*3)-1,z:2,col:['#2fb7c9','#2bb673','#e8eef5'][Math.floor(Math.random()*3)]});
+    if(cars.some(o=>o.l===lane&&o.z<.05&&o.z>-.03)){run=false;best=Math.max(best,Math.floor(score));try{localStorage.setItem('bw_drive_best',best)}catch(_){}}
+    cars=cars.filter(o=>o.z>-.1);draw();
+    if(run)gameFrame=requestAnimationFrame(step);
+  };
+  const move=d=>{lane=Math.max(-1,Math.min(1,lane+d));if(!run)draw()};
+  root.querySelectorAll('[data-lane]').forEach(b=>b.onclick=()=>move(+b.dataset.lane));
+  c.onclick=e=>move(e.offsetX<c.clientWidth/2?-1:1);
+  root.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
+  $('gm-start').onclick=()=>{cancelAnimationFrame(gameFrame);lane=0;cars=[];score=0;run=true;last=performance.now();gameFrame=requestAnimationFrame(step)};
+  draw();
+}
+
 const view=fn=>({show:async sub=>{await load();await fn(sub)}});
 BW.views.aispace=view(aiSpace);
 BW.views.freecourses=view(freeCourses);
 BW.views.faith=view(faith);
 BW.views.movies=view(movies);
 BW.views.quiz=view(quiz);
+BW.views.tracks=view(tracks);
+BW.views.codelab=view(codelab);
+BW.views.games=view(games);
 /* Stop playback when leaving the cinema. */
 if($('v-movies'))new MutationObserver(leaveCinema).observe($('v-movies'),{attributes:true,attributeFilter:['class']});
 function leaveCinema(){const p=$('hb-player');if(p&&p.firstChild&&!$('v-movies').classList.contains('on')){clearInterval(reelTimer);p.innerHTML=''}}
