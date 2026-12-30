@@ -39,6 +39,6 @@ The initial bridge only exposes connection checks and a short allowlist of non-d
 
 ## Virtual computer and compiler panel
 
-In Forge → Virtual computer, select Rust, C, C++, JavaScript, Julia or Mojo and run the source through the local bridge. The bridge checks whether the matching compiler/runtime exists on the computer. Install missing toolchains separately and restart the bridge.
+In Forge → Virtual computer, select Rust, C, C++, JavaScript, Python, Julia or Mojo and run the source through the local bridge. The bridge checks whether the matching compiler/runtime exists on the computer. Install missing toolchains separately and restart the bridge.
 
 Compilation uses argument arrays (not shell strings), temporary working directories, timeouts, capped source/output sizes and basic process resource limits. It is a local development convenience, not a hardened hostile-code sandbox. Run only code you trust, and keep the bridge bound to localhost.
