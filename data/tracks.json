@@ -1,0 +1,317 @@
+{
+ "tracks": [
+  {
+   "id": "mech",
+   "name": "Mechanical Engineering",
+   "icon": "⚙️",
+   "blurb": "Forces, energy, materials and machines",
+   "lessons": [
+    {
+     "t": "Stress and strain",
+     "body": "Stress is force divided by area (Pa). Strain is change in length divided by original length. In the elastic range, stress = E x strain, where E is Young's modulus.",
+     "check": "A 10 kN load acts on 100 mm². What is the stress?",
+     "answer": "10000 N / 100 mm² = 100 MPa."
+    },
+    {
+     "t": "Power transmission",
+     "body": "Gear ratio = driven teeth / driver teeth. Speed falls by that ratio and torque rises by it, less losses. Power = torque x angular speed (2πN/60).",
+     "check": "A 20-tooth gear drives 80 teeth at 1200 rpm. Output speed?",
+     "answer": "Ratio 4, so 300 rpm."
+    },
+    {
+     "t": "Heat engines",
+     "body": "No heat engine turns all heat into work. The Carnot limit is 1 - Tc/Th using kelvin.",
+     "check": "Limit between 600 K and 300 K?",
+     "answer": "1 - 300/600 = 50%."
+    }
+   ],
+   "video": "mechanical engineering fundamentals lesson"
+  },
+  {
+   "id": "weld",
+   "name": "Welding & Fabrication",
+   "icon": "🔥",
+   "blurb": "Processes, joints and safe practice",
+   "lessons": [
+    {
+     "t": "Choose a process",
+     "body": "SMAW (stick) is portable and tolerant outdoors. MIG/MAG is fast with continuous wire. TIG gives the cleanest control on thin and non-ferrous work.",
+     "check": "Which suits thin stainless where appearance matters?",
+     "answer": "TIG."
+    },
+    {
+     "t": "Heat and distortion",
+     "body": "Heat expands metal and cooling shrinks it. Tack first, balance weld sequence, clamp well and avoid over-welding.",
+     "check": "Why use short staggered welds on thin sheet?",
+     "answer": "To spread heat and reduce warping."
+    },
+    {
+     "t": "Safety",
+     "body": "Use the right shade lens, leather gloves and covered skin. Ventilate fumes, especially on galvanised steel. Never weld a tank or drum that held fuel unless a competent person has cleaned and certified it.",
+     "check": "What hazard do galvanised coatings add?",
+     "answer": "Zinc fumes."
+    }
+   ],
+   "video": "welding fabrication workshop lesson"
+  },
+  {
+   "id": "machining",
+   "name": "Machining & CNC",
+   "icon": "🛠️",
+   "blurb": "Lathe, milling and G-code",
+   "lessons": [
+    {
+     "t": "Cutting speed",
+     "body": "Spindle speed N = 1000 x V / (π x D), with V in m/min and D in mm.",
+     "check": "V = 30 m/min, D = 25 mm. N?",
+     "answer": "About 382 rpm."
+    },
+    {
+     "t": "Measuring",
+     "body": "A vernier caliper commonly reads to 0.02 mm and a metric micrometer to 0.01 mm. Zero the tool before use and measure clean parts.",
+     "check": "Which is finer for a shaft diameter?",
+     "answer": "The micrometer."
+    },
+    {
+     "t": "First G-code",
+     "body": "G0 moves rapidly, G1 cuts at a set feed F, G21 selects millimetres, G90 uses absolute positions. Always simulate before cutting.",
+     "check": "Which code cuts in a straight line?",
+     "answer": "G1."
+    }
+   ],
+   "video": "lathe milling CNC lesson for beginners"
+  },
+  {
+   "id": "mechatronics",
+   "name": "Mechatronics & Robotics",
+   "icon": "🤖",
+   "blurb": "Sensors, control and actuators",
+   "lessons": [
+    {
+     "t": "The control loop",
+     "body": "Sense, decide, act. Feedback compares the measured value with the target and corrects the error.",
+     "check": "Is a toaster timer open or closed loop?",
+     "answer": "Open loop: it does not measure the toast."
+    },
+    {
+     "t": "Sensors and actuators",
+     "body": "Sensors turn a physical quantity into a signal. Actuators (motors, solenoids, cylinders) turn a signal into motion.",
+     "check": "Name a sensor in an engine cooling system.",
+     "answer": "The coolant temperature sensor."
+    },
+    {
+     "t": "Ohm's law",
+     "body": "V = I x R. Drive motors through a driver or relay, never straight from a microcontroller pin.",
+     "check": "12 V across 6 Ω gives what current?",
+     "answer": "2 A."
+    }
+   ],
+   "video": "mechatronics arduino sensors project"
+  },
+  {
+   "id": "technologist",
+   "name": "Technologist & Technician",
+   "icon": "📋",
+   "blurb": "Diagnosis, maintenance and reporting",
+   "lessons": [
+    {
+     "t": "Fault finding",
+     "body": "Confirm the fault, gather symptoms, list causes, test the cheapest and most likely first, fix the root cause, then verify.",
+     "check": "Engine overheats. Name two first checks.",
+     "answer": "Coolant level and leaks; fan and belt."
+    },
+    {
+     "t": "Maintenance types",
+     "body": "Corrective repairs after failure. Preventive works on a schedule. Predictive acts on measured condition.",
+     "check": "Changing oil every set distance is which type?",
+     "answer": "Preventive."
+    },
+    {
+     "t": "Job records",
+     "body": "Record the vehicle or machine, fault reported, findings, work done, parts, time and test result. Good records win trust.",
+     "check": "Why note the test result?",
+     "answer": "It proves the repair worked."
+    }
+   ],
+   "video": "automotive fault diagnosis maintenance"
+  },
+  {
+   "id": "craft",
+   "name": "Craft & Making",
+   "icon": "🪚",
+   "blurb": "Design, wood, metal and product finish",
+   "lessons": [
+    {
+     "t": "Design for use",
+     "body": "Start with who uses it, where, and what it must survive. Sketch three options before building.",
+     "check": "What comes before choosing material?",
+     "answer": "Knowing the use and conditions."
+    },
+    {
+     "t": "Measure and mark",
+     "body": "Measure from one reference face or edge so errors do not add up.",
+     "check": "Why one reference edge?",
+     "answer": "To stop errors accumulating."
+    },
+    {
+     "t": "Finish",
+     "body": "Deburr metal, sand wood with the grain and protect surfaces against rust or damp.",
+     "check": "Why deburr?",
+     "answer": "To remove sharp edges and help parts fit."
+    }
+   ],
+   "video": "metalwork woodwork craft skills"
+  },
+  {
+   "id": "code",
+   "name": "Programming & STEM",
+   "icon": "💻",
+   "blurb": "Think in steps, then write them",
+   "lessons": [
+    {
+     "t": "Variables and loops",
+     "body": "A variable names a value. A loop repeats work.",
+     "check": "What does for i in range(3): print(i) show?",
+     "answer": "0, 1, 2 on separate lines."
+    },
+    {
+     "t": "Functions",
+     "body": "A function packages steps so you can test and reuse them.",
+     "check": "Why write small functions?",
+     "answer": "They are easier to test and fix."
+    },
+    {
+     "t": "Build a page",
+     "body": "HTML gives structure, CSS style, JavaScript behaviour. Try it in the Code Lab.",
+     "check": "Which language handles a button click?",
+     "answer": "JavaScript."
+    }
+   ],
+   "video": "python programming for engineers beginners"
+  },
+  {
+   "id": "blood",
+   "name": "Blood (new AI language)",
+   "icon": "🩸",
+   "blurb": "From the makers of OpenCode. Pre-alpha, changes often",
+   "lessons": [
+    {
+     "t": "Install",
+     "body": "Needs Linux with Clang 16+ or an Apple Silicon Mac with macOS 15+; Windows is experimental. Read the script first, then run: curl -fsSL https://blood-lang.org/install.sh | sh",
+     "check": "Can this page compile Blood?",
+     "answer": "No. Compile it on a supported computer or cloud machine."
+    },
+    {
+     "t": "First project",
+     "body": "blood new hello, cd hello, blood run. blood test runs tests and blood guide prints the core rules.",
+     "check": "Which command runs tests?",
+     "answer": "blood test."
+    },
+    {
+     "t": "Effects and ownership",
+     "body": "A function lists what it needs, for example needs { std.sys.Fs }, so tests can provide a fake. f(x) lends for reading, f(mut x) lends for changes, f(move x) gives it away.",
+     "check": "Which call transfers ownership?",
+     "answer": "f(move x)."
+    }
+   ],
+   "video": "Blood programming language tutorial",
+   "links": [
+    [
+     "Official site",
+     "https://blood-lang.org/"
+    ],
+    [
+     "Source code",
+     "https://github.com/anomalyco/blood"
+    ]
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Ethical Hacking & Security",
+   "icon": "🛡️",
+   "blurb": "Defend what you own or may test",
+   "lessons": [
+    {
+     "t": "The rule",
+     "body": "Test only systems you own or have written permission to test. Everything else is a crime.",
+     "check": "A friend says 'hack my school'. Is that permission?",
+     "answer": "No. Only the owner can authorise it."
+    },
+    {
+     "t": "Protect accounts",
+     "body": "Use a password manager, a different password everywhere and two-step sign-in.",
+     "check": "Why not reuse passwords?",
+     "answer": "One leak would open every account."
+    },
+    {
+     "t": "Web basics",
+     "body": "Never trust user input: validate it on the server and keep secret keys out of public code.",
+     "check": "Where must API keys live?",
+     "answer": "On the server, in environment settings."
+    }
+   ],
+   "video": "cybersecurity defence beginner course",
+   "links": [
+    [
+     "OWASP Top 10",
+     "https://owasp.org/www-project-top-ten/"
+    ]
+   ]
+  },
+  {
+   "id": "business",
+   "name": "Business for Mechanical Engineers",
+   "icon": "💼",
+   "blurb": "Turn skill into income",
+   "lessons": [
+    {
+     "t": "Find the problem",
+     "body": "Ask ten possible customers what breaks, what delay costs them and what they pay now.",
+     "check": "What matters more, your idea or their problem?",
+     "answer": "Their problem."
+    },
+    {
+     "t": "Price a job",
+     "body": "Price = materials + labour + overheads + profit. Quote in writing with what is included.",
+     "check": "Materials 80,000, labour 50,000, overhead 20,000, profit 30,000. Price?",
+     "answer": "180,000."
+    },
+    {
+     "t": "Cash flow",
+     "body": "Take a deposit, record every shilling and keep business money apart from personal money.",
+     "check": "Why take a deposit?",
+     "answer": "It covers materials and confirms the order."
+    }
+   ],
+   "video": "small workshop business management"
+  },
+  {
+   "id": "barangel",
+   "name": "barAngel Technology Style",
+   "icon": "👑",
+   "blurb": "Repair, fabrication, welding and machining in Mbale",
+   "lessons": [
+    {
+     "t": "The vision",
+     "body": "One workshop joining auto repair, fabrication, welding and machining.",
+     "check": "Which four services?",
+     "answer": "Auto repair, fabrication, welding, machining."
+    },
+    {
+     "t": "Start small",
+     "body": "Begin with one service you can do well with tools you can get. Add the next when demand pays for it.",
+     "check": "Why not buy everything first?",
+     "answer": "Idle equipment ties up money."
+    },
+    {
+     "t": "Quality promise",
+     "body": "Inspect, explain, quote, do the work, test, and show the customer the old parts.",
+     "check": "What builds repeat customers?",
+     "answer": "Honest, tested work."
+    }
+   ],
+   "video": "starting an auto garage workshop business"
+  }
+ ]
+}

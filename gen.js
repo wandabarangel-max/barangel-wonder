@@ -7,18 +7,18 @@
       return { blob: BW.b64ToBlob(j.b64, j.mime || 'image/jpeg'), provider: j.provider, model: j.model };
     },
     /** Starts a background video job and polls until it finishes (usually 1-4 minutes). */
-    async video({ prompt, image = null, duration = 5, onProgress }) {
+    async video({ prompt, image = null, duration = 5, onProgress, exclude = [], started = Date.now() }) {
       // The job registry is local to a backend process. Pin start + polling to
       // one host so a second independent host cannot return a false "unknown job".
       const hosts = BW.backends();
       if (!hosts.length) throw new Error('Connect a backend before generating video.');
       let host = hosts[0], s, startError;
       for (const candidate of hosts) {
-        try { s = await BW.apiAt(candidate, '/api/video', { body: { prompt, image, duration }, timeout: 45000 }); host = candidate; break; }
+        try { s = await BW.apiAt(candidate, '/api/video', { body: { prompt, image, duration, exclude }, timeout: 45000 }); host = candidate; break; }
         catch (e) { startError = e; }
       }
       if (!s || !s.job) throw new Error('Video service is not responding on the connected backends. Check the Video providers in Admin → API Manager, then retry.');
-      const t0 = Date.now();
+      const t0 = started;
       let errs = 0;
       for (;;) {
         await BW.sleep(4000);
@@ -43,7 +43,15 @@
           }
           return { blob, provider: j.provider };
         }
-        if (j.status === 'failed') throw new Error(j.error || 'Video generation failed');
+        if (j.status === 'failed') {
+          // Try up to two other providers before reporting failure.
+          const failure = new Error(j.error || 'Video generation failed');
+          if (j.provider_id && exclude.length < 2 && Date.now() - t0 < 660000) {
+            try { return await this.video({ prompt, image, duration, onProgress, started: t0, exclude: [...exclude, j.provider_id] }); }
+            catch (e) { throw /not responding/.test(e.message) ? failure : e; }
+          }
+          throw failure;
+        }
         if (Date.now() - t0 > 660000) throw new Error('The video took too long. Try a shorter prompt.');
       }
     },

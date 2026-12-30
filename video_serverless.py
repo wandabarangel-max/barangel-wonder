@@ -172,7 +172,7 @@ def _ordered_candidates(records, duration):
     return records
 
 
-def start(prompt, image, public_base="", duration=5):
+def start(prompt, image, public_base="", duration=5, exclude=()):
     duration = max(3, min(int(duration or 5), 45))
     errors = []
     candidates = active("video")
@@ -180,6 +180,7 @@ def start(prompt, image, public_base="", duration=5):
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
                   {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+    candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
     if not candidates:
         raise AllFailed(["No serverless-compatible video provider is enabled."])
@@ -265,7 +266,7 @@ def status(ticket):
     rec = data and next((r for r in apis.registry() if r["id"] == data["p"]), None)
     if not rec:
         return None
-    out = {"id": ticket, "status": "running", "provider": rec["name"], "tried": [],
+    out = {"id": ticket, "status": "running", "provider": rec["name"], "provider_id": rec["id"], "tried": [],
            "url": None, "error": None, "elapsed": int(time.time() - data["t"])}
     try:
         state, url = _check(rec, data["task"])

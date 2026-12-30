@@ -269,10 +269,10 @@ def _run(jid, prompt, image, public_base):
                "and supports the selected text-to-video or image-to-video mode."))
 
 
-def start(prompt, image, public_base, duration=5):
+def start(prompt, image, public_base, duration=5, exclude=()):
     duration = max(3, min(int(duration or 5), 45))
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image, public_base, duration)
+        return video_serverless.start(prompt, image, public_base, duration, exclude)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)

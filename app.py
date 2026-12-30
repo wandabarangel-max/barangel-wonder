@@ -350,7 +350,9 @@ def api_video():
         return fail("Describe the video or attach an image.")
     prompt = prompt or "Animate this image with natural, cinematic motion"
     try:
-        return jsonify(ok=True, job=video.start(prompt, img, public_base(), duration))
+        skip = d.get("exclude") if isinstance(d.get("exclude"), list) else []
+        return jsonify(ok=True, job=video.start(prompt, img, public_base(), duration,
+                                                tuple(str(x)[:60] for x in skip[:8])))
     except apis.AllFailed as e:
         app.logger.warning("Video provider chain exhausted: %s", str(e)[:1200])
         return fail("No video provider accepted the job. Check Admin -> API Manager.", 502)

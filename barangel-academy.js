@@ -70,7 +70,7 @@ function fallback(c){
 }
 function open(list){
   const hit=find(list);if(!hit){home();return}
-  stop();current=hit;const mine=token,{t,c}=hit;pos=store.get('ba_ac_pos_'+list,0);
+  stop();current=hit;let skips=0;const mine=token,{t,c}=hit;pos=store.get('ba_ac_pos_'+list,0);
   root().innerHTML='<div class="ac"><button type="button" class="ac-back" data-ac-home>← All courses</button><div class="ac-player" id="ac-player"><div id="ac-yt"></div></div><h2 id="ac-now">Lesson '+(pos+1)+'</h2><p class="ac-note"><b>'+esc(c.title)+'</b> · '+esc(c.by)+' · '+esc(t.name)+'</p>'+
   '<div class="ac-actions"><button type="button" data-ac-step="-1">‹ Previous</button><button type="button" data-ac-done>Mark watched ✓</button><button type="button" data-ac-step="1">Next ›</button></div>'+
   '<div class="ac-actions"><a href="https://www.youtube.com/playlist?list='+encodeURIComponent(list)+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a><button type="button" data-ac-tutor>Ask Wonder about this lesson</button></div><div class="ac-lessons" id="ac-lessons"></div></div>';
@@ -78,8 +78,12 @@ function open(list){
   youtubeApi().then(()=>{
     if(mine!==token)return;
     player=new window.YT.Player('ac-yt',{width:'100%',height:'100%',playerVars:{listType:'playlist',list,index:pos,playsinline:1,rel:0},
-      events:{onReady:()=>{sync();setTimeout(sync,1500)},onStateChange:sync,
-        onError:()=>{const el=document.getElementById('ac-now');if(el)el.textContent='Lesson '+(pos+1)+' cannot play here. Try Next, or Open on YouTube.'}}});
+      events:{onReady:()=>{sync();setTimeout(sync,1500)},onStateChange:ev=>{if(ev.data===1)skips=0;sync()},
+        onError:ev=>{
+          // Skip a removed or blocked lesson, at most three in a row.
+          // 100 removed, 101/150 embedding blocked. Other codes are player faults: stay put.
+          if([100,101,150].includes(ev&&ev.data)&&skips<3&&pos+1<total(c)){skips++;const bad=pos+1;play(pos+1);if(BW.toast)BW.toast('Lesson '+bad+' is unavailable, moved to the next one.');return}
+          const el=document.getElementById('ac-now');if(el)el.textContent='This lesson is not available here. Choose another, or Open on YouTube.'}}});
   }).catch(()=>{if(mine===token)fallback(c)});
 }
 function play(n){
