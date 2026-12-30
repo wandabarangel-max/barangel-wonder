@@ -105,7 +105,7 @@ def _submit(rec, prompt, image, deadline, duration=5):
         if token:
             headers["Authorization"] = "Bearer " + token
         if extra.get("data_mode") == "latte":
-            data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 50]
+            data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 20]
         else:
             frames = int(extra.get("frames") or 32)
             steps = int(extra.get("steps") or 8)
