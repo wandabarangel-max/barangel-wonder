@@ -105,10 +105,10 @@ def fal_video(rec, prompt, image, job):
     if duration_field and job.get("duration"):
         maximum = int(extra.get("max_duration") or 45)
         body[duration_field] = max(3, min(int(job["duration"]), maximum))
-    if extra.get("resolution"):
-        body["resolution"] = extra["resolution"]
-    if "audio" in extra:
-        body["audio"] = bool(extra["audio"])
+    for field in ("resolution", "aspect_ratio", "audio", "generate_audio",
+                  "prompt_expansion_mode", "enable_safety_checker"):
+        if field in extra:
+            body[field] = extra[field]
     j = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body)).json()
     status_url, resp_url = j.get("status_url"), j.get("response_url")
     if not status_url or not resp_url:
