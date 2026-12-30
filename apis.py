@@ -130,7 +130,7 @@ DEFAULT_APIS = [
     _a("hf-zerogpu-t2v", "Hugging Face ZeroGPU T2V-Turbo", "video", "hf_space_video",
        "https://tiger-lab-t2v-turbo-v2.hf.space", "T2V-Turbo-v2", "HF_TOKEN", keyless=True,
        extra={"api_name": "predict", "frames": 32, "steps": 8, "max_duration": 4},
-       note="Open Apache-2.0 T2V-Turbo-v2 on public Hugging Face ZeroGPU; free daily quota is shared/limited; optional HF_TOKEN raises the free-account quota"),
+       note="Apache-2.0 T2V-Turbo-v2 on public Hugging Face ZeroGPU; 5 GPU minutes/day with HF_TOKEN or 2 unauthenticated minutes; shared queue and quota"),
     _a("modelscope-video", "ModelScope Wan 2.2", "video", "modelscope_video",
        "https://api-inference.modelscope.ai", "muse/Wan2.2-T2V-A14B-FP8", "MODELSCOPE_TOKEN",
        extra={"i2v_model": "muse/Wan2.2-I2V-A14B-FP8", "size": "768x1280",
