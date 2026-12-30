@@ -143,6 +143,12 @@ DEFAULT_APIS = [
     _a("fal-video", "fal.ai LTX Video", "video", "fal_video", "https://queue.fal.run",
        "fal-ai/ltx-video", "FAL_KEY", extra={"i2v_model": "fal-ai/ltx-video/image-to-video"},
        note="text->video + image->video"),
+    _a("fal-h3-max-video", "fal.ai MiniMax H3 Max", "video", "fal_video", "https://queue.fal.run",
+       "minimax/h3-max/text-to-video", "FAL_KEY",
+       extra={"i2v_model": "minimax/h3-max/image-to-video", "image_field": "image_url",
+              "duration_field": "duration", "max_duration": 15, "resolution": "768P",
+              "aspect_ratio": "16:9", "generate_audio": True, "prompt_expansion_mode": "balanced"},
+       note="H3 Max text/image-to-video; 480P/768P/1080P, up to 15s; requires FAL_KEY and available fal credits"),
     _a("fal-kling-45", "fal.ai Kling 4.5", "video", "fal_video", "https://queue.fal.run",
        "kling/v4.5-preview/text-to-video", "FAL_KEY",
        extra={"i2v_model": "kling/v4.5-preview/image-to-video", "image_field": "start_image_url",
@@ -190,7 +196,7 @@ def registry():
     # Add newly shipped media engines to existing owner-managed registries without
     # resetting the owner's enabled flags, keys, order, or custom provider edits.
     existing_ids = {item.get("id") for item in out}
-    for provider_id in ("fal-kling-45", "fal-veo-31-fast", "fal-nano-banana-21"):
+    for provider_id in ("fal-h3-max-video", "fal-kling-45", "fal-veo-31-fast", "fal-nano-banana-21"):
         default = next((item for item in DEFAULT_APIS if item.get("id") == provider_id), None)
         if default and provider_id not in existing_ids:
             out.append(dict(default))
