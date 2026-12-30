@@ -114,10 +114,12 @@ def _submit(rec, prompt, image, deadline, duration=5):
         duration_field = extra.get("duration_field")
         if duration_field:
             body[duration_field] = max(3, min(int(duration or 5), int(extra.get("max_duration") or 45)))
-        if extra.get("resolution"):
-            body["resolution"] = extra["resolution"]
-        if "audio" in extra:
-            body["audio"] = bool(extra["audio"])
+        # Forward only known model input controls. Provider-specific defaults stay
+        # in the registry so unsupported fields are never sent accidentally.
+        for field in ("resolution", "aspect_ratio", "audio", "generate_audio",
+                      "prompt_expansion_mode", "enable_safety_checker"):
+            if field in extra:
+                body[field] = extra[field]
         j = _json_response("POST", f"{base}/{model}", headers={"Authorization": "Key " + key_of(rec)},
                            json=body, timeout=timeout)
         status_url = _safe_poll_url(j.get("status_url"), "queue.fal.run")
@@ -182,6 +184,12 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
                   {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
+    # Prefer the free Z.AI route when configured, then the current H3 Max
+    # production route; retain all remaining engines as automatic fallbacks.
+    priority = {"zai-video": 0, "fal-h3-max-video": 1}
+    candidates = sorted(enumerate(candidates),
+                        key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
+    candidates = [rec for _, rec in candidates]
     if not candidates:
         raise AllFailed(["No serverless-compatible video provider is enabled."])
     if image:
