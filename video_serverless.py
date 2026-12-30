@@ -223,7 +223,7 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     # Pollinations is a synchronous download API and cannot be held open safely
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
-                  {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+                  {"hf_ltx_video", "hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     # Never spend a user's paid credits as an automatic fallback. Paid video
     # providers require an explicit ALLOW_PAID_VIDEO=true backend setting.
