@@ -32,6 +32,7 @@ import integrations  # noqa: E402
 import barangel_core  # noqa: E402
 import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
+import blood  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
@@ -332,6 +333,19 @@ def api_image():
     except apis.AllFailed as e:
         app.logger.warning("Image provider chain exhausted: %s", str(e)[:1200])
         return fail("Image generation is temporarily unavailable. Check the enabled Image providers in Admin -> API Manager, then retry.", 502)
+
+
+
+@app.post("/api/forge/blood/run")
+@auth.rate("blood", 30, 60)
+def api_forge_blood_run():
+    """Run isolated Blood source; no Python, shell, filesystem or network access."""
+    d = request.get_json(silent=True) or {}
+    source = d.get("code")
+    try:
+        return jsonify(blood.run(source))
+    except blood.BloodError as e:
+        return fail(str(e), 400)
 
 
 @app.post("/api/video")
