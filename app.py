@@ -159,6 +159,26 @@ def diagnostics():
     worker_url = (os.environ.get("WONDER_CLOUD_URL") or "").strip().rstrip("/")
     worker = {"configured": bool(worker_url), "reachable": False, "http_status": None,
               "llm": False, "storage": False, "metadata": False}
+    kaggle_url = (os.environ.get("KAGGLE_WORKER_URL") or "").strip().rstrip("/")
+    kaggle_token = os.environ.get("KAGGLE_WORKER_TOKEN", "").strip()
+    kaggle_gpu = {"configured": bool(kaggle_url and kaggle_token), "reachable": False,
+                  "gpu": None, "model": None, "queue_depth": None}
+    if kaggle_url and kaggle_token:
+        try:
+            response = requests.get(kaggle_url + "/v1/health", timeout=6,
+                                     headers={"Authorization": "Bearer " + kaggle_token,
+                                              "Accept": "application/json"})
+            if response.ok:
+                payload = response.json()
+                kaggle_gpu.update({"reachable": bool(payload.get("ok")),
+                                   "gpu": payload.get("gpu"), "model": payload.get("model"),
+                                   "queue_depth": payload.get("queue_depth")})
+            else:
+                kaggle_gpu["error"] = "Kaggle worker returned HTTP " + str(response.status_code)
+        except requests.RequestException:
+            kaggle_gpu["error"] = "Kaggle GPU worker could not be reached; check notebook and tunnel."
+        except ValueError:
+            kaggle_gpu["error"] = "Kaggle worker health endpoint did not return JSON."
     if worker_url:
         try:
             response = requests.get(worker_url + "/health", timeout=5,
@@ -194,6 +214,7 @@ def diagnostics():
         providers=groups,
         ready_counts=configured_counts,
         cloud_worker=worker,
+        kaggle_gpu_worker=kaggle_gpu,
         storage={
             "supabase_configured": bool(os.environ.get("SUPABASE_URL") and
                 (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY"))),
@@ -407,7 +428,12 @@ def _generated_video_source_allowed(url):
         "storage.googleapis.com", "modelscope.cn", "modelscope.com",
         "pollinations.ai", "agnes-ai.com", "bigmodel.cn", "z.ai", "hf.space",
     )
-    return any(host == domain or host.endswith("." + domain) for domain in allowed)
+    if any(host == domain or host.endswith("." + domain) for domain in allowed):
+        return True
+    # Permit only the currently configured Kaggle worker host and its signed MP4 route.
+    worker_host = urlparse(os.environ.get("KAGGLE_WORKER_URL", "")).hostname
+    parsed = urlparse(url)
+    return bool(worker_host and host == worker_host and parsed.path.startswith("/v1/media/"))
 
 
 def _download_generated_clip(url, index, remaining):

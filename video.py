@@ -33,6 +33,27 @@ def _poll(step, timeout=MAX_WAIT, every=4):
 
 
 # ------------------------------------------------------------- adapters ----
+def kaggle_worker_video(rec, prompt, image_url, job):
+    """Submit to the user's authenticated Kaggle GPU worker and poll its job."""
+    if image_url:
+        raise Unsupported("Kaggle Wan worker currently supports text-to-video only.")
+    task = video_serverless._submit(rec, prompt, image_url,
+                                    time.monotonic() + 28,
+                                    job.get("duration", 4))
+    deadline = time.monotonic() + MAX_WAIT
+    while time.monotonic() < deadline:
+        try:
+            state, url = video_serverless._check(rec, task)
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
+            state, url = "running", None
+        if state == "done" and url:
+            return url
+        if state == "failed":
+            raise ProviderError("Kaggle GPU worker generation failed.")
+        time.sleep(4)
+    raise ProviderError("Kaggle GPU worker timed out. Check that the Kaggle notebook is still running.")
+
+
 def hf_ltx_video(rec, prompt, image_url, job):
     """Use the live-tested LTX Video distilled Gradio Space on free ZeroGPU."""
     if image_url:
@@ -307,7 +328,7 @@ def replicate_video(rec, prompt, image, job):
     return apis.replicate_wait(j, rec, timeout=MAX_WAIT)
 
 
-ADAPTERS = {"hf_ltx_video": hf_ltx_video, "hf_space_video": hf_space_video, "modelscope_video": modelscope_video, "zai_video": zai_video, "agnes_video": agnes_video,
+ADAPTERS = {"kaggle_worker_video": kaggle_worker_video, "hf_ltx_video": hf_ltx_video, "hf_space_video": hf_space_video, "modelscope_video": modelscope_video, "zai_video": zai_video, "agnes_video": agnes_video,
             "fal_video": fal_video, "replicate_video": replicate_video,
             "pollinations_video": pollinations_video}
 
@@ -331,7 +352,7 @@ def _run(jid, prompt, image, public_base):
     allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         cands = [r for r in cands if r.get("id") in
-                 {"hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
+                 {"kaggle-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     if not cands:
         job.update(status="failed", error="No video provider is ready"
                    + (" for image->video (needs Z.AI, fal.ai or Replicate)" if image else "")
