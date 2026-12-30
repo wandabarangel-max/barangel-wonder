@@ -45,13 +45,17 @@
   const h=u.hostname.replace(/^(www|m)\./,''),path=u.pathname;let m;
   if(h==='youtube.com'||h==='youtu.be'||h==='youtube-nocookie.com'){
    const id=h==='youtu.be'?path.slice(1):(u.searchParams.get('v')||((path.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1]));
-   if(id&&/^[\w-]{11}$/.test(id))return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+   const at=String(u.searchParams.get('t')||u.searchParams.get('start')||'').match(/^(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?$/);
+   const start=at?(+at[1]||0)*3600+(+at[2]||0)*60+(+at[3]||0):0;
+   if(id&&/^[\w-]{11}$/.test(id))return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'+(start?'&start='+start:'');
    const list=u.searchParams.get('list');
    return list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(list):'';
   }
   if(h==='vimeo.com'&&(m=path.match(/^\/(\d+)/)))return 'https://player.vimeo.com/video/'+m[1];
   if(h==='dailymotion.com'&&(m=path.match(/^\/video\/([a-z0-9]+)/i)))return 'https://www.dailymotion.com/embed/video/'+m[1];
   if(h==='archive.org'&&(m=path.match(/^\/details\/([^/]+)/)))return 'https://archive.org/embed/'+m[1];
+  if(h==='player.vimeo.com'&&path.startsWith('/video/'))return u.href;
+  if((h==='dailymotion.com'||h==='archive.org')&&path.startsWith('/embed/'))return u.href;
   return '';
  }
  document.addEventListener('click',e=>{
@@ -62,6 +66,8 @@
   let u;try{u=new URL(a.href,location.href);}catch(_){return;}
   if(!/^https?:$/.test(u.protocol)||u.origin===location.origin||NEEDS_OWN_TAB.test(u.hostname))return;
   const title=(a.querySelector('strong,b,h3,h4')||a).textContent.trim().slice(0,120)||u.hostname;
+  // Links that say they lead to the source keep doing that.
+  if(/original|open on |publisher|official site|source site/i.test(a.textContent))return;
   const frame=embedUrl(u),file=/\.(mp4|webm|m4v)$/i.test(u.pathname);
   e.preventDefault();
   if(!frame&&!file){open(u.href,title);return;}

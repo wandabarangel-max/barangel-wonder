@@ -650,10 +650,12 @@ def media_proxy():
         return fail(f"Source answered {r.status_code}.", 502)
     ctype = (r.headers.get("Content-Type") or "").split(";")[0]
     if not ctype.startswith(("image/", "video/", "audio/")):
+        r.close()
         return fail("Only image, video and audio files can be fetched.")
     limit = 80 * 1024 * 1024
     declared = r.headers.get("Content-Length")
     if declared and declared.isdigit() and int(declared) > limit:
+        r.close()
         return fail("File too large.")
 
     # Stream instead of buffering: Vercel rejects buffered responses over 4.5 MB.

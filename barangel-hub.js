@@ -386,7 +386,8 @@ document.addEventListener('click',async e=>{
 let quizData=null;
 async function quiz(){
   quizData=quizData||await BW.data('quiz',{categories:[]});
-  const root=$('v-quiz'),cats=quizData.categories||[];
+  if(!(quizData.categories||[]).length){quizData=null;delete BW.cache.quiz}
+  const root=$('v-quiz'),cats=(quizData&&quizData.categories)||[];
   const best=n=>{try{return localStorage.getItem('bw_quiz_'+n)}catch(_){return null}};
   const head='<div class="hb">'+hubNav('quiz')+'<header class="hb-head"><span>BARANGEL · SHARPEN YOUR MIND</span><h1>Quiz & reasoning practice</h1><p>Every answer is explained. The reasoning set is practice only, not a certified IQ test.</p></header>';
   const menu=()=>{root.innerHTML=head+(cats.length?'<div class="hb-grid">'+cats.map((c,i)=>'<button type="button" class="hb-card" data-quiz="'+i+'"><strong>'+esc(c.name)+'</strong><small>'+c.questions.length+' questions'+(best(c.name)?' · best '+esc(best(c.name)):'')+'</small></button>').join('')+'</div>':'<p class="hb-note">Questions could not be loaded. Check your connection and reopen this page.</p>')+'</div>'};

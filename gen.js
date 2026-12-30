@@ -31,9 +31,15 @@
           try { blob = await BW.apiBlob(j.url); }
           catch (e) {
             // The proxy failed: try the provider's own file before giving up on a finished video.
-            const direct = await fetch(j.url).catch(() => null);
-            if (!direct || !direct.ok) throw new Error('Your video was made but could not be downloaded here. Open it directly: ' + j.url);
-            blob = await direct.blob();
+            const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 120000);
+            try {
+              const direct = await fetch(j.url, { signal: stop.signal });
+              const type = direct.headers.get('content-type') || '';
+              if (!direct.ok || !/^(video\/|application\/octet-stream)/.test(type) || +direct.headers.get('content-length') > 80 * 1024 * 1024) throw new Error('unusable');
+              blob = await direct.blob();
+            } catch (_) {
+              throw new Error('Your video was made but could not be downloaded here. Open it directly: ' + j.url);
+            } finally { clearTimeout(timer); }
           }
           return { blob, provider: j.provider };
         }
