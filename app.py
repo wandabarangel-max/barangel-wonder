@@ -1279,6 +1279,9 @@ def learning_bot_run():
         return fail("Enter a topic of at least three characters.")
     bot_profiles = {
         "resource-scout": ("Resource Scout", "Find and organise useful public videos, images, papers and learning resources. Do not claim to have watched videos or read full papers from snippets."),
+        "video-scout": ("Open Video Discovery Scout", "Search the dedicated multi-platform video index across YouTube, PeerTube, Internet Archive, Vimeo, Dailymotion and public web sources. Prioritise educational engineering, documentaries, African innovation and practical skills. Return actual video URLs where available, label search pages separately, preserve channel and platform, and never claim a video was watched when only metadata was retrieved."),
+        "gpu-scout": ("Free GPU & Model Scout", "Research open-weight video models and free GPU compute environments. Check live availability, hardware, license, quotas, queue, API, persistent storage and exact setup steps. Distinguish free demo quota from unlimited compute and never recommend a paid route as free."),
+        "provider-doctor": ("Video Provider Doctor", "Diagnose the full Wonder AI video-generation path. Inspect provider readiness, enabled state, adapter support, endpoint, request schema, async polling, output URL, playback and fallback. Use exact test results and errors. Recommend code-level repairs and regression tests; do not claim success without a generated clip."),
         "study-tutor": ("Study Tutor", "Teach from first principles, connect the resources to prior learning, create a structured lesson, practical examples and revision questions."),
         "engineer-tutor": ("Engineer Study Tutor", "Teach at engineer level: derive principles, define assumptions, use mathematics and SI units, perform dimensional checks, model systems, compare design alternatives, explain calculations and validation. Distinguish theory, assumptions and verified results."),
         "technologist-tutor": ("Engineering Technologist Tutor", "Teach at technologist level: connect engineering principles to applied design, CAD/CAM, system integration, manufacturing processes, instrumentation, diagnostics, quality, testing, commissioning and optimisation. Include practical workflow and engineering judgement."),
@@ -1289,7 +1292,8 @@ def learning_bot_run():
     }
     name, instructions = bot_profiles.get(bot, bot_profiles["resource-scout"])
     try:
-        found = search.run(topic, "all")
+        search_source = "videos" if bot == "video-scout" else "all"
+        found = search.run(topic, search_source)
         rows = list(found.get("ranked_results") or [])
         if not rows:
             for group in (found.get("results") or {}).values():
