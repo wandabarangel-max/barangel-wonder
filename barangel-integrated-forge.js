@@ -20,7 +20,7 @@ var items=[
 ['Supabase','Database and object storage','https://supabase.com/','Connect'],
 ['GitHub','Repositories and CI','https://github.com/','Code']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c.charCodeAt(0)===34?'&quot;':'&#39;';});}
-function apiBase(){return String(window.BW_BACKEND||location.origin).replace(/\\/+$/,'');}
+function apiBase(){return String(window.BW_BACKEND||location.origin).replace(/\/+$/,'');}
 function supa(){return window.BW&&window.BW.supabase&&window.BW.supabase.client;}
 async function invoke(action,payload){var c=supa();if(!c)throw Error('Load the Wonder account service and sign in first.');var r=await c.functions.invoke('wonder-gpu-bridge',{body:Object.assign({action:action},payload||{})});if(r.error)throw Error(r.error.message||'Wonder GPU bridge request failed.');if(!r.data||!r.data.ok)throw Error(r.data&&r.data.error||'Wonder GPU bridge request failed.');return r.data;}
 function localToken(){return sessionStorage.getItem('baForgeLocalBridgeToken')||'';}
