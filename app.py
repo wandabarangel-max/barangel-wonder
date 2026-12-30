@@ -428,7 +428,12 @@ def _generated_video_source_allowed(url):
         "storage.googleapis.com", "modelscope.cn", "modelscope.com",
         "pollinations.ai", "agnes-ai.com", "bigmodel.cn", "z.ai", "hf.space",
     )
-    return any(host == domain or host.endswith("." + domain) for domain in allowed)
+    if any(host == domain or host.endswith("." + domain) for domain in allowed):
+        return True
+    # Permit only the currently configured Kaggle worker host and its signed MP4 route.
+    worker_host = urlparse(os.environ.get("KAGGLE_WORKER_URL", "")).hostname
+    parsed = urlparse(url)
+    return bool(worker_host and host == worker_host and parsed.path.startswith("/v1/media/"))
 
 
 def _download_generated_clip(url, index, remaining):
