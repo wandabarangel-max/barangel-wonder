@@ -352,7 +352,7 @@ def _run(jid, prompt, image, public_base):
     allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         cands = [r for r in cands if r.get("id") in
-                 {"kaggle-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
+                 {"kaggle-wan-worker", "colab-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     if not cands:
         job.update(status="failed", error="No video provider is ready"
                    + (" for image->video (needs Z.AI, fal.ai or Replicate)" if image else "")

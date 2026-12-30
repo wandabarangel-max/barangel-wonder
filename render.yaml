@@ -27,6 +27,8 @@ services:
       - {key: HF_TOKEN, sync: false}
       - {key: KAGGLE_WORKER_URL, sync: false}
       - {key: KAGGLE_WORKER_TOKEN, sync: false}
+      - {key: COLAB_WORKER_URL, sync: false}
+      - {key: COLAB_WORKER_TOKEN, sync: false}
       - {key: MODELSCOPE_TOKEN, sync: false}
       - {key: QWEN_KEY, sync: false}
       - {key: GEMINI_KEY, sync: false}

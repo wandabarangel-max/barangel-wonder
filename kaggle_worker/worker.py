@@ -62,7 +62,7 @@ def get_pipeline():
             raise RuntimeError(f"GPU has {free_gb:.1f} GB VRAM; Wan 1.3B needs a larger GPU. Select a T4/P100-class GPU with sufficient memory.")
         from diffusers import AutoencoderKLWan, WanPipeline
         dtype = torch.float16
-        os.environ.setdefault("HF_HOME", "/kaggle/working/huggingface-cache")
+        os.environ.setdefault("HF_HOME", str(ROOT / "huggingface-cache"))
         vae = AutoencoderKLWan.from_pretrained(MODEL_ID, subfolder="vae", torch_dtype=torch.float32)
         pipe = WanPipeline.from_pretrained(MODEL_ID, vae=vae, torch_dtype=dtype)
         pipe.enable_model_cpu_offload()
