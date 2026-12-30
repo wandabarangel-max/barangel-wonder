@@ -566,7 +566,7 @@ def api_content_search():
     if len(q) < 2:
         return fail("Enter at least two characters to search approved learning sources.")
     src = request.args.get("src", "all")
-    if src not in ("all", "wiki", "papers", "archive", "archive_video", "peertube", "ddg", "web", "video", "images"):
+    if src not in ("all", "wiki", "papers", "archive", "archive_video", "peertube", "ddg", "web", "video", "videos", "images"):
         src = "all"
     found = search.run(q, src)
     results = found.get("results") or {}
@@ -585,7 +585,7 @@ def api_research():
     src = str(d.get("source") or "all")[:20]
     if len(q) < 3:
         return fail("Enter a research question of at least 3 characters.")
-    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video"):
+    if src not in ("all", "wiki", "papers", "archive", "ddg", "web", "video", "videos"):
         src = "all"
     found = search.run(q, src)
     rows = []
