@@ -8,6 +8,9 @@ import requests
 BRIDGE = os.environ.get("WONDER_GPU_BRIDGE_URL", "https://rtmunrftfusleufjitqs.supabase.co/functions/v1/wonder-gpu-bridge").rstrip("/")
 TOKEN = os.environ.get("WONDER_GPU_WORKER_TOKEN", "")
 MODEL_ID = os.environ.get("WONDER_VIDEO_MODEL", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers")
+LLM_MODEL_ID = os.environ.get("WONDER_LLM_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
+_llm_model = None
+_llm_tokenizer = None
 MODEL_CACHE = Path(os.environ.get("HF_HOME", "/kaggle/working/.cache/huggingface"))
 POLL_SECONDS = max(5, int(os.environ.get("WONDER_GPU_POLL_SECONDS", "10")))
 _pipeline = None
@@ -91,10 +94,57 @@ def upload_result(job, file_path):
         model_id=MODEL_ID, result={"model": MODEL_ID, "width": 832, "height": 480, "format": "mp4"})
     print("Completed job", job["id"], "→", signed["path"])
 
+
+def load_llm():
+    global _llm_model, _llm_tokenizer
+    if _llm_model is not None:
+        return _llm_model, _llm_tokenizer
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    _llm_tokenizer = AutoTokenizer.from_pretrained(LLM_MODEL_ID)
+    _llm_model = AutoModelForCausalLM.from_pretrained(
+        LLM_MODEL_ID, torch_dtype=torch.float16, device_map="auto"
+    )
+    return _llm_model, _llm_tokenizer
+
+def generate_text(job, workdir):
+    prompt = str(job.get("prompt") or "").strip()
+    if not prompt:
+        raise RuntimeError("The LLM job has no prompt.")
+    params = job.get("params") or {}
+    model, tokenizer = load_llm()
+    messages = [{"role": "system", "content": "You are Wonder AI, a helpful engineering and learning assistant. Be accurate, explain assumptions and distinguish evidence from uncertainty."},
+                {"role": "user", "content": prompt}]
+    if hasattr(tokenizer, "apply_chat_template"):
+        text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    else:
+        text = "System: " + messages[0]["content"] + "\nUser: " + prompt + "\nAssistant:"
+    inputs = tokenizer(text, return_tensors="pt").to(model.device)
+    import torch
+    with torch.inference_mode():
+        generated = model.generate(**inputs, max_new_tokens=max(32, min(int(params.get("max_new_tokens", 512)), 768)),
+            do_sample=True, temperature=0.7, top_p=0.9, pad_token_id=tokenizer.eos_token_id)
+    answer = tokenizer.decode(generated[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+    if not answer:
+        raise RuntimeError("Qwen returned an empty response.")
+    output = Path(workdir) / "wonder-response.json"
+    output.write_text(json.dumps({"model": LLM_MODEL_ID, "response": answer}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return output, answer
+
+def upload_artifact(job, file_path, file_name, content_type, model_id, result):
+    signed = call("upload_url", job_id=job["id"], file_name=file_name, content_type=content_type)
+    endpoint = signed["upload_endpoint"] + "?token=" + signed["token"]
+    with open(file_path, "rb") as stream:
+        response = requests.put(endpoint, data=stream, headers={"Content-Type": content_type}, timeout=900)
+    response.raise_for_status()
+    call("complete", job_id=job["id"], result_path=signed["path"], media_type=content_type,
+        model_id=model_id, result=result)
+    print("Completed job", job["id"], "→", signed["path"])
+
 def run_job(job):
     print("Claimed", job["id"], job.get("job_type"), job.get("model_id"))
     stop = threading.Event()
-    capabilities = {"video": ["Wan2.1-T2V-1.3B"], "framework": "diffusers", **hardware_info()}
+    capabilities = {"video": ["Wan2.1-T2V-1.3B"], "llm": ["Qwen2.5-0.5B-Instruct"], "framework": "diffusers+transformers", **hardware_info()}
     def renew_lease():
         while not stop.wait(60):
             try: call("heartbeat", busy=True, job_id=job["id"], capabilities=capabilities)
@@ -102,10 +152,17 @@ def run_job(job):
     thread = threading.Thread(target=renew_lease, daemon=True)
     thread.start()
     try:
-        if job.get("job_type") != "video_generation":
-            raise RuntimeError("This worker currently executes Wan video_generation jobs only.")
         with tempfile.TemporaryDirectory(prefix="wonder-gpu-") as folder:
-            upload_result(job, generate_video(job, folder))
+            if job.get("job_type") == "video_generation":
+                output = generate_video(job, folder)
+                upload_artifact(job, output, "output.mp4", "video/mp4", MODEL_ID,
+                    {"model": MODEL_ID, "width": 832, "height": 480, "format": "mp4"})
+            elif job.get("job_type") == "llm_inference":
+                output, answer = generate_text(job, folder)
+                upload_artifact(job, output, "response.json", "application/json", LLM_MODEL_ID,
+                    {"model": LLM_MODEL_ID, "preview": answer[:600]})
+            else:
+                raise RuntimeError("This worker currently executes Wan video_generation and Qwen llm_inference jobs only.")
     except Exception as exc:
         try: call("fail", job_id=job["id"], error=str(exc)[:900])
         except Exception as bridge_error: print("Could not report failure:", bridge_error)
