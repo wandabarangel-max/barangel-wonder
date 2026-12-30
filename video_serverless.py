@@ -104,10 +104,15 @@ def _submit(rec, prompt, image, deadline, duration=5):
         token = os.environ.get("HF_TOKEN", "").strip()
         if token:
             headers["Authorization"] = "Bearer " + token
-        frames = int(extra.get("frames") or 32)
-        steps = int(extra.get("steps") or 8)
-        body = {"data": [prompt, 7.5, 0.5, steps, frames, 0, True, "bf16"]}
-        response = http("POST", base + "/gradio_api/call/" + str(extra.get("api_name") or "predict"),
+        if extra.get("data_mode") == "latte":
+            data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 20]
+        else:
+            frames = int(extra.get("frames") or 32)
+            steps = int(extra.get("steps") or 8)
+            data = [prompt, 7.5, 0.5, steps, frames, 0, True, "bf16"]
+        body = {"data": data}
+        api_name = str(extra.get("api_name") or "predict")
+        response = http("POST", base + "/gradio_api/call/" + api_name,
                         headers=headers, json=body, timeout=timeout, allow_redirects=False)
         j = check(response).json()
         event_id = j.get("event_id")
@@ -201,9 +206,15 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     candidates = [r for r in candidates if r.get("adapter") in
                   {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
+    # Never spend a user's paid credits as an automatic fallback. Paid video
+    # providers require an explicit ALLOW_PAID_VIDEO=true backend setting.
+    allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
+    if not allow_paid:
+        candidates = [r for r in candidates if r.get("id") in
+                      {"hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
-    priority = {"hf-zerogpu-t2v": 0, "zai-video": 1, "fal-h3-max-video": 2}
+    priority = {"hf-zerogpu-t2v": 0, "hf-latte-zerogpu": 1, "zai-video": 2, "fal-h3-max-video": 3}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
@@ -249,7 +260,8 @@ def _check(rec, task):
         token = os.environ.get("HF_TOKEN", "").strip()
         if token:
             headers["Authorization"] = "Bearer " + token
-        response = requests.get(base + "/gradio_api/call/predict/" + quote(task["e"], safe=""),
+        api_name = str((rec.get("extra") or {}).get("api_name") or "predict")
+        response = requests.get(base + "/gradio_api/call/" + api_name + "/" + quote(task["e"], safe=""),
                                 headers=headers, timeout=(4, POLL_TIMEOUT), stream=True,
                                 allow_redirects=False)
         try:
