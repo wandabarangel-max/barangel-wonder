@@ -97,6 +97,25 @@ def _submit(rec, prompt, image, deadline, duration=5):
     timeout = max(3, min(12, deadline - time.monotonic()))
     if timeout <= 3:
         raise ProviderError("Video provider start time budget exhausted.")
+    if kind == "hf_ltx_video":
+        if image:
+            raise ProviderError("LTX ZeroGPU is currently configured for text-to-video; remove the reference image or use an image-to-video engine.")
+        headers = {"Content-Type": "application/json"}
+        token = os.environ.get("HF_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        duration_s = max(0.3, min(float(duration or 2), float(extra.get("max_duration") or 8)))
+        data = [prompt, str(extra.get("negative_prompt") or ""), None, None,
+                int(extra.get("height") or 512), int(extra.get("width") or 704),
+                "text-to-video", duration_s, 9, 42, True, 1.0, False]
+        api_name = str(extra.get("api_name") or "text_to_video")
+        response = http("POST", base + "/gradio_api/call/" + api_name,
+                        headers=headers, json={"data": data}, timeout=timeout, allow_redirects=False)
+        j = check(response).json()
+        event_id = j.get("event_id")
+        if event_id:
+            return {"e": str(event_id)}
+        raise ProviderError("LTX ZeroGPU did not return a queue event ID: " + str(j)[:180])
     if kind == "hf_space_video":
         if image:
             raise ProviderError("This free ZeroGPU model currently supports text-to-video only.")
@@ -211,10 +230,10 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         candidates = [r for r in candidates if r.get("id") in
-                      {"hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
+                      {"hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
-    priority = {"hf-zerogpu-t2v": 0, "hf-latte-zerogpu": 1, "zai-video": 2, "fal-h3-max-video": 3}
+    priority = {"hf-ltx-video-distilled": 0, "hf-zerogpu-t2v": 1, "hf-latte-zerogpu": 2, "zai-video": 3, "fal-h3-max-video": 4}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
@@ -254,7 +273,7 @@ def _result_url(value):
 def _check(rec, task):
     """Return (state, url). state is running, done or failed."""
     kind = rec["adapter"]
-    if kind == "hf_space_video":
+    if kind in ("hf_space_video", "hf_ltx_video"):
         base = resolve_base(rec).rstrip("/")
         headers = {"Accept": "text/event-stream"}
         token = os.environ.get("HF_TOKEN", "").strip()
@@ -287,7 +306,7 @@ def _check(rec, task):
                         first = values[0] if isinstance(values, list) and values else values
                         file_url = None
                         if isinstance(first, dict):
-                            file_url = first.get("url")
+                            file_url = first.get("url") or first_url(first, (".mp4", ".webm", ".mov"))
                             path = first.get("path")
                         else:
                             path = first if isinstance(first, str) else None
@@ -362,9 +381,19 @@ def status(ticket):
     try:
         state, url = _check(rec, data["task"])
     except Exception as e:
-        # A temporary upstream timeout must not kill the browser's polling loop.
+        message = str(e)[:200]
+        terminal = ("HTTP 400" in message or "HTTP 401" in message or "HTTP 403" in message
+                    or "HTTP 404" in message or "HTTP 410" in message
+                    or "generation failed" in message.lower()
+                    or "did not return" in message.lower()
+                    or "without a downloadable" in message.lower())
+        if terminal:
+            note(rec, False, message)
+            out.update(status="failed", error=message)
+            return out
+        # Temporary queue/network errors remain pending and are retried by the client.
         out["retry_after"] = 5
-        out["last_check_error"] = str(e)[:160]
+        out["last_check_error"] = message
         return out
     if state == "done" and str(url or "").startswith("https://"):
         note(rec, True)
