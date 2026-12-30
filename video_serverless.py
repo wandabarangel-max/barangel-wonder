@@ -206,6 +206,12 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     candidates = [r for r in candidates if r.get("adapter") in
                   {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
+    # Never spend a user's paid credits as an automatic fallback. Paid video
+    # providers require an explicit ALLOW_PAID_VIDEO=true backend setting.
+    allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
+    if not allow_paid:
+        candidates = [r for r in candidates if r.get("id") in
+                      {"hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
     candidates = _ordered_candidates(candidates, duration)
     # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
     priority = {"hf-zerogpu-t2v": 0, "hf-latte-zerogpu": 1, "zai-video": 2, "fal-h3-max-video": 3}
