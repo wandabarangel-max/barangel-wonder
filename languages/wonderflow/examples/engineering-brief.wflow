@@ -1,0 +1,8 @@
+workflow EngineeringBrief {
+  input topic: Text
+  model analyst = route("free-chat")
+  tool library = course_library
+  step sources = library.search(topic)
+  step brief = analyst.summarize(sources)
+  output report: Markdown = brief
+}
