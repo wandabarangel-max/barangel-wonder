@@ -127,6 +127,10 @@ DEFAULT_APIS = [
        "https://gen.pollinations.ai", "flux", "POLLINATIONS_KEY",
        note="Image generation through the current Gen API; requires a Pollinations API key and available balance/credits"),
     # ------------------------------------------------------------ VIDEO ----
+    _a("kaggle-wan-worker", "Kaggle Wan 2.1 (your free GPU worker)", "video", "kaggle_worker_video",
+       "{KAGGLE_WORKER_URL}", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", "KAGGLE_WORKER_TOKEN",
+       extra={"max_duration": 5, "default_duration": 4},
+       note="Your authenticated Kaggle GPU notebook running open Wan 2.1 T2V 1.3B; uses your weekly Kaggle GPU quota; notebook must remain running"),
     _a("hf-ltx-video-distilled", "Hugging Face LTX Video Distilled (free ZeroGPU)", "video", "hf_ltx_video",
        "https://lightricks-ltx-video-distilled.hf.space", "LTX-Video-0.9.8-Distilled", "HF_TOKEN", keyless=True,
        extra={"api_name": "text_to_video", "max_duration": 8, "width": 704, "height": 512,
