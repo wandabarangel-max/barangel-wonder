@@ -362,7 +362,7 @@
       plan: S.plan,
       scenes: S.scenes.map(s => ({
         title: s.title, narration: s.narration, image_prompt: s.image_prompt, video_prompt: s.video_prompt,
-        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null, durationSec: Number(s.durationSec)||0
+        imgMediaId: s.imgMediaId || null, vidMediaId: s.vidMediaId || null, vidUrl: s.vidUrl || null, durationSec: Number(s.durationSec)||0
       }))
     };
     try { localStorage.setItem('bw_movie_project_v1', JSON.stringify(project)); }
@@ -438,7 +438,7 @@
       const saved = await BW.gen.saveGallery({ blob: r.blob, kind: 'video', prompt, provider: r.provider });
       const previewUrl = URL.createObjectURL(r.blob);
       s.durationSec = await new Promise(resolve => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { const d = Number.isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(previewUrl); resolve(d); }; v.onerror = () => { URL.revokeObjectURL(previewUrl); resolve(0); }; v.src = previewUrl; });
-      s.vidMediaId = saved.mediaId; s.vid = URL.createObjectURL(r.blob);
+      s.vidMediaId = saved.mediaId; s.vidUrl = r.url || null; s.vid = URL.createObjectURL(r.blob);
       saveMovieProject(); renderBoard(out);
     } catch (e) { BW.toast(BW.explain(e)); }
   }
@@ -462,15 +462,16 @@
       let result = null, lastError = null;
       for (const host of BW.backends()) {
         try {
-          const form = new FormData();
-          for (let i = 0; i < clips.length; i++) {
-            const response = await fetch(clips[i].vid);
-            if (!response.ok) throw new Error('Could not read scene ' + (i + 1));
-            const blob = await response.blob();
-            const ext = blob.type.includes('webm') ? 'webm' : (blob.type.includes('quicktime') ? 'mov' : 'mp4');
-            form.append('clips', blob, 'scene-' + (i + 1) + '.' + ext);
+          const clipUrls = clips.map(scene => scene.vidUrl).filter(Boolean);
+          if (clipUrls.length !== clips.length) {
+            throw new Error('One or more saved clips do not have a hosted source URL. Recreate those clips, or use Export WebM on this device.');
           }
-          const response = await fetch(host + '/api/media/compose', { method: 'POST', body: form });
+          // Send small URL references instead of uploading video bytes through
+          // Vercel Functions (4.5 MB request limit on this Hobby project).
+          const response = await fetch(host + '/api/media/compose', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ clip_urls: clipUrls })
+          });
           if (!response.ok) { let detail = ''; try { detail = (await response.json()).error || ''; } catch (_) {} throw new Error(detail || 'The movie export service is unavailable.'); }
           result = await response.blob(); break;
         } catch (error) { lastError = error; }
