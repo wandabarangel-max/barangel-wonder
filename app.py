@@ -349,7 +349,7 @@ def api_forge_blood_run():
 
 
 @app.post("/api/video")
-@auth.rate("video", 6, 3600)
+@auth.rate("video", 12, 3600)
 def api_video():
     d = request.get_json(silent=True) or {}
     prompt = str(d.get("prompt") or "").strip()[:1500]
@@ -405,8 +405,15 @@ def api_media_compose():
     try:
         files = [(secure_filename(f.filename or "clip.mp4"), f.read()) for f in clips]
         result = media_tools.compose_mp4(files)
-        return send_file(io.BytesIO(result), mimetype="video/mp4", as_attachment=True,
-                         download_name="barangel-wonder-movie.mp4", max_age=0)
+        # Stream the finished MP4 in chunks. Vercel applies a 4.5 MB
+        # buffered-response limit; streaming avoids buffering the whole movie
+        # into a serverless response payload.
+        def movie_chunks():
+            for offset in range(0, len(result), 256 * 1024):
+                yield result[offset:offset + 256 * 1024]
+        return Response(stream_with_context(movie_chunks()), mimetype="video/mp4",
+                        headers={"Content-Disposition": 'attachment; filename="barangel-wonder-movie.mp4"',
+                                 "Content-Length": str(len(result)), "Cache-Control": "no-store"})
     except ValueError as e:
         return fail(str(e), 400)
     except Exception:
