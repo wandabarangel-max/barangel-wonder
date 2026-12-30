@@ -37,3 +37,8 @@ Never paste the one-time worker token into a public notebook, GitHub repository,
 ## Model cache and persistent storage
 
 The base Wan and Qwen weights are pulled from their official Hugging Face Hub repositories. Hugging Face Hub is the persistent model registry; the default Kaggle cache is session-local and may be downloaded again after a new session. To keep a local cache across sessions, set HF_HOME to a writable persistent mount before starting worker.py (for example, a mounted Google Drive directory in Colab). Generated videos and LLM response artifacts are stored persistently in the existing private Wonder Storage bucket.
+
+
+## Google Colab option
+
+Use notebooks/Wonder_GPU_Worker_Colab.ipynb. Add WONDER_GPU_WORKER_TOKEN to Colab Secrets, select a GPU runtime if available, and run the notebook. It mounts Google Drive and sets HF_HOME to MyDrive/wonder-hf-cache so downloaded model weights can persist between sessions. Colab GPU availability and free quotas vary.
