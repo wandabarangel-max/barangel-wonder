@@ -176,7 +176,7 @@ def main():
     info = hardware_info()
     print(json.dumps(info, indent=2))
     if not info.get("cuda_available"): raise SystemExit("GPU not detected. Enable GPU accelerator before running.")
-    capabilities = {"video": ["Wan2.1-T2V-1.3B"], "framework": "diffusers", **info}
+    capabilities = {"video": ["Wan2.1-T2V-1.3B"], "llm": ["Qwen2.5-0.5B-Instruct"], "framework": "diffusers+transformers", **info}
     call("heartbeat", capabilities=capabilities)
     print("Connected. Waiting for Wonder jobs. Stop this cell to disconnect.")
     while True:
