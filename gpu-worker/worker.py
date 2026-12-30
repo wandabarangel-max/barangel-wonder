@@ -136,7 +136,7 @@ def upload_artifact(job, file_path, file_name, content_type, model_id, result):
     signed = call("upload_url", job_id=job["id"], file_name=file_name, content_type=content_type)
     endpoint = signed["upload_endpoint"] + "?token=" + signed["token"]
     with open(file_path, "rb") as stream:
-        response = requests.put(endpoint, data=stream, headers={"Content-Type": content_type}, timeout=900)
+        response = requests.put(endpoint, data=stream, headers={"Content-Type": content_type, "apikey": SUPABASE_PUBLIC_KEY}, timeout=900)
     response.raise_for_status()
     call("complete", job_id=job["id"], result_path=signed["path"], media_type=content_type,
         model_id=model_id, result=result)
