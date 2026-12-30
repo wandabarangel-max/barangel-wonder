@@ -66,6 +66,20 @@ def load_wan():
     _pipeline = pipe
     return _pipeline
 
+def compress_video(source):
+    import imageio_ffmpeg
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    target = str(Path(source).with_name("wonder-output-web.mp4"))
+    result = subprocess.run([ffmpeg, "-y", "-i", str(source), "-c:v", "libx264",
+        "-preset", "veryfast", "-crf", "28", "-b:v", "1500k",
+        "-maxrate", "1800k", "-bufsize", "3600k", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart", "-an", target],
+        capture_output=True, text=True, timeout=180, check=False)
+    if result.returncode == 0 and Path(target).exists() and Path(target).stat().st_size > 10000:
+        return Path(target)
+    print("MP4 compression skipped:", (result.stderr or result.stdout)[-300:])
+    return Path(source)
+
 def generate_video(job, workdir):
     prompt = str(job.get("prompt") or "").strip()
     if not prompt: raise RuntimeError("The video job has no prompt.")
@@ -83,7 +97,7 @@ def generate_video(job, workdir):
     output = Path(workdir) / "wonder-output.mp4"
     export_to_video(result.frames[0], str(output), fps=max(8, min(int(params.get("fps", 15)), 24)))
     if not output.exists() or output.stat().st_size < 10_000: raise RuntimeError("Wan did not produce a valid MP4.")
-    return output
+    return compress_video(output)
 
 def upload_result(job, file_path):
     signed = call("upload_url", job_id=job["id"], file_name="output.mp4", content_type="video/mp4")
