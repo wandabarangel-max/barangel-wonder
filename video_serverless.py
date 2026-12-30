@@ -413,6 +413,7 @@ def status(ticket):
                     or "HTTP 500" in message or "HTTP 502" in message or "HTTP 503" in message
                     or "HTTP 504" in message
                     or "generation failed" in message.lower()
+                    or "worker failed" in message.lower()
                     or "did not return" in message.lower()
                     or "without a downloadable" in message.lower())
         if terminal:
