@@ -405,7 +405,7 @@ def _generated_video_source_allowed(url):
     allowed = (
         "fal.media", "replicate.delivery", "replicate.com",
         "storage.googleapis.com", "modelscope.cn", "modelscope.com",
-        "pollinations.ai", "agnes-ai.com", "bigmodel.cn", "z.ai",
+        "pollinations.ai", "agnes-ai.com", "bigmodel.cn", "z.ai", "hf.space",
     )
     return any(host == domain or host.endswith("." + domain) for domain in allowed)
 
