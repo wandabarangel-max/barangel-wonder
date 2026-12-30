@@ -199,12 +199,12 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     # Pollinations is a synchronous download API and cannot be held open safely
     # inside a short serverless request. Its normal adapter remains available elsewhere.
     candidates = [r for r in candidates if r.get("adapter") in
-                  {"zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
+                  {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
     # Prefer the free Z.AI route when configured, then the current H3 Max
     # production route; retain all remaining engines as automatic fallbacks.
-    priority = {"zai-video": 0, "fal-h3-max-video": 1}
+    priority = {"hf-zerogpu-t2v": 0, "zai-video": 1, "fal-h3-max-video": 2}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
     candidates = [rec for _, rec in candidates]
