@@ -32,3 +32,8 @@ Other queue types are reserved for future executors; they are not advertised as 
 - WanPipeline import errors: rerun the install cell and restart the notebook kernel.
 
 Never paste the one-time worker token into a public notebook, GitHub repository, screenshot or chat message.
+
+
+## Model cache and persistent storage
+
+The base Wan and Qwen weights are pulled from their official Hugging Face Hub repositories. Hugging Face Hub is the persistent model registry; the default Kaggle cache is session-local and may be downloaded again after a new session. To keep a local cache across sessions, set HF_HOME to a writable persistent mount before starting worker.py (for example, a mounted Google Drive directory in Colab). Generated videos and LLM response artifacts are stored persistently in the existing private Wonder Storage bucket.
