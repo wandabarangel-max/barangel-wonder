@@ -44,7 +44,7 @@ def hf_space_video(rec, prompt, image_url, job):
         headers["Authorization"] = "Bearer " + token
     extra = rec.get("extra") or {}
     if extra.get("data_mode") == "latte":
-        data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 50]
+        data = [prompt, "DDIM", 7.5, 100, 512, 512, 16, 20]
     else:
         data = [prompt, 7.5, 0.5, int(extra.get("steps") or 8),
                 int(extra.get("frames") or 32), 0, True, "bf16"]
