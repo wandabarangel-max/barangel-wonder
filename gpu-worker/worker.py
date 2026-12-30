@@ -192,6 +192,8 @@ def run_job(job):
 
 def main():
     print("Wonder GPU worker starting")
+    MODEL_CACHE.mkdir(parents=True, exist_ok=True)
+    os.environ["HF_HOME"] = str(MODEL_CACHE)
     info = hardware_info()
     print(json.dumps(info, indent=2))
     if not info.get("cuda_available"): raise SystemExit("GPU not detected. Enable GPU accelerator before running.")
