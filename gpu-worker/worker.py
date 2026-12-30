@@ -6,6 +6,7 @@ from pathlib import Path
 import requests
 
 BRIDGE = os.environ.get("WONDER_GPU_BRIDGE_URL", "https://rtmunrftfusleufjitqs.supabase.co/functions/v1/wonder-gpu-bridge").rstrip("/")
+SUPABASE_PUBLIC_KEY = "sb_publishable_fzUREcE1v6WGnFouCxL4Dg_Qv3AEduy"
 TOKEN = os.environ.get("WONDER_GPU_WORKER_TOKEN", "")
 MODEL_ID = os.environ.get("WONDER_VIDEO_MODEL", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers")
 LLM_MODEL_ID = os.environ.get("WONDER_LLM_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
@@ -31,7 +32,7 @@ def get_token():
 
 def call(action, **payload):
     r = requests.post(BRIDGE, json={"action": action, **payload},
-        headers={"Authorization": "Bearer " + get_token(), "Content-Type": "application/json"}, timeout=60)
+        headers={"Authorization": "Bearer " + get_token(), "apikey": SUPABASE_PUBLIC_KEY, "Content-Type": "application/json"}, timeout=60)
     r.raise_for_status()
     data = r.json()
     if not data.get("ok"): raise RuntimeError(data.get("error", "Wonder GPU bridge request failed."))
