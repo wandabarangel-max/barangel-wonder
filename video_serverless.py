@@ -202,8 +202,7 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
                   {"hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
     candidates = _ordered_candidates(candidates, duration)
-    # Prefer the free Z.AI route when configured, then the current H3 Max
-    # production route; retain all remaining engines as automatic fallbacks.
+    # Try free Hugging Face ZeroGPU first, then configured Z.AI and fal routes.
     priority = {"hf-zerogpu-t2v": 0, "zai-video": 1, "fal-h3-max-video": 2}
     candidates = sorted(enumerate(candidates),
                         key=lambda pair: (priority.get(pair[1].get("id"), 10), pair[0]))
@@ -256,6 +255,7 @@ def _check(rec, task):
         try:
             if response.status_code >= 400:
                 raise ProviderError("Hugging Face ZeroGPU queue returned HTTP " + str(response.status_code) + ": " + response.text[:180])
+            response.encoding = "utf-8"
             event = ""
             for raw in response.iter_lines(decode_unicode=True):
                 if not raw:
