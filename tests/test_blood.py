@@ -26,6 +26,11 @@ class BloodTests(unittest.TestCase):
         with self.assertRaises(blood.BloodError):
             blood.run('import os; print os;')
 
+    def test_nested_expression_overflow_is_a_blood_error(self):
+        source = "print " + "(" * 2000 + "1" + ")" * 2000
+        with self.assertRaisesRegex(blood.BloodError, "Nesting"):
+            blood.run(source)
+
     def test_step_limit(self):
         with self.assertRaisesRegex(blood.BloodError, "Execution limit"):
             blood.run("while (true) { let x = 1; }")
