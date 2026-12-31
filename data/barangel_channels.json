@@ -1141,5 +1141,197 @@
       "research",
       "electronics & robotics"
     ]
+  },
+  {
+    "id": "learn-engineering",
+    "title": "Learn Engineering",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@LearnEngineering",
+    "description": "Animated engineering explanations and visual demonstrations.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "this-old-tony",
+    "title": "This Old Tony",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@ThisOldTony",
+    "description": "Machining, fabrication, workshop problem-solving and tool demonstrations.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "cnc-kitchen",
+    "title": "CNC Kitchen",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@CNCkitchen",
+    "description": "3D printing, materials testing and engineering experiments.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "jeremy-fielding",
+    "title": "Jeremy Fielding",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@jeremy_fielding",
+    "description": "Motors, generators, mechanisms and practical engineering builds.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "efficient-engineer",
+    "title": "The Efficient Engineer",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@TheEfficientEngineer",
+    "description": "Clear mechanical engineering concepts and visual explainers.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "smarter-every-day",
+    "title": "SmarterEveryDay",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@smartereveryday",
+    "description": "Engineering, physics and real-world experiments.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "veritasium",
+    "title": "Veritasium",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@veritasium",
+    "description": "Science, engineering and technology documentaries.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "engineering-explained",
+    "title": "Engineering Explained",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@EngineeringExplained",
+    "description": "Vehicle engineering, engines and automotive systems.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "crash-course",
+    "title": "CrashCourse",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@crashcourse",
+    "description": "Structured educational series across science, history and humanities.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "dw-documentary",
+    "title": "DW Documentary",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@DWDocumentary",
+    "description": "Long-form documentaries on technology, society, history and innovation.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "freecodecamp",
+    "title": "freeCodeCamp.org",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/@freecodecamp",
+    "description": "Long-form programming, Python, AI and computing courses.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
+  },
+  {
+    "id": "african-oral-history",
+    "title": "African Digital Heritage",
+    "category": "Engineering, Learning & Documentary Channels",
+    "platform": "youtube",
+    "url": "https://africandigitalheritage.org/",
+    "description": "African heritage, archives and community knowledge collections.",
+    "source_type": "Public educational channel or archive",
+    "approved": true,
+    "tags": [
+      "education",
+      "documentary",
+      "engineering",
+      "learning"
+    ]
   }
 ]
