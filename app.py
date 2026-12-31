@@ -423,8 +423,10 @@ def api_video():
     prompt = prompt or "Animate this image with natural, cinematic motion"
     try:
         skip = d.get("exclude") if isinstance(d.get("exclude"), list) else []
+        allow_paid = bool(d.get("allow_paid"))
         return jsonify(ok=True, job=video.start(prompt, img, public_base(), duration,
-                                                tuple(str(x)[:60] for x in skip[:8])))
+                                                tuple(str(x)[:60] for x in skip[:8]), allow_paid=allow_paid),
+                       paid_providers_allowed=allow_paid or os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes"))
     except apis.AllFailed as e:
         app.logger.warning("Video provider chain exhausted: %s", str(e)[:1200])
         return fail("No video provider accepted the job. Check Admin -> API Manager.", 502)
