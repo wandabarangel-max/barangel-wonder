@@ -454,15 +454,15 @@ def site_search(q, domain, source, n=6, platform=None):
             item["playback"] = "Official publisher embed when available; otherwise open the original public post. Sign-in, regional and embed restrictions remain controlled by the publisher."
             post_url = str(item.get("url") or "")
             if platform == "instagram":
-                match = re.search(r"instagram\\.com/(p|reel|tv)/([A-Za-z0-9_-]+)", post_url)
+                match = re.search(r"instagram\.com/(p|reel|tv)/([A-Za-z0-9_-]+)", post_url)
                 if match:
                     item["embed_url"] = "https://www.instagram.com/" + match.group(1) + "/" + match.group(2) + "/embed/"
             elif platform == "tiktok":
-                match = re.search(r"tiktok\\.com/@[^/]+/video/(\d+)", post_url)
+                match = re.search(r"tiktok\.com/@[^/]+/video/(\d+)", post_url)
                 if match:
                     item["embed_url"] = "https://www.tiktok.com/embed/v2/" + match.group(1)
             elif platform == "telegram":
-                match = re.search(r"(?:t\\.me|telegram\\.me)/(?:s/)?([A-Za-z0-9_]+)/([0-9]+)", post_url)
+                match = re.search(r"(?:t\.me|telegram\.me)/(?:s/)?([A-Za-z0-9_]+)/([0-9]+)", post_url)
                 if match:
                     item["embed_url"] = "https://t.me/" + match.group(1) + "/" + match.group(2) + "?embed=1&mode=tme"
         out.append(item)
