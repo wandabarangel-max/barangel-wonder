@@ -31,7 +31,8 @@
       d.querySelector('.ba-nav-groups').before(find);
       find.addEventListener('input',()=>{const q=find.value.trim().toLowerCase();d.querySelectorAll('.ba-nav-groups section').forEach(s=>{let any=false;s.querySelectorAll('.ba-nav-link').forEach(l=>{const ok=!q||l.textContent.toLowerCase().includes(q);l.style.display=ok?'':'none';any=any||ok});s.style.display=any?'':'none'})});
       d.addEventListener('click',e=>{
-        if(e.target.closest('[data-ba-close]')){close();return;}\n        if(e.target.closest('[data-ba-forge]')){close();if(window.BW&&window.BW.integratedForge)window.BW.integratedForge.open();else if(BW.toast)BW.toast('Engineering tools are still loading.');return;}
+        if(e.target.closest('[data-ba-close]')){close();return;}
+        if(e.target.closest('[data-ba-forge]')){close();if(window.BW&&window.BW.integratedForge)window.BW.integratedForge.open();else if(BW.toast)BW.toast('Engineering tools are still loading.');return;}
         const link=e.target.closest('.ba-nav-link[data-ba-go]');
         if(link){
           e.preventDefault();
