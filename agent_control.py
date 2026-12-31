@@ -347,8 +347,8 @@ def _publishable_row(candidate):
 def agent_control_collaborate():
     """Run a bounded internal specialist-agent council with shared, auditable context."""
     data = request.get_json(silent=True) or {}
-    topic = re.sub(r"\\s+", " ", str(data.get("topic") or "")).strip()[:500]
-    discipline = re.sub(r"\\s+", " ", str(data.get("discipline") or "Engineering & STEM")).strip()[:100]
+    topic = re.sub(r"\s+", " ", str(data.get("topic") or "")).strip()[:500]
+    discipline = re.sub(r"\s+", " ", str(data.get("discipline") or "Engineering & STEM")).strip()[:100]
     requested = data.get("agent_ids")
     if not isinstance(requested, list):
         requested = ["ba-research-intelligence", "ba-engineer", "ba-quality-reviewer"]
@@ -384,10 +384,10 @@ def agent_control_collaborate():
             # that external ChatGPT/Claude/Gemini accounts have been connected.
             context = (
                 "Original task: " + topic +
-                "\\n\\nPrevious specialist hand-off from " +
+                "\n\\nPrevious specialist hand-off from " +
                 result.get("agent_name", agent_id) + ":\\n" +
                 result.get("report", "")[:4500] +
-                "\\n\\nReview the hand-off, identify gaps, and add your specialist contribution."
+                "\n\\nReview the hand-off, identify gaps, and add your specialist contribution."
             )
         return jsonify(
             ok=True, topic=topic, discipline=discipline,
