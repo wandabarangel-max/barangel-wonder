@@ -384,10 +384,10 @@ def agent_control_collaborate():
             # that external ChatGPT/Claude/Gemini accounts have been connected.
             context = (
                 "Original task: " + topic +
-                "\n\\nPrevious specialist hand-off from " +
-                result.get("agent_name", agent_id) + ":\\n" +
+                "\n\nPrevious specialist hand-off from " +
+                result.get("agent_name", agent_id) + ":\n" +
                 result.get("report", "")[:4500] +
-                "\n\\nReview the hand-off, identify gaps, and add your specialist contribution."
+                "\n\nReview the hand-off, identify gaps, and add your specialist contribution."
             )
         return jsonify(
             ok=True, topic=topic, discipline=discipline,
