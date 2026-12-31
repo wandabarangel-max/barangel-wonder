@@ -15,7 +15,7 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn("TELEGRAM_PUBLIC_CHANNELS", module)
         self.assertIn("client.iter_messages", module)
         self.assertIn("client.download_media", module)
-        self.assertRegex(requirements, r"telethon>=1\\.37")
+        self.assertIn("telethon>=1.37", requirements)
 
     def test_media_tabs_include_telegram_and_ai_tv(self):
         source = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
