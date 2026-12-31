@@ -43,6 +43,29 @@ class VideoServerlessTests(unittest.TestCase):
             status = vs.status(vs.start("a lion", None, exclude=("zai-video",)))
         self.assertEqual((status["provider_id"], status["status"]), ("second", "failed"))
 
+    def test_paid_provider_is_not_used_without_per_job_opt_in(self):
+        fal = {"id": "fal-h3-max-video", "name": "fal H3", "adapter": "fal_video",
+               "model": "minimax/h3-max/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {}}
+        with patch.dict(os.environ, {"FAL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret",
+                                     "ALLOW_PAID_VIDEO": ""}), \
+             patch.object(vs, "active", return_value=[fal]):
+            with self.assertRaises(vs.AllFailed):
+                vs.start("cinematic test", None, allow_paid=False)
+
+    def test_paid_provider_is_available_after_explicit_per_job_opt_in(self):
+        fal = {"id": "fal-h3-max-video", "name": "fal H3", "adapter": "fal_video",
+               "model": "minimax/h3-max/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {}}
+        with patch.dict(os.environ, {"FAL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret",
+                                     "ALLOW_PAID_VIDEO": ""}), \
+             patch.object(vs, "active", return_value=[fal]), \
+             patch.object(vs, "_submit", return_value={"id": "fal-task"}), \
+             patch.object(vs, "_pack", return_value="signed-ticket") as pack:
+            result = vs.start("cinematic test", None, allow_paid=True)
+        self.assertEqual(result, "signed-ticket")
+        self.assertEqual(pack.call_args.args[0]["p"], "fal-h3-max-video")
+
     def test_forged_ticket_is_rejected(self):
         with patch.dict(os.environ, {"VIDEO_JOB_SECRET": "test-secret"}):
             ticket = vs._pack({"p": "zai-video", "task": {"id": "1"}, "t": int(__import__("time").time())})
