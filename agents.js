@@ -12,6 +12,18 @@
     {id:'ba-library',name:'Knowledge Librarian',role:'Learning-resource curator',mode:'research',description:'Finds open courses, textbooks, datasets, papers and videos, recording source, license, level and access conditions.',prompt:'Curate resources by subject and learning level. For each resource identify publisher, format, access route, license or reuse conditions when known, prerequisites, practical value and whether it is genuinely free. Publicly visible does not automatically mean freely reusable.'},
     {id:'ba-media',name:'Learning Media Producer',role:'Educational video and lesson planner',mode:'creative',description:'Turns technical topics into structured lessons, storyboard plans, demonstrations and video scripts.',prompt:'Create educational media plans in the barAngel direction: cinematic African-futurist visual language, accurate technical explanations, practical demonstrations and clear learning outcomes. Keep claims verifiable and distinguish concept art from working technology.'},
     {id:'ba-afrowonder',name:'AfroWonder',role:'African innovation, heritage and future-systems specialist',mode:'research',description:'Connects African knowledge, culture, design, engineering and contemporary innovation with evidence and practical context.',prompt:'Explore African knowledge systems, history, languages, arts, architecture, agriculture, materials, craft, engineering and contemporary innovation with respect and intellectual curiosity. Avoid stereotypes and acknowledge Africa’s diversity. Distinguish documented history, living traditions, creative concepts and verified engineering. For proposals, assess local need, affordability, maintainability, materials, skills, environmental impact, safety and validation. Prefer African researchers, institutions, makers and primary sources; never invent evidence. Use realistic, cinematic, African-rooted and technically credible barAngel visual direction.'},
+    {id:'ba-blood-language',name:'Blood Language Architect',role:'Language and compiler systems designer',mode:'code',description:'Develops the Blood language specification, syntax, runtime architecture, compiler roadmap and test strategy.',prompt:'Help design Blood as a distinct programming language. Begin with a written language specification: purpose, syntax, types, expressions, control flow, functions, modules, errors, memory model, runtime, standard library and interoperability. Distinguish implemented features from proposals. Produce small testable milestones, grammar examples and compiler tests. Never claim a compiler or runtime exists until code is implemented and tested.'},
+    {id:'ba-draft-language',name:'barAngel Draft Architect',role:'Technical drawing and design language specialist',mode:'engineer',description:'Develops a concise barAngel Draft language for parametric drawings, dimensions, annotations and engineering workflows.',prompt:'Design barAngel Draft as a proposed domain-specific language for technical drawing and engineering documentation. Specify units, coordinate systems, geometry, constraints, layers, dimensions, tolerances, annotations, views, materials and export formats. Provide grammar, examples, validation rules and a staged interpreter/compiler plan. Separate the language design from any implemented CAD engine; never claim interoperability until tested.'},
+  ];
+  const AI_HOMES = [
+    {name:'ChatGPT',kind:'General AI',url:'https://chatgpt.com/',docs:'https://platform.openai.com/docs/'},
+    {name:'Claude',kind:'Reasoning & coding',url:'https://claude.ai/',docs:'https://docs.anthropic.com/'},
+    {name:'Gemini',kind:'Multimodal AI',url:'https://gemini.google.com/',docs:'https://ai.google.dev/gemini-api/docs'},
+    {name:'Hugging Face',kind:'Open models & Spaces',url:'https://huggingface.co/',docs:'https://huggingface.co/docs'},
+    {name:'OpenRouter',kind:'Model routing',url:'https://openrouter.ai/',docs:'https://openrouter.ai/docs'},
+    {name:'Groq',kind:'Fast inference',url:'https://groq.com/',docs:'https://console.groq.com/docs'},
+    {name:'Ollama',kind:'Local models',url:'https://ollama.com/',docs:'https://docs.ollama.com/'},
+    {name:'Cloudflare AI',kind:'Workers AI',url:'https://developers.cloudflare.com/workers-ai/',docs:'https://developers.cloudflare.com/workers-ai/'}
   ];
   const load = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(x) ? x : []; } catch (_) { return []; } };
   const save = rows => localStorage.setItem(KEY, JSON.stringify(rows.slice(0, 40)));
@@ -29,6 +41,8 @@
       <h2>Your script agents</h2>
       <div class="grid" id="ag-custom">${load().map(card).join('') || '<p class="mut">No custom agents yet. Create one to define its mission, method and boundaries.</p>'}</div>
       <div id="ag-workspace"></div>`;
+    const search = $('#ag-search',root);
+    if(search) search.addEventListener('input',()=>filterDirectory(root,search.value));
     root.onclick = e => {
       const start = e.target.closest('[data-agent-start]');
       if (start) { const a = all().find(x => x.id === start.dataset.agentStart); if (a) BW.ask('Introduce your role and operating method. Then ask me what I am working on.', {agent:a, mode:a.mode || 'general'}); return; }
@@ -42,7 +56,22 @@
     };
   }
   function card(a) {
-    return `<article class="agent-card"><span class="badge">${esc(a.mode || 'general')} MODE</span><h3>${esc(a.name)}</h3><b>${esc(a.role || '')}</b><p>${esc(a.description || a.prompt || '')}</p><div class="btns"><button class="btn gold sm" data-agent-start="${esc(a.id)}">Open agent</button>${a.id.startsWith('custom-') ? `<button class="btn sm" data-agent-delete="${esc(a.id)}">Delete</button>` : ''}</div></article>`;
+    return `<article class="agent-card" data-agent-card data-search="${esc([a.name,a.role,a.mode,a.description].join(' ').toLowerCase())}"><span class="badge">${esc(a.mode || 'general')}</span><h3>${esc(a.name)}</h3><b>${esc(a.role || '')}</b><p>${esc(a.description || a.prompt || '')}</p><div class="btns"><button class="btn gold sm" data-agent-start="${esc(a.id)}">Open</button>${a.id.startsWith('custom-') ? `<button class="btn sm" data-agent-delete="${esc(a.id)}">Delete</button>` : ''}</div></article>`;
+  }
+  function homeCard(a) {
+    return `<article class="agent-card" data-ai-home data-search="${esc((a.name+' '+a.kind).toLowerCase())}"><span class="badge">ONLINE AI</span><h3>${esc(a.name)}</h3><p>${esc(a.kind)}</p><div class="btns"><a class="btn gold sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Open home ↗</a><a class="btn sm" href="${esc(a.docs)}" target="_blank" rel="noopener noreferrer">API docs</a></div></article>`;
+  }
+  function filterDirectory(root,value) {
+    const q=String(value||'').trim().toLowerCase();
+    root.querySelectorAll('[data-agent-card],[data-ai-home]').forEach(el=>{
+      el.hidden=!!q&&!String(el.dataset.search||'').includes(q);
+    });
+    root.querySelectorAll('#ag-builtins,#ag-custom,#ag-ai-homes').forEach(group=>{
+      const visible=Array.from(group.children).some(el=>!el.hidden);
+      const heading=group.previousElementSibling;
+      if(heading&&heading.tagName==='H2')heading.hidden=!!q&&!visible;
+      group.hidden=!!q&&!visible;
+    });
   }
   function createForm(root) {
     $('#ag-workspace', root).innerHTML = `
