@@ -90,7 +90,7 @@
         <label class="f">Specialists (choose up to three)</label>
         <select id="ag-council-agents" multiple size="6" class="f">
           <option value="ba-research-intelligence" selected>Research Intelligence</option>
-          <option value="ba-engineer" selected>Engineering Architect</option>
+          <option value="ba-engineering" selected>Engineering Architect</option>
           <option value="ba-quality-reviewer" selected>Evidence & Quality Reviewer</option>
           <option value="ba-african-innovation">African Innovation Scout</option>
           <option value="ba-video-discovery">Open Video Discovery</option>
