@@ -17,3 +17,10 @@
 .wm-social-feed{display:grid;gap:18px}
 .wm-social-feed .wm-card{max-width:720px;margin-inline:auto;width:100%}
 @media(max-width:640px){.wm-ai-generate{padding:13px}.wm-ai-controls{align-items:stretch;flex-direction:column}.wm-ai-controls label{justify-content:space-between}.wm-ai-controls select{max-width:62%}.wm-ai-result video,.wm-telegram-player video{max-height:60vh}}
+
+/* Snap-scrolling creator feed: one focused post per viewport segment. */
+.wm-social-feed{max-height:calc(100dvh - 245px);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:4px 4px 18px}
+.wm-social-feed .wm-card{min-height:min(70vh,760px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:normal}
+.wm-social-feed .wm-card>img{width:100%;max-height:52vh;object-fit:contain;background:#05070b;border-radius:12px}
+.wm-social-feed .wm-card-actions{margin-top:auto;padding-top:14px}
+@media(max-width:640px){.wm-social-feed{max-height:calc(100dvh - 220px)}.wm-social-feed .wm-card{min-height:68vh}}
