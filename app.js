@@ -97,6 +97,33 @@
       const learningPosts = feed.filter(p => !String(p.tag || '').toLowerCase().includes('devotional') && p.id !== 'rhapsody-daily');
       renderPosts($('#home-feed'), learningPosts.slice(0, 4));
       const liveMedia = $('#ba-home-live-media');
+      if (liveMedia && !liveMedia.__baHomeBound) {
+        liveMedia.__baHomeBound = true;
+        liveMedia.addEventListener('click', event => {
+          const button = event.target.closest('[data-wm-play],[data-wm-open],[data-wm-save],[data-wm-learned]');
+          if (!button) return;
+          if (button.hasAttribute('data-wm-play')) {
+            const item = (liveMedia._wmItems || [])[Number(button.dataset.wmPlay)];
+            if (item && BW.universalPlayer && typeof BW.universalPlayer.open === 'function') { event.preventDefault(); BW.universalPlayer.open(item); }
+          } else if (button.hasAttribute('data-wm-open')) {
+            event.preventDefault();
+            const url = button.dataset.wmOpen;
+            if (BW.browser && typeof BW.browser.open === 'function') BW.browser.open(url, button.dataset.wmTitle || 'Learning resource');
+            else window.open(url, '_blank', 'noopener,noreferrer');
+          } else if (button.hasAttribute('data-wm-save')) {
+            event.preventDefault();
+            try {
+              const key = 'wonder_media_saved_v1', rows = JSON.parse(localStorage.getItem(key) || '[]');
+              const url = button.dataset.wmSave, item = (liveMedia._wmItems || []).find(x => x.url === url);
+              if (item && !rows.some(x => x.url === url)) { rows.unshift({...item,savedAt:Date.now()}); localStorage.setItem(key,JSON.stringify(rows.slice(0,300))); }
+              BW.toast && BW.toast('Saved to Wonder Media Library');
+            } catch (_) { BW.toast && BW.toast('Could not save this resource'); }
+          } else if (button.hasAttribute('data-wm-learned')) {
+            event.preventDefault();
+            BW.toast && BW.toast('Open the lesson to study and mark it learned in Tube');
+          }
+        });
+      }
       const refreshMedia = () => { if (liveMedia && window.WONDER_MEDIA_TV && typeof window.WONDER_MEDIA_TV.search === 'function') window.WONDER_MEDIA_TV.search('mechanical engineering practical tutorials workshop CAD robotics Python technology', liveMedia, 'all'); };
       const refreshButton = $('#ba-home-refresh-media');
       if (refreshButton) refreshButton.onclick = refreshMedia;
