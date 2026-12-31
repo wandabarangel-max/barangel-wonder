@@ -405,7 +405,7 @@ class FrontendRouteIntegrityTests(unittest.TestCase):
         self.assertIn("window.BAUniversityVisualMedia", app)
         self.assertIn("power transmission gearbox gears clutch shaft", app)
         self.assertIn("welding brazing fabrication metal workshop", app)
-        self.assertIn("app.js?v=12", index)
+        self.assertIn("app.js?v=13", index)
         self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", worker).group(1)), 136)
 
 
