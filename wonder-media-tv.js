@@ -524,7 +524,7 @@
       if(button){panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));}
     });
     root.querySelectorAll('[data-wm-tab]').forEach(button=>button.onclick=()=>tab(button.dataset.wmTab));
-    tab('tv');
+    tab('shorts');
   }
 
   // One Media Hub route owns both archives: the original barAngel Media Network
