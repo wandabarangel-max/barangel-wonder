@@ -284,12 +284,60 @@
     return () => { alive = false; watcher.disconnect(); leave.disconnect(); };
   }
 
+  const AI_VIDEO_SITES = [
+    {name:'Hugging Face Spaces',kind:'Open models & community demos',free:'Free shared queues; quota-limited',url:'https://huggingface.co/spaces?category=video-generation',note:'Discover public text-to-video and image-to-video Spaces. Availability and queue time vary.'},
+    {name:'ModelScope AIGC',kind:'Hosted video and image studio',free:'Free daily credits may apply; limits vary',url:'https://modelscope.cn/aigc/home',note:'Explore Wan and other hosted models; check account credits before generation.'},
+    {name:'Pollinations',kind:'Open creative API ecosystem',free:'Availability and fair-use limits vary',url:'https://pollinations.ai/',note:'Experimental image and video routes may change; Wonder uses only configured supported endpoints.'},
+    {name:'ComfyUI',kind:'Open-source workflow engine',free:'Software is open; GPU hosting is not automatically free',url:'https://www.comfy.org/',note:'Connect a self-hosted or authorised cloud GPU workflow for repeatable generation.'},
+    {name:'Wan Video',kind:'Open video model family',free:'Open weights; compute required',url:'https://github.com/Wan-Video/Wan2.2',note:'Research and self-host Wan workflows on compatible GPU hardware.'},
+    {name:'LTX Video',kind:'Open video models and demos',free:'Public demos are quota-limited',url:'https://huggingface.co/spaces/Lightricks/ltx-video-distilled',note:'Short video experiments; shared ZeroGPU capacity is not unlimited.'},
+    {name:'fal.ai',kind:'Hosted image and video APIs',free:'Credits or paid usage; check pricing',url:'https://fal.ai/models',note:'Optional provider; paid fallback is controlled by the backend owner.'},
+    {name:'Higgsfield',kind:'Cinematic AI video studio',free:'Account plans and credits apply',url:'https://higgsfield.ai/',note:'Use its editing and generation workspace; check account usage before starting jobs.'},
+    {name:'Runway',kind:'AI video creation',free:'Plan and credits apply',url:'https://runwayml.com/',note:'External creation destination; no unlimited free rendering claim.'},
+    {name:'Kling AI',kind:'AI video generation',free:'Account credits and regional availability vary',url:'https://klingai.com/',note:'External generation destination; availability and usage terms vary.'}
+  ];
+  function mountAITV(panel){
+    panel.innerHTML='<div class="wm-section-head"><div><small>AI REELS · VIDEO CREATION NETWORK</small><h2>AI TV & Reels Studio</h2><p>Discover AI video engines, generate clips through Wonder’s configured providers, improve prompts, and save or download completed results.</p></div><span class="wm-live">VIDEO FIRST</span></div><section class="wm-ai-generate"><label for="wm-ai-prompt">Describe your video</label><textarea id="wm-ai-prompt" rows="4" placeholder="A cinematic close-up of a precision gearbox being assembled in a modern African engineering workshop…"></textarea><div class="wm-ai-controls"><label>Duration <select id="wm-ai-duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds · supported engines only</option></select></label><label>Aspect ratio <select id="wm-ai-aspect"><option value="16:9">16:9 landscape</option><option value="9:16">9:16 vertical reel</option><option value="1:1">1:1 square</option></select></label></div><div class="wm-ai-actions"><button class="wm-btn" data-ai-improve>Improve prompt</button><button class="wm-btn wm-primary" data-ai-generate>Generate video</button><button class="wm-btn" data-ai-clear>Clear</button></div><p class="wm-ai-note">Generation uses the providers actually configured on the Wonder backend. Free public demos have queues and quotas; open-source weights still require GPU compute. No service is labelled unlimited unless its provider contract confirms that.</p><div id="wm-ai-output" aria-live="polite"><div class="wm-empty">Your generated video will appear here.</div></div></section><div class="wm-section-head"><div><small>CONNECTED & DISCOVERABLE ENGINES</small><h2>AI video sites and engines</h2></div></div><div class="wm-grid">'+AI_VIDEO_SITES.map(x=>'<article class="wm-card"><div class="wm-card-meta"><span>AI VIDEO ENGINE</span><span>'+esc(x.free)+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.note)+'</p><small>'+esc(x.kind)+'</small><div class="wm-card-actions"><a class="wm-btn wm-primary" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open engine ↗</a></div></article>').join('')+'</div><div id="wm-ai-provider-status" class="wm-ai-status">Checking configured Wonder video providers…</div>';
+    BW.api('/api/status',{timeout:20000}).then(data=>{
+      const rows=(data.providers&&data.providers.video)||[],ready=rows.filter(x=>x.enabled&&x.ready);
+      const box=panel.querySelector('#wm-ai-provider-status');
+      if(box)box.innerHTML='<b>'+ready.length+' / '+rows.length+' video providers configured and ready</b><p>'+esc(ready.map(x=>x.name+' ('+x.model+')').join(' · ')||'No ready provider. Configure credentials in Admin → API Manager.')+'</p>';
+    }).catch(()=>{const box=panel.querySelector('#wm-ai-provider-status');if(box)box.textContent='Provider status could not be reached.';});
+    panel.querySelector('[data-ai-clear]').onclick=()=>{panel.querySelector('#wm-ai-prompt').value='';panel.querySelector('#wm-ai-output').innerHTML='<div class="wm-empty">Your generated video will appear here.</div>';};
+  }
+  async function runAITVGeneration(panel){
+    const prompt=panel.querySelector('#wm-ai-prompt')?.value.trim(),output=panel.querySelector('#wm-ai-output');
+    if(!prompt){if(BW.toast)BW.toast('Write a video prompt first.');return;}
+    const duration=Number(panel.querySelector('#wm-ai-duration')?.value||5),aspect=panel.querySelector('#wm-ai-aspect')?.value||'16:9';
+    output.innerHTML='<div class="wm-loading">Submitting your video to the configured generation engines…</div>';
+    try{
+      const started=await BW.api('/api/video',{method:'POST',body:{prompt,duration,aspect},timeout:60000});
+      const ticket=started.job;
+      if(!ticket)throw new Error('The video service did not return a job ticket.');
+      output.innerHTML='<div class="wm-loading">Video job accepted. Waiting for the provider to render…</div>';
+      let final=null;
+      for(let attempt=0;attempt<36;attempt++){
+        await new Promise(resolve=>setTimeout(resolve,5000));
+        const status=await BW.api('/api/job/'+encodeURIComponent(ticket),{timeout:25000});
+        if(status.status==='done'&&status.url){final=status;break;}
+        if(status.status==='failed')throw new Error(status.error||'The provider failed to complete this video.');
+        output.innerHTML='<div class="wm-loading">Rendering video · '+Math.round((attempt+1)/36*100)+'% of the waiting window · '+esc(status.provider||'AI provider')+'</div>';
+      }
+      if(!final)throw new Error('The generation job is still running or the provider queue timed out. Check My media or retry later.');
+      const videoUrl=safe(final.url);
+      if(!videoUrl)throw new Error('The provider returned an invalid video URL.');
+      const saved={id:'ai-'+Date.now(),title:prompt.slice(0,110),url:videoUrl,source:final.provider||'Wonder AI',kind:'video',topic:'AI generated video',savedAt:Date.now()};
+      save(saved);
+      output.innerHTML='<div class="wm-ai-result"><div class="wm-results-head"><b>Video generation completed</b><span>'+esc(final.provider||'Wonder AI')+'</span></div><video controls playsinline preload="metadata" src="'+esc(videoUrl)+'"></video><div class="wm-ai-actions"><a class="wm-btn wm-primary" href="'+esc(videoUrl)+'" download>Download video</a><button class="wm-btn" data-ai-save="'+esc(videoUrl)+'">Saved to My media</button><button class="wm-btn" data-ai-improve>Improve another prompt</button></div><p class="wm-ai-note">The video is saved in your local Wonder media shelf. Use Download to keep a copy on your device.</p></div>';
+    }catch(error){output.innerHTML='<div class="wm-empty">Video generation did not complete: '+esc(BW.explain?BW.explain(error):error.message)+'. Check the configured provider and its quota, then retry with a shorter clip.</div>';}
+  }
+
   function mount(root) {
     if (!root) return;
     root.innerHTML = '<header class="wm-hero"><div><small>BARANGEL · SHAMAYIM KNOWLEDGE NETWORK</small><h1>Wonder Media & TV</h1><p>One organised learning network for engineering, STEM, AI, craft, African innovation, documentaries, independent research and faith-based study.</p></div><div class="wm-hero-stat"><b>19+</b><span>discovery connectors</span></div></header>' +
-      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="shorts">Shorts</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
+      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="shorts">Shorts</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="telegram">Telegram</button><button data-wm-tab="social">Social study</button><button data-wm-tab="ai-tv">AI TV & Reels</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
     const panel = root.querySelector('#wm-panel');
-    const state = {tab:'shorts',items:[],channels:[]};
+    const state = {tab:'tv',items:[],channels:[]};
     function tab(name) {
       state.tab = name;
       root.querySelectorAll('[data-wm-tab]').forEach(button => button.classList.toggle('on',button.dataset.wmTab === name));
@@ -317,6 +365,27 @@
         let selected = 'resource-scout';
         panel.querySelectorAll('[data-wm-agent]').forEach(button=>button.onclick=()=>{selected=button.dataset.wmAgent;panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));});
         panel.querySelector('#wm-agent-form').onsubmit=event=>{event.preventDefault();runAgent(selected,panel.querySelector('#wm-agent-topic').value.trim(),panel.querySelector('#wm-agent-output'));};
+      } else if (name === 'telegram') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>CONNECTED TELEGRAM MEDIA ENGINE</small><h2>Telegram video library</h2><p>Search the public Telegram channels configured by the owner. Videos that are accessible and within the preview limit can play directly inside Wonder AI.</p></div><span id="wm-telegram-status" class="wm-live">CHECKING CONNECTION</span></div><form id="wm-telegram-form" class="wm-search"><input id="wm-telegram-query" type="search" placeholder="Search Telegram videos, tutorials, documentaries…" required><button class="wm-btn wm-primary">Search Telegram</button></form><div id="wm-telegram-results"></div>';
+        const statusBox=panel.querySelector('#wm-telegram-status'), resultsBox=panel.querySelector('#wm-telegram-results');
+        BW.api('/api/media/telegram/status',{timeout:12000}).then(data=>{
+          if(!statusBox)return;
+          statusBox.textContent=data.configured?'TELEGRAM CONNECTED':'TELEGRAM NEEDS SETUP';
+          statusBox.title=data.note||'';
+        }).catch(()=>{if(statusBox)statusBox.textContent='TELEGRAM OFFLINE';});
+        panel.querySelector('#wm-telegram-form').onsubmit=async event=>{
+          event.preventDefault();const query=panel.querySelector('#wm-telegram-query').value.trim();
+          resultsBox.innerHTML='<div class="wm-loading">Searching configured Telegram public channels…</div>';
+          try{
+            const data=await BW.api('/api/media/telegram/search?q='+encodeURIComponent(query)+'&limit=18',{timeout:90000});
+            const rows=data.results||[];
+            resultsBox.innerHTML=rows.length?'<div class="wm-results-head"><b>'+rows.length+' Telegram videos</b><span>Configured public channels · permissioned access</span></div><div class="wm-grid">'+rows.map((x,i)=>'<article class="wm-card wm-telegram-card"><div class="wm-card-meta"><span>TELEGRAM</span><span>'+esc(x.channel_name||x.channel||'Public channel')+'</span></div><h3>'+esc(x.title||'Telegram video')+'</h3><p>'+esc(x.snippet||'Video shared by the channel.')+'</p><small>'+esc(x.size?Math.round(x.size/1048576)+' MB':'Video media')+' · '+esc(x.mime_type||'video')+'</small><div class="wm-card-actions">'+(x.stream_url?'<button class="wm-btn wm-primary" data-tg-play="'+i+'">Play here</button><a class="wm-btn" href="'+esc(x.stream_url)+'" download>Download</a>':'<button class="wm-btn" disabled>Open in Telegram</button>')+'<a class="wm-btn" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a></div></article>').join('')+'</div>':'<div class="wm-empty">'+esc(data.note||'No matching video messages found in the configured Telegram channels.')+'</div>';
+            resultsBox._tgItems=rows;
+            if(data.errors&&data.errors.length)resultsBox.insertAdjacentHTML('beforeend','<p class="wm-empty">Some channels could not be searched: '+esc(data.errors.join(' · '))+'</p>');
+          }catch(error){resultsBox.innerHTML='<div class="wm-empty">Telegram search is unavailable: '+esc(BW.explain?BW.explain(error):error.message)+'</div>';}
+        };
+      } else if (name === 'ai-tv') {
+        mountAITV(panel);
       } else if (name === 'social') {
         panel.innerHTML = '<div class="wm-section-head"><div><small>PUBLIC CREATOR MEDIA</small><h2>Social study discovery</h2><p>Search public Instagram and TikTok indexed results alongside video creators. Social platforms may require sign-in, limit search results or block embedded playback; Wonder links to the original post rather than bypassing those controls.</p></div></div><form id="wm-social-form" class="wm-search"><input id="wm-social-query" type="search" placeholder="Search educational creators, practical demos or short explainers…" required><button class="wm-btn wm-primary">Search public posts</button></form><div class="wm-social-shortcuts"><button data-wm-social="instagram">Instagram</button><button data-wm-social="tiktok">TikTok</button><button data-wm-social="vimeo">Vimeo</button><button data-wm-social="dailymotion">Dailymotion</button><button data-wm-social="web">All public web</button></div><div id="wm-social-results"></div>';
         let source = 'instagram';
@@ -377,6 +446,22 @@
       if (!button) return;
       if (button.dataset.wmTab) return tab(button.dataset.wmTab);
       if (button.dataset.wmTvIndex != null) return playChannel(Number(button.dataset.wmTvIndex));
+      if(button.dataset.tgPlay!=null){
+        const item=panel.querySelector('#wm-telegram-results')?._tgItems?.[Number(button.dataset.tgPlay)];
+        const box=panel.querySelector('#wm-telegram-player');
+        const target=panel.querySelector('#wm-telegram-results');
+        if(item&&item.stream_url){
+          const player='<section class="wm-telegram-player"><div class="wm-player-top"><div><small>NOW PLAYING · TELEGRAM</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.channel_name||item.channel||'Telegram public channel')+'</p></div></div><video controls playsinline preload="metadata" src="'+esc(item.stream_url)+'"></video><div class="wm-player-actions"><a class="wm-btn wm-primary" href="'+esc(item.stream_url)+'" download>Download video</a><a class="wm-btn" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">Open Telegram source ↗</a></div></section>';
+          if(target)target.insertAdjacentHTML('afterbegin',player);
+        }
+        return;
+      }
+      if(button.dataset.aiGenerate!=null)return runAITVGeneration(panel);
+      if(button.dataset.aiImprove!=null){
+        const input=panel.querySelector('#wm-ai-prompt'),prompt=input&&input.value.trim();
+        if(prompt&&BW.ask)BW.ask('Improve this video-generation prompt for a high-quality cinematic result. Preserve the intended subject. Return a production-ready prompt with subject, action, environment, camera movement, lighting, visual continuity and sound direction. Do not add unsupported claims.\\n\\n'+prompt,{mode:'creative'});
+        return;
+      }
       if (button.dataset.wmPlay != null) {
         const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output'))?._wmItems?.[Number(button.dataset.wmPlay)];
         if (item) { const target = panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output'); if(target) target.innerHTML = playerMarkup(item,state.tab); }
