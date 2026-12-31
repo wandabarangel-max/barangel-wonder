@@ -39,7 +39,7 @@ def kaggle_worker_video(rec, prompt, image_url, job):
         raise Unsupported("Kaggle Wan worker currently supports text-to-video only.")
     task = video_serverless._submit(rec, prompt, image_url,
                                     time.monotonic() + 28,
-                                    job.get("duration", 4))
+                                    job.get("duration", 4), job.get("quality", "standard"))
     deadline = time.monotonic() + MAX_WAIT
     while time.monotonic() < deadline:
         try:
@@ -58,7 +58,7 @@ def hf_ltx_video(rec, prompt, image_url, job):
     """Use the live-tested LTX Video distilled Gradio Space on free ZeroGPU."""
     task = video_serverless._submit(rec, prompt, image_url,
                                     time.monotonic() + 28,
-                                    job.get("duration", 2))
+                                    job.get("duration", 2), job.get("quality", "standard"))
     deadline = time.monotonic() + MAX_WAIT
     while time.monotonic() < deadline:
         try:
@@ -220,6 +220,9 @@ def fal_video(rec, prompt, image, job):
                   "prompt_expansion_mode", "enable_safety_checker"):
         if field in extra:
             body[field] = extra[field]
+    if rec.get("id") == "fal-h3-max-video":
+        body["resolution"] = {"draft": "480P", "standard": "768P", "high": "1080P"}.get(
+            str(job.get("quality") or "standard"), "768P")
     j = check(http("POST", f"{resolve_base(rec)}/{model}", headers=h, json=body)).json()
     status_url, resp_url = j.get("status_url"), j.get("response_url")
     if not status_url or not resp_url:
@@ -269,7 +272,7 @@ def modelscope_video(rec, prompt, image_url, job):
         "prompt": prompt,
         "size": str(extra.get("size") or "768x1280"),
         "duration": max(2, min(int(job.get("duration") or extra.get("duration", 3)), 8)),
-        "steps": max(8, min(int(extra.get("steps", 20)), 30)),
+        "steps": {"draft": 12, "standard": 20, "high": 30}.get(str(job.get("quality") or "standard"), 20),
         "guidance": float(extra.get("guidance", 7.0))
     }
     if image_url:
@@ -384,16 +387,16 @@ def _run(jid, prompt, image, public_base):
                "and supports the selected text-to-video or image-to-video mode."))
 
 
-def start(prompt, image, public_base, duration=5, exclude=(), allow_paid=False):
+def start(prompt, image, public_base, duration=5, exclude=(), allow_paid=False, quality="standard"):
     duration = max(3, min(int(duration or 5), 45))
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image, public_base, duration, exclude, allow_paid)
+        return video_serverless.start(prompt, image, public_base, duration, exclude, allow_paid, quality)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
     jid = uuid.uuid4().hex[:12]
     JOBS[jid] = {"id": jid, "status": "queued", "created": now, "provider": "", "tried": [],
-                 "url": None, "error": None, "duration": duration, "allow_paid": bool(allow_paid)}
+                 "url": None, "error": None, "duration": duration, "allow_paid": bool(allow_paid), "quality": str(quality)}
     threading.Thread(target=_run, args=(jid, prompt, image, public_base), daemon=True).start()
     return jid
 
