@@ -36,7 +36,7 @@ class VideoServerlessTests(unittest.TestCase):
 
     def test_excluded_provider_is_skipped(self):
         other = dict(REC, id="second", name="Second")
-        with patch.dict(os.environ, {"ZAI_KEY": "x", "SECRET_KEY": "s"}), \
+        with patch.dict(os.environ, {"ZAI_KEY": "x", "SECRET_KEY": "s", "ALLOW_PAID_VIDEO": "true"}), \
              patch.object(vs, "active", return_value=[REC, other]), \
              patch.object(vs.apis, "registry", return_value=[REC, other]), \
              patch.object(vs, "http", side_effect=[Reply({"id": "t"}), Reply({"task_status": "FAIL"})]):
