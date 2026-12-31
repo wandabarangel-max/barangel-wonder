@@ -197,16 +197,106 @@
       '<button class="wm-btn" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title || item.name || 'Channel') + '">Channel page ↗</button>' +
       '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save channel</button></div></article>';
   }
+  /* ---------- Shorts: vertical, study-only, keeps searching as you scroll ---------- */
+  const SHORT_TOPICS = ['engine','welding','machining','robotics','gears','hydraulics','electronics','turbine','manufacturing','thermodynamics','physics experiment','programming','3D printing','solar energy','bridge construction','space rocket'];
+  const BLOCKED = /\b(adult|erotic|nud(e|ity)|porn\w*|sex\w*|gore|execution|massacre|shooting|suicide|beheading|weapon|firearm|gun|bomb|casino|betting|gambling)\b/i;
+  let shortsStop = null;
+  const studySafe = item => !BLOCKED.test(item.title + ' ' + item.about);
+  const plain = value => String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+  const getJson = url => fetch(url, {referrerPolicy:'no-referrer', signal:AbortSignal.timeout(12000)}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  async function commonsShorts(query, page) {
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsroffset=' + page * 8 +
+      '&gsrsearch=' + encodeURIComponent('filetype:video ' + query) + '&prop=videoinfo&viprop=url|derivatives|extmetadata&viurlwidth=480';
+    const data = await getJson(url);
+    return Object.values((data.query && data.query.pages) || {}).map(p => {
+      const v = (p.videoinfo || [])[0] || {};
+      // Prefer a small transcode so phones on mobile data can play it.
+      const small = (v.derivatives || []).filter(d => /webm|mp4/.test(d.type || '') && d.width && d.width <= 640).sort((a,b) => b.width - a.width)[0];
+      const meta = v.extmetadata || {};
+      return {id:'c' + p.pageid, title:String(p.title || '').replace(/^File:|\.[a-z0-9]+$/gi, ''), about:plain(meta.ImageDescription && meta.ImageDescription.value),
+        src:safe((small && small.src) || v.url), poster:safe(v.thumburl), url:safe(v.descriptionurl), source:'Wikimedia Commons', licence:plain(meta.LicenseShortName && meta.LicenseShortName.value)};
+    }).filter(x => x.src);
+  }
+  async function peertubeShorts(query, page) {
+    // PeerTube categories 13 (Education) and 15 (Science & Technology) only.
+    const url = 'https://sepiasearch.org/api/v1/search/videos?search=' + encodeURIComponent(query) + '&start=' + page * 6 + '&count=6&nsfw=false&categoryOneOf=13&categoryOneOf=15&durationMax=600';
+    const data = await getJson(url);
+    return (data.data || []).map(v => ({id:'p' + v.uuid, title:String(v.name || ''), about:plain(v.description), embed:safe(v.embedUrl), poster:safe(v.thumbnailUrl), url:safe(v.url), source:'PeerTube', licence:(v.licence && v.licence.label) || ''})).filter(x => x.embed);
+  }
+  function mountShorts(panel) {
+    panel.innerHTML = '<form class="wm-search wm-shorts-search"><input type="search" placeholder="Search study shorts: lathe, pumps, Python…"><button class="wm-btn wm-primary">Search</button></form>' +
+      '<div class="wm-quick-topics">' + SHORT_TOPICS.map(t => '<button type="button" data-short="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
+      '<div class="wm-shorts" tabindex="0" aria-label="Study shorts feed"></div><p class="wm-shorts-note">Open video from Wikimedia Commons and PeerTube, limited to study topics. TikTok has no public search feed, so it is not pulled in.</p>';
+    const feed = panel.querySelector('.wm-shorts'), seen = new Set();
+    let query = '', page = 0, topic = 0, busy = false, run = 0, alive = true;
+    const status = document.createElement('div'); status.className = 'wm-short wm-short-status';
+    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+      const el = entry.target, video = el.querySelector('video'), frame = el.querySelector('iframe');
+      if (entry.isIntersecting && entry.intersectionRatio >= .6) {
+        if (video) { if (!video.src) video.src = video.dataset.src; video.play().catch(() => {}); }
+        if (el.nextElementSibling === status || (el.nextElementSibling && el.nextElementSibling.nextElementSibling === status)) more();
+      } else {
+        if (video) video.pause();
+        if (frame) { const stage = frame.parentNode; stage.innerHTML = stage.dataset.idle; }
+      }
+    }), {root:feed, threshold:[0,.6]});
+    function add(item) {
+      const el = document.createElement('article'); el.className = 'wm-short';
+      const still = item.poster ? '<img src="' + esc(item.poster) + '" alt="" loading="lazy">' : '';
+      el.innerHTML = '<div class="wm-short-stage">' + (item.src ? '<video muted loop playsinline controls preload="none" data-src="' + esc(item.src) + '"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : '') + '></video>' : still + '<button type="button" class="wm-short-play">▶ Play</button>') + '</div>' +
+        '<div class="wm-short-info"><b>' + esc(item.title) + '</b><p>' + esc(item.about) + '</p><small>' + esc(item.source + (item.licence ? ' · ' + item.licence : '')) + '</small>' +
+        (item.url ? ' <a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' : '') + '</div>';
+      const stage = el.querySelector('.wm-short-stage');
+      if (item.embed) {
+        stage.dataset.idle = stage.innerHTML;
+        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; stage.innerHTML = '<iframe src="' + esc(item.embed) + '?autoplay=1" title="' + esc(item.title) + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe>'; };
+      }
+      feed.insertBefore(el, status); watcher.observe(el);
+    }
+    async function more() {
+      if (busy || !alive) return;
+      busy = true; const mine = run;
+      status.textContent = 'Finding more study videos…';
+      const term = query || SHORT_TOPICS[topic % SHORT_TOPICS.length];
+      const found = await Promise.allSettled([commonsShorts(term, page), peertubeShorts(term, page)]);
+      if (mine !== run || !alive) return;
+      const lists = found.map(x => x.status === 'fulfilled' ? x.value : []);
+      let added = 0;
+      for (let i = 0; i < Math.max(lists[0].length, lists[1].length); i++) lists.forEach(list => {
+        const item = list[i];
+        if (item && !seen.has(item.id) && studySafe(item)) { seen.add(item.id); add(item); added++; }
+      });
+      if (query) page++; else { topic++; if (topic % SHORT_TOPICS.length === 0) page++; }
+      busy = false;
+      const failed = found.every(x => x.status === 'rejected');
+      status.innerHTML = (failed ? 'Could not reach the video libraries. Check your connection.' : added ? '' : 'Nothing new for this search. Try another topic.') + ' <button type="button" class="wm-btn">Load more</button>';
+      status.querySelector('button').onclick = more;
+    }
+    function restart(value) {
+      run++; busy = false; query = value; page = 0; topic = 0; seen.clear(); watcher.disconnect();
+      feed.innerHTML = ''; feed.appendChild(status); more();
+    }
+    panel.querySelector('.wm-shorts-search').onsubmit = event => { event.preventDefault(); restart(event.target.querySelector('input').value.trim()); };
+    panel.querySelectorAll('[data-short]').forEach(button => button.onclick = () => restart(button.dataset.short));
+    const leave = new MutationObserver(() => { if (feed.closest('.view.on')) return; feed.querySelectorAll('video').forEach(v => v.pause()); feed.querySelectorAll('iframe').forEach(f => { const stage = f.parentNode; stage.innerHTML = stage.dataset.idle; }); });
+    const view = panel.closest('.view'); if (view) leave.observe(view, {attributes:true, attributeFilter:['class']});
+    restart('');
+    return () => { alive = false; watcher.disconnect(); leave.disconnect(); };
+  }
+
   function mount(root) {
     if (!root) return;
     root.innerHTML = '<header class="wm-hero"><div><small>BARANGEL · SHAMAYIM KNOWLEDGE NETWORK</small><h1>Wonder Media & TV</h1><p>One organised learning network for engineering, STEM, AI, craft, African innovation, documentaries, independent research and faith-based study.</p></div><div class="wm-hero-stat"><b>19+</b><span>discovery connectors</span></div></header>' +
-      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
+      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="shorts">Shorts</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
     const panel = root.querySelector('#wm-panel');
     const state = {tab:'tv',items:[],channels:[]};
     function tab(name) {
       state.tab = name;
       root.querySelectorAll('[data-wm-tab]').forEach(button => button.classList.toggle('on',button.dataset.wmTab === name));
-      if (name === 'tv') {
+      if (shortsStop) { shortsStop(); shortsStop = null; }
+      if (name === 'shorts') {
+        shortsStop = mountShorts(panel);
+      } else if (name === 'tv') {
         panel.innerHTML = '<div class="wm-tv-layout"><div><div class="wm-section-head"><div><small>LIVE & ON-DEMAND</small><h2>Wonder TV</h2><p>Play available embedded channels here. When a broadcaster does not permit embedding, its official channel opens at the publisher.</p></div><span class="wm-live">CHANNEL PLAYER</span></div><div id="wm-tv-player" class="wm-tv-player"><div class="wm-tv-placeholder"><b>Select a channel to begin</b><p>Study playlists and public video streams appear here when their publishers allow playback.</p></div></div></div><aside class="wm-tv-list"><h3>Channels & networks</h3><div id="wm-tv-channels" class="wm-channel-list">Loading channels…</div></aside></div><h3 class="wm-subhead">Study-first video networks</h3><div class="wm-source-strip"><a href="https://ocw.mit.edu/" target="_blank" rel="noopener">MIT OCW</a><a href="https://nptel.ac.in/" target="_blank" rel="noopener">NPTEL</a><a href="https://peertube.tv/" target="_blank" rel="noopener">PeerTube</a><a href="https://archive.org/details/movies" target="_blank" rel="noopener">Internet Archive</a><a href="https://vimeo.com/" target="_blank" rel="noopener">Vimeo</a></div>';
         loadTV();
       } else if (name === 'videos') {
@@ -248,14 +338,15 @@
       const rows = state.channels.filter(x => ['tv','youtube','peertube'].includes(String(x.platform||'').toLowerCase()) || String(x.category||'').includes('TV') || String(x.category||'').includes('Engineering'));
       box.innerHTML = rows.length ? rows.map((x,i)=>'<button class="wm-channel-button" data-wm-tv-index="'+state.channels.indexOf(x)+'"><b>'+esc(x.title)+'</b><small>'+esc(x.category||x.platform||'Channel')+'</small></button>').join('') : '<div class="wm-empty">No approved channels are available in the local catalogue.</div>';
       const defaultIndex = state.channels.findIndex(x => x.embed_url && /youtube-nocookie\.com/.test(x.embed_url));
-      if (defaultIndex >= 0) playChannel(defaultIndex);
+      if (defaultIndex >= 0) playChannel(defaultIndex, true);
     }
-    async function playChannel(index) {
+    async function playChannel(index, inPage) {
       const item = state.channels[index];
       const box = panel.querySelector('#wm-tv-player');
       if (!item || !box) return;
       const embed = item.embed_url && safe(item.embed_url);
-      if (BW.universalPlayer && typeof BW.universalPlayer.open === 'function' && BW.universalPlayer.embedFor(item)) {
+      // The default channel loads inside the page; the full-screen player is only for taps.
+      if (!inPage && BW.universalPlayer && typeof BW.universalPlayer.open === 'function' && BW.universalPlayer.embedFor(item)) {
         BW.universalPlayer.open({...item, topic:item.area || item.category || 'Live channel'});
         return;
       }
