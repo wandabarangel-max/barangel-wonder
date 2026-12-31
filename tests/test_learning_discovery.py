@@ -21,6 +21,8 @@ class LearningDiscoveryTests(unittest.TestCase):
             'data-go="university"',
             'data-go="technology"',
             'id="home-feed"',
+            'id="ba-home-live-media"',
+            'WONDER_MEDIA_TV.search',
             'data-go="codelab"',
             'data-go="games"',
             'data-go="agents"',
