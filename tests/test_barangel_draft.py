@@ -13,6 +13,8 @@ class BarAngelDraftTests(unittest.TestCase):
         app = (root / "app.py").read_text(encoding="utf-8")
         self.assertIn('data-tab="draft"', forge)
         self.assertIn("baf-draft-run", forge)
+        self.assertIn("renderDraftLocal", forge)
+        self.assertIn("Rendered locally", forge)
         self.assertIn("/api/forge/draft/run", app)
 
 

@@ -109,15 +109,26 @@
     const button = $('#ag-run-council',root), state = $('#ag-council-state',root), output = $('#ag-council-results',root);
     button.disabled = true; state.textContent = 'Starting the internal agent hand-offs…'; output.innerHTML = '';
     try {
-      const result = await BW.api('/api/admin/agent-control/collaborate',{method:'POST',body:{topic,discipline,agent_ids},timeout:600000});
-      if (!result.ok) throw new Error(result.error || 'Agent council did not complete.');
-      (result.reports || []).forEach((report,index)=>{
-        output.insertAdjacentHTML('beforeend',`<article class="card"><span class="badge">SPECIALIST ${index+1}</span><h3>${esc(report.agent_name)}</h3><div class="md">${BW.md(report.report || '')}</div><small class="mut">${Number(report.search_calls||0)} public searches · ${esc(report.model||'Wonder model')}</small></article>`);
-      });
-      if (result.sources && result.sources.length) {
-        output.insertAdjacentHTML('beforeend','<article class="card"><h3>Sources collected</h3><ul>'+result.sources.slice(0,24).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title||x.url)+'</a></li>').join('')+'</ul></article>');
+      const council = [
+        {id:'ba-research-intelligence',name:'Research Intelligence',role:'Research strategist and source analyst',mode:'research',prompt:'Break the task into subquestions, seek reliable public evidence, compare sources and state uncertainties. Never invent citations.'},
+        {id:'ba-engineering',name:'Engineering Architect',role:'Mechanical and systems engineer',mode:'engineer',prompt:'Apply first principles, requirements, SI units, dimensional checks, calculations, failure modes and safe validation steps. Separate concepts from tested designs.'},
+        {id:'ba-quality-reviewer',name:'Evidence & Quality Reviewer',role:'Independent evidence and safety reviewer',mode:'research',prompt:'Critique the previous hand-off. Identify unsupported claims, missing evidence, technical risks, assumptions and practical next tests.'},
+        {id:'ba-african-innovation',name:'African Innovation Scout',role:'Locally grounded engineering researcher',mode:'research',prompt:'Assess African context, affordability, materials, skills, repairability, supply chains, environmental effects and local usefulness.'},
+        {id:'ba-video-discovery',name:'Open Video Discovery',role:'Educational media researcher',mode:'research',prompt:'Find useful public engineering and educational video resources, distinguishing direct playable links from search pages and checking rights metadata.'},
+        {id:'ba-defensive-security',name:'Defensive Security Engineer',role:'Authorised security reviewer',mode:'code',prompt:'Review only authorised systems. Prioritise secure configuration, authentication, secrets, dependency hygiene, logs and non-destructive validation. Do not provide stealth, credential theft or third-party exploitation.'}
+      ];
+      const reports=[];let context='Original task: '+topic+'\nDiscipline: '+discipline;
+      for(let index=0;index<agent_ids.length;index++){
+        const agent=council.find(x=>x.id===agent_ids[index]);if(!agent)continue;
+        state.textContent='Agent '+(index+1)+' of '+agent_ids.length+': '+agent.name+' is reviewing the previous hand-off…';
+        const response=await BW.api('/api/chat',{body:{mode:agent.mode,agent:agent,messages:[{role:'user',content:context}],max_tokens:1500},timeout:180000});
+        const report=response.reply||'No report returned.';
+        reports.push({agent_name:agent.name,report:report,provider:response.provider||'Wonder AI'});
+        output.insertAdjacentHTML('beforeend',`<article class="card"><span class="badge">SPECIALIST ${index+1}</span><h3>${esc(agent.name)}</h3><div class="md">${BW.md(report)}</div><small class="mut">${esc(response.provider||'Wonder AI')}</small></article>`);
+        context='Original task: '+topic+'\nDiscipline: '+discipline+'\n\nPrevious specialist hand-off from '+agent.name+':\n'+report.slice(0,5000)+'\n\nReview the hand-off, identify gaps, and add your specialist contribution.';
       }
-      state.textContent = 'Council completed. '+(result.reports||[]).length+' internal specialist hand-offs; sources are ready for review.';
+      if(!reports.length)throw new Error('No valid specialists were selected.');
+      state.textContent='Council completed. '+reports.length+' internal specialist hand-offs; each agent received the previous report.';
     } catch (error) {
       state.textContent = 'Council unavailable: '+(BW.explain?BW.explain(error):error.message);
     } finally { button.disabled = false; }
