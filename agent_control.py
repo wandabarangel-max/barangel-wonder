@@ -10,6 +10,7 @@ import asyncio
 import base64
 import contextvars
 import hashlib
+import hmac
 from importlib.metadata import PackageNotFoundError, version as package_version
 import json
 import os
@@ -409,7 +410,7 @@ def agent_discovery_cron():
     supplied = request.headers.get("Authorization", "")
     if not secret:
         return jsonify(ok=False, error="Scheduled agent discovery is not configured."), 503
-    if not supplied.startswith("Bearer ") or not hashlib.compare_digest(supplied[7:], secret):
+    if not supplied.startswith("Bearer ") or not hmac.compare_digest(supplied[7:], secret):
         return jsonify(ok=False, error="Scheduled agent authorisation failed."), 401
     if ai is None:
         return jsonify(ok=False, error="The optional AI agent SDK is not installed."), 503
