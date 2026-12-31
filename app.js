@@ -77,6 +77,8 @@
             <button type="button" data-ba-video-search="thermodynamics fluid mechanics pumps turbines lessons">Thermal & fluids</button>
           </div>
           <div id="home-feed" class="ba-home-feed-grid"></div>
+          <div class="ba-home-online-head"><b>Fresh learning discoveries</b><button type="button" id="ba-home-refresh-media">Refresh</button></div>
+          <div id="ba-home-live-media" class="ba-home-live-media"><p class="mut">Connecting to the learning network…</p></div>
         </section>
         <section class="ba-home-centres" aria-label="barAngel learning and creation centres">
           <button class="ba-home-centre" data-go="workshops"><span>01</span><b>Workshops</b><small>Fabricate, repair & test</small></button>
@@ -94,6 +96,11 @@
       const dot = $('#admindot2'); if (dot) dot.id = 'admindot';
       const learningPosts = feed.filter(p => !String(p.tag || '').toLowerCase().includes('devotional') && p.id !== 'rhapsody-daily');
       renderPosts($('#home-feed'), learningPosts.slice(0, 4));
+      const liveMedia = $('#ba-home-live-media');
+      const refreshMedia = () => { if (liveMedia && window.WONDER_MEDIA_TV && typeof window.WONDER_MEDIA_TV.search === 'function') window.WONDER_MEDIA_TV.search('mechanical engineering practical tutorials workshop CAD robotics Python technology', liveMedia, 'all'); };
+      const refreshButton = $('#ba-home-refresh-media');
+      if (refreshButton) refreshButton.onclick = refreshMedia;
+      refreshMedia();
       BW.paintIcons(el);
       backendBanner();
     }
