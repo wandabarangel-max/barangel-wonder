@@ -7,6 +7,15 @@ import barangel_draft
 
 
 class BarAngelDraftTests(unittest.TestCase):
+    def test_forge_exposes_the_draft_workbench_and_api(self):
+        root = Path(__file__).resolve().parents[1]
+        forge = (root / "barangel-integrated-forge.js").read_text(encoding="utf-8")
+        app = (root / "app.py").read_text(encoding="utf-8")
+        self.assertIn('data-tab="draft"', forge)
+        self.assertIn("baf-draft-run", forge)
+        self.assertIn("/api/forge/draft/run", app)
+
+
     def test_draws_basic_plate_and_holes_to_svg(self):
         source = '''
 drawing "Mounting plate"
