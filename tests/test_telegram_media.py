@@ -16,14 +16,15 @@ class TelegramMediaTests(unittest.TestCase):
         self.client = self.app.test_client()
 
     def test_status_does_not_expose_credentials(self):
-        env = {"TELEGRAM_API_ID": "", "TELEGRAM_API_HASH": "",
-               "TELEGRAM_SESSION": "", "TELEGRAM_PUBLIC_CHANNELS": ""}
+        env = {"TELEGRAM_API_ID": "12345", "TELEGRAM_API_HASH": "private-api-hash",
+               "TELEGRAM_SESSION": "super-secret-session-value",
+               "TELEGRAM_PUBLIC_CHANNELS": "channel_name"}
         with patch.dict(os.environ, env, clear=False):
             response = self.client.get("/api/media/telegram/status")
         data = response.get_json()
-        self.assertFalse(data["configured"])
-        self.assertNotIn("session", str(data).lower())
-        self.assertNotIn("api_hash", str(data).lower())
+        self.assertTrue(data["configured"])
+        self.assertNotIn("super-secret-session-value", str(data))
+        self.assertNotIn("private-api-hash", str(data))
 
     def test_public_channel_allowlist_is_validated_and_deduplicated(self):
         with patch.dict(os.environ, {"TELEGRAM_PUBLIC_CHANNELS":
