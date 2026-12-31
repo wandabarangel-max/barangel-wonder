@@ -489,8 +489,8 @@
         return;
       }
       if (button.dataset.wmPlay != null) {
-        const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output'))?._wmItems?.[Number(button.dataset.wmPlay)];
-        if (item) { const target = panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output'); if(target) target.innerHTML = playerMarkup(item,state.tab); }
+        const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output') || button.closest('#wm-social-results'))?._wmItems?.[Number(button.dataset.wmPlay)];
+        if (item) { const target = button.closest('#wm-social-results') || panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output'); if(target) target.innerHTML = playerMarkup(item,state.tab); }
         return;
       }
       if (button.dataset.wmOpen) return openSource(button.dataset.wmOpen,button.dataset.wmTitle);
@@ -509,7 +509,7 @@
       if(button){panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));}
     });
     root.querySelectorAll('[data-wm-tab]').forEach(button=>button.onclick=()=>tab(button.dataset.wmTab));
-    tab('shorts');
+    tab('tv');
   }
 
   // One Media Hub route owns both archives: the original barAngel Media Network
