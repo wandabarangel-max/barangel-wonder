@@ -651,7 +651,7 @@ def tiktok(q, n=5):
 
 def telegram(q, n=8):
     """Search indexed posts from public Telegram channels only; never join private chats."""
-    query = q + " education tutorial engineering science technology learning lecture workshop"
+    query = q + " messages sermons teachings ministry faith Christian Bible Rhapsody of Realities LoveWorld Pastor Chris"
     return site_search(query, "t.me/s", "telegram", n, platform="telegram")
 
 
