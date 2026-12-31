@@ -39,6 +39,12 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn("videoEmbed(x)", source)
         self.assertIn("scroll-snap-type:y mandatory", css)
 
+    def test_social_and_ai_reels_external_urls_are_validated_before_render(self):
+        source = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("sourceUrl=safe(x.url)", source)
+        self.assertIn("url:safe(x.url)", source)
+        self.assertIn("if(!sourceUrl)return ''", source)
+
     def test_new_stylesheet_is_loaded_and_cached(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
