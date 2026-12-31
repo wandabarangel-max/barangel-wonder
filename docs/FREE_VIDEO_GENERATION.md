@@ -49,3 +49,8 @@ Wonder AI does **not** automatically spend paid video-provider credits when the 
 ## GPU worker expansion
 
 Kaggle documents up to 30 free GPU hours per week (subject to availability and session limits). This is a promising next worker target for longer Wan 2.1 jobs. It is a notebook runtime, not a permanent production server; the worker must be started by the owner and connected through an authenticated job-polling channel. Cloudflare Quick Tunnels are temporary development tunnels and do not support SSE, so a polling protocol or a stable named tunnel is required rather than assuming a notebook URL is permanent.
+
+## Added 31 December 2026
+- **Image-to-video on LTX ZeroGPU:** the server uploads the photo to the Space and calls `/image_to_video`. Tested with mocks only; test once on the live site.
+- **Camera Motion Maker (Studio > Video):** records camera moves over a photo in the browser. Free, no provider. It is not AI generation.
+- Seedance and Higgsfield are commercial products. Neither has a free open-source copy of its model.
