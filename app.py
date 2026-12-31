@@ -33,6 +33,7 @@ import barangel_core  # noqa: E402
 import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 import blood  # noqa: E402
+import barangel_draft  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
@@ -389,6 +390,18 @@ def api_forge_blood_run():
         return jsonify(blood.run(source))
     except blood.BloodError as e:
         return fail(str(e), 400)
+
+
+@app.post("/api/forge/draft/run")
+@auth.rate("barangel_draft", 30, 60)
+def api_forge_draft_run():
+    """Render safe declarative barAngel Draft geometry to SVG."""
+    data = request.get_json(silent=True) or {}
+    source = data.get("code")
+    try:
+        return jsonify(barangel_draft.run(source))
+    except barangel_draft.DraftError as error:
+        return fail(str(error), 400)
 
 
 @app.post("/api/video")
