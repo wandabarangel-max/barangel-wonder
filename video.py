@@ -56,8 +56,6 @@ def kaggle_worker_video(rec, prompt, image_url, job):
 
 def hf_ltx_video(rec, prompt, image_url, job):
     """Use the live-tested LTX Video distilled Gradio Space on free ZeroGPU."""
-    if image_url:
-        raise Unsupported("LTX ZeroGPU is configured for text-to-video only.")
     task = video_serverless._submit(rec, prompt, image_url,
                                     time.monotonic() + 28,
                                     job.get("duration", 2))
@@ -363,7 +361,7 @@ def _run(jid, prompt, image, public_base):
         job["provider"] = rec["name"]
         try:
             img = image
-            if image and rec["adapter"] in I2V_ADAPTERS:
+            if image and rec["adapter"] in I2V_ADAPTERS and rec["adapter"] != "hf_ltx_video":
                 # Z.AI, fal and Replicate all need a fetchable reference-image URL.
                 # The browser sends a data URI, which these remote APIs cannot fetch.
                 mime, data = split_data_uri(image)
