@@ -26,7 +26,7 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn("/api/video", source)
         self.assertIn("/api/image", source)
         self.assertIn("data-ai-image", source)
-        self.assertIn("data-ai-paid", source)
+        self.assertIn("wm-ai-paid", source)
         self.assertIn("wm-ai-quality", source)
         self.assertIn("Download video", source)
 
