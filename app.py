@@ -34,12 +34,14 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 import blood  # noqa: E402
 import barangel_draft  # noqa: E402
+import telegram_media  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)
+app.register_blueprint(telegram_media.bp)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 
 # Always allow the two official public frontends, even when a host-specific
