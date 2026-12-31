@@ -15,6 +15,7 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn("TELEGRAM_PUBLIC_CHANNELS", module)
         self.assertIn("client.iter_messages", module)
         self.assertIn("client.download_media", module)
+        self.assertIn("CRON_SECRET", (ROOT / "agent_control.py").read_text(encoding="utf-8"))
         self.assertIn("telethon>=1.37", requirements)
 
     def test_media_tabs_include_telegram_and_ai_tv(self):
@@ -23,6 +24,10 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn('data-wm-tab="ai-tv"', source)
         self.assertIn("/api/media/telegram/search", source)
         self.assertIn("/api/video", source)
+        self.assertIn("/api/image", source)
+        self.assertIn("data-ai-image", source)
+        self.assertIn("data-ai-paid", source)
+        self.assertIn("wm-ai-quality", source)
         self.assertIn("Download video", source)
 
     def test_social_feed_has_embed_and_scroll_snap_support(self):
