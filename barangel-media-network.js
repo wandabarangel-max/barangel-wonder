@@ -407,13 +407,13 @@
   const box=$('#ba-social-results',panel);if(!box||!q)return;
   box.innerHTML='<div class="ba-media-empty">Searching public educational posts across '+esc(source==='social'?'TikTok, Instagram and Telegram':source)+'…</div>';
   const education=' educational engineering science technology tutorial lesson course lecture workshop practical project';
-  const excluded=/\\b(casino|betting|gambling|adult|dating|giveaway|crypto pump)\\b/i;
-  const relevant=/\\b(education|educational|engineering|science|technology|tutorial|lesson|course|lecture|workshop|learning|robotics|mechanical|python|fabrication|manufacturing|electronics|physics|chemistry|mathematics|innovation|agriculture|coding|design|build|project)\\b/i;
+  const excluded=/\b(casino|betting|gambling|adult|dating|giveaway|crypto pump)\b/i;
+  const relevant=/\b(education|educational|engineering|science|technology|tutorial|lesson|course|lecture|workshop|learning|robotics|mechanical|python|fabrication|manufacturing|electronics|physics|chemistry|mathematics|innovation|agriculture|coding|design|build|project)\b/i;
   try{
    const data=await BW.api('/api/content/search?q='+encodeURIComponent(q+education)+'&src='+encodeURIComponent(source),{timeout:60000});
    const rows=Object.values(data.results||{}).flat().filter(x=>{
     const platform=String(x.platform||'').toLowerCase(),text=String(x.title||'')+' '+String(x.snippet||'');
-    return ['instagram','tiktok','telegram'].includes(platform)&&x.kind==='social'&&!excluded.test(text)&&(relevant.test(text)||q.split(/\\s+/).some(w=>w.length>3&&text.toLowerCase().includes(w.toLowerCase())));
+    return ['instagram','tiktok','telegram'].includes(platform)&&x.kind==='social'&&!excluded.test(text)&&(relevant.test(text)||q.split(/\s+/).some(w=>w.length>3&&text.toLowerCase().includes(w.toLowerCase())));
    });
    renderVideoRows(rows,box,q);
    const searchLinks='<div class="ba-media-first-screen-links"><a class="btn sm" href="https://www.tiktok.com/search?q='+encodeURIComponent(q+' education tutorial')+'" target="_blank" rel="noopener noreferrer">TikTok search ↗</a><a class="btn sm" href="https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(q+' education')+'" target="_blank" rel="noopener noreferrer">Instagram search ↗</a><a class="btn sm" href="https://www.google.com/search?q='+encodeURIComponent('site:t.me/s '+q+' education tutorial')+'" target="_blank" rel="noopener noreferrer">Telegram public search ↗</a></div>';
