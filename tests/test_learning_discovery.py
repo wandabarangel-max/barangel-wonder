@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LearningDiscoveryTests(unittest.TestCase):
-    def test_media_hub_is_a_primary_bottom_navigation_destination(self):
+    def test_tube_is_a_primary_bottom_navigation_destination(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-v="mediahub"', index)
-        self.assertIn('>Media</button>', index)
+        self.assertIn('data-v="tube"', index)
+        self.assertIn('>Tube</button>', index)
 
     def test_home_has_direct_course_ai_and_video_entry_points(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
