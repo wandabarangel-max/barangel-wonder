@@ -200,7 +200,7 @@
   function mount(root) {
     if (!root) return;
     root.innerHTML = '<header class="wm-hero"><div><small>BARANGEL · SHAMAYIM KNOWLEDGE NETWORK</small><h1>Wonder Media & TV</h1><p>One organised learning network for engineering, STEM, AI, craft, African innovation, documentaries, independent research and faith-based study.</p></div><div class="wm-hero-stat"><b>19+</b><span>discovery connectors</span></div></header>' +
-      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button></nav><section id="wm-panel"></section>';
+      '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
     const panel = root.querySelector('#wm-panel');
     const state = {tab:'tv',items:[],channels:[]};
     function tab(name) {
@@ -232,6 +232,9 @@
         let source = 'instagram';
         panel.querySelectorAll('[data-wm-social]').forEach(button=>button.onclick=()=>{source=button.dataset.wmSocial;panel.querySelectorAll('[data-wm-social]').forEach(x=>x.classList.toggle('on',x===button));});
         panel.querySelector('#wm-social-form').onsubmit=event=>{event.preventDefault();search(panel.querySelector('#wm-social-query').value.trim(),panel.querySelector('#wm-social-results'),source);};
+      } else if (name === 'cinema') {
+        panel.innerHTML = '<div class="wm-section-head"><div><small>WONDER CINEMA · DOCUMENTARY & EDUCATIONAL FILM</small><h2>Movies, documentaries & visual journeys</h2><p>Explore engineering, invention, nature, history, African civilizations, space, technology and thoughtful storytelling. Open each collection at its publisher; availability and reuse rights vary by title.</p></div></div><form id="wm-cinema-form" class="wm-search"><input id="wm-cinema-query" type="search" placeholder="Search documentaries, engineering films, African history, invention…" required><button class="wm-btn wm-primary">Find films</button></form><div class="wm-cinema-grid"><a class="wm-card" href="https://archive.org/details/movies" target="_blank" rel="noopener noreferrer"><h3>Internet Archive Cinema</h3><p>Historical films, public-domain collections and moving images. Check item-level rights.</p></a><a class="wm-card" href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener noreferrer"><h3>Library of Congress Film & Video</h3><p>Historic films, cultural records and audiovisual collections.</p></a><a class="wm-card" href="https://www.nasa.gov/nasa-photos/" target="_blank" rel="noopener noreferrer"><h3>NASA Films & Space Stories</h3><p>Space exploration, science missions and technical visual history.</p></a><a class="wm-card" href="https://www.dw.com/en/documentaries/s-100824" target="_blank" rel="noopener noreferrer"><h3>DW Documentaries</h3><p>Documentary reporting on technology, people, history and the world.</p></a><a class="wm-card" href="https://www.pbs.org/show/" target="_blank" rel="noopener noreferrer"><h3>PBS Films & Series</h3><p>Science, history, culture and educational series.</p></a><a class="wm-card" href="https://www.openculture.com/freemoviesonline" target="_blank" rel="noopener noreferrer"><h3>Open Culture · Free Films</h3><p>Curated film links; check each film’s access and rights.</p></a><a class="wm-card" href="https://www.nfb.ca/" target="_blank" rel="noopener noreferrer"><h3>National Film Board of Canada</h3><p>Documentaries, animation and creative non-fiction.</p></a><a class="wm-card" href="https://www.youtube.com/@DWDocumentary" target="_blank" rel="noopener noreferrer"><h3>DW Documentary Channel</h3><p>Long-form documentaries and international stories.</p></a></div><div id="wm-cinema-results"></div>';
+        panel.querySelector('#wm-cinema-form').onsubmit = event => {event.preventDefault();const q=panel.querySelector('#wm-cinema-query').value.trim()+' documentary full film';search(q,panel.querySelector('#wm-cinema-results'),'all');};
       } else if (name === 'saved') {
         const rows = read(SAVED_KEY);
         panel.innerHTML = '<div class="wm-section-head"><div><small>YOUR PERSONAL RESOURCE SHELF</small><h2>My media & learning history</h2><p>Saved resources and learning actions are stored locally and can also sync through the existing barAngel learning library when connected.</p></div></div>' +
@@ -389,4 +392,14 @@
   const workshops=document.querySelector('#v-workshops');
   if(workshops)new MutationObserver(decorateCourses).observe(workshops,{childList:true,subtree:true});
   window.WONDER_MEDIA_TV = {catalog:CATALOG,search,runAgent,rank,track};
+  // Dedicated first-class Tube route. It owns its own view instead of hiding TV behind Media Hub.
+  BW.views.tube = {
+    init() {},
+    show() {
+      const root = document.querySelector('#v-tube');
+      if (!root) return;
+      mount(root);
+    }
+  };
+
 })();
