@@ -291,7 +291,65 @@
       <section class="iw-panel"><label class="f">Describe the video</label><textarea id="s-p" rows="3" placeholder="Describe the camera movement, subject motion, environment and mood…">${esc(S.prompt || '')}</textarea><label class="f">Clip duration</label><select id="s-duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds (supported engines only)</option></select><label class="f">Creative workflow</label><select id="s-team-mode"><option value="direct" selected>Direct text-to-video (recommended for first test)</option><option value="team">Coordinated AI team · keyframe then image-to-video</option></select><p class="mut iw-hint">Direct mode sends your prompt straight to a text-to-video engine and avoids the extra image-storage dependency. Coordinated mode creates or uses a keyframe and therefore requires a working image-to-video provider plus Wonder Cloud storage on Vercel. Start with a 5-second direct test, then enable the coordinated workflow after direct generation succeeds.</p>
       ${refBox('s-vid')}<div class="btns"><button class="btn gold" id="s-go">${BW.icon('film', 18)} ${S.ref ? 'Image to video' : 'Text to video'}</button><button class="btn sm" id="s-video-refresh">Check video engines</button></div>
       <p class="mut" style="font-size:.8rem;margin-top:8px">Video generation depends on a configured provider and can take several minutes. Keep this screen open while the job runs.</p><div id="s-video-engine" class="mut">Checking available video providers…</div><div class="iw-panel"><b>External video studios with free-credit or trial access</b><p class="mut">These open their own websites; they are not silently treated as free APIs inside Wonder. Credits and country availability vary.</p><p><a href="https://app.pixverse.ai/" target="_blank" rel="noopener">PixVerse · daily free credits</a> · <a href="https://www.vidu.com/" target="_blank" rel="noopener">Vidu · free tier</a> · <a href="https://hailuoai.video/" target="_blank" rel="noopener">Hailuo · trial credits</a> · <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow · 50 daily credits where supported</a> · <a href="https://kling.ai/" target="_blank" rel="noopener">Kling AI Studio</a> · <a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a> · <a href="https://pika.art/" target="_blank" rel="noopener">Pika · credits required to generate</a></p></div></section><div id="s-out"></div>`;
+    root.insertAdjacentHTML('beforeend',motionPanel());$('#mo-go',root).onclick=()=>makeMotion(root);
     refreshVideoEngine(root);$('#s-video-refresh',root).onclick=()=>refreshVideoEngine(root);
+  }
+  /* Free camera moves on a still photo, rendered and recorded on this device. */
+  const MOVES = {
+    'push':['Push in',k=>({z:1+.35*k})], 'pull':['Pull out',k=>({z:1.35-.35*k})],
+    'left':['Pan left',k=>({z:1.25,x:.5-k})], 'right':['Pan right',k=>({z:1.25,x:k-.5})],
+    'up':['Crane up',k=>({z:1.25,y:.5-k})], 'orbit':['Orbit sway',k=>({z:1.22,x:Math.sin(k*6.283)*.4,r:Math.sin(k*6.283)*.02})],
+    'hand':['Handheld',k=>({z:1.12,x:Math.sin(k*47)*.12,y:Math.cos(k*31)*.12})], 'crash':['Crash zoom',k=>({z:1+.9*Math.pow(k,4)})]
+  };
+  function motionFrame(ctx, img, move, k, caption) {
+    const W = ctx.canvas.width, H = ctx.canvas.height, m = MOVES[move][1](k), z = Math.max(W / img.width, H / img.height) * m.z;
+    const w = img.width * z, h = img.height * z;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2 + (m.x || 0) * (w - W), H / 2 + (m.y || 0) * (h - H)); ctx.rotate(m.r || 0); ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
+    if (caption) { ctx.font = '700 ' + Math.round(W * .045) + 'px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(caption, W / 2, H * .9, W * .92); ctx.fillStyle = '#fff'; ctx.fillText(caption, W / 2, H * .9, W * .92); }
+  }
+  let motionUrl = '';
+  async function makeMotion(root) {
+    const file = $('#mo-file', root).files[0], out = $('#mo-out', root), button = $('#mo-go', root);
+    if (!file) return BW.toast('Choose a photo first');
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { out.textContent = 'This browser cannot record video. Try Chrome.'; return; }
+    button.disabled = true;
+    try {
+      const img = await createImageBitmap(file), canvas = document.createElement('canvas');
+      const [W, H] = $('#mo-shape', root).value.split('x').map(Number); canvas.width = W; canvas.height = H; canvas.style.cssText = 'width:100%;max-height:60vh;object-fit:contain';
+      out.innerHTML = '<p class="mut">Recording… keep this screen open.</p>'; out.appendChild(canvas);
+      const ctx = canvas.getContext('2d'), move = $('#mo-move', root).value, caption = $('#mo-text', root).value.trim(), ms = Number($('#mo-secs', root).value) * 1000;
+      motionFrame(ctx, img, move, 0, caption);
+      const type = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+      const rec = new MediaRecorder(canvas.captureStream(30), type ? { mimeType: type, videoBitsPerSecond: 6e6 } : undefined), parts = [];
+      rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+      const stopped = new Promise(ok => { rec.onstop = ok; });
+      rec.start();
+      await new Promise(ok => { const t0 = performance.now(); (function tick() { const k = Math.min(1, (performance.now() - t0) / ms); motionFrame(ctx, img, move, k, caption); if (k < 1 && canvas.isConnected) requestAnimationFrame(tick); else ok(); })(); });
+      rec.stop(); await stopped;
+      if (!canvas.isConnected) return;
+      if (motionUrl) URL.revokeObjectURL(motionUrl);
+      const blob = new Blob(parts, { type: rec.mimeType || 'video/webm' }), url = motionUrl = URL.createObjectURL(blob), ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+      out.innerHTML = '<video controls playsinline loop autoplay muted style="width:100%;max-height:60vh" src="' + url + '"></video><div class="btns"><a class="btn gold" download="barangel-motion.' + ext + '" href="' + url + '">Download video</a></div>';
+    } catch (e) { out.textContent = 'Could not make the video: ' + e.message; }
+    finally { button.disabled = false; }
+  }
+  const FREE_VIDEO = [
+    ['LTX Video (Hugging Face)', 'https://huggingface.co/spaces/Lightricks/ltx-video-distilled', 'Open model. Text or photo to video. Shared free daily GPU quota.'],
+    ['Wan 2.2 Spaces', 'https://huggingface.co/spaces?search=wan+2.2+video', 'Open model on community Spaces. Queues and daily limits.'],
+    ['Open-Higgsfield (code)', 'https://github.com/synvia-corp/Open-Higgsfield', 'Open-source studio. The models it calls need your own paid keys or your own GPU.'],
+    ['ComfyUI (code)', 'https://github.com/comfyanonymous/ComfyUI', 'Runs Wan and LTX on your own or a rented GPU.'],
+    ['Dreamina (Seedance)', 'https://dreamina.capcut.com/', 'Seedance is not open source. Free tier with limits.']
+  ];
+  function motionPanel() {
+    return '<section class="iw-panel"><h3 class="gold">Camera Motion Maker · free, on your phone</h3><p class="mut">Moves a camera over your photo and saves a video. No key, no quota. It does not invent new movement in the picture; use the AI engines above for that.</p>' +
+      '<label class="f">Photo</label><input type="file" accept="image/*" id="mo-file">' +
+      '<label class="f">Camera move</label><select id="mo-move">' + Object.keys(MOVES).map(k => '<option value="' + k + '">' + MOVES[k][0] + '</option>').join('') + '</select>' +
+      '<label class="f">Shape</label><select id="mo-shape"><option value="720x1280">Tall 9:16</option><option value="1280x720">Wide 16:9</option><option value="1080x1080">Square</option></select>' +
+      '<label class="f">Seconds</label><select id="mo-secs"><option>4</option><option selected>6</option><option>10</option></select>' +
+      '<label class="f">Caption (optional)</label><input id="mo-text" maxlength="60">' +
+      '<div class="btns"><button type="button" class="btn gold" id="mo-go">Make motion video</button></div><div id="mo-out"></div></section>' +
+      '<section class="iw-panel"><h3 class="gold">Free and open video tools</h3>' + FREE_VIDEO.map(x => '<p><a class="btn sm" target="_blank" rel="noopener noreferrer" href="' + x[1] + '">' + x[0] + ' ↗</a> <span class="mut">' + x[2] + '</span></p>').join('') + '</section>';
   }
   async function refreshVideoEngine(root) {
     const box=$('#s-video-engine',root);if(!box)return;box.textContent='Checking backend video providers…';

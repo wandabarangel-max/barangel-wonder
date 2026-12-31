@@ -91,6 +91,23 @@ def _image_url(image, public_base):
     return public_base.rstrip("/") + "/api/cloud/gallery/" + owner + "/" + filename
 
 
+def _gradio_upload(base, image, headers, timeout):
+    """Put a data-URI reference image on a Gradio Space and return its FileData."""
+    if not str(image).startswith("data:"):
+        return {"path": image, "meta": {"_type": "gradio.FileData"}}
+    mime, data = apis.split_data_uri(image)
+    ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}.get(mime)
+    if not ext or not data or len(data) > 12 * 1024 * 1024:
+        raise ProviderError("Choose a valid JPG, PNG or WebP reference image under 12 MB.")
+    auth_only = {k: v for k, v in headers.items() if k == "Authorization"}
+    response = http("POST", base + "/gradio_api/upload", headers=auth_only, timeout=timeout,
+                    files={"files": ("reference." + ext, data, mime)}, allow_redirects=False)
+    paths = check(response).json()
+    if not isinstance(paths, list) or not paths:
+        raise ProviderError("LTX ZeroGPU did not accept the reference image.")
+    return {"path": str(paths[0]), "meta": {"_type": "gradio.FileData"}}
+
+
 def _submit(rec, prompt, image, deadline, duration=5):
     """Start a provider task and return only the provider's task identifier/URLs."""
     kind, base, extra = rec["adapter"], resolve_base(rec), rec.get("extra") or {}
@@ -110,23 +127,22 @@ def _submit(rec, prompt, image, deadline, duration=5):
             raise ProviderError("Kaggle worker did not return a generation job ID.")
         return {"id": str(job_id)}
     if kind == "hf_ltx_video":
-        if image:
-            raise ProviderError("LTX ZeroGPU is currently configured for text-to-video; remove the reference image or use an image-to-video engine.")
         headers = {"Content-Type": "application/json"}
         token = os.environ.get("HF_TOKEN", "").strip()
         if token:
             headers["Authorization"] = "Bearer " + token
+        frame = _gradio_upload(base, image, headers, timeout) if image else None
         duration_s = max(0.3, min(float(duration or 2), float(extra.get("max_duration") or 8)))
-        data = [prompt, str(extra.get("negative_prompt") or ""), None, None,
+        data = [prompt, str(extra.get("negative_prompt") or ""), frame, None,
                 int(extra.get("height") or 512), int(extra.get("width") or 704),
-                "text-to-video", duration_s, 9, 42, True, 1.0, False]
-        api_name = str(extra.get("api_name") or "text_to_video")
+                "image-to-video" if frame else "text-to-video", duration_s, 9, 42, True, 1.0, False]
+        api_name = "image_to_video" if frame else str(extra.get("api_name") or "text_to_video")
         response = http("POST", base + "/gradio_api/call/" + api_name,
                         headers=headers, json={"data": data}, timeout=timeout, allow_redirects=False)
         j = check(response).json()
         event_id = j.get("event_id")
         if event_id:
-            return {"e": str(event_id)}
+            return {"e": str(event_id), "a": api_name} if frame else {"e": str(event_id)}
         raise ProviderError("LTX ZeroGPU did not return a queue event ID: " + str(j)[:180])
     if kind == "hf_space_video":
         if image:
@@ -251,17 +267,18 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     candidates = [rec for _, rec in candidates]
     if not candidates:
         raise AllFailed(["No serverless-compatible video provider is enabled."])
-    if image:
-        try:
-            image = _image_url(image, public_base)
-        except Exception as e:
-            raise AllFailed([str(e)])
+    hosted = None
     deadline = time.monotonic() + MAX_SUBMIT_SECONDS
     for rec in candidates:
         if time.monotonic() >= deadline:
             break
         try:
-            task = _submit(rec, prompt, image, deadline, duration)
+            reference = image
+            # LTX takes the upload directly; other providers need a public URL.
+            if image and rec.get("adapter") != "hf_ltx_video":
+                hosted = hosted or _image_url(image, public_base)
+                reference = hosted
+            task = _submit(rec, prompt, reference, deadline, duration)
             return _pack({"p": rec["id"], "task": task, "t": int(time.time())})
         except Exception as e:
             note(rec, False, e)
@@ -306,6 +323,8 @@ def _check(rec, task):
         if token:
             headers["Authorization"] = "Bearer " + token
         api_name = str((rec.get("extra") or {}).get("api_name") or "predict")
+        if task.get("a"):
+            api_name = task["a"]
         response = requests.get(base + "/gradio_api/call/" + api_name + "/" + quote(task["e"], safe=""),
                                 headers=headers, timeout=(4, POLL_TIMEOUT), stream=True,
                                 allow_redirects=False)
