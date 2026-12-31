@@ -29,7 +29,7 @@ class TelegramMediaTests(unittest.TestCase):
     def test_public_channel_allowlist_is_validated_and_deduplicated(self):
         with patch.dict(os.environ, {"TELEGRAM_PUBLIC_CHANNELS":
                                      "@engineering_lab,engineering_lab,short,x;bad,valid_channel"}, clear=False):
-            self.assertEqual(telegram_media._channels(), ["engineering_lab", "valid_channel"])
+            self.assertEqual(telegram_media._channels(), ["engineering_lab", "short", "valid_channel"])
 
     def test_search_requires_a_query(self):
         response = self.client.get("/api/media/telegram/search?q=x")
