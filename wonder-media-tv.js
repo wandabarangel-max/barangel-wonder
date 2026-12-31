@@ -521,7 +521,7 @@
       if(button.dataset.aiImage!=null)return runAITVImageGeneration(panel);
       if(button.dataset.aiImprove!=null){
         const input=panel.querySelector('#wm-ai-prompt'),prompt=input&&input.value.trim();
-        if(prompt&&BW.ask)BW.ask('Improve this video-generation prompt for a high-quality cinematic result. Preserve the intended subject. Return a production-ready prompt with subject, action, environment, camera movement, lighting, visual continuity and sound direction. Do not add unsupported claims.\\n\\n'+prompt,{mode:'creative'});
+        if(prompt&&BW.ask)BW.ask('Improve this video-generation prompt for a high-quality cinematic result. Preserve the intended subject. Return a production-ready prompt with subject, action, environment, camera movement, lighting, visual continuity and sound direction. Do not add unsupported claims.\n\n'+prompt,{mode:'creative'});
         return;
       }
       if (button.dataset.wmPlay != null) {
