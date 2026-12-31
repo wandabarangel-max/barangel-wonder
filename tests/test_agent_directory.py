@@ -21,6 +21,14 @@ class AgentDirectoryTests(unittest.TestCase):
         self.assertIn("Never claim a compiler or runtime exists until code is implemented and tested", source)
         self.assertIn("Separate the language design from any implemented CAD engine", source)
 
+    def test_defensive_security_agent_is_scoped_to_authorised_work(self):
+        front = (ROOT / "agents.js").read_text(encoding="utf-8")
+        backend = (ROOT / "agent_engine.py").read_text(encoding="utf-8")
+        self.assertIn("Defensive Security Engineer", front)
+        self.assertIn("ba-defensive-security", backend)
+        self.assertIn("explicit permission", backend)
+        self.assertIn("non-destructive tests", backend)
+
     def test_external_ai_homes_are_opened_as_external_links(self):
         source = (ROOT / "agents.js").read_text(encoding="utf-8")
         self.assertIn('target="_blank" rel="noopener noreferrer">Open home', source)
