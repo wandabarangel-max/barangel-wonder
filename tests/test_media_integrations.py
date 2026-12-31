@@ -28,6 +28,8 @@ class MediaIntegrationSurfaceTests(unittest.TestCase):
         self.assertIn("data-ai-image", source)
         self.assertIn("wm-ai-paid", source)
         self.assertIn("wm-ai-quality", source)
+        self.assertIn("Discover AI Reels", source)
+        self.assertIn("searchAIReels(panel)", source)
         self.assertIn("Download video", source)
 
     def test_social_feed_has_embed_and_scroll_snap_support(self):
