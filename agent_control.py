@@ -351,7 +351,7 @@ def agent_control_collaborate():
     discipline = re.sub(r"\s+", " ", str(data.get("discipline") or "Engineering & STEM")).strip()[:100]
     requested = data.get("agent_ids")
     if not isinstance(requested, list):
-        requested = ["ba-research-intelligence", "ba-engineer", "ba-quality-reviewer"]
+        requested = ["ba-research-intelligence", "ba-engineering", "ba-quality-reviewer"]
     agent_ids = []
     for value in requested[:3]:
         agent_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(value))[:100]
