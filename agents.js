@@ -32,14 +32,18 @@
     root.innerHTML = `
       <section class="agent-hero">
         <span class="badge">BARANGEL INTELLIGENCE WORKSHOP</span>
-        <h1 class="gold" style="font-size:clamp(1.7rem,4vw,2.7rem);margin:8px 0">Script Agents</h1>
-        <p style="max-width:760px;color:#d8cbe6">Specialist bots built around a defined role, method and knowledge boundary. Choose a specialist or create your own. Agents use the AI providers connected to Wonder AI; they are not offline language models.</p>
-        <div class="btns"><button class="btn gold" id="ag-create">Create an agent</button><button class="btn" id="ag-batch">Question Batch Lab</button></div>
+        <h1 class="gold" style="font-size:clamp(1.7rem,4vw,2.7rem);margin:8px 0">AI Network</h1>
+        <p style="max-width:760px;color:#d8cbe6">Find a specialist, start a Wonder agent, or open an AI home.</p>
+        <div class="btns"><button class="btn gold" id="ag-create">Create agent</button><button class="btn" id="ag-batch">Batch Lab</button></div>
       </section>
-      <h2>barAngel specialist agents</h2>
+      <label class="f" for="ag-search">Find an AI or agent</label><input id="ag-search" type="search" placeholder="Search research, code, engineering, models…" autocomplete="off">
+      <h2>barAngel agents</h2>
       <div class="grid" id="ag-builtins">${BUILT_INS.map(card).join('')}</div>
-      <h2>Your script agents</h2>
-      <div class="grid" id="ag-custom">${load().map(card).join('') || '<p class="mut">No custom agents yet. Create one to define its mission, method and boundaries.</p>'}</div>
+      <h2>Your agents</h2>
+      <div class="grid" id="ag-custom">${load().map(card).join('') || '<p class="mut">No custom agents yet.</p>'}</div>
+      <h2>Online AI homes</h2>
+      <div class="grid" id="ag-ai-homes">${AI_HOMES.map(homeCard).join('')}</div>
+      <p class="mut" style="font-size:.78rem">External homes open on their own sites. Direct agent-to-agent messaging requires an authorised API or agent endpoint; a website link alone is not a live connection.</p>
       <div id="ag-workspace"></div>`;
     const search = $('#ag-search',root);
     if(search) search.addEventListener('input',()=>filterDirectory(root,search.value));
