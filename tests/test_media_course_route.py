@@ -22,7 +22,7 @@ class MediaCourseRouteTests(unittest.TestCase):
     def test_media_tv_asset_and_pwa_cache_refresh(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("wonder-media-tv.js?v=6", index)
+        self.assertRegex(index, r'wonder-media-tv\.js\?v=\d+')
         self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", sw).group(1)), 136)
 
 

@@ -36,7 +36,7 @@ class VideoServerlessTests(unittest.TestCase):
 
     def test_excluded_provider_is_skipped(self):
         other = dict(REC, id="second", name="Second")
-        with patch.dict(os.environ, {"ZAI_KEY": "x", "SECRET_KEY": "s"}), \
+        with patch.dict(os.environ, {"ZAI_KEY": "x", "SECRET_KEY": "s", "ALLOW_PAID_VIDEO": "true"}), \
              patch.object(vs, "active", return_value=[REC, other]), \
              patch.object(vs.apis, "registry", return_value=[REC, other]), \
              patch.object(vs, "http", side_effect=[Reply({"id": "t"}), Reply({"task_status": "FAIL"})]):
@@ -128,6 +128,19 @@ class VideoServerlessTests(unittest.TestCase):
         self.assertEqual(body["duration"], 30)
         self.assertIn("s", task)
         self.assertIn("r", task)
+
+    def test_ltx_image_to_video_uploads_the_frame_then_polls_its_own_endpoint(self):
+        rec = {"id": "hf-ltx-video-distilled", "name": "LTX", "adapter": "hf_ltx_video", "model": "ltx",
+               "base_url": "https://lightricks-ltx-video-distilled.hf.space", "key_env": "HF_TOKEN",
+               "extra": {"api_name": "text_to_video", "max_duration": 8}}
+        replies = [Reply(["/tmp/gradio/ref.png"]), Reply({"event_id": "e1"})]
+        with patch.object(vs, "http", side_effect=replies) as http:
+            task = vs._submit(rec, "a turning gear", "data:image/png;base64,iVBORw0KGgo=", vs.time.monotonic() + 30, 2)
+        self.assertEqual(task, {"e": "e1", "a": "image_to_video"})
+        self.assertTrue(http.call_args_list[0].args[1].endswith("/gradio_api/upload"))
+        data = http.call_args_list[1].kwargs["json"]["data"]
+        self.assertEqual(data[2]["path"], "/tmp/gradio/ref.png")
+        self.assertEqual(data[6], "image-to-video")
 
 
 if __name__ == "__main__":
