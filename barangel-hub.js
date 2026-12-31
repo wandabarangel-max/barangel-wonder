@@ -460,7 +460,7 @@ function codelab(){
   const code=$('cl-code'),out=$('cl-out'),log=$('cl-log');
   code.value=saved||STARTER;
   code.insertAdjacentHTML('beforebegin','<div class="cl-projects">'+PROJECTS.map((p,i)=>'<button type="button" class="hb-btn" data-project="'+i+'">'+esc(p[0])+'</button>').join('')+'</div>');
-  root.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{code.value=PROJECTS[+b.dataset.project][1];$('cl-run').click()});
+  root.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{const known=[STARTER,...PROJECTS.map(p=>p[1])];if(code.value.trim()&&!known.includes(code.value)&&!confirm('Replace your code with this project?'))return;code.value=PROJECTS[+b.dataset.project][1];$('cl-run').click()});
   const hook='<script>(()=>{const s=m=>parent.postMessage({clab:String(m)},"*");console.log=(...a)=>s(a.join(" "));console.error=console.log;window.onerror=(m,u,l)=>{s("Line "+l+": "+m)}})();<\/script>\n';
   $('cl-run').onclick=()=>{log.textContent='';out.srcdoc=hook+code.value;try{localStorage.setItem('bw_codelab',code.value)}catch(_){}};
   $('cl-reset').onclick=()=>{code.value=STARTER;$('cl-run').click()};
@@ -483,7 +483,7 @@ function drills(root){
   root.querySelector('.hb').insertAdjacentHTML('beforeend','<h2>Workshop Quick-Fire</h2><p id="qf-q"></p><input id="qf-a" autocomplete="off" autocapitalize="off" aria-label="Your answer"> <button type="button" class="hb-btn" id="qf-go">Answer</button><p id="qf-r" role="status"></p>');
   let now,score=0,total=0;
   const next=()=>{now=rnd(DRILLS)();$('qf-q').textContent=now.q;$('qf-a').value=''};
-  const check=()=>{const v=$('qf-a').value.trim().toLowerCase();if(!v)return;const ok=now.text?v===String(now.a):Math.abs(Number(v)-now.a)<1e-6;total++;score+=ok?1:0;$('qf-r').textContent=(ok?'Correct. ':'Answer: '+now.a+'. ')+'Score '+score+'/'+total;next()};
+  const check=()=>{const v=$('qf-a').value.trim().toLowerCase();if(!v)return;const ok=now.text?v.replace(/^0+(?=[01])/,'')===String(now.a):Math.abs(Number(v)-now.a)<1e-6;total++;score+=ok?1:0;$('qf-r').textContent=(ok?'Correct. ':'Answer: '+now.a+'. ')+'Score '+score+'/'+total;next()};
   $('qf-go').onclick=check;$('qf-a').onkeydown=e=>{if(e.key==='Enter')check()};
   next();
 }

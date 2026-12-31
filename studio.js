@@ -308,6 +308,7 @@
     ctx.save(); ctx.translate(W / 2 + (m.x || 0) * (w - W), H / 2 + (m.y || 0) * (h - H)); ctx.rotate(m.r || 0); ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
     if (caption) { ctx.font = '700 ' + Math.round(W * .045) + 'px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(caption, W / 2, H * .9, W * .92); ctx.fillStyle = '#fff'; ctx.fillText(caption, W / 2, H * .9, W * .92); }
   }
+  let motionUrl = '';
   async function makeMotion(root) {
     const file = $('#mo-file', root).files[0], out = $('#mo-out', root), button = $('#mo-go', root);
     if (!file) return BW.toast('Choose a photo first');
@@ -326,7 +327,9 @@
       rec.start();
       await new Promise(ok => { const t0 = performance.now(); (function tick() { const k = Math.min(1, (performance.now() - t0) / ms); motionFrame(ctx, img, move, k, caption); if (k < 1 && canvas.isConnected) requestAnimationFrame(tick); else ok(); })(); });
       rec.stop(); await stopped;
-      const blob = new Blob(parts, { type: rec.mimeType || 'video/webm' }), url = URL.createObjectURL(blob), ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+      if (!canvas.isConnected) return;
+      if (motionUrl) URL.revokeObjectURL(motionUrl);
+      const blob = new Blob(parts, { type: rec.mimeType || 'video/webm' }), url = motionUrl = URL.createObjectURL(blob), ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
       out.innerHTML = '<video controls playsinline loop autoplay muted style="width:100%;max-height:60vh" src="' + url + '"></video><div class="btns"><a class="btn gold" download="barangel-motion.' + ext + '" href="' + url + '">Download video</a></div>';
     } catch (e) { out.textContent = 'Could not make the video: ' + e.message; }
     finally { button.disabled = false; }

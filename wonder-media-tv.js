@@ -203,7 +203,7 @@
   let shortsStop = null;
   const studySafe = item => !BLOCKED.test(item.title + ' ' + item.about);
   const plain = value => String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
-  const getJson = url => fetch(url, {referrerPolicy:'no-referrer'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  const getJson = url => fetch(url, {referrerPolicy:'no-referrer', signal:AbortSignal.timeout(12000)}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   async function commonsShorts(query, page) {
     const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsroffset=' + page * 8 +
       '&gsrsearch=' + encodeURIComponent('filetype:video ' + query) + '&prop=videoinfo&viprop=url|derivatives|extmetadata&viurlwidth=480';
@@ -249,7 +249,7 @@
       const stage = el.querySelector('.wm-short-stage');
       if (item.embed) {
         stage.dataset.idle = stage.innerHTML;
-        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; stage.innerHTML = '<iframe src="' + esc(item.embed) + '?autoplay=1" title="' + esc(item.title) + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups" allowfullscreen></iframe>'; };
+        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; stage.innerHTML = '<iframe src="' + esc(item.embed) + '?autoplay=1" title="' + esc(item.title) + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe>'; };
       }
       feed.insertBefore(el, status); watcher.observe(el);
     }
@@ -278,7 +278,7 @@
     }
     panel.querySelector('.wm-shorts-search').onsubmit = event => { event.preventDefault(); restart(event.target.querySelector('input').value.trim()); };
     panel.querySelectorAll('[data-short]').forEach(button => button.onclick = () => restart(button.dataset.short));
-    const leave = new MutationObserver(() => { if (!feed.closest('.view.on')) feed.querySelectorAll('video').forEach(v => v.pause()); });
+    const leave = new MutationObserver(() => { if (feed.closest('.view.on')) return; feed.querySelectorAll('video').forEach(v => v.pause()); feed.querySelectorAll('iframe').forEach(f => { const stage = f.parentNode; stage.innerHTML = stage.dataset.idle; }); });
     const view = panel.closest('.view'); if (view) leave.observe(view, {attributes:true, attributeFilter:['class']});
     restart('');
     return () => { alive = false; watcher.disconnect(); leave.disconnect(); };
