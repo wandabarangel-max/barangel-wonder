@@ -47,7 +47,24 @@
           if(destination && document.getElementById('v-'+destination)) {
             document.body.classList.remove('ba-topbar-hidden','ba-header-hidden');
             if(window.BA_TOPBAR)window.BA_TOPBAR.reveal();
-            BW.go(destination);
+            // Route directly through the central router and verify the requested
+            // destination remains selected. This guards against stale wrappers or
+            // cached navigation handlers silently returning users to Home.
+            try {
+              if (typeof BW.go === 'function') BW.go(destination);
+              else {
+                const targetHash = '#' + destination;
+                if (location.hash !== targetHash) history.pushState(null, '', targetHash);
+                if (typeof BW.route === 'function') BW.route();
+              }
+            } catch (navigationError) {
+              const targetHash = '#' + destination;
+              if (location.hash !== targetHash) history.pushState(null, '', targetHash);
+              if (typeof BW.route === 'function') BW.route();
+            }
+            const targetHash = '#' + destination;
+            if (location.hash !== targetHash) history.pushState(null, '', targetHash);
+            if (typeof BW.route === 'function') BW.route();
             paintActive();
           } else if(destination) { BW.toast && BW.toast('This section is not available yet.'); }
           e.stopImmediatePropagation();
@@ -73,8 +90,14 @@
     const target=tab.dataset.v;
     document.body.classList.remove('ba-topbar-hidden');
     if(target==='more'){open();return;}
-    if(document.getElementById('v-'+target)){BW.go(target);paintActive();}
-    else if(BW.toast)BW.toast('That section is not available yet.');
+    if(document.getElementById('v-'+target)){
+      const targetHash='#'+target;
+      try { if(typeof BW.go==='function') BW.go(target); }
+      catch(navigationError) { /* recover below through the central route dispatcher */ }
+      if(location.hash!==targetHash)history.pushState(null,'',targetHash);
+      if(typeof BW.route==='function')BW.route();
+      paintActive();
+    } else if(BW.toast)BW.toast('That section is not available yet.');
   },true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
   window.addEventListener('hashchange',paintActive);
