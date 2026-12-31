@@ -244,7 +244,7 @@ def _ordered_candidates(records, duration):
     return records
 
 
-def start(prompt, image, public_base="", duration=5, exclude=()):
+def start(prompt, image, public_base="", duration=5, exclude=(), allow_paid=False):
     duration = max(3, min(int(duration or 5), 45))
     errors = []
     candidates = active("video")
@@ -253,9 +253,9 @@ def start(prompt, image, public_base="", duration=5, exclude=()):
     candidates = [r for r in candidates if r.get("adapter") in
                   {"kaggle_worker_video", "hf_ltx_video", "hf_space_video", "zai_video", "fal_video", "replicate_video", "agnes_video", "modelscope_video"}]
     candidates = [r for r in candidates if r.get("id") not in exclude]
-    # Never spend a user's paid credits as an automatic fallback. Paid video
-    # providers require an explicit ALLOW_PAID_VIDEO=true backend setting.
-    allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
+    # Paid providers stay off unless the user explicitly opts in for this job
+    # or the owner deliberately enables a backend-wide default.
+    allow_paid = bool(allow_paid) or os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         candidates = [r for r in candidates if r.get("id") in
                       {"kaggle-wan-worker", "colab-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
