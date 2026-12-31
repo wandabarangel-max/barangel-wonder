@@ -448,7 +448,7 @@ def site_search(q, domain, source, n=6, platform=None):
     out = []
     for item in rows:
         item["source"] = source
-        item["kind"] = "social" if platform in ("instagram", "tiktok") else "video" if platform else "resource"
+        item["kind"] = "social" if platform in ("instagram", "tiktok", "telegram") else "video" if platform else "resource"
         if platform:
             item["platform"] = platform
             item["playback"] = "Official publisher embed when available; otherwise open the original public post. Sign-in, regional and embed restrictions remain controlled by the publisher."
@@ -475,7 +475,7 @@ def site_search(q, domain, source, n=6, platform=None):
         }
         search_url = search_urls.get(platform, "")
         if search_url:
-            social = platform in ("instagram", "tiktok")
+            social = platform in ("instagram", "tiktok", "telegram")
             out.append(_result(source, platform.title() + " search page for " + q, search_url,
                 "Open the platform's own search page. Individual posts may require sign-in or may restrict embedding.",
                 kind="social" if social else "source_search", platform=platform,
