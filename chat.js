@@ -16,8 +16,8 @@
   };
   const ACTIONS = [['image', 'image', 'Image'], ['video', 'film', 'Video'], ['draw', 'bolt', 'Draw'], ['site', 'globe', 'Site'], ['web', 'search', 'Web']];
   const SUGGEST = [
-    ['Teach me thermodynamics step by step', 'study'], ['Design a small wind turbine with calculations', 'engineer'],
-    ['Explain the Bible\'s picture of the heavens and how to test it', 'faith'], ['Write a one-page website for barAngel Technology', 'site']
+    ['Teach thermodynamics', 'study'], ['Design a wind turbine', 'engineer'],
+    ['Explore Bible cosmology', 'faith'], ['Build a website', 'site']
   ];
   const S = { thread: null, threads: [], mode: 'general', agent: null, action: null, tray: [], busy: false, speak: false, display: localStorage.getItem('bw_chat_display') || 'standard', rec: null, els: {} };
   // Shared device profile used by the Learning Network and the Intelligence Core.
@@ -84,7 +84,7 @@
   }
   function welcome() {
     const box = $('#msgs');
-    const hi = S.agent ? `Hello, I am ${S.agent.name}. ${S.agent.role || 'How can I help?'}` : 'Hello! I am Wonder AI, the intelligence of barAngel. I can chat, teach, research, write, draw, build websites, make images and videos, and listen to voice notes. What shall we explore?';
+    const hi = S.agent ? `I am ${S.agent.name}. What are we working on?` : 'What are we building, learning or exploring today?';
     const d = document.createElement('div'); d.className = 'msg ai';
     d.innerHTML = `<div class="md">${esc(hi)}</div>${S.agent ? '' : `<div class="sugs">${SUGGEST.map((s, i) => `<button data-sug="${i}">${esc(s[0])}</button>`).join('')}</div>`}`;
     box.appendChild(d);
