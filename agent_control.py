@@ -341,6 +341,67 @@ def _publishable_row(candidate):
     }
 
 
+@bp.post("/api/admin/agent-control/collaborate")
+@auth.admin_required
+@auth.rate("agent_council", 3, 3600)
+def agent_control_collaborate():
+    """Run a bounded internal specialist-agent council with shared, auditable context."""
+    data = request.get_json(silent=True) or {}
+    topic = re.sub(r"\\s+", " ", str(data.get("topic") or "")).strip()[:500]
+    discipline = re.sub(r"\\s+", " ", str(data.get("discipline") or "Engineering & STEM")).strip()[:100]
+    requested = data.get("agent_ids")
+    if not isinstance(requested, list):
+        requested = ["ba-research-intelligence", "ba-engineer", "ba-quality-reviewer"]
+    agent_ids = []
+    for value in requested[:3]:
+        agent_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(value))[:100]
+        if agent_id and agent_id not in agent_ids and agent_engine.compose_agent(agent_id):
+            agent_ids.append(agent_id)
+    if len(topic) < 3:
+        return jsonify(ok=False, error="Enter a topic of at least three characters."), 400
+    if not agent_ids:
+        return jsonify(ok=False, error="Choose at least one available specialist agent."), 400
+    reports, sources = [], []
+    context = topic
+    try:
+        for agent_id in agent_ids:
+            result = _run_sdk_agent(
+                context[:6500], discipline,
+                request.headers.get("x-vercel-oidc-token"), agent_id
+            )
+            reports.append({
+                "agent_id": result.get("agent_id", agent_id),
+                "agent_name": result.get("agent_name", agent_id),
+                "model": result.get("model"),
+                "report": result.get("report", "")[:8000],
+                "search_calls": result.get("search_calls", 0),
+            })
+            for item in result.get("results", []):
+                if isinstance(item, dict) and item.get("url") and item["url"] not in {x.get("url") for x in sources}:
+                    sources.append(item)
+            # Each next specialist receives the previous report as an explicit
+            # hand-off. This is internal Wonder agent collaboration, not a claim
+            # that external ChatGPT/Claude/Gemini accounts have been connected.
+            context = (
+                "Original task: " + topic +
+                "\\n\\nPrevious specialist hand-off from " +
+                result.get("agent_name", agent_id) + ":\\n" +
+                result.get("report", "")[:4500] +
+                "\\n\\nReview the hand-off, identify gaps, and add your specialist contribution."
+            )
+        return jsonify(
+            ok=True, topic=topic, discipline=discipline,
+            collaboration="sequential_internal_agent_handoff",
+            reports=reports, sources=sources[:24],
+            note="Wonder specialist agents exchanged bounded hand-off reports. External AI homes were not contacted."
+        )
+    except Exception as exc:
+        message = str(exc)
+        if any(code in message for code in ("401", "403", "429")):
+            message = "The configured AI Gateway model is unavailable or rate-limited. Retry later."
+        return jsonify(ok=False, error=message[:500], partial_reports=reports), 502
+
+
 @bp.get("/api/admin/agent-control")
 @auth.admin_required
 def agent_control_status():
