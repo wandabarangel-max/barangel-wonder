@@ -1,6 +1,91 @@
 [
-  {"id":"f1","type":"article","tag":"Welcome","title":"Welcome to barAngel Wonder AI","text":"Chat with Wonder AI, study in the virtual university, create images and films, and search the world's knowledge - all in one app. Exploring Possibilities. Engineering the Future.","slot":"wonder-ai"},
-  {"id":"f2","type":"image","tag":"Universe","title":"Afro Supercar - Black Gold","text":"A supercar shaped by African art. Tap Generate Similar to imagine your own version.","slot":"afro-supercar","prompt":"A black and gold Afro-futuristic supercar inspired by African art, cinematic, ultra detailed"},
-  {"id":"f3","type":"image","tag":"Lab","title":"Where ideas become machines","text":"The barAngel lab: imagine, research, design, prototype, test, improve.","slot":"barangel-lab","prompt":"An engineer in a futuristic workshop with a friendly robot, golden light, cinematic"},
-  {"id":"f4","type":"article","tag":"Method","title":"The barAngel development philosophy","text":"Imagine, Research, Discover, Conceptualise, Design, Calculate, Simulate, Experiment, Prototype, Manufacture, Test, Improve, Commercialise. Every invention walks this road."}
-]
+  {
+    "id": "f1",
+    "type": "article",
+    "tag": "Welcome",
+    "title": "Welcome to barAngel Wonder AI",
+    "text": "Chat with Wonder AI, study in the virtual university, create images and films, and search the world's knowledge - all in one app. Exploring Possibilities. Engineering the Future.",
+    "slot": "wonder-ai"
+  },
+  {
+    "id": "f2",
+    "type": "image",
+    "tag": "Universe",
+    "title": "Afro Supercar - Black Gold",
+    "text": "A supercar shaped by African art. Tap Generate Similar to imagine your own version.",
+    "slot": "afro-supercar",
+    "prompt": "A black and gold Afro-futuristic supercar inspired by African art, cinematic, ultra detailed"
+  },
+  {
+    "id": "f3",
+    "type": "image",
+    "tag": "Lab",
+    "title": "Where ideas become machines",
+    "text": "The barAngel lab: imagine, research, design, prototype, test, improve.",
+    "slot": "barangel-lab",
+    "prompt": "An engineer in a futuristic workshop with a friendly robot, golden light, cinematic"
+  },
+  {
+    "id": "f4",
+    "type": "article",
+    "tag": "Method",
+    "title": "The barAngel development philosophy",
+    "text": "Imagine, Research, Discover, Conceptualise, Design, Calculate, Simulate, Experiment, Prototype, Manufacture, Test, Improve, Commercialise. Every invention walks this road."
+  },
+  {
+    "id": "f5",
+    "type": "article",
+    "tag": "Mechanical Engineering",
+    "title": "Start with the load path",
+    "text": "Trace how forces travel through a mechanism before choosing a shaft, bearing, gear or frame. Sketch the free-body diagram, identify supports and calculate reactions first."
+  },
+  {
+    "id": "f6",
+    "type": "article",
+    "tag": "Thermodynamics",
+    "title": "Understand the energy balance",
+    "text": "For every system, define the boundary, identify heat and work interactions, then apply conservation of energy. Keep units consistent and state your assumptions."
+  },
+  {
+    "id": "f7",
+    "type": "article",
+    "tag": "Fluid Mechanics",
+    "title": "Follow the flow",
+    "text": "Start with continuity, pressure and elevation. Compare laminar and turbulent behaviour, then estimate head loss before selecting a pump or pipe diameter."
+  },
+  {
+    "id": "f8",
+    "type": "article",
+    "tag": "Welding & Fabrication",
+    "title": "Prepare before the weld",
+    "text": "Good fabrication begins with joint design, material identification, fit-up, cleanliness and a safe work area. Inspect the finished joint against the intended load and quality criteria."
+  },
+  {
+    "id": "f9",
+    "type": "article",
+    "tag": "CAD & Manufacturing",
+    "title": "Design for manufacture",
+    "text": "A useful CAD model communicates dimensions, fits, tolerances, materials and assembly intent. Check tool access and manufacturing sequence before finalising the design."
+  },
+  {
+    "id": "f10",
+    "type": "article",
+    "tag": "Robotics",
+    "title": "Build a control loop",
+    "text": "A basic robot combines sensing, a controller, an actuator and feedback. Start with a measurable target, then tune the controller while observing stability and response."
+  },
+  {
+    "id": "f11",
+    "type": "article",
+    "tag": "AI & Computing",
+    "title": "Make an AI experiment reproducible",
+    "text": "Record the model, dataset, settings, hardware, prompts and evaluation method. Compare outputs against a baseline rather than relying on one impressive example."
+  },
+  {
+    "id": "f12",
+    "type": "article",
+    "tag": "African Innovation",
+    "title": "Engineer for local conditions",
+    "text": "Design around locally available materials, repair skills, climate, power reliability and real user needs. Maintainability is part of performance, not an afterthought."
+  }
+]\n
