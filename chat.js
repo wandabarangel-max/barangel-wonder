@@ -380,9 +380,15 @@
     o.onclick = e => { const b = e.target.closest('[data-display]'); if (!b) return; S.display = b.dataset.display; localStorage.setItem('bw_chat_display', S.display); header(); o.close(); BW.toast(S.display === 'scifi' ? 'Sci-Fi display enabled' : 'Standard display enabled'); };
   }
   function threadSheet() {
-    const o = BW.sheet(`<h3>Chats</h3><div class="btns" style="margin:0 0 10px"><button class="btn gold sm" id="t-new">+ New chat</button></div><div class="list">${S.threads.map(t => `<button class="item ${t.id === S.thread.id ? 'on' : ''}" data-t="${t.id}"><b>${esc(t.agent ? '🤖 ' + t.agent.name : t.name)}</b><small class="mut">${esc((MODES[t.mode] || MODES.general)[0])} · ${new Date(t.ts).toLocaleDateString()}</small></button>`).join('')}</div>
-      <div class="btns"><button class="btn sm" id="t-del">Delete this chat</button></div>`);
-    $('#t-new', o).onclick = async () => { await useThread(newThread().id); o.close(); };
+    const o = BW.sheet(`<div class="chat-history-head"><div><small>WONDER AI</small><h3>Chats</h3></div><button class="btn gold sm" id="t-new">+ New</button></div><input id="t-search" type="search" placeholder="Search conversations…" aria-label="Search conversations"><div class="list chat-history-list">${S.threads.map(t => `<button class="item ${t.id === S.thread.id ? 'on' : ''}" data-t="${esc(t.id)}" data-title="${esc((t.agent ? t.agent.name : t.name) + ' ' + ((MODES[t.mode] || MODES.general)[0]))}"><b>${esc(t.agent ? t.agent.name : t.name)}</b><small class="mut">${esc((MODES[t.mode] || MODES.general)[0])} · ${new Date(t.ts).toLocaleDateString()}</small></button>`).join('') || '<p class="mut chat-history-empty">Your conversations will appear here.</p>'}</div>
+      <div class="chat-history-foot"><button class="btn sm" id="t-del">Delete current chat</button></div>`, { full: true });
+    o.classList.add('chat-history-overlay');
+    const search = $('#t-search', o);
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      o.querySelectorAll('[data-t]').forEach(b => { b.hidden = !b.dataset.title.toLowerCase().includes(q); });
+    });
+    $('#t-new', o).onclick = async () => { await useThread(newThread().id); o.close(); $('#inp').focus(); };
     $('#t-del', o).onclick = async () => {
       if (!confirm('Delete this chat and its messages?')) return;
       const id = S.thread.id; (await BW.db.all('messages')).filter(m => m.thread === id).forEach(m => BW.db.del('messages', m.id));
@@ -390,6 +396,7 @@
       await useThread(S.threads[0] ? S.threads[0].id : newThread().id); o.close();
     };
     o.addEventListener('click', async e => { const b = e.target.closest('[data-t]'); if (b) { await useThread(b.dataset.t); o.close(); } });
+    search.focus();
   }
   function attachSheet() {
     const o = BW.sheet(`<h3>Attach</h3><div class="tiles">
