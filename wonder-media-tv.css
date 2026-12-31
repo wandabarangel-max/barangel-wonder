@@ -40,3 +40,14 @@
 
 /* Dedicated Tube destination: keep the navigation usable on narrow screens. */
 #nav{overflow-x:auto;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}#nav button{min-width:0;flex:1 0 0;white-space:nowrap}@media(max-width:520px){#nav button{font-size:10px;padding-left:3px;padding-right:3px}#nav button span{display:block;margin:0 auto 2px}}
+
+/* Shorts feed */
+.wm-shorts{height:72vh;overflow-y:auto;scroll-snap-type:y mandatory;border:1px solid rgba(255,215,0,.25);border-radius:16px;background:#07050c;max-width:480px;margin:10px auto;overflow-anchor:none}
+.wm-short{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;padding:10px;box-sizing:border-box}
+.wm-short-stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;background:#000;border-radius:12px;overflow:hidden}
+.wm-short-stage video,.wm-short-stage iframe{width:100%;height:100%;border:0;object-fit:contain}
+.wm-short-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wm-short-play{position:relative;padding:12px 22px;border-radius:30px;border:1px solid #ffd700;background:rgba(10,7,17,.85);color:#ffd700;font-weight:700}
+.wm-short-info{padding-top:8px}.wm-short-info p{margin:4px 0;font-size:.82rem;opacity:.75;max-height:2.6em;overflow:hidden}.wm-short-info a{color:#ffd700}
+.wm-short-status{scroll-snap-align:none;height:auto;min-height:30%;align-items:center;justify-content:center;text-align:center}
+.wm-shorts-note{font-size:.76rem;opacity:.65;text-align:center}

@@ -446,6 +446,12 @@ async function tracks(sub){
 
 /* ---------- Code lab: runs in a sandboxed frame, on this device ---------- */
 const STARTER='<h2 style="color:#0a7">Hello from barAngel</h2>\n<p>Gear ratio 80:20 = <b id="r"></b></p>\n<button onclick="console.log(\'clicked\')">Click me</button>\n<script>\ndocument.getElementById("r").textContent = 80 / 20;\nconsole.log("page ready");\n<\/script>';
+const PROJECTS=[
+['Ohm\'s law calculator','<h3>Ohm\'s law</h3>\nVolts <input id="v" type="number" value="12"> Ohms <input id="r" type="number" value="4">\n<button onclick="run()">Calculate</button><p id="o"></p>\n<script>\nfunction run(){ document.getElementById("o").textContent = (v.value / r.value) + " A"; }\nrun();\n<\/script>'],
+['Spinning gear (canvas)','<canvas id="c" width="300" height="300"></canvas>\n<script>\nconst x = c.getContext("2d"); let a = 0;\nfunction draw(){\n  x.clearRect(0,0,300,300); x.save(); x.translate(150,150); x.rotate(a += 0.01);\n  x.fillStyle = "#b8860b";\n  for (let i = 0; i < 16; i++) { x.rotate(Math.PI / 8); x.fillRect(-10,-120,20,30); }\n  x.beginPath(); x.arc(0,0,95,0,7); x.fill(); x.restore();\n  requestAnimationFrame(draw);\n}\ndraw();\n<\/script>'],
+['Reynolds number','<h3>Flow in a pipe</h3>\n<script>\nconst density = 1000, speed = 0.5, diameter = 0.05, viscosity = 0.001;\nconst re = density * speed * diameter / viscosity;\nconst flow = re < 2300 ? "laminar" : re > 4000 ? "turbulent" : "transitional";\ndocument.body.append("Re = " + re.toFixed(0) + " : " + flow);\nconsole.log(re);\n<\/script>'],
+['Loops and arrays','<pre id="o"></pre>\n<script>\nconst rpm = [600, 900, 1200, 1800];\nfor (const n of rpm) o.textContent += n + " rpm = " + (n * 2 * Math.PI / 60).toFixed(1) + " rad/s\\n";\n<\/script>']
+];
 function codelab(){
   const root=$('v-codelab');
   if(root.querySelector('#cl-code'))return;
@@ -453,6 +459,8 @@ function codelab(){
   root.innerHTML='<div class="hb">'+hubNav('codelab')+'<header class="hb-head"><span>BARANGEL · BUILD IT</span><h1>Code Lab</h1><p>HTML, CSS and JavaScript. It runs on your device, separated from the rest of Wonder.</p></header><textarea id="cl-code" rows="12" spellcheck="false" autocapitalize="off" aria-label="Code"></textarea><button type="button" class="hb-btn" id="cl-run">▶ Run</button><button type="button" class="hb-btn" id="cl-reset">Reset</button><button type="button" class="hb-btn" id="cl-ask">Explain my code</button><iframe id="cl-out" title="Preview" sandbox="allow-scripts"></iframe><pre id="cl-log" aria-live="polite"></pre></div>';
   const code=$('cl-code'),out=$('cl-out'),log=$('cl-log');
   code.value=saved||STARTER;
+  code.insertAdjacentHTML('beforebegin','<div class="cl-projects">'+PROJECTS.map((p,i)=>'<button type="button" class="hb-btn" data-project="'+i+'">'+esc(p[0])+'</button>').join('')+'</div>');
+  root.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{code.value=PROJECTS[+b.dataset.project][1];$('cl-run').click()});
   const hook='<script>(()=>{const s=m=>parent.postMessage({clab:String(m)},"*");console.log=(...a)=>s(a.join(" "));console.error=console.log;window.onerror=(m,u,l)=>{s("Line "+l+": "+m)}})();<\/script>\n';
   $('cl-run').onclick=()=>{log.textContent='';out.srcdoc=hook+code.value;try{localStorage.setItem('bw_codelab',code.value)}catch(_){}};
   $('cl-reset').onclick=()=>{code.value=STARTER;$('cl-run').click()};
@@ -463,6 +471,22 @@ function codelab(){
 }
 
 /* ---------- Games ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const DRILLS=[
+  ()=>{const i=rnd([2,3,4,5]),r=rnd([4,6,10,12]);return{q:'A '+r+' Ω resistor carries '+i+' A. What voltage is across it, in volts?',a:i*r}},
+  ()=>{const f=rnd([20,50,80,100]),d=rnd([0.2,0.5,1.5,2]);return{q:'A force of '+f+' N acts '+d+' m from a pivot, at right angles. Torque in N·m?',a:f*d}},
+  ()=>{const f=rnd([100,200,600,900]),m=rnd([0.01,0.02,0.05]);return{q:f+' N presses on '+m+' m². Pressure in Pa?',a:Math.round(f/m)}},
+  ()=>{const n=3+Math.floor(Math.random()*28);return{q:'Write '+n+' in binary.',a:n.toString(2),text:true}},
+  ()=>{const re=rnd([800,1500,6000,20000]);return{q:'Pipe flow has Re = '+re+'. Type laminar or turbulent.',a:re<2300?'laminar':'turbulent',text:true}}
+];
+function drills(root){
+  root.querySelector('.hb').insertAdjacentHTML('beforeend','<h2>Workshop Quick-Fire</h2><p id="qf-q"></p><input id="qf-a" autocomplete="off" autocapitalize="off" aria-label="Your answer"> <button type="button" class="hb-btn" id="qf-go">Answer</button><p id="qf-r" role="status"></p>');
+  let now,score=0,total=0;
+  const next=()=>{now=rnd(DRILLS)();$('qf-q').textContent=now.q;$('qf-a').value=''};
+  const check=()=>{const v=$('qf-a').value.trim().toLowerCase();if(!v)return;const ok=now.text?v===String(now.a):Math.abs(Number(v)-now.a)<1e-6;total++;score+=ok?1:0;$('qf-r').textContent=(ok?'Correct. ':'Answer: '+now.a+'. ')+'Score '+score+'/'+total;next()};
+  $('qf-go').onclick=check;$('qf-a').onkeydown=e=>{if(e.key==='Enter')check()};
+  next();
+}
 let gameFrame=0;
 function games(){
   const root=$('v-games');cancelAnimationFrame(gameFrame);
@@ -504,6 +528,7 @@ function games(){
   root.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)};
   $('gm-start').onclick=()=>{cancelAnimationFrame(gameFrame);lane=0;cars=[];score=0;run=true;last=performance.now();gameFrame=requestAnimationFrame(step)};
   draw();
+  drills(root);
 }
 
 const view=fn=>({show:async sub=>{await load();await fn(sub)}});
