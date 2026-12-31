@@ -458,7 +458,7 @@ def site_search(q, domain, source, n=6, platform=None):
                 if match:
                     item["embed_url"] = "https://www.instagram.com/" + match.group(1) + "/" + match.group(2) + "/embed/"
             elif platform == "tiktok":
-                match = re.search(r"tiktok\\.com/@[^/]+/video/(\\d+)", post_url)
+                match = re.search(r"tiktok\\.com/@[^/]+/video/(\d+)", post_url)
                 if match:
                     item["embed_url"] = "https://www.tiktok.com/embed/v2/" + match.group(1)
             elif platform == "telegram":
