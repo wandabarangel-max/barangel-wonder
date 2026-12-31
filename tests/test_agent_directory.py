@@ -18,7 +18,7 @@ class AgentDirectoryTests(unittest.TestCase):
         source = (ROOT / "agents.js").read_text(encoding="utf-8")
         self.assertIn("Blood Language Architect", source)
         self.assertIn("barAngel Draft Architect", source)
-        self.assertIn("never claim a compiler or runtime exists until code is implemented and tested", source)
+        self.assertIn("Never claim a compiler or runtime exists until code is implemented and tested", source)
         self.assertIn("Separate the language design from any implemented CAD engine", source)
 
     def test_external_ai_homes_are_opened_as_external_links(self):
