@@ -117,7 +117,7 @@
         {id:'ba-video-discovery',name:'Open Video Discovery',role:'Educational media researcher',mode:'research',prompt:'Find useful public engineering and educational video resources, distinguishing direct playable links from search pages and checking rights metadata.'},
         {id:'ba-defensive-security',name:'Defensive Security Engineer',role:'Authorised security reviewer',mode:'code',prompt:'Review only authorised systems. Prioritise secure configuration, authentication, secrets, dependency hygiene, logs and non-destructive validation. Do not provide stealth, credential theft or third-party exploitation.'}
       ];
-      const reports=[];let context='Original task: '+topic+'\\nDiscipline: '+discipline;
+      const reports=[];let context='Original task: '+topic+'\nDiscipline: '+discipline;
       for(let index=0;index<agent_ids.length;index++){
         const agent=council.find(x=>x.id===agent_ids[index]);if(!agent)continue;
         state.textContent='Agent '+(index+1)+' of '+agent_ids.length+': '+agent.name+' is reviewing the previous hand-off…';
@@ -125,7 +125,7 @@
         const report=response.reply||'No report returned.';
         reports.push({agent_name:agent.name,report:report,provider:response.provider||'Wonder AI'});
         output.insertAdjacentHTML('beforeend',`<article class="card"><span class="badge">SPECIALIST ${index+1}</span><h3>${esc(agent.name)}</h3><div class="md">${BW.md(report)}</div><small class="mut">${esc(response.provider||'Wonder AI')}</small></article>`);
-        context='Original task: '+topic+'\\nDiscipline: '+discipline+'\\n\\nPrevious specialist hand-off from '+agent.name+':\\n'+report.slice(0,5000)+'\\n\\nReview the hand-off, identify gaps, and add your specialist contribution.';
+        context='Original task: '+topic+'\nDiscipline: '+discipline+'\n\nPrevious specialist hand-off from '+agent.name+':\n'+report.slice(0,5000)+'\n\nReview the hand-off, identify gaps, and add your specialist contribution.';
       }
       if(!reports.length)throw new Error('No valid specialists were selected.');
       state.textContent='Council completed. '+reports.length+' internal specialist hand-offs; each agent received the previous report.';
