@@ -9,7 +9,7 @@ Wonder AI now includes a Vercel Cron endpoint for a daily, bounded discovery run
 - Stages candidate links on the private/review staging branch through the existing agent-control pipeline.
 - Leaves candidates marked `pending_review`. It does not publish them to the public catalogue, modify project settings, or start paid GPU jobs.
 
-This is scheduled serverless execution, not a continuously running process. The daily run depends on Vercel Cron availability, the AI SDK, AI Gateway credentials/model availability, and GitHub staging access.
+This is scheduled serverless execution, not a continuously running process. The daily run uses the existing free-provider router by default, with an optional Vercel AI Gateway route when authorised. It depends on Vercel Cron availability, at least one configured chat/search provider, and GitHub staging access.
 
 ## Enable it
 
