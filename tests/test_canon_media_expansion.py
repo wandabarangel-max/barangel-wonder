@@ -66,7 +66,7 @@ class CanonMediaExpansionTests(unittest.TestCase):
         self.assertGreaterEqual(int(re.search(r"const VERSION = 'bw-v(\d+)';", sw).group(1)), 136)
         self.assertIn("barangel-media-network.js?v=26", index)
         self.assertRegex(index, r"barangel-library\.js\?v=([7-9]|\d\d+)")
-        self.assertIn("app.js?v=12", index)
+        self.assertIn("app.js?v=13", index)
 
 
     def test_reading_room_covers_african_knowledge_and_opens_inside_wonder(self):

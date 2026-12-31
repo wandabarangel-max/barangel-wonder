@@ -40,77 +40,94 @@
       const site = Object.assign({}, SITE, await BW.data('site', {}));
       const feed = await BW.data('feed', []);
       const tiles = [
-        ['technology', 'settings', 'Engineering Centre', 'Design, calculate, simulate and build'],
-        ['university', 'cap', 'Virtual University', 'Structured courses, lessons and assessments'],
-        ['workshops', 'wrench', 'Practical Workshops', 'Hands-on builds, repair and fabrication'],
-        ['workspace', 'search', 'Research Workspace', 'Investigate ideas, compare sources and plan projects'],
-        ['wonder', 'spark', 'Wonder AI', 'Ask, learn, explain and create'],
-        ['library', 'book', 'Learning Library', 'Books, courses, study notes and technical references'],
-        ['academy', 'film', 'Video Academy', 'Ordered video courses and illustrated books'],
-        ['aispace', 'spark', 'AI Space', 'Free AIs, images and movie maker'],
-        ['movies', 'film', 'Free Movies', 'Search and watch free films'],
-        ['freecourses', 'cap', 'Free Courses', 'Open courses from trusted providers'],
-        ['mediahub', 'film', 'Media Hub', 'Engineering videos, demonstrations and documentaries'],
-        ['studio', 'image', 'Creation Studio', 'Visual concepts, diagrams and video creation'],
-        ['explore', 'compass', 'Explore', 'Discover technology, science and new ideas'],
-        ['agents', 'robot', 'AI Research Agents', 'Specialist assistants and research workflows']
+        ['tube', 'film', 'Tube', 'Shorts, lessons & documentaries'],
+        ['studio', 'image', 'Studio', 'Create images, films & diagrams'],
+        ['university', 'cap', 'University', 'Courses, notes & assessments'],
+        ['technology', 'settings', 'Engineering', 'Design, calculate & simulate']
       ];
       el.innerHTML = `
-        <div id="bannerbox"></div>
-        <div class="hero">
-          ${BW.img('hero-tech', 'barAngel', 'hero-img')}
-          <div class="hero-in">
-            <div class="kick">${esc(site.title)}</div>
-            <h1 class="gold">barAngel</h1>
-            <p class="sub">${esc(site.sub)}</p>
-            <p class="tag">${esc(site.tagline)}</p>
-            <div class="btns">
-              <button class="btn gold" data-go="wonder">${BW.icon('spark', 18)} Chat With Wonder AI</button>
-              <button class="btn" data-go="technology">Explore Technology</button>
-              <button class="btn" data-go="universe">Enter Universe</button>
+        <section class="ba-cinema-home">
+          <div class="hero">
+            ${BW.img('hero-tech', 'barAngel', 'hero-img')}
+            <div class="hero-in">
+              <div class="kick">${esc(site.title)}</div>
+              <h1 class="gold">barAngel</h1>
+              <p class="sub">Invent. Research. Engineer. Create.</p>
+              <p class="tag">${esc(site.tagline || 'Exploring Possibilities. Engineering the Future.')}</p>
+              <div class="ba-home-actions">
+                <button class="btn gold" data-go="wonder">${BW.icon('spark', 18)} Chat</button>
+                <button class="ba-home-hero-link" data-go="technology">Explore engineering <span>↗</span></button>
+              </div>
             </div>
           </div>
-        </div>
-        <nav class="home-dash" aria-label="Explore barAngel Learning & Technology">
-          <div class="tiles">${tiles.map(t => `<button class="tile" data-go="${t[0]}">${BW.icon(t[1], 24)}<b>${t[2]}</b><small class="mut">${t[3]}</small></button>`).join('')}</div>
-        </nav>
-        <img class="home-poster" src="assets/brand/shamayim-universe.jpg" alt="barAngel Shamayim Universe" loading="lazy">
-        <section class="card" style="margin:14px 0;padding:16px">
-          <span class="badge">LEARNING QUICK ACCESS</span>
-          <h2 class="gold" style="margin:6px 0">Find a course or video</h2>
-          <p class="mut">Go straight to structured lessons, the AI Academy or practical videos organised by engineering subject and workshop skill.</p>
-          <div class="btns" style="flex-wrap:wrap">
-            <button class="btn gold" data-go="university">All courses</button><button class="btn" data-go="mediahub/courses">Course pathways</button>
-            <button class="btn" data-go="university/ArtificialIntelligence">AI & Computing Academy</button>
-            <button class="btn" data-go="mediahub">Video library</button>
-          </div>
-          <div class="chipbar" style="flex-wrap:wrap;overflow:visible;margin-top:10px">
-            <button class="chip" data-ba-video-search="mechanical engineering machine design workshop practical lessons">Mechanical engineering videos</button>
-            <button class="chip" data-ba-video-search="automotive engine cooling power transmission gearbox repair">Automotive & engines</button>
-            <button class="chip" data-ba-video-search="machining lathe milling CNC manufacturing demonstrations">Machining & CNC</button>
-            <button class="chip" data-ba-video-search="welding fabrication metalworking workshop demonstrations">Welding & fabrication</button>
-            <button class="chip" data-ba-video-search="mechatronics robotics sensors actuators practical projects">Mechatronics & robotics</button>
-            <button class="chip" data-ba-video-search="Python programming artificial intelligence machine learning full course">Python & AI videos</button>
-            <button class="chip" data-ba-video-search="industrial manufacturing production processes factory demonstrations">Manufacturing</button>
-            <button class="chip" data-ba-video-search="thermodynamics fluid mechanics pumps turbines heat transfer lessons">Thermodynamics & fluids</button>
-          </div>
         </section>
-        <div class="motto">${esc(site.motto)}</div>
-        <section class="ba-home-learning"><header><span>LEARN · EXPLORE · BUILD</span><h2>Start with Engineering</h2><p>Move from first principles to practical projects. Study the idea, understand the science, calculate the design, then build and test.</p></header><div class="ba-home-paths"><button class="ba-home-path" data-go="university"><b>01 · STRUCTURED COURSES</b><strong>Learn the foundations</strong><small>Mechanical, electrical, civil, computing, mathematics and wider STEM.</small><span>Explore courses →</span></button><button class="ba-home-path" data-go="technology"><b>02 · ENGINEERING LABORATORY</b><strong>Design and simulate</strong><small>CAD, Python, mechanical systems, fluids, thermal science and electronics.</small><span>Enter engineering centre →</span></button><button class="ba-home-path" data-go="workshops"><b>03 · PRACTICAL PROJECTS</b><strong>Make ideas real</strong><small>Repair, fabrication, machines, prototypes and guided builds.</small><span>Explore workshops →</span></button><button class="ba-home-path" data-go="mediahub"><b>04 · WATCH AND UNDERSTAND</b><strong>See technology in action</strong><small>Practical demonstrations, animated explainers and engineering documentaries.</small><span>Open Media Hub →</span></button></div></section>
-        <h2>Latest Engineering & STEM</h2>
-        <div id="home-feed"></div>
-        <div class="btns"><button class="btn" data-go="feed">Open full feed</button></div>
-        <h2>Vision</h2>
-        <div class="card vision">
-          <p><b>Vision.</b> ${esc(site.vision)}</p>
-          <p><b>Mission.</b> ${esc(site.mission)}</p>
-          <p><b>Foundation.</b> ${esc(site.foundation)}</p>
-          <p><b>Philosophy.</b> ${esc(site.philosophy)}</p>
-          <div class="chipbar" style="flex-wrap:wrap;overflow:visible">${(site.process || []).map((p, i) => `<span class="chip">${i + 1}. ${esc(p)}</span>`).join('')}</div>
-        </div>
+        <div id="bannerbox"></div>
+        <nav class="ba-home-launch" aria-label="Quick access">
+          ${tiles.map(t => `<button type="button" class="ba-home-launch-item" data-go="${t[0]}" aria-label="${t[2]}: ${t[3]}"><span class="ba-home-launch-icon">${BW.icon(t[1], 21)}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}
+        </nav>
+        <section class="ba-home-feed-section" aria-labelledby="ba-home-feed-title">
+          <div class="ba-home-section-head">
+            <div><span class="ba-home-kicker">DISCOVER · LEARN · BUILD</span><h2 id="ba-home-feed-title">Learning feed</h2></div>
+            <button class="ba-home-text-link" type="button" data-go="feed">All updates ↗</button>
+          </div>
+          <div class="ba-home-subjects">
+            <button type="button" data-ba-video-search="mechanical engineering machine design practical lessons">Mechanical</button>
+            <button type="button" data-ba-video-search="welding fabrication machining CNC tutorials">Workshop</button>
+            <button type="button" data-ba-video-search="robotics electronics Python artificial intelligence tutorials">AI & robotics</button>
+            <button type="button" data-ba-video-search="thermodynamics fluid mechanics pumps turbines lessons">Thermal & fluids</button>
+          </div>
+          <div id="home-feed" class="ba-home-feed-grid"></div>
+          <div class="ba-home-online-head"><b>Fresh learning discoveries</b><button type="button" id="ba-home-refresh-media">Refresh</button></div>
+          <div id="ba-home-live-media" class="ba-home-live-media"><p class="mut">Connecting to the learning network…</p></div>
+        </section>
+        <section class="ba-home-centres" aria-label="barAngel learning and creation centres">
+          <button class="ba-home-centre" data-go="workshops"><span>01</span><b>Workshops</b><small>Fabricate, repair & test</small></button>
+          <button class="ba-home-centre" data-go="codelab"><span>02</span><b>Code Lab</b><small>Build, run & experiment</small></button>
+          <button class="ba-home-centre" data-go="games"><span>03</span><b>Games</b><small>Learn through simulation</small></button>
+          <button class="ba-home-centre" data-go="agents"><span>04</span><b>AI Agents</b><small>Research & collaborate</small></button>
+        </section>
+        <section class="ba-home-vision">
+          <details><summary>barAngel vision & philosophy</summary>
+            <p><b>Vision.</b> ${esc(site.vision)}</p><p><b>Mission.</b> ${esc(site.mission)}</p>
+            <p><b>Foundation.</b> ${esc(site.foundation)}</p><p><b>Philosophy.</b> ${esc(site.philosophy)}</p>
+          </details>
+        </section>
         <footer class="foot">© barAngel Technology · ${esc(site.tagline)}<a id="admindot2" href="admin.html" title="Admin"></a></footer>`;
-      const dot = $('#admindot2'); if (dot) { dot.id = 'admindot'; }
-      renderPosts($('#home-feed'), feed.filter(p => !String(p.tag || '').toLowerCase().includes('devotional') && p.id !== 'rhapsody-daily').slice(0, 3));
+      const dot = $('#admindot2'); if (dot) dot.id = 'admindot';
+      const learningPosts = feed.filter(p => !String(p.tag || '').toLowerCase().includes('devotional') && p.id !== 'rhapsody-daily');
+      renderPosts($('#home-feed'), learningPosts.slice(0, 4));
+      const liveMedia = $('#ba-home-live-media');
+      if (liveMedia && !liveMedia.__baHomeBound) {
+        liveMedia.__baHomeBound = true;
+        liveMedia.addEventListener('click', event => {
+          const button = event.target.closest('[data-wm-play],[data-wm-open],[data-wm-save],[data-wm-learned]');
+          if (!button) return;
+          if (button.hasAttribute('data-wm-play')) {
+            const item = (liveMedia._wmItems || [])[Number(button.dataset.wmPlay)];
+            if (item && BW.universalPlayer && typeof BW.universalPlayer.open === 'function') { event.preventDefault(); BW.universalPlayer.open(item); }
+          } else if (button.hasAttribute('data-wm-open')) {
+            event.preventDefault();
+            const url = button.dataset.wmOpen;
+            if (BW.browser && typeof BW.browser.open === 'function') BW.browser.open(url, button.dataset.wmTitle || 'Learning resource');
+            else window.open(url, '_blank', 'noopener,noreferrer');
+          } else if (button.hasAttribute('data-wm-save')) {
+            event.preventDefault();
+            try {
+              const key = 'wonder_media_saved_v1', rows = JSON.parse(localStorage.getItem(key) || '[]');
+              const url = button.dataset.wmSave, item = (liveMedia._wmItems || []).find(x => x.url === url);
+              if (item && !rows.some(x => x.url === url)) { rows.unshift({...item,savedAt:Date.now()}); localStorage.setItem(key,JSON.stringify(rows.slice(0,300))); }
+              BW.toast && BW.toast('Saved to Wonder Media Library');
+            } catch (_) { BW.toast && BW.toast('Could not save this resource'); }
+          } else if (button.hasAttribute('data-wm-learned')) {
+            event.preventDefault();
+            BW.toast && BW.toast('Open the lesson to study and mark it learned in Tube');
+          }
+        });
+      }
+      const refreshMedia = () => { if (liveMedia && window.WONDER_MEDIA_TV && typeof window.WONDER_MEDIA_TV.search === 'function') window.WONDER_MEDIA_TV.search('mechanical engineering practical tutorials workshop CAD robotics Python technology', liveMedia, 'all'); };
+      const refreshButton = $('#ba-home-refresh-media');
+      if (refreshButton) refreshButton.onclick = refreshMedia;
+      refreshMedia();
       BW.paintIcons(el);
       backendBanner();
     }

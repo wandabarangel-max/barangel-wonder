@@ -11,21 +11,34 @@ class LearningDiscoveryTests(unittest.TestCase):
         self.assertIn('data-v="tube"', index)
         self.assertIn('>Tube</button>', index)
 
-    def test_home_has_direct_course_ai_and_video_entry_points(self):
+    def test_home_is_a_compact_cinematic_learning_dashboard(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertIn('data-go="university"', app)
-        self.assertIn('data-go="university/ArtificialIntelligence"', app)
-        self.assertIn('data-go="mediahub"', app)
-        for category in (
-            "mechanical engineering machine design",
-            "automotive engine cooling",
-            "machining lathe milling CNC",
-            "welding fabrication metalworking",
-            "mechatronics robotics sensors",
-            "Python programming artificial intelligence",
+        for marker in (
+            'class="ba-cinema-home"',
+            'class="ba-home-launch"',
+            "['tube', 'film', 'Tube'",
+            "['studio', 'image', 'Studio'",
+            "['university', 'cap', 'University'",
+            "['technology', 'settings', 'Engineering'",
+            'id="home-feed"',
+            'id="ba-home-live-media"',
+            'WONDER_MEDIA_TV.search',
+            'data-go="codelab"',
+            'data-go="games"',
+            'data-go="agents"',
         ):
-            with self.subTest(category=category):
-                self.assertIn(category, app)
+            with self.subTest(marker=marker):
+                self.assertIn(marker, app)
+        self.assertNotIn("LEARNING QUICK ACCESS", app)
+        self.assertNotIn("Chat With Wonder AI", app)
+
+    def test_home_styles_and_tube_default_to_visual_learning_feed(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "barangel-cinematic-home.css").read_text(encoding="utf-8")
+        tv = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("barangel-cinematic-home.css?v=1", index)
+        self.assertIn("prefers-reduced-motion", css)
+        self.assertIn("tab('shorts');", tv)
 
     def test_ai_academy_has_a_dedicated_structured_track(self):
         university = (ROOT / "university.js").read_text(encoding="utf-8")

@@ -15,7 +15,9 @@ class MediaCourseRouteTests(unittest.TestCase):
 
     def test_home_course_pathways_shortcut_targets_course_route(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertIn('data-go="mediahub/courses"', app)
+        self.assertIn("['university', 'cap', 'University'", app)
+        self.assertIn("['tube', 'film', 'Tube'", app)
+        self.assertIn('id="home-feed"', app)
         media = (ROOT / "barangel-media-network.js").read_text(encoding="utf-8")
         self.assertIn("if(sub==='courses')showTab", media)
 

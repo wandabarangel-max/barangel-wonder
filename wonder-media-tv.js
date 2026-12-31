@@ -289,7 +289,7 @@
     root.innerHTML = '<header class="wm-hero"><div><small>BARANGEL · SHAMAYIM KNOWLEDGE NETWORK</small><h1>Wonder Media & TV</h1><p>One organised learning network for engineering, STEM, AI, craft, African innovation, documentaries, independent research and faith-based study.</p></div><div class="wm-hero-stat"><b>19+</b><span>discovery connectors</span></div></header>' +
       '<nav class="wm-tabs"><button class="on" data-wm-tab="tv">Wonder TV</button><button data-wm-tab="shorts">Shorts</button><button data-wm-tab="videos">Video library</button><button data-wm-tab="courses">Study servers</button><button data-wm-tab="agents">Course agents</button><button data-wm-tab="social">Social study</button><button data-wm-tab="saved">My media</button><button data-wm-tab="cinema">Cinema</button></nav><section id="wm-panel"></section>';
     const panel = root.querySelector('#wm-panel');
-    const state = {tab:'tv',items:[],channels:[]};
+    const state = {tab:'shorts',items:[],channels:[]};
     function tab(name) {
       state.tab = name;
       root.querySelectorAll('[data-wm-tab]').forEach(button => button.classList.toggle('on',button.dataset.wmTab === name));
@@ -398,7 +398,7 @@
       if(button){panel.querySelectorAll('[data-wm-agent]').forEach(x=>x.classList.toggle('on',x===button));}
     });
     root.querySelectorAll('[data-wm-tab]').forEach(button=>button.onclick=()=>tab(button.dataset.wmTab));
-    tab('tv');
+    tab('shorts');
   }
 
   // One Media Hub route owns both archives: the original barAngel Media Network
