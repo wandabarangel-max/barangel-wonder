@@ -403,6 +403,51 @@ def agent_control_collaborate():
         return jsonify(ok=False, error=message[:500], partial_reports=reports), 502
 
 
+def _run_free_research_agent(topic, discipline, agent_id="ba-gpu-orchestrator"):
+    """Use the existing configured free-provider router when Vercel AI Gateway is unavailable."""
+    import source_engine
+    import chat
+    rows = source_engine.quick(str(topic)[:240], MAX_RESULTS_PER_SEARCH)
+    rows = [row for row in (rows or []) if isinstance(row, dict) and str(row.get("url") or "").startswith("https://")]
+    evidence = []
+    for index, row in enumerate(rows[:MAX_RESULTS_PER_SEARCH], 1):
+        evidence.append(
+            f"[{index}] {str(row.get('title') or 'Untitled')[:220]} | "
+            f"{str(row.get('source') or 'public web')[:100]} | "
+            f"{str(row.get('url') or '')[:1200]}\n"
+            f"{str(row.get('snippet') or '')[:600]}"
+        )
+    selected = agent_engine.compose_agent(agent_id) or agent_engine.compose_agent("ba-research-intelligence")
+    name = selected.get("name", "Free GPU Orchestrator")
+    prompt = (
+        "You are " + name + " inside Wonder AI. Research the requested AI video, image and GPU resources. "
+        "Use only the supplied public search metadata for factual claims. Identify the official provider, "
+        "open-weight model options, actual free-tier limits, queue/runtime constraints, API availability, "
+        "hardware, licence, and whether a route can be integrated into Wonder. Never describe a quota-limited "
+        "demo as unlimited or a paid service as free. Return a concise evidence-led report with source links, "
+        "limitations and recommendations for human review. Do not copy full copyrighted works.\n\n"
+        "Topic: " + str(topic)[:500] + "\nPriority discipline: " + str(discipline)[:100] +
+        "\n\nPublic search metadata:\n" + ("\n\n".join(evidence) if evidence else "No search results were returned.")
+    )
+    response = chat.route_chat(
+        messages=[{"role": "user", "content": prompt}],
+        mode="research",
+        agent={"id": agent_id, "name": name,
+               "instructions": "Be evidence-led, preserve uncertainty, and do not claim untested integrations work."},
+        web=False, max_tokens=1600, temperature=0.2,
+    )
+    return {
+        "report": response.get("reply", ""),
+        "model": response.get("model"),
+        "agent_id": agent_id,
+        "agent_name": name,
+        "results": rows,
+        "search_calls": 1,
+        "source_errors": [],
+        "provider": response.get("provider"),
+    }
+
+
 @bp.get("/api/cron/agent-discovery")
 def agent_discovery_cron():
     """Scheduled, bounded research scout. It stages metadata for human review; it never publishes."""
@@ -412,15 +457,22 @@ def agent_discovery_cron():
         return jsonify(ok=False, error="Scheduled agent discovery is not configured."), 503
     if not supplied.startswith("Bearer ") or not hmac.compare_digest(supplied[7:], secret):
         return jsonify(ok=False, error="Scheduled agent authorisation failed."), 401
-    if ai is None:
-        return jsonify(ok=False, error="The optional AI agent SDK is not installed."), 503
     topic = ("Discover current open video and image generation models, public AI video demos, "
              "free or quota-limited AI creation sites, and GPU environments suitable for "
              "Wonder AI. Check model licences, real free quotas, hardware, API access, "
              "queue limits, duration limits and whether the service is actually callable. "
              "Prioritise video generation and practical engineering media.")
     try:
-        result = _run_sdk_agent(topic, "AI & Computing", None, "ba-gpu-orchestrator")
+        oidc_token = request.headers.get("x-vercel-oidc-token")
+        gateway_ready = bool(oidc_token or os.environ.get("VERCEL_OIDC_TOKEN") or
+                             os.environ.get("AI_GATEWAY_API_KEY"))
+        if ai is not None and gateway_ready:
+            try:
+                result = _run_sdk_agent(topic, "AI & Computing", oidc_token, "ba-gpu-orchestrator")
+            except Exception:
+                result = _run_free_research_agent(topic, "AI & Computing", "ba-gpu-orchestrator")
+        else:
+            result = _run_free_research_agent(topic, "AI & Computing", "ba-gpu-orchestrator")
         existing = _read_candidates()
         by_url = {str(row.get("url", "")).lower(): row for row in existing if row.get("url")}
         added = []
