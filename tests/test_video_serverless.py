@@ -43,6 +43,52 @@ class VideoServerlessTests(unittest.TestCase):
             status = vs.status(vs.start("a lion", None, exclude=("zai-video",)))
         self.assertEqual((status["provider_id"], status["status"]), ("second", "failed"))
 
+    def test_paid_provider_is_not_used_without_per_job_opt_in(self):
+        fal = {"id": "fal-h3-max-video", "name": "fal H3", "adapter": "fal_video",
+               "model": "minimax/h3-max/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {}}
+        with patch.dict(os.environ, {"FAL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret",
+                                     "ALLOW_PAID_VIDEO": ""}), \
+             patch.object(vs, "active", return_value=[fal]):
+            with self.assertRaises(vs.AllFailed):
+                vs.start("cinematic test", None, allow_paid=False)
+
+    def test_paid_provider_is_available_after_explicit_per_job_opt_in(self):
+        fal = {"id": "fal-h3-max-video", "name": "fal H3", "adapter": "fal_video",
+               "model": "minimax/h3-max/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {}}
+        with patch.dict(os.environ, {"FAL_KEY": "x", "VIDEO_JOB_SECRET": "test-secret",
+                                     "ALLOW_PAID_VIDEO": ""}), \
+             patch.object(vs, "active", return_value=[fal]), \
+             patch.object(vs, "_submit", return_value={"id": "fal-task"}), \
+             patch.object(vs, "_pack", return_value="signed-ticket") as pack:
+            result = vs.start("cinematic test", None, allow_paid=True)
+        self.assertEqual(result, "signed-ticket")
+        self.assertEqual(pack.call_args.args[0]["p"], "fal-h3-max-video")
+
+    def test_fal_h3_quality_profile_sets_requested_resolution(self):
+        rec = {"id": "fal-h3-max-video", "name": "fal H3", "adapter": "fal_video",
+               "model": "minimax/h3-max/text-to-video", "base_url": "https://queue.fal.run",
+               "key_env": "FAL_KEY", "extra": {"duration_field": "duration", "max_duration": 15}}
+        with patch.object(vs, "_json_response", return_value={
+                "status_url": "https://queue.fal.run/status/1",
+                "response_url": "https://queue.fal.run/result/1"}) as request, \
+             patch.object(vs, "_safe_poll_url", side_effect=lambda url, host: url), \
+             patch.object(vs, "key_of", return_value="test-key"):
+            vs._submit(rec, "engineering scene", None, vs.time.monotonic() + 20,
+                       10, "high")
+        self.assertEqual(request.call_args.kwargs["json"]["resolution"], "1080P")
+
+    def test_modelscope_quality_profile_increases_steps(self):
+        rec = {"id": "modelscope-video", "name": "ModelScope", "adapter": "modelscope_video",
+               "model": "Wan/T2V", "base_url": "https://api-inference.modelscope.ai",
+               "key_env": "MODELSCOPE_TOKEN", "extra": {}}
+        with patch.object(vs, "_json_response", return_value={"task_id": "ms-1"}) as request, \
+             patch.object(vs, "bearer", return_value={"Authorization": "Bearer test"}):
+            vs._submit(rec, "engineering scene", None, vs.time.monotonic() + 20,
+                       5, "high")
+        self.assertEqual(request.call_args.kwargs["json"]["steps"], 30)
+
     def test_forged_ticket_is_rejected(self):
         with patch.dict(os.environ, {"VIDEO_JOB_SECRET": "test-secret"}):
             ticket = vs._pack({"p": "zai-video", "task": {"id": "1"}, "t": int(__import__("time").time())})

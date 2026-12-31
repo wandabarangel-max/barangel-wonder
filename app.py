@@ -34,12 +34,14 @@ import agent_engine  # noqa: E402
 import llm_engine  # noqa: E402
 import blood  # noqa: E402
 import barangel_draft  # noqa: E402
+import telegram_media  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
 
 app = Flask(__name__)
 app.register_blueprint(integrations.bp)
+app.register_blueprint(telegram_media.bp)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
 
 # Always allow the two official public frontends, even when a host-specific
@@ -421,8 +423,15 @@ def api_video():
     prompt = prompt or "Animate this image with natural, cinematic motion"
     try:
         skip = d.get("exclude") if isinstance(d.get("exclude"), list) else []
+        allow_paid = bool(d.get("allow_paid"))
+        quality = str(d.get("quality") or "standard").lower()
+        if quality not in ("draft", "standard", "high"):
+            quality = "standard"
         return jsonify(ok=True, job=video.start(prompt, img, public_base(), duration,
-                                                tuple(str(x)[:60] for x in skip[:8])))
+                                                tuple(str(x)[:60] for x in skip[:8]),
+                                                allow_paid=allow_paid, quality=quality),
+                       paid_providers_allowed=allow_paid or os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes"),
+                       quality=quality)
     except apis.AllFailed as e:
         app.logger.warning("Video provider chain exhausted: %s", str(e)[:1200])
         return fail("No video provider accepted the job. Check Admin -> API Manager.", 502)

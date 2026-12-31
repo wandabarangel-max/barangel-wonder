@@ -142,6 +142,32 @@
           "synopsis": "A full NOVA documentary about engineering solutions including electric aircraft, food-waste sensing, coral-reef monitoring robots and drinking-water treatment.",
           "kind": "full_documentary",
           "availability": "full film"
+        },
+        {
+          "yt": "8-89awEEF0g",
+          "title": "Operation Space Station: High-Risk Build",
+          "note": "2025 · complete NOVA/PBS documentary · engineering the International Space Station and its high-risk construction",
+          "year": 2025,
+          "genre": "Space engineering documentary",
+          "poster": "https://i.ytimg.com/vi/8-89awEEF0g/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full NOVA documentary about the engineering and international collaboration behind the International Space Station, including the challenges of construction in orbit.",
+          "kind": "full_documentary",
+          "availability": "official publisher video",
+          "publisher": "NOVA PBS Official"
+        },
+        {
+          "yt": "yLOOfddvf84",
+          "title": "Building Stuff: Brilliant Inventions to Boost Human Abilities",
+          "note": "2024 · complete NOVA/PBS documentary · SpinLaunch, haptics, mobility and artificial vision",
+          "year": 2024,
+          "genre": "Engineering and invention documentary",
+          "poster": "https://i.ytimg.com/vi/yLOOfddvf84/hqdefault.jpg",
+          "source": "https://www.pbs.org/wgbh/nova/",
+          "synopsis": "A full documentary examining engineering projects that extend human abilities, including kinetic launch systems, haptic interfaces, assistive mobility and artificial vision.",
+          "kind": "full_documentary",
+          "availability": "official publisher video",
+          "publisher": "NOVA PBS Official"
         }
       ]
     },

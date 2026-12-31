@@ -44,6 +44,8 @@ jobs:
           node --check explore.js
           node --check learning-network.js
           node --check barangel-media-network.js
+          node --check wonder-media-tv.js
+          node --check wonder-media-experience.js
           node --check research-workspace.js
           node --check admin.js
           node --check university.js

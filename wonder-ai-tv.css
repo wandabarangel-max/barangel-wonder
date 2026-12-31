@@ -1,0 +1,30 @@
+/* Wonder AI TV, Telegram and vertical media feed additions. */
+.wm-ai-generate{padding:18px;border:1px solid rgba(218,180,92,.28);border-radius:18px;background:linear-gradient(135deg,rgba(13,29,45,.96),rgba(32,20,49,.92));margin:18px 0 28px}
+.wm-ai-generate>label{display:block;font-weight:700;margin-bottom:9px;color:#f4e6c3}
+.wm-ai-generate textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:14px;border-radius:12px;border:1px solid rgba(218,180,92,.35);background:#080f1c;color:#fff;font:inherit;line-height:1.55}
+.wm-ai-controls,.wm-ai-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.wm-ai-controls label{display:flex;gap:8px;align-items:center;color:#cfc7b5;font-size:.9rem}
+.wm-ai-controls select{padding:9px;border-radius:9px;background:#101a2b;color:#fff;border:1px solid rgba(218,180,92,.3)}
+.wm-ai-note{font-size:.84rem;line-height:1.6;color:#b8b6c1;margin:12px 0}
+.wm-ai-result{padding:12px;border:1px solid rgba(218,180,92,.28);border-radius:14px;margin-top:16px}
+.wm-ai-result video,.wm-telegram-player video{display:block;width:100%;max-height:72vh;background:#05070b;border-radius:12px;margin:12px 0}
+.wm-ai-status{padding:14px;border:1px solid rgba(218,180,92,.2);border-radius:12px;margin:18px 0;color:#e7ddc9}
+.wm-ai-status p{margin:6px 0 0;color:#b9b4c4}
+.wm-telegram-player{padding:14px;margin:12px 0 20px;border:1px solid rgba(218,180,92,.3);border-radius:14px;background:rgba(5,12,22,.9)}
+.wm-telegram-card small{display:block;color:#b9b4c4;margin-top:8px}
+.wm-tabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 2px 12px}
+.wm-tabs button{flex:0 0 auto;white-space:nowrap}
+.wm-social-feed{display:grid;gap:18px}
+.wm-social-feed .wm-card{max-width:720px;margin-inline:auto;width:100%}
+@media(max-width:640px){.wm-ai-generate{padding:13px}.wm-ai-controls{align-items:stretch;flex-direction:column}.wm-ai-controls label{justify-content:space-between}.wm-ai-controls select{max-width:62%}.wm-ai-result video,.wm-telegram-player video{max-height:60vh}}
+
+/* Snap-scrolling creator feed: one focused post per viewport segment. */
+.wm-social-feed{max-height:calc(100dvh - 245px);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:4px 4px 18px}
+.wm-social-feed .wm-card{min-height:min(70vh,760px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:normal}
+.wm-social-feed .wm-card>img{width:100%;max-height:52vh;object-fit:contain;background:#05070b;border-radius:12px}
+.wm-social-feed .wm-card-actions{margin-top:auto;padding-top:14px}
+@media(max-width:640px){.wm-social-feed{max-height:calc(100dvh - 220px)}.wm-social-feed .wm-card{min-height:68vh}}
+
+.wm-ai-image-result{display:block;max-width:100%;max-height:72vh;object-fit:contain;margin:14px auto;border-radius:12px;background:#05070b}
+
+.wm-paid-option{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:#f2dca9;font-size:.88rem;line-height:1.5}.wm-paid-option input{margin-top:3px;accent-color:#c9a227}

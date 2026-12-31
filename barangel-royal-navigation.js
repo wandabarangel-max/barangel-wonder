@@ -51,21 +51,15 @@
             // Route directly through the central router and verify the requested
             // destination remains selected. This guards against stale wrappers or
             // cached navigation handlers silently returning users to Home.
-            try {
-              if (typeof BW.go === 'function') BW.go(destination);
-              else {
-                const targetHash = '#' + destination;
-                if (location.hash !== targetHash) history.pushState(null, '', targetHash);
-                if (typeof BW.route === 'function') BW.route();
-              }
-            } catch (navigationError) {
+            // BW.go is the single source of truth: it updates the hash and renders
+            // exactly once. Re-running BW.route here caused duplicate page mounts,
+            // racing asynchronous page loaders and making navigation appear to reset.
+            if (typeof BW.go === 'function') BW.go(destination);
+            else {
               const targetHash = '#' + destination;
               if (location.hash !== targetHash) history.pushState(null, '', targetHash);
               if (typeof BW.route === 'function') BW.route();
             }
-            const targetHash = '#' + destination;
-            if (location.hash !== targetHash) history.pushState(null, '', targetHash);
-            if (typeof BW.route === 'function') BW.route();
             paintActive();
           } else if(destination) { BW.toast && BW.toast('This section is not available yet.'); }
           e.stopImmediatePropagation();
@@ -92,11 +86,14 @@
     document.body.classList.remove('ba-topbar-hidden');
     if(target==='more'){open();return;}
     if(document.getElementById('v-'+target)){
-      const targetHash='#'+target;
-      try { if(typeof BW.go==='function') BW.go(target); }
-      catch(navigationError) { /* recover below through the central route dispatcher */ }
-      if(location.hash!==targetHash)history.pushState(null,'',targetHash);
-      if(typeof BW.route==='function')BW.route();
+      // Delegate once to the central router. Calling BW.route again after
+      // BW.go mounted the page twice and raced page-specific asynchronous renders.
+      if(typeof BW.go==='function') BW.go(target);
+      else {
+        const targetHash='#'+target;
+        if(location.hash!==targetHash)history.pushState(null,'',targetHash);
+        if(typeof BW.route==='function')BW.route();
+      }
       paintActive();
     } else if(BW.toast)BW.toast('That section is not available yet.');
   },true);
