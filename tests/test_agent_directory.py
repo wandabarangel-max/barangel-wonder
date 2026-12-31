@@ -29,6 +29,16 @@ class AgentDirectoryTests(unittest.TestCase):
         self.assertIn("explicit permission", backend)
         self.assertIn("non-destructive tests", backend)
 
+    def test_agent_council_is_a_real_bounded_internal_handoff(self):
+        ui = (ROOT / "agents.js").read_text(encoding="utf-8")
+        backend = (ROOT / "agent_control.py").read_text(encoding="utf-8")
+        self.assertIn("ag-council", ui)
+        self.assertIn("/api/admin/agent-control/collaborate", ui)
+        self.assertIn("sequential_internal_agent_handoff", backend)
+        self.assertIn("@auth.admin_required", backend)
+        self.assertIn("@auth.rate(\"agent_council\", 3, 3600)", backend)
+        self.assertIn("External AI homes were not contacted", backend)
+
     def test_external_ai_homes_are_opened_as_external_links(self):
         source = (ROOT / "agents.js").read_text(encoding="utf-8")
         self.assertIn('target="_blank" rel="noopener noreferrer">Open home', source)

@@ -35,7 +35,7 @@
         <span class="badge">BARANGEL INTELLIGENCE WORKSHOP</span>
         <h1 class="gold" style="font-size:clamp(1.7rem,4vw,2.7rem);margin:8px 0">AI Network</h1>
         <p style="max-width:760px;color:#d8cbe6">Find a specialist, start a Wonder agent, or open an AI home.</p>
-        <div class="btns"><button class="btn gold" id="ag-create">Create agent</button><button class="btn" id="ag-batch">Batch Lab</button></div>
+        <div class="btns"><button class="btn gold" id="ag-create">Create agent</button><button class="btn" id="ag-batch">Batch Lab</button><button class="btn" id="ag-council">Agent Council</button></div>
       </section>
       <label class="f" for="ag-search">Find an AI or agent</label><input id="ag-search" type="search" placeholder="Search research, code, engineering, models…" autocomplete="off">
       <h2>barAngel agents</h2>
@@ -54,6 +54,8 @@
       const del = e.target.closest('[data-agent-delete]');
       if (del) { save(load().filter(x => x.id !== del.dataset.agentDelete)); render(root); BW.toast('Agent removed from this browser'); return; }
       if (e.target.closest('#ag-create')) return createForm(root);
+      if (e.target.closest('#ag-council')) return councilForm(root);
+      if (e.target.closest('#ag-run-council')) return runCouncil(root);
       if (e.target.closest('#ag-batch')) return batchForm(root);
       if (e.target.closest('#ag-save')) return saveForm(root);
       if (e.target.closest('#ag-run-batch')) return runBatch(root);
@@ -77,6 +79,48 @@
       if(heading&&heading.tagName==='H2')heading.hidden=!!q&&!visible;
       group.hidden=!!q&&!visible;
     });
+  }
+  function councilForm(root) {
+    $('#ag-workspace',root).innerHTML = `
+      <section class="card" style="margin-top:16px">
+        <h2 style="margin-top:0">Wonder Agent Council</h2>
+        <p class="mut">Run up to three internal specialist agents in sequence. Each specialist receives the previous report and adds research, engineering or quality review. This uses Wonder's configured AI Gateway; external AI websites are not silently contacted.</p>
+        <label class="f">Mission or question</label><textarea id="ag-council-topic" rows="4" maxlength="500" placeholder="Research and design a low-cost solar water pumping system for a rural workshop…"></textarea>
+        <label class="f">Discipline</label><input id="ag-council-discipline" maxlength="100" value="Engineering & STEM">
+        <label class="f">Specialists (choose up to three)</label>
+        <select id="ag-council-agents" multiple size="6" class="f">
+          <option value="ba-research-intelligence" selected>Research Intelligence</option>
+          <option value="ba-engineering" selected>Engineering Architect</option>
+          <option value="ba-quality-reviewer" selected>Evidence & Quality Reviewer</option>
+          <option value="ba-african-innovation">African Innovation Scout</option>
+          <option value="ba-video-discovery">Open Video Discovery</option>
+          <option value="ba-defensive-security">Defensive Security Engineer</option>
+        </select>
+        <div class="btns"><button class="btn gold" id="ag-run-council">Run council</button></div>
+        <div id="ag-council-state" class="mut" role="status"></div><div id="ag-council-results"></div>
+      </section>`;
+  }
+  async function runCouncil(root) {
+    const topic = $('#ag-council-topic',root).value.trim();
+    const discipline = $('#ag-council-discipline',root).value.trim();
+    const agent_ids = Array.from($('#ag-council-agents',root).selectedOptions).map(x=>x.value).slice(0,3);
+    if (topic.length < 3) return BW.toast('Enter a research topic first.');
+    if (!agent_ids.length) return BW.toast('Choose at least one specialist.');
+    const button = $('#ag-run-council',root), state = $('#ag-council-state',root), output = $('#ag-council-results',root);
+    button.disabled = true; state.textContent = 'Starting the internal agent hand-offs…'; output.innerHTML = '';
+    try {
+      const result = await BW.api('/api/admin/agent-control/collaborate',{method:'POST',body:{topic,discipline,agent_ids},timeout:600000});
+      if (!result.ok) throw new Error(result.error || 'Agent council did not complete.');
+      (result.reports || []).forEach((report,index)=>{
+        output.insertAdjacentHTML('beforeend',`<article class="card"><span class="badge">SPECIALIST ${index+1}</span><h3>${esc(report.agent_name)}</h3><div class="md">${BW.md(report.report || '')}</div><small class="mut">${Number(report.search_calls||0)} public searches · ${esc(report.model||'Wonder model')}</small></article>`);
+      });
+      if (result.sources && result.sources.length) {
+        output.insertAdjacentHTML('beforeend','<article class="card"><h3>Sources collected</h3><ul>'+result.sources.slice(0,24).map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title||x.url)+'</a></li>').join('')+'</ul></article>');
+      }
+      state.textContent = 'Council completed. '+(result.reports||[]).length+' internal specialist hand-offs; sources are ready for review.';
+    } catch (error) {
+      state.textContent = 'Council unavailable: '+(BW.explain?BW.explain(error):error.message);
+    } finally { button.disabled = false; }
   }
   function createForm(root) {
     $('#ag-workspace', root).innerHTML = `
