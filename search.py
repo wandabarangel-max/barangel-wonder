@@ -25,6 +25,8 @@ from wonder_resource_engine import (
     run,
     skillscommons,
     tiktok,
+    telegram,
+    social,
     vimeo,
     wikipedia,
     wikiversity,
