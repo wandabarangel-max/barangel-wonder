@@ -347,7 +347,7 @@ def _run(jid, prompt, image, public_base):
     job["public_base"] = public_base.rstrip("/")
     job["status"] = "running"
     cands = _ordered_candidates(apis.rank_candidates([r for r in active("video") if not image or r["adapter"] in I2V_ADAPTERS]), job.get("duration", 5))
-    allow_paid = os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
+    allow_paid = bool(job.get("allow_paid")) or os.environ.get("ALLOW_PAID_VIDEO", "").strip().lower() in ("1", "true", "yes")
     if not allow_paid:
         cands = [r for r in cands if r.get("id") in
                  {"kaggle-wan-worker", "colab-wan-worker", "hf-ltx-video-distilled", "hf-zerogpu-t2v", "hf-latte-zerogpu", "zai-video"}]
@@ -384,16 +384,16 @@ def _run(jid, prompt, image, public_base):
                "and supports the selected text-to-video or image-to-video mode."))
 
 
-def start(prompt, image, public_base, duration=5, exclude=()):
+def start(prompt, image, public_base, duration=5, exclude=(), allow_paid=False):
     duration = max(3, min(int(duration or 5), 45))
     if os.environ.get("VERCEL"):
-        return video_serverless.start(prompt, image, public_base, duration, exclude)
+        return video_serverless.start(prompt, image, public_base, duration, exclude, allow_paid)
     now = time.time()
     for k in [k for k, v in JOBS.items() if now - v["created"] > 7200]:
         JOBS.pop(k, None)
     jid = uuid.uuid4().hex[:12]
     JOBS[jid] = {"id": jid, "status": "queued", "created": now, "provider": "", "tried": [],
-                 "url": None, "error": None, "duration": duration}
+                 "url": None, "error": None, "duration": duration, "allow_paid": bool(allow_paid)}
     threading.Thread(target=_run, args=(jid, prompt, image, public_base), daemon=True).start()
     return jid
 
