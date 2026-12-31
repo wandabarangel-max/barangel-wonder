@@ -37,3 +37,6 @@
 .wm-course-search{margin-top:10px;border:1px solid #8b713b;border-radius:999px;padding:8px 12px;background:#1b2431;color:#f2d78c;font-size:.75rem}
 @media(max-width:760px){.wm-tv-layout{grid-template-columns:1fr}.wm-tv-list{order:2}.wm-channel-list{max-height:260px;grid-template-columns:repeat(2,minmax(0,1fr))}.wm-hero-stat{min-width:100px}.wm-search{flex-direction:column}.wm-search input{width:100%}}
 @media(max-width:430px){.wm-channel-list{grid-template-columns:1fr}.wm-card-actions .wm-btn{flex:1 1 auto}.wm-tabs button{padding:8px 11px}}
+
+/* Dedicated Tube destination: keep the navigation usable on narrow screens. */
+#nav{overflow-x:auto;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}#nav button{min-width:0;flex:1 0 0;white-space:nowrap}@media(max-width:520px){#nav button{font-size:10px;padding-left:3px;padding-right:3px}#nav button span{display:block;margin:0 auto 2px}}
