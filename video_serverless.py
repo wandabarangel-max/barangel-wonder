@@ -108,7 +108,7 @@ def _gradio_upload(base, image, headers, timeout):
     return {"path": str(paths[0]), "meta": {"_type": "gradio.FileData"}}
 
 
-def _submit(rec, prompt, image, deadline, duration=5):
+def _submit(rec, prompt, image, deadline, duration=5, quality="standard"):
     """Start a provider task and return only the provider's task identifier/URLs."""
     kind, base, extra = rec["adapter"], resolve_base(rec), rec.get("extra") or {}
     timeout = max(3, min(12, deadline - time.monotonic()))
@@ -133,9 +133,10 @@ def _submit(rec, prompt, image, deadline, duration=5):
             headers["Authorization"] = "Bearer " + token
         frame = _gradio_upload(base, image, headers, timeout) if image else None
         duration_s = max(0.3, min(float(duration or 2), float(extra.get("max_duration") or 8)))
+        quality_steps = {"draft": 6, "standard": 9, "high": 12}.get(str(quality), 9)
         data = [prompt, str(extra.get("negative_prompt") or ""), frame, None,
                 int(extra.get("height") or 512), int(extra.get("width") or 704),
-                "image-to-video" if frame else "text-to-video", duration_s, 9, 42, True, 1.0, False]
+                "image-to-video" if frame else "text-to-video", duration_s, quality_steps, 42, True, 1.0, False]
         api_name = "image_to_video" if frame else str(extra.get("api_name") or "text_to_video")
         response = http("POST", base + "/gradio_api/call/" + api_name,
                         headers=headers, json={"data": data}, timeout=timeout, allow_redirects=False)
@@ -190,6 +191,8 @@ def _submit(rec, prompt, image, deadline, duration=5):
                       "prompt_expansion_mode", "enable_safety_checker"):
             if field in extra:
                 body[field] = extra[field]
+        if rec.get("id") == "fal-h3-max-video":
+            body["resolution"] = {"draft": "480P", "standard": "768P", "high": "1080P"}.get(str(quality), "768P")
         j = _json_response("POST", f"{base}/{model}", headers={"Authorization": "Key " + key_of(rec)},
                            json=body, timeout=timeout)
         status_url = _safe_poll_url(j.get("status_url"), "queue.fal.run")
@@ -221,7 +224,7 @@ def _submit(rec, prompt, image, deadline, duration=5):
             raise ProviderError("No ModelScope image-to-video model is configured.")
         body = {"model": model, "prompt": prompt, "size": str(extra.get("size") or "768x1280"),
                 "duration": max(2, min(int(duration or extra.get("duration", 3)), 8)),
-                "steps": max(8, min(int(extra.get("steps", 20)), 30)),
+                "steps": {"draft": 12, "standard": 20, "high": 30}.get(str(quality), 20),
                 "guidance": float(extra.get("guidance", 7.0))}
         if image:
             body["media"] = [{"type": "image", "url": image}]
@@ -244,7 +247,7 @@ def _ordered_candidates(records, duration):
     return records
 
 
-def start(prompt, image, public_base="", duration=5, exclude=(), allow_paid=False):
+def start(prompt, image, public_base="", duration=5, exclude=(), allow_paid=False, quality="standard"):
     duration = max(3, min(int(duration or 5), 45))
     errors = []
     candidates = active("video")
@@ -278,7 +281,7 @@ def start(prompt, image, public_base="", duration=5, exclude=(), allow_paid=Fals
             if image and rec.get("adapter") != "hf_ltx_video":
                 hosted = hosted or _image_url(image, public_base)
                 reference = hosted
-            task = _submit(rec, prompt, reference, deadline, duration)
+            task = _submit(rec, prompt, reference, deadline, duration, quality)
             return _pack({"p": rec["id"], "task": task, "t": int(time.time())})
         except Exception as e:
             note(rec, False, e)
