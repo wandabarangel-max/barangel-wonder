@@ -451,7 +451,20 @@ def site_search(q, domain, source, n=6, platform=None):
         item["kind"] = "social" if platform in ("instagram", "tiktok") else "video" if platform else "resource"
         if platform:
             item["platform"] = platform
-            item["playback"] = "Open on original platform; embed and sign-in availability are controlled by the publisher."
+            item["playback"] = "Official publisher embed when available; otherwise open the original public post. Sign-in, regional and embed restrictions remain controlled by the publisher."
+            post_url = str(item.get("url") or "")
+            if platform == "instagram":
+                match = re.search(r"instagram\\.com/(p|reel|tv)/([A-Za-z0-9_-]+)", post_url)
+                if match:
+                    item["embed_url"] = "https://www.instagram.com/" + match.group(1) + "/" + match.group(2) + "/embed/"
+            elif platform == "tiktok":
+                match = re.search(r"tiktok\\.com/@[^/]+/video/(\\d+)", post_url)
+                if match:
+                    item["embed_url"] = "https://www.tiktok.com/embed/v2/" + match.group(1)
+            elif platform == "telegram":
+                match = re.search(r"(?:t\\.me|telegram\\.me)/(?:s/)?([A-Za-z0-9_]+)/([0-9]+)", post_url)
+                if match:
+                    item["embed_url"] = "https://t.me/" + match.group(1) + "/" + match.group(2) + "?embed=1&mode=tme"
         out.append(item)
     if not out and platform:
         search_urls = {
@@ -633,7 +646,30 @@ def instagram(q, n=5):
 
 
 def tiktok(q, n=5):
-    return site_search(q, "tiktok.com", "tiktok", n, platform="tiktok")
+    return site_search(q + " educational tutorial engineering science technology lesson", "tiktok.com", "tiktok", n, platform="tiktok")
+
+
+def telegram(q, n=8):
+    """Search indexed posts from public Telegram channels only; never join private chats."""
+    query = q + " education tutorial engineering science technology learning lecture workshop"
+    return site_search(query, "t.me/s", "telegram", n, platform="telegram")
+
+
+def social(q, n=18):
+    """Federate public, indexed education posts from TikTok, Instagram and Telegram."""
+    sources = {"tiktok": tiktok, "instagram": instagram, "telegram": telegram}
+    rows = []
+    with cf.ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(fn, q, max(2, min(int(n // 3) + 2, 8))): name
+                   for name, fn in sources.items()}
+        for future in cf.as_completed(futures):
+            try:
+                rows.extend(future.result() or [])
+            except Exception:
+                continue
+    rows = _dedupe(rows)
+    rows.sort(key=lambda item: _score(item, q), reverse=True)
+    return rows[:n]
 
 
 def oer(q, n=8):
@@ -716,8 +752,16 @@ def _score(item, query):
     score = sum(5 if term in title else 2 if term in body else 0 for term in terms)
     if item.get("owner_approved"):
         score += 3
-    if item.get("kind") in ("video", "course", "research"):
+    if item.get("kind") in ("video", "course", "research", "social"):
         score += 1
+    if item.get("platform") in ("instagram", "tiktok", "telegram"):
+        education = ("education", "educational", "tutorial", "lesson", "course", "lecture",
+                     "engineering", "science", "technology", "workshop", "learning", "project",
+                     "robotics", "mechanical", "python", "fabrication", "manufacturing")
+        if any(term in (title + " " + body) for term in education):
+            score += 5
+        if any(term in (title + " " + body) for term in ("giveaway", "casino", "betting", "adult", "dating")):
+            score -= 12
     if item.get("open_access"):
         score += 2
     return score
@@ -752,7 +796,7 @@ SOURCES = {
     "crossref": crossref, "doaj": doaj, "wikiversity": wikiversity,
     "archive": archive, "archive_video": archive_videos, "peertube": peertube,
     "video": youtube, "vimeo": vimeo, "dailymotion": dailymotion,
-    "instagram": instagram, "tiktok": tiktok, "oer": oer,
+    "instagram": instagram, "tiktok": tiktok, "telegram": telegram, "social": social, "oer": oer,
     "skillscommons": skillscommons, "nasa": nasa, "images": image_search,
     "github": github_ai, "huggingface": huggingface_models, "ollama": ollama_models,
 }
