@@ -1,65 +1,61 @@
-# barAngel Wonder AI — Android
+# Wonder AI by barAngel — Android
 
-The Android app packages the current website frontend as local app assets inside a Capacitor shell. This keeps the same feature set and shared backend rather than maintaining a separate, reduced mobile website.
+## Product rule
+
+The Android application packages the **complete existing Wonder AI website** as local app assets inside a Capacitor Android shell. It must retain the original homepage, visual identity, routes, departments, media, course content, chat workspace and navigation. Do not replace the website with a reduced native dashboard.
+
+The native bridge adds Android capabilities to the existing experience. Native Kotlin/Rust/C++ modules are added behind this experience as integrations; they must not replace or hide the original website UI.
+
+## What the app bundles
+
+- The root `index.html` and its referenced JavaScript, CSS, fonts, icons and images.
+- Existing University, Technology, Engineering, AI Lab, Kingdom, SHAMAYIM, Cinematic/Digital Universe, media and library pages.
+- Local JSON course/catalogue data and locally available learning resources.
+- The bundled Three.js runtime and existing 3D experiences.
+- A native media manifest for local image/video gallery indexing.
+
+The sync script copies the current repository web experience into `mobile/www` at build time. This avoids maintaining a separate, reduced Android website.
+
+## Native Android capabilities
+
+- Connectivity status and network-change events.
+- Android file saving and sharing through the system share sheet.
+- Native media library and user-owned file import.
+- Device information and Device Laboratory entry points.
+- External HTTPS links opened in a system browser tab.
+- Android back-button and Supabase authentication deep-link handling.
+- Bundled Three.js and local media indexing.
 
 ## Online and offline behaviour
 
-Works offline after installation:
-- App shell, navigation, styles, scripts, icons and bundled JSON catalogues.
-- Locally stored chat history, study progress, flashcards, saved references, projects and interactive-world progress, where the existing feature stores those records in IndexedDB or localStorage.
-- The interactive 3D workshop using the bundled Three.js runtime.
-- Previously downloaded or locally stored work.
+Available offline after installation: the bundled app shell, local pages/assets/catalogues, local browser storage, downloaded files and content already stored on the device.
 
-Requires internet:
-- Wonder AI model responses, image/video generation, hosted agents and research APIs.
-- Supabase authentication, cloud backup/synchronisation and storage.
-- YouTube, TikTok, Instagram, external browser websites and remote video streams.
-- Online catalogue refreshes, web search, remote courses and hosted simulation tools.
-- The browser-based Python runtime on first use, because Pyodide is loaded from its upstream CDN.
+Requires connectivity: hosted AI/model APIs, image/video generation, cloud agents, Supabase cloud sync/auth, online research and search, external video platforms and remote media streams.
 
-Offline changes remain on the device. When connectivity returns, the existing Supabase client retries synchronisation. The client merges cloud-only and device-only records and prefers the newer timestamp when the same IndexedDB record exists on both. Do not clear app storage if you want to preserve offline work.
-
-The Android build intentionally does not register the website service worker. Its app shell is bundled locally by Capacitor; this avoids depending on a service-worker cache to start the native app. The PWA service worker remains enabled for the website and browser-installed PWA.
-
-## Native integration
-
-- Browser: external HTTPS links open in an Android system browser tab; embedded YouTube playback remains embedded in Wonder.
-- Network: native connectivity status is shown in the app.
-- Files: generated/downloaded files are written to the app Documents area and can be shared through Android's native share sheet.
-- 3D: Three.js is bundled locally for the interactive workshop.
-- Existing WebGL/canvas, IndexedDB and localStorage functionality remains in the app WebView.
-
-## Shared services
-
-- API: the existing Vercel deployment and routes configured in root config.js.
-- Identity and cross-device data: the existing Supabase project, bundled Supabase JavaScript SDK, public publishable key, auth and RLS-protected tables.
-- Windows/Linux: existing Electron app and desktop installer workflow remain independent and unchanged.
-- Cloudflare is not part of the active Android or website runtime.
-
-No Supabase service-role key or provider secret is shipped in the Android app. The Android magic-link callback is com.barangel.wonderai://auth/callback; add this exact value to Supabase Dashboard → Authentication → URL Configuration → Additional Redirect URLs before testing email sign-in. The website continues to use its own HTTPS redirect.
+Offline-first records must not be discarded when connectivity returns. Do not clear app storage as a routine repair.
 
 ## Build locally
 
-Requirements: Node.js 24+, Android Studio, Android SDK, and an Android device or emulator.
+Requirements: Node.js 24+, Java 21, Android Studio/SDK, Android NDK as needed by native modules.
 
-From the repository root:
+```bash
+cd mobile
+npm install
+npm run sync:web
+npm run audit:web
+npx cap add android
+node scripts/configure-android.mjs
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
 
-    cd mobile
-    npm install
-    npm run sync:web
-    npm run audit:web
-    npx cap add android
-    node scripts/configure-android.mjs
-    npx cap sync android
-    npx cap open android
+The debug APK is written to `mobile/android/app/build/outputs/apk/debug/`.
 
-Build a debug APK in Android Studio or run:
+## Release and testing
 
-    cd android
-    ./gradlew assembleDebug
+GitHub Actions builds debug APK, release APK and AAB, verifies the package identity and publishes downloadable build artifacts for trusted branch pushes. A release artifact is not considered device-verified until it has been installed and exercised on a physical Android phone.
 
-The APK is written to mobile/android/app/build/outputs/apk/debug/.
+## Device-specific note
 
-## Release signing
-
-CI produces a debug APK and unsigned release APK/AAB. A distributable Play Store release needs an Android upload key stored as protected GitHub Actions secrets and a signing step. No signing credentials are committed by this project.
+The intended first device test is the user's Infinix X6515. The build must detect supported ABIs and available memory before enabling local GGUF inference. Do not promise offline model compatibility until the exact device ABI, model checksum, memory headroom and inference path have been tested.

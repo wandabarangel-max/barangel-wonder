@@ -50,6 +50,33 @@ for (const file of required) {
   if (!info?.isFile()) throw new Error('Required web asset missing from Android bundle: ' + file);
 }
 
+
+const mediaExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.svg', '.mp4', '.webm', '.mov']);
+const mediaManifest = [];
+async function collectBundledMedia(directory, prefix = '') {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const absolute = path.join(directory, entry.name);
+    const relative = path.posix.join(prefix, entry.name);
+    if (entry.isDirectory()) {
+      await collectBundledMedia(absolute, relative);
+      continue;
+    }
+    if (!entry.isFile() || !mediaExtensions.has(path.extname(entry.name).toLowerCase())) continue;
+    const info = await stat(absolute);
+    mediaManifest.push({
+      path: relative.split(path.sep).join('/'),
+      name: entry.name,
+      bytes: info.size,
+      type: ['.mp4', '.webm', '.mov'].includes(path.extname(entry.name).toLowerCase()) ? 'video' : 'image'
+    });
+  }
+}
+await collectBundledMedia(webDir);
+mediaManifest.sort((a, b) => a.name.localeCompare(b.name));
+await writeFile(path.join(webDir, 'native-media-manifest.json'), JSON.stringify(mediaManifest), 'utf8');
+console.log('Indexed ' + mediaManifest.length + ' bundled image/video assets for the Android gallery.');
+
 const htmlPath = path.join(webDir, 'index.html');
 let html = await readFile(htmlPath, 'utf8');
 // Native bridge runs before the app scripts so it can provide local plugins and

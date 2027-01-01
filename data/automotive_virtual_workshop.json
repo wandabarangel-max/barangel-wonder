@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "title": "Automotive Systems Virtual Workshop",
+  "description": "A staged, visual-first automotive engineering pathway for understanding, disassembling, inspecting, diagnosing, repairing, rebuilding and testing vehicle systems. Simulated values are educational models, not workshop specifications.",
+  "learning_modes": [
+    "Animated component explainers",
+    "Interactive exploded-view assembly",
+    "Fault diagnosis scenarios",
+    "Guided repair procedures",
+    "System tests and measurement",
+    "3D/CAD design projects",
+    "Video and image reference shelves"
+  ],
+  "modules": [
+    {
+      "id": "vehicle-architecture",
+      "title": "Vehicle anatomy and architecture",
+      "systems": [
+        "Chassis and body",
+        "Engine or traction motor",
+        "Transmission and final drive",
+        "Steering and suspension",
+        "Braking system",
+        "Electrical and electronic systems",
+        "Cooling, lubrication and fuel/energy"
+      ],
+      "outcome": "Trace energy, force, control and heat flows through a complete vehicle.",
+      "visual": "Interactive vehicle cutaway with selectable systems."
+    },
+    {
+      "id": "engine",
+      "title": "Engine: part-by-part study and rebuild",
+      "systems": [
+        "Cylinder block and liners",
+        "Cylinder head and valves",
+        "Piston, rings and connecting rod",
+        "Crankshaft and bearings",
+        "Camshaft and timing drive",
+        "Oil pump and lubrication circuit",
+        "Cooling jacket, pump and radiator",
+        "Intake, exhaust and fuel/ignition"
+      ],
+      "outcome": "Disassemble in a safe sequence, inspect wear and damage, measure clearances against a specific service manual, rebuild and verify operation.",
+      "visual": "Exploded engine assembly, animated four-stroke cycle and lubrication/cooling flow."
+    },
+    {
+      "id": "transmission",
+      "title": "Clutch, gearbox and driveline",
+      "systems": [
+        "Clutch and flywheel",
+        "Gearsets and synchronisers",
+        "Bearings and shafts",
+        "Differential",
+        "CV joints and driveshafts"
+      ],
+      "outcome": "Understand torque paths, gear ratios, losses, wear patterns and post-repair checks.",
+      "visual": "Animated torque path and exploded gearbox."
+    },
+    {
+      "id": "suspension-steering",
+      "title": "Steering, suspension and wheels",
+      "systems": [
+        "Control arms and ball joints",
+        "Springs and dampers",
+        "Steering rack and linkage",
+        "Wheel bearings",
+        "Tyres and alignment"
+      ],
+      "outcome": "Inspect play, wear, alignment and dynamic behaviour.",
+      "visual": "Suspension kinematics and steering geometry animation."
+    },
+    {
+      "id": "brakes",
+      "title": "Brake systems and safety",
+      "systems": [
+        "Master cylinder",
+        "Brake booster",
+        "Hydraulic lines",
+        "Callipers and pads",
+        "Discs and drums",
+        "ABS sensors and control"
+      ],
+      "outcome": "Trace hydraulic pressure, inspect components and perform a safe simulated brake test.",
+      "visual": "Hydraulic circuit cutaway and pressure animation."
+    },
+    {
+      "id": "electrical",
+      "title": "Automotive electrical and electronics",
+      "systems": [
+        "Battery and charging",
+        "Starter circuit",
+        "Alternator",
+        "Fuses and relays",
+        "Sensors and actuators",
+        "ECU and CAN concepts"
+      ],
+      "outcome": "Read wiring diagrams, measure voltage/current, diagnose open circuits, shorts and charging faults.",
+      "visual": "Interactive wiring diagram and circuit fault injection."
+    },
+    {
+      "id": "diagnostics",
+      "title": "Fault diagnosis and repair",
+      "systems": [
+        "No-start",
+        "Overheating",
+        "Low oil pressure",
+        "Misfire and rough running",
+        "Charging failure",
+        "Brake vibration",
+        "Transmission noise"
+      ],
+      "outcome": "Use symptom → hypothesis → test → evidence → root cause → repair → verification.",
+      "visual": "Branching fault trees, scan data and virtual multimeter."
+    },
+    {
+      "id": "testing",
+      "title": "Workshop testing and quality control",
+      "systems": [
+        "Compression and leak-down concepts",
+        "Cooling pressure test",
+        "Charging and starter test",
+        "Brake inspection",
+        "Road-test planning",
+        "Post-repair quality checks"
+      ],
+      "outcome": "Record baseline, test conditions, measured results, limits from service data and final verification.",
+      "visual": "Instrument panels, test graphs and fault replay."
+    }
+  ],
+  "generator_project": {
+    "id": "generator-from-scratch",
+    "title": "Design an electrical generator from first principles",
+    "stages": [
+      "Energy source and mechanical input",
+      "Rotor/stator architecture",
+      "Magnetic field and flux path",
+      "Coil turns, conductor and winding layout",
+      "Poles, speed and output frequency",
+      "Core and copper losses",
+      "Bearings, shaft, frame and cooling",
+      "Rectification, regulation and protection",
+      "CAD assembly and electromagnetic/thermal simulation",
+      "Prototype plan, measurement and load testing"
+    ],
+    "equation": "f = P × n / 120",
+    "equation_note": "For a synchronous machine, f is electrical frequency in hertz, P is the number of magnetic poles and n is rotor speed in revolutions per minute. Voltage also depends on flux, winding turns, winding factor and frequency; it cannot be accurately predicted from speed alone.",
+    "visual": "Animated magnetic flux, rotating rotor, induced coil voltage, rectifier and load-flow diagrams."
+  },
+  "diagnostic_scenarios": [
+    {
+      "id": "overheat",
+      "fault": "Engine overheating",
+      "symptoms": [
+        "Temperature rises above normal",
+        "Coolant loss or poor circulation",
+        "Possible steam or warning indicator"
+      ],
+      "tests": [
+        "Check coolant level only when cold",
+        "Inspect for visible leaks",
+        "Check fan command and operation in the simulation",
+        "Compare thermostat, pump and radiator flow"
+      ],
+      "possible_causes": [
+        "Coolant leak",
+        "Thermostat stuck closed",
+        "Cooling fan fault",
+        "Water-pump or radiator restriction"
+      ],
+      "verification": "Simulated temperature stabilises under defined test conditions."
+    },
+    {
+      "id": "no-start",
+      "fault": "Engine cranks but does not start",
+      "symptoms": [
+        "Starter turns engine",
+        "Engine does not run"
+      ],
+      "tests": [
+        "Check battery voltage and cranking speed",
+        "Check fuel delivery evidence",
+        "Check spark or injection command as appropriate",
+        "Check compression and timing evidence"
+      ],
+      "possible_causes": [
+        "Fuel delivery fault",
+        "Ignition fault",
+        "Sensor or ECU input fault",
+        "Low compression or timing fault"
+      ],
+      "verification": "Engine starts and measured operating values return to specified ranges."
+    },
+    {
+      "id": "charge",
+      "fault": "Battery not charging",
+      "symptoms": [
+        "Battery warning",
+        "Low system voltage while running"
+      ],
+      "tests": [
+        "Inspect belt and connections",
+        "Measure battery voltage at rest and running",
+        "Check alternator output and wiring drop"
+      ],
+      "possible_causes": [
+        "Alternator fault",
+        "Drive belt fault",
+        "Loose/corroded connection",
+        "Regulator or wiring fault"
+      ],
+      "verification": "Charging output meets the vehicle service specification."
+    }
+  ],
+  "media_searches": [
+    {
+      "title": "Automotive engine exploded-view references",
+      "url": "https://commons.wikimedia.org/w/index.php?search=automotive+engine+exploded+view&title=Special:MediaSearch&type=image",
+      "kind": "Wikimedia Commons"
+    },
+    {
+      "title": "Vehicle repair and engineering demonstrations",
+      "url": "https://www.youtube.com/results?search_query=automotive+engineering+engine+rebuild+educational",
+      "kind": "YouTube search"
+    },
+    {
+      "title": "Generator design and electromagnetic induction",
+      "url": "https://www.youtube.com/results?search_query=electrical+generator+design+electromagnetic+induction+educational",
+      "kind": "YouTube search"
+    },
+    {
+      "title": "Automotive service training diagrams",
+      "url": "https://commons.wikimedia.org/w/index.php?search=automotive+service+diagram&title=Special:MediaSearch&type=image",
+      "kind": "Wikimedia Commons"
+    }
+  ]
+}
