@@ -13,7 +13,7 @@
     <section class="wt-shell wt-browser-shell">
       <header class="wt-head"><div><span class="badge">BARANGEL INTELLIGENT BROWSER</span><h2>Wonder Search & Browser</h2><p>Ask in ordinary language. Wonder interprets the topic, searches public sources and connects findings to barAngel learning and engineering.</p></div><span class="wt-state">LIVE SEARCH</span></header>
       <form id="wt-browser-form" class="wt-command"><span>find&gt;</span><input id="wt-browser-input" type="search" autocomplete="off" placeholder="Search the world… ask a question or describe what you need"><button class="btn gold">Search</button></form>
-      <div class="wt-browser-tools"><label for="wt-browser-mode">Engine</label><select id="wt-browser-mode"><option value="all">Super Search · all indexes</option><option value="web">Web Search</option><option value="papers">Research Search</option><option value="video">Video Search</option><option value="github">Code & Projects</option><option value="huggingface">AI Models</option><option value="oer">Courses & Learning</option><option value="ai">AI Research Search</option></select><span id="wt-search-status">Natural-language query understanding ready</span></div>
+      <div class="wt-browser-tools"><label for="wt-browser-mode">Engine</label><select id="wt-browser-mode"><option value="all">Super Search · all resource types</option><option value="web">Websites & web pages</option><option value="videos">Videos · multiple platforms</option><option value="images">Images & diagrams</option><option value="pdf">PDFs & documents</option><option value="papers">Research papers</option><option value="github">Apps, code & projects</option><option value="huggingface">AI models</option><option value="ollama">Local AI models</option><option value="oer">Courses & learning</option><option value="ai">AI research agent</option></select><span id="wt-search-status">Natural-language query understanding ready</span></div>
       <div class="wt-shortcuts"><button type="button" data-wbcmd="mechanical engineering design resources">Mechanical engineering</button><button type="button" data-wbcmd="thermodynamics heat transfer practical lessons">Thermodynamics</button><button type="button" data-wbcmd="robotics AI open source projects">AI & robotics</button><button type="button" data-wbcmd="African engineering innovation water energy agriculture">African innovation</button><button type="button" data-wbclear>Clear</button></div>
       <div id="wt-browser-output" class="wt-output wt-browser-output" aria-live="polite"><div class="wt-line wt-system">Super Search is ready. Enter a word, sentence or detailed question. Wonder extracts key concepts, expands engineering synonyms and searches the selected indexes.</div></div>
       <section class="wt-webdesk" aria-label="Wonder in-site browser"><div class="wt-webdesk-top"><b>WONDER WEB WINDOWS</b><div class="wt-webdesk-actions"><button type="button" data-wb-home>Home</button><button type="button" data-wb-external>Open external browser</button></div></div><div class="wt-window-tabs" id="wt-window-tabs"><span class="wt-window-empty">No pages open yet. Choose “Open inside Wonder” on a search result.</span></div><form id="wt-address-form" class="wt-address"><span>https://</span><input id="wt-address" type="url" placeholder="Enter a public HTTPS website address"><button class="btn sm">Go</button></form><div class="wt-window-stage" id="wt-window-stage"><div class="wt-window-welcome"><b>Wonder Browser Window</b><p>Open public websites here as in-site windows. Some sites block embedding; use Open in external browser when that happens.</p></div></div></section>
@@ -44,6 +44,25 @@
     const expansions=[];for(const [pattern,words] of TOPIC_TERMS){if(pattern.test(clean)){for(const word of words)if(!expansions.includes(word))expansions.push(word);}}
     const focused=terms.slice(0,12).join(' ');
     return {query:clean,keywords:focused||clean,expansions:expansions.slice(0,8)};
+  }
+  function buildSearchCode(parsed,mode){
+    const phrase=String(parsed.query||'').trim().replace(/[<>]/g,' ').replace(/\s+/g,' ');
+    const tokens=(phrase.toLowerCase().match(/[a-z0-9][a-z0-9+.#-]*/g)||[]).filter(t=>t.length>1&&!STOPWORDS.has(t));
+    const unique=[...new Set(tokens)].slice(0,14);
+    const related=(parsed.expansions||[]).slice(0,5);
+    const core=unique.join(' ');
+    const expanded=[core,...related].filter(Boolean).join(' ');
+    const rules={pdf:{src:'web',query:expanded+' filetype:pdf'},documents:{src:'archive',query:expanded+' (book OR manual OR document OR pdf)'},web:{src:'web',query:expanded},videos:{src:'videos',query:expanded+' tutorial documentary lecture'},images:{src:'images',query:expanded},ai:{src:'huggingface',query:expanded+' model'},apps:{src:'github',query:expanded+' application software'},all:{src:'all',query:expanded}};
+    const chosen=rules[mode]||{src:mode,query:expanded};
+    return { ...chosen, code:{tokens:unique,related_terms:related,source_index:chosen.src,query:chosen.query,filters:mode==='pdf'?['PDF filetype']:mode==='videos'?['video platforms']:mode==='images'?['image catalogues']:[]} };
+  }
+  function resourceCard(r){
+    const url=String(r.url||'');let thumb=String(r.thumb||r.image_url||'');
+    if(!/^https:\/\//i.test(thumb))thumb='';
+    const kind=String(r.kind||'resource').toLowerCase();
+    const media=thumb?'<a class="wt-media-preview" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="'+esc(thumb)+'" alt="'+esc(r.title||'Resource preview')+'" referrerpolicy="no-referrer"></a>':'';
+    const video=kind==='video'&&r.embed_url?'<a class="wt-video-open" href="'+esc(r.embed_url)+'" target="_blank" rel="noopener noreferrer">▶ Open video player</a>':'';
+    return '<article class="wt-resource-card '+(thumb?'has-media':'')+'">'+media+'<div class="wt-resource-copy"><div class="wt-result-meta">'+esc(r.source||'public source')+' · '+esc(kind)+(r.license?' · '+esc(r.license):'')+'</div><b>'+esc(r.title||'Untitled result')+'</b><p>'+esc(r.snippet||'No description supplied by source.')+'</p>'+video+'<div class="wt-result-actions"><a href="'+esc(url||'#')+'" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" data-wb-inside="'+esc(url)+'" data-wb-title="'+esc(r.title||'')+'">Open inside Wonder</button><button type="button" data-wbread="'+esc(url)+'">Read text</button><button type="button" data-wb-ask="'+esc((r.title||'')+' '+(r.snippet||'')+' '+url)+'">Ask AI</button></div></div></article>';
   }
   const webWindows=[];
   let activeWebWindow=-1;
@@ -92,20 +111,20 @@
     }
     if(verb==='ask'){browserAgent('chat',arg,panel);return;}
     if(!arg){line(out,'error','Enter a search topic or question.');return;}
-    const interpreted=interpretQuery(arg);const mode=panel.querySelector('#wt-browser-mode')?.value||'all';const source=mode==='ai'?'all':mode;
+    const interpreted=interpretQuery(arg);const mode=panel.querySelector('#wt-browser-mode')?.value||'all';const searchPlan=buildSearchCode(interpreted,mode);const source=mode==='ai'?'all':searchPlan.src;
     const status=panel.querySelector('#wt-search-status');if(status)status.textContent='Interpreting: '+interpreted.keywords;
     line(out,'user','find&gt; '+esc(interpreted.query));
-    if(mode==='ai'){browserAgent('research',interpreted.query+'\\nSearch concepts: '+interpreted.keywords+'\\nRelated engineering concepts: '+interpreted.expansions.join(', '),panel);return;}
+    if(mode==='ai'){browserAgent('research',interpreted.query+'\\nSearch code: '+searchPlan.query+'\\nExtracted terms: '+searchPlan.code.tokens.join(', ')+'\\nRelated concepts: '+interpreted.expansions.join(', '),panel);return;}
     const pending=line(out,'system','Interpreting your request and searching '+esc(source==='all'?'all connected public indexes':source)+'…');
     try{
-      const data=await api('/api/search?q='+encodeURIComponent(interpreted.query)+'&src='+encodeURIComponent(source),{timeout:90000});
+      const data=await api('/api/search?q='+encodeURIComponent(searchPlan.query)+'&src='+encodeURIComponent(source),{timeout:90000});
       let rows=Array.isArray(data.ranked_results)?data.ranked_results:Object.values(data.results||{}).flat();
       const seen=new Set();rows=rows.filter(r=>{const u=String(r.url||'').split('#')[0];if(!u||seen.has(u))return false;seen.add(u);return true;}).slice(0,30);
       pending.remove();
       if(!rows.length){line(out,'system','No results returned. Try a shorter phrase, a technical synonym, or another source filter.');return;}
       const summary='<b>'+rows.length+' results</b> · '+esc(data.source_count||Object.keys(data.results||{}).length)+' source groups checked'+(Object.keys(data.errors||{}).length?' · '+Object.keys(data.errors).length+' source groups unavailable':'');
-      line(out,'system',summary+'<p>Search concepts: '+esc(interpreted.keywords)+(interpreted.expansions.length?'<br>Related barAngel topics: '+esc(interpreted.expansions.join(' · ')):'')+'</p><div class="wt-agent-actions"><button type="button" data-wb-research>✦ Ask Research Agent to analyse these results</button><button type="button" data-wb-broaden>Search related concepts</button></div>');
-      const resultLine=line(out,'result',rows.map((r,i)=>'<article><div class="wt-result-meta">'+esc(r.source||'public source')+(r.kind?' · '+esc(r.kind):'')+'</div><b>'+esc(r.title||'Untitled result')+'</b><p>'+esc(r.snippet||'No description supplied by source.')+'</p><div class="wt-result-actions"><a href="'+esc(r.url||'#')+'" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" data-wb-inside="'+esc(r.url||'')+'" data-wb-title="'+esc(r.title||'')+'">Open inside Wonder</button><button type="button" data-wbread="'+esc(r.url||'')+'">Read text</button><button type="button" data-wb-ask="'+esc((r.title||'')+' '+(r.snippet||'')+' '+(r.url||''))+'">Ask AI about this</button></div></article>').join(''));
+      line(out,'system',summary+'<p><b>Search code generated:</b> '+esc(searchPlan.query)+'<br>Extracted terms: '+esc(searchPlan.code.tokens.join(' · '))+(interpreted.expansions.length?'<br>Related concepts: '+esc(interpreted.expansions.join(' · ')):'')+'</p><div class="wt-agent-actions"><button type="button" data-wb-research>✦ Ask Research Agent to analyse these results</button><button type="button" data-wb-broaden>Search related concepts</button></div>');
+      const resultLine=line(out,'result',rows.map(resourceCard).join(''));
       resultLine.querySelectorAll('[data-wb-inside]').forEach(b=>b.onclick=()=>openInWonder(b.dataset.wbInside,panel,b.dataset.wbTitle));
       resultLine.querySelectorAll('[data-wbread]').forEach(b=>b.onclick=()=>browserCommand('read '+b.dataset.wbread,panel));
       resultLine.querySelectorAll('[data-wb-ask]').forEach(b=>b.onclick=()=>browserAgent('chat','Explain this source, assess its relevance and identify what should be verified: '+b.dataset.wbAsk,panel));
