@@ -311,57 +311,80 @@ def strip_html(s):
     return re.sub(r"[ \t]{2,}", " ", re.sub(r"\n{3,}", "\n\n", s)).strip()
 
 class Collector:
-    """GET-only fetch on an allowlist. Refusals are said out loud."""
-    HOSTS = ("archive.org","openlibrary.org","worldwide.espacenet.com","arxiv.org",
-             "biorxiv.org","ncbi.nlm.nih.gov","wikipedia.org","ocw.mit.edu","nptel.ac.in",
-             "kiwix.org","thunderbolts.info","phyphox.org")
+    """Read-only collector. Exact approved hosts, HTTPS, no cookies or credentials."""
+    HOSTS = frozenset(("archive.org","openlibrary.org","worldwide.espacenet.com",
+        "export.arxiv.org","arxiv.org","api.biorxiv.org","eutils.ncbi.nlm.nih.gov",
+        "en.wikipedia.org","ocw.mit.edu","nptel.ac.in","download.kiwix.org",
+        "thunderbolts.info","phyphox.org"))
 
     def __init__(self, rps=1.2, ua="barAngelWonder/6.0 (read-only)"):
-        self.rps, self.ua, self._last = rps, ua, 0.0
+        self.rps, self.ua, self._last, self.seen = max(0.1,float(rps)), ua, 0.0, set()
 
     def allowed(self, url):
-        p = urllib.parse.urlparse(url); h = p.hostname or ""
-        searx = urllib.parse.urlparse(os.environ.get("SEARX_URL","")).hostname
-        return p.scheme in ("http","https") and (h == searx or any(
-            h == d or h.endswith("."+d) for d in self.HOSTS))
+        try:
+            p = urllib.parse.urlsplit(url)
+            if p.scheme != "https" or not p.hostname or p.username or p.password:
+                return False
+            host = p.hostname.lower().rstrip(".")
+            searx = urllib.parse.urlsplit(os.environ.get("SEARX_URL",""))
+            searx_host = (searx.hostname or "").lower().rstrip(".")
+            return host in self.HOSTS or bool(searx_host and host == searx_host and searx.scheme == "https")
+        except ValueError:
+            return False
+
+    @staticmethod
+    def canon(url):
+        p = urllib.parse.urlsplit(url)
+        host = (p.hostname or "").lower().rstrip(".")
+        port = p.port
+        netloc = host if port in (None,443) else f"{host}:{port}"
+        path = p.path.rstrip("/") or "/"
+        return urllib.parse.urlunsplit(("https",netloc,path,p.query,""))
 
     def _throttle(self):
-        gap = time.time()-self._last
+        gap = time.monotonic()-self._last
         if gap < 1/self.rps: time.sleep(1/self.rps-gap)
-        self._last = time.time()
+        self._last = time.monotonic()
 
     def get(self, url, attempts=3):
-        if not url.startswith(("http://","https://")): return {"url":url,"status":"BAD_URL"}
-        if not self.allowed(url):
-            return {"url":url,"status":"BLOCKED_EGRESS",
-                    "route":"host not on the allowlist; widening it is a human commit"}
+        if not isinstance(url,str) or not self.allowed(url):
+            return {"url":str(url),"status":"BLOCKED_EGRESS",
+                    "route":"HTTPS GET only; host must be exactly allowlisted"}
+        key = self.canon(url)
+        if key in self.seen: return {"url":url,"status":"DUPLICATE"}
+        self.seen.add(key)
         guard = self
         class Redirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self, req, fp, code, msg, headers, newurl):
-                if not guard.allowed(newurl): return None     # no escaping the list
-                return super().redirect_request(req, fp, code, msg, headers, newurl)
+                if not guard.allowed(newurl): return None
+                return super().redirect_request(req,fp,code,msg,headers,newurl)
         opener = urllib.request.build_opener(Redirect)
-        for i in range(attempts):
+        for i in range(max(1,min(int(attempts),3))):
             self._throttle()
             try:
-                req = urllib.request.Request(url, headers={"User-Agent":self.ua,
-                      "Accept":"text/html,text/plain,application/json"})
-                with opener.open(req, timeout=20) as r: raw = r.read(2_000_000)
+                req = urllib.request.Request(url,headers={"User-Agent":self.ua,
+                    "Accept":"text/html,text/plain,application/json"})
+                with opener.open(req,timeout=20) as response:
+                    raw=response.read(2_000_000)
+                    final_url=response.geturl()
+                if not self.allowed(final_url):
+                    return {"url":url,"status":"BLOCKED_REDIRECT"}
                 return {"url":url,"status":"OK","retrieved":now_utc(),
                         "text":strip_html(raw.decode("utf-8","ignore"))[:24000]}
             except Exception as e:
-                code = getattr(e, "code", 0)
+                code=getattr(e,"code",0)
                 if code in (401,403):
                     return {"url":url,"status":"BLOCKED_LOGIN",
-                            "route":"official API with your own key; netbot never logs in"}
-                if code not in (429,502,503,0): return {"url":url,"status":f"ERR_{code}"}
-                if i < attempts-1: time.sleep(2**i)
+                            "route":"use the official public API; this collector never logs in"}
+                if code not in (429,502,503,0):
+                    return {"url":url,"status":f"ERR_{code}"}
+                if i < min(max(1,int(attempts)),3)-1: time.sleep(2**i)
         return {"url":url,"status":"UNREACHABLE"}
 
-    def search(self, q):
-        searx = os.environ.get("SEARX_URL","").rstrip("/")
+    def search(self,q):
+        searx=os.environ.get("SEARX_URL","").rstrip("/")
         if not searx: return {"url":"","status":"NO_SEARCH_ENGINE","route":"set SEARX_URL"}
-        return self.get(searx+"/search?format=json&q="+urllib.parse.quote(q))
+        return self.get(searx+"/search?format=json&q="+urllib.parse.quote(str(q)))
 
 # =====================================================================
 # L4 MIGHT: W machine, ledger, engines, media
