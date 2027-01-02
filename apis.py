@@ -268,6 +268,9 @@ def key_of(rec):
     aliases = {
         "GROQ_KEY": ("GROQ_API_KEY",),
         "OPENROUTER_KEY": ("OPENROUTER_API_KEY",),
+        # misspelled names that exist in the live Vercel project
+        "HF_TOKEN": ("HUNGGING_FACE",),
+        "UNOROUTER_KEY": ("UNROUTER_KEY",),
         "BRAVE_SEARCH_KEY": ("BRAVE_SEARCH_API_KEY",),
     }
     value = os.environ.get(env, "") if env else ""

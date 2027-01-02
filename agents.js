@@ -37,6 +37,15 @@
         <p style="max-width:760px;color:#d8cbe6">Find a specialist, start a Wonder agent, or open an AI home.</p>
         <div class="btns"><button class="btn gold" id="ag-create">Create agent</button><button class="btn" id="ag-batch">Batch Lab</button><button class="btn" id="ag-council">Agent Council</button></div>
       </section>
+      <section class="card ag-live">
+        <span class="badge">LIVE AGENT</span>
+        <h2>Give the lead agent a task</h2>
+        <p class="mut">It searches the web, hands work to specialist agents and shows each step.</p>
+        <label class="f" for="ag-live-task">Task</label>
+        <textarea id="ag-live-task" rows="3" maxlength="800" placeholder="Find out why my car engine overheats in traffic and how to test each cause"></textarea>
+        <div class="btns"><button class="btn gold" id="ag-live-run">Start</button></div>
+        <ol id="ag-live-steps" aria-live="polite"></ol><div id="ag-live-out"></div>
+      </section>
       <label class="f" for="ag-search">Find an AI or agent</label><input id="ag-search" type="search" placeholder="Search research, code, engineering, models…" autocomplete="off">
       <h2>barAngel agents</h2>
       <div class="grid" id="ag-builtins">${BUILT_INS.map(card).join('')}</div>
@@ -53,6 +62,7 @@
       if (start) { const a = all().find(x => x.id === start.dataset.agentStart); if (a) BW.ask('Introduce your role and operating method. Then ask me what I am working on.', {agent:a, mode:a.mode || 'general'}); return; }
       const del = e.target.closest('[data-agent-delete]');
       if (del) { save(load().filter(x => x.id !== del.dataset.agentDelete)); render(root); BW.toast('Agent removed from this browser'); return; }
+      if (e.target.closest('#ag-live-run')) return runLive(root);
       if (e.target.closest('#ag-create')) return createForm(root);
       if (e.target.closest('#ag-council')) return councilForm(root);
       if (e.target.closest('#ag-run-council')) return runCouncil(root);
@@ -61,6 +71,28 @@
       if (e.target.closest('#ag-run-batch')) return runBatch(root);
       if (e.target.closest('#ag-stop-batch')) { root._batchStop = true; BW.toast('Batch will stop after the current question'); }
     };
+  }
+  async function runLive(root) {
+    const task = $('#ag-live-task',root).value.trim();
+    if (task.length < 5) return BW.toast('Describe the task first.');
+    if (!BW.backend()) return BW.toast('Connect the Wonder AI backend first.');
+    const button = $('#ag-live-run',root), steps = $('#ag-live-steps',root), out = $('#ag-live-out',root);
+    const step = (title,text) => steps.insertAdjacentHTML('beforeend',`<li><b>${esc(title)}</b> ${esc(text || '')}</li>`);
+    const block = (title,html) => out.insertAdjacentHTML('beforeend',`<article class="agent-card"><h3>${esc(title)}</h3>${html}</article>`);
+    let finished = false;
+    button.disabled = true; steps.innerHTML = ''; out.innerHTML = '';
+    try {
+      await BW.apiStream('/api/agent/live', {body:{task}, timeout:130000}, e => {
+        if (e.type === 'step') step(e.title, e.text);
+        if (e.type === 'result') block(e.agent, `<details><summary>Read report (${esc(e.provider || 'AI')})</summary><div class="md">${BW.md(e.text)}</div></details>`);
+        if (e.type === 'sources' && e.sources.length) block('Sources', '<ol>' + e.sources.filter(s => /^https:\/\//.test(s.url)).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('') + '</ol>');
+        if (e.type === 'final') { finished = true; block('Final answer', `<div class="md">${BW.md(e.text)}</div>`); }
+        if (e.type === 'fail') { finished = true; step('Failed', e.error); }
+      });
+      if (!finished) step('Stopped early', 'The connection closed before the final answer.');
+    } catch (error) {
+      step('Unavailable', BW.explain ? BW.explain(error) : error.message);
+    } finally { button.disabled = false; }
   }
   function card(a) {
     return `<article class="agent-card" data-agent-card data-search="${esc([a.name,a.role,a.mode,a.description].join(' ').toLowerCase())}"><span class="badge">${esc(a.mode || 'general')}</span><h3>${esc(a.name)}</h3><b>${esc(a.role || '')}</b><p>${esc(a.description || a.prompt || '')}</p><div class="btns"><button class="btn gold sm" data-agent-start="${esc(a.id)}">Open</button>${a.id.startsWith('custom-') ? `<button class="btn sm" data-agent-delete="${esc(a.id)}">Delete</button>` : ''}</div></article>`;

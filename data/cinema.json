@@ -1573,7 +1573,84 @@
           "note": "A documentary following a war-crimes trial and Sierra Leone's reckoning with its wartime past."
         }
       ]
-    }
+    },
+{
+ "name": "Workshop shelf · engines, drivetrains, pumps & lathe",
+ "items": [
+  {
+   "yt": "nx9Fos8ZQbc",
+   "title": "How four-stroke engines work",
+   "note": "Petrol and diesel cycle animation",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/nx9Fos8ZQbc/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=nx9Fos8ZQbc",
+   "synopsis": "Petrol and diesel cycle animation."
+  },
+  {
+   "yt": "k0ovUHEOtyE",
+   "title": "Engine cooling system (3D animation)",
+   "note": "Structure and operation of car engine cooling",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/k0ovUHEOtyE/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=k0ovUHEOtyE",
+   "synopsis": "Structure and operation of car engine cooling."
+  },
+  {
+   "yt": "iF1BxQjcSqM",
+   "title": "Inside a car gearbox",
+   "note": "Manual transmission and synchronisers",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/iF1BxQjcSqM/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=iF1BxQjcSqM",
+   "synopsis": "Manual transmission and synchronisers."
+  },
+  {
+   "yt": "eP8mU-8eOeI",
+   "title": "How a differential works (3D animation)",
+   "note": "Why the drive wheels turn at different speeds",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/eP8mU-8eOeI/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=eP8mU-8eOeI",
+   "synopsis": "Why the drive wheels turn at different speeds."
+  },
+  {
+   "yt": "kqbpOjFb20s",
+   "title": "How does a centrifugal pump work?",
+   "note": "Parts and working principle",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/kqbpOjFb20s/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=kqbpOjFb20s",
+   "synopsis": "Parts and working principle."
+  },
+  {
+   "yt": "i2St0urUQDA",
+   "title": "Animation: centrifugal pump",
+   "note": "Impeller and energy transfer",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/i2St0urUQDA/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=i2St0urUQDA",
+   "synopsis": "Impeller and energy transfer."
+  },
+  {
+   "yt": "YhfTNMwu-Gw",
+   "title": "Manual lathe operation 101",
+   "note": "Setup, safety and machining basics",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/YhfTNMwu-Gw/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=YhfTNMwu-Gw",
+   "synopsis": "Setup, safety and machining basics."
+  },
+  {
+   "yt": "4yhBlctNu-A",
+   "title": "Using a manual metalworking lathe",
+   "note": "Shop introduction",
+   "genre": "Engineering lesson",
+   "poster": "https://i.ytimg.com/vi/4yhBlctNu-A/hqdefault.jpg",
+   "source": "https://www.youtube.com/watch?v=4yhBlctNu-A",
+   "synopsis": "Shop introduction."
+  }
+ ]
+}
   ],
   "reel": [
     [
