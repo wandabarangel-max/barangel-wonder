@@ -116,7 +116,7 @@ class VideoOutputTests(unittest.TestCase):
         self.assertIn("function measuredDuration(blob)", source)
         self.assertIn("Actual clip:", source)
         self.assertIn("image engines ready", source)
-        self.assertIn("video engines ready", source)
+        self.assertIn("video providers have their required configuration", source)
 
 
     def test_nano_banana_queue_uses_provider_schema_for_generation_and_editing(self):
