@@ -20,7 +20,7 @@ binding = "AI"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "barangel-wonder"
+database_name = "wonderai"
 database_id = "22be4df1-70ab-4335-a839-722426ad9d48"
 
 # Branch-preview settings are deliberately isolated from production D1 data.
