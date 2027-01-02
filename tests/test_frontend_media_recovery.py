@@ -333,6 +333,9 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("#v-movies .cn-player-frame", style)
         self.assertIn(".wm-player iframe", style)
         self.assertIn("env(safe-area-inset-bottom)", style)
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./barangel-media-polish.css'", sw)
+        self.assertIn("bw-v158", sw)
 
     def test_video_generation_can_opt_into_paid_provider_fallback(self):
         generation = (ROOT / "gen.js").read_text(encoding="utf-8")
