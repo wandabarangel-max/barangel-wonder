@@ -130,7 +130,7 @@
     return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) : '';
   }
   function playerMarkup(item, backTab) {
-    const embed = videoEmbed(item), direct = /\\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(embed);
+    const embed = videoEmbed(item), direct = /\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(embed);
     if (!embed) {
       return '<div class="wm-player-fallback"><b>This publisher does not provide an approved in-app player for this result.</b><p>Open the original source to watch it there. Some publishers require sign-in or block embedded playback.</p><button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open original video</button></div>';
     }
@@ -533,7 +533,7 @@
         const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output') || button.closest('#wm-social-results') || button.closest('#wm-ai-reels-results'))?._wmItems?.[Number(button.dataset.wmPlay)];
         if (item) {
           const embed = videoEmbed(item);
-          if (/\\.m3u8(?:$|[?#])/i.test(embed) && BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
+          if (/\.m3u8(?:$|[?#])/i.test(embed) && BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
             BW.universalPlayer.open({...item, topic:item.topic || 'Wonder Study TV'});
             return;
           }
