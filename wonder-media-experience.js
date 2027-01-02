@@ -87,9 +87,9 @@
         h === 'youtube-nocookie.com' || h.endsWith('.youtube-nocookie.com');
       if (youtubeHost) {
         var id = ytId(url) || ytId(embed) || (/youtube|youtu\.be/.test(source) && /^[\w-]{11}$/.test(String(item && item.id || '')) ? String(item.id) : '');
-        if (id) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+        if (id) return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&playsinline=1';
         var list = u.searchParams.get('list');
-        if (list) return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(list);
+        if (list) return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(list) + '&playsinline=1';
         if (/\/embed\//.test(u.pathname)) return target;
       }
       if (h === 'vimeo.com' || h.endsWith('.vimeo.com')) {

@@ -218,7 +218,7 @@ async function movies(sub){
     const kind=String(m.genre||category||'').toLowerCase();
     const playable=m.yt||m.list||m.blender||m.concept;
     const search=[m.title,m.note,m.genre,category,m.year].join(' ').toLowerCase();
-    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot'+(film?' cn-film':'')+'"><img loading="lazy"'+(m.blender&&art===fallback?' data-blender="'+esc(m.blender)+'"':'')+' alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-thumb="'+esc(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">'+(playable?'▶':'↗')+'</i></span><em class="cn-tag">'+esc(playable?(m.concept?'barAngel original':m.yt?'Watch here':'Watch in app'):'Publisher page')+'</em><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
+    return '<button type="button" class="cn-card" data-hb-play="'+r+':'+i+'" data-cn-kind="'+esc(kind)+'" data-cn-search="'+esc(search)+'"><span class="cn-shot'+(film?' cn-film':'')+'"><img loading="lazy"'+(m.blender&&art===fallback?' data-blender="'+esc(m.blender)+'"':'')+' alt="'+esc(m.title)+' film poster or trailer thumbnail" src="'+esc(art)+'" data-thumb="'+esc(m.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(m.yt)+'/hqdefault.jpg':'')+'" data-fallback="'+esc(fallback)+'"><i aria-hidden="true">'+(playable?'▶':'↗')+'</i></span><em class="cn-tag">'+esc(playable?(m.concept?'barAngel original':m.yt?((m.kind==='full_documentary'||m.availability==='full film')?'Watch film':'Play trailer'):'Watch in app'):'Publisher page')+'</em><strong>'+esc(m.title)+'</strong><small>'+esc(m.note)+'</small></button>';
   };
   $('v-movies').innerHTML='<div class="hb cn">'+
   '<header class="cn-hero" style="background-image:url(\'assets/cinema/shamayim.jpg\')"><div><span>BARANGEL CINEMA & KNOWLEDGE</span><h1>Watch. Learn. Imagine.</h1><p>African stories, civilizations, engineering, crafts, philosophy and original barAngel worlds — curated in one playable library.</p></div></header>'+
@@ -237,20 +237,25 @@ async function movies(sub){
   if(found)watch(found[1]);
   films('');
 }
-function show(src,title,note,source){
+function show(src,title,note,source,fallback){
   clearInterval(reelTimer);
   const p=$('hb-player');
-  const sourceLink=source?'<a class="hb-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official film page / availability ↗</a>':'';
+  const sourceLink=source?'<a class="hb-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Official film page ↗</a>':'';
+  const fallbackLink=fallback?'<a class="hb-btn" href="'+esc(fallback)+'" target="_blank" rel="noopener noreferrer">Open video at publisher ↗</a>':'';
   const synopsis=(cine&&cine.rows||[]).flatMap(r=>r.items||[]).find(m=>m.title===title);
   const fullFilmLink=synopsis&&synopsis.watchUrl?'<a class="hb-btn" href="'+esc(synopsis.watchUrl)+'" target="_blank" rel="noopener noreferrer">Watch full film / streaming page ↗</a>':'';
-  p.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small>'+(synopsis&&synopsis.synopsis?'<p class="cn-synopsis">'+esc(synopsis.synopsis)+'</p>':'')+sourceLink+fullFilmLink+'<button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button></div>';
+  const direct=/\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(src);
+  const player=direct?'<video controls playsinline preload="metadata" src="'+esc(src)+'"></video>':'<iframe title="'+esc(title)+'" src="'+esc(src)+'" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  p.innerHTML='<div class="cn-player-frame">'+player+'</div><div class="cn-now"><strong>'+esc(title)+'</strong><small>'+esc(note||'')+'</small>'+(synopsis&&synopsis.synopsis?'<p class="cn-synopsis">'+esc(synopsis.synopsis)+'</p>':'')+fallbackLink+sourceLink+fullFilmLink+'<button type="button" class="hb-btn" data-hb-about="'+esc(title)+'">Ask Wonder about it</button><button type="button" class="hb-btn" data-hb-close>Close</button><p class="cn-playback-help">If the embedded player stays blank, use the publisher link above. Some publishers restrict embedded playback or regional access.</p></div>';
+  const media=p.querySelector('video');if(media)media.addEventListener('error',()=>{const help=p.querySelector('.cn-playback-help');if(help)help.textContent='This media file could not be played in the current browser. Open the publisher source instead.';});
   p.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function play(key){
   const [r,i]=key.split(':').map(Number),m=cine.rows[r].items[i];
   if(m.concept){const p=$('hb-player');clearInterval(reelTimer);p.innerHTML='<article class="cn-concept"><img src="'+esc(m.art||'assets/cinema/shamayim.jpg')+'" alt=""><span>BARANGEL ORIGINAL · IN DEVELOPMENT</span><h2>'+esc(m.title)+'</h2><p>'+esc(m.synopsis||m.note)+'</p><small>This is an original story concept, not a completed or released film.</small><button type="button" class="hb-btn" data-hb-about="Develop the screenplay, characters, scene plan and production brief for the barAngel original film: '+esc(m.title)+'. Keep the lead as a fictional barAngel character and mark all generated scenes as concept artwork until approved.">Develop with Wonder</button><button type="button" class="hb-btn" data-hb-close>Close</button></article>';p.scrollIntoView({behavior:'smooth',block:'start'});return;}
-  const src=m.yt?'https://www.youtube.com/embed/'+m.yt+'?autoplay=1&rel=0&playsinline=1':m.list?'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':m.blender?'https://video.blender.org/videos/embed/'+m.blender+'?autoplay=1':'';
-  if(src){show(src,m.title,m.note,m.source);return;}
+  const src=m.yt?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.yt)+'?rel=0&playsinline=1':m.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(m.list)+'&playsinline=1':m.blender?'https://video.blender.org/videos/embed/'+encodeURIComponent(m.blender):'';
+  const fallback=m.yt?'https://www.youtube.com/watch?v='+encodeURIComponent(m.yt):m.list?'https://www.youtube.com/playlist?list='+encodeURIComponent(m.list):m.blender?(m.url||m.source||'https://video.blender.org/'):(m.source||m.watchUrl||'');
+  if(src){show(src,m.title,m.note,m.source,fallback);return;}
   /* Route non-YouTube catalogue records through the same in-app player used by Wonder Media. */
   if(BW.universalPlayer&&typeof BW.universalPlayer.open==='function'&&BW.universalPlayer.embedFor(m)){
     BW.universalPlayer.open({...m,topic:m.genre||'Cinema & learning'});return;
@@ -260,7 +265,7 @@ function play(key){
   }
   BW.toast&&BW.toast('This title has no verified playable source yet.');
 }
-function watch(id){show('https://archive.org/embed/'+encodeURIComponent(id),id.replace(/[_-]+/g,' '),'Internet Archive')}
+function watch(id){const title=id.replace(/[_-]+/g,' ');const page='https://archive.org/details/'+encodeURIComponent(id);show('https://archive.org/embed/'+encodeURIComponent(id),title,'Internet Archive',page,page)}
 function trailer(){
   clearInterval(reelTimer);
   const p=$('hb-player'),reel=cine.reel;if(!reel.length)return;let i=0;

@@ -130,11 +130,14 @@
     return id ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) : '';
   }
   function playerMarkup(item, backTab) {
-    const embed = videoEmbed(item);
+    const embed = videoEmbed(item), direct = /\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(embed);
     if (!embed) {
-      return '<div class="wm-player-fallback"><b>This publisher does not provide an approved in-app player for this result.</b><p>Open the original source to watch it there. Instagram and TikTok posts may require sign-in and cannot always be embedded.</p><button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open original video</button></div>';
+      return '<div class="wm-player-fallback"><b>This publisher does not provide an approved in-app player for this result.</b><p>Open the original source to watch it there. Some publishers require sign-in or block embedded playback.</p><button class="wm-btn wm-primary" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Open original video</button></div>';
     }
-    return '<div class="wm-player-top"><div><small>NOW PLAYING · WONDER STUDY TV</small><h3>' + esc(item.title || 'Study video') + '</h3><p>' + esc(item.source || item.platform || 'Video source') + (item.channel_name ? ' · ' + esc(item.channel_name) : '') + '</p></div><button class="wm-btn" data-wm-tab="' + esc(backTab || 'videos') + '">Back</button></div><div class="wm-player"><iframe src="' + esc(embed) + '" title="' + esc(item.title || 'Study video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-useful="' + esc(item.url) + '">Useful</button><button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save to library</button><button class="wm-btn" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Original source ↗</button></div>';
+    const player = direct
+      ? '<video controls playsinline preload="metadata" src="' + esc(embed) + '" aria-label="' + esc(item.title || 'Study video') + '"></video>'
+      : '<iframe src="' + esc(embed) + '" title="' + esc(item.title || 'Study video') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    return '<div class="wm-player-top"><div><small>NOW PLAYING · WONDER STUDY TV</small><h3>' + esc(item.title || 'Study video') + '</h3><p>' + esc(item.source || item.platform || 'Video source') + (item.channel_name ? ' · ' + esc(item.channel_name) : '') + '</p></div><button class="wm-btn" data-wm-tab="' + esc(backTab || 'videos') + '">Back</button></div><div class="wm-player">' + player + '</div><div class="wm-player-actions"><button class="wm-btn" data-wm-useful="' + esc(item.url) + '">Useful</button><button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save to library</button><button class="wm-btn" data-wm-open="' + esc(item.url) + '" data-wm-title="' + esc(item.title) + '">Original source ↗</button></div><p class="wm-playback-help">If the embedded player is blank or blocked, open the original publisher link above.</p>';
   }
   function card(item, index, query) {
     const video = item.kind === 'video' || ['youtube','peertube','archive_video','vimeo','dailymotion'].includes(item.source);
@@ -266,7 +269,7 @@
       const stage = el.querySelector('.wm-short-stage');
       if (item.embed) {
         stage.dataset.idle = stage.innerHTML;
-        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; stage.innerHTML = '<iframe src="' + esc(item.embed) + '?autoplay=1" title="' + esc(item.title) + '" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe>'; };
+        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; let playUrl=item.embed;try{const parsed=new URL(playUrl);parsed.searchParams.set('autoplay','1');playUrl=parsed.href}catch(_){}stage.innerHTML = '<iframe src="' + esc(playUrl) + '" title="' + esc(item.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>'; };
       }
       feed.insertBefore(el, status); watcher.observe(el);
     }
@@ -483,7 +486,7 @@
         return;
       }
       if (embed && /youtube-nocookie\.com|archive\.org|peertube\.tv|tchncs\.de|diode\.zone/.test(new URL(embed).hostname)) {
-        box.innerHTML = '<div class="wm-player-top"><div><small>NOW PLAYING · CHANNEL</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
+        box.innerHTML = '<div class="wm-player-top"><div><small>NOW PLAYING · CHANNEL</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description||'')+'</p></div></div><div class="wm-player"><iframe src="'+esc(embed)+'" title="'+esc(item.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen loading="eager"></iframe></div><div class="wm-player-actions"><button class="wm-btn" data-wm-open="'+esc(item.url)+'" data-wm-title="'+esc(item.title)+'">Official channel ↗</button></div>';
         return;
       }
       box.innerHTML = '<div class="wm-tv-placeholder"><b>Loading '+esc(item.title)+'</b><p>Finding a playable video from this channel…</p></div>';
@@ -528,7 +531,15 @@
       }
       if (button.dataset.wmPlay != null) {
         const item = (button.closest('#wm-search-results') || button.closest('#wm-agent-output') || button.closest('#wm-social-results') || button.closest('#wm-ai-reels-results'))?._wmItems?.[Number(button.dataset.wmPlay)];
-        if (item) { const target = button.closest('#wm-social-results') || button.closest('#wm-ai-reels-results') || panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output'); if(target) target.innerHTML = playerMarkup(item,state.tab); }
+        if (item) {
+          const embed = videoEmbed(item);
+          if (/\.m3u8(?:$|[?#])/i.test(embed) && BW.universalPlayer && typeof BW.universalPlayer.open === 'function') {
+            BW.universalPlayer.open({...item, topic:item.topic || 'Wonder Study TV'});
+            return;
+          }
+          const target = button.closest('#wm-social-results') || button.closest('#wm-ai-reels-results') || panel.querySelector('#wm-search-results') || panel.querySelector('#wm-agent-output');
+          if(target) target.innerHTML = playerMarkup(item,state.tab);
+        }
         return;
       }
       if (button.dataset.wmOpen) return openSource(button.dataset.wmOpen,button.dataset.wmTitle);

@@ -309,5 +309,44 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("Read full barAngel article", media)
         self.assertIn("BW.library.add({type,title", media)
 
+    def test_cinema_player_uses_mobile_embed_and_publisher_fallback(self):
+        source = (ROOT / "barangel-hub.js").read_text(encoding="utf-8")
+        self.assertIn("youtube-nocookie.com/embed/", source)
+        self.assertIn("Open video at publisher", source)
+        self.assertIn("loading=\"eager\"", source)
+        self.assertIn("playsinline=1", source)
+        self.assertIn("archive.org/details/", source)
+        self.assertIn("cn-playback-help", source)
+
+    def test_wonder_tv_supports_native_media_and_eager_embeds(self):
+        source = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        self.assertIn("<video controls playsinline preload=\"metadata\"", source)
+        self.assertIn("loading=\"eager\"", source)
+        self.assertIn("wm-playback-help", source)
+        self.assertIn("parsed.searchParams.set('autoplay','1')", source)
+        self.assertIn("BW.universalPlayer.open({...item, topic:item.topic || 'Wonder Study TV'})", source)
+
+    def test_responsive_media_polish_is_loaded_by_the_homepage(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        style = (ROOT / "barangel-media-polish.css").read_text(encoding="utf-8")
+        self.assertIn("barangel-media-polish.css?v=1", page)
+        self.assertIn("#v-movies .cn-player-frame", style)
+        self.assertIn(".wm-player iframe", style)
+        self.assertIn("env(safe-area-inset-bottom)", style)
+        sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("'./barangel-media-polish.css'", sw)
+        self.assertIn("bw-v158", sw)
+
+    def test_video_generation_can_opt_into_paid_provider_fallback(self):
+        generation = (ROOT / "gen.js").read_text(encoding="utf-8")
+        studio = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("allowPaid = false", generation)
+        self.assertIn("allow_paid: !!allowPaid", generation)
+        self.assertIn("exclude: [...exclude, j.provider_id]", generation)
+        self.assertIn("id=\"s-allow-paid\"", studio)
+        self.assertIn("allowPaid, onProgress:", studio)
+        self.assertIn("allowPaid: !!S.allowPaid", studio)
+        self.assertIn("configured key does not guarantee quota", studio)
+
 if __name__ == "__main__":
     unittest.main()
