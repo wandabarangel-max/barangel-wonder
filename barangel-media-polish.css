@@ -28,6 +28,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ba-media-card h3,.wm-card h3{overflow-wrap:anywhere}
 .ba-media-card p,.wm-card p{line-height:1.55}
 #v-studio .iw-panel,#v-studio .card{min-width:0}
+.iw-paid-choice{display:flex;align-items:center;gap:9px;margin:12px 0;padding:11px 13px;border:1px solid rgba(221,181,91,.32);border-radius:11px;background:rgba(221,181,91,.07);color:#f0d89e;font-size:.84rem;line-height:1.45}
+.iw-paid-choice input{width:19px;height:19px;accent-color:#d7b45e;flex:0 0 auto}
 #v-studio video,#v-movie video{display:block;width:100%;max-width:100%;max-height:70dvh;aspect-ratio:16/9;object-fit:contain;background:#02050a;border-radius:12px}
 #nav{padding-bottom:env(safe-area-inset-bottom);touch-action:pan-x}
 #nav button{min-height:54px;touch-action:manipulation}
