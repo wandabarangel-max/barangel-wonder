@@ -28,16 +28,16 @@
     </section>`;}
   const STOPWORDS=new Set('a an and are as at be by can do for from how i in into is it me of on or our the their this to using we what when where which who with would'.split(' '));
   const TOPIC_TERMS=[
-    [/\\b(engine|motor|combustion|powertrain)\\b/i,['internal combustion','engine design','power transmission','thermal efficiency']],
-    [/\\b(pump|water|irrigation)\\b/i,['fluid mechanics','pump design','hydraulics','water systems']],
-    [/\\b(energy|generator|battery|solar|hydrogen)\\b/i,['energy systems','power generation','energy storage','thermodynamics']],
-    [/\\b(weld|fabricat|machin|manufactur)\\b/i,['manufacturing','materials engineering','workshop practice','fabrication']],
-    [/\\b(robot|automation|mechatronic)\\b/i,['robotics','control systems','mechatronics','sensors']],
-    [/\\b(cad|solidworks|freecad|design)\\b/i,['CAD','mechanical design','engineering drawings','simulation']],
-    [/\\b(ai|machine learning|python|agent)\\b/i,['artificial intelligence','Python','AI agents','open-source software']]
+    [/\b(engine|motor|combustion|powertrain)\b/i,['internal combustion','engine design','power transmission','thermal efficiency']],
+    [/\b(pump|water|irrigation)\b/i,['fluid mechanics','pump design','hydraulics','water systems']],
+    [/\b(energy|generator|battery|solar|hydrogen)\b/i,['energy systems','power generation','energy storage','thermodynamics']],
+    [/\b(weld|fabricat|machin|manufactur)\b/i,['manufacturing','materials engineering','workshop practice','fabrication']],
+    [/\b(robot|automation|mechatronic)\b/i,['robotics','control systems','mechatronics','sensors']],
+    [/\b(cad|solidworks|freecad|design)\b/i,['CAD','mechanical design','engineering drawings','simulation']],
+    [/\b(ai|machine learning|python|agent)\b/i,['artificial intelligence','Python','AI agents','open-source software']]
   ];
   function interpretQuery(raw){
-    const clean=String(raw||'').trim().replace(/^(please\\s+)?(search|find|look\\s+up|browse|google)\\s+(for\\s+)?/i,'').replace(/\\s+/g,' ');
+    const clean=String(raw||'').trim().replace(/^(please\s+)?(search|find|look\s+up|browse|google)\s+(for\s+)?/i,'').replace(/\s+/g,' ');
     const tokens=(clean.toLowerCase().match(/[a-z0-9][a-z0-9+.#-]*/g)||[]).filter(x=>x.length>1&&!STOPWORDS.has(x));
     const terms=[];for(const t of tokens){if(!terms.includes(t))terms.push(t);}
     const expansions=[];for(const [pattern,words] of TOPIC_TERMS){if(pattern.test(clean)){for(const word of words)if(!expansions.includes(word))expansions.push(word);}}
