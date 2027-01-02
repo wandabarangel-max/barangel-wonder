@@ -61,7 +61,7 @@
   async function browserCommand(raw,panel){
     const out=panel.querySelector('#wt-browser-output');const input=panel.querySelector('#wt-browser-input');
     const cmd=String(raw||'').trim();if(!cmd)return;
-    const match=cmd.match(/^(help|clear|back|open|read|search|find|research|ask)\\b(?:\\s+([\\s\\S]*))?$/i);
+    const match=cmd.match(/^(help|clear|back|open|read|search|find|research|ask)\b(?:\s+([\s\S]*))?$/i);
     const verb=match?match[1].toLowerCase():'search';const arg=match?(match[2]||'').trim():cmd;
     if(verb==='help'){line(out,'system','<b>Search and browser commands</b><br><code>any words or sentence</code> — search the internet and learning indexes<br><code>search &lt;question&gt;</code> / <code>find &lt;topic&gt;</code> — federated search<br><code>research &lt;question&gt;</code> — search, then ask the Wonder research agent for a cited brief<br><code>read &lt;https-url&gt;</code> — extract an approved public page<br><code>open &lt;https-url&gt;</code> — open the original page<br><code>back</code> — reopen the previous page<br><code>clear</code> — clear output');return;}
     if(verb==='clear'){out.innerHTML='';return;}
@@ -69,7 +69,7 @@
     if(verb==='open'||verb==='read'){
       try{const u=new URL(arg);if(u.protocol!=='https:')throw new Error('Only HTTPS URLs are supported.');state.browserHistory.push(u.href);
         if(verb==='open'){const w=window.open(u.href,'_blank','noopener,noreferrer');line(out,'result',w?'Opened original page: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>':'Popup blocked. Use this link: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>');return;}
-        line(out,'system','Reading page through Wonder approved-source reader…');const page=await api('/api/browse',{method:'POST',body:{url:u.href},timeout:45000});line(out,'result','<b>'+esc(page.title||page.url)+'</b><p>'+esc(page.description||'')+'</p><pre>'+esc((page.text||'').slice(0,9000))+'</pre><a href="'+esc(page.url||u.href)+'" target="_blank" rel="noopener noreferrer">Open original page ↗</a><button type="button" data-wb-analyse>Analyse this page with Wonder AI</button>');const b=out.querySelector('[data-wb-analyse]');if(b)b.onclick=()=>browserAgent('chat','Analyse this page for barAngel learning and engineering. Identify evidence, limitations and practical next steps.\\n'+page.title+'\\n'+page.text.slice(0,10000),panel);
+        line(out,'system','Reading page through Wonder approved-source reader…');const page=await api('/api/browse',{method:'POST',body:{url:u.href},timeout:45000});line(out,'result','<b>'+esc(page.title||page.url)+'</b><p>'+esc(page.description||'')+'</p><pre>'+esc((page.text||'').slice(0,9000))+'</pre><a href="'+esc(page.url||u.href)+'" target="_blank" rel="noopener noreferrer">Open original page ↗</a><button type="button" data-wb-analyse>Analyse this page with Wonder AI</button>');const b=out.querySelector('[data-wb-analyse]');if(b)b.onclick=()=>browserAgent('chat','Analyse this page for barAngel learning and engineering. Identify evidence, limitations and practical next steps.\n'+page.title+'\n'+page.text.slice(0,10000),panel);
       }catch(e){line(out,'error',esc(BW.explain(e)));}return;
     }
     if(verb==='ask'){browserAgent('chat',arg,panel);return;}
