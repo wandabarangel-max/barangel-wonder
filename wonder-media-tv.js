@@ -89,7 +89,11 @@
       // Keep the discovery feed study-first: engineering and STEM resources receive a
       // modest relevance lift without excluding faith, craft, history or other subjects.
       + (/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|\bai\b|python|manufacturing/i.test([item.title,item.snippet,item.description,item.area,item.kind,(item.tags||[]).join(' ')].join(' ')) ? 4 : 0)
-      + (/course|lecture|tutorial|hands-on|practical|workshop|demonstration|explainer|study/i.test([item.title,item.snippet,item.description,item.kind].join(' ')) ? 2 : 0);
+      + (/course|lecture|tutorial|hands-on|practical|workshop|demonstration|explainer|study|step-by-step|how it works/i.test([item.title,item.snippet,item.description,item.kind].join(' ')) ? 3 : 0)
+      // BarAngel Vision: give additional relevance to African innovation, invention,
+      // useful technology, energy, water and real-world making without excluding other topics.
+      + (/african|africa|uganda|invention|prototype|appropriate technology|water technology|agricultur|energy storage|renewable energy|solar|battery|pump|power transmission|fabrication|machining/i.test([item.title,item.snippet,item.description,item.area,(item.tags||[]).join(' ')].join(' ')) ? 3 : 0)
+      + (item.embed_url || item.embed ? 2 : 0);
   }
   function rank(items, query) {
     return items.slice().sort((a,b) => relevance(b,query) - relevance(a,query));
@@ -228,7 +232,7 @@
       '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save channel</button></div></article>';
   }
   /* ---------- Shorts: vertical, study-only, keeps searching as you scroll ---------- */
-  const SHORT_TOPICS = ['engine','welding','machining','robotics','gears','hydraulics','electronics','turbine','manufacturing','thermodynamics','physics experiment','programming','3D printing','solar energy','bridge construction','space rocket'];
+  const SHORT_TOPICS = ['mechanical engineering','welding and fabrication','machining','robotics','automotive power transmission','gears and mechanisms','hydraulics and pumps','electronics','manufacturing','thermodynamics','fluid mechanics','Python and AI','3D printing','energy storage','renewable energy','water technology','African engineering innovation','African inventions','agricultural machines','Christian education','Bible history'];
   const BLOCKED = /\b(adult|erotic|nud(e|ity)|porn\w*|sex\w*|gore|execution|massacre|shooting|suicide|beheading|weapon|firearm|gun|bomb|casino|betting|gambling)\b/i;
   let shortsStop = null;
   const studySafe = item => !BLOCKED.test(item.title + ' ' + item.about);
