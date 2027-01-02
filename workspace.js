@@ -157,7 +157,7 @@
       const ask=e.target.closest('[data-ask]');if(ask)BW.ask('Analyse this research result, explain its importance and limitations, and suggest follow-up research: '+ask.dataset.ask,{mode:'research'});
       const read=e.target.closest('[data-read]');if(read)readPage(read.dataset.read,panel);
     };
-    if(name==='browser')$('#iw-read',panel).onsubmit=e=>{e.preventDefault();readPage($('#iw-url',panel).value.trim(),panel);};
+    if(name==='browser'&&window.WonderTerminal)window.WonderTerminal.mountBrowser(panel);
     if(name==='library'){renderSavedLibrary(root);panel.onclick=e=>{const open=e.target.closest('[data-open-report]');if(open){const item=savedReports().find(x=>x.id===Number(open.dataset.openReport));if(item)BW.ask('Review and expand this saved research report. Keep its source citations and distinguish evidence from inference.\\n\\n'+item.report,{mode:'research'});return;}const del=e.target.closest('[data-delete-report]');if(del){localStorage.setItem(LIB_KEY,JSON.stringify(savedReports().filter(x=>x.id!==Number(del.dataset.deleteReport))));renderSavedLibrary(root);return;}if(e.target.closest('[data-library-export]')){const blob=new Blob([JSON.stringify(savedReports(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barangel-research-library.json';a.click();URL.revokeObjectURL(a.href);}};}
     if(name==='github'){
       $('#iw-gh-form',panel).onsubmit=e=>{e.preventDefault();githubRepoSearch($('#iw-gh-q',panel).value.trim(),panel);};
