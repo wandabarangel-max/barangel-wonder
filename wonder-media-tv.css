@@ -52,3 +52,43 @@
 .wm-short-status{scroll-snap-align:none;height:auto;min-height:30%;align-items:center;justify-content:center;text-align:center}
 .wm-shorts-note{font-size:.76rem;opacity:.65;text-align:center}
 .wm-shorts-search~.wm-quick-topics{display:flex;flex-wrap:nowrap;overflow-x:auto}.wm-shorts-search~.wm-quick-topics button{white-space:nowrap;flex:none}
+
+
+/* BarAngel Vision — vertical discovery feed and official social embeds */
+.wm-vision-intro{margin:10px 0 14px;padding:16px;border:1px solid rgba(220,174,61,.38);border-radius:16px;background:radial-gradient(ellipse at 90% 0%,rgba(31,77,122,.24),transparent 48%),linear-gradient(130deg,#151b2a,#090d15 70%,#1b1230)}
+.wm-vision-intro small{color:#e7c66e;font-size:.68rem;font-weight:800;letter-spacing:.15em}
+.wm-vision-intro h2{margin:6px 0;color:#f2d78c;font-family:Cinzel,Georgia,serif}
+.wm-vision-intro p{margin:0;color:#c7d0dc;line-height:1.6}
+.wm-short-filters{display:flex;gap:7px;overflow-x:auto;padding:3px 0 10px;scrollbar-width:thin}
+.wm-short-filters button{flex:0 0 auto;border:1px solid #6d5935;border-radius:999px;padding:8px 12px;background:#151d2a;color:#e9e4d8;font-size:.76rem}
+.wm-short-filters button.on{background:#e6c46c;color:#17120b;border-color:#f3dc9b;font-weight:800}
+.wm-barangel-social-profiles{margin:12px 0;padding:12px;border:1px solid rgba(220,174,61,.3);border-radius:15px;background:#0d131e;overflow:hidden}
+.wm-social-profile-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;color:#f1d78d}
+.wm-social-profile-heading span{font-size:.72rem;color:#aeb8c7}
+.wm-social-profile-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr);gap:10px;align-items:start}
+.wm-social-profile{min-width:0;overflow:hidden;border:1px solid #494a48;border-radius:12px;background:#101722;padding:8px}
+.wm-tiktok-profile blockquote{margin:0 auto!important;max-width:100%!important;min-width:0!important}
+.wm-tiktok-profile iframe{max-width:100%}
+.wm-instagram-profile a{min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px;color:#f2d78c;text-decoration:none}
+.wm-instagram-profile span{font-size:.8rem;line-height:1.5;color:#c5ced8}
+.wm-instagram-profile strong{font-size:.8rem}
+.wm-shorts{height:min(82vh,960px);width:min(100%,560px);max-width:560px;overflow-y:auto;scroll-snap-type:y mandatory;border:1px solid rgba(255,215,0,.25);border-radius:16px;background:#07050c;margin:10px auto;overflow-anchor:none;overscroll-behavior:contain}
+.wm-short{height:100%;min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:7px;padding:10px;box-sizing:border-box}
+.wm-short-stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:9/16}
+.wm-short-stage video,.wm-short-stage iframe{width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.wm-short-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wm-short-info{padding:7px 4px 2px;flex:0 0 auto}
+.wm-short-info b{color:#f3dda1}
+.wm-short-info p{margin:4px 0;font-size:.82rem;line-height:1.45;color:#d0d6df;max-height:2.9em;overflow:hidden}
+.wm-short-info small{color:#d5b96f}
+.wm-short-info a{color:#ffd700;margin-left:8px}
+.wm-short-status{scroll-snap-align:none;height:auto;min-height:30%;align-items:center;justify-content:center;text-align:center}
+.wm-shorts-note{font-size:.76rem;opacity:.72;text-align:center;max-width:760px;margin:10px auto 18px;line-height:1.5}
+@media(max-width:640px){
+  .wm-social-profile-grid{grid-template-columns:1fr}
+  .wm-tiktok-profile{max-height:300px;overflow:auto}
+  .wm-shorts{height:82svh;width:100%;max-width:100%;border-radius:12px}
+  .wm-short{padding:8px}
+  .wm-short-stage{min-height:0}
+  .wm-short-info p{max-height:2.8em}
+}
