@@ -340,7 +340,7 @@
 
     async function wonderShorts(term) {
       const enriched = String(term || '') + ' educational tutorial practical demonstration how it works short video';
-      const data = await BW.api('/api/search?q=' + encodeURIComponent(enriched) + '&src=videos', {timeout:90000});
+      const data = await BW.api('/api/search?q=' + encodeURIComponent(enriched) + '&src=all', {timeout:90000});
       const rows = rank(flatten(data), term).filter(item => {
         if (!item || (item.kind !== 'video' && !/tiktok|instagram/i.test(String(item.source || item.platform || '')))) return false;
         return !!videoEmbed(item) && studySafe({title:item.title || '', about:item.snippet || item.description || ''});
@@ -563,13 +563,13 @@
           target.innerHTML='<div class="wm-loading">Finding public creator videos…</div>';
           try{
             const data=await BW.api('/api/search?q='+encodeURIComponent(query)+'&src='+encodeURIComponent(source),{timeout:90000});
-            const rows=rank(flatten(data),query).filter(x=>x.kind==='video'||x.embed_url||/instagram|tiktok|vimeo|dailymotion/i.test(String(x.source||x.platform||x.url)));
+            const rows=rank(flatten(data),query).filter(x=>(x.kind==='video'||x.embed_url||/instagram|tiktok|vimeo|dailymotion/i.test(String(x.source||x.platform||'')))&&!!videoEmbed(x));
             target._wmItems=rows;
-            target.innerHTML=rows.length?'<div class="wm-results-head"><b>'+rows.length+' creator results</b><span>Scroll the feed · select Play to open supported embeds</span></div><div class="wm-social-feed">'+rows.slice(0,36).map((x,i)=>{
+            target.innerHTML=rows.length?'<div class="wm-results-head"><b>'+rows.length+' playable creator results</b><span>Play supported public embeds inside Wonder</span></div><div class="wm-social-feed">'+rows.slice(0,36).map((x,i)=>{
               const embed=videoEmbed(x),thumb=safe(x.thumb||x.thumbnail||x.thumbnail_url||''),sourceUrl=safe(x.url);
               if(!sourceUrl)return '';
               return '<article class="wm-card"><div class="wm-card-meta"><span>'+esc(x.source||x.platform||'Creator media')+'</span><span>'+esc(x.channel_name||x.creator||'Public post')+'</span></div>'+(thumb?'<img src="'+esc(thumb)+'" loading="lazy" alt="'+esc(x.title||'Creator video')+'">':'')+'<h3>'+esc(x.title||'Public creator video')+'</h3><p>'+esc(x.snippet||x.description||'')+'</p><div class="wm-card-actions">'+(embed?'<button class="wm-btn wm-primary" data-wm-play="'+i+'">Play in Wonder</button>':'<a class="wm-btn wm-primary" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open at source</a>')+'<button class="wm-btn" data-wm-save="'+esc(sourceUrl)+'">Save</button><button class="wm-btn" data-wm-useful="'+esc(sourceUrl)+'">Useful</button></div></article>';
-            }).join('')+'</div>':'<div class="wm-empty">No public posts were returned. Try a broader topic or another platform. Search access depends on each platform’s public index and regional availability.</div>';
+            }).join('')+'</div>':'<div class="wm-empty">The public index did not return individual embeddable posts for this search. Platform search pages and sign-in restricted items are not treated as playable videos. Open BarAngel Vision Shorts to add a public TikTok video or Instagram Reel link.</div><button class="wm-btn wm-primary" data-wm-tab="shorts">Open BarAngel Vision Shorts</button>';
           }catch(error){target.innerHTML='<div class="wm-empty">Social search could not complete: '+esc(BW.explain?BW.explain(error):error.message)+'</div>';}
         }
         panel.querySelector('#wm-social-form').onsubmit=event=>{event.preventDefault();socialSearch(panel.querySelector('#wm-social-query').value.trim());};
