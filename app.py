@@ -4,6 +4,7 @@ Run locally:   python app.py            (reads .env from the repository root)
 Production:    gunicorn app:app --workers 1 --threads 8 --timeout 180
 (one worker on purpose: video jobs live in memory)
 """
+import json
 import os
 import re
 import io
@@ -35,6 +36,7 @@ import llm_engine  # noqa: E402
 import blood  # noqa: E402
 import barangel_draft  # noqa: E402
 import telegram_media  # noqa: E402
+import wonder_agent  # noqa: E402
 
 VERSION = "2.2.0"
 DATA_NAMES = {"feed", "technology", "universe", "kingdom", "university", "images", "site", "barangel_projects", "barangel_knowledge", "visual_library", "media_models", "barangel_channels", "barangel_articles", "learning_resources", "barangel_project_courses"}
@@ -699,6 +701,27 @@ def api_research():
     return jsonify(ok=True, query=q, report=result.get("reply", ""), provider=result.get("provider"),
                    model=result.get("model"), references=refs, source_errors=found.get("errors") or {},
                    evidence_count=len(refs), generated_at=int(time.time()))
+
+
+@app.post("/api/agent/live")
+@auth.rate("agent_live", 4, 60)
+def api_agent_live():
+    """Server-sent events: the lead agent searches and hands tasks to specialists."""
+    task = str((request.get_json(silent=True) or {}).get("task") or "").strip()[:800]
+    if len(task) < 5:
+        return fail("Describe the task in at least 5 characters.")
+
+    @stream_with_context
+    def events():
+        try:
+            for event in wonder_agent.run(task):
+                yield "data: " + json.dumps(event, ensure_ascii=False) + "\n\n"
+        except Exception:
+            app.logger.exception("Live agent failed")
+            yield "data: " + json.dumps({"type": "fail", "error": "The live agent stopped unexpectedly."}) + "\n\n"
+
+    return Response(events(), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 # ------------------------------------------------------------------ media ----
