@@ -12,11 +12,12 @@
   function browserPanel(){return `
     <section class="wt-shell wt-browser-shell">
       <header class="wt-head"><div><span class="badge">BARANGEL INTELLIGENT BROWSER</span><h2>Wonder Search & Browser</h2><p>Ask in ordinary language. Wonder interprets the topic, searches public sources and connects findings to barAngel learning and engineering.</p></div><span class="wt-state">LIVE SEARCH</span></header>
-      <form id="wt-browser-form" class="wt-command"><span>find&gt;</span><input id="wt-browser-input" type="search" autocomplete="off" placeholder="Find anything… e.g. design a low-cost water pump for rural farms"><button class="btn gold">Search</button></form>
-      <div class="wt-browser-tools"><label for="wt-browser-source">Sources</label><select id="wt-browser-source"><option value="all">All public sources</option><option value="papers">Research papers</option><option value="wiki">Wikipedia</option><option value="archive">Internet Archive</option><option value="video">Videos</option><option value="web">Open web</option><option value="github">GitHub / code</option><option value="huggingface">AI models</option><option value="oer">Open courses</option><option value="social">Public social learning posts</option></select><span id="wt-search-status">Natural-language search enabled</span></div>
+      <form id="wt-browser-form" class="wt-command"><span>find&gt;</span><input id="wt-browser-input" type="search" autocomplete="off" placeholder="Search the world… ask a question or describe what you need"><button class="btn gold">Search</button></form>
+      <div class="wt-browser-tools"><label for="wt-browser-mode">Engine</label><select id="wt-browser-mode"><option value="all">Super Search · all indexes</option><option value="web">Web Search</option><option value="papers">Research Search</option><option value="video">Video Search</option><option value="github">Code & Projects</option><option value="huggingface">AI Models</option><option value="oer">Courses & Learning</option><option value="ai">AI Research Search</option></select><span id="wt-search-status">Natural-language query understanding ready</span></div>
       <div class="wt-shortcuts"><button type="button" data-wbcmd="mechanical engineering design resources">Mechanical engineering</button><button type="button" data-wbcmd="thermodynamics heat transfer practical lessons">Thermodynamics</button><button type="button" data-wbcmd="robotics AI open source projects">AI & robotics</button><button type="button" data-wbcmd="African engineering innovation water energy agriculture">African innovation</button><button type="button" data-wbclear>Clear</button></div>
-      <div id="wt-browser-output" class="wt-output wt-browser-output" aria-live="polite"><div class="wt-line wt-system">Type a word, phrase, question or full sentence. You do not need to type a command. Example: <b>How can I build a small efficient water pump using locally available materials?</b></div></div>
-      <div class="wt-note">Search combines Wonder's connected public indexes. Agent-assisted research can analyse results and create a cited brief. Publisher access, private content, sign-ins and embedding rules remain controlled by each source.</div>
+      <div id="wt-browser-output" class="wt-output wt-browser-output" aria-live="polite"><div class="wt-line wt-system">Super Search is ready. Enter a word, sentence or detailed question. Wonder extracts key concepts, expands engineering synonyms and searches the selected indexes.</div></div>
+      <section class="wt-webdesk" aria-label="Wonder in-site browser"><div class="wt-webdesk-top"><b>WONDER WEB WINDOWS</b><div class="wt-webdesk-actions"><button type="button" data-wb-home>Home</button><button type="button" data-wb-external>Open external browser</button></div></div><div class="wt-window-tabs" id="wt-window-tabs"><span class="wt-window-empty">No pages open yet. Choose “Open inside Wonder” on a search result.</span></div><form id="wt-address-form" class="wt-address"><span>https://</span><input id="wt-address" type="url" placeholder="Enter a public HTTPS website address"><button class="btn sm">Go</button></form><div class="wt-window-stage" id="wt-window-stage"><div class="wt-window-welcome"><b>Wonder Browser Window</b><p>Open public websites here as in-site windows. Some sites block embedding; use Open in external browser when that happens.</p></div></div></section>
+      <div class="wt-note">Wonder can open supported websites in in-site windows and launch pages in your connected device browser. Some publishers prohibit embedding or require sign-in; those pages open externally instead. Wonder does not bypass access controls.</div>
     </section>`;}
   function terminalPanel(){return `
     <section class="wt-shell">
@@ -44,6 +45,23 @@
     const focused=terms.slice(0,12).join(' ');
     return {query:clean,keywords:focused||clean,expansions:expansions.slice(0,8)};
   }
+  const webWindows=[];
+  let activeWebWindow=-1;
+  function safeWebUrl(raw){try{const u=new URL(raw);if(u.protocol!=='https:')throw new Error('Only public HTTPS websites can be opened.');return u.href;}catch(e){throw new Error(e.message||'Enter a valid HTTPS URL.');}}
+  function renderWebWindows(panel){
+    const tabs=panel.querySelector('#wt-window-tabs'),stage=panel.querySelector('#wt-window-stage');if(!tabs||!stage)return;
+    tabs.innerHTML=webWindows.length?webWindows.map((w,i)=>'<button type="button" class="'+(i===activeWebWindow?'on':'')+'" data-wb-tab="'+i+'">'+esc(w.title||new URL(w.url).hostname)+' <span data-wb-close="'+i+'">×</span></button>').join(''):'<span class="wt-window-empty">No pages open yet. Choose “Open inside Wonder” on a search result.</span>';
+    tabs.querySelectorAll('[data-wb-tab]').forEach(b=>b.onclick=e=>{if(e.target.hasAttribute('data-wb-close')){const i=Number(e.target.dataset.wbClose);webWindows.splice(i,1);activeWebWindow=Math.min(activeWebWindow,webWindows.length-1);renderWebWindows(panel);return;}activeWebWindow=Number(b.dataset.wbTab);renderWebWindows(panel);});
+    stage.innerHTML='';
+    if(activeWebWindow<0||!webWindows[activeWebWindow]){stage.innerHTML='<div class="wt-window-welcome"><b>Wonder Browser Window</b><p>Open a public website to browse inside Wonder.</p></div>';return;}
+    const w=webWindows[activeWebWindow];const bar=document.createElement('div');bar.className='wt-window-toolbar';bar.innerHTML='<span>'+esc(w.url)+'</span><button type="button" data-wb-popout>Open externally ↗</button>';stage.appendChild(bar);
+    const frame=document.createElement('iframe');frame.className='wt-webframe';frame.title=w.title||'Wonder browser page';frame.referrerPolicy='strict-origin-when-cross-origin';frame.loading='lazy';frame.sandbox='allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';frame.src=w.url;stage.appendChild(frame);
+    stage.querySelector('[data-wb-popout]').onclick=()=>window.open(w.url,'_blank','noopener,noreferrer');
+    frame.addEventListener('error',()=>{line(panel.querySelector('#wt-browser-output'),'system','This website does not permit an embedded view. Use Open externally.');});
+  }
+  function openInWonder(raw,panel,title){
+    try{const url=safeWebUrl(raw);let i=webWindows.findIndex(x=>x.url===url);if(i<0){webWindows.push({url,title:title||new URL(url).hostname});i=webWindows.length-1;}activeWebWindow=i;renderWebWindows(panel);const address=panel.querySelector('#wt-address');if(address)address.value=url;return true;}catch(e){line(panel.querySelector('#wt-browser-output'),'error',esc(e.message));return false;}
+  }
   async function browserAgent(mode,prompt,panel){
     const out=panel.querySelector('#wt-browser-output');
     const pending=line(out,'system',mode==='research'?'Wonder Research Agent is comparing sources and preparing a cited brief…':'Wonder AI is analysing the selected source…');
@@ -68,16 +86,17 @@
     if(verb==='back'){const url=state.browserHistory.pop();if(url){window.open(url,'_blank','noopener,noreferrer');line(out,'system','Reopened '+esc(url));}else line(out,'error','No previous browser URL in this session.');return;}
     if(verb==='open'||verb==='read'){
       try{const u=new URL(arg);if(u.protocol!=='https:')throw new Error('Only HTTPS URLs are supported.');state.browserHistory.push(u.href);
-        if(verb==='open'){const w=window.open(u.href,'_blank','noopener,noreferrer');line(out,'result',w?'Opened original page: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>':'Popup blocked. Use this link: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>');return;}
+        if(verb==='open'){openInWonder(u.href,panel,u.hostname);line(out,'result','Opened inside Wonder: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a> <button type="button" data-wb-open-external>Open externally ↗</button>');out.querySelector('[data-wb-open-external]')?.addEventListener('click',()=>window.open(u.href,'_blank','noopener,noreferrer'));return;}
         line(out,'system','Reading page through Wonder approved-source reader…');const page=await api('/api/browse',{method:'POST',body:{url:u.href},timeout:45000});line(out,'result','<b>'+esc(page.title||page.url)+'</b><p>'+esc(page.description||'')+'</p><pre>'+esc((page.text||'').slice(0,9000))+'</pre><a href="'+esc(page.url||u.href)+'" target="_blank" rel="noopener noreferrer">Open original page ↗</a><button type="button" data-wb-analyse>Analyse this page with Wonder AI</button>');const b=out.querySelector('[data-wb-analyse]');if(b)b.onclick=()=>browserAgent('chat','Analyse this page for barAngel learning and engineering. Identify evidence, limitations and practical next steps.\n'+page.title+'\n'+page.text.slice(0,10000),panel);
       }catch(e){line(out,'error',esc(BW.explain(e)));}return;
     }
     if(verb==='ask'){browserAgent('chat',arg,panel);return;}
     if(!arg){line(out,'error','Enter a search topic or question.');return;}
-    const interpreted=interpretQuery(arg);const source=panel.querySelector('#wt-browser-source')?.value||'all';
+    const interpreted=interpretQuery(arg);const mode=panel.querySelector('#wt-browser-mode')?.value||'all';const source=mode==='ai'?'all':mode;
     const status=panel.querySelector('#wt-search-status');if(status)status.textContent='Interpreting: '+interpreted.keywords;
     line(out,'user','find&gt; '+esc(interpreted.query));
-    const pending=line(out,'system','Interpreting your request and searching '+esc(source==='all'?'all connected public sources':source)+'…');
+    if(mode==='ai'){browserAgent('research',interpreted.query+'\\nSearch concepts: '+interpreted.keywords+'\\nRelated engineering concepts: '+interpreted.expansions.join(', '),panel);return;}
+    const pending=line(out,'system','Interpreting your request and searching '+esc(source==='all'?'all connected public indexes':source)+'…');
     try{
       const data=await api('/api/search?q='+encodeURIComponent(interpreted.query)+'&src='+encodeURIComponent(source),{timeout:90000});
       let rows=Array.isArray(data.ranked_results)?data.ranked_results:Object.values(data.results||{}).flat();
@@ -87,6 +106,7 @@
       const summary='<b>'+rows.length+' results</b> · '+esc(data.source_count||Object.keys(data.results||{}).length)+' source groups checked'+(Object.keys(data.errors||{}).length?' · '+Object.keys(data.errors).length+' source groups unavailable':'');
       line(out,'system',summary+'<p>Search concepts: '+esc(interpreted.keywords)+(interpreted.expansions.length?'<br>Related barAngel topics: '+esc(interpreted.expansions.join(' · ')):'')+'</p><div class="wt-agent-actions"><button type="button" data-wb-research>✦ Ask Research Agent to analyse these results</button><button type="button" data-wb-broaden>Search related concepts</button></div>');
       const resultLine=line(out,'result',rows.map((r,i)=>'<article><div class="wt-result-meta">'+esc(r.source||'public source')+(r.kind?' · '+esc(r.kind):'')+'</div><b>'+esc(r.title||'Untitled result')+'</b><p>'+esc(r.snippet||'No description supplied by source.')+'</p><div class="wt-result-actions"><a href="'+esc(r.url||'#')+'" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" data-wbread="'+esc(r.url||'')+'">Read in Wonder</button><button type="button" data-wb-ask="'+esc((r.title||'')+' '+(r.snippet||'')+' '+(r.url||''))+'">Ask AI about this</button></div></article>').join(''));
+      resultLine.querySelectorAll('[data-wb-inside]').forEach(b=>b.onclick=()=>openInWonder(b.dataset.wbInside,panel,b.dataset.wbTitle));
       resultLine.querySelectorAll('[data-wbread]').forEach(b=>b.onclick=()=>browserCommand('read '+b.dataset.wbread,panel));
       resultLine.querySelectorAll('[data-wb-ask]').forEach(b=>b.onclick=()=>browserAgent('chat','Explain this source, assess its relevance and identify what should be verified: '+b.dataset.wbAsk,panel));
       out.querySelector('[data-wb-research]').onclick=()=>browserAgent('research',interpreted.query,panel);
@@ -113,7 +133,7 @@
     try{const data=await api('/api/chat',{method:'POST',body:{messages:[{role:'user',content:prompt}],mode:'general',max_tokens:1800},timeout:180000});pending.className='wt-line wt-result';pending.innerHTML='<b>Wonder AI</b><pre>'+esc(data.reply||'No reply returned.')+'</pre><small>'+esc(data.provider||'Provider')+' · '+esc(data.model||'')+'</small>';}
     catch(e){pending.className='wt-line wt-error';pending.textContent=BW.explain(e);}
   }
-  function mountBrowser(panel){const form=panel.querySelector('#wt-browser-form');if(!form||form.dataset.bound)return;form.dataset.bound='1';form.onsubmit=e=>{e.preventDefault();const input=panel.querySelector('#wt-browser-input');browserCommand(input.value,panel);input.value='';};panel.querySelectorAll('[data-wbcmd]').forEach(b=>b.onclick=()=>browserCommand(b.dataset.wbcmd,panel));panel.querySelector('[data-wbclear]').onclick=()=>{panel.querySelector('#wt-browser-output').innerHTML='';};}
+  function mountBrowser(panel){const form=panel.querySelector('#wt-browser-form');if(!form||form.dataset.bound)return;form.dataset.bound='1';form.onsubmit=e=>{e.preventDefault();const input=panel.querySelector('#wt-browser-input');browserCommand(input.value,panel);input.value='';};panel.querySelectorAll('[data-wbcmd]').forEach(b=>b.onclick=()=>browserCommand(b.dataset.wbcmd,panel));panel.querySelector('[data-wbclear]').onclick=()=>{panel.querySelector('#wt-browser-output').innerHTML='';};const addr=panel.querySelector('#wt-address-form');if(addr)addr.onsubmit=e=>{e.preventDefault();let v=panel.querySelector('#wt-address').value.trim();if(v&&!/^https:\/\//i.test(v))v='https://'+v;openInWonder(v,panel);};panel.querySelector('[data-wb-home]')?.addEventListener('click',()=>{activeWebWindow=-1;renderWebWindows(panel);});panel.querySelector('[data-wb-external]')?.addEventListener('click',()=>{const w=webWindows[activeWebWindow];if(w)window.open(w.url,'_blank','noopener,noreferrer');else line(panel.querySelector('#wt-browser-output'),'system','Open a page first.');});renderWebWindows(panel);}
   function mount(panel){const form=panel.querySelector('#wt-ai-form');if(!form||form.dataset.bound)return;form.dataset.bound='1';form.onsubmit=e=>{e.preventDefault();const input=panel.querySelector('#wt-ai-input');aiCommand(input.value,panel);input.value='';};panel.querySelectorAll('[data-aicmd]').forEach(b=>b.onclick=()=>{if(b.dataset.aicmd==='clear'){panel.querySelector('#wt-ai-output').innerHTML='';return;}aiCommand(b.dataset.aicmd,panel);});}
   window.WonderTerminal={browserPanel,terminalPanel,mountBrowser,mount};
 })();
