@@ -44,6 +44,20 @@
     const focused=terms.slice(0,12).join(' ');
     return {query:clean,keywords:focused||clean,expansions:expansions.slice(0,8)};
   }
+  async function browserAgent(mode,prompt,panel){
+    const out=panel.querySelector('#wt-browser-output');
+    const pending=line(out,'system',mode==='research'?'Wonder Research Agent is comparing sources and preparing a cited brief…':'Wonder AI is analysing the selected source…');
+    try{
+      if(mode==='research'){
+        const data=await api('/api/research',{method:'POST',body:{query:prompt,source:'all'},timeout:180000});
+        pending.className='wt-line wt-result';
+        pending.innerHTML='<b>'+esc(data.query||prompt)+'</b><pre>'+esc(data.report||'No research report returned.')+'</pre><small>'+esc(data.provider||'Wonder')+' · '+esc(data.model||'')+' · '+(data.evidence_count||0)+' references</small><ol>'+((data.references||[]).map(x=>'<li><a href="'+esc(x.url||'#')+'" target="_blank" rel="noopener noreferrer">'+esc(x.title||'Source')+'</a></li>').join(''))+'</ol>';
+      }else{
+        const data=await api('/api/chat',{method:'POST',body:{messages:[{role:'user',content:prompt}],mode:'research',max_tokens:1400},timeout:180000});
+        pending.className='wt-line wt-result';pending.innerHTML='<b>Wonder AI</b><pre>'+esc(data.reply||'No reply returned.')+'</pre><small>'+esc(data.provider||'Provider')+' · '+esc(data.model||'')+'</small>';
+      }
+    }catch(e){pending.className='wt-line wt-error';pending.textContent=BW.explain(e);}
+  }
   async function browserCommand(raw,panel){
     const out=panel.querySelector('#wt-browser-output');const input=panel.querySelector('#wt-browser-input');
     const cmd=String(raw||'').trim();if(!cmd)return;
@@ -55,10 +69,10 @@
     if(verb==='open'||verb==='read'){
       try{const u=new URL(arg);if(u.protocol!=='https:')throw new Error('Only HTTPS URLs are supported.');state.browserHistory.push(u.href);
         if(verb==='open'){const w=window.open(u.href,'_blank','noopener,noreferrer');line(out,'result',w?'Opened original page: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>':'Popup blocked. Use this link: <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.href)+'</a>');return;}
-        line(out,'system','Reading page through Wonder approved-source reader…');const page=await api('/api/browse',{method:'POST',body:{url:u.href},timeout:45000});line(out,'result','<b>'+esc(page.title||page.url)+'</b><p>'+esc(page.description||'')+'</p><pre>'+esc((page.text||'').slice(0,9000))+'</pre><a href="'+esc(page.url||u.href)+'" target="_blank" rel="noopener noreferrer">Open original page ↗</a><button type="button" data-wb-analyse>Analyse this page with Wonder AI</button>');const b=out.querySelector('[data-wb-analyse]');if(b)b.onclick=()=>aiCommand('research Analyse this page for barAngel learning and engineering. Identify evidence, limitations and practical next steps.\\n'+page.title+'\\n'+page.text.slice(0,10000),panel);
+        line(out,'system','Reading page through Wonder approved-source reader…');const page=await api('/api/browse',{method:'POST',body:{url:u.href},timeout:45000});line(out,'result','<b>'+esc(page.title||page.url)+'</b><p>'+esc(page.description||'')+'</p><pre>'+esc((page.text||'').slice(0,9000))+'</pre><a href="'+esc(page.url||u.href)+'" target="_blank" rel="noopener noreferrer">Open original page ↗</a><button type="button" data-wb-analyse>Analyse this page with Wonder AI</button>');const b=out.querySelector('[data-wb-analyse]');if(b)b.onclick=()=>browserAgent('chat','Analyse this page for barAngel learning and engineering. Identify evidence, limitations and practical next steps.\\n'+page.title+'\\n'+page.text.slice(0,10000),panel);
       }catch(e){line(out,'error',esc(BW.explain(e)));}return;
     }
-    if(verb==='ask'){aiCommand(arg,panel);return;}
+    if(verb==='ask'){browserAgent('chat',arg,panel);return;}
     if(!arg){line(out,'error','Enter a search topic or question.');return;}
     const interpreted=interpretQuery(arg);const source=panel.querySelector('#wt-browser-source')?.value||'all';
     const status=panel.querySelector('#wt-search-status');if(status)status.textContent='Interpreting: '+interpreted.keywords;
@@ -74,8 +88,8 @@
       line(out,'system',summary+'<p>Search concepts: '+esc(interpreted.keywords)+(interpreted.expansions.length?'<br>Related barAngel topics: '+esc(interpreted.expansions.join(' · ')):'')+'</p><div class="wt-agent-actions"><button type="button" data-wb-research>✦ Ask Research Agent to analyse these results</button><button type="button" data-wb-broaden>Search related concepts</button></div>');
       const resultLine=line(out,'result',rows.map((r,i)=>'<article><div class="wt-result-meta">'+esc(r.source||'public source')+(r.kind?' · '+esc(r.kind):'')+'</div><b>'+esc(r.title||'Untitled result')+'</b><p>'+esc(r.snippet||'No description supplied by source.')+'</p><div class="wt-result-actions"><a href="'+esc(r.url||'#')+'" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" data-wbread="'+esc(r.url||'')+'">Read in Wonder</button><button type="button" data-wb-ask="'+esc((r.title||'')+' '+(r.snippet||'')+' '+(r.url||''))+'">Ask AI about this</button></div></article>').join(''));
       resultLine.querySelectorAll('[data-wbread]').forEach(b=>b.onclick=()=>browserCommand('read '+b.dataset.wbread,panel));
-      resultLine.querySelectorAll('[data-wb-ask]').forEach(b=>b.onclick=()=>aiCommand('ask Explain this source, assess its relevance and identify what should be verified: '+b.dataset.wbAsk,panel));
-      out.querySelector('[data-wb-research]').onclick=()=>aiCommand('research '+interpreted.query,panel);
+      resultLine.querySelectorAll('[data-wb-ask]').forEach(b=>b.onclick=()=>browserAgent('chat','Explain this source, assess its relevance and identify what should be verified: '+b.dataset.wbAsk,panel));
+      out.querySelector('[data-wb-research]').onclick=()=>browserAgent('research',interpreted.query,panel);
       out.querySelector('[data-wb-broaden]').onclick=()=>browserCommand('search '+[interpreted.query,...interpreted.expansions].join(' '),panel);
     }catch(e){pending.className='wt-line wt-error';pending.textContent=BW.explain(e);}
   }
