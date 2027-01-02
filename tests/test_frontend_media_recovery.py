@@ -334,5 +334,16 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn(".wm-player iframe", style)
         self.assertIn("env(safe-area-inset-bottom)", style)
 
+    def test_video_generation_can_opt_into_paid_provider_fallback(self):
+        generation = (ROOT / "gen.js").read_text(encoding="utf-8")
+        studio = (ROOT / "studio.js").read_text(encoding="utf-8")
+        self.assertIn("allowPaid = false", generation)
+        self.assertIn("allow_paid: !!allowPaid", generation)
+        self.assertIn("exclude: [...exclude, j.provider_id]", generation)
+        self.assertIn("id=\"s-allow-paid\"", studio)
+        self.assertIn("allowPaid, onProgress:", studio)
+        self.assertIn("allowPaid: !!S.allowPaid", studio)
+        self.assertIn("configured key does not guarantee quota", studio)
+
 if __name__ == "__main__":
     unittest.main()
