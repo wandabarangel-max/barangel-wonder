@@ -89,7 +89,11 @@
       // Keep the discovery feed study-first: engineering and STEM resources receive a
       // modest relevance lift without excluding faith, craft, history or other subjects.
       + (/mechanical|automotive|engineering|fabrication|welding|thermodynamics|fluid mechanics|cad|robotics|electronics|physics|mathematics|stem|artificial intelligence|\bai\b|python|manufacturing/i.test([item.title,item.snippet,item.description,item.area,item.kind,(item.tags||[]).join(' ')].join(' ')) ? 4 : 0)
-      + (/course|lecture|tutorial|hands-on|practical|workshop|demonstration|explainer|study/i.test([item.title,item.snippet,item.description,item.kind].join(' ')) ? 2 : 0);
+      + (/course|lecture|tutorial|hands-on|practical|workshop|demonstration|explainer|study|step-by-step|how it works/i.test([item.title,item.snippet,item.description,item.kind].join(' ')) ? 3 : 0)
+      // BarAngel Vision: give additional relevance to African innovation, invention,
+      // useful technology, energy, water and real-world making without excluding other topics.
+      + (/african|africa|uganda|invention|prototype|appropriate technology|water technology|agricultur|energy storage|renewable energy|solar|battery|pump|power transmission|fabrication|machining/i.test([item.title,item.snippet,item.description,item.area,(item.tags||[]).join(' ')].join(' ')) ? 3 : 0)
+      + (item.embed_url || item.embed ? 2 : 0);
   }
   function rank(items, query) {
     return items.slice().sort((a,b) => relevance(b,query) - relevance(a,query));
@@ -157,7 +161,17 @@
       '<button class="wm-btn" data-wm-learned="' + esc(item.url) + '">Mark learned</button></div></article>';
   }
   function flatten(data) {
-    return Object.values(data && data.results || {}).flat().filter(x => x && safe(x.url));
+    const rows = [
+      ...Object.values(data && data.results || {}).flat(),
+      ...(Array.isArray(data && data.ranked_results) ? data.ranked_results : [])
+    ];
+    const seen = new Set();
+    return rows.filter(x => {
+      const url = x && safe(x.url);
+      if (!url || seen.has(url)) return false;
+      seen.add(url);
+      return true;
+    });
   }
   async function search(query, target, source) {
     if (!query || !target) return;
@@ -218,7 +232,7 @@
       '<button class="wm-btn" data-wm-save="' + esc(item.url) + '">Save channel</button></div></article>';
   }
   /* ---------- Shorts: vertical, study-only, keeps searching as you scroll ---------- */
-  const SHORT_TOPICS = ['engine','welding','machining','robotics','gears','hydraulics','electronics','turbine','manufacturing','thermodynamics','physics experiment','programming','3D printing','solar energy','bridge construction','space rocket'];
+  const SHORT_TOPICS = ['mechanical engineering','welding and fabrication','machining','robotics','automotive power transmission','gears and mechanisms','hydraulics and pumps','electronics','manufacturing','thermodynamics','fluid mechanics','Python and AI','3D printing','energy storage','renewable energy','water technology','African engineering innovation','African inventions','agricultural machines','Christian education','Bible history'];
   const BLOCKED = /\b(adult|erotic|nud(e|ity)|porn\w*|sex\w*|gore|execution|massacre|shooting|suicide|beheading|weapon|firearm|gun|bomb|casino|betting|gambling)\b/i;
   let shortsStop = null;
   const studySafe = item => !BLOCKED.test(item.title + ' ' + item.about);
@@ -244,12 +258,52 @@
     return (data.data || []).map(v => ({id:'p' + v.uuid, title:String(v.name || ''), about:plain(v.description), embed:safe(v.embedUrl), poster:safe(v.thumbnailUrl), url:safe(v.url), source:'PeerTube', licence:(v.licence && v.licence.label) || ''})).filter(x => x.embed);
   }
   function mountShorts(panel) {
-    panel.innerHTML = '<form class="wm-search wm-shorts-search"><input type="search" placeholder="Search study shorts: lathe, pumps, Python…"><button class="wm-btn wm-primary">Search</button></form>' +
+    panel.innerHTML =
+      '<div class="wm-vision-intro"><small>BARANGEL VISION · STUDY-FIRST SHORTS</small><h2>Learn something useful in every scroll.</h2><p>Engineering, invention, practical demonstrations, AI, African innovation and other knowledge topics. Recommendations adapt to what you search, save and mark useful.</p></div>' +
+      '<div class="wm-social-shortcuts"><button type="button" data-short-social="tiktok">Search TikTok</button><button type="button" data-short-social="instagram">Search Instagram</button><button type="button" data-short-social="all">All public videos</button></div>' +
+      '<section class="wm-barangel-social-profiles" aria-label="barAngel official social profiles"><div class="wm-loading">Loading barAngel creator profiles…</div></section>' +
+      '<form class="wm-search wm-shorts-link"><input type="url" inputmode="url" placeholder="Paste a public TikTok video or Instagram Reel link to play it here"><button class="wm-btn">Add to feed</button></form>' +
+      '<form class="wm-search wm-shorts-search"><input type="search" placeholder="Search study shorts: lathe, pumps, Python, African inventions…"><button class="wm-btn wm-primary">Search</button></form>' +
+      '<div class="wm-short-filters"><button type="button" class="on" data-short-filter="all">All learning</button><button type="button" data-short-filter="engineering">Engineering</button><button type="button" data-short-filter="ai">AI & computing</button><button type="button" data-short-filter="africa">African innovation</button><button type="button" data-short-filter="tiktok">TikTok</button><button type="button" data-short-filter="instagram">Instagram</button></div>' +
       '<div class="wm-quick-topics">' + SHORT_TOPICS.map(t => '<button type="button" data-short="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' +
-      '<div class="wm-shorts" tabindex="0" aria-label="Study shorts feed"></div><p class="wm-shorts-note">Open video from Wikimedia Commons and PeerTube, limited to study topics. TikTok has no public search feed, so it is not pulled in.</p>';
+      '<div class="wm-shorts" tabindex="0" aria-label="BarAngel Vision vertical learning video feed"></div><p class="wm-shorts-note">Scroll vertically to move between videos. Supported public TikTok, Instagram, YouTube, Dailymotion, PeerTube and open-archive embeds play here; publisher restrictions remain respected.</p>';
     const feed = panel.querySelector('.wm-shorts'), seen = new Set();
-    let query = '', page = 0, topic = 0, busy = false, run = 0, alive = true;
+    let query = '', page = 0, topic = 0, busy = false, run = 0, alive = true, filter = 'all';
     const status = document.createElement('div'); status.className = 'wm-short wm-short-status';
+    function showProfiles(rows) {
+      const box = panel.querySelector('.wm-barangel-social-profiles');
+      if (!box) return;
+      const profiles = (Array.isArray(rows) ? rows : []).filter(x => x && x.source_type === 'barAngel first-party' && ['tiktok','instagram'].includes(String(x.platform || '').toLowerCase()));
+      const tiktok = profiles.find(x => String(x.platform).toLowerCase() === 'tiktok');
+      const instagram = profiles.find(x => String(x.platform).toLowerCase() === 'instagram');
+      box.innerHTML = '<div class="wm-social-profile-heading"><b>barAngel original channels</b><span>Creator-owned content</span></div><div class="wm-social-profile-grid"></div>';
+      const grid = box.querySelector('.wm-social-profile-grid');
+      if (tiktok && safe(tiktok.url)) {
+        const handle = String(tiktok.handle || new URL(tiktok.url).pathname.replace(/^\/@/, '').replace(/\/$/, '')).replace(/^@/, '');
+        const card = document.createElement('div'); card.className = 'wm-social-profile wm-tiktok-profile';
+        const quote = document.createElement('blockquote');
+        quote.className = 'tiktok-embed';
+        quote.setAttribute('cite', safe(tiktok.url));
+        quote.setAttribute('data-unique-id', handle);
+        quote.setAttribute('data-embed-type', 'creator');
+        quote.style.maxWidth = '720px'; quote.style.minWidth = '288px';
+        const section = document.createElement('section');
+        const link = document.createElement('a'); link.href = safe(tiktok.url); link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = '@' + handle;
+        section.appendChild(link); quote.appendChild(section); card.appendChild(quote); grid.appendChild(card);
+        if (!document.querySelector('script[src="https://www.tiktok.com/embed.js"]')) {
+          const script = document.createElement('script'); script.async = true; script.src = 'https://www.tiktok.com/embed.js'; document.body.appendChild(script);
+        }
+      }
+      if (instagram && safe(instagram.url)) {
+        const card = document.createElement('div'); card.className = 'wm-social-profile wm-instagram-profile';
+        const link = document.createElement('a'); link.href = safe(instagram.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.innerHTML = '<b>barAngel on Instagram</b><span>Open the official profile · public Reels can be embedded here when their post links are available.</span><strong>Open Instagram ↗</strong>';
+        card.appendChild(link); grid.appendChild(card);
+      }
+      if (!profiles.length) box.textContent = 'barAngel social profiles are not available in the approved channel catalogue.';
+    }
+    channels().then(showProfiles).catch(() => showProfiles([]));
+
     const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
       const el = entry.target, video = el.querySelector('video'), frame = el.querySelector('iframe');
       if (entry.isIntersecting && entry.intersectionRatio >= .6) {
@@ -260,50 +314,112 @@
         if (frame) { const stage = frame.parentNode; stage.innerHTML = stage.dataset.idle; }
       }
     }), {root:feed, threshold:[0,.6]});
+
     function add(item) {
+      const embed = item.embed || videoEmbed(item);
       const el = document.createElement('article'); el.className = 'wm-short';
       const still = item.poster ? '<img src="' + esc(item.poster) + '" alt="" loading="lazy">' : '';
-      el.innerHTML = '<div class="wm-short-stage">' + (item.src ? '<video muted loop playsinline controls preload="none" data-src="' + esc(item.src) + '"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : '') + '></video>' : still + '<button type="button" class="wm-short-play">▶ Play</button>') + '</div>' +
+      el.innerHTML = '<div class="wm-short-stage">' + (item.src ? '<video muted loop playsinline controls preload="none" data-src="' + esc(item.src) + '"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : '') + '></video>' : still + '<button type="button" class="wm-short-play">▶ Play in Wonder</button>') + '</div>' +
         '<div class="wm-short-info"><b>' + esc(item.title) + '</b><p>' + esc(item.about) + '</p><small>' + esc(item.source + (item.licence ? ' · ' + item.licence : '')) + '</small>' +
-        (item.url ? ' <a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' : '') + '</div>';
+        (item.url ? ' <a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Original source ↗</a>' : '') + '</div>';
       const stage = el.querySelector('.wm-short-stage');
-      if (item.embed) {
+      if (embed && !item.src) {
         stage.dataset.idle = stage.innerHTML;
-        stage.onclick = event => { if (!event.target.closest('.wm-short-play')) return; let playUrl=item.embed;try{const parsed=new URL(playUrl);parsed.searchParams.set('autoplay','1');playUrl=parsed.href}catch(_){}stage.innerHTML = '<iframe src="' + esc(playUrl) + '" title="' + esc(item.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>'; };
+        stage.onclick = event => {
+          if (!event.target.closest('.wm-short-play')) return;
+          let playUrl = embed;
+          try { const parsed = new URL(playUrl); if (!parsed.searchParams.has('autoplay')) parsed.searchParams.set('autoplay','1'); playUrl = parsed.href; } catch (_) {}
+          stage.innerHTML = '<iframe src="' + esc(playUrl) + '" title="' + esc(item.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>';
+        };
+      } else if (!embed && !item.src) {
+        const button = stage.querySelector('.wm-short-play');
+        if (button) { button.textContent = 'Open at source'; button.onclick = () => openSource(item.url, item.title); }
       }
       feed.insertBefore(el, status); watcher.observe(el);
     }
+
+    async function wonderShorts(term) {
+      const enriched = String(term || '') + ' educational tutorial practical demonstration how it works short video';
+      const data = await BW.api('/api/search?q=' + encodeURIComponent(enriched) + '&src=all', {timeout:90000});
+      const rows = rank(flatten(data), term).filter(item => {
+        if (!item || (item.kind !== 'video' && !/tiktok|instagram/i.test(String(item.source || item.platform || '')))) return false;
+        return !!videoEmbed(item) && studySafe({title:item.title || '', about:item.snippet || item.description || ''});
+      });
+      return rows.slice(0, 24).map(item => ({
+        id:'wonder:' + (item.id || item.url), title:item.title || 'Learning short',
+        about:plain(item.snippet || item.description || item.channel_name || ''),
+        embed:videoEmbed(item), poster:safe(item.thumb || item.thumbnail || item.thumbnail_url || ''),
+        url:safe(item.url), source:item.source || item.platform || 'Wonder video network',
+        topic:term, owner_approved:!!item.owner_approved
+      }));
+    }
+
     async function more() {
       if (busy || !alive) return;
       busy = true; const mine = run;
-      status.textContent = 'Finding more study videos…';
+      status.textContent = 'Finding more BarAngel Vision learning videos…';
       const term = query || SHORT_TOPICS[topic % SHORT_TOPICS.length];
-      const found = await Promise.allSettled([commonsShorts(term, page), peertubeShorts(term, page)]);
+      const found = await Promise.allSettled([commonsShorts(term, page), peertubeShorts(term, page), wonderShorts(term)]);
       if (mine !== run || !alive) return;
       const lists = found.map(x => x.status === 'fulfilled' ? x.value : []);
-      let added = 0;
-      for (let i = 0; i < Math.max(lists[0].length, lists[1].length); i++) lists.forEach(list => {
-        const item = list[i];
-        if (item && !seen.has(item.id) && studySafe(item)) { seen.add(item.id); add(item); added++; }
+      let combined = lists.flat().filter(item => item && studySafe(item));
+      if (filter !== 'all') combined = combined.filter(item => {
+        const text = [item.title,item.about,item.topic,item.source].join(' ').toLowerCase();
+        if (filter === 'tiktok' || filter === 'instagram') return String(item.source || '').toLowerCase().includes(filter);
+        if (filter === 'engineering') return /engineering|mechanical|automotive|welding|machining|fluid|thermo|gear|engine|robot|manufactur|hydraulic|cad|fabricat/i.test(text);
+        if (filter === 'ai') return /\bai\b|artificial intelligence|python|machine learning|robotics|computer|software/i.test(text);
+        if (filter === 'africa') return /africa|african|uganda|kenya|ghana|nigeria|invention|indigenous|appropriate technology/i.test(text);
+        return true;
       });
+      combined = rank(combined, term);
+      let added = 0;
+      for (const item of combined) {
+        const key = item.id || item.url;
+        if (key && !seen.has(key)) { seen.add(key); add(item); added++; }
+      }
       if (query) page++; else { topic++; if (topic % SHORT_TOPICS.length === 0) page++; }
       busy = false;
       const failed = found.every(x => x.status === 'rejected');
-      status.innerHTML = (failed ? 'Could not reach the video libraries. Check your connection.' : added ? '' : 'Nothing new for this search. Try another topic.') + ' <button type="button" class="wm-btn">Load more</button>';
+      status.innerHTML = (failed ? 'Could not reach the video libraries. Check your connection.' : added ? '' : 'No new playable videos for this search yet. Try another topic or add a public TikTok / Instagram post link.') + ' <button type="button" class="wm-btn">Load more</button>';
       status.querySelector('button').onclick = more;
     }
+
     function restart(value) {
       run++; busy = false; query = value; page = 0; topic = 0; seen.clear(); watcher.disconnect();
       feed.innerHTML = ''; feed.appendChild(status); more();
     }
     panel.querySelector('.wm-shorts-search').onsubmit = event => { event.preventDefault(); restart(event.target.querySelector('input').value.trim()); };
     panel.querySelectorAll('[data-short]').forEach(button => button.onclick = () => restart(button.dataset.short));
+    panel.querySelectorAll('[data-short-filter]').forEach(button => button.onclick = () => {
+      filter = button.dataset.shortFilter;
+      panel.querySelectorAll('[data-short-filter]').forEach(x => x.classList.toggle('on', x === button));
+      restart(query);
+    });
+    panel.querySelectorAll('[data-short-social]').forEach(button => button.onclick = () => {
+      const platform = button.dataset.shortSocial;
+      if (platform === 'all') { filter = 'all'; restart(query); return; }
+      const term = query || SHORT_TOPICS[topic % SHORT_TOPICS.length];
+      const url = platform === 'tiktok'
+        ? 'https://www.tiktok.com/search?q=' + encodeURIComponent(term + ' educational engineering tutorial')
+        : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(term + ' educational engineering tutorial');
+      openSource(url, platform === 'tiktok' ? 'TikTok study search' : 'Instagram study search');
+    });
+    panel.querySelector('.wm-shorts-link').onsubmit = event => {
+      event.preventDefault();
+      const input = event.target.querySelector('input'), url = safe(input.value.trim());
+      if (!url) { if (BW.toast) BW.toast('Paste a valid public HTTPS video or Reel URL.'); return; }
+      const host = new URL(url).hostname.toLowerCase();
+      const source = host.includes('tiktok.com') ? 'tiktok' : host.includes('instagram.com') ? 'instagram' : 'shared video';
+      const item = {id:'shared:' + url, title:'Shared ' + source + ' video', about:'Public post added to your BarAngel Vision feed.', url, source, kind:'video'};
+      const embed = videoEmbed(item);
+      if (!embed) { if (BW.toast) BW.toast('This URL is not a supported public video post. Open it at the publisher or paste an individual TikTok video / Instagram Reel URL.'); return; }
+      add({...item,embed}); seen.add(item.id); input.value = '';
+    };
     const leave = new MutationObserver(() => { if (feed.closest('.view.on')) return; feed.querySelectorAll('video').forEach(v => v.pause()); feed.querySelectorAll('iframe').forEach(f => { const stage = f.parentNode; stage.innerHTML = stage.dataset.idle; }); });
     const view = panel.closest('.view'); if (view) leave.observe(view, {attributes:true, attributeFilter:['class']});
     restart('');
     return () => { alive = false; watcher.disconnect(); leave.disconnect(); };
   }
-
   const AI_VIDEO_SITES = [
     {name:'Hugging Face Spaces',kind:'Open models & community demos',free:'Free shared queues; quota-limited',url:'https://huggingface.co/spaces?category=video-generation',note:'Discover public text-to-video and image-to-video Spaces. Availability and queue time vary.'},
     {name:'ModelScope AIGC',kind:'Hosted video and image studio',free:'Free daily credits may apply; limits vary',url:'https://modelscope.cn/aigc/home',note:'Explore Wan and other hosted models; check account credits before generation.'},
@@ -447,13 +563,13 @@
           target.innerHTML='<div class="wm-loading">Finding public creator videos…</div>';
           try{
             const data=await BW.api('/api/search?q='+encodeURIComponent(query)+'&src='+encodeURIComponent(source),{timeout:90000});
-            const rows=rank(flatten(data),query).filter(x=>x.kind==='video'||x.embed_url||/instagram|tiktok|vimeo|dailymotion/i.test(String(x.source||x.platform||x.url)));
+            const rows=rank(flatten(data),query).filter(x=>(x.kind==='video'||x.embed_url||/instagram|tiktok|vimeo|dailymotion/i.test(String(x.source||x.platform||'')))&&!!videoEmbed(x));
             target._wmItems=rows;
-            target.innerHTML=rows.length?'<div class="wm-results-head"><b>'+rows.length+' creator results</b><span>Scroll the feed · select Play to open supported embeds</span></div><div class="wm-social-feed">'+rows.slice(0,36).map((x,i)=>{
+            target.innerHTML=rows.length?'<div class="wm-results-head"><b>'+rows.length+' playable creator results</b><span>Play supported public embeds inside Wonder</span></div><div class="wm-social-feed">'+rows.slice(0,36).map((x,i)=>{
               const embed=videoEmbed(x),thumb=safe(x.thumb||x.thumbnail||x.thumbnail_url||''),sourceUrl=safe(x.url);
               if(!sourceUrl)return '';
               return '<article class="wm-card"><div class="wm-card-meta"><span>'+esc(x.source||x.platform||'Creator media')+'</span><span>'+esc(x.channel_name||x.creator||'Public post')+'</span></div>'+(thumb?'<img src="'+esc(thumb)+'" loading="lazy" alt="'+esc(x.title||'Creator video')+'">':'')+'<h3>'+esc(x.title||'Public creator video')+'</h3><p>'+esc(x.snippet||x.description||'')+'</p><div class="wm-card-actions">'+(embed?'<button class="wm-btn wm-primary" data-wm-play="'+i+'">Play in Wonder</button>':'<a class="wm-btn wm-primary" href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">Open at source</a>')+'<button class="wm-btn" data-wm-save="'+esc(sourceUrl)+'">Save</button><button class="wm-btn" data-wm-useful="'+esc(sourceUrl)+'">Useful</button></div></article>';
-            }).join('')+'</div>':'<div class="wm-empty">No public posts were returned. Try a broader topic or another platform. Search access depends on each platform’s public index and regional availability.</div>';
+            }).join('')+'</div>':'<div class="wm-empty">The public index did not return individual embeddable posts for this search. Platform search pages and sign-in restricted items are not treated as playable videos. Open BarAngel Vision Shorts to add a public TikTok video or Instagram Reel link.</div><button class="wm-btn wm-primary" data-wm-tab="shorts">Open BarAngel Vision Shorts</button>';
           }catch(error){target.innerHTML='<div class="wm-empty">Social search could not complete: '+esc(BW.explain?BW.explain(error):error.message)+'</div>';}
         }
         panel.querySelector('#wm-social-form').onsubmit=event=>{event.preventDefault();socialSearch(panel.querySelector('#wm-social-query').value.trim());};

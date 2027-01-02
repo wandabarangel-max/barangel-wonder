@@ -335,7 +335,7 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("env(safe-area-inset-bottom)", style)
         sw = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("'./barangel-media-polish.css'", sw)
-        self.assertIn("bw-v158", sw)
+        self.assertIn("bw-v159", sw)
 
     def test_video_generation_can_opt_into_paid_provider_fallback(self):
         generation = (ROOT / "gen.js").read_text(encoding="utf-8")
@@ -347,6 +347,27 @@ class FrontendMediaRecoveryTests(unittest.TestCase):
         self.assertIn("allowPaid, onProgress:", studio)
         self.assertIn("allowPaid: !!S.allowPaid", studio)
         self.assertIn("configured key does not guarantee quota", studio)
+
+    def test_barangel_vision_shorts_uses_public_social_embeds_and_learning_ranker(self):
+        source = (ROOT / "wonder-media-tv.js").read_text(encoding="utf-8")
+        style = (ROOT / "wonder-media-tv.css").read_text(encoding="utf-8")
+        self.assertIn("BARANGEL VISION", source)
+        self.assertIn("tiktok-embed", source)
+        self.assertIn("https://www.tiktok.com/embed.js", source)
+        self.assertIn("data-short-social", source)
+        self.assertIn("wonderShorts(term)", source)
+        self.assertIn("videoEmbed(item)", source)
+        self.assertIn("data-short-filter", source)
+        self.assertIn("Paste a public TikTok video or Instagram Reel link", source)
+        self.assertIn(".wm-shorts{height:min(82vh,960px)", style)
+        self.assertIn("scroll-snap-type:y mandatory", style)
+
+    def test_cloudflare_worker_d1_binding_name_matches_live_database(self):
+        config = (ROOT / "cloudflare/wrangler.toml").read_text(encoding="utf-8")
+        schema = (ROOT / "cloudflare/schema.sql").read_text(encoding="utf-8")
+        self.assertIn('database_name = "wonderai"', config)
+        self.assertIn("CREATE TABLE IF NOT EXISTS stored_objects", schema)
+        self.assertIn("CREATE TABLE IF NOT EXISTS api_rate_limits", schema)
 
 if __name__ == "__main__":
     unittest.main()
